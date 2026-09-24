@@ -1,9 +1,39 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene format=3 uid="uid://dxjn6o1hmu8vw"]
 
-[ext_resource type="Script" path="res://scripts/voxel_world_manager.gd" id="1_world"]
-[ext_resource type="Script" path="res://scripts/structural_integrity_manager.gd" id="2_integrity"]
-[ext_resource type="Script" path="res://scripts/voxel_pathfinder.gd" id="3_pathfinder"]
-[ext_resource type="Script" path="res://scripts/worker_ai.gd" id="4_worker"]
+[ext_resource type="Script" uid="uid://bv2vttmwxq7x0" path="res://scripts/voxel_world_manager.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://d1fdctpx8ltlb" path="res://scripts/structural_integrity_manager.gd" id="2_integrity"]
+[ext_resource type="Script" uid="uid://dyb5bgoxjb61n" path="res://scripts/voxel_pathfinder.gd" id="3_pathfinder"]
+[ext_resource type="Script" uid="uid://dd7h2oq5tj0y" path="res://scripts/worker_ai.gd" id="4_worker"]
+[ext_resource type="Script" uid="uid://klf72nco0hj1" path="res://scripts/task_manager.gd" id="5_tasks"]
+[ext_resource type="Script" uid="uid://h2nc5mck44ub" path="res://scripts/warehouse_inventory.gd" id="6_warehouse"]
+[ext_resource type="Script" path="res://scripts/home_crystal.gd" id="7_crystal"]
+[ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="8_spawner"]
+[ext_resource type="Script" path="res://scripts/weapon_rack.gd" id="9_rack"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.065, 0.09, 0.13, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.73, 0.82, 1, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.16, 0.22, 0.25, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+material = SubResource("Material_ground")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="StandardMaterial3D" id="Material_warehouse"]
+albedo_color = Color(0.12, 0.65, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_warehouse"]
+material = SubResource("Material_warehouse")
+size = Vector3(2, 0.02, 2)
 
 [sub_resource type="StandardMaterial3D" id="Material_worker"]
 albedo_color = Color(0.12, 0.7, 0.4, 1)
@@ -18,25 +48,6 @@ height = 1.7
 radius = 0.28
 height = 1.7
 
-[sub_resource type="Environment" id="Environment_main"]
-background_mode = 1
-background_color = Color(0.065, 0.09, 0.13, 1)
-ambient_light_source = 3
-ambient_light_color = Color(0.73, 0.82, 1, 1)
-ambient_light_energy = 0.65
-tonemap_mode = 2
-
-[sub_resource type="StandardMaterial3D" id="Material_ground"]
-albedo_color = Color(0.16, 0.22, 0.25, 1)
-roughness = 1.0
-
-[sub_resource type="BoxMesh" id="Mesh_ground"]
-material = SubResource("Material_ground")
-size = Vector3(40, 1, 40)
-
-[sub_resource type="BoxShape3D" id="Shape_ground"]
-size = Vector3(40, 1, 40)
-
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
 content_margin_left = 22.0
 content_margin_top = 16.0
@@ -45,116 +56,161 @@ content_margin_bottom = 16.0
 bg_color = Color(0.04, 0.06, 0.09, 0.94)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
-corner_radius_bottom_left = 6
 corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="LabelSettings" id="Label_title"]
 font_size = 24
 font_color = Color(0.94, 0.76, 0.36, 1)
 
 [sub_resource type="LabelSettings" id="Label_body"]
-font_size = 16
 font_color = Color(0.8, 0.86, 0.9, 1)
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=1431314426]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1073670979]
 environment = SubResource("Environment_main")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-52, -32, 0)
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=757419299]
+transform = Transform3D(0.8480481, 0.41758206, -0.32625088, 0, 0.6156615, 0.7880107, 0.52991927, -0.668271, 0.5221106, 0, 0, 0)
 light_color = Color(1, 0.91, 0.77, 1)
 light_energy = 1.4
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(24, 23, 30)
-rotation_degrees = Vector3(-25.5, 38.66, 0)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1118362235]
+transform = Transform3D(0.7808667, -0.2689393, 0.56384295, 0, 0.90258527, 0.4305111, -0.6246977, -0.33617178, 0.70479876, 24, 23, 30)
 projection = 1
-size = 27.0
 current = true
+size = 27.0
 far = 200.0
 
-[node name="Ground" type="StaticBody3D" parent="."]
-position = Vector3(0, -0.5, 0)
-collision_layer = 1
+[node name="Ground" type="StaticBody3D" parent="." unique_id=265005783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 collision_mask = 4
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=2132719211]
 mesh = SubResource("Mesh_ground")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=732985932]
 shape = SubResource("Shape_ground")
 
-[node name="VoxelWorldManager" type="Node3D" parent="."]
-position = Vector3(-8, 0, -8)
+[node name="VoxelWorldManager" type="Node3D" parent="." unique_id=147579411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
 script = ExtResource("1_world")
-preset = 2
+preset = 5
 
-[node name="StructuralIntegrityManager" type="Node" parent="VoxelWorldManager"]
+[node name="WeaponRack" type="Node3D" parent="VoxelWorldManager"]
+script = ExtResource("9_rack")
+
+[node name="HomeCrystal" type="Node3D" parent="VoxelWorldManager"]
+script = ExtResource("7_crystal")
+
+[node name="EnemySpawner" type="Node" parent="VoxelWorldManager"]
+script = ExtResource("8_spawner")
+
+[node name="Enemies" type="Node3D" parent="VoxelWorldManager"]
+
+[node name="TaskManager" type="Node" parent="VoxelWorldManager" unique_id=411908463]
+script = ExtResource("5_tasks")
+
+[node name="WarehouseMarker" type="MeshInstance3D" parent="VoxelWorldManager" unique_id=945883071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.015, 2.5)
+mesh = SubResource("Mesh_warehouse")
+script = ExtResource("6_warehouse")
+
+[node name="Blueprints" type="MultiMeshInstance3D" parent="VoxelWorldManager" unique_id=1941452685]
+
+[node name="StructuralIntegrityManager" type="Node" parent="VoxelWorldManager" unique_id=473292574]
 script = ExtResource("2_integrity")
 
-[node name="VoxelPathfinder" type="Node" parent="VoxelWorldManager"]
+[node name="VoxelPathfinder" type="Node" parent="VoxelWorldManager" unique_id=1727341063]
 script = ExtResource("3_pathfinder")
 
-[node name="WorkerAI" type="CharacterBody3D" parent="VoxelWorldManager"]
+[node name="WorkerAI" type="CharacterBody3D" parent="VoxelWorldManager" unique_id=307144261]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("4_worker")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="VoxelWorldManager/WorkerAI"]
-position = Vector3(0, 0.85, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VoxelWorldManager/WorkerAI" unique_id=2043344509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 mesh = SubResource("Mesh_worker")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="VoxelWorldManager/WorkerAI"]
-position = Vector3(0, 0.85, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VoxelWorldManager/WorkerAI" unique_id=2094432467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("Shape_worker")
 
-[node name="Chunk" type="Node3D" parent="VoxelWorldManager"]
+[node name="Chunk" type="Node3D" parent="VoxelWorldManager" unique_id=1723500375]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="VoxelWorldManager/Chunk"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VoxelWorldManager/Chunk" unique_id=863698835]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="VoxelWorldManager/Chunk"]
+[node name="StaticBody3D" type="StaticBody3D" parent="VoxelWorldManager/Chunk" unique_id=101888407]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="VoxelWorldManager/Chunk/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VoxelWorldManager/Chunk/StaticBody3D" unique_id=682883834]
 
-[node name="PendingMesh" type="MeshInstance3D" parent="VoxelWorldManager"]
+[node name="PendingMesh" type="MeshInstance3D" parent="VoxelWorldManager" unique_id=1154207735]
 
-[node name="Debris" type="Node3D" parent="VoxelWorldManager"]
+[node name="Debris" type="Node3D" parent="VoxelWorldManager" unique_id=2044645028]
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=866874764]
 
-[node name="Panel" type="PanelContainer" parent="HUD"]
+[node name="Panel" type="PanelContainer" parent="HUD" unique_id=1549144331]
 offset_left = 24.0
 offset_top = 24.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_panel")
 
-[node name="Text" type="VBoxContainer" parent="HUD/Panel"]
+[node name="Text" type="VBoxContainer" parent="HUD/Panel" unique_id=806102138]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="HUD/Panel/Text"]
+[node name="Title" type="Label" parent="HUD/Panel/Text" unique_id=129246976]
 layout_mode = 2
 text = "BLOCKHOLD  /  VOXEL LAB"
 label_settings = SubResource("Label_title")
 
-[node name="Controls" type="Label" parent="HUD/Panel/Text"]
+[node name="Controls" type="Label" parent="HUD/Panel/Text" unique_id=1516156965]
 layout_mode = 2
-text = "PPM        Wyślij pracownika na blok\nLPM         Usuń wskazany blok\nR             Odbuduj scenę\n1 / 2 / 3   Wieża / chunk / schody\nSPACJA   Usuń podporę wieży"
+text = "LPM           Zleć wykopanie bloku
+PPM           Postaw niebieski projekt
+Shift+LPM  Usuń od razu (test przerwań)
+R                Odbuduj scenę
+1–4            Wieża / chunk / schody / praca
+5               Oblężenie i kryształ
+6 / E          Walka / przezbrój w zbrojowni
+P / K          Pauza spawnera / usuń wrogów"
 label_settings = SubResource("Label_body")
 
-[node name="Caption" type="Label" parent="HUD/Panel/Text"]
-layout_mode = 2
-text = "GREEDY MESH  ·  BFS  ·  JOLT  ·  A*"
+[node name="Caption" type="Label" parent="HUD/Panel/Text" unique_id=1073064526]
 modulate = Color(0.6, 0.73, 0.8, 1)
+layout_mode = 2
+text = "MINE  →  HAUL  →  MAGAZYN  →  BUILD"
 
-[node name="WorkerStatus" type="Label" parent="HUD/Panel/Text"]
+[node name="WorkerStatus" type="Label" parent="HUD/Panel/Text" unique_id=677979519]
 custom_minimum_size = Vector2(335, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.9, 0.65, 1)
 text = "PPM na złoty blok wyznacza cel."
 autowrap_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.9, 0.65, 1)
+
+[node name="TaskCounts" type="Label" parent="HUD/Panel/Text" unique_id=1784973732]
+custom_minimum_size = Vector2(335, 0)
+layout_mode = 2
+text = "Oczekujące: 0 | Magazyn: 0"
+autowrap_mode = 2
+
+[node name="ThreatStatus" type="Label" parent="HUD/Panel/Text"]
+custom_minimum_size = Vector2(335, 0)
+layout_mode = 2
+autowrap_mode = 2
+theme_override_colors/font_color = Color(1, 0.58, 0.4, 1)
+text = "Kryształ: 100/100 | Wrogowie: 0"
+
+[node name="CombatStatus" type="Label" parent="HUD/Panel/Text"]
+custom_minimum_size = Vector2(335, 0)
+layout_mode = 2
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.7, 1, 1)
+text = "Cywil: 100/100 HP"

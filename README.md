@@ -1,14 +1,19 @@
-# Blockhold: PoC wokseli, destrukcji i nawigacji pracownika
+# Blockhold: PoC budowania, obrony i klas jednostek
 
 Gotowy projekt dla Godot 4.4+ z wbudowanym Jolt. Zweryfikowano w lokalnym Godot 4.7.2. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
+
+Najnowszy etap to **Filar 5: zbrojownia, rycerz i walka wręcz**. F5 uruchamia tryb **6** z zamkniętym murem i zbrojownią. **PPM na stojak lub E** wysyła jedynego pracownika po wyposażenie. Pełne źródła, reguły pojedynku i instrukcja: [COMBAT_SYSTEM.md](COMBAT_SYSTEM.md). **5** wybiera wcześniejszy demonstrator [oblężenia i paniki](THREAT_SYSTEM.md). P zatrzymuje kolejne spawny, K usuwa aktualnych wrogów bez łupu, R resetuje próbę.
+
+Aktualna walidacja: **812 sprawdzeń PASS** w Godot 4.7.2 z Jolt (701 wcześniejszych + 111 walki i klas).
 
 ## Uruchomienie
 
 1. Otwórz `project.godot` w Godot.
 2. Sprawdź **Project Settings > Physics > 3D > Physics Engine = Jolt Physics**. Projekt już zawiera to ustawienie. Po zmianie silnika zapisz i zrestartuj edytor.
 3. Otwórz `scenes/main.tscn` i naciśnij **F6**, albo **F5**, ponieważ scena jest już ustawiona jako główna.
-4. Domyślnie uruchamiają się **schody z pracownikiem**. **PPM** na górną powierzchnię złotego bloku na końcu podestu wysyła kapsułkę do celu. **LPM** na pomarańczowy stopień przed nią przerywa trasę i natychmiast anuluje ruch. **R** resetuje układ.
-5. **1** wybiera wieżę, **2** pełny chunk 16×16×16, **3** schody. **Spacja** usuwa podstawę wieży. W drzewie **Remote → VoxelWorldManager/Debris** można obserwować powstawanie 34 ciał (24+10) i ich uśpienie. Generowanie lootów nie należy do tego PoC.
+4. Naciśnij **4**, aby wybrać **autonomiczną pracę, magazyn i budowanie** bez przeciwników. Kliknij **LPM** trzy klocki rudy na podeście. Pracownik sam je wykopie i zaniesie fizyczne surowce na zielone pole. **PPM** na powierzchni bloku stawia niebieski projekt w sąsiedniej komórce wskazanej przez trafioną ścianę. PPM na górze ducha planuje kolejne piętro. HUD pokazuje zadania i rzeczywisty zapas magazynu; „wolne” oznacza uśpione surowce bez rezerwacji.
+5. **Shift+LPM** natychmiast niszczy wskazany blok (narzędzie testowania przerwań). **R** resetuje mapę, zadania i ładunek. **1** wybiera wieżę, **2** pełny chunk, **3** wcześniejsze schody z ręcznym PPM, **4** autonomię. W trybach 1–3 LPM zachowuje bezpośrednie niszczenie.
+6. W trybie wieży **Spacja** usuwa podstawę: teraz powstaje także surowiec z wykopanej podstawy, więc łącznie jest **35 ciał** (1 surowiec + 34 odłączone bloki). Gruz ze wszystkich rodzajów zniszczenia zachowuje ID materiału i może zgłosić HAUL.
 
 ## Architektura
 
@@ -21,11 +26,21 @@ Main (Node3D)
 │   ├── MeshInstance3D
 │   └── CollisionShape3D (BoxShape3D)
 ├── VoxelWorldManager (Node3D, voxel_world_manager.gd)
+│   ├── HomeCrystal (Node3D, home_crystal.gd)
+│   ├── EnemySpawner (Node, enemy_spawner.gd)
+│   ├── Enemies (Node3D; instancje scenes/enemy.tscn)
+│   ├── WeaponRack (Node3D, weapon_rack.gd; modele i PickArea powstają w kodzie)
+│   ├── TaskManager (Node, task_manager.gd; wspólny dla wszystkich pracowników)
+│   ├── WarehouseMarker (MeshInstance3D, warehouse_inventory.gd; fizyczny zapas)
+│   ├── Blueprints (MultiMeshInstance3D; przezroczyste, bez kolizji)
 │   ├── StructuralIntegrityManager (Node, structural_integrity_manager.gd)
 │   ├── VoxelPathfinder (Node, voxel_pathfinder.gd)
 │   ├── WorkerAI (CharacterBody3D, worker_ai.gd; origin = stopy)
 │   │   ├── MeshInstance3D (CapsuleMesh)
-│   │   └── CollisionShape3D (CapsuleShape3D)
+│   │   ├── CollisionShape3D (CapsuleShape3D)
+│   │   ├── CarriedResource (MeshInstance3D, tworzony w configure_tasks)
+│   │   ├── Sword (MeshInstance3D, tworzony przy przezbrojeniu)
+│   │   └── Shield (MeshInstance3D, tworzony przy przezbrojeniu)
 │   ├── Chunk (Node3D)
 │   │   ├── MeshInstance3D (ArrayMesh)
 │   │   └── StaticBody3D (warstwa 2)
@@ -46,7 +61,7 @@ Statyczny voxel nie ma własnego węzła. Jest bajtem w `PackedByteArray` (4096 
 
 **Transakcja zawalenia:** wejście gracza trafia do kolejki, realizowanej w `_physics_process`. Najpierw usuwamy bloki w danych, uruchamiamy jeden BFS, przenosimy odłączone voxele do bufora oczekującego i jednokrotnie zastępujemy statyczny mesh oraz jego kolider. Potem tworzymy fizyczne klocki, maksymalnie 24 co 0,05 s, od dołu. Kolejne kliknięcie podczas zawalenia jest poprawnie obsługiwane. `PendingMesh` utrzymuje widoczność jeszcze nieaktywowanych bloków; nie ma kolizji ani roli podpory. To świadome uproszczenie kaskady w PoC.
 
-**Fizyka:** dokładny środek i orientacja voxela są przeliczane przez `global_transform`; `top_level=true` uniezależnia gruz od późniejszych transformacji rodzica. Fizyczne klocki są sześcianami 1 m i mają masę 2 kg. Jolt może je automatycznie uśpić; dodatkowo kod ustawia `state.sleeping=true` po 0,5 s kontaktu i małej prędkości liniowej oraz kątowej. Nie ustawiamy `freeze`: gruz może zostać obudzony przez inne ciało. Gruz pod globalnym y=-30 jest usuwany (Kill-Z). `IsKinematic` z GDD to termin z innego silnika, a nie właściwość Godota.
+**Fizyka:** dokładny środek i orientacja voxela są przeliczane przez `global_transform`; `top_level=true` uniezależnia gruz od późniejszych transformacji rodzica. Gruz zawalonej konstrukcji ma rozmiar 1 m; surowiec z kopania, z upuszczenia i po dostawie ma rozmiar 0,4 m. Jeden blok reprezentuje jedną jednostkę materiału, niezależnie od wielkości modelu. Masa wynosi 2 kg. Jolt może automatycznie uśpić ciało; dodatkowo kod ustawia `state.sleeping=true` po 0,5 s kontaktu i małej prędkości liniowej oraz kątowej. Dopóki ciało leży w świecie, może zostać obudzone. Dopiero atomowe podniesienie wyłącza jego kolizje i usuwa węzeł. Gruz pod globalnym y=-30 jest usuwany (Kill-Z).
 
 ## Połączenie ręczne w edytorze
 
@@ -59,6 +74,8 @@ Scena w repozytorium jest kompletna. Przy odtwarzaniu jej w innym projekcie zach
 - Dodaj aktywną kamerę, światło i środowisko. Input Map nie wymaga konfiguracji: demonstrator obsługuje zdarzenia klawiatury i myszy bezpośrednio.
 
 ## Nawigacja i WorkerAI (Filar 2)
+
+Opis ręcznego demonstratora poniżej dotyczy trybu **3**. Tryb **4**, wybierany klawiszem 4, używa tego samego ruchu do wykonywania zadań.
 
 `VoxelPathfinder` przechowuje `AStar3D` i własny snapshot danych. Punkt grafu oznacza **solidny blok pod stopami**, a nie powietrze zajmowane przez kapsułkę. Jest chodzalny, gdy dwie komórki nad nim są puste. Pozycja stóp to `(x+0.5,y+1,z+0.5)`. ID punktu jest identyczne z indeksem voxela i pozostaje stabilne po zmianach. W tym jednym chunku przestrzeń poza granicą jest powietrzem dla kontroli prześwitu; podparcie musi być wewnątrz siatki.
 
@@ -76,11 +93,77 @@ Przy ręcznym montażu:
 4. Po usunięciu bloków i BFS wywołaj `pathfinder.update_cells(voxels, changed_cells)`. Lista musi uwzględniać też wszystkie oderwane bloki, przed uruchomieniem ich fal fizyki.
 5. PPM trafiający w statyczny blok przekazuje jego koordynaty do `worker.move_to(cell)`. LPM nadal wykopuje. Gotowy `VoxelWorldManager` zawiera te zmiany oraz obsługę resetu i wyboru demonstratora.
 
-Test ręczny: **F5 → PPM na złoty blok → LPM na pomarańczowy stopień, zanim pracownik do niego dojdzie**. W HUD pojawi się „Droga przerwana — ruch anulowany”. Po R ponów marsz bez niszczenia, a następnie kliknij PPM na początkowy blok: kapsułka zejdzie po schodach. Zmiana celu w połowie kroku zachowuje bieżący odcinek i przelicza dalszy od następnego środka; nie teleportuje. Nowy niedostępny cel nie zastępuje poprzedniego polecenia.
+Test ręczny nawigacji: **F5 → 3 → PPM na złoty blok → LPM na pomarańczowy stopień, zanim pracownik do niego dojdzie**. W HUD pojawi się „Droga przerwana — ruch anulowany”. Po R ponów marsz bez niszczenia, a następnie kliknij PPM na początkowy blok: kapsułka zejdzie po schodach. Zmiana celu w połowie kroku zachowuje bieżący odcinek i przelicza dalszy od następnego środka; nie teleportuje. Nowy niedostępny cel nie zastępuje poprzedniego polecenia.
 
 To świadomie **kinematyczny demonstrator nawigacji**: pozycja przesuwa się z prędkością stałą `move_toward`, bez `move_and_slide`, grawitacji i kolizji z dynamicznym gruzem. Węzeł CharacterBody3D jest gotowy do późniejszego kontrolera fizycznego; warstwy/maski na razie wynoszą 0. Jeśli podłoże zniknie dokładnie pod pracownikiem, zatrzyma się w bieżącej pozycji. Jeśli zniknie aktywna krawędź w połowie kroku, nie będzie sam teleportował się na inny fragment grafu; demonstrator można odtworzyć klawiszem R. Siatka, jej prześwity i kontrola trasy są źródłem prawdy dla tego etapu.
 
 Aktualizacja grafu i zapytania A* działają synchronicznie na głównym wątku: dla jednego chunka i pojedynczego pracownika lokalna zmiana nie uzasadnia współdzielenia mutowalnego AStar3D z wątkiem roboczym. Wielochunkowy świat i wielu agentów wymagają osobnych snapshotów/wersji grafu i planowania budżetu zapytań.
+
+## Zadania MINE/HAUL/BUILD i fizyczna logistyka
+
+Pełne źródła: `scripts/task_manager.gd`, `scripts/worker_ai.gd`, `scripts/debris_block.gd`, `scripts/voxel_world_manager.gd`, `scripts/warehouse_inventory.gd`. Istniejący `VoxelPathfinder` pozostaje bez zmian.
+
+`TaskManager` jest jednym wspólnym węzłem świata. Nie dodawaj osobnego menedżera dla każdego pracownika. Zadanie przechowuje `id`, `type`, `target_cell`, `state` i `owner_id`; HAUL dodatkowo `resource: WeakRef` oraz `resource_id`, a BUILD flagę `resource_withdrawn`. Stany kolejki to PENDING i RESERVED. Zakończone/anulowane zadania są usuwane. Powtórne kliknięcie tej samej komórki i powtórna rejestracja tego samego ciała nie duplikują pracy.
+
+`get_next_task(worker_pos, worker_id, excluded_ids)` wybiera najbliższe przestrzennie PENDING, rozstrzygając remis przez ID, i rezerwuje je przed zwróceniem. Wszystko działa na głównym wątku, bez `await` wewnątrz rezerwacji. Kontrola właściciela uniemożliwia drugiemu pracownikowi zwolnienie lub ukończenie cudzej rezerwacji. To serializowany model PoC, nie kolejka udostępniona dowolnym wątkom. Sam przegląd odległości zadań jest liniowy. W tym PoC zapytania BUILD dodatkowo odczytują fizyczny zapas; dla dużych kolejek warto współdzielić snapshot magazynu pomiędzy zapytaniami.
+
+FSM pracownika:
+
+| Stan | Zachowanie |
+|---|---|
+| IDLE | Co 0,5 s odpytuje wspólną kolejkę. |
+| MOVING_TO_TASK | Idzie do miejsca kopania, podniesienia gruzu albo obok blueprintu z materiałem. |
+| FETCHING_RESOURCE | Idzie do magazynu po konkretny surowiec zarezerwowany dla BUILD. |
+| FLEEING | Zwalnia zadanie, upuszcza materiał i ucieka do kryształu; czeka na zniknięcie wykrytych zagrożeń. |
+| WORKING | Przez 1 s sprawdza dostęp do celu; następnie kopie albo zamienia blueprint w solidny blok. |
+| HAULING | Niesie jeden materiał do `(2,0,2)`; mały model jest widoczny przy kapsułce. Po dotarciu tworzy fizyczny surowiec w strefie. |
+
+Pracownik nie próbuje stanąć wewnątrz solidnego celu ani kopać spod własnych stóp. Wybiera chodzalną podporę w sąsiedniej kolumnie, sprawdza zasięg ręki do 2 m i krótką linię dostępu w danych wokselowych. Dla HAUL sprawdza także drogę z miejsca podniesienia do magazynu. Nieosiągalne zlecenia wracają do PENDING. Pracownik pomija je do zakończenia rundy kolejki, po czym ponawia próby z odstępem 2 s; zmiana grafu pozwala sprawdzić je ponownie. Budżet wynosi 8 kandydatów na odpytanie. Dzięki pełnym rundom nawet wiele bliskich, nieosiągalnych zadań nie blokuje dalszej dostępnej pracy.
+
+Usunięcie voxela tworzy dokładnie jeden surowiec dopiero po zastąpieniu statycznego kolidera. Zawalenie zachowuje dotychczasowe fale 24+10, lecz każdy obiekt otrzymuje też konfigurację logistyczną. Uśpiony `DebrisBlock` zgłasza HAUL z głównego `_physics_process`, maksymalnie co 0,25 s. Obudzonego ciała nie można podnieść. `take()` natychmiast ustawia `picked_up`, wyłącza fizyczne ciało, usuwa jego zadanie i zwraca ID materiału; odroczone `queue_free()` nie daje możliwości drugiego podniesienia tego samego obiektu.
+
+Zakończenie MINE nie przydziela od razu HAUL temu samemu pracownikowi: po uśpieniu nowy surowiec trafia do globalnej kolejki i może zostać zabrany przez dowolnego wolnego pracownika. Przy wielu zleceniach system może najpierw wykopać pobliskie kolejne bloki, zgodnie z wyborem najbliższego zadania.
+
+W magazynie `deposit_resource()` tworzy fizyczną stertę z `stored=true`. Te obiekty nie zgłaszają ponownie HAUL. `WarehouseInventory` liczy istniejące ciała w strefie 2×2 m nad punktem `(2,0,2)`, do wysokości 16 m; dostępny surowiec musi dodatkowo spać i nie mieć rezerwacji. Fizyczne wypchnięcie poza strefę lub spadnięcie poniżej jej podłogi cofa `stored`, przywracając możliwość HAUL po osiadaniu. Nowe miejsca odkładania omijają solidne voxele, oczekujące bloki zawalenia oraz cały gruz. Pobranie zwalnia miejsce. Brak miejsca zwraca `null` z `deposit_resource()`; pracownik upuszcza swój zachowany materiał zamiast tworzyć go wewnątrz przeszkody.
+
+Przerwanie ruchu wywołuje `abort_task`: trasa jest czyszczona i prędkość zerowana, nieukończone MINE, BUILD lub dojście do HAUL wraca do PENDING, a niesiony materiał tworzy dokładnie jeden nowy fizyczny drop pod pracownikiem. Rezerwacja magazynu zostaje zwolniona. Drop ma `stored=false` i zgłosi nowe HAUL po wylądowaniu. Pracownik wraca do IDLE. Jeśli sam blueprint utracił podporę, jego zadanie jest usuwane. Jeśli zniknęło również podparcie aktualnego kroku, nadal obowiązuje ograniczenie poprzedniego PoC: brak teleportacji i brak fizyki upadku kapsułki. Reset R odtwarza demonstrator.
+
+Ręczne podłączenie do innej sceny:
+
+1. Dodaj `TaskManager` jako dziecko świata i podepnij skrypt. Wywołaj `tasks.configure(world)` przed generowaniem zasobów.
+2. Po `worker.configure(pathfinder, world)` wywołaj `worker.configure_tasks(tasks, Vector3i(2,0,2))`, ustaw `autonomy_enabled=true` i wykonaj `reset_to` na chodzalnym bloku. Configure tworzy ukryty model ładunku, jeżeli go brakuje.
+3. Zapewnij chodzalny, połączony magazyn. W gotowym demo jest platforma y=0, magazyn `(2,0,2)`, spawn `(3,0,2)` i ruda `(9..11,1,5)`.
+4. LPM przekazuje komórkę do `tasks.add_mine_task(cell)`. Sama rejestracja zadania nie zmienia siatki ani grafu.
+5. Świat po usunięciu wszystkich komórek (w tym BFS) aktualizuje graf i wywołuje `tasks.invalidate_mine_cells(changed_cells)`. Zapisuje materiał przed wyzerowaniem komórki i tworzy surowiec po usunięciu starej kolizji.
+6. Każdy nowy DebrisBlock otrzymuje `configure_resource(tasks, world, material_id, stored)` po zwykłym `configure(mesh, shape)`.
+
+W gotowym `main.tscn` wszystko jest już podłączone. Można obserwować `WorkerAI.state`, `current_task`, `carried_material` i `TaskManager.tasks` w drzewie Remote. Do próby przerwania podczas transportu usuń Shift+LPM magazyn lub fragment trasy: ładunek pojawi się przy pracowniku i odzyska fizykę.
+
+## Blueprinty i budowanie bottom-up
+
+`VoxelWorldManager` posiada osobną tablicę `blueprints_voxels`. `place_blueprint(cell)` odrzuca zajęte komórki, granice chunku i miejsca zajęte przez oczekującą falę gruzu. Projekt musi leżeć na y=0 albo mieć **bezpośrednio pod sobą** solidny blok lub inny projekt. Kontakt boczny nie wystarcza. Dzięki temu można zaplanować kilka pięter od razu.
+
+Niebieskie półprzezroczyste sześciany są instancjami jednego `MultiMesh`, bez koliderów. Nie należą do danych przekazywanych do A*, więc nie tworzą podparcia ani sufitu dla pracownika. Trafianie PPM używa grid-DDA, które rozpoznaje również duchy. Kolejne kliknięcie górnej ściany projektu planuje następny poziom.
+
+`is_build_ready(cell)` wymaga już **solidnego** podparcia albo fundamentu y=0. `TaskManager` przydziela BUILD dopiero, gdy ten warunek jest spełniony i magazyn ma wolny uśpiony zasób. Jednocześnie rezerwuje zadanie i konkretny obiekt przez `WeakRef`. Dwie rezerwacje nie mogą wydać tej samej sztuki. Obudzenie, usunięcie lub wypadnięcie zarezerwowanego obiektu ze strefy unieważnia rezerwację przed odbiorem.
+
+Pracownik sprawdza drogę do magazynu i drogę **od magazynu do stanowiska budowy**. Po dotarciu `take_build_resource(task_id, owner_id)` konsumuje dokładnie jeden fizyczny obiekt, a model ładunku otrzymuje jego materiał. Stanowisko leży w sąsiedniej kolumnie XZ, najwyżej jeden poziom niżej niż budowany voxel. Obowiązuje również zasięg i brak przeszkody między ręką a celem. Niedostępna budowa zwalnia rezerwację i czeka na ponowną próbę.
+
+Po sekundzie pracy `commit_build(cell, carried_material)` sprawdza ponownie podporę oraz zajęcie miejsca przez kapsułki pracowników, usuwa ducha, zapisuje ID materiału do `voxels`, odtwarza greedy mesh/kolider i lokalnie aktualizuje A*. Jeden materiał staje się jednym voxelowym blokiem. Jest to niskopoziomowe API finalizacji: wywołujący musi już posiadać pobrany materiał. Pracownik chroni tę transakcję flagą `_committing_build`, ponieważ synchroniczny `graph_changed` i zniknięcie projektu nie mogą potraktować jego własnego sukcesu jako przerwania i dodatkowo upuścić materiału. Inni pracownicy nadal otrzymują aktualizację grafu.
+
+Po destrukcji najpierw działa BFS rzeczywistych bloków. Następnie `StructuralIntegrityManager.find_unsupported_blueprints()` skanuje projekty od dołu, usuwając całe kolumny pozbawione pionowego podparcia. Ghost nie podtrzymuje rzeczywistych brył. Usunięcie projektu anuluje jego BUILD; jeśli pracownik niósł już materiał, od razu go upuszcza. Samo zniszczenie trasy pozostawia projekt i zwraca BUILD do kolejki.
+
+### Montaż w edytorze i test schodów
+
+Gotowa scena jest skonfigurowana. Przy przenoszeniu do wcześniejszej wersji dodaj `Blueprints` typu `MultiMeshInstance3D` jako dziecko świata, a do istniejącego `WarehouseMarker` podepnij `warehouse_inventory.gd`. Ustawienia mesha duchów tworzy `_configure_blueprint_mesh()`. W `_ready()` świata wywoływane jest `warehouse.configure(self, debris_root, WAREHOUSE)` przed konfiguracją zadań. Użyj zaktualizowanych skryptów świata, zadań, pracownika, gruzu i integralności; `VoxelPathfinder` pozostaje ten sam. Nie dodawaj drugiego TaskManagera ani koliderów do duchów.
+
+1. Uruchom **F5** i naciśnij **4**. **PPM** na górze dwóch sąsiednich kafelków platformy tworzy dwa dolne projekty. PPM na górze drugiego ducha tworzy trzeciego, piętro wyżej. Zweryfikowany układ to `(6,1,7)`, `(7,1,7)`, `(7,2,7)`; HUD po kliknięciu pokazuje współrzędne dodanego projektu.
+2. **LPM** oznacz trzy pomarańczowe klocki `(9..11,1,5)`. Poczekaj na kopanie, osiadanie gruzu i dostawy. Można planować przed zgromadzeniem zapasu; pracownik poczeka na materiał.
+3. Pracownik pobierze zasoby z magazynu, zbuduje dolne stopnie, wejdzie na nową powierzchnię i ukończy górny blok. Trzy wykopane voxele dają trzy zbudowane voxele; po zakończeniu kolejka, magazyn i ładunek są puste.
+4. Aby sprawdzić przerwanie, usuń **Shift+LPM** blok na pozostałej trasie, kiedy pracownik niesie materiał. Zatrzyma się i upuści zasób. Aby sprawdzić podporę, usuń solidny kafelek bezpośrednio pod kolumną niebieskich projektów; cała osierocona kolumna zniknie wraz ze zleceniami.
+5. **R** czyści projekty, zadania, rezerwacje i ładunek oraz odtwarza demonstrator.
+
+Widoki zweryfikowanej sceny: `output/building-blueprints.png`, `output/building-carry.png`, `output/building-finished.png`.
 
 ## Testy i zakres
 
@@ -88,7 +171,11 @@ Automatyczne testy można uruchomić przez `godot --headless --path . --script r
 
 Testy nawigacji: `godot --headless --path . --script res://tests/navigation_poc_test.gd --log-file .godot/navigation-tests.log`. **247 sprawdzeń przeszło w Godot 4.7.2**: reguły ruchu, krawędź pod sufitem, odsłonięte niższe podparcie, 36 losowych paczek zmian porównanych z pełną przebudową, chodzenie w obu kierunkach, zmiana celu bez teleportacji, przerwania i integracja z zawaleniem. Poprzednie 175 sprawdzeń meshingu/BFS/Jolt nadal przechodzi. Dodatkowo zweryfikowano pełny przepływ zdarzeń myszy w wyrenderowanej scenie: PPM → raycast → ruch → LPM → lokalna aktualizacja → anulowanie. Zrzuty `output/navigation-start.png`, `navigation-walking.png` i `navigation-interrupted.png` pokazują przebieg.
 
-Ten etap obejmuje **jeden chunk**, demonstrator destrukcji, sześcienny gruz, dynamiczny A* i nawigację jednego pracownika. RLE/delta-save, streaming, blueprinty, kolejka zadań/rezerwacje, wydobywanie przez AI, obrażenia oraz nieregularne modele gruzu pozostają na kolejne iteracje. Fale ograniczają koszt jednorazowego tworzenia ciał, ale nie ustanawiają limitu wszystkich aktywnych ciał. Zawalenie wszystkich 4096 bloków nadal wymaga budżetu fizyki, poolingu lub łączenia gruzu na etapie produkcyjnym.
+Testy logistyki: `godot --headless --path . --script res://tests/logistics_poc_test.gd --log-file .godot/logistics-test.log`. **68 sprawdzeń przeszło**: deduplikacja i właściciele rezerwacji, wydobycie przez sekundę, pełny cykl z rzeczywistym uśpieniem Jolt, zachowanie ilości materiału, brak pętli w magazynie, upuszczanie i ponowne zgłoszenie, reset podczas niesienia, kliknięcia LPM/Shift+LPM oraz 36 nieosiągalnych celów przed dostępnym zadaniem. Razem z poprzednimi zestawami daje to **490 sprawdzeń**. Zweryfikowano też pełną dostawę po LPM w wyrenderowanej scenie; obrazy `output/logistics-start.png`, `logistics-carry.png`, `logistics-stored.png` pokazują wynik.
+
+Testy budowania: `godot --headless --path . --script res://tests/building_poc_test.gd --log-file .godot/building-test.log`. **99 sprawdzeń przeszło**, w tym planowanie warstw, rezerwacje konkretnych ciał, odbiór materiału tylko raz, pełny MINE→HAUL→BUILD z rzeczywistym Jolt, budowa schodów, sekundowy czas pracy, przerwanie przed i po odbiorze, usunięcie podpory, lokalny update A*, reset, PPM na solid/ghost oraz trafienie z ujemnej strony chunku. Sprawdzono też omijanie statycznych i dynamicznych przeszkód przy odkładaniu i zachowanie materiału przy pełnym magazynie. Razem z poprzednimi zestawami: **589 sprawdzeń**. Dodatkowy test wyrenderowanej sceny wysłał rzeczywiste zdarzenia myszy: trzy PPM i trzy LPM zakończyły się trzema zbudowanymi blokami schodów, bez dodatkowych surowców.
+
+Ten etap obejmuje **jeden chunk**, destrukcję, fizyczne surowce, dynamiczny A*, blueprinty, wspólną kolejkę MINE/HAUL/BUILD, jednego autonomicznego pracownika oraz opisany w THREAT_SYSTEM.md kryształ i system oblężenia. RLE/delta-save, streaming, priorytety i przestrzenny indeks zadań, fizyka kapsułki, omijanie gruzu, produkcja, broń i obrażenia od spadającego gruzu pozostają na kolejne iteracje. Kapsułka nadal porusza się kinematycznie po grafie i nie spada po usunięciu podłoża. Magazyn jest stałą strefą, a sięganie do jego sterty jest uproszczone do wizyty w punkcie `(2,0,2)`. Fale ograniczają koszt jednorazowego tworzenia ciał, ale nie ustanawiają limitu wszystkich aktywnych ciał. Zawalenie wszystkich 4096 bloków nadal wymaga budżetu fizyki, poolingu lub łączenia gruzu na etapie produkcyjnym.
 
 Dalsza architektura: `WorldManager` zarządza słownikiem chunków, a obecny bufor/mesher przenosimy do `VoxelChunk`. Próbkowanie ścian musi odczytywać sąsiadujące chunki; po edycji na granicy oznaczamy oba jako brudne. Spójność musi przechodzić przez granice chunków. `y=0` lokalnego chunka **nie jest** uniwersalnym fundamentem: dla latających wysp należy zdefiniować jawne kotwice lub stabilny rdzeń wyspy. Tylko tablice robocze i wyniki meshingu/BFS mogą trafić na wątki robocze; zmiany sceny i fizyki wracają na wątek główny z kontrolą wersji danych.
 

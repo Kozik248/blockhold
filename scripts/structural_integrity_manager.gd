@@ -1,5 +1,7 @@
 class_name StructuralIntegrityManager
 extends Node
+
+
 ## Spójność siatki: O(V + E), sześciu sąsiadów, bez rekurencji.
 ## W PoC każdy zajęty voxel y=0 dotyka niezniszczalnego podłoża.
 
@@ -53,3 +55,23 @@ func find_detached(voxels: PackedByteArray) -> Array[Vector3i]:
 				if voxels[i] != 0 and visited[i] == 0:
 					detached.append(p)
 	return detached
+
+
+func find_unsupported_blueprints(voxels: PackedByteArray, blueprints: PackedByteArray) -> Array[Vector3i]:
+	# Wywoływane PO BFS rzeczywistych bloków. Ghost nigdy nie wspiera bryły.
+	# Reguła projektów jest pionowa, więc porządek y rosnąco usuwa całą
+	# osieroconą kolumnę w jednym przebiegu, bez powtarzania BFS.
+	var removed: Array[Vector3i] = []
+	var invalid: Dictionary = {}
+	for y in range(SIZE):
+		for z in range(SIZE):
+			for x in range(SIZE):
+				var cell := Vector3i(x, y, z)
+				if blueprints[index_of(cell)] == 0 or y == 0:
+					continue
+				var below := cell + Vector3i.DOWN
+				if voxels[index_of(below)] == 0 \
+						and (blueprints[index_of(below)] == 0 or invalid.has(below)):
+					removed.append(cell)
+					invalid[cell] = true
+	return removed

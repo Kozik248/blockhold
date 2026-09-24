@@ -1,0 +1,294 @@
+class_name EnemyAI
+extends CharacterBody3D
+## Ruch po podporach jak u pracownika. Kosztowna krawędź oblężenia jest
+## tylko planem: przed ruchem wróg musi fizycznie usunąć wszystkie przeszkody.
+
+signal died
+signal state_changed(new_state: int)
+
+enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT }
+@export_range(0.1, 10.0) var move_speed := 1.2
+@export_range(0.01, 30.0) var wall_attack_seconds := 2.0
+@export_range(0.01, 30.0) var crystal_attack_seconds := 1.0
+@export_range(1, 1000) var crystal_damage := 10
+@export_range(1, 1000) var max_health := 80
+@export_range(0.01, 30.0) var melee_attack_seconds := 1.5
+@export_range(1, 1000) var melee_damage := 20
+
+var health := 80
+var state: State = State.MOVING_TO_CRYSTAL
+var current_cell := Vector3i.ZERO
+var is_moving := false
+var _world: Node3D
+var _pathfinder: VoxelPathfinder
+var _crystal: Node3D
+var _path: Array[Vector3i] = []
+var _path_index := 1
+var _graph_dirty := true
+var _retry_time := 0.0
+var _at_anchor := true
+var _segment_to := Vector3i.ZERO
+var _waypoints: Array[Vector3] = []
+var _waypoint_index := 0
+var _attack_time := 0.0
+var _wall_cell := Vector3i(-1, -1, -1)
+var _awaiting_removal := false
+var _configured := false
+var _dead := false
+var _combat_target: Node3D
+
+
+func configure(pathfinder: VoxelPathfinder, world: Node3D, crystal: Node3D, start_cell: Vector3i) -> bool:
+	if not pathfinder.is_walkable(start_cell) or not is_instance_valid(crystal) or not crystal.is_alive():
+		return false
+	if is_instance_valid(_pathfinder) and _pathfinder.graph_changed.is_connected(_on_graph_changed):
+		_pathfinder.graph_changed.disconnect(_on_graph_changed)
+	_pathfinder = pathfinder
+	_world = world
+	_crystal = crystal
+	_pathfinder.graph_changed.connect(_on_graph_changed)
+	current_cell = start_cell
+	_segment_to = start_cell
+	global_position = _world.to_global(_pathfinder.surface_position(start_cell))
+	_at_anchor = true
+	_graph_dirty = true
+	_configured = true
+	_dead = false
+	_combat_target = null
+	state = State.MOVING_TO_CRYSTAL
+	_attack_time = 0.0
+	health = max_health
+	collision_layer = 0
+	collision_mask = 0
+	process_physics_priority = 5
+	add_to_group("voxel_enemies")
+	return true
+
+
+func is_alive() -> bool:
+	return _configured and not _dead and health > 0 and is_inside_tree() and not is_queued_for_deletion()
+
+
+func take_damage(amount: int, attacker: Node3D = null) -> void:
+	if amount <= 0 or not is_alive():
+		return
+	health = maxi(0, health - amount)
+	if health == 0:
+		_die(true)
+	elif _is_knight(attacker) and CombatRules.can_melee(self, attacker):
+		# Trafienie natychmiast przerywa także rozpoczęte bicie muru/kryształu.
+		_engage(attacker)
+
+
+func despawn() -> void:
+	# Reset i klawisz czyszczenia sceny nie są zwycięstwem: nie generują łupu.
+	_die(false)
+
+
+func _die(drop_loot: bool) -> void:
+	if _dead:
+		return
+	_dead = true
+	health = 0
+	is_moving = false
+	velocity = Vector3.ZERO
+	_combat_target = null
+	hide()
+	# Flaga śmierci jest ustawiona PRZED sygnałem i spawnem; jeden wróg = jeden łup.
+	if drop_loot and is_inside_tree() and is_instance_valid(_world) \
+			and _world.is_inside_tree() and not _world.is_queued_for_deletion():
+		_world.spawn_debris(2, global_position + Vector3.UP * 0.4)
+	died.emit()
+	queue_free()
+
+
+func _physics_process(delta: float) -> void:
+	if not is_alive() or delta <= 0.0:
+		return
+	velocity = Vector3.ZERO
+	is_moving = false
+	# Koniec rundy zatrzymuje również walkę wręcz, nie tylko marsz do kryształu.
+	if not is_instance_valid(_crystal) or not _crystal.is_alive():
+		return
+	# Walka z sąsiednim rycerzem ma pierwszeństwo przed całą logiką oblężenia.
+	if _tick_combat(delta):
+		return
+	_retry_time = maxf(0.0, _retry_time - delta)
+	if _at_anchor and current_cell == _crystal.cell and _pathfinder.is_walkable(current_cell):
+		_set_state(State.ATTACKING_CRYSTAL)
+		_attack_time += delta
+		if _attack_time >= crystal_attack_seconds:
+			_attack_time = 0.0
+			_crystal.take_damage(crystal_damage)
+		return
+	if _at_anchor and (_graph_dirty or (_path.is_empty() and _retry_time <= 0.0)):
+		_replan()
+	if _at_anchor and (_path.is_empty() or _path_index >= _path.size()):
+		_set_state(State.MOVING_TO_CRYSTAL)
+		return
+	var next_cell := _path[_path_index] if _at_anchor else _segment_to
+	# Brak podporu nie jest ścianą. Nie niszczymy dna ani nie przeskakujemy dziury.
+	if not _pathfinder.can_siege_step(current_cell, next_cell):
+		_set_state(State.MOVING_TO_CRYSTAL)
+		return
+	if not _pathfinder.can_step(current_cell, next_cell):
+		_attack_wall(next_cell, delta)
+		return
+	_set_state(State.MOVING_TO_CRYSTAL)
+	_wall_cell = Vector3i(-1, -1, -1)
+	_awaiting_removal = false
+	if _at_anchor:
+		_begin_segment(next_cell)
+	_advance_segment(delta)
+
+
+func _is_knight(candidate: Node3D) -> bool:
+	return is_instance_valid(candidate) and not candidate.is_queued_for_deletion() \
+		and candidate.has_method("is_alive") and candidate.is_alive() \
+		and candidate.get("role") == 1 and candidate.get("_world") == _world
+
+
+func _engage(knight: Node3D) -> void:
+	if _combat_target != knight:
+		_combat_target = knight
+		_attack_time = 0.0
+	_set_state(State.IN_COMBAT)
+	is_moving = false
+	velocity = Vector3.ZERO
+	_wall_cell = Vector3i(-1, -1, -1)
+	_awaiting_removal = false
+	# Waypointy rozpoczętego kroku zostają: po walce nie ma teleportacji.
+
+
+func _tick_combat(delta: float) -> bool:
+	var target: Node3D = null
+	# Sprawdzenie przed typowanym wywołaniem obejmuje także już zwolniony Node.
+	if is_instance_valid(_combat_target) and _is_knight(_combat_target) \
+			and CombatRules.can_melee(self, _combat_target):
+		target = _combat_target
+	else:
+		var nearest := INF
+		for node in get_tree().get_nodes_in_group("voxel_workers"):
+			var knight := node as Node3D
+			if not _is_knight(knight) or not CombatRules.can_melee(self, knight):
+				continue
+			var distance := global_position.distance_squared_to(knight.global_position)
+			if distance < nearest:
+				nearest = distance
+				target = knight
+	if target == null:
+		_combat_target = null
+		if state == State.IN_COMBAT:
+			_set_state(State.MOVING_TO_CRYSTAL)
+			_graph_dirty = true
+		return false
+	_engage(target)
+	_attack_time += delta
+	if _attack_time >= melee_attack_seconds:
+		# Maksymalnie jeden cios na tick; pauza nie kumuluje serii ciosów.
+		_attack_time = 0.0
+		target.take_damage(melee_damage, self)
+	return true
+
+
+func _replan() -> void:
+	_graph_dirty = false
+	_retry_time = 1.0
+	_path = _pathfinder.find_siege_path(current_cell, _crystal.cell)
+	_path_index = 1
+
+
+func _begin_segment(next_cell: Vector3i) -> void:
+	var a := _pathfinder.surface_position(current_cell)
+	var b := _pathfinder.surface_position(next_cell)
+	_segment_to = next_cell
+	_at_anchor = false
+	_waypoint_index = 0
+	_waypoints.clear()
+	if next_cell.y > current_cell.y:
+		_waypoints.append(_world.to_global(Vector3(a.x, b.y, a.z)))
+	elif next_cell.y < current_cell.y:
+		_waypoints.append(_world.to_global(Vector3(b.x, a.y, b.z)))
+	_waypoints.append(_world.to_global(b))
+
+
+func _advance_segment(delta: float) -> void:
+	var previous := global_position
+	var budget := move_speed * delta
+	is_moving = true
+	# Budżet kończy się na jednym odcinku. Następny krok ponownie sprawdzi mur.
+	while _waypoint_index < _waypoints.size() and budget > 0.0:
+		var destination := _waypoints[_waypoint_index]
+		var distance := global_position.distance_to(destination)
+		if distance > budget:
+			global_position = global_position.move_toward(destination, budget)
+			break
+		global_position = destination
+		budget -= distance
+		_waypoint_index += 1
+		if _waypoint_index == _waypoints.size():
+			current_cell = _segment_to
+			_at_anchor = true
+			_path_index += 1
+			is_moving = false
+	velocity = (global_position - previous) / delta
+
+
+func _attack_wall(next_cell: Vector3i, delta: float) -> void:
+	var chosen := Vector3i(-1, -1, -1)
+	for cell in _pathfinder.siege_blockers(current_cell, next_cell):
+		if _can_hit(cell):
+			chosen = cell
+			break
+	if chosen.x < 0:
+		_set_state(State.MOVING_TO_CRYSTAL)
+		return
+	if chosen != _wall_cell:
+		_wall_cell = chosen
+		_attack_time = 0.0
+		_awaiting_removal = false
+	_set_state(State.ATTACKING_WALL)
+	_attack_time += delta
+	if _awaiting_removal:
+		# Kolejka świata przetwarza usunięcie w następnym ticku; nadal stoimy.
+		# Ponowienie pomaga również, gdy inny system chwilowo odrzuci żądanie.
+		if _attack_time >= 1.0:
+			_world.request_remove_voxel(_wall_cell)
+			_attack_time = 0.0
+	elif _attack_time >= wall_attack_seconds:
+		_world.request_remove_voxel(_wall_cell)
+		_awaiting_removal = true
+		_attack_time = 0.0
+
+
+func _can_hit(cell: Vector3i) -> bool:
+	if _world.get_voxel_material(cell) == 0:
+		return false
+	var hand: Vector3 = _world.to_local(global_position) + Vector3.UP * 0.85
+	var target := Vector3(cell) + Vector3.ONE * 0.5
+	if hand.distance_to(target) > 2.0:
+		return false
+	# Nie atakujemy odległej ściany przez bliższą, ani z drugiego końca trasy.
+	var steps := maxi(1, ceili(hand.distance_to(target) / 0.1))
+	for i in range(1, steps + 1):
+		var sample := Vector3i(hand.lerp(target, float(i) / steps).floor())
+		if sample != cell and _world.get_voxel_material(sample) > 0:
+			return false
+	return true
+
+
+func _on_graph_changed() -> void:
+	_graph_dirty = true
+	# Zostawiamy waypoints i pozycję rozpoczętego odcinka. Odtworzenie podpory
+	# pozwoli ruszyć dalej bez teleportacji; aż do tego czasu wróg stoi.
+	if not _at_anchor and not _pathfinder.can_step(current_cell, _segment_to):
+		is_moving = false
+		velocity = Vector3.ZERO
+
+
+func _set_state(value: State) -> void:
+	if state == value:
+		return
+	state = value
+	_attack_time = 0.0
+	state_changed.emit(state)

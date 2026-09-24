@@ -230,7 +230,7 @@ func _test_integration() -> void:
 		scene.free()
 		return
 	world.enable_controls = false
-	world.preset = 0 # Scena domyślnie pokazuje teraz demo nawigacji.
+	world.preset = 0 # Weryfikacja wieży niezależnie od domyślnego demonstratora.
 	# Manual manager ticks expose the precise transaction boundaries. The actual
 	# Jolt physics world still advances normally once all waves are committed.
 	world.set_physics_process(false)
@@ -245,29 +245,32 @@ func _test_integration() -> void:
 	_check(_occupied_count(world.voxels) == 0, "all disconnected cells leave static ownership together")
 	_check(world.get_node("Chunk/MeshInstance3D").mesh == null, "detached tower has no stale static mesh")
 	_check(world.get_node("Chunk/StaticBody3D/CollisionShape3D").shape == null, "detached tower has no stale static collider")
-	_check(debris.get_child_count() == 24, "first collapse wave spawns exactly 24 bodies")
+	_check(debris.get_child_count() == 25, "first collapse wave spawns 24 bodies plus one mined resource")
 	_check(_occupied_count(world.pending_voxels) == 10, "10 disconnected cells remain pending after first wave")
 	_check(world.get_node("PendingMesh").mesh != null, "pending cells retain visible geometry")
 	world._physics_process(0.05)
-	_check(debris.get_child_count() == 34, "second collapse wave completes all 34 detached blocks")
+	_check(debris.get_child_count() == 35, "second collapse wave completes 34 detached blocks plus one mined resource")
 	_check(_occupied_count(world.pending_voxels) == 0, "pending ownership is empty after final wave")
 	_check(world.get_node("PendingMesh").mesh == null, "pending mesh is cleared after final wave")
 	_check_rubble_transforms(world, debris, "default world")
 	world.request_remove_voxel(Vector3i(8, 0, 8))
 	world._physics_process(0.0)
-	_check(debris.get_child_count() == 34, "repeated removal never duplicates rubble")
+	_check(debris.get_child_count() == 35, "repeated removal never duplicates rubble or mined resource")
 	var initial_mean_y: float = _mean_height(debris)
 	# Ten seconds allow the real solver to settle this small stack; the test
 	# checks sleeping itself, not an implementation-specific timer or velocity.
 	for frame in range(600):
 		await physics_frame
-	_check(debris.get_child_count() == 34, "all rubble survives floor contact")
+	_check(debris.get_child_count() == 35, "all rubble and mined resource survive floor contact")
 	_check(_mean_height(debris) < initial_mean_y - 1.0, "gravity moves detached blocks downward")
 	var all_sleeping: bool = true
 	var above_floor: bool = true
 	for body: RigidBody3D in debris.get_children():
 		all_sleeping = all_sleeping and body.sleeping
-		above_floor = above_floor and body.global_position.y > 0.3
+		# Mined resources are 0.4 m cubes; collapsed blocks remain full-size.
+		var box: BoxShape3D = body.get_node("CollisionShape3D").shape
+		var minimum_center_height := 0.15 if box.size.y < 0.5 else 0.3
+		above_floor = above_floor and body.global_position.y > minimum_center_height
 	_check(all_sleeping, "Jolt settles all rubble into sleeping state")
 	_check(above_floor, "rubble does not pass through the floor")
 	if debris.get_child_count() > 0:
@@ -312,8 +315,8 @@ func _check_rubble_transforms(world: Node3D, debris: Node, label: String) -> voi
 		exact_centers = exact_centers and local_origin.is_equal_approx(Vector3(cell) + Vector3.ONE * 0.5)
 		exact_bases = exact_bases and body.global_basis.is_equal_approx(world.global_basis)
 		valid_physics = valid_physics and body.can_sleep and not body.freeze and body.get_child_count() == 2 and body.get_node("CollisionShape3D").shape is BoxShape3D
-	_check(debris.get_child_count() == 34 and positions.size() == 34, label + ": one distinct body per detached cell")
-	_check(not positions.has(Vector3i(8, 0, 8)), label + ": mined base is not duplicated as rubble")
+	_check(debris.get_child_count() == 35 and positions.size() == 35, label + ": one distinct body per removed cell, mined or detached")
+	_check(positions.has(Vector3i(8, 0, 8)), label + ": mined base produces exactly one physical resource")
 	_check(exact_centers, label + ": rubble occupies exact former voxel centers")
 	_check(exact_bases, label + ": rubble retains the exact voxel-world orientation")
 	_check(valid_physics, label + ": moving rubble has box collision, shared visual, and sleeping enabled")

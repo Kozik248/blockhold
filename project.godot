@@ -22,16 +22,16 @@ window/size/viewport_height=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
-[physics]
-
-3d/physics_engine="Jolt Physics"
-jolt_physics_3d/simulation/allow_sleep=true
-
 [layer_names]
 
 3d_physics/layer_1="Ground"
 3d_physics/layer_2="Static voxels"
 3d_physics/layer_3="Debris"
+3d_physics/layer_4="Interactions"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
 
 [rendering]
 
