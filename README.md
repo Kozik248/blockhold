@@ -1,18 +1,30 @@
-# Blockhold: PoC budowania, obrony i klas jednostek
+# Blockhold: latające wyspy, rzemiosło i fizyczna logistyka
 
 Gotowy projekt dla Godot 4.4+ z wbudowanym Jolt. Zweryfikowano w lokalnym Godot 4.7.2. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
 
-Najnowszy etap to **Filar 5: zbrojownia, rycerz i walka wręcz**. F5 uruchamia tryb **6** z zamkniętym murem i zbrojownią. **PPM na stojak lub E** wysyła jedynego pracownika po wyposażenie. Pełne źródła, reguły pojedynku i instrukcja: [COMBAT_SYSTEM.md](COMBAT_SYSTEM.md). **5** wybiera wcześniejszy demonstrator [oblężenia i paniki](THREAT_SYSTEM.md). P zatrzymuje kolejne spawny, K usuwa aktualnych wrogów bez łupu, R resetuje próbę.
+Najnowszy etap to **ścisłe receptury budowy i Pień Cieśli**. Kłody trzeba przetworzyć na deski: **Zleć produkcję / Order Craft + LPM na ukończony pień** zamawia jedną partię, czyli 1 kłodę → 2 fizyczne deski po dwóch sekundach pracy. Mały i duży klocek oraz pień kosztują po jednym kamieniu; magazyn, schody i stojak na broń — po jednej desce. TaskManager rezerwuje konkretny surowiec właściwego typu. Instrukcja, API i wyjątki: [CRAFTING_SYSTEM.md](CRAFTING_SYSTEM.md).
 
-Aktualna walidacja: **812 sprawdzeń PASS** w Godot 4.7.2 z Jolt (701 wcześniejszych + 111 walki i klas).
+**F5** uruchamia scenariusz **8**: proceduralną wyspę z ziemią, skałą, rudą, drzewami i bazą. Zacznij od **Buduj → Funkcjonalne → Pień Cieśli**, zetnij drzewo przez **Mine + LPM**, zleć produkcję, a następnie zbuduj magazyn za deskę. Do czasu powstania pierwszego magazynu BUILD i CRAFT korzystają z pasujących luźnych surowców; później wymagają zapasu `stored=true`, dostarczanego przez HAUL. **Home** losuje nową wyspę; stały `island_seed` pozwala powtórzyć mapę. Generator opisuje [FLOATING_ISLANDS.md](FLOATING_ISLANDS.md).
+
+Poprzedni scenariusz **7** zachowuje płaski teren o pięciu warstwach, trzy kamienie i jedną kłodę do uruchomienia produkcji. Dolny pasek wybiera Mine / Quarry / Build / Order Craft; LPM wykonuje wybrane narzędzie. W Build **R lub rolka** obraca projekt. Magazyn działa dopiero po zbudowaniu. Jest płytką wysokości 15 cm: pustą można przejść, a fizyczny zapas blokuje jej pole w A*. Pobieranie ostatniego zasobu natychmiast otwiera przejście; patrz [FLAT_STOCKPILES.md](FLAT_STOCKPILES.md). Architektura narzędzi: [BUILD_TOOLS.md](BUILD_TOOLS.md).
+
+Aktualna walidacja: **2591 sprawdzeń PASS w 21 zestawach** w Godot 4.7.2 z Jolt, bez błędów skryptów. Renderowany test Forward+/D3D12 sprawdził rzeczywisty LPM i cały cykl: pień z kamienia → CHOP → CRAFT → magazyn za deskę → HAUL. Końcowy zapas: 2 kamienie, 2 kłody, 1 deska. Podglądy: [produkcja](output/crafting-island.png), [magazyn](output/crafting-island-stockpile.png). Historyczna walidacja etapu wysp obejmowała 2225 sprawdzeń w 19 zestawach.
+
+Poprzedni etap, **Filar 5: zbrojownia, rycerz i walka wręcz**, jest dostępny pod **6** z zamkniętym murem i zbrojownią. **PPM na stojak lub F** wysyła jedynego pracownika po wyposażenie. Pełne źródła, reguły pojedynku i instrukcja: [COMBAT_SYSTEM.md](COMBAT_SYSTEM.md). **5** wybiera wcześniejszy demonstrator [oblężenia i paniki](THREAT_SYSTEM.md). P zatrzymuje kolejne spawny, K usuwa aktualnych wrogów bez łupu, Home resetuje próbę.
+
+Historyczna walidacja etapu narzędzi: **1726 sprawdzeń PASS w 13 zestawach** (841 nowych, 812 dotychczasowych, 73 kamery); szczegóły w [BUILD_TOOLS.md](BUILD_TOOLS.md).
+
+Walidacja poprzedniego etapu: **812 sprawdzeń PASS** w Godot 4.7.2 z Jolt (701 wcześniejszych + 111 walki i klas).
+
+Kamera RTS: **WASD/strzałki**, **Q/E** (dół/góra), **MMB + ruch** (obrót), **rolka** (zoom), **Shift lub Ctrl + rolka** (wysokość). Architektura, strojenie i podłączenie: [RTS_CAMERA.md](RTS_CAMERA.md).
 
 ## Uruchomienie
 
 1. Otwórz `project.godot` w Godot.
 2. Sprawdź **Project Settings > Physics > 3D > Physics Engine = Jolt Physics**. Projekt już zawiera to ustawienie. Po zmianie silnika zapisz i zrestartuj edytor.
 3. Otwórz `scenes/main.tscn` i naciśnij **F6**, albo **F5**, ponieważ scena jest już ustawiona jako główna.
-4. Naciśnij **4**, aby wybrać **autonomiczną pracę, magazyn i budowanie** bez przeciwników. Kliknij **LPM** trzy klocki rudy na podeście. Pracownik sam je wykopie i zaniesie fizyczne surowce na zielone pole. **PPM** na powierzchni bloku stawia niebieski projekt w sąsiedniej komórce wskazanej przez trafioną ścianę. PPM na górze ducha planuje kolejne piętro. HUD pokazuje zadania i rzeczywisty zapas magazynu; „wolne” oznacza uśpione surowce bez rezerwacji.
-5. **Shift+LPM** natychmiast niszczy wskazany blok (narzędzie testowania przerwań). **R** resetuje mapę, zadania i ładunek. **1** wybiera wieżę, **2** pełny chunk, **3** wcześniejsze schody z ręcznym PPM, **4** autonomię. W trybach 1–3 LPM zachowuje bezpośrednie niszczenie.
+4. Wykonaj cykl startowy opisany w [CRAFTING_SYSTEM.md](CRAFTING_SYSTEM.md): pień → ścięcie drzewa → produkcja desek → magazyn. Możesz też nacisnąć **4**, aby wybrać wcześniejszy demonstrator z gotowym magazynem. Ruda z pomarańczowych bloków nadaje się do składowania, ale nie zastępuje kamienia potrzebnego do małego klocka; do takiej budowy wykop dostępny kamienny blok. **Buduj → Mały klocek → LPM** stawia niebieski projekt przy wskazanej powierzchni. LPM na górze ducha planuje kolejne piętro. HUD pokazuje zadania, typy materiałów i rzeczywisty zapas; „wolne” oznacza uśpione surowce bez rezerwacji.
+5. **Shift+LPM** natychmiast niszczy wskazany blok (narzędzie testowania przerwań). **Home** resetuje mapę, zadania i ładunek. **1** wybiera wieżę, **2** pełny chunk, **3** wcześniejsze schody z ręcznym PPM, **4** autonomię. Bezpośrednie niszczenie jest dostępne przez Shift+LPM. Zwykłe LPM obsługuje wybrane narzędzie.
 6. W trybie wieży **Spacja** usuwa podstawę: teraz powstaje także surowiec z wykopanej podstawy, więc łącznie jest **35 ciał** (1 surowiec + 34 odłączone bloki). Gruz ze wszystkich rodzajów zniszczenia zachowuje ID materiału i może zgłosić HAUL.
 
 ## Architektura
@@ -21,11 +33,15 @@ Aktualna walidacja: **812 sprawdzeń PASS** w Godot 4.7.2 z Jolt (701 wcześniej
 Main (Node3D)
 ├── WorldEnvironment
 ├── Sun (DirectionalLight3D)
-├── Camera3D
+├── CameraBase (RTSCameraController)
+│   └── CameraElevation (pitch)
+│       └── Camera3D (perspektywa, lokalne +Z = zoom)
 ├── Ground (StaticBody3D, warstwa 1)
 │   ├── MeshInstance3D
 │   └── CollisionShape3D (BoxShape3D)
 ├── VoxelWorldManager (Node3D, voxel_world_manager.gd)
+│   ├── Environment (Node3D)
+│   │   └── TreeEntity (scenes/tree.tscn) × N
 │   ├── HomeCrystal (Node3D, home_crystal.gd)
 │   ├── EnemySpawner (Node, enemy_spawner.gd)
 │   ├── Enemies (Node3D; instancje scenes/enemy.tscn)
@@ -50,10 +66,13 @@ Main (Node3D)
 │       └── DebrisBlock (RigidBody3D, debris_block.gd, warstwa 3) × N
 │           ├── MeshInstance3D (współdzielony BoxMesh)
 │           └── CollisionShape3D (współdzielony BoxShape3D)
-└── HUD (CanvasLayer)
+├── HUD (CanvasLayer; panel stanu)
+├── MainHUD (CanvasLayer; dolny pasek i sub-panele)
+├── QuarryMarker (Node3D; żółty obszar)
+└── PlayerController (Node; narzędzia)
 ```
 
-Statyczny voxel nie ma własnego węzła. Jest bajtem w `PackedByteArray` (4096 komórek), indeksowanym `x + 16 * (z + 16 * y)`. ID zgodnie z GDD: powietrze 0, ziemia 1, skała 2, ruda żelaza 3, kryształ 4. Na potrzeby testu złota podpora wykorzystuje ID 4. Komórka `(x,y,z)` zajmuje przestrzeń od `(x,y,z)` do `(x+1,y+1,z+1)`, jej środek to `Vector3(cell) + Vector3.ONE * 0.5`.
+Statyczny voxel nie ma własnego węzła. Jest bajtem w `PackedByteArray` (4096 komórek), indeksowanym `x + 16 * (z + 16 * y)`. Materiały: powietrze 0, ziemia 1, skała 2, ruda żelaza 3, kryształ 4. Kłoda 5 i deska 6 są fizycznymi surowcami, nie terenem. Konstrukcje dodają ID 9–13 oraz słowniki typu, obrotu, kosztu i kotwic; patrz [BUILD_TOOLS.md](BUILD_TOOLS.md). Pień Cieśli ID13 korzysta ze wspólnego mesha i pełnej kolizji 1×1×1; pracownik obsługuje go z boku. Na potrzeby testu złota podpora wykorzystuje ID 4. Komórka `(x,y,z)` zajmuje przestrzeń od `(x,y,z)` do `(x+1,y+1,z+1)`, jej środek to `Vector3(cell) + Vector3.ONE * 0.5`.
 
 **Greedy meshing:** skanujemy granice warstw wzdłuż trzech osi. Ściana powstaje wyłącznie między bryłą i powietrzem. Łączymy prostokąty o tym samym ID i kierunku normalnej. Pełny jednorodny chunk ma 6 quadów / 12 trójkątów; voxele wewnętrzne nie dostają żadnej geometrii. Granice dwóch różnych, ale nieprzezroczystych materiałów również są pomijane. Zamknięta pusta komora ma własne ściany; ten mesher nie wykonuje dodatkowego wyszukiwania widoczności z kamery.
 
@@ -77,13 +96,13 @@ Scena w repozytorium jest kompletna. Przy odtwarzaniu jej w innym projekcie zach
 
 Opis ręcznego demonstratora poniżej dotyczy trybu **3**. Tryb **4**, wybierany klawiszem 4, używa tego samego ruchu do wykonywania zadań.
 
-`VoxelPathfinder` przechowuje `AStar3D` i własny snapshot danych. Punkt grafu oznacza **solidny blok pod stopami**, a nie powietrze zajmowane przez kapsułkę. Jest chodzalny, gdy dwie komórki nad nim są puste. Pozycja stóp to `(x+0.5,y+1,z+0.5)`. ID punktu jest identyczne z indeksem voxela i pozostaje stabilne po zmianach. W tym jednym chunku przestrzeń poza granicą jest powietrzem dla kontroli prześwitu; podparcie musi być wewnątrz siatki.
+`VoxelPathfinder` przechowuje `AStar3D` i własny snapshot danych. Punkt grafu oznacza **solidny blok pod stopami**, a nie powietrze zajmowane przez kapsułkę. Dla pełnej kostki wymagane są dwie puste komórki nad nią, a pozycja stóp to `(x+0.5,y+1,z+0.5)`. Płytka magazynu używa `(x+0.5,y+0.15,z+0.5)` i prześwitu dla kapsułki 1,7 m. Fizyczny zapas blokuje płytkę niezależnie od rezerwacji. ID punktu jest identyczne z indeksem voxela i pozostaje stabilne po zmianach. W tym jednym chunku przestrzeń poza granicą jest powietrzem dla kontroli prześwitu; podparcie musi być wewnątrz siatki.
 
 Połączenia są dwukierunkowe, tylko w czterech kierunkach XZ, z różnicą wysokości -1, 0 albo +1. Przekątne, skok przez lukę i różnica dwóch poziomów nie są dozwolone. Przy schodku sprawdzamy dodatkowo trzecie pole nad **niższą** podporą: kapsułka najpierw podnosi się, a potem przechodzi nad stopniem. Dzięki temu nie przenika przez schodek ani niski sufit, mimo że oba końce krawędzi mogłyby osobno spełniać podstawowy warunek chodzalności. AStar korzysta z domyślnych odległości euklidesowych, bez ścieżek częściowych i bez wybierania najbliższego punktu przez ścianę.
 
 `rebuild(voxels)` wykonujemy tylko przy generowaniu/resetowaniu mapy. `update_cells(voxels, changed_cells)` kopiuje wyłącznie zmienione bajty, a dla każdej zmiany `(x,y,z)` sprawdza najwyżej cztery podpory w tej samej kolumnie: y, y-1, y-2 i y-3. Ostatnia zależność dotyczy prześwitu schodka. Po aktualizacji punktów odtwarzamy tylko ich incydentne krawędzie, również do niezmienionych sąsiadów. Powtarzające się komórki są scalane. Statystyka `last_update_cell_count` pokazuje liczbę kandydatów. Duże zawalenie z natury aktualizuje większy obszar.
 
-Świat przekazuje **wszystkie** faktycznie usunięte komórki: te wykopane i odłączone przez BFS. `PendingMesh` i fizyczny gruz nie są podłożem nawigacyjnym. Po zakończeniu całej aktualizacji pathfinder emituje jeden `graph_changed`. Pracownik sprawdza pozostałe punkty **oraz krawędzie** swojej trasy, włącznie z aktualnie wykonywanym krokiem. Utrata trasy zeruje prędkość i anuluje ruch w miejscu; odległa zmiana nie przerywa poprawnej trasy. Priorytet fizycznego przetwarzania pracownika to 10, a świata 0, więc zmiany mapy są zatwierdzane przed kolejnym krokiem agenta.
+Świat przekazuje **wszystkie** faktycznie usunięte komórki: te wykopane i odłączone przez BFS. `PendingMesh` i fizyczny gruz nie są podłożem nawigacyjnym. Po zakończeniu całej aktualizacji pathfinder emituje jeden `graph_changed`. Pracownik sprawdza pozostałe punkty **oraz krawędzie** swojej trasy, włącznie z aktualnie wykonywanym krokiem. Utrata podpory zeruje prędkość i anuluje ruch w miejscu; odległa zmiana nie przerywa poprawnej trasy. Zmiana zajętości magazynu najpierw uruchamia ponowne wyznaczanie drogi. Zablokowany rozpoczęty krok jest wycofywany po przebytej trajektorii, bez teleportowania. Priorytet fizycznego przetwarzania pracownika to 10, a świata 0, więc zmiany mapy są zatwierdzane przed kolejnym krokiem agenta.
 
 Przy ręcznym montażu:
 
@@ -99,9 +118,9 @@ To świadomie **kinematyczny demonstrator nawigacji**: pozycja przesuwa się z p
 
 Aktualizacja grafu i zapytania A* działają synchronicznie na głównym wątku: dla jednego chunka i pojedynczego pracownika lokalna zmiana nie uzasadnia współdzielenia mutowalnego AStar3D z wątkiem roboczym. Wielochunkowy świat i wielu agentów wymagają osobnych snapshotów/wersji grafu i planowania budżetu zapytań.
 
-## Zadania MINE/HAUL/BUILD i fizyczna logistyka
+## Zadania i fizyczna logistyka
 
-Pełne źródła: `scripts/task_manager.gd`, `scripts/worker_ai.gd`, `scripts/debris_block.gd`, `scripts/voxel_world_manager.gd`, `scripts/warehouse_inventory.gd`. Istniejący `VoxelPathfinder` pozostaje bez zmian.
+Pełne źródła: `scripts/task_manager.gd`, `scripts/worker_ai.gd`, `scripts/debris_block.gd`, `scripts/voxel_world_manager.gd`, `scripts/warehouse_inventory.gd`. Kolejka obsługuje MINE, HAUL, BUILD, CHOP_TREE i CRAFT_PLANKS. `VoxelPathfinder` uwzględnia drzewa, zajęte magazyny i przeszkodę Pnia Cieśli.
 
 `TaskManager` jest jednym wspólnym węzłem świata. Nie dodawaj osobnego menedżera dla każdego pracownika. Zadanie przechowuje `id`, `type`, `target_cell`, `state` i `owner_id`; HAUL dodatkowo `resource: WeakRef` oraz `resource_id`, a BUILD flagę `resource_withdrawn`. Stany kolejki to PENDING i RESERVED. Zakończone/anulowane zadania są usuwane. Powtórne kliknięcie tej samej komórki i powtórna rejestracja tego samego ciała nie duplikują pracy.
 
@@ -113,9 +132,9 @@ FSM pracownika:
 |---|---|
 | IDLE | Co 0,5 s odpytuje wspólną kolejkę. |
 | MOVING_TO_TASK | Idzie do miejsca kopania, podniesienia gruzu albo obok blueprintu z materiałem. |
-| FETCHING_RESOURCE | Idzie do magazynu po konkretny surowiec zarezerwowany dla BUILD. |
+| FETCHING_RESOURCE | Idzie po konkretny surowiec właściwego typu zarezerwowany dla BUILD lub CRAFT_PLANKS. |
 | FLEEING | Zwalnia zadanie, upuszcza materiał i ucieka do kryształu; czeka na zniknięcie wykrytych zagrożeń. |
-| WORKING | Przez 1 s sprawdza dostęp do celu; następnie kopie albo zamienia blueprint w solidny blok. |
+| WORKING | Przez 1 s kopie, rąbie albo buduje; CRAFT_PLANKS wymaga 2 s przy dostępnym pniu. |
 | HAULING | Niesie jeden materiał do `(2,0,2)`; mały model jest widoczny przy kapsułce. Po dotarciu tworzy fizyczny surowiec w strefie. |
 
 Pracownik nie próbuje stanąć wewnątrz solidnego celu ani kopać spod własnych stóp. Wybiera chodzalną podporę w sąsiedniej kolumnie, sprawdza zasięg ręki do 2 m i krótką linię dostępu w danych wokselowych. Dla HAUL sprawdza także drogę z miejsca podniesienia do magazynu. Nieosiągalne zlecenia wracają do PENDING. Pracownik pomija je do zakończenia rundy kolejki, po czym ponawia próby z odstępem 2 s; zmiana grafu pozwala sprawdzić je ponownie. Budżet wynosi 8 kandydatów na odpytanie. Dzięki pełnym rundom nawet wiele bliskich, nieosiągalnych zadań nie blokuje dalszej dostępnej pracy.
@@ -124,9 +143,9 @@ Usunięcie voxela tworzy dokładnie jeden surowiec dopiero po zastąpieniu staty
 
 Zakończenie MINE nie przydziela od razu HAUL temu samemu pracownikowi: po uśpieniu nowy surowiec trafia do globalnej kolejki i może zostać zabrany przez dowolnego wolnego pracownika. Przy wielu zleceniach system może najpierw wykopać pobliskie kolejne bloki, zgodnie z wyborem najbliższego zadania.
 
-W magazynie `deposit_resource()` tworzy fizyczną stertę z `stored=true`. Te obiekty nie zgłaszają ponownie HAUL. `WarehouseInventory` liczy istniejące ciała w strefie 2×2 m nad punktem `(2,0,2)`, do wysokości 16 m; dostępny surowiec musi dodatkowo spać i nie mieć rezerwacji. Fizyczne wypchnięcie poza strefę lub spadnięcie poniżej jej podłogi cofa `stored`, przywracając możliwość HAUL po osiadaniu. Nowe miejsca odkładania omijają solidne voxele, oczekujące bloki zawalenia oraz cały gruz. Pobranie zwalnia miejsce. Brak miejsca zwraca `null` z `deposit_resource()`; pracownik upuszcza swój zachowany materiał zamiast tworzyć go wewnątrz przeszkody.
+W magazynie `deposit_resource()` tworzy fizyczną stertę z `stored=true`. Te obiekty nie zgłaszają ponownie HAUL. `WarehouseInventory` przypisuje istniejące ciała do obrysu 1×1 m każdej ukończonej płytki ID10, do wysokości strefy 16 m; dostępny surowiec musi dodatkowo spać i nie mieć rezerwacji. Fizyczne wypchnięcie poza strefę lub spadnięcie poniżej jej podłogi cofa `stored`, przywracając możliwość HAUL po osiadaniu. Nowe miejsca odkładania uwzględniają rzeczywistą geometrię płytki, voxele, oczekujące bloki zawalenia oraz cały gruz. Pracownik odkłada i pobiera z sąsiedniego pola w zasięgu ręki; nie wchodzi na zajętą płytkę. Sygnalizacja zajętości aktualizuje lokalnie A* przy pierwszym odłożeniu i ostatnim pobraniu. Pobranie zwalnia miejsce. Brak miejsca zwraca `null` z `deposit_resource()`; pracownik upuszcza swój zachowany materiał zamiast tworzyć go wewnątrz przeszkody.
 
-Przerwanie ruchu wywołuje `abort_task`: trasa jest czyszczona i prędkość zerowana, nieukończone MINE, BUILD lub dojście do HAUL wraca do PENDING, a niesiony materiał tworzy dokładnie jeden nowy fizyczny drop pod pracownikiem. Rezerwacja magazynu zostaje zwolniona. Drop ma `stored=false` i zgłosi nowe HAUL po wylądowaniu. Pracownik wraca do IDLE. Jeśli sam blueprint utracił podporę, jego zadanie jest usuwane. Jeśli zniknęło również podparcie aktualnego kroku, nadal obowiązuje ograniczenie poprzedniego PoC: brak teleportacji i brak fizyki upadku kapsułki. Reset R odtwarza demonstrator.
+Przerwanie ruchu wywołuje `abort_task`: trasa jest czyszczona i prędkość zerowana, nieukończone MINE, BUILD lub dojście do HAUL wraca do PENDING, a niesiony materiał tworzy dokładnie jeden nowy fizyczny drop pod pracownikiem. Rezerwacja magazynu zostaje zwolniona. Drop ma `stored=false` i zgłosi nowe HAUL po wylądowaniu. Pracownik wraca do IDLE. Jeśli sam blueprint utracił podporę, jego zadanie jest usuwane. Jeśli zniknęło również podparcie aktualnego kroku, nadal obowiązuje ograniczenie poprzedniego PoC: brak teleportacji i brak fizyki upadku kapsułki. Home odtwarza demonstrator.
 
 Ręczne podłączenie do innej sceny:
 
@@ -145,15 +164,17 @@ W gotowym `main.tscn` wszystko jest już podłączone. Można obserwować `Worke
 
 Niebieskie półprzezroczyste sześciany są instancjami jednego `MultiMesh`, bez koliderów. Nie należą do danych przekazywanych do A*, więc nie tworzą podparcia ani sufitu dla pracownika. Trafianie PPM używa grid-DDA, które rozpoznaje również duchy. Kolejne kliknięcie górnej ściany projektu planuje następny poziom.
 
-`is_build_ready(cell)` wymaga już **solidnego** podparcia albo fundamentu y=0. `TaskManager` przydziela BUILD dopiero, gdy ten warunek jest spełniony i magazyn ma wolny uśpiony zasób. Jednocześnie rezerwuje zadanie i konkretny obiekt przez `WeakRef`. Dwie rezerwacje nie mogą wydać tej samej sztuki. Obudzenie, usunięcie lub wypadnięcie zarezerwowanego obiektu ze strefy unieważnia rezerwację przed odbiorem.
+`is_build_ready(cell)` wymaga już **solidnego** podparcia albo fundamentu y=0 w scenariuszach z podłogą. `TaskManager` przydziela BUILD dopiero, gdy ten warunek jest spełniony i dostępny jest uśpiony zasób dokładnie zgodny z recepturą. Jednocześnie rezerwuje zadanie i konkretny obiekt przez `WeakRef`. Dwie rezerwacje nie mogą wydać tej samej sztuki. Obudzenie, usunięcie, zmiana typu lub wypadnięcie zarezerwowanego obiektu ze strefy unieważnia odbiór. Wyjątek startowy bez magazynów opisuje [CRAFTING_SYSTEM.md](CRAFTING_SYSTEM.md).
 
 Pracownik sprawdza drogę do magazynu i drogę **od magazynu do stanowiska budowy**. Po dotarciu `take_build_resource(task_id, owner_id)` konsumuje dokładnie jeden fizyczny obiekt, a model ładunku otrzymuje jego materiał. Stanowisko leży w sąsiedniej kolumnie XZ, najwyżej jeden poziom niżej niż budowany voxel. Obowiązuje również zasięg i brak przeszkody między ręką a celem. Niedostępna budowa zwalnia rezerwację i czeka na ponowną próbę.
 
-Po sekundzie pracy `commit_build(cell, carried_material)` sprawdza ponownie podporę oraz zajęcie miejsca przez kapsułki pracowników, usuwa ducha, zapisuje ID materiału do `voxels`, odtwarza greedy mesh/kolider i lokalnie aktualizuje A*. Jeden materiał staje się jednym voxelowym blokiem. Jest to niskopoziomowe API finalizacji: wywołujący musi już posiadać pobrany materiał. Pracownik chroni tę transakcję flagą `_committing_build`, ponieważ synchroniczny `graph_changed` i zniknięcie projektu nie mogą potraktować jego własnego sukcesu jako przerwania i dodatkowo upuścić materiału. Inni pracownicy nadal otrzymują aktualizację grafu.
+Po sekundzie pracy `commit_build(cell, carried_material)` sprawdza ponownie recepturę, podporę oraz zajęcie miejsca przez kapsułki pracowników, usuwa ducha, zapisuje ID konstrukcji do `voxels`, zachowuje zużyty materiał w metadanych, odtwarza mesh/kolider i lokalnie aktualizuje A*. Jedna sztuka właściwego materiału staje się jednym obiektem konstrukcji. Jest to niskopoziomowe API finalizacji: wywołujący musi już posiadać pobrany materiał. Pracownik chroni tę transakcję flagą `_committing_build`, ponieważ synchroniczny `graph_changed` i zniknięcie projektu nie mogą potraktować jego własnego sukcesu jako przerwania i dodatkowo upuścić materiału. Inni pracownicy nadal otrzymują aktualizację grafu.
 
 Po destrukcji najpierw działa BFS rzeczywistych bloków. Następnie `StructuralIntegrityManager.find_unsupported_blueprints()` skanuje projekty od dołu, usuwając całe kolumny pozbawione pionowego podparcia. Ghost nie podtrzymuje rzeczywistych brył. Usunięcie projektu anuluje jego BUILD; jeśli pracownik niósł już materiał, od razu go upuszcza. Samo zniszczenie trasy pozostawia projekt i zwraca BUILD do kolejki.
 
-### Montaż w edytorze i test schodów
+### Historyczny demonstrator blueprintów
+
+Poniższy układ pochodzi z wcześniejszego etapu. Aktualnie projekty stawia **Buduj → LPM**, resetuje **Home**, a małe klocki wymagają kamienia; pomarańczowa ruda nie może finansować ich budowy. Aktualną próbę pełnej ekonomii opisuje [CRAFTING_SYSTEM.md](CRAFTING_SYSTEM.md).
 
 Gotowa scena jest skonfigurowana. Przy przenoszeniu do wcześniejszej wersji dodaj `Blueprints` typu `MultiMeshInstance3D` jako dziecko świata, a do istniejącego `WarehouseMarker` podepnij `warehouse_inventory.gd`. Ustawienia mesha duchów tworzy `_configure_blueprint_mesh()`. W `_ready()` świata wywoływane jest `warehouse.configure(self, debris_root, WAREHOUSE)` przed konfiguracją zadań. Użyj zaktualizowanych skryptów świata, zadań, pracownika, gruzu i integralności; `VoxelPathfinder` pozostaje ten sam. Nie dodawaj drugiego TaskManagera ani koliderów do duchów.
 
@@ -165,7 +186,9 @@ Gotowa scena jest skonfigurowana. Przy przenoszeniu do wcześniejszej wersji dod
 
 Widoki zweryfikowanej sceny: `output/building-blueprints.png`, `output/building-carry.png`, `output/building-finished.png`.
 
-## Testy i zakres
+## Historia testów i zakres
+
+Liczby w poniższych akapitach opisują kolejne wcześniejsze etapy. Aktualny wynik całego projektu wynosi **2591 sprawdzeń PASS w 21 zestawach**; szczegóły rzemiosła są w [CRAFTING_SYSTEM.md](CRAFTING_SYSTEM.md).
 
 Automatyczne testy można uruchomić przez `godot --headless --path . --script res://tests/voxel_poc_test.gd --log-file .godot/poc-tests.log` po pierwszym imporcie projektu w edytorze. **175 sprawdzeń zakończyło się sukcesem w Godot 4.7.2 z Jolt.** Testują BFS (w tym most na dwóch podporach, połączenie biegnące w dół i kontakt po przekątnej), greedy meshing, granice materiałów, kolejność trójkątów, transakcję statyczne/dynamiczne, fale 24+10, dokładne położenie po obrocie/przesunięciu świata, kontakt z podłożem, uśpienie i ponowne obudzenie gruzu. Podglądy w `output/` pokazują scenę przed zniszczeniem i trzy sekundy po nim.
 
@@ -175,7 +198,7 @@ Testy logistyki: `godot --headless --path . --script res://tests/logistics_poc_t
 
 Testy budowania: `godot --headless --path . --script res://tests/building_poc_test.gd --log-file .godot/building-test.log`. **99 sprawdzeń przeszło**, w tym planowanie warstw, rezerwacje konkretnych ciał, odbiór materiału tylko raz, pełny MINE→HAUL→BUILD z rzeczywistym Jolt, budowa schodów, sekundowy czas pracy, przerwanie przed i po odbiorze, usunięcie podpory, lokalny update A*, reset, PPM na solid/ghost oraz trafienie z ujemnej strony chunku. Sprawdzono też omijanie statycznych i dynamicznych przeszkód przy odkładaniu i zachowanie materiału przy pełnym magazynie. Razem z poprzednimi zestawami: **589 sprawdzeń**. Dodatkowy test wyrenderowanej sceny wysłał rzeczywiste zdarzenia myszy: trzy PPM i trzy LPM zakończyły się trzema zbudowanymi blokami schodów, bez dodatkowych surowców.
 
-Ten etap obejmuje **jeden chunk**, destrukcję, fizyczne surowce, dynamiczny A*, blueprinty, wspólną kolejkę MINE/HAUL/BUILD, jednego autonomicznego pracownika oraz opisany w THREAT_SYSTEM.md kryształ i system oblężenia. RLE/delta-save, streaming, priorytety i przestrzenny indeks zadań, fizyka kapsułki, omijanie gruzu, produkcja, broń i obrażenia od spadającego gruzu pozostają na kolejne iteracje. Kapsułka nadal porusza się kinematycznie po grafie i nie spada po usunięciu podłoża. Magazyn jest stałą strefą, a sięganie do jego sterty jest uproszczone do wizyty w punkcie `(2,0,2)`. Fale ograniczają koszt jednorazowego tworzenia ciał, ale nie ustanawiają limitu wszystkich aktywnych ciał. Zawalenie wszystkich 4096 bloków nadal wymaga budżetu fizyki, poolingu lub łączenia gruzu na etapie produkcyjnym.
+Projekt obejmuje **jeden chunk**, proceduralną wyspę, drzewa, destrukcję, fizyczne surowce, dynamiczny A*, blueprinty, wspólną kolejkę MINE/HAUL/BUILD/CHOP_TREE/CRAFT_PLANKS, receptury, autonomicznego pracownika, przezbrojenie w rycerza, walkę oraz kryształ i oblężenie. RLE/delta-save, streaming, priorytety i przestrzenny indeks zadań, fizyka kapsułki, omijanie luźnego gruzu oraz obrażenia od spadającego gruzu pozostają poza tym PoC. Kapsułka nadal porusza się kinematycznie po grafie i nie spada po usunięciu podłoża. Magazyny są budowanymi płytkami, obsługiwanymi z sąsiednich pól przy sprawdzaniu zasięgu i przeszkód. Zajęty magazyn blokuje A*, ale luźny gruz poza magazynami nadal nie jest dynamiczną przeszkodą grafu. Fale ograniczają koszt jednorazowego tworzenia ciał, ale nie ustanawiają limitu wszystkich aktywnych ciał. Zawalenie wszystkich 4096 bloków nadal wymaga budżetu fizyki, poolingu lub łączenia gruzu na etapie produkcyjnym.
 
 Dalsza architektura: `WorldManager` zarządza słownikiem chunków, a obecny bufor/mesher przenosimy do `VoxelChunk`. Próbkowanie ścian musi odczytywać sąsiadujące chunki; po edycji na granicy oznaczamy oba jako brudne. Spójność musi przechodzić przez granice chunków. `y=0` lokalnego chunka **nie jest** uniwersalnym fundamentem: dla latających wysp należy zdefiniować jawne kotwice lub stabilny rdzeń wyspy. Tylko tablice robocze i wyniki meshingu/BFS mogą trafić na wątki robocze; zmiany sceny i fizyki wracają na wątek główny z kontrolą wersji danych.
 

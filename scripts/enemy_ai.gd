@@ -199,18 +199,12 @@ func _replan() -> void:
 
 
 func _begin_segment(next_cell: Vector3i) -> void:
-	var a := _pathfinder.surface_position(current_cell)
-	var b := _pathfinder.surface_position(next_cell)
 	_segment_to = next_cell
 	_at_anchor = false
 	_waypoint_index = 0
 	_waypoints.clear()
-	if next_cell.y > current_cell.y:
-		_waypoints.append(_world.to_global(Vector3(a.x, b.y, a.z)))
-	elif next_cell.y < current_cell.y:
-		_waypoints.append(_world.to_global(Vector3(b.x, a.y, b.z)))
-	_waypoints.append(_world.to_global(b))
-
+	for waypoint in _pathfinder.transition_waypoints(current_cell, next_cell):
+		_waypoints.append(_world.to_global(waypoint))
 
 func _advance_segment(delta: float) -> void:
 	var previous := global_position

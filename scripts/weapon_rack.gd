@@ -5,6 +5,7 @@ extends Node3D
 @export var cell := Vector3i(4, 0, 8)
 var _world: Node3D
 var _active := false
+var built_block := false # Geometry/collision lives in the voxel mesh for constructed racks.
 var _pick_area: Area3D
 
 
@@ -54,16 +55,17 @@ func configure(world: Node3D) -> void:
 
 func set_active(active: bool) -> void:
 	_active = active
-	visible = active
+	visible = active and not built_block
 	if is_instance_valid(_pick_area):
-		_pick_area.collision_layer = 8 if active else 0
+		_pick_area.collision_layer = 8 if active and not built_block else 0
 	if is_instance_valid(_world) and is_inside_tree():
 		global_position = _world.to_global(Vector3(cell) + Vector3(0.5, 1.0, 0.5))
 
 
 func is_available() -> bool:
 	return _active and is_inside_tree() and not is_queued_for_deletion() \
-		and is_instance_valid(_world) and _world.get_node("VoxelPathfinder").is_walkable(cell)
+		and is_instance_valid(_world) and (not built_block or _world.get_voxel_material(cell) == 12) \
+		and _world.get_node("VoxelPathfinder").is_walkable(cell)
 
 
 func request_equip(worker: Node3D) -> bool:
@@ -75,4 +77,4 @@ func equip(worker: Node3D) -> bool:
 
 
 func occupies(voxel_cell: Vector3i) -> bool:
-	return _active and (voxel_cell == cell + Vector3i.UP or voxel_cell == cell + Vector3i.UP * 2)
+	return _active and not built_block and (voxel_cell == cell + Vector3i.UP or voxel_cell == cell + Vector3i.UP * 2)

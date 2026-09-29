@@ -10,6 +10,14 @@ const VOLUME := SIZE * SIZE * SIZE
 const NEIGHBORS := [Vector3i.RIGHT, Vector3i.LEFT, Vector3i.UP,
 	Vector3i.DOWN, Vector3i.FORWARD, Vector3i.BACK]
 
+var use_ground := true
+var anchors: Array[Vector3i] = []
+
+
+func set_anchors(cells: Array[Vector3i], ground_support: bool = false) -> void:
+	anchors.assign(cells)
+	use_ground = ground_support
+
 
 static func contains(p: Vector3i) -> bool:
 	return p.x >= 0 and p.x < SIZE and p.y >= 0 and p.y < SIZE \
@@ -28,13 +36,17 @@ func find_detached(voxels: PackedByteArray) -> Array[Vector3i]:
 	var queue: Array[Vector3i] = []
 	var head := 0
 	# Multi-source BFS: WSZYSTKIE podpory, a nie tylko jedna.
-	for z in range(SIZE):
-		for x in range(SIZE):
-			var p := Vector3i(x, 0, z)
-			var i := index_of(p)
-			if voxels[i] != 0:
-				visited[i] = 1
-				queue.append(p)
+	var sources: Array[Vector3i] = anchors.duplicate()
+	if use_ground:
+		for z in range(SIZE):
+			for x in range(SIZE):
+				sources.append(Vector3i(x, 0, z))
+	# Wyspa ma jawne kotwice lewitacji w rdzeniu. Zniszczona kotwica nie
+	# podtrzymuje niczego; dobudowane i naturalne odnogi nadal podlegają BFS.
+	for p in sources:
+		if contains(p) and voxels[index_of(p)] != 0 and visited[index_of(p)] == 0:
+			visited[index_of(p)] = 1
+			queue.append(p)
 	while head < queue.size():
 		var p := queue[head]
 		head += 1 # Bez kosztownego pop_front() na kolejce BFS.

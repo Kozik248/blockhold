@@ -177,13 +177,13 @@ func _test_worker_cargo_panic() -> void:
 	world.get_home_crystal().reset_crystal(true)
 	worker.move_speed = 8.0
 	world.place_blueprint(Vector3i(7, 1, 7))
-	var stock: Node = world.deposit_resource(3)
+	var stock: Node = world.deposit_resource(2)
 	stock.sleeping = true
 	for frame in range(200):
 		_tick(world)
 		if worker.carried_material > 0:
 			break
-	_check(worker.carried_material == 3 and world.get_warehouse().total_count() == 0,
+	_check(worker.carried_material == 2 and world.get_warehouse().total_count() == 0,
 		"panic fixture carries one genuinely withdrawn BUILD resource")
 	var task_id: int = worker.current_task.id
 	var enemy := _spawn(world, worker.current_cell)
@@ -194,7 +194,7 @@ func _test_worker_cargo_panic() -> void:
 	_check(worker.carried_material == 0 and _live_resources(world).size() == 1,
 		"panic returns exactly one carried material to a physical body")
 	var drop := _live_resources(world)[0]
-	_check(not drop.stored and not drop.freeze and drop.material_id == 3, "panic drop preserves material and restores physics")
+	_check(not drop.stored and not drop.freeze and drop.material_id == 2, "panic drop preserves material and restores physics")
 	_check(not tasks.owns_task(task_id, worker.get_instance_id()) and tasks.tasks[0].state == TaskManager.TaskState.PENDING,
 		"abandoned construction releases its reservation into the queue")
 	for frame in range(120):
@@ -216,7 +216,7 @@ func _test_worker_stock_panic() -> void:
 	world.get_home_crystal().reset_crystal(true)
 	worker.reset_to(Vector3i(12, 0, 9))
 	world.place_blueprint(Vector3i(7, 1, 7))
-	var stock: Node = world.deposit_resource(3)
+	var stock: Node = world.deposit_resource(2)
 	stock.sleeping = true
 	worker._physics_process(0.51)
 	_check(worker.state == WorkerAI.State.FETCHING_RESOURCE and world.get_warehouse().available_count() == 0,

@@ -161,7 +161,11 @@ func _test_resources() -> void:
 		"pickup is synchronous and cannot duplicate an item before queue_free")
 	_check(manager.tasks.is_empty(), "pickup cancels the resource's haul reservation")
 	_check(manager.get_resource(task) == null, "stale haul handles cannot retrieve picked-up bodies")
-	var stored: Node = world.spawn_debris(3, world.to_global(Vector3(2.5, 1.3, 2.5)), true)
+	var stored: Node = world.deposit_resource(3, WAREHOUSE)
+	if stored == null:
+		_check(false, "physical stockpile offers a valid deposit slot")
+		scene.free()
+		return
 	stored.sleeping = true
 	stored._physics_process(0.3)
 	_check(manager.tasks.is_empty() and not stored.is_available() and stored.take() == 0,
@@ -291,7 +295,12 @@ func _test_end_to_end() -> void:
 		"mine -> settle -> pickup -> warehouse conserves exactly one physical resource")
 	_check(worker.carried_material == 0 and worker.state == Worker.State.IDLE,
 		"warehouse arrival clears carried material and returns worker to IDLE")
-	_check(worker.current_cell == WAREHOUSE, "delivery ends at the configured voxel warehouse")
+	var delivered := _live_resources(world)
+	_check(delivered.size() == 1 and worker.current_cell != WAREHOUSE
+		and world.get_warehouse().can_access_from(WAREHOUSE, worker.current_cell, delivered[0]),
+		"delivery ends at an adjacent reachable stance beside the physical stockpile")
+	_check(not world.get_node("VoxelPathfinder").is_walkable(WAREHOUSE),
+		"delivered stock blocks walking through its occupied plate")
 	for frame in range(90):
 		await physics_frame
 		_tick(world)
@@ -306,17 +315,20 @@ func _test_click_dispatch() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	var manager: Node = world.get_node("TaskManager")
 	world.enable_controls = true
+	var player: Node = scene.get_node("PlayerController")
+	player.set_mode(PlayerController.Mode.MINE)
 	worker.autonomy_enabled = false
 	# Let the real PhysicsServer publish the newly created static collider.
 	await physics_frame
 	await physics_frame
-	var camera: Camera3D = scene.get_node("Camera3D")
+	var camera: Camera3D = scene.get_node("CameraBase/CameraElevation/Camera3D")
 	var screen_point := camera.unproject_position(world.to_global(Vector3(ORE) + Vector3(0.5, 1.01, 0.5)))
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
 	click.position = screen_point
-	world._unhandled_input(click)
+	player._unhandled_input(click)
+	player._physics_process(0.0)
 	world._physics_process(0.0)
 	_check(manager.tasks.size() == 1 and manager.tasks[0].target_cell == ORE,
 		"LPM raycast dispatch creates MINE at the clicked voxel")

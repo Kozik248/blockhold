@@ -3,6 +3,7 @@ extends SceneTree
 ## Run: --headless --path . --script res://tests/building_poc_test.gd
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/block_catalog.gd")
 const Tasks = preload("res://scripts/task_manager.gd")
 const Worker = preload("res://scripts/worker_ai.gd")
 const TARGET := Vector3i(7, 1, 7)
@@ -78,7 +79,7 @@ func _task_at(manager: Node, cell: Vector3i) -> Dictionary:
 	return {}
 
 
-func _stock(world: Node, material: int = 3) -> Node:
+func _stock(world: Node, material: int = 2) -> Node:
 	var body: Node = world.deposit_resource(material)
 	# These tests isolate stock ownership. Real Jolt settling is tested below.
 	body.sleeping = true
@@ -168,7 +169,7 @@ func _test_build_reservations() -> void:
 	world.place_blueprint(TARGET)
 	world.place_blueprint(TARGET + Vector3i.UP)
 	world.place_blueprint(TARGET + Vector3i.RIGHT * 2)
-	_stock(world, 4)
+	_stock(world, 2)
 	var claimed: Dictionary = manager.get_next_task(TARGET, 101)
 	var task_id: int = claimed.get("id", -1)
 	_check(claimed.get("target_cell", Vector3i(-1, -1, -1)) == TARGET
@@ -184,7 +185,7 @@ func _test_build_reservations() -> void:
 		"abandoned BUILD releases its warehouse reservation")
 	claimed = manager.get_next_task(TARGET, 202)
 	task_id = claimed.get("id", -1)
-	_check(manager.take_build_resource(task_id, 202) == 4 and warehouse.total_count() == 0,
+	_check(manager.take_build_resource(task_id, 202) == 2 and warehouse.total_count() == 0,
 		"owning builder consumes exactly one stored item at pickup")
 	_check(manager.take_build_resource(task_id, 202) == 0 and manager.owns_task(task_id, 202),
 		"carrying task retains ownership without allowing a second withdrawal")
@@ -203,10 +204,10 @@ func _test_commit_and_support_loss() -> void:
 	var nav: Node = world.get_node("VoxelPathfinder")
 	world.place_blueprint(TARGET)
 	world.place_blueprint(TARGET + Vector3i.UP)
-	_check(not world.commit_build(TARGET + Vector3i.UP, 3),
+	_check(not world.commit_build(TARGET + Vector3i.UP, 2),
 		"commit refuses an upper project whose support is still a ghost")
-	_check(world.commit_build(TARGET, 3), "commit turns a supported ghost into a solid block")
-	_check(not world.has_blueprint(TARGET) and world.get_voxel_material(TARGET) == 3,
+	_check(world.commit_build(TARGET, 2), "commit turns a supported ghost into a solid block")
+	_check(not world.has_blueprint(TARGET) and world.get_voxel_material(TARGET) == 2,
 		"construction preserves supplied material and removes only the completed ghost")
 	_check(nav.is_walkable(TARGET) and not nav.is_walkable(TARGET + Vector3i.DOWN),
 		"commit replaces covered floor node with newly walkable block top")
@@ -214,7 +215,7 @@ func _test_commit_and_support_loss() -> void:
 		"one committed voxel updates a bounded neighborhood instead of rebuilding the graph")
 	_check(world.is_build_ready(TARGET + Vector3i.UP),
 		"finishing lower block unlocks construction of its planned upper layer")
-	_check(not world.commit_build(TARGET, 4) and world.get_voxel_material(TARGET) == 3,
+	_check(not world.commit_build(TARGET, 4) and world.get_voxel_material(TARGET) == 2,
 		"repeated commit cannot overwrite a finished voxel or consume another plan")
 	world.place_blueprint(TARGET + Vector3i.UP * 2)
 	world.request_remove_voxel(TARGET + Vector3i.DOWN)
@@ -233,9 +234,9 @@ func _test_carry_interrupt() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	var manager: Node = world.get_node("TaskManager")
 	world.place_blueprint(TARGET)
-	_stock(world, 3)
+	_stock(world, 2)
 	_check(_start_carrying(world), "builder fetches real stock and starts a route to its blueprint")
-	_check(worker.carried_material == 3 and world.get_warehouse().total_count() == 0 and _resources(world).is_empty(),
+	_check(worker.carried_material == 2 and world.get_warehouse().total_count() == 0 and _resources(world).is_empty(),
 		"in-flight construction material exists once in worker cargo")
 	var route: Array[Vector3i] = worker._path.duplicate()
 	if route.size() >= 3:
@@ -250,7 +251,7 @@ func _test_carry_interrupt() -> void:
 		_check(worker.global_position.is_equal_approx(before) and worker.carried_material == 0,
 			"interrupted builder stays in place and relinquishes cargo")
 		var dropped := _resources(world)
-		_check(dropped.size() == 1 and dropped[0].material_id == 3 and not dropped[0].stored and not dropped[0].freeze,
+		_check(dropped.size() == 1 and dropped[0].material_id == 2 and not dropped[0].stored and not dropped[0].freeze,
 			"build interruption restores exactly one freely simulated haulable resource")
 		_check(world.has_blueprint(TARGET) and _task_at(manager, TARGET).get("state", -1) == Tasks.TaskState.PENDING,
 			"route interruption returns surviving blueprint to pending construction")
@@ -273,7 +274,7 @@ func _test_fetch_interrupt() -> void:
 	var manager: Node = world.get_node("TaskManager")
 	worker.reset_to(Vector3i(12, 0, 9))
 	world.place_blueprint(TARGET)
-	_stock(world, 4)
+	_stock(world, 2)
 	for frame in range(45):
 		_tick(world)
 		if worker.state == Worker.State.FETCHING_RESOURCE:
@@ -307,7 +308,7 @@ func _test_blueprint_interrupt() -> void:
 	var manager: Node = world.get_node("TaskManager")
 	world.place_blueprint(TARGET)
 	world.place_blueprint(TARGET + Vector3i.UP)
-	_stock(world, 4)
+	_stock(world, 2)
 	_check(_start_carrying(world), "support-loss fixture begins with an actual carrying builder")
 	world.request_remove_voxel(TARGET + Vector3i.DOWN)
 	_tick(world)
@@ -319,8 +320,8 @@ func _test_blueprint_interrupt() -> void:
 		"worker abandons invalidated blueprint and clears its carrying route")
 	var cargo_count := 0
 	for body in _resources(world):
-		cargo_count += 1 if body.material_id == 4 else 0
-	_check(cargo_count == 1, "invalidating a carried blueprint returns exactly its one original gold resource")
+		cargo_count += 1 if body.material_id == 2 else 0
+	_check(cargo_count == 2, "support loss returns one carried stone plus the mined stone foundation, without duplication")
 	_check(world.get_voxel_material(TARGET) == 0, "cancelled construction never materializes an unsupported solid")
 	scene.free()
 
@@ -346,30 +347,35 @@ func _test_click_dispatch() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	world.enable_controls = true
+	var player: Node = scene.get_node("PlayerController")
+	player.set_mode(PlayerController.Mode.BUILD)
 	await physics_frame
 	await physics_frame
-	var camera: Camera3D = scene.get_node("Camera3D")
+	var camera: Camera3D = scene.get_node("CameraBase/CameraElevation/Camera3D")
 	var click := InputEventMouseButton.new()
-	click.button_index = MOUSE_BUTTON_RIGHT
+	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
 	click.position = camera.unproject_position(world.to_global(Vector3(TARGET) + Vector3(0.5, 0.001, 0.5)))
-	world._unhandled_input(click)
+	player._unhandled_input(click)
+	player._physics_process(0.0)
 	world._physics_process(0.0)
-	_check(world.has_blueprint(TARGET), "PPM on a solid top places a blueprint in the immediately adjacent empty cell")
-	_check(world.get_voxel_material(TARGET) == 0, "PPM places only a ghost and consumes no resource")
+	_check(world.has_blueprint(TARGET), "Build-mode LPM on a solid top places a blueprint in the immediately adjacent empty cell")
+	_check(world.get_voxel_material(TARGET) == 0, "Build-mode LPM places only a ghost and consumes no resource")
 	click.position = camera.unproject_position(world.to_global(Vector3(TARGET) + Vector3(0.5, 1.001, 0.5)))
-	world._unhandled_input(click)
+	player._unhandled_input(click)
+	player._physics_process(0.0)
 	world._physics_process(0.0)
-	_check(world.has_blueprint(TARGET + Vector3i.UP), "PPM can pick an unbuilt ghost top to plan the next layer")
-	click.button_index = MOUSE_BUTTON_LEFT
+	_check(world.has_blueprint(TARGET + Vector3i.UP), "Build-mode LPM can pick an unbuilt ghost top to plan the next layer")
+	player.set_mode(PlayerController.Mode.MINE)
 	click.position = camera.unproject_position(world.to_global(Vector3(ORE) + Vector3(0.5, 1.001, 0.5)))
-	world._unhandled_input(click)
+	player._unhandled_input(click)
+	player._physics_process(0.0)
 	world._physics_process(0.0)
 	var mine_count := 0
 	for task: Dictionary in world.get_node("TaskManager").tasks:
 		mine_count += 1 if task.type == Tasks.TaskType.MINE and task.target_cell == ORE else 0
 	_check(mine_count == 1 and world.get_voxel_material(ORE) == 3,
-		"LPM continues to queue mining while PPM now plans construction")
+		"Mine-mode LPM queues mining after leaving Build mode")
 	scene.free()
 
 
@@ -383,12 +389,12 @@ func _test_two_level_construction() -> void:
 	world.place_blueprint(TARGET + Vector3i.UP)
 	world.place_blueprint(step)
 	for item in range(3):
-		_stock(world, 3)
+		_stock(world, 2)
 	for frame in range(480):
 		_tick(world)
 		if worker.state == Worker.State.WORKING:
 			break
-	_check(worker.state == Worker.State.WORKING and worker.carried_material == 3,
+	_check(worker.state == Worker.State.WORKING and worker.carried_material == 2,
 		"construction worker reaches its work position carrying the reserved material")
 	var first_target: Vector3i = worker.current_task.get("target_cell", Vector3i(-1, -1, -1))
 	for frame in range(50):
@@ -403,8 +409,8 @@ func _test_two_level_construction() -> void:
 		if world.get_voxel_material(TARGET + Vector3i.UP) != 0:
 			break
 	_check(upper_started_with_support, "upper BUILD is only claimed after lower construction becomes solid")
-	_check(world.get_voxel_material(step) == 3 and world.get_voxel_material(TARGET) == 3
-		and world.get_voxel_material(TARGET + Vector3i.UP) == 3,
+	_check(world.get_voxel_material(step) == 2 and world.get_voxel_material(TARGET) == 2
+		and world.get_voxel_material(TARGET + Vector3i.UP) == 2,
 		"worker can build a step and use its new navigation surface to finish a second layer")
 	_check(world.get_warehouse().total_count() == 0 and _resources(world).is_empty()
 		and worker.carried_material == 0,
@@ -422,6 +428,10 @@ func _test_complete_core_loop() -> void:
 	var manager: Node = world.get_node("TaskManager")
 	worker.move_speed = 12.0
 	world.place_blueprint(TARGET)
+	# Now the small block requires stone; keep the real MINE -> HAUL -> BUILD flow.
+	world.voxels[Integrity.index_of(ORE)] = 2
+	world._rebuild_static()
+	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	manager.add_mine_task(ORE)
 	var saw_mining := false
 	var saw_hauling := false
@@ -438,8 +448,8 @@ func _test_complete_core_loop() -> void:
 			break
 	_check(saw_mining and saw_hauling, "builder obtains its material through autonomous mining and physical hauling")
 	_check(saw_fetching and saw_building, "worker fetches stored material and performs timed construction beside its blueprint")
-	_check(world.get_voxel_material(ORE) == 0 and world.get_voxel_material(TARGET) == 3,
-		"MINE -> HAUL -> BUILD transfers the original copper material into the new structure")
+	_check(world.get_voxel_material(ORE) == 0 and world.get_voxel_material(TARGET) == 2,
+		"MINE -> HAUL -> BUILD transfers the mined stone into its matching structure")
 	_check(not world.has_blueprint(TARGET) and world.get_warehouse().total_count() == 0,
 		"completed core loop removes ghost and consumes exactly its one warehouse resource")
 	_check(_resources(world).is_empty() and worker.carried_material == 0,
@@ -468,7 +478,8 @@ func _test_boundary_blueprint_picking() -> void:
 		"a ray which misses all voxels returns the distinct no-hit sentinel")
 	_check(world._trace_build_cell(origin, direction, 1.0) == Vector3i(-999, -999, -999),
 		"the same wall beyond maximum ray distance is a genuine miss")
-	var camera: Camera3D = scene.get_node("Camera3D")
+	var camera: Camera3D = scene.get_node("CameraBase/CameraElevation/Camera3D")
+	scene.get_node("CameraBase").set_process(false)
 	camera.global_position = world.to_global(origin)
 	camera.look_at(world.to_global(ground_point), Vector3.UP)
 	await physics_frame
@@ -484,8 +495,11 @@ func _test_boundary_blueprint_picking() -> void:
 
 func _fill_warehouse_space(world: Node) -> void:
 	# Pending collapse voxels occupy the whole in-chunk storage shaft without
-	# changing the already valid navigation route. A large rubble cube closes
-	# the small part of the bounded stock volume above the chunk ceiling.
+	# changing the already valid navigation route. Physical rubble also closes
+	# the space above the flat plate inside y=0 and the part above the ceiling.
+	var bottom: Node = world.spawn_debris(2,
+		world.to_global(Vector3(2.5, Catalog.STOCKPILE_HEIGHT + 0.5, 2.5)), false, true)
+	bottom.sleeping = true
 	for y in range(1, Integrity.SIZE):
 		for x in range(1, 4):
 			for z in range(1, 4):
@@ -498,6 +512,11 @@ func _test_warehouse_obstacles_and_capacity() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var warehouse: Node = world.get_warehouse()
+	# Fill the space immediately above the 15 cm platform first, so this test's
+	# y=1 obstacle intersects the first available slot without replacing ID10.
+	var bottom: Node = world.spawn_debris(2,
+		world.to_global(Vector3(2.5, Catalog.STOCKPILE_HEIGHT + 0.5, 2.5)), false, true)
+	bottom.sleeping = true
 	var obstacle := Vector3i(2, 1, 2)
 	var cube := AABB(Vector3(obstacle), Vector3.ONE)
 	var default_drop: Vector3 = world.to_local(warehouse.next_drop_position())
@@ -521,6 +540,7 @@ func _test_warehouse_obstacles_and_capacity() -> void:
 		Vector3.ONE * 0.4).intersects(cube),
 		"a full-size loose rubble body blocks a drop slot even when it is not stored stock")
 	loose.free()
+	bottom.free()
 	_fill_warehouse_space(world)
 	_check(not warehouse.next_drop_position().is_finite(),
 		"completely occupied bounded warehouse reports failure instead of searching above its stock zone")

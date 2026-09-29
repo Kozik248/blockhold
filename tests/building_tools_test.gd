@@ -1,0 +1,165 @@
+extends SceneTree
+## Integration of typed plans, whole-object mutations, quarry and real collision.
+
+const Catalog = preload("res://scripts/block_catalog.gd")
+const ANCHOR := Vector3i(8, 5, 8)
+var checks := 0
+var failures := 0
+var completed := false
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _check(condition: bool, description: String) -> void:
+	checks += 1
+	if not condition:
+		failures += 1
+		printerr("FAIL: " + description)
+
+
+func _fixture() -> Node:
+	var scene: Node = load("res://scenes/main.tscn").instantiate()
+	var world: Node = scene.get_node("VoxelWorldManager")
+	world.preset = 6 # Fixture budownictwa ma pięć płaskich warstw.
+	root.add_child(scene)
+	world.enable_controls = false
+	world.set_physics_process(false)
+	world.get_node("WorkerAI").set_physics_process(false)
+	for resource in world.get_node("Debris").get_children():
+		resource.free()
+	return scene
+
+
+func _run() -> void:
+	_test_types_and_rotation()
+	_test_brick_atomicity()
+	_test_quarry_bounds()
+	await _test_shape_and_stockpile()
+	await _test_built_rack()
+	_check(completed, "all asynchronous integration cases completed without script errors")
+	print("%s: building tools (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
+	quit(0 if failures == 0 else 1)
+
+
+func _test_types_and_rotation() -> void:
+	var scene := _fixture()
+	var world: Node = scene.get_node("VoxelWorldManager")
+	for id in Catalog.BUILDABLE_IDS:
+		for rotation in range(4):
+			_check(world.request_blueprint(ANCHOR, id, rotation), "typed plan accepted %d/%d" % [id, rotation])
+			var plan: Dictionary = world.get_blueprint_state(ANCHOR)
+			_check(plan.get("id") == id and plan.get("rotation") == rotation, "plan retains type and quarter turn")
+			var material: int = Catalog.build_material(id)
+			_check(world.commit_build(ANCHOR, material), "worker completion commits typed plan")
+			for offset in Catalog.footprint(id, rotation):
+				var state: Dictionary = world.get_block_state(ANCHOR + offset)
+				_check(state.id == id and state.rotation == rotation and state.anchor == ANCHOR and state.material == material,
+					"every occupied cell resolves to one typed rotated object and its original resource")
+			_check(not world.has_blueprint(ANCHOR), "commit removes ghost")
+			world.request_remove_voxel(ANCHOR)
+			world._physics_process(0.0)
+			for offset in Catalog.footprint(id, rotation):
+				_check(world.get_voxel_material(ANCHOR + offset) == 0, "whole object is removed")
+			var resources := world.get_node("Debris").get_children()
+			_check(resources.size() == 1 and resources[0].material_id == material, "one consumed resource produces exactly one salvage")
+			for resource in resources:
+				resource.free()
+	scene.free()
+
+
+func _test_brick_atomicity() -> void:
+	var scene := _fixture()
+	var world: Node = scene.get_node("VoxelWorldManager")
+	_check(not world.place_blueprint(Vector3i(15, 5, 8), Catalog.BRICK, 0), "brick rejects out-of-map second cell")
+	world.place_blueprint(ANCHOR + Vector3i.RIGHT, Catalog.SMALL)
+	_check(not world.place_blueprint(ANCHOR, Catalog.BRICK), "brick rejects overlap at its second cell")
+	_check(not world.has_blueprint(ANCHOR), "failed footprint validation leaves no partial plan")
+	world._erase_blueprint(ANCHOR + Vector3i.RIGHT)
+	world.get_node("TaskManager").clear_tasks()
+	world.place_blueprint(ANCHOR, Catalog.BRICK)
+	world.commit_build(ANCHOR, 2)
+	_check(world.request_quarry(ANCHOR, Vector3i(2, 1, 1)) == 1, "both brick halves create one MINE")
+	_check(world.request_mine(ANCHOR + Vector3i.RIGHT) and world.get_node("TaskManager").tasks.size() == 1,
+		"single click on second half shares the existing whole-object MINE")
+	world.request_remove_voxel(ANCHOR + Vector3i.RIGHT)
+	world._physics_process(0.0)
+	_check(not world.block_states.has(ANCHOR) and world.get_node("TaskManager").tasks.is_empty(), "secondary-cell removal clears record and tasks")
+	world.place_blueprint(ANCHOR, Catalog.BRICK)
+	world.place_blueprint(ANCHOR + Vector3i.UP, Catalog.SMALL)
+	world.request_remove_voxel(ANCHOR + Vector3i.DOWN)
+	world._physics_process(0.0)
+	_check(not world.has_blueprint(ANCHOR) and not world.has_blueprint(ANCHOR + Vector3i.RIGHT)
+		and not world.has_blueprint(ANCHOR + Vector3i.UP), "support loss prunes full brick and dependent upper plan")
+	scene.free()
+
+
+func _test_quarry_bounds() -> void:
+	var scene := _fixture()
+	var world: Node = scene.get_node("VoxelWorldManager")
+	_check(world.request_quarry(Vector3i(15, 4, 15), Vector3i(9, 3, 9)) == 3, "quarry clips XZ and includes exactly three downward layers")
+	_check(world.request_quarry(Vector3i(15, 4, 15), Vector3i(9, 3, 9)) == 0, "repeat quarry adds no duplicates")
+	for task in world.get_node("TaskManager").tasks:
+		_check(task.target_cell.x == 15 and task.target_cell.z == 15 and task.target_cell.y in [2, 3, 4], "task lies inside the preview volume")
+	_check(world.request_quarry(Vector3i(0, 0, 0), Vector3i(1, 16, 1)) == 1, "depth clips at bottom of chunk")
+	_check(world.request_quarry(Vector3i(8, 15, 8), Vector3i(3, 3, 3)) == 0, "air creates no MINE")
+	_check(world.request_quarry(Vector3i(-1, 4, 4), Vector3i.ONE) == 0, "outside anchor rejected")
+	scene.free()
+
+
+func _test_shape_and_stockpile() -> void:
+	var scene := _fixture()
+	var world: Node = scene.get_node("VoxelWorldManager")
+	world.place_blueprint(ANCHOR, Catalog.STAIRS, 0)
+	world.commit_build(ANCHOR, Catalog.build_material(Catalog.STAIRS))
+	await physics_frame
+	await physics_frame
+	for depth in [0.25, 0.75]:
+		var start: Vector3 = world.to_global(Vector3(ANCHOR) + Vector3(0.5, 2, depth))
+		var query := PhysicsRayQueryParameters3D.create(start, start + Vector3.DOWN * 3, 2)
+		var hit: Dictionary = world.get_world_3d().direct_space_state.intersect_ray(query)
+		_check(not hit.is_empty() and absf(world.to_local(hit.position).y - (6.0 if depth < 0.5 else 5.5)) < 0.001,
+			"stair collider has the real tread height")
+	var empty_ray := Vector3(ANCHOR) + Vector3(-1, 0.75, 0.75)
+	var solid_ray := Vector3(ANCHOR) + Vector3(-1, 0.75, 0.25)
+	_check(world._trace_build_cell(empty_ray, Vector3.RIGHT, 3.0) == world.NO_BUILD_HIT, "build ray passes through empty half above low tread")
+	_check(world._trace_build_cell(solid_ray, Vector3.RIGHT, 3.0) == ANCHOR + Vector3i.LEFT, "upper stair tread obstructs the build ray")
+	world.request_remove_voxel(ANCHOR)
+	world._physics_process(0.0)
+	for resource in world.get_node("Debris").get_children():
+		resource.free()
+	world.place_blueprint(ANCHOR, Catalog.STOCKPILE)
+	world.commit_build(ANCHOR, Catalog.build_material(Catalog.STOCKPILE))
+	var body: Node = world.deposit_resource(2, ANCHOR)
+	_check(body != null, "completed depot accepts a real deposit")
+	if body != null:
+		var center: Vector3 = world.to_local(body.global_position)
+		_check(center.x - 0.2 >= ANCHOR.x and center.x + 0.2 <= ANCHOR.x + 1
+			and center.z - 0.2 >= ANCHOR.z and center.z + 0.2 <= ANCHOR.z + 1, "resource fits entirely on stockpile top")
+		for frame in range(120):
+			await physics_frame
+		_check(body.stored and body.sleeping and world.get_warehouse().total_count() == 1, "Jolt settles delivered stone on physical stockpile without losing storage")
+	scene.free()
+
+
+func _test_built_rack() -> void:
+	var scene := _fixture()
+	var world: Node = scene.get_node("VoxelWorldManager")
+	var worker: Node = world.get_node("WorkerAI")
+	world.place_blueprint(ANCHOR, Catalog.WEAPON_RACK, 3)
+	world.commit_build(ANCHOR, Catalog.build_material(Catalog.WEAPON_RACK))
+	_check(world._additional_racks.size() == 1 and world._additional_racks[0].is_available(), "finished rack is usable")
+	world._request_rearm()
+	_check(worker.state == WorkerAI.State.EQUIPPING, "F sends civilian to constructed rack")
+	for frame in range(500):
+		world._physics_process(1.0 / 60.0)
+		worker._physics_process(1.0 / 60.0)
+		if worker.role == WorkerAI.Role.KNIGHT:
+			break
+	_check(worker.role == WorkerAI.Role.KNIGHT, "civilian equips only after reaching built rack")
+	world.request_remove_voxel(ANCHOR)
+	world._physics_process(0.0)
+	_check(world._additional_racks.is_empty(), "destroyed rack loses functional registration")
+	scene.free()
+	completed = true

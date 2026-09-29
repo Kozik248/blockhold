@@ -1,14 +1,16 @@
 # Zbrojownia, klasy i walka — PoC Filaru 5
 
+Aktualizacja narzędzi: F5 otwiera scenariusz 7; ten demonstrator wybierz klawiszem 6. Reset przeniesiono na **Home**. Budowanie obsługuje **Buduj → typ → LPM**, a R obraca projekt. Szczegóły: [BUILD_TOOLS.md](BUILD_TOOLS.md).
+
 Gotowa scena `scenes/main.tscn` uruchamia demonstrator **6**. Jeden zielony cywil stoi obok drewnianej zbrojowni. Po poleceniu przezbrojenia podchodzi do niej, otrzymuje niebiesko-srebrny wygląd, miecz i tarczę, a następnie sam przechwytuje przeciwników. Zachowana jest dotychczasowa pętla MINE → HAUL → BUILD oraz oblężenie kryształu.
 
 ## Uruchomienie
 
 1. Otwórz `project.godot` w Godot 4 z Jolt Physics i naciśnij **F5**. Jeśli zmieniałeś tryb, naciśnij **6**.
-2. Kliknij **PPM na drewniany stojak** albo naciśnij **E**. Polecenie dotyczy jedynego pracownika demonstratora; nie trzeba go zaznaczać. Klasa zmienia się dopiero po dojściu na pole zbrojowni `(4,0,8)`.
+2. Kliknij **PPM na drewniany stojak** albo naciśnij **F**. Polecenie dotyczy jedynego pracownika demonstratora; nie trzeba go zaznaczać. Klasa zmienia się dopiero po dojściu na pole zbrojowni `(4,0,8)`.
 3. Pierwszy wróg pojawi się po **15 s** w `(15,0,15)`. Rycerz wykrywa przeciwników w promieniu **8 m**, wybiera dostępne stanowisko obok celu i podchodzi zwykłą trasą A*. Wróg stojący obok rycerza przerywa bicie muru lub kryształu i odpowiada na ataki.
 4. Po pojawieniu się pierwszego wroga naciśnij **P**, aby zatrzymać kolejne spawny i obejrzeć jeden pojedynek. HP obu stron jest widoczne w panelu. Rycerz nie leczy się po zwycięstwie, więc kolejne fale mogą go zabić.
-5. Po śmierci wroga zostaje fizyczny klocek. Gdy osiądzie, zgłasza HAUL. Rycerz go nie podniesie: do sprzątania potrzebny jest cywil. **R** odtwarza mapę, zdrowie i rolę cywilną. **K** usuwa przeciwników testowo, bez nagrody. **5** wybiera samą próbę oblężenia i paniki, **4** budowanie bez wrogów.
+5. Po śmierci wroga zostaje fizyczny klocek. Gdy osiądzie, zgłasza HAUL. Rycerz go nie podniesie: do sprzątania potrzebny jest cywil. **Home** odtwarza mapę, zdrowie i rolę cywilną. **K** usuwa przeciwników testowo, bez nagrody. **5** wybiera samą próbę oblężenia i paniki, **4** budowanie bez wrogów.
 
 **LPM** nadal zleca kopanie, **PPM poza stojakiem** stawia blueprint, a **Shift+LPM** usuwa blok natychmiast. Po przezbrojeniu jedynej jednostki zadania pozostają w kolejce dla przyszłego cywila. Stojak ma pierwszeństwo przed stawianiem blueprintu, ale nie można kliknąć go przez mur.
 
@@ -18,12 +20,12 @@ Gotowa scena `scenes/main.tscn` uruchamia demonstrator **6**. Jeden zielony cywi
 - `scripts/enemy_ai.gd`: priorytet pojedynku, obrażenia, śmierć i łup.
 - `scripts/weapon_rack.gd`: model stojaka, obszar kliknięcia, sprawdzanie dostępności i wydanie wyposażenia.
 - `scripts/combat_rules.gd`: wspólna walidacja kontaktu obu walczących stron.
-- `scripts/voxel_world_manager.gd`: polecenia PPM/E, tryb 6, HUD, reset oraz ochrona pola zbrojowni przed zabudową.
+- `scripts/voxel_world_manager.gd`: polecenia PPM/F, tryb 6, HUD, reset oraz ochrona pola zbrojowni przed zabudową.
 - `scripts/enemy_spawner.gd`: rozróżnienie śmierci bojowej i testowego usunięcia.
 
 ```text
 Main
-├── Camera3D / Sun / WorldEnvironment / Ground
+├── CameraBase → CameraElevation → Camera3D / Sun / WorldEnvironment / Ground
 ├── VoxelWorldManager
 │   ├── VoxelPathfinder
 │   ├── StructuralIntegrityManager

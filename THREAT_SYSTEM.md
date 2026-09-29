@@ -1,12 +1,14 @@
 # Kryształ, oblężenie i panika — PoC Filaru 5
 
+Aktualizacja narzędzi: F5 otwiera scenariusz 7; ten demonstrator wybierz klawiszem 5. Reset przeniesiono na **Home**. Budowanie obsługuje **Buduj → typ → LPM**, a R obraca projekt. Szczegóły: [BUILD_TOOLS.md](BUILD_TOOLS.md).
+
 Klawisz **5** wybiera demonstrator oblężenia: platformę 16×16, kryształ w `(8,0,8)`, zamknięty mur na trzech poziomach i pracownika wewnątrz. Domyślny tryb **6** dodaje [zbrojownię i walkę](COMBAT_SYSTEM.md). Pierwszy wróg pojawia się po 15 sekundach na podporze `(15,0,15)`. Współrzędne jednostek nadal oznaczają **blok pod stopami**, a nie zajmowane przez kapsułkę powietrze.
 
 ## Drzewo sceny
 
 ```text
 Main
-├── Camera3D / WorldEnvironment / Sun / Ground
+├── CameraBase → CameraElevation → Camera3D / WorldEnvironment / Sun / Ground
 ├── VoxelWorldManager
 │   ├── HomeCrystal (Node3D, home_crystal.gd)
 │   │   └── model kryształu i złota podstawa tworzone w _ready()
@@ -67,7 +69,7 @@ W `scenes/main.tscn` wszystko jest już podłączone. Po F5:
 3. Do próby własnej budowy użyj **Shift+LPM** albo zwykłego MINE, aby wykonać dwublokowe przejście w istniejącym murze. Pracownik musi mieć drogę do magazynu `(2,0,2)`. **LPM** zleca kopanie, **PPM** planuje brakujące klocki od dołu. Surowce z rozbiórki można przenieść do magazynu i zużyć na nowy mur. Wyższe warstwy wymagają dostępnego stanowiska obok: zaplanuj także schodki lub podest roboczy, tak jak w demonstratorze budowania. Nie usuwaj platformy pod kryształem.
 4. Jednopoziomowy murek jest schodkiem; dwa poziomy już blokują zwykły krok. Demonstrator ma trzy poziomy, aby pokazać wybijanie przejścia z miejscem na głowę. Zamknięty obwód przykładu to `x=6..10, z=6..10`, z blokami na brzegu na `y=1..3`; kryształ pozostaje w środku.
 5. Naciśnij P, aby wznowić fale i obserwować wyłom w przebudowanej obronie. Shift+LPM może też przerwać aktywny krok na moście — wróg nie przejdzie nad luką.
-6. **R** rozpoczyna próbę od nowa. **4** otwiera wcześniejszy demonstrator logistyki i budowania bez zagrożeń. **1–3** zachowują wcześniejsze testy.
+6. **Home** rozpoczyna próbę od nowa. **4** otwiera wcześniejszy demonstrator logistyki i budowania bez zagrożeń. **1–3** zachowują wcześniejsze testy.
 
 Przy montażu w innej scenie dodaj dzieci świata `HomeCrystal`, `EnemySpawner`, `Enemies`, podepnij odpowiednie skrypty i zachowaj `scenes/enemy.tscn`. Wywołaj kolejno:
 

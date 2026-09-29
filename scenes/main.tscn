@@ -9,6 +9,10 @@
 [ext_resource type="Script" path="res://scripts/home_crystal.gd" id="7_crystal"]
 [ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="8_spawner"]
 [ext_resource type="Script" path="res://scripts/weapon_rack.gd" id="9_rack"]
+[ext_resource type="Script" path="res://scripts/rts_camera_controller.gd" id="10_camera"]
+[ext_resource type="Script" path="res://scripts/main_hud.gd" id="11_hud"]
+[ext_resource type="Script" path="res://scripts/player_controller.gd" id="12_player"]
+[ext_resource type="Script" path="res://scripts/quarry_marker.gd" id="13_quarry"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -77,12 +81,20 @@ light_color = Color(1, 0.91, 0.77, 1)
 light_energy = 1.4
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1118362235]
-transform = Transform3D(0.7808667, -0.2689393, 0.56384295, 0, 0.90258527, 0.4305111, -0.6246977, -0.33617178, 0.70479876, 24, 23, 30)
-projection = 1
+[node name="CameraBase" type="Node3D" parent="."]
+position = Vector3(0, 1, 0)
+rotation = Vector3(0, 0.6981317, 0)
+script = ExtResource("10_camera")
+
+[node name="CameraElevation" type="Node3D" parent="CameraBase"]
+rotation = Vector3(-1.0035643, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraBase/CameraElevation" unique_id=1118362235]
+position = Vector3(0, 0, 34)
 current = true
-size = 27.0
-far = 200.0
+fov = 50.0
+near = 0.1
+far = 1000.0
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=265005783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -97,7 +109,9 @@ shape = SubResource("Shape_ground")
 [node name="VoxelWorldManager" type="Node3D" parent="." unique_id=147579411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
 script = ExtResource("1_world")
-preset = 5
+preset = 7
+
+[node name="Environment" type="Node3D" parent="VoxelWorldManager"]
 
 [node name="WeaponRack" type="Node3D" parent="VoxelWorldManager"]
 script = ExtResource("9_rack")
@@ -168,25 +182,18 @@ theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="HUD/Panel/Text" unique_id=129246976]
 layout_mode = 2
-text = "BLOCKHOLD  /  VOXEL LAB"
+text = "BLOCKHOLD"
 label_settings = SubResource("Label_title")
 
 [node name="Controls" type="Label" parent="HUD/Panel/Text" unique_id=1516156965]
 layout_mode = 2
-text = "LPM           Zleć wykopanie bloku
-PPM           Postaw niebieski projekt
-Shift+LPM  Usuń od razu (test przerwań)
-R                Odbuduj scenę
-1–4            Wieża / chunk / schody / praca
-5               Oblężenie i kryształ
-6 / E          Walka / przezbrój w zbrojowni
-P / K          Pauza spawnera / usuń wrogów"
+text = "WASD: ruch · Q/E: wysokość\nMMB: obrót · Rolka: zoom"
 label_settings = SubResource("Label_body")
 
 [node name="Caption" type="Label" parent="HUD/Panel/Text" unique_id=1073064526]
 modulate = Color(0.6, 0.73, 0.8, 1)
 layout_mode = 2
-text = "MINE  →  HAUL  →  MAGAZYN  →  BUILD"
+text = "ZAPLANUJ  →  ZBUDUJ  →  ROZWIJAJ"
 
 [node name="WorkerStatus" type="Label" parent="HUD/Panel/Text" unique_id=677979519]
 custom_minimum_size = Vector2(335, 0)
@@ -214,3 +221,12 @@ layout_mode = 2
 autowrap_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.7, 1, 1)
 text = "Cywil: 100/100 HP"
+
+[node name="MainHUD" type="CanvasLayer" parent="."]
+script = ExtResource("11_hud")
+
+[node name="QuarryMarker" type="Node3D" parent="."]
+script = ExtResource("13_quarry")
+
+[node name="PlayerController" type="Node" parent="."]
+script = ExtResource("12_player")

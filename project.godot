@@ -28,6 +28,7 @@ window/stretch/aspect="expand"
 3d_physics/layer_2="Static voxels"
 3d_physics/layer_3="Debris"
 3d_physics/layer_4="Interactions"
+3d_physics/layer_5="Trees"
 
 [physics]
 

@@ -3,7 +3,11 @@ extends RigidBody3D
 ## Fizyczny gruz/surowiec. Mesh i Shape są współdzielone.
 ## Dopiero leżący, uśpiony surowiec zgłasza zadanie transportu.
 
+enum ResourceType { STONE_CHUNK, ORE_CHUNK, WOOD_LOG, WOOD_PLANK }
+const Catalog = preload("res://scripts/block_catalog.gd")
+
 var material_id: int = 2
+var resource_type: ResourceType = ResourceType.STONE_CHUNK
 var stored: bool = false
 var picked_up: bool = false
 var voxel_world: Node3D
@@ -11,9 +15,13 @@ var voxel_world: Node3D
 var _quiet_time := 0.0
 var _task_manager: Node
 var _registration_time := 0.0
+var _full_size_geometry := false
 
 
-func configure(block_mesh: BoxMesh, block_shape: BoxShape3D) -> void:
+func configure(block_mesh: Mesh, block_shape: Shape3D) -> void:
+	# Full voxel collapse keeps its original silhouette and collider; small
+	# collectible resources receive typed visuals in configure_resource().
+	_full_size_geometry = block_shape is BoxShape3D and (block_shape as BoxShape3D).size.length() > 1.0
 	mass = 2.0
 	can_sleep = true
 	sleeping = false # Nowy gruz ma najpierw SPAŚĆ.
@@ -43,12 +51,24 @@ func configure_resource(
 	_task_manager = task_manager
 	voxel_world = world
 	material_id = resource_material
+	resource_type = ResourceType.WOOD_LOG if material_id == Catalog.WOOD_LOG else (
+		ResourceType.ORE_CHUNK if material_id in [3, 4] else ResourceType.STONE_CHUNK)
+	if material_id == Catalog.WOOD_PLANK:
+		resource_type = ResourceType.WOOD_PLANK
 	stored = is_stored
 	_registration_time = 0.0
+	if not _full_size_geometry and Catalog.is_resource_material(material_id):
+		var visual := get_node_or_null("MeshInstance3D") as MeshInstance3D
+		var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
+		if visual != null:
+			visual.mesh = Catalog.resource_mesh(material_id)
+		if collision != null:
+			collision.shape = Catalog.resource_shape(material_id)
 
 
 func is_available() -> bool:
-	return sleeping and not picked_up and not stored and not is_queued_for_deletion()
+	return Catalog.is_resource_material(material_id) and sleeping and not picked_up \
+		and not stored and not is_queued_for_deletion()
 
 
 func take() -> int:
@@ -62,7 +82,7 @@ func take() -> int:
 func take_stored() -> int:
 	# Pobranie magazynowe jest osobnym API; zwykły HAUL nadal nie może
 	# zabrać odłożonego zasobu. Rezerwację sprawdza WarehouseInventory.
-	if not stored or not sleeping or picked_up or is_queued_for_deletion():
+	if not Catalog.is_resource_material(material_id) or not stored or not sleeping or picked_up or is_queued_for_deletion():
 		return 0
 	return _consume()
 

@@ -172,7 +172,7 @@ func _test_rearm_stock_and_cargo() -> void:
 	var manager: Node = world.get_node("TaskManager")
 	worker.reset_to(Vector3i(12, 0, 2))
 	world.place_blueprint(Vector3i(3, 1, 5))
-	var stock: Node = world.deposit_resource(3)
+	var stock: Node = world.deposit_resource(2)
 	stock.sleeping = true
 	worker._physics_process(0.51)
 	_check(worker.state == WorkerAI.State.FETCHING_RESOURCE and not worker.current_task.is_empty(),
@@ -193,13 +193,13 @@ func _test_rearm_stock_and_cargo() -> void:
 	manager = world.get_node("TaskManager")
 	worker.move_speed = 10.0
 	world.place_blueprint(Vector3i(3, 1, 5))
-	stock = world.deposit_resource(3)
+	stock = world.deposit_resource(2)
 	stock.sleeping = true
 	for frame in range(180):
 		_tick(world)
 		if worker.carried_material > 0:
 			break
-	_check(worker.carried_material == 3 and world.get_warehouse().total_count() == 0,
+	_check(worker.carried_material == 2 and world.get_warehouse().total_count() == 0,
 		"second build has withdrawn exactly one material before rearm")
 	id = worker.current_task.get("id", -1)
 	_check(world.get_weapon_rack().request_equip(worker), "rearm can interrupt a carried construction material")
@@ -207,7 +207,7 @@ func _test_rearm_stock_and_cargo() -> void:
 		"rearm drops the one carried build resource exactly once")
 	if not _resources(world).is_empty():
 		var drop: Node = _resources(world)[0]
-		_check(drop.material_id == 3 and not drop.stored and not drop.freeze,
+		_check(drop.material_id == 2 and not drop.stored and not drop.freeze,
 			"build interruption preserves material identity and restores physics")
 	_check(world.has_blueprint(Vector3i(3, 1, 5)) and _task(manager, id).get("state", -1) == TaskManager.TaskState.PENDING,
 		"changing class leaves the unbuilt blueprint and pending construction intact")
@@ -573,7 +573,7 @@ func _test_rack_click() -> void:
 	await physics_frame
 	await physics_frame
 	var rack: Node3D = world.get_weapon_rack()
-	var camera: Camera3D = scene.get_node("Camera3D")
+	var camera: Camera3D = scene.get_node("CameraBase/CameraElevation/Camera3D")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_RIGHT
 	click.pressed = true
