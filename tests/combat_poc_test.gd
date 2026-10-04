@@ -3,6 +3,7 @@ extends SceneTree
 ## --headless --path . --script res://tests/combat_poc_test.gd
 
 const I = preload("res://scripts/structural_integrity_manager.gd")
+const RackFixture = preload("res://tests/rack_fixture.gd")
 const DT := 0.05
 var checks := 0
 var failures := 0
@@ -64,6 +65,7 @@ func _fixture() -> Node:
 	world.get_node("WorkerAI").set_physics_process(false)
 	world.get_enemy_spawner().set_physics_process(false)
 	world.get_enemy_spawner().spawning_enabled = false
+	_check(RackFixture.supply(world, world.get_weapon_rack()), "combat fixture supplies a physical sword before issuing equipment orders")
 	return scene
 
 
@@ -246,6 +248,7 @@ func _test_rearm_haul_and_unavailable_rack() -> void:
 	_check(not rack.request_equip(worker) and worker.role == WorkerAI.Role.CIVILIAN,
 		"inactive rack cannot grant the knight role")
 	rack.set_active(true)
+	_check(RackFixture.supply(world, rack), "reactivated empty rack receives replacement equipment")
 	_check(rack.request_equip(worker), "reactivated rack starts a fresh equipment route")
 	world.request_remove_voxel(rack.cell)
 	world._physics_process(DT)
@@ -304,8 +307,13 @@ func _test_duel_timing_and_loot() -> void:
 		loot._physics_process(0.3)
 		loot._physics_process(0.3)
 		var tasks: Node = world.get_node("TaskManager")
-		_check(tasks.tasks.size() == 1 and tasks.tasks[0].type == TaskManager.TaskType.HAUL,
-			"settled loot registers one civilian hauling task")
+		var hauling := 0
+		var replenishing := 0
+		for job: Dictionary in tasks.tasks:
+			hauling += int(job.type == TaskManager.TaskType.HAUL)
+			replenishing += int(job.type == TaskManager.TaskType.SUPPLY_RACK and job.state == TaskManager.TaskState.PENDING)
+		_check(hauling == 1 and replenishing == 1 and tasks.tasks.size() == 2,
+			"settled loot registers one HAUL while consumed equipment awaits one replacement sword")
 	worker._physics_process(0.1)
 	_check(worker.state == WorkerAI.State.GUARDING and worker.current_task.is_empty(),
 		"victorious knight drops its dead target and returns to guard without claiming loot")
@@ -547,6 +555,7 @@ func _test_reset_and_civilian_recovery() -> void:
 	_check(_resources(world).size() == 1, "civilian recovery leaves the dead enemy reward available")
 	world._generate_demo()
 	world.get_enemy_spawner().spawning_enabled = false
+	_check(RackFixture.supply(world, world.get_weapon_rack()), "map reset begins with empty equipment and accepts a new sword")
 	worker = _equip(world)
 	worker.take_damage(10000)
 	_spawn(world, Vector3i(15, 0, 15))

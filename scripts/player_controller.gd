@@ -2,7 +2,7 @@ class_name PlayerController
 extends Node
 ## Intencje kliknięć są kolejkowane, a raycasty wykonywane wyłącznie w fizyce.
 
-enum Mode { MINE, QUARRY, BUILD, CRAFT }
+enum Mode { MINE, QUARRY, BUILD, CRAFT, SUMMON }
 
 const Catalog = preload("res://scripts/block_catalog.gd")
 
@@ -68,7 +68,9 @@ func set_mode(next_mode: int) -> void:
 	elif mode == Mode.QUARRY:
 		_hud.set_status("LPM: ustaw początek kamieniołomu")
 	elif mode == Mode.CRAFT:
-		_hud.set_status("LPM na Pień Cieśli: 1 kłoda → 2 deski · 2 s pracy · PPM / Esc: zakończ")
+		_hud.set_status("LPM na pień: 1 kłoda → 2 deski · na kuźnię: 1 ruda + 1 deska → 1 miecz · PPM: zakończ · Esc: pauza")
+	elif mode == Mode.SUMMON:
+		_hud.set_status("LPM na Kryształ: przyzwij cywila · koszt: 1 ruda · praca: 3 s · PPM: zakończ · Esc: pauza")
 	else:
 		_update_build_status()
 
@@ -110,6 +112,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
+			var flow := get_node_or_null("../GameFlowManager")
+			if flow != null and flow.owns_game_scene():
+				return # ESC należy do menedżera przepływu aktualnej sceny.
 			set_mode(Mode.MINE)
 			get_viewport().set_input_as_handled()
 		elif mode == Mode.BUILD and (event.physical_keycode == KEY_R or event.keycode == KEY_R):
@@ -172,16 +177,47 @@ func _handle_world_click(click: Dictionary) -> void:
 		Mode.CRAFT:
 			var cell := _world.pick_mine_cell(screen)
 			if cell == VoxelWorldManager.NO_BUILD_HIT:
-				_hud.set_status("Wybierz zbudowany Pień Cieśli · 1 kłoda → 2 deski")
+				_hud.set_status("Wybierz ukończony Pień Cieśli lub Kuźnię")
 				return
 			var accepted: bool = _world.request_craft(cell)
-			_hud.set_status("Zlecono deski · czeka na kłodę i pracownika · 1 kłoda → 2 deski" if accepted else "Wybierz zbudowany Pień Cieśli · nieukończony projekt nie produkuje")
+			if accepted:
+				var station_id := _world.get_voxel_material(cell)
+				_hud.set_status("Zlecono: %s · czeka na składniki i pracownika" % Catalog.craft_text(station_id))
+			else:
+				_hud.set_status("Wybierz ukończony Pień Cieśli lub Kuźnię · projekt nie produkuje")
 		Mode.QUARRY:
 			var anchor := _world.pick_mine_cell(screen)
 			if anchor == VoxelWorldManager.NO_BUILD_HIT:
 				anchor = _world.pick_build_cell(screen)
 			if anchor != VoxelWorldManager.NO_BUILD_HIT:
 				_place_quarry(anchor)
+		Mode.SUMMON:
+			if not _pick_home_crystal(screen):
+				_hud.set_status("Wybierz bezpośrednio żywy Kryształ")
+				return
+			var accepted := _world.request_summon()
+			_hud.set_status("Zlecono przyzwanie · czeka na 1 rudę i cywila" if accepted
+				else "Kryształ jest niedostępny — przyzwanie nie zostało zlecone")
+
+
+## Called from the physics click queue. Terrain, trees and racks occlude the crystal;
+## its support block is never an alias for selecting the crystal itself.
+func _pick_home_crystal(screen: Vector2) -> bool:
+	var crystal := _world.get_home_crystal()
+	if not is_instance_valid(crystal) or not crystal.is_alive():
+		return false
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return false
+	var origin := camera.project_ray_origin(screen)
+	var endpoint := origin + camera.project_ray_normal(screen) * camera.far
+	var query := PhysicsRayQueryParameters3D.create(origin, endpoint, 2 | 8 | 16)
+	query.collide_with_areas = true
+	var hit := _world.get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return false
+	var collider := hit["collider"] as Area3D
+	return is_instance_valid(collider) and collider.name == &"PickArea" and collider.get_parent() == crystal
 
 
 func _place_quarry(anchor: Vector3i) -> void:
@@ -240,3 +276,8 @@ func _on_world_reset() -> void:
 func _clear_pending_input() -> void:
 	_clicks.clear()
 	_quarry_commit = false
+
+
+func suspend_player_input() -> void:
+	_clear_pending_input()
+	_preview.hide()

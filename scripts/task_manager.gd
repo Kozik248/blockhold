@@ -5,7 +5,7 @@ extends Node
 
 signal tasks_changed
 
-enum TaskType { MINE, HAUL, BUILD, CHOP_TREE, CRAFT_PLANKS }
+enum TaskType { MINE, HAUL, BUILD, CHOP_TREE, CRAFT_PLANKS, CRAFT_SWORD, SUPPLY_RACK, SUMMON_WORKER }
 enum TaskState { PENDING, RESERVED }
 
 const Catalog = preload("res://scripts/block_catalog.gd")
@@ -14,6 +14,8 @@ var tasks: Array[Dictionary] = []
 var _world: Node3D
 var _next_id := 1
 var _loose_build_reservations: Dictionary = {} # Resource instance ID -> BUILD/CRAFT ID.
+var _pruning := false
+var _claiming := false # Sygnały magazynu są synchroniczne, także bez await.
 
 
 func configure(world: Node3D) -> void:
@@ -62,9 +64,8 @@ func add_build_task(cell: Vector3i) -> int:
 		if task.type == TaskType.BUILD and task.target_cell == cell:
 			return task.id
 	var task := _make_task(TaskType.BUILD, cell)
-	task.resource_withdrawn = false
-	task.required_material = Catalog.build_material(int(_world.get_blueprint_state(cell).get("id", 0)))
-	if task.required_material <= 0:
+	_init_requirements(task, Catalog.build_materials(int(_world.get_blueprint_state(cell).get("id", 0))))
+	if task.requirements.is_empty():
 		return -1
 	tasks.append(task)
 	tasks_changed.emit()
@@ -74,13 +75,94 @@ func add_build_task(cell: Vector3i) -> int:
 func add_craft_task(cell: Vector3i) -> int:
 	if not is_instance_valid(_world) or not _world.is_crafting_station(cell):
 		return -1
-	# Każde kliknięcie zamawia osobną partię; jedna partia zużywa jedną kłodę.
-	var task := _make_task(TaskType.CRAFT_PLANKS, cell)
-	task.resource_withdrawn = false
-	task.required_material = Catalog.WOOD_LOG
+	var station_id: int = _world.get_block_state(cell).id
+	var task := _make_task(TaskType.CRAFT_SWORD if station_id == Catalog.FORGE else TaskType.CRAFT_PLANKS, cell)
+	_init_requirements(task, Catalog.craft_inputs(station_id))
+	# Metadane bloku są unikatowym obiektem Dictionary dla tej budowy.
+	# Usunięcie i odtworzenie stacji w tym samym miejscu nie wznawia zlecenia.
+	task.station_state = _world.block_states.get(cell)
+	task.station_id = station_id
 	tasks.append(task)
 	tasks_changed.emit()
 	return task.id
+
+
+func add_summon_task(crystal: Node3D) -> int:
+	if not is_instance_valid(_world) or not is_instance_valid(crystal) \
+			or crystal.get("_world") != _world or not crystal.is_alive() \
+			or crystal != _world.get_home_crystal():
+		return -1
+	# Jak produkcja: jedno celowe kliknięcie oznacza jedną opłaconą jednostkę.
+	var task := _make_task(TaskType.SUMMON_WORKER, crystal.cell)
+	_init_requirements(task, [3]) # ORE_CHUNK: material_id, nie indeks enuma Debris.
+	task.crystal = weakref(crystal)
+	task.crystal_lifecycle = crystal.lifecycle_id
+	tasks.append(task)
+	tasks_changed.emit()
+	return task.id
+
+
+func get_summon_crystal(task: Dictionary) -> Node3D:
+	var reference: WeakRef = task.get("crystal") as WeakRef
+	var crystal := reference.get_ref() as Node3D if reference != null else null
+	if not is_instance_valid(_world) or not is_instance_valid(crystal) \
+			or not crystal.is_inside_tree() or crystal.is_queued_for_deletion() \
+			or crystal.get("_world") != _world or not crystal.is_alive() \
+			or crystal.lifecycle_id != task.get("crystal_lifecycle", -1) \
+			or crystal.cell != task.target_cell:
+		return null
+	return crystal
+
+
+func add_supply_rack_task(rack: Node3D) -> int:
+	if not _rack_available(rack) or not rack.needs_supply():
+		return -1
+	var rack_id := rack.get_instance_id()
+	for task in tasks:
+		if task.type == TaskType.SUPPLY_RACK and task.rack_id == rack_id:
+			return task.id
+	var task := _make_task(TaskType.SUPPLY_RACK, rack.cell)
+	_init_requirements(task, [Catalog.SWORD])
+	task.rack = weakref(rack)
+	task.rack_id = rack_id
+	tasks.append(task)
+	tasks_changed.emit()
+	return task.id
+
+
+func get_supply_rack(task: Dictionary) -> Node3D:
+	var reference: WeakRef = task.get("rack") as WeakRef
+	var rack := reference.get_ref() as Node3D if reference != null else null
+	return rack if _rack_available(rack) and rack.needs_supply() else null
+
+
+func cancel_rack(rack_id: int) -> void:
+	var removed := false
+	for i in range(tasks.size() - 1, -1, -1):
+		if tasks[i].type == TaskType.SUPPLY_RACK and tasks[i].rack_id == rack_id:
+			var task := tasks[i]
+			tasks.remove_at(i)
+			_release_stock(task)
+			removed = true
+	if removed:
+		tasks_changed.emit()
+
+
+func _rack_available(rack: Node3D) -> bool:
+	return is_instance_valid(_world) and is_instance_valid(rack) \
+		and rack.is_inside_tree() and not rack.is_queued_for_deletion() \
+		and rack.get("_world") == _world and rack.has_method("needs_supply") and rack.is_available()
+
+
+func _init_requirements(task: Dictionary, materials: Array[int]) -> void:
+	task.requirements = materials.duplicate()
+	task.inputs = []
+	task.input_index = 0
+	task.delivered = []
+	task.delivered_positions = []
+	task.resource_withdrawn = false
+	task.consumed = false
+	task.required_material = materials[0] if not materials.is_empty() else 0
 
 
 func add_chop_task(tree: Node3D) -> int:
@@ -145,44 +227,50 @@ func get_next_task(
 	excluded_ids: Array[int] = []
 ) -> Dictionary:
 	# Wykluczenia należą do konkretnego pracownika: nie blokują innych agentów.
+	# Callback zapasu/HUD nie może zarezerwować zadania, zanim bieżące
+	# wywołanie przypisze wszystkie składniki i właściciela.
+	if _claiming:
+		return {}
+	_claiming = true
 	var changed := _prune_stale_tasks()
 	var nearest: Dictionary = {}
-	var nearest_distance := INF
-	var available_by_material: Dictionary = {}
+	var candidates: Array[Dictionary] = []
 	for task in tasks:
 		if task.state != TaskState.PENDING or task.id in excluded_ids:
 			continue
-		if _needs_resource(task):
-			# Wyższy projekt czeka na rzeczywistą podporę. Zadania produkcji
-			# czekają na wolną stację; każde wymaga własnego typu materiału.
-			if not _work_target_ready(task) or _station_busy(task):
-				continue
-			var material: int = task.required_material
-			if not available_by_material.has(material):
-				var warehouse := _warehouse()
-				# Przy istniejącym magazynie produkcja czeka na HAUL. Luźny
-				# materiał jest wyjątkiem wyłącznie dla startu bez magazynu.
-				available_by_material[material] = warehouse.available_count(worker_pos, material) > 0 \
-					if warehouse != null and warehouse.is_active() \
-					else _find_loose_build_resource(worker_pos, material) != null
-			if not available_by_material[material]:
-				continue
-		var distance := Vector3(worker_pos).distance_squared_to(Vector3(task.target_cell))
-		if distance < nearest_distance or (is_equal_approx(distance, nearest_distance) \
-				and (nearest.is_empty() or task.id < nearest.id)):
-			nearest = task
-			nearest_distance = distance
-	if not nearest.is_empty():
-		# Rezerwujemy konkretny surowiec oraz zadanie w tej samej funkcji,
-		# bez await. Dwóch budowniczych nie wyda tej samej sztuki materiału.
-		if _needs_resource(nearest) and not _reserve_build_resource(nearest, worker_pos):
-			nearest = {}
-		else:
-			nearest.state = TaskState.RESERVED
-			nearest.owner_id = worker_id
-			changed = true
+		if _needs_resource(task) and (not _work_target_ready(task) or _station_busy(task)):
+			continue
+		candidates.append(task)
+	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var da := Vector3(worker_pos).distance_squared_to(Vector3(a.target_cell))
+		var db := Vector3(worker_pos).distance_squared_to(Vector3(b.target_cell))
+		return a.id < b.id if is_equal_approx(da, db) else da < db)
+	for candidate in candidates:
+		if candidate not in tasks or candidate.state != TaskState.PENDING:
+			continue
+		# Nie blokujemy dalszych zadań, jeżeli bliższa receptura nie ma
+		# kompletu składników. Rezerwacja partii jest operacją atomową.
+		if _needs_resource(candidate) and not _reserve_build_resource(candidate, worker_pos):
+			continue
+		# Odświeżenie fizycznego magazynu mogło usunąć cel albo zresetować
+		# świat. Nie zwracamy uchwytu do odłączonego rekordu zadania.
+		if candidate not in tasks or (_needs_resource(candidate) and not _work_target_ready(candidate)):
+			_release_stock(candidate)
+			continue
+		nearest = candidate
+		nearest.state = TaskState.RESERVED
+		nearest.owner_id = worker_id
+		changed = true
+		var warehouse := _warehouse()
+		if warehouse != null:
+			warehouse.refresh_now()
+		break
 	if changed:
 		tasks_changed.emit()
+	_claiming = false
+	if nearest.is_empty() or nearest not in tasks \
+			or nearest.state != TaskState.RESERVED or nearest.owner_id != worker_id:
+		return {}
 	return nearest
 
 
@@ -197,17 +285,21 @@ func take_build_resource(task_id: int, owner_id: int) -> int:
 			return 0
 		if not _has_build_reservation(task):
 			return 0
-		# Przed usunięciem ciała przechodzimy w stan "materiał u pracownika".
-		# Sygnał zmiany zapasu nie może anulować prawidłowego BUILD/CRAFT.
+		var entry := _current_input(task)
+		var resource := get_build_resource(task_id)
+		if entry.is_empty() or resource == null:
+			return 0
+		# Przed usunięciem ciała zapisujemy pokwitowanie odbioru. Sygnał
+		# magazynu nie może anulować już pobranego składnika.
 		task.resource_withdrawn = true
+		entry.withdrawn = true
 		var material := 0
-		if task.get("loose_build_resource", false):
-			var resource := get_build_resource(task_id)
-			if resource != null:
-				material = resource.take()
-			_release_loose_stock(task)
+		if entry.loose:
+			material = resource.take()
+			if _loose_build_reservations.get(entry.resource_id, -1) == task.id:
+				_loose_build_reservations.erase(entry.resource_id)
 		else:
-			material = _warehouse().take_reserved(task_id, task.required_material)
+			material = _warehouse().take_reserved(entry.token, entry.material)
 		if material == 0:
 			task.resource_withdrawn = false
 			release_task(task_id, owner_id)
@@ -219,13 +311,7 @@ func get_build_resource(task_id: int) -> Node3D:
 	for task in tasks:
 		if task.id != task_id or not _needs_resource(task):
 			continue
-		if task.get("loose_build_resource", false):
-			var reference: WeakRef = task.get("build_resource") as WeakRef
-			var resource := reference.get_ref() as Node3D if reference != null else null
-			return resource if _loose_resource_available(resource, task_id, task.required_material) else null
-		var warehouse := _warehouse()
-		var resource: Node3D = warehouse.get_reserved_resource(task_id) if warehouse != null else null
-		return resource if resource != null and int(resource.get("material_id")) == task.required_material else null
+		return _input_resource(task, _current_input(task))
 	return null
 
 
@@ -238,29 +324,148 @@ func is_build_resource_loose(task_id: int) -> bool:
 
 func _reserve_build_resource(task: Dictionary, worker_pos: Vector3i) -> bool:
 	var warehouse := _warehouse()
+	var requirements: Array[int] = []
+	requirements.assign(task.requirements)
 	if warehouse != null and warehouse.is_active():
-		if warehouse.reserve(task.id, worker_pos, task.required_material):
-			task.loose_build_resource = false
+		var tokens: Array[int] = warehouse.reserve_batch(task.id, requirements, worker_pos)
+		if not tokens.is_empty():
+			for index in range(tokens.size()):
+				task.inputs.append({"material": requirements[index], "token": tokens[index],
+					"loose": false, "withdrawn": false})
+			_sync_current_input(task)
 			return true
+		if task.type not in [TaskType.SUPPLY_RACK, TaskType.SUMMON_WORKER]:
+			return false
+	elif task.type == TaskType.CRAFT_SWORD:
+		# Miecze produkujemy z zapasu magazynowego, nie z przypadkowych
+		# brył rudy pozostających po zawaleniu terenu.
 		return false
-	var resource := _find_loose_build_resource(worker_pos, task.required_material)
-	if resource == null:
-		return false
-	task.loose_build_resource = true
-	task.build_resource = weakref(resource)
-	task.build_resource_id = resource.get_instance_id()
-	_loose_build_reservations[resource.get_instance_id()] = task.id
+	var selected: Array[Node3D] = []
+	for material in requirements:
+		var resource := _find_loose_build_resource(worker_pos, material, selected)
+		if resource == null:
+			return false
+		selected.append(resource)
+	for index in range(selected.size()):
+		var resource := selected[index]
+		var resource_id := resource.get_instance_id()
+		task.inputs.append({"material": requirements[index], "resource": weakref(resource),
+			"resource_id": resource_id, "loose": true, "withdrawn": false})
+		_loose_build_reservations[resource_id] = task.id
+	_sync_current_input(task)
 	return true
 
 
 func _has_build_reservation(task: Dictionary) -> bool:
-	if task.get("loose_build_resource", false):
-		return get_build_resource(task.id) != null
+	if task.get("consumed", false):
+		return true
+	if task.inputs.size() != task.requirements.size():
+		return false
+	for entry: Dictionary in task.inputs:
+		if not entry.withdrawn and _input_resource(task, entry) == null:
+			return false
+	return true
+
+
+func _current_input(task: Dictionary) -> Dictionary:
+	var index: int = task.get("input_index", 0)
+	var inputs: Array = task.get("inputs", [])
+	return inputs[index] if index >= 0 and index < inputs.size() else {}
+
+
+func _input_resource(task: Dictionary, entry: Dictionary) -> Node3D:
+	if entry.is_empty() or entry.withdrawn:
+		return null
+	if entry.loose:
+		var reference: WeakRef = entry.resource as WeakRef
+		var body := reference.get_ref() as Node3D if reference != null else null
+		return body if _loose_resource_available(body, task.id, entry.material) else null
 	var warehouse := _warehouse()
-	return warehouse != null and warehouse.has_reservation(task.id) and get_build_resource(task.id) != null
+	var body: Node3D = warehouse.get_reserved_resource(entry.token) if warehouse != null else null
+	return body if body != null and int(body.get("material_id")) == entry.material else null
 
 
-func _find_loose_build_resource(worker_pos: Vector3i, material_id: int) -> Node3D:
+func _sync_current_input(task: Dictionary) -> void:
+	var entry := _current_input(task)
+	task.required_material = int(entry.get("material", 0))
+	task.loose_build_resource = entry.get("loose", false)
+	task.resource_withdrawn = entry.get("withdrawn", false)
+	task.erase("build_resource")
+	task.erase("build_resource_id")
+	if not entry.is_empty() and entry.loose:
+		task.build_resource = entry.resource
+		task.build_resource_id = entry.resource_id
+
+
+func get_build_resource_cell(task_id: int) -> Vector3i:
+	for task in tasks:
+		if task.id != task_id:
+			continue
+		var entry := _current_input(task)
+		if entry.is_empty():
+			break
+		if entry.loose:
+			var body := _input_resource(task, entry)
+			return Vector3i(_world.to_local(body.global_position).floor()) if body != null else Vector3i(-1, -1, -1)
+		var warehouse := _warehouse()
+		return warehouse.get_reservation_cell(entry.token) if warehouse != null else Vector3i(-1, -1, -1)
+	return Vector3i(-1, -1, -1)
+
+
+func deliver_task_resource(task_id: int, owner_id: int, material: int, drop_position: Vector3) -> bool:
+	if not drop_position.is_finite() or not owns_task(task_id, owner_id):
+		return false
+	for task in tasks:
+		if task.id != task_id or not _needs_resource(task):
+			continue
+		var entry := _current_input(task)
+		if entry.is_empty() or not task.resource_withdrawn or not entry.withdrawn \
+				or entry.material != material or not _work_target_ready(task) or task.consumed:
+			return false
+		task.delivered.append(material)
+		task.delivered_positions.append(drop_position)
+		task.input_index += 1
+		_sync_current_input(task)
+		return true
+	return false
+
+
+func has_more_task_resources(task_id: int) -> bool:
+	for task in tasks:
+		if task.id == task_id and _needs_resource(task):
+			return task.input_index < task.requirements.size()
+	return false
+
+
+func resources_ready(task_id: int, owner_id: int, carried_material: int) -> bool:
+	if not owns_task(task_id, owner_id):
+		return false
+	for task in tasks:
+		if task.id != task_id or not _needs_resource(task) or task.consumed:
+			continue
+		if task.requirements.size() == 1 and task.delivered.is_empty():
+			return task.resource_withdrawn and carried_material == task.requirements[0] \
+				and task.inputs.size() == 1 and task.inputs[0].withdrawn
+		return carried_material == 0 and task.input_index == task.requirements.size() \
+			and task.delivered == task.requirements
+	return false
+
+
+func consume_resources(task_id: int, owner_id: int, carried_material: int) -> bool:
+	if not resources_ready(task_id, owner_id, carried_material):
+		return false
+	for task in tasks:
+		if task.id == task_id:
+			# Zatwierdzenie jest jednokrotne. Od tej chwili anulowanie ani
+			# sygnał zmiany świata nie zwróci już zużytych składników.
+			task.consumed = true
+			task.delivered.clear()
+			task.delivered_positions.clear()
+			return true
+	return false
+
+
+func _find_loose_build_resource(worker_pos: Vector3i, material_id: int, excluded: Array[Node3D] = []) -> Node3D:
 	if not is_instance_valid(_world):
 		return null
 	var debris := _world.get_node_or_null("Debris")
@@ -270,7 +475,7 @@ func _find_loose_build_resource(worker_pos: Vector3i, material_id: int) -> Node3
 	var distance := INF
 	for child in debris.get_children():
 		var resource := child as Node3D
-		if not _loose_resource_available(resource, -1, material_id):
+		if resource in excluded or not _loose_resource_available(resource, -1, material_id):
 			continue
 		var hauling := false
 		for task in tasks:
@@ -301,11 +506,9 @@ func release_task(task_id: int, owner_id: int = 0) -> bool:
 			continue
 		if task.state != TaskState.RESERVED or task.owner_id != owner_id:
 			return false
-		_release_stock(task)
 		task.state = TaskState.PENDING
 		task.owner_id = 0
-		if _needs_resource(task):
-			task.resource_withdrawn = false
+		_release_stock(task)
 		tasks_changed.emit()
 		return true
 	return false
@@ -320,8 +523,8 @@ func complete_task(task_id: int, owner_id: int = 0) -> bool:
 			return false
 		if task.state == TaskState.PENDING and owner_id != 0:
 			return false
-		_release_stock(task)
 		tasks.remove_at(i)
+		_release_stock(task)
 		tasks_changed.emit()
 		return true
 	return false
@@ -344,8 +547,8 @@ func invalidate_build_cells(changed_cells: Array[Vector3i]) -> void:
 	for i in range(tasks.size() - 1, -1, -1):
 		var task := tasks[i]
 		if task.type == TaskType.BUILD and cells.has(task.target_cell):
-			_release_stock(task)
 			tasks.remove_at(i)
+			_release_stock(task)
 			removed = true
 	if removed:
 		tasks_changed.emit()
@@ -356,9 +559,9 @@ func invalidate_craft_cells(changed_cells: Array[Vector3i]) -> void:
 	var removed := false
 	for i in range(tasks.size() - 1, -1, -1):
 		var task := tasks[i]
-		if task.type == TaskType.CRAFT_PLANKS and task.target_cell in changed_cells:
-			_release_stock(task)
+		if _is_crafting(task) and task.target_cell in changed_cells:
 			tasks.remove_at(i)
+			_release_stock(task)
 			removed = true
 	if removed:
 		tasks_changed.emit()
@@ -389,11 +592,13 @@ func cancel_resource(resource_id: int) -> void:
 
 
 func clear_tasks() -> void:
+	# Reset sceny usuwa stare ciała osobno. Nie odtwarzamy tutaj składników
+	# z poprzedniej mapy, a sygnały magazynu widzą już pustą kolejkę.
+	tasks.clear()
+	_loose_build_reservations.clear()
 	var warehouse := _warehouse()
 	if warehouse != null:
 		warehouse.clear_reservations()
-	tasks.clear()
-	_loose_build_reservations.clear()
 	# ID nie są ponownie używane: stary uchwyt nigdy nie trafi w nowe zadanie.
 	tasks_changed.emit()
 
@@ -427,6 +632,9 @@ func _resource_available(resource: Node3D) -> bool:
 
 
 func _prune_stale_tasks() -> bool:
+	if _pruning:
+		return false
+	_pruning = true
 	var changed := false
 	for i in range(tasks.size() - 1, -1, -1):
 		var task := tasks[i]
@@ -440,25 +648,23 @@ func _prune_stale_tasks() -> bool:
 				# Upuszczony blok może przesunąć się po zgłoszeniu zadania.
 				task.target_cell = Vector3i(_world.to_local(resource.global_position).floor())
 		elif _needs_resource(task):
-			valid = valid and (_world.has_blueprint(task.target_cell) if task.type == TaskType.BUILD \
-				else _world.is_crafting_station(task.target_cell))
+			valid = valid and _work_target_exists(task)
 			if valid and task.type == TaskType.BUILD:
-				# Zmiana projektu nie może zamienić zarezerwowanego kamienia
-				# w deskę ani pozwolić na postawienie innego rodzaju struktury.
-				valid = task.required_material == Catalog.build_material(int(_world.get_blueprint_state(task.target_cell).get("id", 0)))
-			if valid and task.state == TaskState.RESERVED and not task.resource_withdrawn:
+				valid = task.requirements == Catalog.build_materials(int(_world.get_blueprint_state(task.target_cell).get("id", 0)))
+			if valid and task.state == TaskState.RESERVED and not task.consumed:
 				if not _has_build_reservation(task) \
 						or not _work_target_ready(task):
-					_release_stock(task)
 					task.state = TaskState.PENDING
 					task.owner_id = 0
+					_release_stock(task)
 					changed = true
 		elif task.type == TaskType.CHOP_TREE:
 			valid = valid and get_tree_target(task) != null
 		if not valid:
-			_release_stock(task)
 			tasks.remove_at(i)
+			_release_stock(task)
 			changed = true
+	_pruning = false
 	return changed
 
 
@@ -471,34 +677,82 @@ func _warehouse() -> Node:
 func _release_stock(task: Dictionary) -> void:
 	if not _needs_resource(task):
 		return
-	var warehouse := _warehouse()
-	if warehouse != null:
-		warehouse.release(task.id)
-	_release_loose_stock(task)
-
-
-func _release_loose_stock(task: Dictionary) -> void:
-	var resource_id: int = task.get("build_resource_id", -1)
-	if _loose_build_reservations.get(resource_id, -1) == task.id:
-		_loose_build_reservations.erase(resource_id)
+	var tokens: Array[int] = []
+	for entry: Dictionary in task.get("inputs", []):
+		if entry.loose:
+			if _loose_build_reservations.get(entry.resource_id, -1) == task.id:
+				_loose_build_reservations.erase(entry.resource_id)
+		else:
+			tokens.append(entry.token)
+	var refund: Array = []
+	var positions: Array = []
+	if not task.get("consumed", false):
+		refund = task.get("delivered", []).duplicate()
+		positions = task.get("delivered_positions", []).duplicate()
+	# Kasujemy pokwitowanie PRZED jakimkolwiek sygnałem / spawnem.
+	task.inputs = []
+	task.delivered = []
+	task.delivered_positions = []
+	task.input_index = 0
+	task.resource_withdrawn = false
+	task.consumed = false
+	task.required_material = task.requirements[0] if not task.requirements.is_empty() else 0
+	task.loose_build_resource = false
 	task.erase("build_resource")
 	task.erase("build_resource_id")
+	var warehouse := _warehouse()
+	if warehouse != null:
+		warehouse.release_batch(tokens)
+	if is_instance_valid(_world) and _world.is_inside_tree():
+		var used: Array[Vector3] = []
+		for index in range(mini(refund.size(), positions.size())):
+			# Worker może właśnie nieść kolejny składnik w tym samym miejscu.
+			# Jego abort upuszcza ładunek na wysokości zapisanej dostawy,
+			# więc zwrot składu zaczynamy jeden odstęp ponad tym punktem.
+			var position: Vector3 = positions[index] + Vector3.UP * 0.45
+			for previous in used:
+				if position.distance_to(previous) < 0.45:
+					position.y = maxf(position.y, previous.y + 0.45)
+			used.append(position)
+			_world.spawn_debris(refund[index], position)
 
 
 func _needs_resource(task: Dictionary) -> bool:
-	return task.type in [TaskType.BUILD, TaskType.CRAFT_PLANKS]
+	return task.type in [TaskType.BUILD, TaskType.CRAFT_PLANKS, TaskType.CRAFT_SWORD,
+		TaskType.SUPPLY_RACK, TaskType.SUMMON_WORKER]
+
+
+func _is_crafting(task: Dictionary) -> bool:
+	return task.type in [TaskType.CRAFT_PLANKS, TaskType.CRAFT_SWORD]
+
+
+func _work_target_exists(task: Dictionary) -> bool:
+	if task.type == TaskType.BUILD:
+		return _world.has_blueprint(task.target_cell)
+	if task.type == TaskType.SUPPLY_RACK:
+		return get_supply_rack(task) != null
+	if task.type == TaskType.SUMMON_WORKER:
+		return get_summon_crystal(task) != null
+	return _world.is_crafting_station(task.target_cell) \
+		and _world.get_voxel_material(task.target_cell) == task.station_id \
+		and is_same(_world.block_states.get(task.target_cell), task.station_state)
 
 
 func _work_target_ready(task: Dictionary) -> bool:
-	return _world.is_build_ready(task.target_cell) if task.type == TaskType.BUILD \
-		else _world.is_crafting_station(task.target_cell)
+	return _world.is_build_ready(task.target_cell) if task.type == TaskType.BUILD else _work_target_exists(task)
 
 
 func _station_busy(task: Dictionary) -> bool:
-	if task.type != TaskType.CRAFT_PLANKS:
+	if task.type == TaskType.SUMMON_WORKER:
+		for other in tasks:
+			if other.id != task.id and other.type == TaskType.SUMMON_WORKER \
+					and other.target_cell == task.target_cell and other.state == TaskState.RESERVED:
+				return true
+		return false
+	if not _is_crafting(task):
 		return false
 	for other in tasks:
-		if other.id != task.id and other.type == TaskType.CRAFT_PLANKS \
+		if other.id != task.id and _is_crafting(other) \
 				and other.target_cell == task.target_cell and other.state == TaskState.RESERVED:
 			return true
 	return false

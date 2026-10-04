@@ -2,6 +2,7 @@ extends SceneTree
 ## Integration of typed plans, whole-object mutations, quarry and real collision.
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const RackFixture = preload("res://tests/rack_fixture.gd")
 const ANCHOR := Vector3i(8, 5, 8)
 var checks := 0
 var failures := 0
@@ -52,7 +53,8 @@ func _test_types_and_rotation() -> void:
 			var plan: Dictionary = world.get_blueprint_state(ANCHOR)
 			_check(plan.get("id") == id and plan.get("rotation") == rotation, "plan retains type and quarter turn")
 			var material: int = Catalog.build_material(id)
-			_check(world.commit_build(ANCHOR, material), "worker completion commits typed plan")
+			var payment: Array[int] = Catalog.build_materials(id)
+			_check(world.commit_build(ANCHOR, payment), "worker completion commits typed plan with its full cost")
 			for offset in Catalog.footprint(id, rotation):
 				var state: Dictionary = world.get_block_state(ANCHOR + offset)
 				_check(state.id == id and state.rotation == rotation and state.anchor == ANCHOR and state.material == material,
@@ -63,7 +65,10 @@ func _test_types_and_rotation() -> void:
 			for offset in Catalog.footprint(id, rotation):
 				_check(world.get_voxel_material(ANCHOR + offset) == 0, "whole object is removed")
 			var resources := world.get_node("Debris").get_children()
-			_check(resources.size() == 1 and resources[0].material_id == material, "one consumed resource produces exactly one salvage")
+			var salvage: Array[int] = []
+			for resource in resources:
+				salvage.append(resource.material_id)
+			_check(salvage == payment, "destruction returns exactly the paid material quantities")
 			for resource in resources:
 				resource.free()
 	scene.free()
@@ -150,6 +155,7 @@ func _test_built_rack() -> void:
 	world.place_blueprint(ANCHOR, Catalog.WEAPON_RACK, 3)
 	world.commit_build(ANCHOR, Catalog.build_material(Catalog.WEAPON_RACK))
 	_check(world._additional_racks.size() == 1 and world._additional_racks[0].is_available(), "finished rack is usable")
+	_check(RackFixture.supply(world, world._additional_racks[0]), "built rack receives one reserved physical sword")
 	world._request_rearm()
 	_check(worker.state == WorkerAI.State.EQUIPPING, "F sends civilian to constructed rack")
 	for frame in range(500):

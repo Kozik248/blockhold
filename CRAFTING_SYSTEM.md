@@ -2,6 +2,8 @@
 
 Projekt zawiera ścisłe koszty blueprintów oraz zadanie `CRAFT_PLANKS`: **jedna kłoda daje dwie fizyczne deski po dwóch sekundach pracy**. Gotowa scena `scenes/main.tscn` ma podłączone narzędzie produkcji, stację i logistykę. Nie wymaga dodatkowego montażu w edytorze.
 
+Aktualne rozszerzenie to **Kuźnia za dwa kamienie** oraz receptura **ruda + deska → miecz**. To samo narzędzie Order Craft rozpoznaje rodzaj ukończonej stacji. Produkcję z dwóch składników i obowiązkową dostawę miecza do zbrojowni opisuje [FORGE_AND_EQUIPMENT.md](FORGE_AND_EQUIPMENT.md); poniżej pozostaje instrukcja produkcji desek.
+
 ## Uruchomienie pełnego cyklu
 
 1. Uruchom **F5**. Domyślnie powstaje wyspa, pracownik, kryształ i trzy luźne kamienie. Fale przeciwników są początkowo zatrzymane.
@@ -25,16 +27,19 @@ Projekt zawiera ścisłe koszty blueprintów oraz zadanie `CRAFT_PLANKS`: **jedn
 | Schody | 11 | 1 × WOOD_PLANK, materiał 6 |
 | Stojak na broń | 12 | 1 × WOOD_PLANK, materiał 6 |
 | Pień Cieśli | 13 | 1 × STONE_CHUNK, materiał 2 |
+| Kuźnia | 14 | 2 × STONE_CHUNK, materiał 2 |
 
-Kłoda ma `material_id = 5`, deska `material_id = 6`, a ruda `material_id = 3`. `DebrisBlock.ResourceType` to osobny enum: STONE_CHUNK=0, ORE_CHUNK=1, WOOD_LOG=2, WOOD_PLANK=3. Nie przekazuj wartości tego enuma zamiast `material_id` do magazynu lub `spawn_debris()`.
+Kłoda ma `material_id = 5`, deska `material_id = 6`, ruda `material_id = 3`, a miecz `material_id = 7`. `DebrisBlock.ResourceType` to osobny enum: STONE_CHUNK=0, ORE_CHUNK=1, WOOD_LOG=2, WOOD_PLANK=3, SWORD=4. Nie przekazuj wartości tego enuma zamiast `material_id` do magazynu lub `spawn_debris()`.
 
 Deska ma jasny kolor, płaski model i kształt kolizji 0,38×0,12×0,38 m. Typ przechodzi bez zmiany przez fizyczny drop, rezerwację, podniesienie, model przy pracowniku, awaryjne upuszczenie i składowanie. Usunięcie zbudowanego obiektu odzyskuje materiał zapisany podczas budowy; duża cegła zwraca jedną sztukę, mimo zajmowania dwóch komórek.
 
 ## Start bez magazynu
 
-Pierwszy magazyn wymaga deski, więc przed jego powstaniem istnieje jawny wyjątek logistyczny: **gdy nie ma żadnego aktywnego magazynu**, BUILD i CRAFT mogą rezerwować pasujące, uśpione surowce leżące luzem. Obowiązuje ten sam ścisły typ i wyłączna rezerwacja konkretnego ciała. Pozwala to wykonać cykl kamień → pień → kłoda → deski → magazyn.
+Pierwszy magazyn wymaga deski, więc przed jego powstaniem istnieje jawny wyjątek logistyczny: **gdy nie ma żadnego aktywnego magazynu**, BUILD i CRAFT_PLANKS mogą rezerwować pasujące, uśpione surowce leżące luzem. Obowiązuje ten sam ścisły typ i wyłączna rezerwacja konkretnego ciała. Pozwala to wykonać cykl kamień → pień → kłoda → deski → magazyn.
 
 Gdy istnieje choć jeden aktywny magazyn, oba zadania korzystają wyłącznie z pasującego zapasu `stored=true`. Luźna kłoda obok magazynu musi najpierw przejść HAUL. Brak odpowiedniego materiału pozostawia zlecenie PENDING; kamień, ruda i kłoda nie zastępują deski. Zburzenie wszystkich magazynów ponownie otwiera możliwość odbudowy z luźnych surowców.
+
+CRAFT_SWORD zawsze wymaga magazynu. SUPPLY_RACK może pobrać wolny miecz także z ziemi, ale nie przejmuje ciała zarezerwowanego przez innego pracownika do HAUL.
 
 ## Podział odpowiedzialności
 
@@ -68,7 +73,7 @@ Deski → osiadanie Jolt → HAUL → magazyn → BUILD
 
 Każde kliknięcie tworzy oddzielne zlecenie CRAFT_PLANKS. Jeden pień może mieć wiele oczekujących partii, lecz tylko jedną RESERVED, również podczas pobierania materiału. Kolejka może przydzielać inne dostępne zadania, jeśli danej partii brakuje kłody lub stacja jest zajęta. Rycerze nadal pomijają zadania gospodarcze.
 
-BUILD i CRAFT współdzielą `get_build_resource()`, `take_build_resource()` oraz `is_build_resource_loose()`; historyczne nazwy obejmują teraz oba typy zadań. `required_material` określa dokładny typ wejścia, a `resource_withdrawn` odróżnia rezerwację od już niesionego materiału. Własność zadania i zasobu jest kontrolowana przed podniesieniem.
+BUILD, oba typy CRAFT i SUPPLY_RACK współdzielą `get_build_resource()`, `take_build_resource()` oraz `is_build_resource_loose()`. `required_material` określa dokładny typ bieżącego wejścia, a `resource_withdrawn` odróżnia rezerwację od już niesionego materiału. Własność zadania i zasobu jest kontrolowana przed podniesieniem. Receptury wieloskładnikowe rezerwują cały komplet przez `reserve_batch()` i zapisują dostawy między kolejnymi kursami.
 
 `complete_craft()` ponownie sprawdza gotową stację, właściciela zadania, stan WORKING, upływ dwóch sekund, zasięg oraz niesioną kłodę. Najpierw znajduje dwa wolne miejsca obok stacji z rzeczywistym podparciem, poza blokami, postaciami i istniejącym gruzem. Dopiero potem zeruje ładunek, zamyka zadanie i tworzy dwie deski. Operacja nie zawiera `await`; ponowne wywołanie nie tworzy kolejnego wyniku. Deski początkowo mają `stored=false`, więc muszą osiąść i zostać dostarczone przez HAUL.
 
@@ -92,7 +97,7 @@ var picked_material: int = warehouse.take_reserved(task_id, BlockCatalog.WOOD_LO
 
 W zwykłej rozgrywce nie rezerwuj materiału drugi raz poza TaskManagerem. `reserve()` zapamiętuje także oczekiwany typ konkretnego ciała; zmiana typu, obudzenie, usunięcie lub opuszczenie strefy magazynu unieważnia odbiór. Parametr `material_id = 0` w niskopoziomowych zapytaniach zachowuje zgodność z dawnymi odczytami wszystkich typów; BUILD i CRAFT zawsze używają dokładnej wartości.
 
-`commit_build(cell, carried_material)` odrzuca niewłaściwy materiał przed zmianą świata. Po prawidłowym odbiorze i sekundzie pracy zapisuje ID konstrukcji oraz faktyczny koszt w metadanych, usuwa blueprint i aktualizuje mesh, kolizję, A* oraz funkcje obiektu. `place_blueprint(cell)` bez typu oznacza mały klocek za kamień.
+`commit_build(cell, payment, worker = null)` odrzuca niewłaściwy typ lub ilość materiału przed zmianą świata. Koszt jednej sztuki można przekazać jako ID, a Kuźnia wymaga `[2, 2]`. WorkerAI przekazuje wykonawcę, aby sprawdzić również pokwitowania pobrania i dostawy. Po sekundzie pracy finalizacja zapisuje konstrukcję i pełny koszt, usuwa blueprint oraz aktualizuje mesh, kolizję, A* i funkcje obiektu. Wywołanie bez pracownika służy inicjalizacji/testom i samo nie pobiera zapasu. `place_blueprint(cell)` bez typu oznacza mały klocek za kamień.
 
 ## Przerwania i ograniczenia
 
@@ -100,12 +105,12 @@ W zwykłej rozgrywce nie rezerwuj materiału drugi raz poza TaskManagerem. `rese
 - Wykopanie pnia lub utrata jego podpory usuwa związane zamówienia produkcji. Pracownik oddaje rezerwację albo upuszcza pobraną kłodę. Nowy pień postawiony w tej samej komórce wymaga nowych zamówień.
 - Brak miejsca na dwie deski nie zużywa kłody i nie tworzy częściowej partii. Pracownik przerywa próbę, upuszcza wejście i zwalnia stację.
 - Zmiana zajętości magazynu nadal aktualizuje A*; pracownik próbuje objazdu, a jeśli go nie ma, zachowuje materiał przez awaryjny drop.
-- Każda receptura budowy ma obecnie jeden składnik w ilości jednej sztuki. Produkcja obejmuje jedną recepturę 1 kłoda → 2 deski, bez automatycznego odnawiania zamówienia i bez hutnictwa.
+- Kuźnia kosztuje dwa kamienie, pozostałe obecne konstrukcje jedną sztukę wymaganego materiału. Produkcja obejmuje 1 kłodę → 2 deski oraz 1 rudę + 1 deskę → 1 miecz; zamówienia CRAFT nie odnawiają się automatycznie. Nie ma osobnego etapu wytapiania sztabek.
 - Ruch kapsułki pozostaje kinematyczny. Fizyczny zapas blokuje płytkę magazynu, ale luźny gruz poza magazynami nie jest dynamiczną przeszkodą A*.
 
 ## Weryfikacja
 
-Godot **4.7.2**, Jolt: **2591 sprawdzeń PASS w 21 zestawach**, bez błędów skryptów. Nowe zestawy `tests/craft_inventory_test.gd` i `tests/crafting_poc_test.gd` sprawdzają dobór typu, rezerwacje wielu pracowników, wyłączność stacji, start bez magazynu, transport, dwusekundową pracę, dokładnie dwa wyniki, przerwania i brak duplikacji. Dotychczasowe testy budowania używają teraz materiałów zgodnych z recepturami.
+Historyczna walidacja etapu Pnia Cieśli w Godot **4.7.2** z Jolt: **2591 sprawdzeń PASS w 21 zestawach**, bez błędów skryptów. Zestawy `tests/craft_inventory_test.gd` i `tests/crafting_poc_test.gd` sprawdzają dobór typu, rezerwacje wielu pracowników, wyłączność stacji, start bez magazynu, transport, dwusekundową pracę, dokładnie dwa wyniki, przerwania i brak duplikacji. Testy budowania używają materiałów zgodnych z recepturami.
 
 ```powershell
 godot --headless --path . --script res://tests/craft_inventory_test.gd

@@ -22,9 +22,10 @@ func _run() -> void:
 	_test_last_resource_opens_cell()
 	_test_adjacent_ownership_and_movement()
 	_test_active_route_avoids_new_stock()
+	_test_recessed_resource_access()
 	await _test_jolt_flat_plate()
 	await _test_autonomous_bootstrap_and_build()
-	_check(_completed_sections == 5, "all integration sections reached completion without a script error")
+	_check(_completed_sections == 6, "all integration sections reached completion without a script error")
 	print("%s: stockpile integration (%d checks, %d failures)." % ["PASS" if _failures == 0 else "FAIL", _checks, _failures])
 	quit(0 if _failures == 0 else 1)
 
@@ -162,6 +163,31 @@ func _test_active_route_avoids_new_stock() -> void:
 			break
 	_check(not entered_occupied, "worker never enters the newly occupied stockpile")
 	_check(worker.current_cell == target, "worker automatically resumes toward the same destination on an alternate route")
+	scene.free()
+	_completed_sections += 1
+
+
+func _test_recessed_resource_access() -> void:
+	var scene := _fixture()
+	var world: Node = scene.get_node("VoxelWorldManager")
+	var inventory: Node = world.get_warehouse()
+	var body := _stock(world, DEPOT, Catalog.SWORD)
+	_check(body != null, "a physical sword can be stored on the recessed starting plate")
+	if body == null:
+		scene.free()
+		return
+	# Real Jolt places a flat sword at plate top + half its 0.12m height.
+	for x in [0.28, 0.72]:
+		for z in [0.28, 0.72]:
+			body.global_position = world.to_global(Vector3(DEPOT) + Vector3(x, 0.21, z))
+			var access: Vector3i = inventory.get_access_cell(DEPOT, Vector3i(3, 0, 2), body)
+			_check(access != Vector3i(-1, -1, -1), "settled sword in every low plate slot remains retrievable over the terrain lip")
+	var stand := Vector3i(3, 0, 2)
+	var hand: Vector3 = world.get_node("VoxelPathfinder").surface_position(stand) + Vector3.UP * 0.85
+	var target: Vector3 = world.to_local(body.global_position)
+	_check(not inventory._clear_reach_segment(hand, target), "regression fixture actually obstructs the direct reach through terrain")
+	world.voxels[Integrity.index_of(DEPOT + Vector3i.UP)] = 2
+	_check(not inventory.can_access_from(DEPOT, stand, body), "solid roof blocks the bent reach too; access cannot pass through geometry")
 	scene.free()
 	_completed_sections += 1
 

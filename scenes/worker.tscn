@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/worker_ai.gd" id="1_worker"]
+
+[sub_resource type="StandardMaterial3D" id="Material_worker"]
+albedo_color = Color(0.12, 0.7, 0.4, 1)
+roughness = 0.8
+
+[sub_resource type="CapsuleMesh" id="Mesh_worker"]
+material = SubResource("Material_worker")
+radius = 0.28
+height = 1.7
+
+[sub_resource type="CapsuleShape3D" id="Shape_worker"]
+radius = 0.28
+height = 1.7
+
+[node name="WorkerAI" type="CharacterBody3D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_worker")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("Mesh_worker")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("Shape_worker")

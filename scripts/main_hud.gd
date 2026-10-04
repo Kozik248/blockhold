@@ -12,6 +12,7 @@ const MINE := 0
 const QUARRY := 1
 const BUILD := 2
 const CRAFT := 3
+const SUMMON := 4
 const Catalog = preload("res://scripts/block_catalog.gd")
 const GOLD := Color("efc96f")
 const TEXT := Color("e1e8ed")
@@ -121,19 +122,21 @@ func _create_bottom_bar() -> void:
 	row.name = "Tools"
 	row.add_theme_constant_override("separation", 10)
 	column.add_child(row)
-	var captions := ["Kop pojedynczo  /  Mine", "Kamieniołom  /  Quarry", "Buduj  /  Build", "Zleć produkcję  /  Order Craft"]
-	var names := ["Mine", "Quarry", "Build", "Craft"]
+	# Two lines preserve readable Polish labels while all five tools fit at 1280 px.
+	var captions := ["Kop pojedynczo\nMine", "Kamieniołom\nQuarry", "Buduj\nBuild", "Zleć produkcję\nOrder Craft", "Przyzwij Pracownika\nSummon"]
+	var names := ["Mine", "Quarry", "Build", "Craft", "Summon"]
 	for i in range(captions.size()):
-		var button := _button(row, names[i], captions[i], Vector2(220, 48))
+		var button := _button(row, names[i], captions[i], Vector2(178, 58))
 		button.add_theme_font_size_override("font_size", 14)
 		button.toggle_mode = true
 		button.pressed.connect(_select_tool.bind(i))
 		_tool_buttons.append(button)
-	_tool_buttons[CRAFT].tooltip_text = "LPM na zbudowany Pień Cieśli. 1 kłoda → 2 deski, praca: 2 s."
+	_tool_buttons[CRAFT].tooltip_text = "LPM na ukończoną stację. Pień: 1 kłoda → 2 deski. Kuźnia: 1 ruda + 1 deska → 1 miecz. Praca: 2 s."
+	_tool_buttons[SUMMON].tooltip_text = "LPM bezpośrednio na żywy Kryształ. Koszt: 1 ruda. Cywil przynosi ją z magazynu lub ziemi i pracuje 3 s."
 
 
 func _create_build_panel() -> void:
-	_build_panel = _panel("BuildPanel", -425, -461, 425, -160)
+	_build_panel = _panel("BuildPanel", -500, -461, 500, -160)
 	var column := _column(_build_panel)
 	_label(column, "BUDOWANIE", 18, GOLD)
 	_label(column, "Konstrukcje", 14, MUTED)
@@ -152,14 +155,17 @@ func _create_build_panel() -> void:
 	_add_block(functional, "Stockpile", "Magazyn · Stockpile", 10)
 	_add_block(functional, "WeaponRack", "Stojak na broń", 12)
 	_add_block(functional, "ChoppingBlock", "Pień Cieśli", Catalog.CHOPPING_BLOCK)
-	_label(column, "LPM: postaw projekt     R / rolka: obrót 90°     PPM / Esc: zakończ", 13, MUTED)
+	_add_block(functional, "Forge", "Kuźnia", Catalog.FORGE)
+	_label(column, "LPM: postaw projekt     R / rolka: obrót 90°     PPM: zakończ     Esc: pauza", 13, MUTED)
 
 
 func _add_block(parent: Node, node_name: String, caption: String, block_id: int) -> void:
 	var button := _button(parent, node_name, caption + "\n" + Catalog.cost_text(block_id), Vector2(210, 58))
 	button.tooltip_text = "%s · koszt: %s" % [Catalog.display_name(block_id), Catalog.cost_text(block_id)]
-	if block_id == Catalog.CHOPPING_BLOCK:
-		button.tooltip_text += "\nZleć produkcję: 1 kłoda → 2 deski, praca: 2 s."
+	if not Catalog.craft_inputs(block_id).is_empty():
+		button.tooltip_text += "\nZleć produkcję: %s, praca: 2 s." % Catalog.craft_text(block_id)
+	elif block_id == Catalog.WEAPON_RACK:
+		button.tooltip_text += "\nPusty stojak czeka na dostawę miecza. Jeden miecz wyposaża jednego rycerza."
 	button.toggle_mode = true
 	button.pressed.connect(_select_block.bind(block_id))
 	_block_buttons[block_id] = button

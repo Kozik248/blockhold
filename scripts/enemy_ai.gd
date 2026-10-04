@@ -6,6 +6,9 @@ extends CharacterBody3D
 signal died
 signal state_changed(new_state: int)
 
+const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
+var _feedback: VisualFeedback
+
 enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT }
 @export_range(0.1, 10.0) var move_speed := 1.2
 @export_range(0.01, 30.0) var wall_attack_seconds := 2.0
@@ -38,6 +41,13 @@ var _dead := false
 var _combat_target: Node3D
 
 
+func _ready() -> void:
+	_feedback = VisualFeedback.new()
+	_feedback.name = "VisualFeedback"
+	add_child(_feedback)
+	_feedback.configure(self)
+
+
 func configure(pathfinder: VoxelPathfinder, world: Node3D, crystal: Node3D, start_cell: Vector3i) -> bool:
 	if not pathfinder.is_walkable(start_cell) or not is_instance_valid(crystal) or not crystal.is_alive():
 		return false
@@ -58,6 +68,7 @@ func configure(pathfinder: VoxelPathfinder, world: Node3D, crystal: Node3D, star
 	state = State.MOVING_TO_CRYSTAL
 	_attack_time = 0.0
 	health = max_health
+	_feedback.reset_pose()
 	collision_layer = 0
 	collision_mask = 0
 	process_physics_priority = 5
@@ -72,6 +83,8 @@ func is_alive() -> bool:
 func take_damage(amount: int, attacker: Node3D = null) -> void:
 	if amount <= 0 or not is_alive():
 		return
+	_feedback.flash_hit()
+	_world.spawn_hit_feedback(global_position + Vector3.UP * 0.9)
 	health = maxi(0, health - amount)
 	if health == 0:
 		_die(true)

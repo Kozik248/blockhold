@@ -176,7 +176,7 @@ func is_walkable(cell: Vector3i) -> bool:
 func _is_walkable_support(cell: Vector3i) -> bool:
 	if not _solid(cell):
 		return false
-	if _voxels[Integrity.index_of(cell)] == Catalog.CHOPPING_BLOCK:
+	if _voxels[Integrity.index_of(cell)] in [Catalog.CHOPPING_BLOCK, Catalog.FORGE]:
 		return false # Stół roboczy obsługujemy z boku, nie chodzimy po nim.
 	for overhead in _clearance_cells(cell, surface_position(cell).y):
 		if _solid(overhead) or _tree_occupancy.has(overhead):
@@ -342,7 +342,7 @@ func can_siege_step(a: Vector3i, b: Vector3i) -> bool:
 func _siege_support_available(cell: Vector3i) -> bool:
 	if not _solid(cell) or is_stockpile_blocked(cell):
 		return false
-	if _voxels[Integrity.index_of(cell)] == Catalog.CHOPPING_BLOCK:
+	if _voxels[Integrity.index_of(cell)] in [Catalog.CHOPPING_BLOCK, Catalog.FORGE]:
 		return false
 	# Do not tunnel through the support below an occupied plate by treating
 	# its resource pile as a voxel wall that enemies could simply mine away.

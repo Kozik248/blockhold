@@ -3,7 +3,7 @@ extends RigidBody3D
 ## Fizyczny gruz/surowiec. Mesh i Shape są współdzielone.
 ## Dopiero leżący, uśpiony surowiec zgłasza zadanie transportu.
 
-enum ResourceType { STONE_CHUNK, ORE_CHUNK, WOOD_LOG, WOOD_PLANK }
+enum ResourceType { STONE_CHUNK, ORE_CHUNK, WOOD_LOG, WOOD_PLANK, SWORD }
 const Catalog = preload("res://scripts/block_catalog.gd")
 
 var material_id: int = 2
@@ -55,6 +55,8 @@ func configure_resource(
 		ResourceType.ORE_CHUNK if material_id in [3, 4] else ResourceType.STONE_CHUNK)
 	if material_id == Catalog.WOOD_PLANK:
 		resource_type = ResourceType.WOOD_PLANK
+	elif material_id == Catalog.SWORD:
+		resource_type = ResourceType.SWORD
 	stored = is_stored
 	_registration_time = 0.0
 	if not _full_size_geometry and Catalog.is_resource_material(material_id):

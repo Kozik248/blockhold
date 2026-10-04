@@ -43,7 +43,7 @@ func _test_hud_and_marker() -> void:
 	await process_frame
 	_check(hud.get_quarry_size() == Vector3i(3, 3, 3), "new quarry starts at 3x3x3")
 	_check(not hud._build_panel.visible and not hud._quarry_panel.visible, "subpanels start hidden")
-	_check(hud._tool_buttons.size() == 4 and hud._block_buttons.size() == 6, "four tools and six block types")
+	_check(hud._tool_buttons.size() == 5 and hud._block_buttons.size() == 7, "five tools and seven block types")
 	_check(not hud.is_pointer_over_ui(Vector2(5, 5)), "empty screen remains available for world clicks")
 	for button: Button in hud._tool_buttons:
 		_check(button.focus_mode == Control.FOCUS_NONE, "tool selection cannot steal WASD keyboard focus")
@@ -56,10 +56,24 @@ func _test_hud_and_marker() -> void:
 		"functional menu exposes chopping station with its startup cost")
 	_check(hud._block_buttons[10].text.contains("1 × deska") and hud._block_buttons[11].text.contains("1 × deska"),
 		"stockpile and stairs show their exact crafted-resource cost")
+	_check(hud._block_buttons[14].text.contains("Kuźnia") and hud._block_buttons[14].text.contains("2 × kamień"),
+		"functional menu exposes forge with a two-stone construction cost")
+	await process_frame
+	for button: Button in hud._block_buttons.values():
+		_check(Rect2(Vector2.ZERO, Vector2(1280, 800)).encloses(button.get_global_rect()),
+			"all seven structure buttons fit inside the target viewport")
 	hud._tool_buttons[Hud.CRAFT].pressed.emit()
 	_check(not hud._build_panel.visible and not hud._quarry_panel.visible
 		and hud._tool_buttons[Hud.CRAFT].button_pressed, "production tool hides unrelated panels and is selected exclusively")
 	_check(hud._tool_buttons[Hud.CRAFT].tooltip_text.contains("1 kłoda → 2 deski"), "production tooltip exposes recipe")
+	_check(hud._tool_buttons[Hud.CRAFT].tooltip_text.contains("1 ruda + 1 deska → 1 miecz"),
+		"production tooltip explains both sword inputs and its single output")
+	hud._tool_buttons[Hud.SUMMON].pressed.emit()
+	_check(hud._tool_buttons[Hud.SUMMON].button_pressed and not hud._tool_buttons[Hud.CRAFT].button_pressed
+		and not hud._build_panel.visible and not hud._quarry_panel.visible, "Summon selects exclusively and hides unrelated panels")
+	_check(hud._tool_buttons[Hud.SUMMON].text.contains("Przyzwij Pracownika")
+		and hud._tool_buttons[Hud.SUMMON].tooltip_text.contains("1 ruda")
+		and hud._tool_buttons[Hud.SUMMON].tooltip_text.contains("3 s"), "Summon explains its cost and work duration")
 	hud._tool_buttons[Hud.QUARRY].pressed.emit()
 	_check(not hud._build_panel.visible and not hud._quarry_panel.visible, "Quarry panel waits for marker placement")
 	hud.show_quarry_panel(true)
@@ -173,14 +187,39 @@ func _test_controller() -> void:
 	_check(player.mode == Controller.Mode.BUILD and player.selected_block == 13,
 		"functional menu routes the chopping station to blueprint placement")
 	_check(hud._status.text.contains("1 × kamień"), "build status shows the selected recipe cost")
+	hud._block_buttons[14].pressed.emit()
+	_check(player.mode == Controller.Mode.BUILD and player.selected_block == 14
+		and hud._status.text.contains("2 × kamień"), "forge selection routes correct ID and quantity to controller")
 	hud._tool_buttons[Hud.CRAFT].pressed.emit()
 	_check(player.mode == Controller.Mode.CRAFT and not player._preview.visible and hud._status.text.contains("1 kłoda → 2 deski"),
 		"production button selects controller mode and explains the recipe")
+	_check(hud._status.text.contains("1 ruda + 1 deska → 1 miecz"), "craft mode also explains forging")
 	player._unhandled_input(_click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10)))
 	_check(player._clicks.size() == 1 and player._clicks[0]["mode"] == Controller.Mode.CRAFT,
 		"production clicks preserve their mode while awaiting the physics tick")
 	player._unhandled_input(_click(MOUSE_BUTTON_RIGHT, true, Vector2(10, 10)))
 	_check(player.mode == Controller.Mode.MINE and player._clicks.is_empty(),
 		"canceling production discards the queued work order")
+	position = hud._tool_buttons[Hud.SUMMON].get_global_rect().get_center()
+	root.push_input(_click(MOUSE_BUTTON_LEFT, true, position), true)
+	root.push_input(_click(MOUSE_BUTTON_LEFT, false, position), true)
+	_check(player.mode == Controller.Mode.SUMMON and player._clicks.is_empty(),
+		"actual Summon GUI click selects the tool without queueing a world order")
+	_check(not player._preview.visible and hud._status.text.contains("1 ruda") and hud._status.text.contains("3 s"),
+		"Summon has no build ghost and describes ore payment")
+	player._unhandled_input(_click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10)))
+	_check(player._clicks.size() == 1 and player._clicks[0]["mode"] == Controller.Mode.SUMMON,
+		"Summon click is deferred with its original tool mode")
+	key.echo = false
+	key.keycode = KEY_ESCAPE
+	player._unhandled_input(key)
+	_check(player.mode == Controller.Mode.MINE and player._clicks.is_empty(), "Escape clears a queued Summon")
+	player.set_mode(Controller.Mode.SUMMON)
+	player._unhandled_input(_click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10)))
+	player._clear_pending_input()
+	_check(player._clicks.is_empty(), "focus loss clears a queued Summon")
+	player._unhandled_input(_click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10)))
+	world.world_reset.emit()
+	_check(player.mode == Controller.Mode.MINE and player._clicks.is_empty(), "map reset clears a queued Summon")
 	scene.free()
 	_controller_completed = true

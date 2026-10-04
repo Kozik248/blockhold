@@ -2,6 +2,7 @@ extends SceneTree
 ## Geometry/placement invariants shared by world rendering and build previews.
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const Debris = preload("res://scripts/debris_block.gd")
 var _checks := 0
 var _failures := 0
 
@@ -32,12 +33,12 @@ func _check(condition: bool, description: String) -> void:
 
 
 func _test_catalog() -> void:
-	_check(Catalog.BUILDABLE_IDS.size() == 6, "six supported menu block types")
+	_check(Catalog.BUILDABLE_IDS.size() == 7, "seven supported menu block types")
 	for block_id: int in Catalog.BUILDABLE_IDS:
 		_check(Catalog.is_buildable(block_id), "menu ID is buildable")
 		_check(not Catalog.display_name(block_id).is_empty(), "menu ID has a display name")
 		_check(Catalog.resource_material(block_id) == Catalog.build_material(block_id), "built object salvages its recipe material")
-	for material in range(1, 7):
+	for material in range(1, 8):
 		_check(Catalog.resource_material(material) == material, "raw resource keeps its material")
 	_check(not Catalog.is_buildable(0) and not Catalog.is_buildable(255), "invalid IDs cannot be built")
 	_check(Catalog.resource_material(0) == 0 and Catalog.resource_material(255) == 0,
@@ -112,6 +113,12 @@ func _test_stair_collision() -> void:
 	var station_boxes: Array[AABB] = Catalog.geometry_boxes(Catalog.CHOPPING_BLOCK)
 	_check(station_boxes.size() == 1 and station_boxes[0] == AABB(Vector3.ZERO, Vector3.ONE),
 		"chopping station reserves a solid unit-cube collision")
+	var forge_boxes: Array[AABB] = Catalog.geometry_boxes(Catalog.FORGE)
+	_check(forge_boxes.size() == 1 and forge_boxes[0] == AABB(Vector3.ZERO, Vector3.ONE),
+		"forge's hot work area reserves a solid unit-cube collision")
+	var rack_colors: PackedColorArray = Catalog.create_mesh(Catalog.WEAPON_RACK).surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	_check(not rack_colors.has(Catalog.METAL) and not rack_colors.has(Catalog.GOLD),
+		"an empty rack has no decorative weapons that could imply available equipment")
 
 
 func _test_stockpile_plate() -> void:
@@ -149,15 +156,18 @@ func _inside_boxes(point: Vector3, boxes: Array[AABB]) -> bool:
 
 
 func _test_recipes_and_resources() -> void:
-	var expected := {2: 2, 9: 2, 10: 6, 11: 6, 12: 6, 13: 2}
+	var expected := {2: 2, 9: 2, 10: 6, 11: 6, 12: 6, 13: 2, 14: 2}
 	for block_id: int in expected:
 		_check(Catalog.build_material(block_id) == expected[block_id], "blueprint requires the exact recipe material")
 		var cost := Catalog.build_cost(block_id)
-		_check(cost.size() == 1 and int(cost.get(expected[block_id], 0)) == 1,
-			"one complete blueprint costs exactly one physical resource")
+		var quantity := 2 if block_id == Catalog.FORGE else 1
+		_check(cost.size() == 1 and int(cost.get(expected[block_id], 0)) == quantity,
+			"blueprint cost preserves the number of required physical resources")
+		_check(Catalog.build_materials(block_id).size() == quantity,
+			"pickup list represents each consumed resource separately")
 		cost.clear()
 		_check(not Catalog.build_cost(block_id).is_empty(), "caller cannot mutate the shared recipe")
-		_check(Catalog.cost_text(block_id) == ("1 × kamień" if expected[block_id] == 2 else "1 × deska"),
+		_check(Catalog.cost_text(block_id) == "%d × %s" % [quantity, "kamień" if expected[block_id] == 2 else "deska"],
 			"UI cost text agrees with the consumed material")
 	_check(Catalog.build_cost(255).is_empty() and Catalog.build_material(255) == 0,
 		"unknown structures cannot acquire a free or arbitrary recipe")
@@ -170,3 +180,38 @@ func _test_recipes_and_resources() -> void:
 		"plank has matching flat mesh/collision and fits warehouse slots")
 	_check(Catalog.resource_visual_material(Catalog.WOOD_PLANK).albedo_color != Catalog.resource_visual_material(Catalog.WOOD_LOG).albedo_color,
 		"crafted plank is visibly different from a raw log")
+	_check(Catalog.build_materials(Catalog.FORGE) == [2, 2], "forge reserves two stone bodies")
+	_check(Catalog.craft_inputs(Catalog.FORGE) == [3, 6], "sword recipe fetches ore first and plank second")
+	var inputs := Catalog.craft_inputs(Catalog.FORGE)
+	inputs.clear()
+	_check(Catalog.craft_inputs(Catalog.FORGE) == [3, 6], "a worker cannot mutate the global crafting recipe")
+	_check(Catalog.craft_output_material(Catalog.FORGE) == Catalog.SWORD
+		and Catalog.craft_output_count(Catalog.FORGE) == 1
+		and is_equal_approx(Catalog.craft_seconds(Catalog.FORGE), 2.0), "one sword requires a full two-second forging cycle")
+	_check(Catalog.craft_inputs(Catalog.CHOPPING_BLOCK) == [5]
+		and Catalog.craft_output_material(Catalog.CHOPPING_BLOCK) == 6
+		and Catalog.craft_output_count(Catalog.CHOPPING_BLOCK) == 2, "plank recipe remains one log to two planks")
+	_check(Catalog.craft_inputs(Catalog.STOCKPILE).is_empty()
+		and Catalog.craft_output_material(Catalog.STOCKPILE) == 0
+		and Catalog.craft_output_count(Catalog.STOCKPILE) == 0, "ordinary structures cannot produce resources")
+	_check(Catalog.is_resource_material(Catalog.SWORD) and not Catalog.is_buildable(Catalog.SWORD),
+		"sword is physical equipment rather than a buildable voxel")
+	var sword_mesh := Catalog.resource_mesh(Catalog.SWORD)
+	var sword_shape := Catalog.resource_shape(Catalog.SWORD) as BoxShape3D
+	var collider_bounds := AABB(-sword_shape.size * 0.5, sword_shape.size)
+	_check(collider_bounds.encloses(sword_mesh.get_aabb())
+		and sword_shape.size.length() < 0.57, "sword silhouette is enclosed by its warehouse-sized collision")
+	var sword_colors: PackedColorArray = sword_mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	_check(sword_colors.has(Catalog.METAL) and sword_colors.has(Catalog.WOOD),
+		"physical sword has visibly separate steel blade and wooden grip")
+	_check(sword_mesh == Catalog.resource_mesh(Catalog.SWORD)
+		and sword_shape == Catalog.resource_shape(Catalog.SWORD), "debris and carried sword share mesh and collider resources")
+	var sword_body := Debris.new()
+	sword_body.configure(Catalog.resource_mesh(2), Catalog.resource_shape(2))
+	sword_body.configure_resource(null, null, Catalog.SWORD)
+	_check(sword_body.resource_type == Debris.ResourceType.SWORD and sword_body.material_id == 7,
+		"physical sword keeps its equipment type instead of falling back to stone")
+	_check(sword_body.get_node("MeshInstance3D").mesh == sword_mesh
+		and sword_body.get_node("CollisionShape3D").shape == sword_shape,
+		"configuring sword debris installs its correct shared geometry")
+	sword_body.free()

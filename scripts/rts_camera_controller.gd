@@ -158,7 +158,8 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed:
 		_end_orbit()
-		get_viewport().set_input_as_handled()
+		if not has_node("../GameFlowManager"):
+			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion:
 		# Pixel displacement is already integrated: NEVER multiply by delta.
 		# screen_relative keeps sensitivity independent of viewport stretch.

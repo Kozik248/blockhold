@@ -3,6 +3,7 @@ extends SceneTree
 ## --headless --path . --script res://tests/tree_logistics_test.gd
 
 const I = preload("res://scripts/structural_integrity_manager.gd")
+const RackFixture = preload("res://tests/rack_fixture.gd")
 const TREE_CELL := Vector3i(6, 0, 5)
 const START := Vector3i(3, 0, 5)
 const DT := 1.0 / 60.0
@@ -235,6 +236,7 @@ func _test_work_reach_and_rearm() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	var manager: Node = world.get_node("TaskManager")
+	_check(RackFixture.supply(world, world.get_weapon_rack()), "chop interruption fixture first delivers a real sword")
 	var cell := Vector3i(4, 0, 6)
 	var tree := _tree(world, cell)
 	var id: int = manager.add_chop_task(tree)

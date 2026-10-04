@@ -1,29 +1,36 @@
 class_name WeaponRack
 extends Node3D
-## PoC zbrojowni. Wyposażenie jest demonstracyjne, bez receptury produkcji broni.
+## Jeden dostarczony miecz = jedno przezbrojenie, bez darmowego ekwipunku.
 
+signal equipment_changed
 @export var cell := Vector3i(4, 0, 8)
+var charges := 0
 var _world: Node3D
 var _active := false
-var built_block := false # Geometry/collision lives in the voxel mesh for constructed racks.
+var built_block := false
 var _pick_area: Area3D
+var _equipment_owner: WeakRef
+var _supply_poll := 0.0
+const INVALID := Vector3i(-1, -1, -1)
 
 
 func _ready() -> void:
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.3, 0.18, 0.09)
-	var silver := StandardMaterial3D.new()
-	silver.albedo_color = Color(0.55, 0.7, 1.0)
-	silver.metallic = 0.65
 	_add_box("Base", Vector3(0.95, 0.08, 0.8), Vector3(0, 0.04, 0), wood)
-	_add_box("Frame", Vector3(0.85, 0.12, 0.12), Vector3(0, 1.0, 0.15), wood)
+	_add_box("Frame", Vector3(0.85, 0.12, 0.12), Vector3(0, 0.9, 0.15), wood)
 	for side in [-1, 1]:
-		_add_box("Post" + str(side), Vector3(0.1, 1.15, 0.12), Vector3(side * 0.37, 0.6, 0.15), wood)
-	_add_box("Sword", Vector3(0.12, 0.85, 0.12), Vector3(-0.15, 0.65, 0), silver)
-	_add_box("Shield", Vector3(0.35, 0.55, 0.12), Vector3(0.2, 0.65, 0), silver)
+		_add_box("Post" + str(side), Vector3(0.1, 1.0, 0.12), Vector3(side * 0.37, 0.5, 0.15), wood)
+	var sword := MeshInstance3D.new()
+	sword.name = "Sword"
+	sword.mesh = BlockCatalog.resource_mesh(BlockCatalog.SWORD)
+	sword.position = Vector3(0, 0.65, -0.04)
+	sword.rotation.x = PI * 0.5
+	sword.scale = Vector3.ONE * 1.8
+	add_child(sword)
 	_pick_area = Area3D.new()
 	_pick_area.name = "PickArea"
-	_pick_area.collision_layer = 8
+	_pick_area.collision_layer = 0
 	_pick_area.collision_mask = 0
 	_pick_area.monitoring = false
 	_pick_area.monitorable = false
@@ -34,7 +41,7 @@ func _ready() -> void:
 	collision.position.y = 0.6
 	_pick_area.add_child(collision)
 	add_child(_pick_area)
-	set_active(false)
+	_refresh_visuals()
 
 
 func _add_box(item_name: String, size: Vector3, offset: Vector3, material: Material) -> void:
@@ -50,26 +57,185 @@ func _add_box(item_name: String, size: Vector3, offset: Vector3, material: Mater
 
 func configure(world: Node3D) -> void:
 	_world = world
-	global_position = _world.to_global(Vector3(cell) + Vector3(0.5, 1.0, 0.5))
+	_update_transform()
+
+
+func _update_transform() -> void:
+	if not is_instance_valid(_world) or not is_inside_tree():
+		return
+	global_position = _world.to_global(Vector3(cell) + Vector3(0.5, 0.0 if built_block else 1.0, 0.5))
+	var quarter: int = _world.get_block_state(cell).rotation if built_block else 0
+	global_basis = _world.global_basis * Basis(Vector3.UP, -quarter * PI * 0.5)
 
 
 func set_active(active: bool) -> void:
+	if not active and _active:
+		# Destrukcja zwraca ekwipunek; reset świata zeruje go przed tą funkcją.
+		var count := charges
+		charges = 0
+		_equipment_owner = null
+		_active = false
+		if is_instance_valid(_world):
+			_world.get_node("TaskManager").cancel_rack(get_instance_id())
+			if count > 0 and not _world.get("_resetting_environment"):
+				_world.spawn_debris(BlockCatalog.SWORD, global_position + Vector3.UP * 0.7)
 	_active = active
-	visible = active and not built_block
+	_update_transform()
+	_refresh_visuals()
+	if active:
+		_ensure_supply()
+
+
+func reset_inventory() -> void:
+	charges = 0
+	_equipment_owner = null
+	_refresh_visuals()
+
+
+func _refresh_visuals() -> void:
+	visible = _active
+	for item in ["Base", "Frame", "Post-1", "Post1"]:
+		var part := get_node_or_null(item) as MeshInstance3D
+		if part != null:
+			part.visible = not built_block
+	var sword := get_node_or_null("Sword") as MeshInstance3D
+	if sword != null:
+		# Wersja budowana ma drewniany panel: miecz wisi przed jego frontem,
+		# a nie wewnątrz solidnego modelu. Wersja scenowa ma otwartą ramę.
+		sword.position = Vector3(0, 0.53, 0.4) if built_block else Vector3(0, 0.65, -0.04)
+		sword.visible = charges > 0
 	if is_instance_valid(_pick_area):
-		_pick_area.collision_layer = 8 if active and not built_block else 0
-	if is_instance_valid(_world) and is_inside_tree():
-		global_position = _world.to_global(Vector3(cell) + Vector3(0.5, 1.0, 0.5))
+		_pick_area.collision_layer = 8 if _active and not built_block else 0
+	equipment_changed.emit()
 
 
 func is_available() -> bool:
-	return _active and is_inside_tree() and not is_queued_for_deletion() \
-		and is_instance_valid(_world) and (not built_block or _world.get_voxel_material(cell) == 12) \
-		and _world.get_node("VoxelPathfinder").is_walkable(cell)
+	if not _active or not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(_world):
+		return false
+	if built_block:
+		return _world.get_voxel_material(cell) == BlockCatalog.WEAPON_RACK
+	return _world.get_node("VoxelPathfinder").is_walkable(cell)
+
+
+func has_equipment() -> bool:
+	return is_available() and charges == 1
+
+
+func needs_supply() -> bool:
+	return is_available() and charges == 0
+
+
+func _physics_process(delta: float) -> void:
+	_supply_poll -= delta
+	if _supply_poll <= 0.0:
+		_supply_poll = 0.5
+		_ensure_supply()
+
+
+func _ensure_supply() -> void:
+	if needs_supply():
+		_world.get_node("TaskManager").add_supply_rack_task(self)
+
+
+func can_access_from(stand: Vector3i) -> bool:
+	if not is_available():
+		return false
+	var nav: VoxelPathfinder = _world.get_node("VoxelPathfinder")
+	if not nav.is_walkable(stand):
+		return false
+	if not built_block:
+		return stand == cell
+	var offset := stand - cell
+	if absi(offset.x) + absi(offset.z) != 1 or offset.y < -1 or offset.y > 0:
+		return false
+	var hand := nav.surface_position(stand) + Vector3.UP * 0.85
+	var target := Vector3(cell) + Vector3.ONE * 0.5
+	if hand.distance_to(target) > 2.0:
+		return false
+	var steps := maxi(1, ceili(hand.distance_to(target) / 0.1))
+	for i in range(1, steps + 1):
+		var point := hand.lerp(target, float(i) / steps)
+		if Vector3i(point.floor()) != cell and _world.is_solid_at(point):
+			return false
+	return true
+
+
+func get_access_cell(from_cell: Vector3i) -> Vector3i:
+	if not is_available():
+		return INVALID
+	var nav: VoxelPathfinder = _world.get_node("VoxelPathfinder")
+	var candidates: Array[Vector3i] = []
+	if not built_block:
+		candidates.append(cell)
+	if built_block:
+		for direction: Vector3i in VoxelPathfinder.CARDINAL:
+			for dy in [-1, 0]:
+				candidates.append(cell + direction + Vector3i.UP * dy)
+	var best := INVALID
+	var cost := INF
+	for stand in candidates:
+		if not can_access_from(stand):
+			continue
+		var route := nav.find_path_from_occupied_start(from_cell, stand)
+		if not route.is_empty() and route.size() < cost:
+			best = stand
+			cost = route.size()
+	return best
+
+
+func accept_delivery(worker: Node3D, task_id: int) -> bool:
+	if not needs_supply() or not is_instance_valid(worker) or worker.get("_world") != _world \
+			or not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN \
+			or worker.state != WorkerAI.State.MOVING_TO_TASK or worker.is_moving or not worker._at_anchor \
+			or worker.carried_material != BlockCatalog.SWORD or not can_access_from(worker.current_cell):
+		return false
+	var manager: TaskManager = _world.get_node("TaskManager")
+	var task: Dictionary = worker.current_task
+	if task.get("id", -1) != task_id or task.get("type", -1) != TaskManager.TaskType.SUPPLY_RACK \
+			or manager.get_supply_rack(task) != self or not manager.owns_task(task_id, worker.get_instance_id()) \
+			or not manager.consume_resources(task_id, worker.get_instance_id(), worker.carried_material):
+		return false
+	# Po odbiorze miecz istnieje wyłącznie jako jeden ładunek stojaka.
+	worker.carried_material = 0
+	charges = 1
+	manager.complete_task(task_id, worker.get_instance_id())
+	_refresh_visuals()
+	return true
 
 
 func request_equip(worker: Node3D) -> bool:
 	return is_available() and is_instance_valid(worker) and worker.request_rearm(self)
+
+
+func reserve_equipment(worker: Node3D) -> bool:
+	if not has_equipment() or not is_instance_valid(worker) or worker.get("_world") != _world:
+		return false
+	var owner := _equipment_owner.get_ref() as Node3D if _equipment_owner != null else null
+	if is_instance_valid(owner) and owner != worker and owner.is_alive():
+		return false
+	_equipment_owner = weakref(worker)
+	return true
+
+
+func release_equipment(worker: Node3D) -> void:
+	if _equipment_owner != null and _equipment_owner.get_ref() == worker:
+		_equipment_owner = null
+
+
+func consume_equipment(worker: Node3D) -> bool:
+	# Nie można ominąć kosztu przez bezpośrednie become_knight/equip.
+	if not has_equipment() or not is_instance_valid(worker) or _equipment_owner == null \
+			or _equipment_owner.get_ref() != worker or worker.get("_world") != _world \
+			or not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN \
+			or worker.state != WorkerAI.State.EQUIPPING or worker.is_moving or not worker._at_anchor \
+			or worker._equip_rack == null or worker._equip_rack.get_ref() != self \
+			or not can_access_from(worker.current_cell):
+		return false
+	charges = 0
+	_equipment_owner = null
+	_refresh_visuals()
+	_ensure_supply() # Natychmiast zamawiamy następny miecz.
+	return true
 
 
 func equip(worker: Node3D) -> bool:

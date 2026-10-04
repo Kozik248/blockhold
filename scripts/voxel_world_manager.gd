@@ -9,6 +9,8 @@ const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Debris = preload("res://scripts/debris_block.gd")
 const Blocks = preload("res://scripts/block_catalog.gd")
 const TreeScene := preload("res://scenes/tree.tscn")
+const Dust = preload("res://scripts/voxel_dust.gd")
+const DustScene := preload("res://scenes/voxel_dust.tscn")
 const SIZE := Integrity.SIZE
 const VOLUME := Integrity.VOLUME
 const NO_BUILD_HIT := Vector3i(-999, -999, -999)
@@ -25,6 +27,12 @@ var _resetting_environment := false
 @export var enable_controls := true
 @export_range(1, 64) var debris_per_wave := 24
 @export_range(0.05, 1.0) var wave_interval := 0.05
+@export_group("Visual feedback")
+@export var visual_feedback_enabled := true
+@export_range(1, 128) var max_feedback_effects := 64
+@export_range(1, 64) var feedback_effects_per_tick := 24
+var _effects_root: Node3D
+var _feedback_budget := 24
 
 var voxels := PackedByteArray()
 var pending_voxels := PackedByteArray()
@@ -78,6 +86,10 @@ const WAREHOUSE := Vector3i(2, 0, 2)
 func _ready() -> void:
 	# Jednostka = metr. Skalowanie fizycznego świata nie jest obsługiwane.
 	assert(global_basis.is_equal_approx(global_basis.orthonormalized()))
+	_effects_root = Node3D.new()
+	_effects_root.name = "Effects"
+	add_child(_effects_root)
+	_feedback_budget = feedback_effects_per_tick
 	voxels.resize(VOLUME)
 	pending_voxels.resize(VOLUME)
 	blueprints_voxels.resize(VOLUME)
@@ -86,7 +98,7 @@ func _ready() -> void:
 	_mesh.material_override = null
 	_waiting_mesh.material_override = null
 	_block_shape.size = Vector3.ONE
-	for material_id in range(Blocks.WOOD_PLANK + 1):
+	for material_id in range(Blocks.SWORD + 1):
 		var block := BoxMesh.new()
 		block.size = Vector3.ONE
 		var block_material := Blocks.resource_visual_material(material_id)
@@ -97,26 +109,41 @@ func _ready() -> void:
 	_tasks.tasks_changed.connect(_show_task_counts)
 	_warehouse.stock_changed.connect(_show_task_counts)
 	_warehouse.occupancy_changed.connect(_on_stockpile_occupancy_changed)
-	_worker.configure(_pathfinder, self)
-	_worker.configure_tasks(_tasks, WAREHOUSE)
-	_worker.status_changed.connect(_show_worker_status)
 	_crystal.configure(self)
+	_configure_worker(_worker)
 	_rack.configure(self)
 	_spawner.configure(self, _pathfinder, _crystal, _enemies)
-	_worker.configure_threats(_crystal)
 	_crystal.health_changed.connect(_show_threat_status)
 	_crystal.destroyed.connect(_on_crystal_destroyed)
+	_crystal.status_changed.connect(_show_worker_status)
+	_crystal.worker_spawned.connect(_on_worker_spawned)
 	if generate_on_ready:
 		_generate_demo()
 
 
 func _generate_demo() -> void:
 	_resetting_environment = true
-	_worker.clear_assignment()
-	_tasks.clear_tasks()
-	_spawner.reset_spawner(false)
+	# Reset nie zostawia dymu ani nakładek poprzedniej mapy.
+	for effect in _effects_root.get_children():
+		effect.queue_free()
+	_feedback_budget = feedback_effects_per_tick
 	_crystal.reset_crystal(false)
+	_tasks.clear_tasks()
+	# Najpierw kasujemy stare pokwitowania, potem jednostki. Reset nie zwraca
+	# materiałów z usuwanego świata i nie zostawia przywołanych kapsułek.
+	for worker in get_workers(false):
+		worker.autonomy_enabled = false
+		worker.clear_assignment()
+		if worker != _worker:
+			worker.free()
+	_spawner.reset_spawner(false)
+	_rack.reset_inventory()
 	_rack.set_active(false)
+	for rack in _additional_racks:
+		rack.reset_inventory()
+		rack.set_active(false)
+		rack.queue_free()
+	_additional_racks.clear()
 	for child in _environment.get_children():
 		child.free()
 	_trees.clear()
@@ -504,6 +531,18 @@ func request_remove_voxel(cell: Vector3i) -> void:
 		_removals.append(cell)
 
 
+func clear_pending_player_input() -> void:
+	_clicks.clear()
+	_move_clicks.clear()
+	_mine_clicks.clear()
+	_build_clicks.clear()
+	_rearm_requested = false
+	_toggle_spawner_requested = false
+	_clear_enemies_requested = false
+	# _removals i reset są już zaakceptowanymi poleceniami świata, nie
+	# niewykonanym raycastem. Nie gubimy np. zakończonego kopania AI.
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not enable_controls:
 		return
@@ -540,6 +579,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	# Cała transakcja odbywa się na głównym wątku, przed krokiem solvera.
+	_feedback_budget = feedback_effects_per_tick
 	if _reset_requested:
 		_reset_requested = false
 		_generate_demo()
@@ -581,7 +621,7 @@ func _physics_process(delta: float) -> void:
 		# Dopiero PO usunięciu starego kolidera: jeden surowiec na wykopany blok.
 		for item in mined:
 			if item.material > 0:
-				spawn_debris(item.material, to_global(Vector3(item.cell) + Vector3.ONE * 0.5))
+				spawn_debris(item.material, to_global(Vector3(item.cell) + Vector3.ONE * 0.5 + item.get("offset", Vector3.ZERO)))
 	for screen_position in _build_clicks:
 		if _pick_weapon_rack(screen_position):
 			_request_rearm()
@@ -622,7 +662,7 @@ func _begin_collapse(changed_cells: Array[Vector3i]) -> void:
 		var anchor: Vector3i = _block_owners.get(cell, cell)
 		var state: Dictionary = block_states.get(anchor, {})
 		_pending_rotations[cell] = int(state.get("rotation", 0))
-		_pending_salvage[cell] = int(state.get("material", _mined_material(voxels[i]))) if cell == anchor else 0
+		_pending_salvage[cell] = _salvage_materials(state if not state.is_empty() else {"id": voxels[i]}) if cell == anchor else []
 		pending_voxels[i] = voxels[i]
 		voxels[i] = 0
 		_pending.append(cell)
@@ -642,9 +682,13 @@ func _spawn_wave() -> void:
 		_pending_head += 1
 		var i := Integrity.index_of(cell)
 		# Zawalenie zachowuje pełnowymiarowe bryły; każda też może być zabrana.
-		var salvage: int = _pending_salvage.get(cell, Blocks.resource_material(pending_voxels[i]))
-		if salvage > 0:
-			spawn_debris(salvage, to_global(Vector3(cell) + Vector3.ONE * 0.5), false, true)
+		var salvage: Array = _pending_salvage.get(cell, _salvage_materials({"id": pending_voxels[i]}))
+		for slot in range(salvage.size()):
+			var offset := Vector3((slot - (salvage.size() - 1) * 0.5) * 0.44, 0, 0)
+			spawn_debris(salvage[slot], to_global(Vector3(cell) + Vector3.ONE * 0.5 + offset), false, salvage.size() == 1)
+		# Pył w chwili zamiany oczekującego mesha w spadający gruz,
+		# nie wszystkie 4096 efektów w jednym przebiegu BFS.
+		spawn_voxel_feedback(cell, pending_voxels[i])
 		pending_voxels[i] = 0
 		_pending_rotations.erase(cell)
 		_pending_salvage.erase(cell)
@@ -686,6 +730,15 @@ func _show_task_counts() -> void:
 		pending, _tasks.tasks.size() - pending, _warehouse.total_count(), _warehouse.available_count()]
 	var stock := _warehouse.count_by_material()
 	label.text += "\nKamień: %d · Ruda: %d\nKłody: %d · Deski: %d" % [stock.get(2, 0), stock.get(3, 0), stock.get(5, 0), stock.get(6, 0)]
+	label.text += " · Miecze: %d" % stock.get(Blocks.SWORD, 0)
+	var civilians := 0
+	var knights := 0
+	for worker in get_workers():
+		if worker.role == WorkerAI.Role.CIVILIAN:
+			civilians += 1
+		else:
+			knights += 1
+	label.text += "\nCywile: %d · Rycerze: %d" % [civilians, knights]
 
 
 func get_voxel_material(cell: Vector3i) -> int:
@@ -700,6 +753,65 @@ func get_home_crystal() -> HomeCrystal:
 	return _crystal
 
 
+func get_workers(alive_only: bool = true) -> Array[WorkerAI]:
+	var workers: Array[WorkerAI] = []
+	if not is_inside_tree():
+		return workers
+	for node in get_tree().get_nodes_in_group("voxel_workers"):
+		var worker := node as WorkerAI
+		if worker != null and worker.get("_world") == self and worker.is_inside_tree() \
+				and not worker.is_queued_for_deletion() and (not alive_only or worker.is_alive()):
+			workers.append(worker)
+	return workers
+
+
+func _configure_worker(worker: WorkerAI) -> void:
+	worker.configure(_pathfinder, self)
+	worker.configure_tasks(_tasks, WAREHOUSE)
+	worker.configure_threats(_crystal)
+	if not worker.status_changed.is_connected(_show_worker_status):
+		worker.status_changed.connect(_show_worker_status)
+	if not worker.health_changed.is_connected(_show_threat_status):
+		worker.health_changed.connect(_show_threat_status)
+	if not worker.role_changed.is_connected(_on_population_changed):
+		worker.role_changed.connect(_on_population_changed)
+	if not worker.died.is_connected(_on_population_changed):
+		worker.died.connect(_on_population_changed)
+
+
+func initialize_worker(worker: WorkerAI, spawn_cell: Vector3i) -> bool:
+	# Jedna ścieżka inicjalizacji dla świeżej sceny: nowe jednostki otrzymują
+	# ten sam graf, kolejkę, magazyn i sygnały co pierwszy pracownik.
+	if not is_instance_valid(worker) or worker.get_parent() != null \
+			or _resetting_environment or not _crystal.is_alive() or not _pathfinder.is_walkable(spawn_cell):
+		return false
+	var container := get_node_or_null("Workers") as Node3D
+	if container == null:
+		container = Node3D.new()
+		container.name = "Workers"
+		add_child(container)
+	container.add_child(worker)
+	_configure_worker(worker)
+	if not worker.reset_to(spawn_cell):
+		container.remove_child(worker)
+		return false
+	worker.autonomy_enabled = true
+	return true
+
+
+func _on_worker_spawned(_new_worker: WorkerAI) -> void:
+	_on_population_changed()
+
+
+func _on_population_changed(_role: int = 0) -> void:
+	_show_task_counts()
+	_show_threat_status()
+
+
+func request_summon() -> bool:
+	return can_issue_orders() and _crystal.is_alive() and _tasks.add_summon_task(_crystal) > 0
+
+
 func get_enemy_spawner() -> EnemySpawner:
 	return _spawner
 
@@ -709,17 +821,38 @@ func get_weapon_rack() -> WeaponRack:
 
 
 func _request_rearm() -> void:
+	# Bez systemu zaznaczania F obsługuje pierwszego żywego cywila świata.
+	# Po śmierci/przezbrojeniu początkowej jednostki obejmuje też przywołanych.
+	var civilian: WorkerAI
+	for worker in get_workers():
+		if worker.role == WorkerAI.Role.CIVILIAN and worker.autonomy_enabled:
+			civilian = worker
+			break
 	var chosen: WeaponRack = _picked_rack if is_instance_valid(_picked_rack) else null
 	_picked_rack = null
+	if civilian == null:
+		_show_worker_status("Przezbrojenie wymaga żywego cywila i dostępnego stojaka na broń.")
+		return
 	if chosen == null:
 		var candidates: Array[WeaponRack] = [_rack]
 		candidates.append_array(_additional_racks)
 		for rack in candidates:
-			if rack.is_available() and not _pathfinder.find_path(_worker.current_cell, rack.cell).is_empty():
-				chosen = rack
-				break
-	if chosen == null or not chosen.request_equip(_worker):
+			if rack.is_available() and rack.get_access_cell(civilian._planning_start()).x >= 0:
+				if chosen == null or (rack.has_equipment() and not chosen.has_equipment()):
+					chosen = rack
+	if chosen == null:
 		_show_worker_status("Przezbrojenie wymaga żywego cywila i dostępnego stojaka na broń.")
+	else:
+		chosen.request_equip(civilian) # Zachowaj dokładny komunikat pustego stojaka.
+
+
+func get_rack_at(cell: Vector3i) -> WeaponRack:
+	if _rack.cell == cell and _rack.is_available():
+		return _rack
+	for rack in _additional_racks:
+		if rack.cell == cell and rack.is_available():
+			return rack
+	return null
 
 
 func _pick_weapon_rack(screen_position: Vector2) -> bool:
@@ -752,14 +885,20 @@ func _show_threat_status(_health: int = 0, _maximum: int = 0) -> void:
 	label.visible = preset in [4, 5, 7]
 	var combat_label := get_node_or_null("../HUD/Panel/Text/CombatStatus") as Label
 	if combat_label != null:
-		combat_label.visible = preset == 5 or _worker.role == WorkerAI.Role.KNIGHT
-		combat_label.text = "%s: %d/%d HP" % ["Rycerz" if _worker.role == WorkerAI.Role.KNIGHT else "Cywil", _worker.health, _worker.max_health]
+		var representative := _worker
+		for worker in get_workers():
+			if not representative.is_alive() or worker.role == WorkerAI.Role.KNIGHT:
+				representative = worker
+			if representative.role == WorkerAI.Role.KNIGHT:
+				break
+		combat_label.visible = preset == 5 or representative.role == WorkerAI.Role.KNIGHT
+		combat_label.text = "%s: %d/%d HP" % ["Rycerz" if representative.role == WorkerAI.Role.KNIGHT else "Cywil", representative.health, representative.max_health]
 		for enemy in _enemies.get_children():
 			if enemy.is_alive():
 				combat_label.text += " | Wróg: %d/%d" % [enemy.health, enemy.max_health]
 				break
 	if not _crystal.is_alive():
-		label.text = "Kryształ zniszczony — baza upadła. Home: nowa próba."
+		label.text = "Kryształ zniszczony — baza upadła. Spróbuj ponownie."
 	else:
 		label.text = "Kryształ: %d/%d | Wrogowie: %d\n%s" % [_crystal.health,
 			_crystal.max_health, _spawner.alive_count(),
@@ -768,10 +907,12 @@ func _show_threat_status(_health: int = 0, _maximum: int = 0) -> void:
 
 func _on_crystal_destroyed() -> void:
 	_spawner.spawning_enabled = false
-	if _worker.is_alive():
-		_worker.abort_task("Kryształ zniszczony — koniec próby. Home: reset.")
-		_worker.clear_assignment()
-	_worker.autonomy_enabled = false
+	for worker in get_workers(false):
+		if worker.is_alive():
+			worker.abort_task("Kryształ zniszczony — koniec próby. Spróbuj ponownie.")
+			worker.clear_assignment()
+		worker.autonomy_enabled = false
+	_tasks.clear_tasks()
 	_show_threat_status()
 
 
@@ -925,28 +1066,61 @@ func is_build_ready(cell: Vector3i) -> bool:
 	return true
 
 
-func commit_build(cell: Vector3i, material_id: int = 2) -> bool:
-	if not is_build_ready(cell) or not Blocks.is_resource_material(material_id):
+func commit_build(cell: Vector3i, payment: Variant = 2, worker: Node3D = null) -> bool:
+	if not is_build_ready(cell):
 		return false
 	var state: Dictionary = blueprint_states[cell]
-	if material_id != Blocks.build_material(state.id):
+	var materials: Array[int] = []
+	if payment is int:
+		materials.append(payment)
+	elif payment is Array:
+		for value in payment:
+			if not value is int:
+				return false
+			materials.append(value)
+	var required := Blocks.build_materials(state.id)
+	var ordered := materials.duplicate()
+	ordered.sort()
+	required.sort()
+	if ordered != required or required.is_empty():
 		return false # Drugi punkt kontroli kosztu, niezależnie od rezerwacji AI.
 	var changed := _footprint(cell, state.id, state.rotation)
 	for occupied in changed:
 		if _cell_contains_worker(occupied) or _crystal_occupies(occupied) or _rack_occupies(occupied) or _tree_occupies(occupied):
 			return false
+	if worker != null:
+		# Dostarczone na budowę składniki nie mogą wrócić jako drop podczas
+		# invalidate_build_cells(). Wszystkie warunki świata już sprawdzono.
+		var task: Dictionary = worker.current_task
+		if worker.get("_world") != self or not worker.is_alive() \
+				or worker.role != WorkerAI.Role.CIVILIAN or worker.state != WorkerAI.State.WORKING \
+				or worker.is_moving or not worker._at_anchor or worker._work_time < 1.0 \
+				or task.get("type", -1) != TaskManager.TaskType.BUILD or task.get("target_cell", NO_BUILD_HIT) != cell \
+				or not worker._can_work_here() \
+				or not _tasks.consume_resources(task.get("id", -1), worker.get_instance_id(), worker.carried_material):
+			return false
+		worker.carried_material = 0
 	_erase_blueprint(cell)
-	_register_block(cell, state.id, state.rotation, material_id)
+	_register_block(cell, state.id, state.rotation, materials[0], materials)
 	_rebuild_blueprints()
 	_rebuild_static()
 	_tasks.invalidate_build_cells(changed)
 	_pathfinder.update_cells(voxels, changed)
 	blueprints_changed.emit()
+	# Kosmetyka dopiero po udanym zatwierdzeniu kosztu i aktualizacji grafu.
+	for occupied in changed:
+		spawn_voxel_feedback(occupied, state.id, Dust.Kind.BUILD)
 	return true
 
 
-func _register_block(anchor: Vector3i, block_id: int, rotation: int, material_id: int) -> void:
-	block_states[anchor] = {"id": block_id, "rotation": posmod(rotation, 4), "material": material_id}
+func _register_block(anchor: Vector3i, block_id: int, rotation: int, material_id: int, paid: Array[int] = []) -> void:
+	var materials: Array[int] = paid.duplicate()
+	if materials.is_empty():
+		if Blocks.build_materials(block_id).size() > 1:
+			materials.assign(Blocks.build_materials(block_id))
+		else:
+			materials.append(material_id)
+	block_states[anchor] = {"id": block_id, "rotation": posmod(rotation, 4), "material": material_id, "materials": materials}
 	for occupied in _footprint(anchor, block_id, rotation):
 		voxels[Integrity.index_of(occupied)] = block_id
 		_block_owners[occupied] = anchor
@@ -967,12 +1141,52 @@ func _remove_block(cell: Vector3i, changed: Array[Vector3i], mined: Array[Dictio
 		return
 	var anchor: Vector3i = _block_owners.get(cell, cell)
 	var state := get_block_state(cell)
-	mined.append({"cell": anchor, "material": state.get("material", _mined_material(state.id))})
+	var salvage := _salvage_materials(state)
+	for slot in range(salvage.size()):
+		mined.append({"cell": anchor, "material": salvage[slot],
+			"offset": Vector3((slot - (salvage.size() - 1) * 0.5) * 0.44, 0, 0)})
 	for occupied in _footprint(anchor, state.id, state.rotation):
+		spawn_voxel_feedback(occupied, state.id)
 		voxels[Integrity.index_of(occupied)] = 0
 		_block_owners.erase(occupied)
 		changed.append(occupied)
 	block_states.erase(anchor)
+
+
+func spawn_voxel_feedback(cell: Vector3i, block_id: int, kind: Dust.Kind = Dust.Kind.BREAK) -> Node3D:
+	var color := Blocks.terrain_color(block_id)
+	if color.a == 0.0:
+		color = Blocks.terrain_color(Blocks.resource_material(block_id))
+	if kind == Dust.Kind.BUILD:
+		color = Color("ffe3a1")
+	var bounds := AABB(Vector3(cell), Vector3.ONE)
+	if kind == Dust.Kind.BUILD:
+		var first := true
+		for box: AABB in get_cell_collision_boxes(cell):
+			var clipped := box.intersection(AABB(Vector3(cell), Vector3.ONE))
+			if not clipped.has_volume():
+				continue
+			bounds = clipped if first else bounds.merge(clipped)
+			first = false
+	return _spawn_feedback(to_global(bounds.get_center()), color, kind, bounds.size)
+
+
+func spawn_hit_feedback(point: Vector3) -> Node3D:
+	return _spawn_feedback(point, Color("ff574c"), Dust.Kind.HIT, Vector3.ONE * 0.3)
+
+
+func _spawn_feedback(point: Vector3, color: Color, kind: Dust.Kind, size := Vector3.ONE) -> Node3D:
+	# Brak kolejki zaległych VFX: przy dużym zawaleniu pomijamy nadmiar
+	# kosmetycznych emisji, nigdy zmianę świata ani drop materiałów.
+	if not visual_feedback_enabled or _feedback_budget <= 0 or not is_instance_valid(_effects_root) \
+			or _effects_root.get_child_count() >= max_feedback_effects:
+		return null
+	_feedback_budget -= 1
+	var effect := DustScene.instantiate()
+	effect.configure(color, kind, size)
+	effect.position = to_local(point) # Poprawne miejsce jeszcze PRZED rozpoczęciem emisji.
+	_effects_root.add_child(effect)
+	return effect
 
 
 func get_stockpile_cells() -> Array[Vector3i]:
@@ -985,6 +1199,20 @@ func get_stockpile_cells() -> Array[Vector3i]:
 
 func _mined_material(block_id: int) -> int:
 	return 0 if block_id == 1 else Blocks.resource_material(block_id)
+
+
+func _salvage_materials(state: Dictionary) -> Array[int]:
+	var result: Array[int] = []
+	if state.has("materials"):
+		result.assign(state.materials)
+	elif state.has("material"):
+		if int(state.material) > 0:
+			result.append(int(state.material))
+	elif Blocks.is_buildable(state.id):
+		result = Blocks.build_materials(state.id)
+	elif _mined_material(state.id) > 0:
+		result.append(_mined_material(state.id))
+	return result
 
 
 func pick_mine_cell(screen_position: Vector2) -> Vector3i:
@@ -1003,8 +1231,9 @@ func request_mine(cell: Vector3i) -> bool:
 
 func is_crafting_station(cell: Vector3i) -> bool:
 	# Projekt nie jest stacją. Rekord i fizyczna siatka muszą wskazywać gotowy pień.
-	return get_voxel_material(cell) == Blocks.CHOPPING_BLOCK \
-		and block_states.get(cell, {}).get("id", 0) == Blocks.CHOPPING_BLOCK
+	var id := get_voxel_material(cell)
+	return id in [Blocks.CHOPPING_BLOCK, Blocks.FORGE] \
+		and block_states.get(cell, {}).get("id", 0) == id
 
 
 func request_craft(cell: Vector3i) -> bool:
@@ -1018,26 +1247,29 @@ func complete_craft(cell: Vector3i, worker: Node3D, task_id: int) -> bool:
 			or not is_instance_valid(worker) or worker.get("_world") != self:
 		return false
 	var task: Dictionary = worker.current_task
+	var station_id := get_voxel_material(cell)
+	var expected_type := TaskManager.TaskType.CRAFT_SWORD if station_id == Blocks.FORGE else TaskManager.TaskType.CRAFT_PLANKS
 	if not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN \
 			or worker.state != WorkerAI.State.WORKING or worker.is_moving or not worker._at_anchor \
-			or worker.carried_material != Blocks.WOOD_LOG or worker._work_time < 2.0 \
-			or task.get("id", -1) != task_id or task.get("type", -1) != TaskManager.TaskType.CRAFT_PLANKS \
-			or task.get("target_cell", NO_BUILD_HIT) != cell or not task.get("resource_withdrawn", false) \
-			or not _tasks.owns_task(task_id, worker.get_instance_id()) or not worker._can_work_here():
+			or worker._work_time < Blocks.craft_seconds(station_id) \
+			or task.get("id", -1) != task_id or task.get("type", -1) != expected_type \
+			or task.get("target_cell", NO_BUILD_HIT) != cell \
+			or not _tasks.resources_ready(task_id, worker.get_instance_id(), worker.carried_material) or not worker._can_work_here():
 		return false
-	var positions := _craft_output_positions(cell)
-	if positions.size() != 2:
-		return false # Brak miejsca nie zużywa materiału; pracownik może go upuścić.
+	var count := Blocks.craft_output_count(station_id)
+	var positions := _craft_output_positions(cell, count)
+	if positions.size() != count:
+		return false # Brak miejsca nie zużywa żadnego składnika.
+	if not _tasks.consume_resources(task_id, worker.get_instance_id(), worker.carried_material):
+		return false
 	worker.carried_material = 0
-	if not _tasks.complete_task(task_id, worker.get_instance_id()):
-		worker.carried_material = Blocks.WOOD_LOG
-		return false
+	_tasks.complete_task(task_id, worker.get_instance_id())
 	for point: Vector3 in positions:
-		spawn_debris(Blocks.WOOD_PLANK, point)
+		spawn_debris(Blocks.craft_output_material(station_id), point)
 	return true
 
 
-func _craft_output_positions(cell: Vector3i) -> Array[Vector3]:
+func _craft_output_positions(cell: Vector3i, count: int = 2) -> Array[Vector3]:
 	var positions: Array[Vector3] = []
 	var bounds: Array[AABB] = []
 	# Dwie deski mieszczą się obok siebie na sąsiednim kafelku. Nie pojawiają
@@ -1066,12 +1298,14 @@ func _craft_output_positions(cell: Vector3i) -> Array[Vector3]:
 					continue
 				positions.append(to_global(point))
 				bounds.append(box)
-				if positions.size() == 2:
+				if positions.size() == count:
 					return positions
 	return []
 
 
 func can_issue_orders() -> bool:
+	if is_inside_tree() and get_tree().paused:
+		return false
 	return preset not in [4, 5, 7] or _crystal.is_alive()
 
 
@@ -1293,7 +1527,7 @@ func _rebuild_static() -> void:
 	# Concave/trimesh TYLKO na StaticBody3D, nigdy na ruchomym gruzie.
 	# Pień ma dekoracyjny model, lecz rezerwuje fizycznie całą komórkę 1³.
 	# Pozostałe kształty (np. płytka i schody) zachowują własną geometrię.
-	var collision_mesh := _build_mesh(voxels, true) if voxels.has(Blocks.CHOPPING_BLOCK) else mesh
+	var collision_mesh := _build_mesh(voxels, true) if (voxels.has(Blocks.CHOPPING_BLOCK) or voxels.has(Blocks.FORGE)) else mesh
 	_shape.shape = collision_mesh.create_trimesh_shape() if collision_mesh != null else null
 
 
@@ -1387,9 +1621,9 @@ func _build_mesh(data: PackedByteArray, for_collision: bool = false) -> ArrayMes
 			for x in range(SIZE):
 				var cell := Vector3i(x, y, z)
 				var block_id := _sample(data, cell)
-				if block_id not in [Blocks.STOCKPILE, Blocks.STAIRS, Blocks.WEAPON_RACK, Blocks.CHOPPING_BLOCK]:
+				if block_id not in [Blocks.STOCKPILE, Blocks.STAIRS, Blocks.WEAPON_RACK, Blocks.CHOPPING_BLOCK, Blocks.FORGE]:
 					continue
-				if for_collision and block_id == Blocks.CHOPPING_BLOCK:
+				if for_collision and block_id in [Blocks.CHOPPING_BLOCK, Blocks.FORGE]:
 					continue # Pełną kolizję pnia wygenerował powyższy greedy mesher.
 				var rotation: int = _pending_rotations.get(cell, 0) if data == pending_voxels else get_block_state(cell).rotation
 				var transform := Blocks.placement_transform(block_id, rotation, cell)
@@ -1430,9 +1664,9 @@ func _build_mesh(data: PackedByteArray, for_collision: bool = false) -> ArrayMes
 
 func _cube_sample(data: PackedByteArray, cell: Vector3i, for_collision: bool = false) -> int:
 	var block_id := _sample(data, cell)
-	if for_collision and block_id == Blocks.CHOPPING_BLOCK:
+	if for_collision and block_id in [Blocks.CHOPPING_BLOCK, Blocks.FORGE]:
 		return block_id
-	return 0 if block_id in [Blocks.STOCKPILE, Blocks.STAIRS, Blocks.WEAPON_RACK, Blocks.CHOPPING_BLOCK] else block_id
+	return 0 if block_id in [Blocks.STOCKPILE, Blocks.STAIRS, Blocks.WEAPON_RACK, Blocks.CHOPPING_BLOCK, Blocks.FORGE] else block_id
 
 
 func _special_mesh(block_id: int) -> ArrayMesh:

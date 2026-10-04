@@ -19,6 +19,7 @@ var _stockpile_cells: Array[Vector3i] = []
 var _stock: Array[RigidBody3D] = []
 var _reservations: Dictionary = {} # ID zadania -> WeakRef konkretnego surowca.
 var _reservation_materials: Dictionary = {} # Typ obiecany w momencie rezerwacji.
+var _next_batch_token := -2 # Ujemne tokeny nie kolidują z dodatnimi ID zadań.
 var _poll_time := 0.0
 var _last_total := 0
 var _last_available := 0
@@ -119,6 +120,52 @@ func release(task_id: int) -> void:
 	_reservation_materials.erase(task_id)
 	if _reservations.erase(task_id):
 		_refresh()
+
+
+func reserve_batch(task_id: int, materials: Array[int], from_cell := INVALID_CELL) -> Array[int]:
+	# Najpierw wybieramy CAŁY komplet ciał. Brak choć jednej sztuki nie
+	# blokuje pozostałych materiałów i nie wysyła częściowych zmian zapasu.
+	_refresh()
+	var result: Array[int] = []
+	if materials.is_empty():
+		return result
+	if materials.size() == 1:
+		if _reservations.has(task_id):
+			var existing := _reservations[task_id].get_ref() as RigidBody3D
+			if existing != null and existing.material_id == materials[0]:
+				result.append(task_id)
+			return result
+	var selected: Array[RigidBody3D] = []
+	for material in materials:
+		var best: RigidBody3D
+		var best_cost := INF
+		for body in _stock:
+			if not body.sleeping or _is_reserved(body) or body in selected or body.material_id != material:
+				continue
+			var cost := _pickup_cost(body, from_cell)
+			if cost < best_cost:
+				best = body
+				best_cost = cost
+		if best == null:
+			return result
+		selected.append(best)
+	for body in selected:
+		var token := task_id if materials.size() == 1 else _next_batch_token
+		if materials.size() > 1:
+			_next_batch_token -= 1
+		_reservations[token] = weakref(body)
+		_reservation_materials[token] = int(body.material_id)
+		result.append(token)
+	# Również pojedyncza sztuka jest cichą transakcją: menedżer przypina
+	# zwrócone tokeny do zadania, zanim stock_changed odświeży UI.
+	return result
+
+
+func release_batch(tokens: Array[int]) -> void:
+	for token in tokens:
+		_reservations.erase(token)
+		_reservation_materials.erase(token)
+	_refresh()
 
 
 func has_reservation(task_id: int) -> bool:
@@ -275,9 +322,22 @@ func can_access_from(stockpile: Vector3i, stand: Vector3i, resource: Node3D = nu
 	var hand := navigation.surface_position(stand) + Vector3.UP * 0.85
 	if hand.distance_to(target) > 2.0:
 		return false
-	var steps := maxi(1, ceili(hand.distance_to(target) / 0.05))
+	if _clear_reach_segment(hand, target):
+		return true
+	# Płaska paleta może leżeć niżej od sąsiedniego terenu. Miecz lub
+	# deska są wtedy za jego krawędzią: ręka sięga nad nią i opuszcza się
+	# na przedmiot. Oba odcinki nadal sprawdzają rzeczywistą geometrię,
+	# więc ten ruch nie pozwala sięgać przez ściany ani strop magazynu.
+	if target.y >= hand.y:
+		return false
+	var above_target := Vector3(target.x, hand.y, target.z)
+	return _clear_reach_segment(hand, above_target) and _clear_reach_segment(above_target, target)
+
+
+func _clear_reach_segment(start: Vector3, finish: Vector3) -> bool:
+	var steps := maxi(1, ceili(start.distance_to(finish) / 0.05))
 	for i in range(1, steps + 1):
-		if _world.is_solid_at(hand.lerp(target, float(i) / steps)):
+		if _world.is_solid_at(start.lerp(finish, float(i) / steps)):
 			return false
 	return true
 

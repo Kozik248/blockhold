@@ -10,19 +10,30 @@ signal health_changed(current: int, maximum: int)
 signal role_changed(new_role: int)
 signal died
 
+const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
+
 @export_range(0.1, 10.0) var move_speed := 1.5
 @export var autonomy_enabled := false
 @export var max_health := 100
 @export var knight_damage := 25
 @export var knight_attack_seconds := 1.5
 @export var knight_sense_radius := 8.0
+@export_group("Visual feedback")
+@export_range(0.0, 0.2, 0.005) var walk_bob_height := 0.065
+@export_range(0.1, 6.0, 0.1) var walk_steps_per_second := 2.4
+@export_range(0.0, 30.0, 1.0) var work_tilt_degrees := 12.0
+@export_range(0.1, 2.0, 0.05) var work_cycle_seconds := 0.5
 
 enum Role { CIVILIAN, KNIGHT }
 enum State { IDLE, MOVING_TO_TASK, WORKING, HAULING, FETCHING_RESOURCE, FLEEING,
 	EQUIPPING, GUARDING, INTERCEPTING, IN_COMBAT, DEAD }
 var role: Role = Role.CIVILIAN
 var health := 100
-var state: State = State.IDLE
+var state: State = State.IDLE:
+	set(value):
+		state = value
+		_sync_work_animation()
+var _feedback: VisualFeedback
 var current_task: Dictionary = {}
 var carried_material := 0
 var _tasks: TaskManager
@@ -58,6 +69,28 @@ var _segment_to := Vector3i.ZERO
 var _at_anchor := true
 var _returning_to_anchor := false
 var _occupancy_revision := 0
+
+
+func _ready() -> void:
+	_feedback = VisualFeedback.new()
+	_feedback.name = "VisualFeedback"
+	add_child(_feedback)
+	_feedback.configure(self)
+	_sync_work_animation()
+
+
+func _sync_work_animation() -> void:
+	if is_instance_valid(_feedback):
+		_feedback.bob_height = walk_bob_height
+		_feedback.steps_per_second = walk_steps_per_second
+		_feedback.work_angle_degrees = work_tilt_degrees
+		_feedback.work_cycle_seconds = work_cycle_seconds
+		_feedback.set_working(state == State.WORKING and not is_moving and is_alive())
+
+
+func _update_visual_feedback(delta: float, advanced: bool) -> void:
+	_sync_work_animation()
+	_feedback.update_motion(is_moving and advanced, delta)
 
 
 func configure(pathfinder: VoxelPathfinder, world: Node3D) -> void:
@@ -147,6 +180,8 @@ func _begin_segment(next_cell: Vector3i) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not is_alive():
+		if is_instance_valid(_feedback):
+			_feedback.reset_pose()
 		return
 	if autonomy_enabled:
 		if role == Role.KNIGHT:
@@ -155,6 +190,7 @@ func _physics_process(delta: float) -> void:
 			_scan_threats(delta)
 			_tick_brain(delta)
 	if not is_moving or delta <= 0.0:
+		_update_visual_feedback(delta, false)
 		return
 	var previous := global_position
 	var budget := move_speed * delta
@@ -178,6 +214,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				_begin_segment(_path[_path_index])
 	velocity = (global_position - previous) / delta if is_moving else Vector3.ZERO
+	_update_visual_feedback(delta, not global_position.is_equal_approx(previous))
 
 
 func _on_graph_changed() -> void:
@@ -195,6 +232,7 @@ func _on_graph_changed() -> void:
 			return
 		is_moving = false
 		velocity = Vector3.ZERO
+		_feedback.update_motion(false, 0.0)
 		_path.clear()
 		last_interrupt_reason = "Droga przerwana — ruch anulowany."
 		movement_cancelled.emit(last_interrupt_reason)
@@ -248,6 +286,7 @@ func _on_blueprints_changed() -> void:
 func _finish() -> void:
 	is_moving = false
 	velocity = Vector3.ZERO
+	_feedback.update_motion(false, 0.0)
 	_path.clear()
 	destination_reached.emit(current_cell)
 	status_changed.emit("FLEEING: przy krysztale. Czekam na zniknięcie zagrożenia." \
@@ -273,6 +312,9 @@ func configure_tasks(manager: TaskManager, _legacy_warehouse: Vector3i) -> void:
 
 func clear_assignment() -> void:
 	# Wywoływane PRZED resetem świata, bez tworzenia surowca w usuwanej mapie.
+	if is_instance_valid(_feedback):
+		_feedback.reset_pose()
+	_release_equipment_reservation()
 	if is_instance_valid(_tasks) and not current_task.is_empty():
 		_tasks.release_task(current_task.id, get_instance_id())
 	current_task = {}
@@ -299,6 +341,7 @@ func clear_assignment() -> void:
 
 func abort_task(reason: String) -> void:
 	var was_fleeing := state == State.FLEEING
+	_release_equipment_reservation()
 	# Rezerwacja wraca do kolejki. Podniesiony zasób już nie ma starego HAUL;
 	# nowy fizyczny drop zgłosi własne zadanie po wylądowaniu.
 	if not current_task.is_empty() and is_instance_valid(_tasks):
@@ -311,6 +354,7 @@ func abort_task(reason: String) -> void:
 	current_task = {}
 	is_moving = false
 	velocity = Vector3.ZERO
+	_feedback.update_motion(false, 0.0)
 	_path.clear()
 	_equip_rack = null
 	_knight_target = null
@@ -348,8 +392,14 @@ func _tick_brain(delta: float) -> void:
 		State.MOVING_TO_TASK:
 			if is_moving:
 				return
+			if current_task.type == TaskManager.TaskType.SUPPLY_RACK:
+				_deliver_sword()
+				return
 			if current_task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.BUILD,
-					TaskManager.TaskType.CHOP_TREE, TaskManager.TaskType.CRAFT_PLANKS]:
+					TaskManager.TaskType.CHOP_TREE, TaskManager.TaskType.CRAFT_PLANKS,
+					TaskManager.TaskType.CRAFT_SWORD, TaskManager.TaskType.SUMMON_WORKER]:
+				if _has_multiple_inputs() and not _deliver_and_continue():
+					return
 				if not _can_work_here():
 					abort_task("Brak dostępu do miejsca pracy.")
 					return
@@ -357,6 +407,10 @@ func _tick_brain(delta: float) -> void:
 				_work_time = 0.0
 				if current_task.type == TaskManager.TaskType.CRAFT_PLANKS:
 					status_changed.emit("WORKING: wytwarzam 2 deski przez 2 sekundy.")
+				elif current_task.type == TaskManager.TaskType.CRAFT_SWORD:
+					status_changed.emit("WORKING: kuję miecz przez 2 sekundy.")
+				elif current_task.type == TaskManager.TaskType.SUMMON_WORKER:
+					status_changed.emit("WORKING: przekazuję energię rudy Kryształowi przez 3 sekundy.")
 				else:
 					var action := "buduję" if current_task.type == TaskManager.TaskType.BUILD \
 						else ("rąbię drzewo" if current_task.type == TaskManager.TaskType.CHOP_TREE else "kopię")
@@ -368,14 +422,18 @@ func _tick_brain(delta: float) -> void:
 				abort_task("Miejsce pracy stało się niedostępne.")
 				return
 			_work_time += delta
-			var duration := 2.0 if current_task.type == TaskManager.TaskType.CRAFT_PLANKS else 1.0
+			var duration := 2.0 if _is_craft_task() else 1.0
+			if current_task.type == TaskManager.TaskType.SUMMON_WORKER:
+				duration = 3.0
 			if _work_time >= duration:
 				if current_task.type == TaskManager.TaskType.BUILD:
 					_commit_carried_block()
 				elif current_task.type == TaskManager.TaskType.CHOP_TREE:
 					_chop_tree()
-				elif current_task.type == TaskManager.TaskType.CRAFT_PLANKS:
+				elif _is_craft_task():
 					_finish_craft()
+				elif current_task.type == TaskManager.TaskType.SUMMON_WORKER:
+					_finish_summon()
 				else:
 					_world.request_remove_voxel(current_task.target_cell)
 					_tasks.complete_task(current_task.id, get_instance_id())
@@ -417,7 +475,8 @@ func _claim_task() -> void:
 		current_task = task
 		# BUILD planujemy od konkretnego surowca; pierwszy magazyn powstaje z gruzu.
 		# Rezerwacja materiału jest już w TaskManager; przy porażce ją zwolnimy.
-		var building: bool = task.type in [TaskManager.TaskType.BUILD, TaskManager.TaskType.CRAFT_PLANKS]
+		var building: bool = task.type in [TaskManager.TaskType.BUILD, TaskManager.TaskType.CRAFT_PLANKS,
+			TaskManager.TaskType.CRAFT_SWORD, TaskManager.TaskType.SUPPLY_RACK, TaskManager.TaskType.SUMMON_WORKER]
 		_build_pickup = _find_build_pickup(task) if building else Vector3i(-1, -1, -1)
 		var approach := _find_approach(task, _build_pickup) if building and _build_pickup.x >= 0 \
 			else (Vector3i(-1, -1, -1) if building else _find_approach(task))
@@ -440,7 +499,7 @@ func _find_build_pickup(task: Dictionary) -> Vector3i:
 		return Vector3i(-1, -1, -1)
 	if _tasks.is_build_resource_loose(task.id):
 		return _find_approach(_build_pickup_task(task.id, resource))
-	var cell: Vector3i = _world.get_warehouse().get_reservation_cell(task.id)
+	var cell: Vector3i = _tasks.get_build_resource_cell(task.id)
 	var start := _planning_start()
 	return _world.get_warehouse().get_access_cell(cell, start, resource)
 
@@ -479,14 +538,24 @@ func _planning_start() -> Vector3i:
 
 func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vector3i:
 	var candidates: Array[Vector3i] = []
-	if task.type == TaskManager.TaskType.CHOP_TREE:
+	if task.type == TaskManager.TaskType.SUMMON_WORKER:
+		var crystal := _tasks.get_summon_crystal(task)
+		return crystal.get_access_cell(from_cell if from_cell.x >= 0 else _planning_start()) \
+			if crystal != null else Vector3i(-1, -1, -1)
+	if task.type == TaskManager.TaskType.SUPPLY_RACK:
+		var rack := _tasks.get_supply_rack(task)
+		if rack == null:
+			return Vector3i(-1, -1, -1)
+		return rack.get_access_cell(from_cell if from_cell.x >= 0 else _planning_start())
+	elif task.type == TaskManager.TaskType.CHOP_TREE:
 		# Pień blokuje własną kolumnę. Drwal pracuje wyłącznie z boku.
 		if _tasks.get_tree_target(task) == null:
 			return Vector3i(-1, -1, -1)
 		for direction: Vector3i in VoxelPathfinder.CARDINAL:
 			for dy in range(-1, 2):
 				candidates.append(task.target_cell + direction + Vector3i.UP * dy)
-	elif task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.BUILD, TaskManager.TaskType.CRAFT_PLANKS]:
+	elif task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.BUILD,
+		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
 		for direction: Vector3i in VoxelPathfinder.CARDINAL:
 			# Budowa z sąsiedniej kolumny: najwyżej jeden poziom różnicy.
 			var min_y := -2 if task.type == TaskManager.TaskType.MINE else -1
@@ -531,10 +600,17 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 
 
 func _in_reach(task: Dictionary, stand: Vector3i) -> bool:
+	if task.type == TaskManager.TaskType.SUMMON_WORKER:
+		var crystal := _tasks.get_summon_crystal(task)
+		return crystal != null and crystal.can_access_from(stand)
+	if task.type == TaskManager.TaskType.SUPPLY_RACK:
+		var rack := _tasks.get_supply_rack(task)
+		return rack != null and rack.can_access_from(stand)
 	var hand := _pathfinder.surface_position(stand) + Vector3.UP * 0.85
 	var target: Vector3
 	var allowed_solid := Vector3i(-1, -1, -1)
-	if task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.BUILD, TaskManager.TaskType.CRAFT_PLANKS]:
+	if task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.BUILD,
+		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
 		allowed_solid = task.target_cell
 		target = Vector3(task.target_cell) + Vector3.ONE * 0.5
 	elif task.type == TaskManager.TaskType.CHOP_TREE:
@@ -560,23 +636,76 @@ func _in_reach(task: Dictionary, stand: Vector3i) -> bool:
 
 
 func _can_work_here() -> bool:
+	if not _at_task_site():
+		return false
+	if current_task.type in [TaskManager.TaskType.BUILD, TaskManager.TaskType.SUMMON_WORKER] or _is_craft_task():
+		return _tasks.resources_ready(current_task.id, get_instance_id(), carried_material)
+	return true
+
+
+func _at_task_site() -> bool:
+	# Dostarczenie pierwszego składnika wymaga dojścia, lecz nie pełnej receptury.
 	if current_task.is_empty() or not _pathfinder.is_walkable(current_cell) \
 			or not _in_reach(current_task, current_cell):
 		return false
+	if current_task.type == TaskManager.TaskType.SUMMON_WORKER:
+		return _tasks.get_summon_crystal(current_task) != null
 	if current_task.type == TaskManager.TaskType.BUILD:
 		var offset: Vector3i = current_cell - current_task.target_cell
-		return carried_material == BlockCatalog.build_material(_world.get_blueprint_state(current_task.target_cell).get("id", 0)) \
-			and carried_material > 0 and _world.is_build_ready(current_task.target_cell) \
+		return _world.is_build_ready(current_task.target_cell) \
 			and absi(offset.x) + absi(offset.z) == 1 and offset.y >= -1 and offset.y <= 0
-	if current_task.type == TaskManager.TaskType.CRAFT_PLANKS:
+	if _is_craft_task():
 		var offset: Vector3i = current_cell - current_task.target_cell
-		return carried_material == BlockCatalog.WOOD_LOG and _world.is_crafting_station(current_task.target_cell) \
+		return _world.is_crafting_station(current_task.target_cell) \
 			and absi(offset.x) + absi(offset.z) == 1 and offset.y >= -1 and offset.y <= 0
 	if current_task.type == TaskManager.TaskType.CHOP_TREE:
 		var offset: Vector3i = current_cell - current_task.target_cell
 		return _tasks.get_tree_target(current_task) != null \
 			and absi(offset.x) + absi(offset.z) == 1 and absi(offset.y) <= 1
 	return _world.get_voxel_material(current_task.target_cell) > 0
+
+
+func _is_craft_task() -> bool:
+	return current_task.get("type", -1) in [TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]
+
+
+func _has_multiple_inputs() -> bool:
+	return current_task.get("requirements", []).size() > 1
+
+
+func _deliver_and_continue() -> bool:
+	if not _at_anchor or not _at_task_site() or carried_material <= 0:
+		abort_task("Brak dostępu do miejsca dostawy składnika.")
+		return false
+	# Menedżer przejmuje własność dostawy; przy anulowaniu odda dokładnie te
+	# składniki, które już odłożono, a Worker upuści tylko aktualny ładunek.
+	if not _tasks.deliver_task_resource(current_task.id, get_instance_id(), carried_material,
+			global_position + Vector3.UP * 0.4):
+		abort_task("Dostawa składnika została anulowana.")
+		return false
+	carried_material = 0
+	_carry_visual.hide()
+	if not _tasks.has_more_task_resources(current_task.id):
+		return true
+	_build_pickup = _find_build_pickup(current_task)
+	if _build_pickup.x < 0 or _find_approach(current_task, _build_pickup).x < 0:
+		abort_task("Droga po kolejny składnik została przerwana.")
+		return false
+	state = State.FETCHING_RESOURCE
+	if not move_to(_build_pickup):
+		abort_task("Nie mogę odebrać kolejnego składnika.")
+		return false
+	status_changed.emit("FETCHING_RESOURCE: składnik dostarczony, idę po następny.")
+	return false
+
+
+func _deliver_sword() -> void:
+	var rack := _tasks.get_supply_rack(current_task)
+	if rack == null or not rack.accept_delivery(self, current_task.id):
+		abort_task("Nie mogę dostarczyć miecza do zbrojowni.")
+		return
+	_carry_visual.hide()
+	_return_idle("Miecz dostarczony. Zbrojownia ma jedno wyposażenie.")
 
 
 func _chop_tree() -> void:
@@ -606,7 +735,7 @@ func _fetch_build_resource() -> void:
 			return
 	else:
 		var inventory: WarehouseInventory = _world.get_warehouse()
-		var depot := inventory.get_reservation_cell(current_task.id)
+		var depot := _tasks.get_build_resource_cell(current_task.id)
 		if not inventory.can_access_from(depot, current_cell, _tasks.get_build_resource(current_task.id)):
 			abort_task("Brak dostępu do surowca w magazynie.")
 			return
@@ -624,23 +753,44 @@ func _fetch_build_resource() -> void:
 	if not move_to(approach):
 		abort_task("Droga na budowę przerwana — upuszczam surowiec.")
 	else:
-		status_changed.emit("CRAFT: niosę kłodę do Pnia Cieśli." \
-			if current_task.type == TaskManager.TaskType.CRAFT_PLANKS else "BUILD: niosę materiał do projektu.")
+		match current_task.type:
+			TaskManager.TaskType.CRAFT_PLANKS:
+				status_changed.emit("CRAFT: niosę kłodę do Pnia Cieśli.")
+			TaskManager.TaskType.CRAFT_SWORD:
+				status_changed.emit("CRAFT: niosę składnik do Kuźni.")
+			TaskManager.TaskType.SUPPLY_RACK:
+				status_changed.emit("SUPPLY_RACK: dostarczam miecz do zbrojowni.")
+			TaskManager.TaskType.SUMMON_WORKER:
+				status_changed.emit("SUMMON_WORKER: niosę rudę do Kryształu.")
+			_:
+				status_changed.emit("BUILD: niosę materiał do projektu.")
+
+
+func _finish_summon() -> void:
+	var crystal := _tasks.get_summon_crystal(current_task)
+	if crystal != null and crystal.complete_summon(self):
+		_carry_visual.hide()
+		_return_idle("Przyzwano pracownika. Nowy cywil podejmuje zadania.")
+	else:
+		abort_task("Przyzwanie przerwane: Kryształ niedostępny lub brak miejsca na pracownika.")
 
 
 func _finish_craft() -> void:
 	# World atomowo sprawdza recepturę, własność oraz wolne miejsce na wyniki.
 	# Do tego momentu kłoda jest nadal ładunkiem i każdy interrupt ją upuszcza.
+	var forging: bool = current_task.type == TaskManager.TaskType.CRAFT_SWORD
 	if _world.complete_craft(current_task.target_cell, self, current_task.id):
 		_carry_visual.hide()
-		_return_idle("Gotowe: 1 kłoda → 2 deski. Czekają na transport.")
+		_return_idle("Gotowe: ruda + deska → miecz. Czeka na transport." if forging \
+			else "Gotowe: 1 kłoda → 2 deski. Czekają na transport.")
 	else:
-		abort_task("Produkcja przerwana: pień niedostępny lub brak miejsca na deski.")
+		abort_task("Produkcja przerwana: stanowisko niedostępne lub brak miejsca na produkt.")
 
 
 func _commit_carried_block() -> void:
 	_committing_build = true
-	var succeeded: bool = _world.commit_build(current_task.target_cell, carried_material)
+	var paid: Variant = current_task.get("delivered", []).duplicate() if _has_multiple_inputs() else carried_material
+	var succeeded: bool = _world.commit_build(current_task.target_cell, paid, self)
 	_committing_build = false
 	if not succeeded:
 		abort_task("Nie można postawić bloku: brak podpory lub zajęte miejsce.")
@@ -685,10 +835,12 @@ func _show_carried_resource() -> void:
 	_carry_visual.mesh = BlockCatalog.resource_mesh(carried_material)
 	_carry_visual.material_override = null
 	_carry_visual.scale = Vector3.ONE * 0.875
+	_feedback.set_part_scale(_carry_visual, _carry_visual.scale)
 	_carry_visual.show()
 
 
 func _exit_tree() -> void:
+	_release_equipment_reservation()
 	if is_instance_valid(_tasks) and not current_task.is_empty():
 		_tasks.release_task(current_task.id, get_instance_id())
 
@@ -750,6 +902,8 @@ func is_alive() -> bool:
 func take_damage(amount: int, _attacker: Node3D = null) -> void:
 	if amount <= 0 or not is_alive():
 		return
+	_feedback.flash_hit()
+	_world.spawn_hit_feedback(global_position + Vector3.UP * 0.9)
 	health = maxi(0, health - amount)
 	health_changed.emit(health, max_health)
 	if health == 0:
@@ -766,10 +920,29 @@ func request_rearm(rack: Node3D) -> bool:
 	if not is_alive() or role != Role.CIVILIAN or not autonomy_enabled \
 			or not is_instance_valid(rack) or rack.get("_world") != _world or not rack.is_available():
 		return false
+	if not rack.has_equipment():
+		status_changed.emit("Brak mieczy w zbrojowni!")
+		return false
+	var access: Vector3i = rack.get_access_cell(_planning_start())
+	if access.x < 0:
+		status_changed.emit("Zbrojownia jest nieosiągalna.")
+		return false
+	if not rack.reserve_equipment(self):
+		status_changed.emit("Wyposażenie zbrojowni jest już zarezerwowane.")
+		return false
+	# Zachowujemy nową rezerwację podczas porzucania cywilnego zadania.
+	# Ponowne F nie może otworzyć okna, w którym ktoś zabierze ten sam miecz.
+	var previous_rack := _equip_rack.get_ref() as Node3D if _equip_rack != null else null
+	if is_instance_valid(previous_rack) and previous_rack != rack:
+		previous_rack.release_equipment(self)
+	_equip_rack = null
 	abort_task("Idę do zbrojowni. Zwalniam zadanie i odkładam ładunek.")
+	if not is_alive():
+		rack.release_equipment(self)
+		return false
 	_equip_rack = weakref(rack)
 	state = State.EQUIPPING
-	if not move_to(rack.cell):
+	if not move_to(access):
 		abort_task("Zbrojownia jest nieosiągalna.")
 		return false
 	status_changed.emit("EQUIPPING: idę po miecz i tarczę.")
@@ -789,7 +962,9 @@ func become_knight(rack: Node3D) -> bool:
 	if not is_alive() or role != Role.CIVILIAN or state != State.EQUIPPING \
 			or _equip_rack == null or _equip_rack.get_ref() != rack \
 			or not is_instance_valid(rack) or not rack.is_available() \
-			or not _at_anchor or is_moving or current_cell != rack.cell:
+			or not _at_anchor or is_moving or not rack.can_access_from(current_cell):
+		return false
+	if not rack.consume_equipment(self):
 		return false
 	_equip_rack = null
 	_panic_enemies.clear()
@@ -801,6 +976,12 @@ func become_knight(rack: Node3D) -> bool:
 	role_changed.emit(role)
 	status_changed.emit("GUARDING: rycerz gotowy. Wykrywa wrogów w promieniu 8 m.")
 	return true
+
+
+func _release_equipment_reservation() -> void:
+	var rack := _equip_rack.get_ref() as Node3D if _equip_rack != null else null
+	if is_instance_valid(rack):
+		rack.release_equipment(self)
 
 
 func _apply_role_visual() -> void:
