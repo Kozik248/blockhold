@@ -14,14 +14,40 @@
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="12_player"]
 [ext_resource type="Script" path="res://scripts/quarry_marker.gd" id="13_quarry"]
 [ext_resource type="Script" path="res://scripts/game_flow_manager.gd" id="14_flow"]
+[ext_resource type="Script" path="res://scripts/island_lighting.gd" id="15_lighting"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_island"]
+sky_top_color = Color(0.20, 0.40, 0.65, 1)
+sky_horizon_color = Color(0.76, 0.85, 0.92, 1)
+ground_bottom_color = Color(0.24, 0.34, 0.48, 1)
+ground_horizon_color = Color(0.76, 0.85, 0.92, 1)
+sky_curve = 0.18
+ground_curve = 0.3
+sun_angle_max = 6.0
+
+[sub_resource type="Sky" id="Sky_island"]
+sky_material = SubResource("SkyMaterial_island")
 
 [sub_resource type="Environment" id="Environment_main"]
-background_mode = 1
-background_color = Color(0.065, 0.09, 0.13, 1)
+background_mode = 2
+sky = SubResource("Sky_island")
 ambient_light_source = 3
-ambient_light_color = Color(0.73, 0.82, 1, 1)
-ambient_light_energy = 0.65
-tonemap_mode = 2
+ambient_light_color = Color(0.67, 0.78, 0.96, 1)
+ambient_light_energy = 0.42
+reflected_light_source = 2
+tonemap_mode = 3
+ssao_enabled = true
+ssao_radius = 1.4
+ssao_intensity = 1.15
+ssao_power = 1.35
+ssao_detail = 0.5
+ssao_light_affect = 0.2
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 160.0
+volumetric_fog_detail_spread = 1.6
+volumetric_fog_gi_inject = 0.0
+volumetric_fog_temporal_reprojection_amount = 0.8
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
 albedo_color = Color(0.16, 0.22, 0.25, 1)
@@ -79,8 +105,21 @@ environment = SubResource("Environment_main")
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=757419299]
 transform = Transform3D(0.8480481, 0.41758206, -0.32625088, 0, 0.6156615, 0.7880107, 0.52991927, -0.668271, 0.5221106, 0, 0, 0)
 light_color = Color(1, 0.91, 0.77, 1)
-light_energy = 1.4
+light_energy = 1.15
+light_angular_distance = 0.65
 shadow_enabled = true
+shadow_blur = 1.15
+shadow_bias = 0.05
+shadow_normal_bias = 1.0
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 160.0
+directional_shadow_split_1 = 0.15
+directional_shadow_split_2 = 0.35
+directional_shadow_split_3 = 0.65
+
+[node name="IslandLighting" type="Node3D" parent="."]
+script = ExtResource("15_lighting")
 
 [node name="CameraBase" type="Node3D" parent="."]
 position = Vector3(0, 1, 0)

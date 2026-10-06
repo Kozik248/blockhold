@@ -88,7 +88,9 @@ func _run() -> void:
 	var flow: Node = game.get_node("GameFlowManager")
 	_check(flow.owns_game_scene() and flow.state == Flow.State.RUNNING and not paused, "gameplay owns the flow manager and starts running")
 	_check(not flow.get_node("PauseMenu").visible and not flow.get_node("GameOverScreen").visible, "both overlays are initially hidden")
-	_check(crystal.is_alive() and world.get_workers().size() == 1, "new game has a living crystal and its initial civilian")
+	_check(crystal.is_alive() and world.get_workers().size() == 4 and crystal.civilian_count() == 4
+		and world.get_node("Debris").get_child_count() == 0,
+		"new game has a living crystal, four civilians and no free resources")
 	world.preset = 3
 	world._generate_demo()
 	crystal.reset_crystal(true)
@@ -183,7 +185,8 @@ func _run() -> void:
 	world = game.get_node("VoxelWorldManager")
 	flow = game.get_node("GameFlowManager")
 	crystal = world.get_home_crystal()
-	_check(crystal.is_alive() and crystal.health == crystal.max_health and world.get_workers().size() == 1
+	_check(crystal.is_alive() and crystal.health == crystal.max_health and world.get_workers().size() == 4
+		and crystal.civilian_count() == 4 and world.get_node("Debris").get_child_count() == 0
 		and world.get_node("Effects").get_child_count() == 0 and flow.state == Flow.State.RUNNING,
 		"restart recreates crystal, population and cosmetic state")
 	flow.pause_game()

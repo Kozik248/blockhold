@@ -14,6 +14,23 @@ var _supply_poll := 0.0
 const INVALID := Vector3i(-1, -1, -1)
 
 
+func serialize() -> Dictionary:
+	return {"cell": cell, "built_block": built_block, "charges": charges, "active": _active}
+
+
+## Rezerwacja konkretnego rycerza nie przeżywa odczytu. Ładunek miecza
+## pozostaje realnym wyposażeniem; zadanie uzupełnienia odtwarza świat.
+func deserialize(data: Dictionary) -> void:
+	cell = data.get("cell", cell)
+	built_block = bool(data.get("built_block", built_block))
+	charges = clampi(int(data.get("charges", 0)), 0, 1)
+	_active = bool(data.get("active", true))
+	_equipment_owner = null
+	_supply_poll = 0.0
+	_update_transform()
+	_refresh_visuals()
+
+
 func _ready() -> void:
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.3, 0.18, 0.09)

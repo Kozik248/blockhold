@@ -6,6 +6,7 @@ const I = preload("res://scripts/structural_integrity_manager.gd")
 const Tasks = preload("res://scripts/task_manager.gd")
 const Worker = preload("res://scripts/worker_ai.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
+const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
 const FORGE := Vector3i(9, 1, 5)
 const PLATE := Vector3i(2, 0, 2)
 const START := Vector3i(3, 0, 5)
@@ -90,7 +91,7 @@ func _resources(world: Node, material: int) -> Array[Node]:
 
 
 func _stored(world: Node, material: int) -> Node:
-	var body: Node = world.deposit_resource(material, PLATE)
+	var body: Node = StockpileFixture.deposit(world, material)
 	_check(body != null, "fixture has room for a physical stored ingredient")
 	if body != null:
 		body.freeze = true

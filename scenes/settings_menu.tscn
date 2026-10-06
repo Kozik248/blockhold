@@ -1,0 +1,162 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/settings_menu.gd" id="1_settings"]
+
+[node name="SettingsMenu" type="Control"]
+visible = false
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+z_index = 32
+script = ExtResource("1_settings")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.035, 0.05, 0.95)
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 740.0
+
+[node name="Content" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Card/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937, 0.788, 0.435, 1)
+theme_override_font_sizes/font_size = 32
+text = "USTAWIENIA"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Subtitle" type="Label" parent="Card/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.604, 0.686, 0.737, 1)
+text = "Dopasuj obraz i wydajność do swojego komputera."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Card/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+follow_focus = true
+
+[node name="Fields" type="VBoxContainer" parent="Card/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DisplayHeader" type="Label" parent="Card/Content/Scroll/Fields"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937, 0.788, 0.435, 1)
+theme_override_font_sizes/font_size = 20
+text = "Wyświetlanie"
+
+[node name="WindowModeLabel" type="Label" parent="Card/Content/Scroll/Fields"]
+layout_mode = 2
+text = "Tryb okna"
+
+[node name="WindowMode" type="OptionButton" parent="Card/Content/Scroll/Fields"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+clip_text = true
+
+[node name="ResolutionLabel" type="Label" parent="Card/Content/Scroll/Fields"]
+layout_mode = 2
+text = "Rozdzielczość okna"
+
+[node name="Resolution" type="OptionButton" parent="Card/Content/Scroll/Fields"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+clip_text = true
+
+[node name="VSyncLabel" type="Label" parent="Card/Content/Scroll/Fields"]
+layout_mode = 2
+text = "Synchronizacja pionowa (V-Sync)"
+autowrap_mode = 2
+
+[node name="VSync" type="OptionButton" parent="Card/Content/Scroll/Fields"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+clip_text = true
+
+[node name="GraphicsHeader" type="Label" parent="Card/Content/Scroll/Fields"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937, 0.788, 0.435, 1)
+theme_override_font_sizes/font_size = 20
+text = "Jakość grafiki"
+
+[node name="AntiAliasingLabel" type="Label" parent="Card/Content/Scroll/Fields"]
+layout_mode = 2
+text = "Wygładzanie krawędzi"
+
+[node name="AntiAliasing" type="OptionButton" parent="Card/Content/Scroll/Fields"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+clip_text = true
+
+[node name="ShadowQualityLabel" type="Label" parent="Card/Content/Scroll/Fields"]
+layout_mode = 2
+text = "Jakość cieni"
+
+[node name="ShadowQuality" type="OptionButton" parent="Card/Content/Scroll/Fields"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+clip_text = true
+
+[node name="SSAO" type="CheckButton" parent="Card/Content/Scroll/Fields"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "SSAO — zacienienie narożników"
+
+[node name="VolumetricFog" type="CheckButton" parent="Card/Content/Scroll/Fields"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Mgła wolumetryczna"
+
+[node name="CapabilityNote" type="Label" parent="Card/Content/Scroll/Fields"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.604, 0.686, 0.737, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+
+[node name="Status" type="Label" parent="Card/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.604, 0.686, 0.737, 1)
+theme_override_font_sizes/font_size = 15
+text = "Zmiany zatwierdzisz przyciskiem Zastosuj."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Card/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Apply" type="Button" parent="Card/Content/Actions"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Zastosuj (Apply)"
+
+[node name="Back" type="Button" parent="Card/Content/Actions"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Powrót (Back)"

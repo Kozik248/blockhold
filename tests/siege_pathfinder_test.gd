@@ -120,7 +120,7 @@ func _test_support_and_clearance() -> void:
 	_check(not nav.can_siege_step(high, Vector3i(3, 3, 1)), "siege cannot climb two blocks")
 	_check(nav.find_siege_path(low, Vector3i(4, 0, 1)).is_empty(), "siege cannot cross unsupported gap")
 	_check(nav.find_siege_path(Vector3i(-1, 0, 1), low).is_empty(), "out-of-bounds source is rejected")
-	_check(nav.find_siege_path(low, Vector3i(16, 0, 1)).is_empty(), "out-of-bounds target is rejected")
+	_check(nav.find_siege_path(low, Vector3i(Integrity.SIZE_X, 0, 1)).is_empty(), "out-of-bounds target is rejected")
 	_check(nav.find_siege_path(low, Vector3i(0, 0, 0)).is_empty(), "empty target is rejected")
 	_check(nav.find_siege_path(low, low) == [low], "same support returns singleton route")
 	_put(data, ceiling, 0)

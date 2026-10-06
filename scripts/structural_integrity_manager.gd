@@ -5,8 +5,11 @@ extends Node
 ## Spójność siatki: O(V + E), sześciu sąsiadów, bez rekurencji.
 ## W PoC każdy zajęty voxel y=0 dotyka niezniszczalnego podłoża.
 
-const SIZE := 16
-const VOLUME := SIZE * SIZE * SIZE
+const SIZE_X := 64
+const SIZE_Y := 48
+const SIZE_Z := 64
+const DIMENSIONS := Vector3i(SIZE_X, SIZE_Y, SIZE_Z)
+const VOLUME := SIZE_X * SIZE_Y * SIZE_Z # 196 608 bajtów na bufor.
 const NEIGHBORS := [Vector3i.RIGHT, Vector3i.LEFT, Vector3i.UP,
 	Vector3i.DOWN, Vector3i.FORWARD, Vector3i.BACK]
 
@@ -20,70 +23,118 @@ func set_anchors(cells: Array[Vector3i], ground_support: bool = false) -> void:
 
 
 static func contains(p: Vector3i) -> bool:
-	return p.x >= 0 and p.x < SIZE and p.y >= 0 and p.y < SIZE \
-		and p.z >= 0 and p.z < SIZE
+	return p.x >= 0 and p.x < SIZE_X and p.y >= 0 and p.y < SIZE_Y \
+		and p.z >= 0 and p.z < SIZE_Z
 
 
 static func index_of(p: Vector3i) -> int:
 	# Kolejność x, z, y: kolejne warstwy rosną od podłoża.
-	return p.x + SIZE * (p.z + SIZE * p.y)
+	return p.x + SIZE_X * (p.z + SIZE_Z * p.y)
+
+
+static func cell_of(index: int) -> Vector3i:
+	# Identyczny dekoder dla renderingu, nawigacji i testów.
+	@warning_ignore("integer_division")
+	var y := index / (SIZE_X * SIZE_Z)
+	@warning_ignore("integer_division")
+	var z := (index / SIZE_X) % SIZE_Z
+	return Vector3i(index % SIZE_X, y, z)
 
 
 func find_detached(voxels: PackedByteArray) -> Array[Vector3i]:
+	return compute_detached(voxels, anchors, use_ground)
+
+
+static func compute_detached(voxels: PackedByteArray,
+		support_cells: Array[Vector3i], ground_support: bool) -> Array[Vector3i]:
+	# Pure data API: a background task receives its own immutable voxel/support
+	# snapshots. This static method never accesses the instance or scene tree.
 	assert(voxels.size() == VOLUME)
+	# Mosty i nawisy: sześciokierunkowy BFS przekazuje połączenie z podporą
+	# także poziomo pomiędzy komórkami Dużego Klocka. Wystarczy jeden koniec
+	# połączony z kotwicą/podłożem; nie sprawdzamy podpory pod każdym voxelem.
+	# Blueprinty nie uczestniczą w tym BFS. Ich wielopolowe grupy i zależności
+	# pionowe usuwa VoxelWorldManager._prune_blueprints(), stosując regułę ANY.
 	var visited := PackedByteArray()
 	visited.resize(VOLUME)
-	var queue: Array[Vector3i] = []
+	# Kolejka ID ma stałą pojemność; nie tworzymy Vector3i dla każdego z
+	# sześciu sąsiadów dziesiątek tysięcy bloków.
+	var queue := PackedInt32Array()
+	queue.resize(VOLUME)
 	var head := 0
+	var tail := 0
 	# Multi-source BFS: WSZYSTKIE podpory, a nie tylko jedna.
-	var sources: Array[Vector3i] = anchors.duplicate()
-	if use_ground:
-		for z in range(SIZE):
-			for x in range(SIZE):
+	var sources: Array[Vector3i] = support_cells.duplicate()
+	if ground_support:
+		for z in range(SIZE_Z):
+			for x in range(SIZE_X):
 				sources.append(Vector3i(x, 0, z))
 	# Wyspa ma jawne kotwice lewitacji w rdzeniu. Zniszczona kotwica nie
 	# podtrzymuje niczego; dobudowane i naturalne odnogi nadal podlegają BFS.
 	for p in sources:
 		if contains(p) and voxels[index_of(p)] != 0 and visited[index_of(p)] == 0:
 			visited[index_of(p)] = 1
-			queue.append(p)
-	while head < queue.size():
-		var p := queue[head]
+			queue[tail] = index_of(p)
+			tail += 1
+	while head < tail:
+		var id := queue[head]
 		head += 1 # Bez kosztownego pop_front() na kolejce BFS.
-		for direction: Vector3i in NEIGHBORS:
-			var next := p + direction
-			if not contains(next):
-				continue
-			var i := index_of(next)
-			if voxels[i] != 0 and visited[i] == 0:
-				visited[i] = 1 # Oznaczamy już przy dodaniu do kolejki.
-				queue.append(next)
+		var x := id % SIZE_X
+		@warning_ignore("integer_division")
+		var z := (id / SIZE_X) % SIZE_Z
+		@warning_ignore("integer_division")
+		var y := id / (SIZE_X * SIZE_Z)
+		# Kontrola KAŻDEJ osi zapobiega zawijaniu liniowego indeksu.
+		# Sześć rozwiniętych warunków usuwa alokację tablicy sąsiadów w
+		# gorącej pętli. visited sprawdzamy jako pierwsze, przed bajtem voxela.
+		if x < SIZE_X - 1 and visited[id + 1] == 0 and voxels[id + 1] != 0:
+			visited[id + 1] = 1
+			queue[tail] = id + 1
+			tail += 1
+		if x > 0 and visited[id - 1] == 0 and voxels[id - 1] != 0:
+			visited[id - 1] = 1
+			queue[tail] = id - 1
+			tail += 1
+		if z < SIZE_Z - 1 and visited[id + SIZE_X] == 0 and voxels[id + SIZE_X] != 0:
+			visited[id + SIZE_X] = 1
+			queue[tail] = id + SIZE_X
+			tail += 1
+		if z > 0 and visited[id - SIZE_X] == 0 and voxels[id - SIZE_X] != 0:
+			visited[id - SIZE_X] = 1
+			queue[tail] = id - SIZE_X
+			tail += 1
+		if y < SIZE_Y - 1 and visited[id + SIZE_X * SIZE_Z] == 0 and voxels[id + SIZE_X * SIZE_Z] != 0:
+			visited[id + SIZE_X * SIZE_Z] = 1
+			queue[tail] = id + SIZE_X * SIZE_Z
+			tail += 1
+		if y > 0 and visited[id - SIZE_X * SIZE_Z] == 0 and voxels[id - SIZE_X * SIZE_Z] != 0:
+			visited[id - SIZE_X * SIZE_Z] = 1
+			queue[tail] = id - SIZE_X * SIZE_Z
+			tail += 1
 	var detached: Array[Vector3i] = []
-	for y in range(SIZE):
-		for z in range(SIZE):
-			for x in range(SIZE):
-				var p := Vector3i(x, y, z)
-				var i := index_of(p)
-				if voxels[i] != 0 and visited[i] == 0:
-					detached.append(p)
+	for id in range(VOLUME):
+		if voxels[id] != 0 and visited[id] == 0:
+			detached.append(cell_of(id))
 	return detached
 
 
 func find_unsupported_blueprints(voxels: PackedByteArray, blueprints: PackedByteArray) -> Array[Vector3i]:
+	assert(voxels.size() == VOLUME and blueprints.size() == VOLUME)
+	# Pomocnik dla niezależnych jednopolowych duchów, bez metadanych właściciela.
+	# Projekty wielopolowe (nawisy) waliduje świat jako całe obiekty w
+	# _prune_blueprints(); tej funkcji nie używamy do kasowania ich połówek.
 	# Wywoływane PO BFS rzeczywistych bloków. Ghost nigdy nie wspiera bryły.
 	# Reguła projektów jest pionowa, więc porządek y rosnąco usuwa całą
 	# osieroconą kolumnę w jednym przebiegu, bez powtarzania BFS.
 	var removed: Array[Vector3i] = []
+	if blueprints.count(0) == VOLUME:
+		return removed
 	var invalid: Dictionary = {}
-	for y in range(SIZE):
-		for z in range(SIZE):
-			for x in range(SIZE):
-				var cell := Vector3i(x, y, z)
-				if blueprints[index_of(cell)] == 0 or y == 0:
-					continue
-				var below := cell + Vector3i.DOWN
-				if voxels[index_of(below)] == 0 \
-						and (blueprints[index_of(below)] == 0 or invalid.has(below)):
-					removed.append(cell)
-					invalid[cell] = true
+	for id in range(SIZE_X * SIZE_Z, VOLUME):
+		if blueprints[id] == 0:
+			continue
+		var below := id - SIZE_X * SIZE_Z
+		if voxels[below] == 0 and (blueprints[below] == 0 or invalid.has(below)):
+			removed.append(cell_of(id))
+			invalid[id] = true
 	return removed

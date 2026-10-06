@@ -5,7 +5,8 @@ extends SceneTree
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Pathfinder = preload("res://scripts/voxel_pathfinder.gd")
 const Worker = preload("res://scripts/worker_ai.gd")
-const VOLUME := 16 * 16 * 16
+const VOLUME := Integrity.VOLUME
+const MAX_CELL := Integrity.DIMENSIONS - Vector3i.ONE
 
 var _checks := 0
 var _failures := 0
@@ -54,16 +55,16 @@ func _test_walkability() -> void:
 	var nav = Pathfinder.new()
 	var data := _data_for([
 		Vector3i(1, 0, 1), Vector3i(2, 0, 1), Vector3i(2, 1, 1),
-		Vector3i(4, 0, 1), Vector3i(4, 2, 1), Vector3i(15, 15, 15)])
+		Vector3i(4, 0, 1), Vector3i(4, 2, 1), MAX_CELL])
 	nav.rebuild(data)
 	_check(nav.is_walkable(Vector3i(1, 0, 1)), "solid support with two air cells is walkable")
 	_check(not nav.is_walkable(Vector3i(2, 0, 1)), "occupied first headroom cell blocks walking")
 	_check(not nav.is_walkable(Vector3i(4, 0, 1)), "occupied second headroom cell blocks walking")
 	_check(not nav.is_walkable(Vector3i(9, 0, 9)), "air cannot support a worker")
-	_check(nav.is_walkable(Vector3i(15, 15, 15)), "top chunk boundary has air above it")
-	for cell in [Vector3i(-1, 0, 0), Vector3i(16, 0, 0), Vector3i(0, 16, 0), Vector3i(0, -1, 0)]:
+	_check(nav.is_walkable(MAX_CELL), "top world boundary has air above it")
+	for cell in [Vector3i(-1, 0, 0), Vector3i(Integrity.SIZE_X, 0, 0), Vector3i(0, Integrity.SIZE_Y, 0), Vector3i(0, 0, Integrity.SIZE_Z), Vector3i(0, -1, 0)]:
 		_check(not nav.is_walkable(cell), "outside chunk is never a support node: %s" % cell)
-	var expected: Array[int] = [17, 274, 532, 4095]
+	var expected: Array[int] = [Integrity.index_of(Vector3i(1, 0, 1)), Integrity.index_of(Vector3i(2, 1, 1)), Integrity.index_of(Vector3i(4, 2, 1)), VOLUME - 1]
 	var actual: Array[int] = []
 	for id in nav.astar.get_point_ids():
 		actual.append(id)
@@ -95,9 +96,9 @@ func _test_step_rules() -> void:
 	_check(nav.find_path(cells[0], cells[3]).is_empty(), "unreachable endpoint returns no partial route")
 	var bad_path: Array[Vector3i] = [cells[0], cells[3]]
 	_check(not nav.is_path_valid(bad_path), "valid endpoints alone do not make a valid path")
-	# x=15 and x=0 must never become neighbors through adjacent linear IDs.
-	nav.rebuild(_data_for([Vector3i(15, 0, 0), Vector3i(0, 0, 1)]))
-	_check(not nav.can_step(Vector3i(15, 0, 0), Vector3i(0, 0, 1)), "chunk edge does not wrap across rows")
+	# The last x-column and first x-column must not wrap through linear IDs.
+	nav.rebuild(_data_for([Vector3i(Integrity.SIZE_X - 1, 0, 0), Vector3i(0, 0, 1)]))
+	_check(not nav.can_step(Vector3i(Integrity.SIZE_X - 1, 0, 0), Vector3i(0, 0, 1)), "world edge does not wrap across rows")
 	nav.free()
 
 
@@ -166,8 +167,7 @@ func _path_cost(path: Array[Vector3i]) -> float:
 
 
 func _cell_for_id(id: int) -> Vector3i:
-	@warning_ignore("integer_division")
-	return Vector3i(id % 16, id / 256, (id / 16) % 16)
+	return Integrity.cell_of(id)
 
 
 func _test_incremental_equivalence() -> void:

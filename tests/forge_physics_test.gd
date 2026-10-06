@@ -1,6 +1,6 @@
 extends SceneTree
-## End-to-end logistics under real Jolt physics. No frozen bodies, forced sleep,
-## synthetic deposits or direct worker ticks: all supplies are carried by AI.
+## End-to-end logistics under real Jolt physics. No manually frozen bodies,
+## forced sleep, synthetic deposits or direct worker ticks: AI carries supplies.
 ## --headless --path . --script res://tests/forge_physics_test.gd
 
 const Catalog = preload("res://scripts/block_catalog.gd")
@@ -70,6 +70,10 @@ func _setup() -> void:
 	if _capture:
 		_scene.get_node("CameraBase").set_view(_world.to_global(Vector3(7.5, -2.5, 6.5)), 40.0, -45.0, 22.0, true)
 	_world.voxels[Integrity.index_of(TREE)] = 1
+	# A pallet stores exactly one type, so this full military economy needs
+	# separate real plates for stone/logs/planks/ore (all deliveries remain AI).
+	for cell in [Vector3i(4, 0, 2), Vector3i(2, 0, 4), Vector3i(4, 0, 4)]:
+		_world._register_block(cell, Catalog.STOCKPILE, 0, Catalog.WOOD_PLANK)
 	_world._rebuild_static()
 	_world.get_node("VoxelPathfinder").rebuild(_world.voxels)
 	_world.spawn_tree(TREE)

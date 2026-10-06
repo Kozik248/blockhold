@@ -4,8 +4,11 @@ extends SceneTree
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const World = preload("res://scripts/voxel_world_manager.gd")
-const SIZE: int = 16
-const VOLUME: int = SIZE * SIZE * SIZE
+const SIZE_X: int = Integrity.SIZE_X
+const SIZE_Y: int = Integrity.SIZE_Y
+const SIZE_Z: int = Integrity.SIZE_Z
+const VOLUME: int = Integrity.VOLUME
+const MAX_CELL := Vector3i(SIZE_X - 1, SIZE_Y - 1, SIZE_Z - 1)
 
 var _failures: int = 0
 var _checks: int = 0
@@ -69,15 +72,15 @@ func _check_detached(integrity: Node, data: PackedByteArray, expected: Array[Vec
 
 
 func _test_indexing() -> void:
-	_check(Integrity.SIZE == SIZE and Integrity.VOLUME == VOLUME, "chunk has 16^3 cells")
+	_check(Integrity.DIMENSIONS == Vector3i(64, 48, 64) and VOLUME == 196608, "world has independent 64 x 48 x 64 dimensions")
 	_check(Integrity.index_of(Vector3i(0, 0, 0)) == 0, "first cell index")
 	_check(Integrity.index_of(Vector3i(1, 0, 0)) == 1, "x index stride")
-	_check(Integrity.index_of(Vector3i(0, 0, 1)) == 16, "z index stride")
-	_check(Integrity.index_of(Vector3i(0, 1, 0)) == 256, "y index stride")
-	_check(Integrity.index_of(Vector3i(15, 15, 15)) == 4095, "last cell index")
+	_check(Integrity.index_of(Vector3i(0, 0, 1)) == SIZE_X, "z index stride")
+	_check(Integrity.index_of(Vector3i(0, 1, 0)) == SIZE_X * SIZE_Z, "y index stride")
+	_check(Integrity.index_of(MAX_CELL) == VOLUME - 1, "last cell index")
 	_check(Integrity.contains(Vector3i.ZERO), "origin is in bounds")
-	_check(Integrity.contains(Vector3i(15, 15, 15)), "maximum cell is in bounds")
-	for cell in [Vector3i(-1, 0, 0), Vector3i(0, -1, 0), Vector3i(0, 0, -1), Vector3i(16, 0, 0), Vector3i(0, 16, 0), Vector3i(0, 0, 16)]:
+	_check(Integrity.contains(MAX_CELL), "maximum cell is in bounds")
+	for cell in [Vector3i(-1, 0, 0), Vector3i(0, -1, 0), Vector3i(0, 0, -1), Vector3i(SIZE_X, 0, 0), Vector3i(0, SIZE_Y, 0), Vector3i(0, 0, SIZE_Z)]:
 		_check(not Integrity.contains(cell), "reject out-of-bounds cell %s" % cell)
 
 
@@ -122,19 +125,20 @@ func _test_connectivity(integrity: Node) -> void:
 	_check_detached(integrity, data, hook, "hanging hook loses anchor")
 
 	_check_detached(integrity, _data_for([Vector3i.ZERO, Vector3i(1, 1, 0), Vector3i(2, 2, 1)]), [Vector3i(1, 1, 0), Vector3i(2, 2, 1)], "edge/corner contact supplies no support")
-	_check_detached(integrity, _data_for([Vector3i(15, 0, 15), Vector3i(15, 1, 15), Vector3i(0, 1, 0), Vector3i(15, 15, 15)]), [Vector3i(0, 1, 0), Vector3i(15, 15, 15)], "chunk boundary connectivity")
-	_check_detached(integrity, _data_for([Vector3i(15, 0, 0), Vector3i(15, 1, 0), Vector3i(0, 1, 1)]), [Vector3i(0, 1, 1)], "x boundary must not wrap linear index")
-	_check_detached(integrity, _data_for([Vector3i(0, 0, 15), Vector3i(0, 1, 0)]), [Vector3i(0, 1, 0)], "z boundary must not wrap into next y layer")
+	_check_detached(integrity, _data_for([Vector3i(SIZE_X - 1, 0, SIZE_Z - 1), Vector3i(SIZE_X - 1, 1, SIZE_Z - 1), Vector3i(0, 1, 0), MAX_CELL]), [Vector3i(0, 1, 0), MAX_CELL], "world boundary connectivity")
+	_check_detached(integrity, _data_for([Vector3i(SIZE_X - 1, 0, 0), Vector3i(SIZE_X - 1, 1, 0), Vector3i(0, 1, 1)]), [Vector3i(0, 1, 1)], "x boundary must not wrap linear index")
+	_check_detached(integrity, _data_for([Vector3i(0, 0, SIZE_Z - 1), Vector3i(0, 1, 0)]), [Vector3i(0, 1, 0)], "z boundary must not wrap into next y layer")
 
 
 func _test_meshes(world: Node) -> void:
 	_check(world._build_mesh(_empty_data()) == null, "empty chunk has no mesh")
 	var full := _empty_data()
 	full.fill(1)
-	_check_mesh(world._build_mesh(full), full, 12, 1536.0, "full chunk")
+	var exterior_area := 2.0 * (SIZE_X * SIZE_Y + SIZE_X * SIZE_Z + SIZE_Y * SIZE_Z)
+	_check_mesh(world._build_mesh(full), full, 12, exterior_area, "full world volume")
 	var cavity := full.duplicate()
 	cavity[Integrity.index_of(Vector3i(7, 7, 7))] = 0
-	_check_mesh(world._build_mesh(cavity), cavity, 24, 1542.0, "internal cavity")
+	_check_mesh(world._build_mesh(cavity), cavity, 24, exterior_area + 6.0, "internal cavity")
 	var single := _data_for([Vector3i(5, 6, 7)])
 	_check_mesh(world._build_mesh(single), single, 12, 6.0, "single block")
 	var pair := _data_for([Vector3i(5, 6, 7), Vector3i(6, 6, 7)])
@@ -177,7 +181,7 @@ func _check_mesh(mesh: ArrayMesh, data: PackedByteArray, expected_triangles: int
 		if normals.size() != vertices.size():
 			return
 		for vertex in vertices:
-			all_vertices_in_bounds = all_vertices_in_bounds and vertex.x >= 0.0 and vertex.y >= 0.0 and vertex.z >= 0.0 and vertex.x <= SIZE and vertex.y <= SIZE and vertex.z <= SIZE
+			all_vertices_in_bounds = all_vertices_in_bounds and vertex.x >= 0.0 and vertex.y >= 0.0 and vertex.z >= 0.0 and vertex.x <= SIZE_X and vertex.y <= SIZE_Y and vertex.z <= SIZE_Z
 		for index in range(0, indices.size(), 3):
 			var a: Vector3 = vertices[indices[index]]
 			var b: Vector3 = vertices[indices[index + 1]]
@@ -236,6 +240,9 @@ func _test_integration() -> void:
 	world.set_physics_process(false)
 	root.add_child(scene)
 	var debris: Node = world.get_node("Debris")
+	var arrivals: Dictionary = {}
+	debris.child_entered_tree.connect(func(body: Node3D) -> void:
+		arrivals[body.get_instance_id()] = body.global_transform)
 	_check(_occupied_count(world.voxels) == 35, "demo starts with 35 static voxels")
 	_check(debris.get_child_count() == 0, "demo starts without rigid-body block nodes")
 	world.request_remove_voxel(Vector3i(8, 0, 8))
@@ -245,14 +252,20 @@ func _test_integration() -> void:
 	_check(_occupied_count(world.voxels) == 0, "all disconnected cells leave static ownership together")
 	_check(world.get_node("Chunk/MeshInstance3D").mesh == null, "detached tower has no stale static mesh")
 	_check(world.get_node("Chunk/StaticBody3D/CollisionShape3D").shape == null, "detached tower has no stale static collider")
-	_check(debris.get_child_count() == 25, "first collapse wave spawns 24 bodies plus one mined resource")
+	_check(debris.get_child_count() + world.get_debris_pool().pending_count() == 25,
+		"first collapse wave preserves 24 detached bodies plus one mined resource as active or queued drops")
+	_check(debris.get_child_count() <= 8,
+		"first collapse wave cannot activate more than eight bodies in one physics interval")
 	_check(_occupied_count(world.pending_voxels) == 10, "10 disconnected cells remain pending after first wave")
 	_check(world.get_node("PendingMesh").mesh != null, "pending cells retain visible geometry")
 	world._physics_process(0.05)
-	_check(debris.get_child_count() == 35, "second collapse wave completes 34 detached blocks plus one mined resource")
+	_check(debris.get_child_count() + world.get_debris_pool().pending_count() == 35,
+		"second collapse wave preserves all 34 detached blocks plus one mined resource")
 	_check(_occupied_count(world.pending_voxels) == 0, "pending ownership is empty after final wave")
 	_check(world.get_node("PendingMesh").mesh == null, "pending mesh is cleared after final wave")
-	_check_rubble_transforms(world, debris, "default world")
+	await _drain_pool(world)
+	_check(debris.get_child_count() == 35, "time-sliced activation materializes exactly all 35 preserved resources")
+	_check_rubble_transforms(world, debris, "default world", arrivals)
 	world.request_remove_voxel(Vector3i(8, 0, 8))
 	world._physics_process(0.0)
 	_check(debris.get_child_count() == 35, "repeated removal never duplicates rubble or mined resource")
@@ -289,10 +302,14 @@ func _test_integration() -> void:
 	world.set_physics_process(false)
 	world.transform = Transform3D(Basis(Vector3.UP, 0.47), Vector3(3.0, 0.0, -2.0))
 	root.add_child(scene)
+	arrivals = {}
+	world.get_node("Debris").child_entered_tree.connect(func(body: Node3D) -> void:
+		arrivals[body.get_instance_id()] = body.global_transform)
 	world.request_remove_voxel(Vector3i(8, 0, 8))
 	world._physics_process(0.0)
 	world._physics_process(0.05)
-	_check_rubble_transforms(world, world.get_node("Debris"), "translated and rotated world")
+	await _drain_pool(world)
+	_check_rubble_transforms(world, world.get_node("Debris"), "translated and rotated world", arrivals)
 	scene.free()
 
 
@@ -303,17 +320,30 @@ func _mean_height(debris: Node) -> float:
 	return total / maxf(1.0, float(debris.get_child_count()))
 
 
-func _check_rubble_transforms(world: Node3D, debris: Node, label: String) -> void:
+func _drain_pool(world: Node) -> void:
+	for frame in range(120):
+		if world.get_debris_pool().pending_count() == 0:
+			return
+		await physics_frame
+		await process_frame
+		world.get_debris_pool()._process(0.0)
+	_check(false, "queued debris finishes within the bounded physics-frame activation budget")
+
+
+func _check_rubble_transforms(world: Node3D, debris: Node, label: String, arrivals: Dictionary = {}) -> void:
 	var positions: Dictionary = {}
 	var exact_centers: bool = true
 	var exact_bases: bool = true
 	var valid_physics: bool = true
 	for body: RigidBody3D in debris.get_children():
-		var local_origin: Vector3 = world.to_local(body.global_position)
+		# The physics solver may move earlier bodies while later batches wait.
+		# Verify exact placement at creation, independently of subsequent gravity.
+		var placed: Transform3D = arrivals.get(body.get_instance_id(), body.global_transform)
+		var local_origin: Vector3 = world.to_local(placed.origin)
 		var cell := Vector3i((local_origin - Vector3.ONE * 0.5).round())
 		positions[cell] = true
 		exact_centers = exact_centers and local_origin.is_equal_approx(Vector3(cell) + Vector3.ONE * 0.5)
-		exact_bases = exact_bases and body.global_basis.is_equal_approx(world.global_basis)
+		exact_bases = exact_bases and placed.basis.is_equal_approx(world.global_basis)
 		valid_physics = valid_physics and body.can_sleep and not body.freeze and body.get_child_count() == 2 and body.get_node("CollisionShape3D").shape is BoxShape3D
 	_check(debris.get_child_count() == 35 and positions.size() == 35, label + ": one distinct body per removed cell, mined or detached")
 	_check(positions.has(Vector3i(8, 0, 8)), label + ": mined base produces exactly one physical resource")

@@ -2,6 +2,7 @@ extends SceneTree
 ## Integration of typed plans, whole-object mutations, quarry and real collision.
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
 const ANCHOR := Vector3i(8, 5, 8)
 var checks := 0
@@ -77,7 +78,10 @@ func _test_types_and_rotation() -> void:
 func _test_brick_atomicity() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	_check(not world.place_blueprint(Vector3i(15, 5, 8), Catalog.BRICK, 0), "brick rejects out-of-map second cell")
+	var boundary := Vector3i(Integrity.SIZE_X - 1, 5, 8)
+	world.voxels[Integrity.index_of(boundary + Vector3i.DOWN)] = 2
+	_check(not world.place_blueprint(boundary, Catalog.BRICK, 0), "brick rejects out-of-map second cell even with real support under its first half")
+	world.voxels[Integrity.index_of(boundary + Vector3i.DOWN)] = 0
 	world.place_blueprint(ANCHOR + Vector3i.RIGHT, Catalog.SMALL)
 	_check(not world.place_blueprint(ANCHOR, Catalog.BRICK), "brick rejects overlap at its second cell")
 	_check(not world.has_blueprint(ANCHOR), "failed footprint validation leaves no partial plan")
@@ -95,18 +99,25 @@ func _test_brick_atomicity() -> void:
 	world.place_blueprint(ANCHOR + Vector3i.UP, Catalog.SMALL)
 	world.request_remove_voxel(ANCHOR + Vector3i.DOWN)
 	world._physics_process(0.0)
+	_check(world.has_blueprint(ANCHOR) and world.has_blueprint(ANCHOR + Vector3i.RIGHT)
+		and world.has_blueprint(ANCHOR + Vector3i.UP), "one remaining foundation keeps the full overhanging brick and dependent upper plan")
+	world.request_remove_voxel(ANCHOR + Vector3i.RIGHT + Vector3i.DOWN)
+	world._physics_process(0.0)
 	_check(not world.has_blueprint(ANCHOR) and not world.has_blueprint(ANCHOR + Vector3i.RIGHT)
-		and not world.has_blueprint(ANCHOR + Vector3i.UP), "support loss prunes full brick and dependent upper plan")
+		and not world.has_blueprint(ANCHOR + Vector3i.UP), "last foundation loss prunes full brick and dependent upper plan")
 	scene.free()
 
 
 func _test_quarry_bounds() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	_check(world.request_quarry(Vector3i(15, 4, 15), Vector3i(9, 3, 9)) == 3, "quarry clips XZ and includes exactly three downward layers")
-	_check(world.request_quarry(Vector3i(15, 4, 15), Vector3i(9, 3, 9)) == 0, "repeat quarry adds no duplicates")
+	var boundary := Vector3i(Integrity.SIZE_X - 1, 4, Integrity.SIZE_Z - 1)
+	for y in range(2, 5):
+		world.voxels[Integrity.index_of(Vector3i(boundary.x, y, boundary.z))] = 2
+	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 3, "quarry clips XZ at the 64 x 48 x 64 boundary and includes exactly three downward layers")
+	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 0, "repeat quarry adds no duplicates")
 	for task in world.get_node("TaskManager").tasks:
-		_check(task.target_cell.x == 15 and task.target_cell.z == 15 and task.target_cell.y in [2, 3, 4], "task lies inside the preview volume")
+		_check(task.target_cell.x == boundary.x and task.target_cell.z == boundary.z and task.target_cell.y in [2, 3, 4], "task lies inside the preview volume")
 	_check(world.request_quarry(Vector3i(0, 0, 0), Vector3i(1, 16, 1)) == 1, "depth clips at bottom of chunk")
 	_check(world.request_quarry(Vector3i(8, 15, 8), Vector3i(3, 3, 3)) == 0, "air creates no MINE")
 	_check(world.request_quarry(Vector3i(-1, 4, 4), Vector3i.ONE) == 0, "outside anchor rejected")

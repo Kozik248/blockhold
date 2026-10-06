@@ -6,6 +6,7 @@ extends CanvasLayer
 signal state_changed(new_state: int)
 enum State { RUNNING, PAUSED, GAME_OVER, TRANSITIONING }
 const MenuTheme = preload("res://scripts/game_menu_theme.gd")
+const SettingsScene = preload("res://scenes/settings_menu.tscn")
 @export_file("*.tscn") var game_scene := "res://scenes/main.tscn"
 @export_file("*.tscn") var menu_scene := "res://scenes/main_menu.tscn"
 @export var world_path: NodePath = ^"../VoxelWorldManager"
@@ -15,10 +16,16 @@ var _crystal: Node3D
 var _pause_menu: Control
 var _game_over: Control
 var _resume: Button
+var _save: Button
+var _load: Button
+var _options: Button
+var _settings: Control
+var _settings_open := false
 var _restart: Button
 var _errors: Array[Label] = []
 var _buttons: Array[Button] = []
 var _owns_pause := false
+var _save_busy := false
 
 
 func _ready() -> void:
@@ -27,18 +34,101 @@ func _ready() -> void:
 	_pause_menu = _create_modal("PauseMenu", "PAUZA", "Gra została wstrzymana.", false)
 	var pause_actions := _pause_menu.get_node("Center/Card/Content")
 	_resume = _button(pause_actions, "Resume", "Wznów (Resume)", resume_game)
+	_save = _button(pause_actions, "Save", "Zapisz Grę (Save)", save_game)
+	_load = _button(pause_actions, "Load", "Wczytaj Grę (Load)", load_game)
+	_options = _button(pause_actions, "Options", "Ustawienia (Options)", open_settings)
 	_button(pause_actions, "MainMenu", "Menu Główne (Main Menu)", return_to_menu)
 	_game_over = _create_modal("GameOverScreen", "PORAŻKA", "Twój rdzeń został zniszczony", true)
 	var defeat_actions := _game_over.get_node("Center/Card/Content")
 	_restart = _button(defeat_actions, "Restart", "Spróbuj Ponownie (Restart)", restart_game)
 	_button(defeat_actions, "MainMenu", "Menu Główne (Main Menu)", return_to_menu)
+	_settings = SettingsScene.instantiate() as Control
+	_settings.name = "SettingsMenu"
+	_settings.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_settings)
+	_settings.back_requested.connect(close_settings)
+	_settings.close()
 	_world = get_node_or_null(world_path) as Node3D
 	if _world == null:
 		push_error("GameFlowManager requires VoxelWorldManager at world_path.")
 		set_process_input(false)
 		return
+	_bind_crystal()
+	_refresh_save_availability()
+	_check_restored_defeat.call_deferred()
+
+
+func _check_restored_defeat() -> void:
+	# Wczytany martwy kryształ nie emituje śmierci podczas odbudowy świata.
+	# Oczekujemy, aż scena będzie już current_scene i HUD zakończy _ready().
+	if owns_game_scene() and is_instance_valid(_crystal) \
+			and _crystal.get("_active") == true and _crystal.health <= 0:
+		_on_crystal_destroyed()
+
+
+func _bind_crystal() -> void:
+	# Odczyt może wymienić encje. Nigdy nie pozostawiamy sygnału starego rdzenia.
+	if is_instance_valid(_crystal) and _crystal.crystal_destroyed.is_connected(_on_crystal_destroyed):
+		_crystal.crystal_destroyed.disconnect(_on_crystal_destroyed)
 	_crystal = _world.get_home_crystal()
-	_crystal.crystal_destroyed.connect(_on_crystal_destroyed)
+	if is_instance_valid(_crystal):
+		_crystal.crystal_destroyed.connect(_on_crystal_destroyed)
+
+
+func _save_manager() -> Node:
+	return get_node_or_null("/root/SaveManager")
+
+
+func _refresh_save_availability() -> void:
+	var manager := _save_manager()
+	_save.disabled = _save_busy or manager == null
+	_load.disabled = _save_busy or manager == null or not manager.has_save()
+
+
+func _save_notice(message: String, failed: bool = false) -> void:
+	var label := _pause_menu.get_node("Center/Card/Content/Error") as Label
+	label.add_theme_color_override("font_color", MenuTheme.RED if failed else MenuTheme.GOLD)
+	label.text = message
+	label.show()
+
+
+func save_game() -> void:
+	if not owns_game_scene() or state != State.PAUSED or _save_busy or _settings_open:
+		return
+	var manager := _save_manager()
+	if manager == null:
+		_save_notice("Menedżer zapisu jest niedostępny.", true)
+		return
+	_save_busy = true
+	_refresh_save_availability()
+	_cancel_pending_input()
+	# Zapis jest synchroniczny: symulacja nie zmieni połowy migawki.
+	var error: Error = manager.save_game(_world)
+	_save_busy = false
+	_refresh_save_availability()
+	_save_notice("Gra została zapisana." if error == OK else "Nie udało się zapisać gry. Spróbuj ponownie.", error != OK)
+
+
+func load_game() -> void:
+	if not owns_game_scene() or state != State.PAUSED or _save_busy or _settings_open:
+		return
+	var manager := _save_manager()
+	if manager == null:
+		_save_notice("Menedżer zapisu jest niedostępny.", true)
+		return
+	_save_busy = true
+	_refresh_save_availability()
+	var error: Error = manager.load_game(_world)
+	_save_busy = false
+	# Po odczycie pozostajemy w pauzie, aby gracz spokojnie obejrzał świat.
+	if error == OK:
+		_bind_crystal()
+		if _crystal.get("_active") == true and _crystal.health <= 0:
+			_on_crystal_destroyed()
+		else:
+			_set_state(State.PAUSED)
+	_refresh_save_availability()
+	_save_notice("Gra została wczytana. Wybierz Wznów." if error == OK else "Nie udało się wczytać zapisu. Obecna gra pozostaje bez zmian.", error != OK)
 
 
 func owns_game_scene() -> bool:
@@ -52,6 +142,9 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if not event.is_pressed() or event.is_echo():
 		return
+	if _settings_open:
+		close_settings()
+		return # Nie wznawiamy symulacji tym samym zdarzeniem ESC.
 	if state == State.RUNNING:
 		pause_game()
 	elif state == State.PAUSED:
@@ -59,10 +152,32 @@ func _input(event: InputEvent) -> void:
 	# GAME_OVER i TRANSITIONING nigdy nie wracają do gry przez ESC.
 
 
+func open_settings() -> bool:
+	if not owns_game_scene() or state != State.PAUSED or _save_busy or _settings_open:
+		return false
+	_cancel_pending_input()
+	_settings_open = true
+	_pause_menu.hide()
+	_settings.open()
+	# Opcje mają PROCESS_MODE_ALWAYS, lecz świat pozostaje w stanie PAUSED.
+	return true
+
+
+func close_settings() -> void:
+	_settings_open = false
+	if is_instance_valid(_settings):
+		_settings.close()
+	if is_instance_valid(_pause_menu):
+		_pause_menu.visible = state == State.PAUSED
+	if state == State.PAUSED and is_instance_valid(_options):
+		_options.grab_focus()
+
+
 func pause_game() -> bool:
 	if not owns_game_scene() or state != State.RUNNING:
 		return false
 	_set_state(State.PAUSED)
+	_refresh_save_availability()
 	_resume.grab_focus()
 	return true
 
@@ -82,9 +197,12 @@ func _on_crystal_destroyed() -> void:
 
 
 func _set_state(next: State) -> void:
+	_settings_open = false
+	if is_instance_valid(_settings):
+		_settings.close() # Zmiana stanu porzuca niezastosowane ustawienia.
 	state = next
 	_cancel_pending_input()
-	_pause_menu.visible = state == State.PAUSED
+	_pause_menu.visible = state == State.PAUSED and not _settings_open
 	_game_over.visible = state == State.GAME_OVER
 	_owns_pause = state != State.RUNNING
 	get_tree().paused = _owns_pause
@@ -119,6 +237,8 @@ func _change_scene(path: String) -> void:
 	if not owns_game_scene() or state == State.TRANSITIONING:
 		return
 	var previous := state
+	_settings_open = false
+	_settings.close()
 	state = State.TRANSITIONING
 	_cancel_pending_input()
 	for button in _buttons:

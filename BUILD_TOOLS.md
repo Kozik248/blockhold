@@ -94,6 +94,8 @@ block_states[Vector3i(6, 5, 8)] = {
 
 `blueprint_states` przechowuje typ i obrót planów. Tablice `voxels` i `blueprints_voxels` pozostają buforami ID/zajętości dla istniejącego BFS, meshera i nawigacji; słowniki `_block_owners` / `_blueprint_owners` mapują każdą zajętą komórkę na kotwicę obiektu. Dzięki temu kliknięcie dowolnej połowy cegły identyfikuje cały obiekt. Nie należy zmieniać samych bajtów dla nowych konstrukcji — trzeba użyć API świata, aby metadane, graf, kolizja i funkcje budynków pozostały spójne.
 
+Duży Klocek obsługuje także nawisy: **jedna dolna komórka z podporą wystarcza dla całego obrysu (ANY)**. Cały obrys nadal musi być wolny. Do planowania wystarcza solid albo zaakceptowany blueprint pod spodem; rozpoczęcie budowy wymaga rzeczywistej podpory i dojścia do podpartego końca. Usunięcie ostatniej podpory kasuje cały projekt, a BFS ukończonej bryły przekazuje podparcie poziomo. Kod i instrukcja: [OVERHANGS_AND_BRIDGES.md](OVERHANGS_AND_BRIDGES.md).
+
 Przykładowe wywołania:
 
 ```gdscript

@@ -5,6 +5,7 @@ extends SceneTree
 const Hud = preload("res://scripts/main_hud.gd")
 const Marker = preload("res://scripts/quarry_marker.gd")
 const Controller = preload("res://scripts/player_controller.gd")
+const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 
 var _checks := 0
 var _failures := 0
@@ -162,7 +163,7 @@ func _test_controller() -> void:
 	player._unhandled_input(_click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10)))
 	player.set_mode(Controller.Mode.QUARRY)
 	_check(player._clicks.is_empty(), "switching tools cancels stale queued clicks")
-	player._place_quarry(Vector3i(15, 1, 15))
+	player._place_quarry(Vector3i(Integrity.SIZE_X - 1, 1, Integrity.SIZE_Z - 1))
 	_check(marker.visible and hud._quarry_panel.visible, "placing quarry reveals marker and panel")
 	_check(marker.volume == Vector3i(1, 2, 1), "world boundary clips exact planned volume")
 	player._confirm_quarry()

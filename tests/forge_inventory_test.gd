@@ -2,6 +2,7 @@ extends SceneTree
 ## Multi-ingredient receipts, refunds and physical sword allocation.
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
 const Tasks = preload("res://scripts/task_manager.gd")
 const INVALID := Vector3i(-1, -1, -1)
 const STATION := Vector3i(9, 1, 8)
@@ -55,7 +56,7 @@ func _fixture(with_stockpile: bool = true) -> Node:
 
 
 func _stock(world: Node, material: int) -> Node:
-	var body: Node = world.deposit_resource(material)
+	var body: Node = StockpileFixture.deposit(world, material)
 	_check(body != null, "fixture deposits requested physical material")
 	if body != null:
 		body.sleeping = true

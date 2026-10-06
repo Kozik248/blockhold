@@ -1,5 +1,27 @@
 # Proceduralne wyspy, drzewa i typy surowców
 
+## Aktualizacja: ruda powierzchniowa
+
+Aktualna wyspa ma 64×48×64 komórki i startuje z czterema cywilami bez
+darmowych surowców; pełny opis bieżącego startu znajduje się w [README](README.md).
+Poniższy opis pierwotnego demonstratora zawiera jego historyczne parametry.
+
+Po wygenerowaniu ziemi i żył głębinowych `generate_island()` wywołuje
+`_generate_surface_ore()`. Domyślnie 3% kolumn otrzymuje rudę ID3 zamiast
+najwyższego voxela ziemi, a w wolnym miejscu nad nim powstaje drugi voxel
+rudy. Złoże pozostaje połączone z wyspą. Sprawdzenie `Integrity.contains()`
+oraz `raised.y < SIZE_Y - 1` zachowuje pusty margines tablicy.
+
+Osobny RNG zależny od `last_island_seed` zapewnia powtarzalność i zachowuje
+dawny rozkład żył głębinowych. W Inspectorze `Surface Ore Probability = 0.03`
+oznacza 3%; wartość 0 wyłącza wyłącznie powierzchniowe złoża.
+
+Drzewa nadal powstają wyłącznie na najwyższym bloku ziemi ID1. Wybór bazy
+sprawdza wszystkie pola 3×3: muszą mieć jednakową wysokość, ID1 i nie mieć
+drzew. Awaryjny taras usuwa również wystającą rudę i odtwarza ziemię bez
+dropów. Aby zobaczyć zmianę, uruchom **F5 → Nowa Gra** lub zresetuj wyspę
+przez **Home**. Odczyt starego zapisu zachowuje jego poprzedni teren.
+
 Gotowy demonstrator jest w `scenes/main.tscn`. F5 uruchamia tryb **8** (`preset = 7` w Inspectorze). Tryby 1–7 zachowują wcześniejsze scenariusze.
 
 ## Próba w edytorze

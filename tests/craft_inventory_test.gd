@@ -2,6 +2,7 @@ extends SceneTree
 ## Exact construction costs and exclusive input/station reservations.
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
 const Tasks = preload("res://scripts/task_manager.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const INVALID := Vector3i(-1, -1, -1)
@@ -56,7 +57,7 @@ func _fixture(with_stockpile: bool = true) -> Node:
 
 
 func _stock(world: Node, material: int) -> Node:
-	var body: Node = world.deposit_resource(material)
+	var body: Node = StockpileFixture.deposit(world, material)
 	_check(body != null, "fixture deposits material %d" % material)
 	if body != null:
 		body.sleeping = true
@@ -269,11 +270,18 @@ func _test_changed_stock() -> void:
 	var warehouse: Node = world.get_warehouse()
 	world.place_blueprint(TARGET, Catalog.SMALL)
 	var loose := _loose(world, 2)
-	_check(manager.get_next_task(TARGET, 101).is_empty() and not loose.picked_up,
-		"with an active stockpile loose matching material must first be hauled")
-	var stone := _stock(world, 2)
 	var claim: Dictionary = manager.get_next_task(TARGET, 101)
 	var id: int = claim.get("id", -1)
+	_check(manager.is_build_resource_loose(id) and manager.get_build_resource(id) == loose and not loose.picked_up,
+		"with an active stockpile BUILD can reserve a settled matching ground resource directly")
+	_check(manager.get_next_task(TARGET, 202).is_empty() and manager.add_haul_task(loose) == -1,
+		"direct ground BUILD reservation excludes other builders and HAUL without consuming the body")
+	_check(manager.release_task(id, 101) and loose.is_available(),
+		"abandoning ground BUILD returns its original physical body to the available pool")
+	loose.free()
+	var stone := _stock(world, 2)
+	claim = manager.get_next_task(TARGET, 101)
+	id = claim.get("id", -1)
 	stone.material_id = Catalog.WOOD_LOG
 	_check(not manager.owns_task(id, 101) and warehouse.available_count(INVALID, Catalog.WOOD_LOG) == 1,
 		"changed resource identity invalidates the reservation instead of paying the wrong recipe")
@@ -283,8 +291,14 @@ func _test_changed_stock() -> void:
 	var craft_id: int = manager.add_craft_task(STATION)
 	var loose_log := _loose(world, Catalog.WOOD_LOG)
 	stone.sleeping = false
-	_check(manager.get_next_task(STATION, 202).is_empty() and not loose_log.picked_up,
-		"active warehouse makes craft wait for a stored log even when a loose log exists")
+	claim = manager.get_next_task(STATION, 202)
+	_check(claim.get("id", -1) == craft_id and manager.is_build_resource_loose(craft_id)
+		and manager.get_build_resource(craft_id) == loose_log and not loose_log.picked_up,
+		"plank crafting can use a settled loose log while stored inventory is unavailable")
+	_check(manager.release_task(craft_id, 202) and loose_log.is_available(),
+		"abandoning direct plank input releases rather than consumes the loose log")
+	loose_log.free()
+	_check(manager.get_next_task(STATION, 202).is_empty(), "a waking stored log is not an available replacement input")
 	stone.sleeping = true
 	claim = manager.get_next_task(STATION, 202)
 	_check(claim.get("id", -1) == craft_id, "log input now belongs to an actual crafting job")

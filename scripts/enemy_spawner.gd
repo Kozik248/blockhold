@@ -14,6 +14,22 @@ var _crystal: Node3D
 var _enemies_root: Node3D
 
 
+func serialize() -> Dictionary:
+	return {
+		"spawn_cell": spawn_cell, "spawn_interval": spawn_interval,
+		"seconds_remaining": seconds_remaining,
+		"spawning_enabled": spawning_enabled, "max_enemies": max_enemies,
+	}
+
+
+func deserialize(data: Dictionary) -> void:
+	spawn_cell = data.get("spawn_cell", spawn_cell)
+	spawn_interval = maxf(0.1, float(data.get("spawn_interval", spawn_interval)))
+	seconds_remaining = clampf(float(data.get("seconds_remaining", spawn_interval)), 0.0, spawn_interval)
+	spawning_enabled = bool(data.get("spawning_enabled", false))
+	max_enemies = maxi(1, int(data.get("max_enemies", max_enemies)))
+
+
 func configure(world: Node3D, pathfinder: VoxelPathfinder, crystal: Node3D, enemies_root: Node3D) -> void:
 	_world = world
 	_pathfinder = pathfinder

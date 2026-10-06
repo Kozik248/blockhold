@@ -11,6 +11,7 @@ signal role_changed(new_role: int)
 signal died
 
 const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
+const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
 
 @export_range(0.1, 10.0) var move_speed := 1.5
 @export var autonomy_enabled := false
@@ -18,6 +19,7 @@ const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
 @export var knight_damage := 25
 @export var knight_attack_seconds := 1.5
 @export var knight_sense_radius := 8.0
+@export_range(1, 60, 1) var ai_tick_interval := 12
 @export_group("Visual feedback")
 @export_range(0.0, 0.2, 0.005) var walk_bob_height := 0.065
 @export_range(0.1, 6.0, 0.1) var walk_steps_per_second := 2.4
@@ -69,6 +71,117 @@ var _segment_to := Vector3i.ZERO
 var _at_anchor := true
 var _returning_to_anchor := false
 var _occupancy_revision := 0
+var _restored_cargo_pending := false
+var _restored_step_pending := false
+var _ai_poll_slot := PollingSchedule.claim_slot()
+var _selected_intercept_cell := Vector3i(-1, -1, -1)
+## Liczniki diagnostyczne; nie są częścią zapisu stanu gry.
+var polling_metrics := {"task_polls": 0, "threat_scans": 0, "knight_scans": 0,
+	"path_queries": 0, "intercept_plans": 0}
+
+
+## Zapis zawiera fizyczny ładunek, ale nie zawiera zadania ani rezerwacji.
+## Checkpoint obejmuje tylko rozpoczęty krok, aby odczyt nie teleportował
+## jednostki ze środka schodka do środka poprzedniego kafelka.
+func serialize() -> Dictionary:
+	return {
+		"position": global_position, "transform": global_transform,
+		"cell": current_cell, "role": int(role), "health": health,
+		"max_health": max_health, "carried_material": carried_material,
+		"autonomy_enabled": autonomy_enabled,
+		"segment": {
+			"at_anchor": _at_anchor, "target": _segment_to,
+			"waypoints": _waypoints.duplicate(), "waypoint_index": _waypoint_index,
+			"returning": _returning_to_anchor,
+		},
+	}
+
+
+## Wywołaj po configure/configure_tasks/configure_threats, przy zatrzymanej
+## symulacji. Materiał pozostaje przypięty do kapsułki; po odczycie wróci
+## do zwykłej logistyki, zamiast próbować wznowić nieistniejące zadanie.
+func deserialize(data: Dictionary) -> void:
+	clear_assignment()
+	current_cell = data.get("cell", current_cell)
+	_segment_to = current_cell
+	max_health = maxi(1, int(data.get("max_health", max_health)))
+	health = clampi(int(data.get("health", max_health)), 0, max_health)
+	role = Role.KNIGHT if int(data.get("role", 0)) == Role.KNIGHT else Role.CIVILIAN
+	autonomy_enabled = bool(data.get("autonomy_enabled", autonomy_enabled))
+	var saved_transform: Transform3D = data.get("transform", global_transform)
+	global_transform = saved_transform
+	global_position = data.get("position", saved_transform.origin)
+	velocity = Vector3.ZERO
+	is_moving = false
+	_path.clear()
+	_waypoints.clear()
+	_at_anchor = true
+	_returning_to_anchor = false
+	_occupancy_revision = _pathfinder.occupancy_revision
+	carried_material = int(data.get("carried_material", 0))
+	if not BlockCatalog.is_resource_material(carried_material):
+		carried_material = 0
+	_restored_cargo_pending = carried_material > 0
+	if carried_material > 0 and is_instance_valid(_carry_visual):
+		_show_carried_resource()
+	_apply_role_visual()
+	visible = health > 0
+	state = State.GUARDING if role == Role.KNIGHT else State.IDLE
+	if health == 0:
+		state = State.DEAD
+	_restore_step(data.get("segment", {}))
+	_poll_time = 0.0
+	role_changed.emit(role)
+	health_changed.emit(health, max_health)
+
+
+func _restore_step(segment: Dictionary) -> void:
+	_restored_step_pending = false
+	if health == 0 or bool(segment.get("at_anchor", true)):
+		return
+	var points: Array = segment.get("waypoints", [])
+	var index := int(segment.get("waypoint_index", 0))
+	var target: Vector3i = segment.get("target", current_cell)
+	if points.is_empty() or index < 0 or index >= points.size():
+		return
+	_at_anchor = false
+	_segment_to = target
+	_returning_to_anchor = bool(segment.get("returning", false))
+	_waypoints.assign(points)
+	_waypoint_index = index
+	if not _returning_to_anchor and not _pathfinder.can_step(current_cell, target, true):
+		# Zapis może utrwalić anulowany krok. Cofamy tylko faktycznie przebyty
+		# fragment, tą samą drogą co przy zajęciu palety podczas marszu.
+		if not _pathfinder._is_walkable_support(current_cell):
+			return
+		var reverse: Array[Vector3] = []
+		for i in range(index - 1, -1, -1):
+			reverse.append(_waypoints[i])
+		reverse.append(_world.to_global(_pathfinder.surface_position(current_cell)))
+		_waypoints = reverse
+		_waypoint_index = 0
+		_segment_to = current_cell
+		_returning_to_anchor = true
+	_path.assign([current_cell] if _returning_to_anchor else [current_cell, _segment_to])
+	_path_index = 0 if _returning_to_anchor else 1
+	is_moving = true
+	_restored_step_pending = true
+
+
+func _recover_restored_cargo() -> void:
+	_restored_cargo_pending = false
+	if carried_material <= 0:
+		return
+	if role == Role.KNIGHT:
+		abort_task("Odzyskany ładunek odkładam przed powrotem do obrony.")
+		return
+	_warehouse = _select_warehouse(_planning_start(), carried_material)
+	if _warehouse.x < 0:
+		abort_task("Odczyt: brak wolnego magazynu — odkładam zachowany ładunek.")
+		return
+	state = State.HAULING
+	if not move_to(_warehouse_access()):
+		abort_task("Odczyt: droga do magazynu niedostępna — odkładam ładunek.")
 
 
 func _ready() -> void:
@@ -149,6 +262,7 @@ func move_to(target_cell: Vector3i) -> bool:
 			status_changed.emit("Brak podparcia rozpoczętego kroku. Home: reset.")
 			return false
 		start = _segment_to
+	polling_metrics.path_queries += 1
 	var route := _pathfinder.find_path_from_occupied_start(start, target_cell)
 	if route.is_empty():
 		status_changed.emit("Cel niedostępny. Poprzedni rozkaz pozostaje bez zmian.")
@@ -183,7 +297,9 @@ func _physics_process(delta: float) -> void:
 		if is_instance_valid(_feedback):
 			_feedback.reset_pose()
 		return
-	if autonomy_enabled:
+	if autonomy_enabled and not _restored_step_pending:
+		if _restored_cargo_pending and not is_moving:
+			_recover_restored_cargo()
 		if role == Role.KNIGHT:
 			_tick_knight(delta)
 		elif is_instance_valid(_tasks):
@@ -217,6 +333,10 @@ func _physics_process(delta: float) -> void:
 	_update_visual_feedback(delta, not global_position.is_equal_approx(previous))
 
 
+func _heavy_poll_ready() -> bool:
+	return PollingSchedule.should_poll(self, _ai_poll_slot, ai_tick_interval)
+
+
 func _on_graph_changed() -> void:
 	var occupancy_change := _occupancy_revision != _pathfinder.occupancy_revision
 	_occupancy_revision = _pathfinder.occupancy_revision
@@ -246,6 +366,12 @@ func _reroute_around_stockpile() -> bool:
 	if _path.is_empty():
 		return false
 	var destination: Vector3i = _path.back()
+	if state == State.HAULING:
+		# Inny cywil mógł zająć ostatni slot albo zablokować pustą paletę
+		# innym typem. Ładunek pozostaje przy nas podczas zmiany celu.
+		if not _world.get_warehouse().can_accept(_warehouse, carried_material):
+			_warehouse = _select_warehouse(_planning_start(), carried_material)
+			destination = _warehouse_access()
 	if not _pathfinder.is_walkable(destination):
 		if state == State.HAULING:
 			destination = _warehouse_access()
@@ -258,6 +384,7 @@ func _reroute_around_stockpile() -> bool:
 		return move_to(destination)
 	# A deposit blocked the step being entered. Retrace only the already
 	# traversed part of that step, then follow the new route from its source.
+	polling_metrics.path_queries += 1
 	var route := _pathfinder.find_path_from_occupied_start(current_cell, destination)
 	if route.is_empty():
 		return false
@@ -284,6 +411,7 @@ func _on_blueprints_changed() -> void:
 
 
 func _finish() -> void:
+	_restored_step_pending = false
 	is_moving = false
 	velocity = Vector3.ZERO
 	_feedback.update_motion(false, 0.0)
@@ -311,6 +439,8 @@ func configure_tasks(manager: TaskManager, _legacy_warehouse: Vector3i) -> void:
 
 
 func clear_assignment() -> void:
+	_restored_cargo_pending = false
+	_restored_step_pending = false
 	# Wywoływane PRZED resetem świata, bez tworzenia surowca w usuwanej mapie.
 	if is_instance_valid(_feedback):
 		_feedback.reset_pose()
@@ -340,6 +470,8 @@ func clear_assignment() -> void:
 
 
 func abort_task(reason: String) -> void:
+	_restored_cargo_pending = false
+	_restored_step_pending = false
 	var was_fleeing := state == State.FLEEING
 	_release_equipment_reservation()
 	# Rezerwacja wraca do kolejki. Podniesiony zasób już nie ma starego HAUL;
@@ -378,15 +510,15 @@ func _tick_brain(delta: float) -> void:
 	if not current_task.is_empty() and not _tasks.owns_task(current_task.id, get_instance_id()):
 		abort_task("Cel zniknął albo zadanie zostało anulowane.")
 		return
-	if state == State.HAULING and not _world.get_warehouse().has_stockpile(_warehouse):
-		_warehouse = _select_warehouse(_planning_start())
+	if state == State.HAULING and not _world.get_warehouse().can_accept(_warehouse, carried_material):
+		_warehouse = _select_warehouse(_planning_start(), carried_material)
 		if _warehouse.x < 0 or not move_to(_warehouse_access()):
-			abort_task("Brak zbudowanego magazynu — upuszczam surowiec.")
+			abort_task("Brak wolnego magazynu na ten surowiec — upuszczam ładunek.")
 			return
 	match state:
 		State.IDLE:
 			_poll_time -= delta
-			if _poll_time <= 0.0 and not is_moving:
+			if _poll_time <= 0.0 and not is_moving and _heavy_poll_ready():
 				_poll_time = 0.5
 				_claim_task()
 		State.MOVING_TO_TASK:
@@ -443,14 +575,16 @@ func _tick_brain(delta: float) -> void:
 				_fetch_build_resource()
 		State.HAULING:
 			if not is_moving:
-				if not _world.get_warehouse().can_access_from(_warehouse, current_cell):
-					abort_task("Magazyn jest niedostępny — upuszczam surowiec.")
+				if not _world.get_warehouse().can_access_from(_warehouse, current_cell, null, carried_material):
+					if not _retarget_warehouse():
+						abort_task("Magazyn jest niedostępny — upuszczam surowiec.")
 					return
 				# Wait while another actor is physically crossing the empty plate.
 				if not _world.is_stockpile_clear(_warehouse):
 					return
 				if _world.deposit_resource(carried_material, _warehouse) == null:
-					abort_task("Magazyn jest pełny lub zabudowany — upuszczam surowiec.")
+					if not _retarget_warehouse():
+						abort_task("Magazyny są pełne lub zabudowane — upuszczam surowiec.")
 					return
 				carried_material = 0
 				_carry_visual.hide()
@@ -458,6 +592,7 @@ func _tick_brain(delta: float) -> void:
 
 
 func _claim_task() -> void:
+	polling_metrics.task_polls += 1
 	var excluded: Array[int] = []
 	for id: int in _skipped_tasks:
 		excluded.append(id)
@@ -506,16 +641,24 @@ func _find_build_pickup(task: Dictionary) -> Vector3i:
 
 func _build_pickup_task(task_id: int, resource: Node3D) -> Dictionary:
 	return {"type": TaskManager.TaskType.HAUL, "resource": weakref(resource),
+		"resource_generation": _tasks._resource_generation(resource),
 		"build_pickup": true, "build_task_id": task_id}
 
 
-func _select_warehouse(from_cell: Vector3i) -> Vector3i:
+func _select_warehouse(from_cell: Vector3i, material_id: int = 0,
+		excluded_cell := Vector3i(-1, -1, -1)) -> Vector3i:
+	if material_id == 0:
+		material_id = carried_material # 0 remains the legacy wildcard for previews/tests.
 	var best := Vector3i(-1, -1, -1)
 	var distance := INF
-	for cell: Vector3i in _world.get_warehouse().get_stockpile_cells():
-		var access: Vector3i = _world.get_warehouse().get_access_cell(cell, from_cell)
+	var inventory: WarehouseInventory = _world.get_warehouse()
+	for cell: Vector3i in inventory.get_stockpile_cells():
+		if cell == excluded_cell or not inventory.can_accept(cell, material_id):
+			continue
+		var access: Vector3i = inventory.get_access_cell(cell, from_cell, null, material_id)
 		if access.x < 0:
 			continue
+		polling_metrics.path_queries += 1
 		var route := _pathfinder.find_path(from_cell, access)
 		if not route.is_empty() and route.size() < distance:
 			distance = route.size()
@@ -524,7 +667,18 @@ func _select_warehouse(from_cell: Vector3i) -> Vector3i:
 
 
 func _warehouse_access() -> Vector3i:
-	return _world.get_warehouse().get_access_cell(_warehouse, _planning_start())
+	return _world.get_warehouse().get_access_cell(_warehouse, _planning_start(), null, carried_material)
+
+
+func _retarget_warehouse() -> bool:
+	# Revalidate on delivery: choosing a destination never promises a slot.
+	# Retry another compatible reachable tile without consuming/spawning cargo.
+	var previous := _warehouse
+	_warehouse = _select_warehouse(_planning_start(), carried_material, previous)
+	if _warehouse.x < 0 or not move_to(_warehouse_access()):
+		return false
+	status_changed.emit("Magazyn zajęty — niosę surowiec do innej palety.")
+	return true
 
 
 func _planning_start() -> Vector3i:
@@ -554,7 +708,18 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 		for direction: Vector3i in VoxelPathfinder.CARDINAL:
 			for dy in range(-1, 2):
 				candidates.append(task.target_cell + direction + Vector3i.UP * dy)
-	elif task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.BUILD,
+	elif task.type == TaskManager.TaskType.BUILD:
+		# Nawis budujemy od fizycznie podpartego końca, nawet jeśli obrócony
+		# wielopolowy klocek ma kotwicę na swoim przeciwległym końcu.
+		var seen: Dictionary = {}
+		for supported: Vector3i in _world.get_blueprint_support_cells(task.target_cell):
+			for direction: Vector3i in VoxelPathfinder.CARDINAL:
+				for offset_y in range(-1, 1):
+					var candidate := supported + direction + Vector3i.UP * offset_y
+					if not seen.has(candidate):
+						seen[candidate] = true
+						candidates.append(candidate)
+	elif task.type in [TaskManager.TaskType.MINE,
 		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
 		for direction: Vector3i in VoxelPathfinder.CARDINAL:
 			# Budowa z sąsiedniej kolumny: najwyżej jeden poziom różnicy.
@@ -579,12 +744,14 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 	for cell in candidates:
 		if not _pathfinder.is_walkable(cell) or not _in_reach(task, cell):
 			continue
+		polling_metrics.path_queries += 1
 		var route := _pathfinder.find_path(start, cell)
 		if route.is_empty():
 			continue
 		var warehouse := Vector3i(-1, -1, -1)
 		if task.type == TaskManager.TaskType.HAUL and not task.get("build_pickup", false):
-			warehouse = _select_warehouse(cell)
+			var hauling_resource := _tasks.get_resource(task)
+			warehouse = _select_warehouse(cell, int(hauling_resource.material_id))
 			if warehouse.x < 0:
 				continue # Nie podnosimy celowo ładunku bez drogi do magazynu.
 		var cost := 0.0
@@ -606,10 +773,11 @@ func _in_reach(task: Dictionary, stand: Vector3i) -> bool:
 	if task.type == TaskManager.TaskType.SUPPLY_RACK:
 		var rack := _tasks.get_supply_rack(task)
 		return rack != null and rack.can_access_from(stand)
-	var hand := _pathfinder.surface_position(stand) + Vector3.UP * 0.85
+	if task.type == TaskManager.TaskType.BUILD:
+		return _build_work_cell(task, stand).x >= 0
 	var target: Vector3
 	var allowed_solid := Vector3i(-1, -1, -1)
-	if task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.BUILD,
+	if task.type in [TaskManager.TaskType.MINE,
 		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
 		allowed_solid = task.target_cell
 		target = Vector3(task.target_cell) + Vector3.ONE * 0.5
@@ -623,6 +791,33 @@ func _in_reach(task: Dictionary, stand: Vector3i) -> bool:
 		if resource == null:
 			return false
 		target = _world.to_local(resource.global_position)
+	return _can_reach_position(stand, target, allowed_solid)
+
+
+func _build_work_cell(task: Dictionary, stand: Vector3i) -> Vector3i:
+	# Blueprint pod spodem pozwala planować następne przęsło, lecz praca
+	# czeka na rzeczywisty solidny filar i dojście do jego podpartej części.
+	var blueprint: Dictionary = _world.get_blueprint_state(task.target_cell)
+	if blueprint.is_empty():
+		return Vector3i(-1, -1, -1)
+	# Robotnik nie może pracować pod drugim końcem własnego przęsła:
+	# gotowy blok przeciąłby kapsułkę i commit_build musiałby go odrzucić.
+	var feet := _pathfinder.surface_position(stand)
+	var body := AABB(feet + Vector3(-0.28, 0.001, -0.28), Vector3(0.56, 1.698, 0.56))
+	for occupied: Vector3i in BlockCatalog.footprint(blueprint.id, blueprint.rotation):
+		if body.intersects(AABB(Vector3(task.target_cell + occupied), Vector3.ONE)):
+			return Vector3i(-1, -1, -1)
+	for supported: Vector3i in _world.get_blueprint_support_cells(task.target_cell):
+		var offset := stand - supported
+		if absi(offset.x) + absi(offset.z) != 1 or offset.y < -1 or offset.y > 0:
+			continue
+		if _can_reach_position(stand, Vector3(supported) + Vector3.ONE * 0.5, supported):
+			return supported
+	return Vector3i(-1, -1, -1)
+
+
+func _can_reach_position(stand: Vector3i, target: Vector3, allowed_solid: Vector3i) -> bool:
+	var hand := _pathfinder.surface_position(stand) + Vector3.UP * 0.85
 	if hand.distance_to(target) > 2.0:
 		return false
 	# Krótki test widoczności w danych: ręka nie sięga przez inny solidny blok.
@@ -651,9 +846,8 @@ func _at_task_site() -> bool:
 	if current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 		return _tasks.get_summon_crystal(current_task) != null
 	if current_task.type == TaskManager.TaskType.BUILD:
-		var offset: Vector3i = current_cell - current_task.target_cell
 		return _world.is_build_ready(current_task.target_cell) \
-			and absi(offset.x) + absi(offset.z) == 1 and offset.y >= -1 and offset.y <= 0
+			and _build_work_cell(current_task, current_cell).x >= 0
 	if _is_craft_task():
 		var offset: Vector3i = current_cell - current_task.target_cell
 		return _world.is_crafting_station(current_task.target_cell) \
@@ -806,7 +1000,7 @@ func _pick_up_resource() -> void:
 	if resource == null or not _in_reach(current_task, current_cell):
 		abort_task("Surowiec przesunął się poza zasięg.")
 		return
-	_warehouse = _select_warehouse(current_cell)
+	_warehouse = _select_warehouse(current_cell, int(resource.material_id))
 	if _warehouse.x < 0:
 		abort_task("Brak dostępnego zbudowanego magazynu.")
 		return
@@ -855,9 +1049,10 @@ func _scan_threats(delta: float) -> void:
 	if role == Role.KNIGHT:
 		return
 	_threat_scan_time -= delta
-	if _threat_scan_time > 0.0:
+	if _threat_scan_time > 0.0 or not _heavy_poll_ready():
 		return
 	_threat_scan_time = 0.5
+	polling_metrics.threat_scans += 1
 	if not is_instance_valid(_home_crystal) or not _home_crystal.is_alive():
 		return
 	for enemy in get_tree().get_nodes_in_group("voxel_enemies"):
@@ -887,7 +1082,7 @@ func _tick_flee(delta: float) -> void:
 	if is_moving or (_at_anchor and current_cell == _home_crystal.cell):
 		return
 	_flee_retry_time -= delta
-	if _flee_retry_time <= 0.0:
+	if _flee_retry_time <= 0.0 and _heavy_poll_ready():
 		_flee_retry_time = 0.5
 		if move_to(_home_crystal.cell):
 			status_changed.emit("FLEEING: uciekam do kryształu.")
@@ -1015,6 +1210,7 @@ func _tick_knight(delta: float) -> void:
 	_knight_scan_time -= delta
 	_intercept_time -= delta
 	var enemy := _knight_target.get_ref() as Node3D if _knight_target != null else null
+	var selected_approach := Vector3i(-1, -1, -1)
 	if not _valid_enemy(enemy):
 		_knight_target = null
 		_combat_time = 0.0
@@ -1023,15 +1219,19 @@ func _tick_knight(delta: float) -> void:
 			state = State.GUARDING
 			_knight_scan_time = 0.0
 			status_changed.emit("GUARDING: brak celu. Pilnuję okolicy.")
-		if _knight_scan_time > 0.0:
+		if _knight_scan_time > 0.0 or not _heavy_poll_ready():
 			return
 		_knight_scan_time = 0.5
 		enemy = _select_enemy()
 		if enemy == null:
 			return
 		_knight_target = weakref(enemy)
+		# _select_enemy już sprawdził dostępność. Nie powtarzamy tej samej
+		# serii zapytań A* w tej samej klatce dla wybranego przeciwnika.
+		selected_approach = _selected_intercept_cell
 		_intercept_time = 0.0
-	if CombatRules.can_melee(self, enemy):
+	if global_position.distance_squared_to(enemy.global_position) <= CombatRules.MELEE_RANGE * CombatRules.MELEE_RANGE \
+			and CombatRules.can_melee(self, enemy):
 		_stop_combat_route()
 		if state != State.IN_COMBAT:
 			state = State.IN_COMBAT
@@ -1046,10 +1246,10 @@ func _tick_knight(delta: float) -> void:
 	if state != State.INTERCEPTING:
 		state = State.INTERCEPTING
 		_intercept_time = 0.0
-	if _intercept_time > 0.0:
+	if _intercept_time > 0.0 or not _heavy_poll_ready():
 		return
 	_intercept_time = 0.4
-	var approach := _find_intercept_cell(enemy)
+	var approach := selected_approach if selected_approach.x >= 0 else _find_intercept_cell(enemy)
 	if approach.x < 0 or not move_to(approach):
 		_stop_combat_route()
 		_knight_target = null
@@ -1066,6 +1266,8 @@ func _valid_enemy(enemy: Node3D) -> bool:
 
 
 func _select_enemy() -> Node3D:
+	polling_metrics.knight_scans += 1
+	_selected_intercept_cell = Vector3i(-1, -1, -1)
 	var best: Node3D
 	var distance := INF
 	for candidate in get_tree().get_nodes_in_group("voxel_enemies"):
@@ -1075,13 +1277,21 @@ func _select_enemy() -> Node3D:
 		if squared > knight_sense_radius * knight_sense_radius or squared >= distance:
 			continue
 		# Najbliższy niedostępny wróg nie blokuje przechwycenia innego.
-		if CombatRules.can_melee(self, candidate) or _find_intercept_cell(candidate).x >= 0:
+		if squared <= CombatRules.MELEE_RANGE * CombatRules.MELEE_RANGE and CombatRules.can_melee(self, candidate):
 			distance = squared
 			best = candidate
+			_selected_intercept_cell = Vector3i(-1, -1, -1)
+		else:
+			var approach := _find_intercept_cell(candidate)
+			if approach.x >= 0:
+				distance = squared
+				best = candidate
+				_selected_intercept_cell = approach
 	return best
 
 
 func _find_intercept_cell(enemy: Node3D) -> Vector3i:
+	polling_metrics.intercept_plans += 1
 	var start := current_cell if _at_anchor else _segment_to
 	var best := Vector3i(-1, -1, -1)
 	var cost := INF
@@ -1095,6 +1305,7 @@ func _find_intercept_cell(enemy: Node3D) -> Vector3i:
 				if not _pathfinder.is_walkable(cell) or not CombatRules.can_melee_from(
 					_world, _pathfinder, cell, _world.to_global(_pathfinder.surface_position(cell)), enemy):
 					continue
+				polling_metrics.path_queries += 1
 				var route := _pathfinder.find_path(start, cell)
 				if route.is_empty():
 					continue

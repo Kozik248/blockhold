@@ -169,6 +169,7 @@ static func terrain_material(material_id: int) -> StandardMaterial3D:
 	if not _terrain_materials.has(material_id):
 		var material := StandardMaterial3D.new()
 		material.vertex_color_use_as_albedo = true
+		material.vertex_color_is_srgb = true
 		material.roughness = 0.28 if material_id == 3 else 0.9
 		material.metallic = 0.72 if material_id == 3 else 0.0
 		_terrain_materials[material_id] = material
@@ -219,7 +220,7 @@ static func resource_shape(material_id: int) -> Shape3D:
 	if not _resource_shapes.has(material_id):
 		var shape := BoxShape3D.new()
 		# Conservative boxes prevent rolling logs from endlessly waking stockpiles.
-		# All orientations remain inside the existing 0.44 m warehouse slots.
+		# Magazyn wyrównuje orientację i układa stos według wysokości shape.
 		shape.size = Vector3(0.38, 0.24, 0.38) if material_id == WOOD_LOG else Vector3.ONE * 0.4
 		if material_id in [WOOD_PLANK, SWORD]:
 			shape.size = Vector3(0.38, 0.12, 0.38)
@@ -229,7 +230,7 @@ static func resource_shape(material_id: int) -> Shape3D:
 
 static func _create_sword_mesh() -> ArrayMesh:
 	# Centered and lying flat, with one shared surface for debris and carried
-	# equipment. The entire shape fits the existing 0.44 m storage slot.
+	# equipment. The entire shape fits a centered stockpile column.
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_append_box(surface, AABB(Vector3(-0.035, -0.025, -0.08), Vector3(0.07, 0.05, 0.27)), METAL)
@@ -237,6 +238,7 @@ static func _create_sword_mesh() -> ArrayMesh:
 	_append_box(surface, AABB(Vector3(-0.025, -0.025, -0.19), Vector3(0.05, 0.05, 0.09)), WOOD)
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
+	material.vertex_color_is_srgb = true
 	material.roughness = 0.3
 	material.metallic = 0.65
 	surface.set_material(material)
@@ -343,6 +345,7 @@ static func create_mesh(block_id: int) -> ArrayMesh:
 			return ArrayMesh.new()
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
+	material.vertex_color_is_srgb = true
 	material.roughness = 0.9
 	surface.set_material(material)
 	return surface.commit()

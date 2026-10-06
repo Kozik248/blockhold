@@ -1,8 +1,9 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://nlo6gfvsej0d"]
 
-[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://cmg3dp51r3jdp" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/settings_menu.tscn" id="2_settings"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=276673997]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -12,7 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1057889533]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +23,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.035, 0.055, 0.08, 1)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=962675373]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,46 +31,58 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Card" type="PanelContainer" parent="Center"]
+[node name="Card" type="PanelContainer" parent="Center" unique_id=651862401]
 custom_minimum_size = Vector2(540, 0)
 layout_mode = 2
 
-[node name="Content" type="VBoxContainer" parent="Center/Card"]
+[node name="Content" type="VBoxContainer" parent="Center/Card" unique_id=1477039557]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Title" type="Label" parent="Center/Card/Content"]
+[node name="Title" type="Label" parent="Center/Card/Content" unique_id=1577035291]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.937, 0.788, 0.435, 1)
 theme_override_font_sizes/font_size = 64
 text = "BLOCKHOLD"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Center/Card/Content"]
+[node name="Subtitle" type="Label" parent="Center/Card/Content" unique_id=640326526]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.604, 0.686, 0.737, 1)
 text = "Zbuduj fortecę ponad przepaścią."
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="Center/Card/Content"]
+[node name="Spacer" type="Control" parent="Center/Card/Content" unique_id=1127506973]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Start" type="Button" parent="Center/Card/Content"]
+[node name="Start" type="Button" parent="Center/Card/Content" unique_id=1121780606]
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 text = "Nowa Gra (Start)"
 
-[node name="Quit" type="Button" parent="Center/Card/Content"]
+[node name="Load" type="Button" parent="Center/Card/Content" unique_id=177929544]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Wczytaj Grę (Load)"
+
+[node name="Options" type="Button" parent="Center/Card/Content" unique_id=1137648170]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Ustawienia (Options)"
+
+[node name="Quit" type="Button" parent="Center/Card/Content" unique_id=1588727025]
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 text = "Wyjdź (Quit)"
 
-[node name="Status" type="Label" parent="Center/Card/Content"]
+[node name="Status" type="Label" parent="Center/Card/Content" unique_id=1637088874]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.455, 0.455, 1)
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="SettingsMenu" parent="." unique_id=226915490 instance=ExtResource("2_settings")]
+layout_mode = 1

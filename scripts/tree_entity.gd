@@ -10,6 +10,20 @@ var voxel_world: Node3D
 var _removed := false
 
 
+func serialize() -> Dictionary:
+	return {"cell": cell, "position": global_position, "transform": global_transform}
+
+
+## Po configure(world, data.cell); indeks drzew i maskę A* odtwarza świat.
+func deserialize(data: Dictionary) -> void:
+	cell = data.get("cell", cell)
+	_removed = false
+	var saved_transform: Transform3D = data.get("transform", global_transform)
+	global_transform = saved_transform
+	global_position = data.get("position", saved_transform.origin)
+	show()
+
+
 func _ready() -> void:
 	add_to_group("voxel_trees")
 

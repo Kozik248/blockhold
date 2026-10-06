@@ -7,6 +7,7 @@ signal died
 signal state_changed(new_state: int)
 
 const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
+const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
 var _feedback: VisualFeedback
 
 enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT }
@@ -17,6 +18,7 @@ enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT }
 @export_range(1, 1000) var max_health := 80
 @export_range(0.01, 30.0) var melee_attack_seconds := 1.5
 @export_range(1, 1000) var melee_damage := 20
+@export_range(1, 60, 1) var ai_tick_interval := 12
 
 var health := 80
 var state: State = State.MOVING_TO_CRYSTAL
@@ -39,6 +41,60 @@ var _awaiting_removal := false
 var _configured := false
 var _dead := false
 var _combat_target: Node3D
+var _ai_poll_slot := PollingSchedule.claim_slot()
+var _wall_visibility_revision := -1
+var _wall_hit_position := Vector3.ZERO
+var _wall_route_cell := Vector3i(-1, -1, -1)
+var polling_metrics := {"knight_scans": 0, "path_queries": 0, "wall_visibility_checks": 0}
+
+
+func serialize() -> Dictionary:
+	return {
+		"position": global_position, "transform": global_transform,
+		"cell": current_cell, "health": health, "max_health": max_health,
+		"segment": {"at_anchor": _at_anchor, "target": _segment_to,
+			"waypoints": _waypoints.duplicate(), "waypoint_index": _waypoint_index},
+	}
+
+
+## Odtwarzamy geometrię rozpoczętego kroku, ale nie dawny cel walki ani
+## licznik uderzenia. Oblężenie ponownie wyliczy cel z odbudowanego świata.
+func deserialize(data: Dictionary) -> void:
+	current_cell = data.get("cell", current_cell)
+	max_health = maxi(1, int(data.get("max_health", max_health)))
+	health = clampi(int(data.get("health", max_health)), 0, max_health)
+	var saved_transform: Transform3D = data.get("transform", global_transform)
+	global_transform = saved_transform
+	global_position = data.get("position", saved_transform.origin)
+	_dead = health <= 0
+	visible = not _dead
+	_combat_target = null
+	_attack_time = 0.0
+	_wall_cell = Vector3i(-1, -1, -1)
+	_wall_visibility_revision = -1
+	_awaiting_removal = false
+	_retry_time = 0.0
+	_graph_dirty = true
+	state = State.MOVING_TO_CRYSTAL
+	velocity = Vector3.ZERO
+	is_moving = false
+	_at_anchor = true
+	_segment_to = current_cell
+	_path.clear()
+	_waypoints.clear()
+	var segment: Dictionary = data.get("segment", {})
+	var points: Array = segment.get("waypoints", [])
+	var index := int(segment.get("waypoint_index", 0))
+	if not _dead and not bool(segment.get("at_anchor", true)) \
+			and not points.is_empty() and index >= 0 and index < points.size():
+		_at_anchor = false
+		_segment_to = segment.get("target", current_cell)
+		_waypoints.assign(points)
+		_waypoint_index = index
+		_path.assign([current_cell, _segment_to])
+		_path_index = 1
+		is_moving = _pathfinder.can_step(current_cell, _segment_to)
+	_feedback.reset_pose()
 
 
 func _ready() -> void:
@@ -48,8 +104,13 @@ func _ready() -> void:
 	_feedback.configure(self)
 
 
-func configure(pathfinder: VoxelPathfinder, world: Node3D, crystal: Node3D, start_cell: Vector3i) -> bool:
-	if not pathfinder.is_walkable(start_cell) or not is_instance_valid(crystal) or not crystal.is_alive():
+func configure(pathfinder: VoxelPathfinder, world: Node3D, crystal: Node3D, start_cell: Vector3i,
+		restoring: bool = false) -> bool:
+	if not is_instance_valid(crystal) or (not restoring and not crystal.is_alive()):
+		return false
+	if not restoring and not pathfinder.is_walkable(start_cell):
+		return false
+	if restoring and not StructuralIntegrityManager.contains(start_cell):
 		return false
 	if is_instance_valid(_pathfinder) and _pathfinder.graph_changed.is_connected(_on_graph_changed):
 		_pathfinder.graph_changed.disconnect(_on_graph_changed)
@@ -67,6 +128,7 @@ func configure(pathfinder: VoxelPathfinder, world: Node3D, crystal: Node3D, star
 	_combat_target = null
 	state = State.MOVING_TO_CRYSTAL
 	_attack_time = 0.0
+	_wall_visibility_revision = -1
 	health = max_health
 	_feedback.reset_pose()
 	collision_layer = 0
@@ -134,7 +196,10 @@ func _physics_process(delta: float) -> void:
 			_attack_time = 0.0
 			_crystal.take_damage(crystal_damage)
 		return
-	if _at_anchor and (_graph_dirty or (_path.is_empty() and _retry_time <= 0.0)):
+	# Graf może zmienić się dla całej fali jednocześnie. Przeliczenia trasy
+	# mają osobne fazy, ale aktualny krok nadal jest sprawdzany co tick.
+	if _at_anchor and (_graph_dirty or (_path.is_empty() and _retry_time <= 0.0)) \
+			and _heavy_poll_ready():
 		_replan()
 	if _at_anchor and (_path.is_empty() or _path_index >= _path.size()):
 		_set_state(State.MOVING_TO_CRYSTAL)
@@ -157,8 +222,13 @@ func _physics_process(delta: float) -> void:
 
 func _is_knight(candidate: Node3D) -> bool:
 	return is_instance_valid(candidate) and not candidate.is_queued_for_deletion() \
+		and candidate.is_inside_tree() \
 		and candidate.has_method("is_alive") and candidate.is_alive() \
 		and candidate.get("role") == 1 and candidate.get("_world") == _world
+
+
+func _heavy_poll_ready() -> bool:
+	return PollingSchedule.should_poll(self, _ai_poll_slot, ai_tick_interval)
 
 
 func _engage(knight: Node3D) -> void:
@@ -177,15 +247,21 @@ func _tick_combat(delta: float) -> bool:
 	var target: Node3D = null
 	# Sprawdzenie przed typowanym wywołaniem obejmuje także już zwolniony Node.
 	if is_instance_valid(_combat_target) and _is_knight(_combat_target) \
+			and global_position.distance_squared_to(_combat_target.global_position) <= CombatRules.MELEE_RANGE * CombatRules.MELEE_RANGE \
 			and CombatRules.can_melee(self, _combat_target):
 		target = _combat_target
-	else:
+	elif _heavy_poll_ready():
+		polling_metrics.knight_scans += 1
 		var nearest := INF
 		for node in get_tree().get_nodes_in_group("voxel_workers"):
 			var knight := node as Node3D
-			if not _is_knight(knight) or not CombatRules.can_melee(self, knight):
+			if not _is_knight(knight):
 				continue
 			var distance := global_position.distance_squared_to(knight.global_position)
+			# Tani filtr przed sprawdzaniem krawędzi i voxelowej widoczności.
+			if distance > CombatRules.MELEE_RANGE * CombatRules.MELEE_RANGE \
+					or distance >= nearest or not CombatRules.can_melee(self, knight):
+				continue
 			if distance < nearest:
 				nearest = distance
 				target = knight
@@ -205,9 +281,10 @@ func _tick_combat(delta: float) -> bool:
 
 
 func _replan() -> void:
+	polling_metrics.path_queries += 1
 	_graph_dirty = false
 	_retry_time = 1.0
-	_path = _pathfinder.find_siege_path(current_cell, _crystal.cell)
+	_path = _pathfinder.find_enemy_path(current_cell, _crystal.cell)
 	_path_index = 1
 
 
@@ -243,10 +320,21 @@ func _advance_segment(delta: float) -> void:
 
 func _attack_wall(next_cell: Vector3i, delta: float) -> void:
 	var chosen := Vector3i(-1, -1, -1)
-	for cell in _pathfinder.siege_blockers(current_cell, next_cell):
-		if _can_hit(cell):
-			chosen = cell
-			break
+	# Stojący oblężnik nie musi powtarzać voxelowego raycastu 60 razy/s.
+	# Cache wygasa przy każdym update grafu lub zmianie pozycji jednostki.
+	if _wall_visibility_revision == _pathfinder.graph_revision \
+			and _wall_route_cell == next_cell \
+			and global_position.is_equal_approx(_wall_hit_position) \
+			and _world.get_voxel_material(_wall_cell) > 0:
+		chosen = _wall_cell
+	else:
+		for cell in _pathfinder.siege_blockers(current_cell, next_cell):
+			if _can_hit(cell):
+				chosen = cell
+				_wall_visibility_revision = _pathfinder.graph_revision
+				_wall_hit_position = global_position
+				_wall_route_cell = next_cell
+				break
 	if chosen.x < 0:
 		_set_state(State.MOVING_TO_CRYSTAL)
 		return
@@ -269,6 +357,7 @@ func _attack_wall(next_cell: Vector3i, delta: float) -> void:
 
 
 func _can_hit(cell: Vector3i) -> bool:
+	polling_metrics.wall_visibility_checks += 1
 	if _world.get_voxel_material(cell) == 0:
 		return false
 	var hand: Vector3 = _world.to_local(global_position) + Vector3.UP * 0.85
@@ -286,6 +375,7 @@ func _can_hit(cell: Vector3i) -> bool:
 
 func _on_graph_changed() -> void:
 	_graph_dirty = true
+	_wall_visibility_revision = -1
 	# Zostawiamy waypoints i pozycję rozpoczętego odcinka. Odtworzenie podpory
 	# pozwoli ruszyć dalej bez teleportacji; aż do tego czasu wróg stoi.
 	if not _at_anchor and not _pathfinder.can_step(current_cell, _segment_to):

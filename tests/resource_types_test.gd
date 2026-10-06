@@ -2,6 +2,7 @@ extends SceneTree
 ## Real Jolt settling plus the same pickup/deposit/reservation API used by workers.
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
 const Debris = preload("res://scripts/debris_block.gd")
 const Tasks = preload("res://scripts/task_manager.gd")
 const DT := 1.0 / 60.0
@@ -125,7 +126,7 @@ func _test_settle_pickup_and_stockpile() -> void:
 		_check(matched, "HAUL references the exact physical resource, not just its type")
 		var picked: int = body.take()
 		_check(picked == material and body.take() == 0, "pickup conserves material and cannot be duplicated")
-		var stored: Node = world.deposit_resource(picked, STOCKPILE)
+		var stored: Node = StockpileFixture.deposit(world, picked)
 		_check(stored != null and stored.stored and stored.material_id == material,
 			"deposit preserves the picked resource type")
 	_check(manager.tasks.is_empty(), "stored deliveries do not restart the HAUL loop")
@@ -136,7 +137,8 @@ func _test_settle_pickup_and_stockpile() -> void:
 	var counts: Dictionary = warehouse.count_by_material()
 	_check(counts == {2: 1, 3: 1, 5: 1} and warehouse.total_count() == 3,
 		"physical warehouse count distinguishes stone, ore and wood")
-	_check(warehouse.available_count() == 3, "all three shapes settle inside the same flat stockpile")
+	_check(warehouse.available_count() == 3 and warehouse.get_occupied_cells().size() == 3,
+		"three resource types remain available on three separate typed pallets")
 	_check(manager.tasks.is_empty(), "sleeping stored logs never advertise recursive hauling")
 	_check(warehouse.reserve(70001), "stored materials support the existing exclusive reservation API")
 	var reserved: Node = warehouse.get_reserved_resource(70001)

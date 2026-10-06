@@ -1,7 +1,7 @@
 class_name WarehouseInventory
 extends MeshInstance3D
-## Każdy ukończony blok ID10 udostępnia fizyczną strefę magazynowania.
-## Zapas odpowiada istniejącym ciałom stored=true, nie licznikowi dostaw.
+## Jedna paleta = jeden typ i cztery lekkie rekordy StoredResource.
+## Zajęty stos ma jeden kolider statyczny, zamiast czterech RigidBody3D.
 
 signal stock_changed
 signal occupancy_changed(changed_cells: Array[Vector3i])
@@ -9,14 +9,20 @@ signal occupancy_changed(changed_cells: Array[Vector3i])
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
 const INVALID_CELL := Vector3i(-1, -1, -1)
-const SLOT_SPACING := 0.44
-const LAYER_SPACING := 0.42
-const STACK_HEIGHT := 16.0
+const MAX_STACK_SIZE := 4
+const STACK_GAP := 0.01
+const STACK_HEIGHT := MAX_STACK_SIZE * (0.4 + STACK_GAP)
+
+# cell -> {stored_type: DebrisBlock.ResourceType (-1 pusty),
+#          current_count: int, items: Array[Node3D]}.
+# Rezerwacja pobrania NIE zwalnia miejsca; dopiero faktyczne take_reserved().
+var stacks: Dictionary = {}
+var _stack_signatures: Dictionary = {}
 
 var _world: Node3D
 var _debris_root: Node3D
 var _stockpile_cells: Array[Vector3i] = []
-var _stock: Array[RigidBody3D] = []
+var _stock: Array[Node3D] = []
 var _reservations: Dictionary = {} # ID zadania -> WeakRef konkretnego surowca.
 var _reservation_materials: Dictionary = {} # Typ obiecany w momencie rezerwacji.
 var _next_batch_token := -2 # Ujemne tokeny nie kolidują z dodatnimi ID zadań.
@@ -25,13 +31,55 @@ var _last_total := 0
 var _last_available := 0
 var _refreshing := false
 var _occupied: Dictionary = {} # Snapshot of physical stock, independent of reservations.
+var _dirty := true
+var _stack_colliders: Dictionary = {} # cell -> jeden StaticBody3D całego stosu.
 
 
 func configure(world: Node3D, debris_root: Node3D, _legacy_cell: Vector3i) -> void:
 	_world = world
 	_debris_root = debris_root
 	clear_reservations()
+	mark_dirty()
 	_refresh()
+
+
+func serialize(debris_indices: Dictionary = {}) -> Array[Dictionary]:
+	_refresh()
+	var result: Array[Dictionary] = []
+	for cell: Vector3i in stacks:
+		var stack: Dictionary = stacks[cell]
+		var indices: Array[int] = []
+		for body: Node3D in stack.items:
+			indices.append(int(debris_indices.get(body.get_instance_id(), -1)))
+		result.append({"cell": cell, "stored_type": stack.stored_type,
+			"current_count": stack.current_count, "item_indices": indices})
+	return result
+
+
+func deserialize(records: Array, bodies: Array) -> void:
+	# Referencje starego świata są już usunięte. Nie ładujemy rezerwacji.
+	_reservations.clear()
+	_reservation_materials.clear()
+	_stock.clear()
+	stacks.clear()
+	_stack_signatures.clear()
+	_occupied.clear()
+	_clear_stack_colliders()
+	_stockpile_cells.assign(_world.get_stockpile_cells())
+	for record: Dictionary in records:
+		if not has_stockpile(record.cell):
+			# BFS może właśnie odłączyć paletę. Jej surowce mają wtedy spaść.
+			for index: int in record.item_indices:
+				bodies[index].release_from_stockpile()
+			continue
+		var items: Array[Node3D] = []
+		for index: int in record.item_indices:
+			items.append(bodies[index])
+			bodies[index].store_on_stockpile()
+		stacks[record.cell] = {"stored_type": record.stored_type, "current_count": items.size(), "items": items}
+		_repack(record.cell, items)
+	mark_dirty()
+	_refresh() # Jednorazowo odtwarza maski count>0 po pełnym wczytaniu stosów.
 
 
 func set_stockpile_cells(cells: Array[Vector3i]) -> void:
@@ -39,6 +87,7 @@ func set_stockpile_cells(cells: Array[Vector3i]) -> void:
 	for cell in cells:
 		if cell not in _stockpile_cells:
 			_stockpile_cells.append(cell)
+	mark_dirty()
 	_refresh()
 
 
@@ -58,11 +107,11 @@ func has_stockpile(cell: Vector3i) -> bool:
 	return cell in get_stockpile_cells()
 
 
-func get_reserved_resource(task_id: int) -> RigidBody3D:
+func get_reserved_resource(task_id: int) -> Node3D:
 	_refresh()
 	if not _reservations.has(task_id):
 		return null
-	return _reservations[task_id].get_ref() as RigidBody3D
+	return _reservations[task_id].get_ref() as Node3D
 
 
 func get_reservation_cell(task_id: int) -> Vector3i:
@@ -98,9 +147,9 @@ func available_count(from_cell := Vector3i(-1, -1, -1), material_id: int = 0) ->
 func reserve(task_id: int, from_cell := Vector3i(-1, -1, -1), material_id: int = 0) -> bool:
 	_refresh()
 	if _reservations.has(task_id):
-		var existing := _reservations[task_id].get_ref() as RigidBody3D
+		var existing := _reservations[task_id].get_ref() as Node3D
 		return existing != null and (material_id == 0 or existing.material_id == material_id)
-	var best: RigidBody3D
+	var best: Node3D
 	var best_cost := INF
 	for body in _stock:
 		if body.sleeping and not _is_reserved(body) and (material_id == 0 or body.material_id == material_id):
@@ -112,6 +161,7 @@ func reserve(task_id: int, from_cell := Vector3i(-1, -1, -1), material_id: int =
 		return false
 	_reservations[task_id] = weakref(best)
 	_reservation_materials[task_id] = int(best.material_id)
+	mark_dirty()
 	_refresh()
 	return true
 
@@ -119,6 +169,7 @@ func reserve(task_id: int, from_cell := Vector3i(-1, -1, -1), material_id: int =
 func release(task_id: int) -> void:
 	_reservation_materials.erase(task_id)
 	if _reservations.erase(task_id):
+		mark_dirty()
 		_refresh()
 
 
@@ -131,13 +182,13 @@ func reserve_batch(task_id: int, materials: Array[int], from_cell := INVALID_CEL
 		return result
 	if materials.size() == 1:
 		if _reservations.has(task_id):
-			var existing := _reservations[task_id].get_ref() as RigidBody3D
+			var existing := _reservations[task_id].get_ref() as Node3D
 			if existing != null and existing.material_id == materials[0]:
 				result.append(task_id)
 			return result
-	var selected: Array[RigidBody3D] = []
+	var selected: Array[Node3D] = []
 	for material in materials:
-		var best: RigidBody3D
+		var best: Node3D
 		var best_cost := INF
 		for body in _stock:
 			if not body.sleeping or _is_reserved(body) or body in selected or body.material_id != material:
@@ -158,6 +209,7 @@ func reserve_batch(task_id: int, materials: Array[int], from_cell := INVALID_CEL
 		result.append(token)
 	# Również pojedyncza sztuka jest cichą transakcją: menedżer przypina
 	# zwrócone tokeny do zadania, zanim stock_changed odświeży UI.
+	mark_dirty()
 	return result
 
 
@@ -165,6 +217,7 @@ func release_batch(tokens: Array[int]) -> void:
 	for token in tokens:
 		_reservations.erase(token)
 		_reservation_materials.erase(token)
+	mark_dirty()
 	_refresh()
 
 
@@ -178,7 +231,7 @@ func take_reserved(task_id: int, expected_material: int = 0) -> int:
 	if not _reservations.has(task_id):
 		return 0
 	var reference: WeakRef = _reservations[task_id]
-	var body := reference.get_ref() as RigidBody3D
+	var body := reference.get_ref() as Node3D
 	# Nie kasujemy surowca ani jego rezerwacji przy pomyłce wywołującego.
 	if not is_instance_valid(body) or (expected_material != 0 and body.material_id != expected_material):
 		return 0
@@ -187,6 +240,7 @@ func take_reserved(task_id: int, expected_material: int = 0) -> int:
 	var material: int = body.take_stored() if is_instance_valid(body) else 0
 	_reservations.erase(task_id)
 	_reservation_materials.erase(task_id)
+	mark_dirty()
 	_refresh()
 	return material
 
@@ -194,10 +248,93 @@ func take_reserved(task_id: int, expected_material: int = 0) -> int:
 func clear_reservations() -> void:
 	_reservations.clear()
 	_reservation_materials.clear()
+	mark_dirty()
 	_refresh()
 
 
-func next_drop_position(preferred_cell := Vector3i(-1, -1, -1)) -> Vector3:
+func get_stack(cell: Vector3i) -> Dictionary:
+	_refresh()
+	return stacks.get(cell, _empty_stack()).duplicate(true)
+
+
+func can_accept(cell: Vector3i, material_id: int) -> bool:
+	_refresh()
+	return _accepts(cell, material_id)
+
+
+func _accepts(cell: Vector3i, material_id: int) -> bool:
+	if not stacks.has(cell):
+		return false
+	var stack: Dictionary = stacks[cell]
+	return int(stack.current_count) < MAX_STACK_SIZE \
+		and (material_id == 0 or (Catalog.is_resource_material(material_id) \
+		and (int(stack.current_count) == 0 or int(stack.stored_type) == _resource_type(material_id))))
+
+
+func create_stored_resource(material_id: int, world_position: Vector3, saved: Dictionary = {}) -> Node3D:
+	var record := StoredResource.new()
+	record.configure(_world, self, material_id)
+	record.top_level = true
+	_debris_root.add_child(record)
+	record.global_transform = Transform3D(_world.global_basis, world_position)
+	if not saved.is_empty():
+		record.deserialize(saved)
+	mark_dirty()
+	return record
+
+
+func deposit_resource(material_id: int, preferred_cell := INVALID_CELL) -> Node3D:
+	var position := next_drop_position(preferred_cell, material_id)
+	if not position.is_finite():
+		return null
+	var record := create_stored_resource(material_id, position)
+	var destination := preferred_cell if preferred_cell != INVALID_CELL else _stockpile_for(record)
+	if not register_stored(record, destination):
+		# Nie materializujemy drugiej kopii ładunku przy odrzuconej dostawie.
+		record.picked_up = true
+		record.stored = false
+		record.hide()
+		record.queue_free()
+		mark_dirty()
+		_refresh()
+		return null
+	return record
+
+
+func register_stored(body: Node3D, cell: Vector3i) -> bool:
+	# Jedna transakcja na głównym wątku. Spawn ma już stored=true, więc nie
+	# wliczamy go przed sprawdzeniem limitu (czwarta sztuka nadal ma wejść).
+	if not is_instance_valid(body) or body.get("picked_up") or body.is_queued_for_deletion():
+		return false
+	if body in _stock and stacks.has(cell) and body in stacks[cell].items:
+		return true
+	body.set("stored", false)
+	mark_dirty()
+	_refresh()
+	var material: int = body.get("material_id")
+	if not _accepts(cell, material):
+		body.release_from_stockpile()
+		return false
+	var drop_position := _drop_position_at(cell, material, body)
+	if not drop_position.is_finite():
+		body.release_from_stockpile()
+		return false
+	body.global_transform = Transform3D(_world.global_basis, drop_position)
+	if body is DebrisBlock:
+		# Stare API dopuszcza dostarczenie żywego gruzu. Zastępujemy ciało
+		# rekordem i natychmiast zwracamy RigidBody do puli.
+		var record := create_stored_resource(material, drop_position)
+		body.stored = true
+		body.sleeping = true
+		body.take_stored()
+		body = record
+	body.store_on_stockpile()
+	mark_dirty()
+	_refresh() # Przyjęcie i freeze przed sygnałem zmiany zajętości A*.
+	return body in _stock and body in stacks[cell].items
+
+
+func next_drop_position(preferred_cell := Vector3i(-1, -1, -1), material_id: int = 0) -> Vector3:
 	_refresh()
 	if not is_instance_valid(_world) or not is_instance_valid(_debris_root):
 		return Vector3.INF
@@ -207,52 +344,46 @@ func next_drop_position(preferred_cell := Vector3i(-1, -1, -1)) -> Vector3:
 			return Vector3.INF
 		cells = [preferred_cell]
 	for cell in cells:
-		var result := _drop_position_at(cell)
+		var result := _drop_position_at(cell, material_id)
 		if result != Vector3.INF:
 			return result
 	return Vector3.INF
 
 
-func _drop_position_at(cell: Vector3i) -> Vector3:
-	var center := _surface_center(cell)
+func _drop_position_at(cell: Vector3i, material_id: int = 0, ignored_body: Node3D = null) -> Vector3:
+	if not _accepts(cell, material_id):
+		return Vector3.INF
+	var stack: Dictionary = stacks[cell]
+	# Wywołanie bez typu zachowujemy dla podglądu/legacy UI. HAUL zawsze
+	# przekazuje prawdziwy material_id, także dla pustej palety.
+	if material_id == 0:
+		material_id = stack.items[0].material_id if int(stack.current_count) > 0 else 2
+	var half := _material_half_extents(material_id)
+	var candidate := _surface_center(cell)
+	for item: Node3D in stack.items:
+		candidate.y += _material_half_extents(int(item.material_id)).y * 2.0 + STACK_GAP
+	candidate.y += half.y
 	var pending: Variant = _world.get("pending_voxels")
-	var obstacles: Array[Dictionary] = []
+	if _overlaps_voxels(candidate, pending, half):
+		return Vector3.INF
 	# Luźny gruz nie jest zapasem magazynu, lecz również zajmuje miejsce.
-	# Pełnowymiarowe klocki z zawalenia mają większy obrys niż surowce 0,4 m.
+	# Nie przestawiamy stosu na bok ani nie omijamy zatkanego dolnego slotu.
 	for child in _debris_root.get_children():
-		var body := child as RigidBody3D
-		if body != null and body.is_inside_tree() and not body.is_queued_for_deletion() and not body.get("picked_up"):
-			obstacles.append({"position": _world.to_local(body.global_position),
-				"half_extents": _body_half_extents(body)})
-	# Za każdym razem szukamy wolnego miejsca w fizycznej stercie.
-	# Wyjęty zasób zwalnia slot; brak narastającego numeru dostawy.
-	# Cała bryła mieści się w wysokości strefy; magazyn może się zapełnić.
-	var layer_count := floori((STACK_HEIGHT - 0.45) / LAYER_SPACING) + 1
-	for layer in range(layer_count):
-		for slot in range(4):
-			@warning_ignore("integer_division")
-			var offset := Vector3((slot % 2 - 0.5) * SLOT_SPACING,
-				layer * LAYER_SPACING + 0.25, (slot / 2 - 0.5) * SLOT_SPACING)
-			var candidate := center + offset
-			if _overlaps_voxels(candidate, pending):
-				continue
-			var occupied := false
-			for obstacle in obstacles:
-				var point: Vector3 = obstacle.position
-				var limit: Vector3 = obstacle.half_extents + Vector3.ONE * 0.22
-				if absf(point.x - candidate.x) < limit.x \
-						and absf(point.z - candidate.z) < limit.z \
-						and absf(point.y - candidate.y) < limit.y:
-					occupied = true
-					break
-			if not occupied:
-				return _world.to_global(candidate)
-	# Wywołujący zachowuje niesiony materiał i może go bezpiecznie upuścić.
-	return Vector3.INF
+		var body := child as Node3D
+		if body == null or body == ignored_body or body in stack.items \
+				or not body.is_inside_tree() or body.is_queued_for_deletion() or body.get("picked_up"):
+			continue
+		var point := _world.to_local(body.global_position)
+		var limit := _body_half_extents(body) + half - Vector3.ONE * 0.001
+		if absf(point.x - candidate.x) < limit.x and absf(point.z - candidate.z) < limit.z \
+				and absf(point.y - candidate.y) < limit.y:
+			return Vector3.INF
+	return _world.to_global(candidate)
 
 
-func _overlaps_voxels(center: Vector3, pending: Variant) -> bool:
-	var bounds := AABB(center - Vector3.ONE * 0.21, Vector3.ONE * 0.42)
+func _overlaps_voxels(center: Vector3, pending: Variant, half_extents := Vector3.ONE * 0.21) -> bool:
+	# Mały epsilon pozwala dotykać powierzchni palety, bez przecięcia brył.
+	var bounds := AABB(center - half_extents + Vector3.ONE * 0.001, half_extents * 2.0 - Vector3.ONE * 0.002)
 	var low := Vector3i(bounds.position.floor())
 	var high := Vector3i(bounds.end.floor())
 	for y in range(low.y, high.y + 1):
@@ -272,7 +403,13 @@ func _overlaps_voxels(center: Vector3, pending: Variant) -> bool:
 
 
 func refresh_now() -> void:
+	# Jawna operacja dla odczytu/resetu lub edytora zmieniającego rekordy.
+	mark_dirty()
 	_refresh()
+
+
+func mark_dirty() -> void:
+	_dirty = true
 
 
 func get_occupied_cells() -> Array[Vector3i]:
@@ -283,7 +420,7 @@ func get_occupied_cells() -> Array[Vector3i]:
 	return cells
 
 
-func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D = null) -> Vector3i:
+func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D = null, material_id: int = 0) -> Vector3i:
 	var navigation := _world.get_node_or_null("VoxelPathfinder") as VoxelPathfinder
 	if navigation == null or not has_stockpile(stockpile):
 		return INVALID_CELL
@@ -293,7 +430,7 @@ func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D 
 	for direction: Vector3i in VoxelPathfinder.CARDINAL:
 		for dy in range(-2, 2):
 			var stand := stockpile + direction + Vector3i.UP * dy
-			if not can_access_from(stockpile, stand, resource):
+			if not can_access_from(stockpile, stand, resource, material_id):
 				continue
 			var route := navigation.find_path(from_cell, stand)
 			if not route.is_empty() and route.size() < best_cost:
@@ -302,7 +439,7 @@ func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D 
 	return best
 
 
-func can_access_from(stockpile: Vector3i, stand: Vector3i, resource: Node3D = null) -> bool:
+func can_access_from(stockpile: Vector3i, stand: Vector3i, resource: Node3D = null, material_id: int = 0) -> bool:
 	var navigation := _world.get_node_or_null("VoxelPathfinder") as VoxelPathfinder
 	if navigation == null or not has_stockpile(stockpile) or not navigation.is_walkable(stand):
 		return false
@@ -315,7 +452,7 @@ func can_access_from(stockpile: Vector3i, stand: Vector3i, resource: Node3D = nu
 			return false
 		target = _world.to_local(resource.global_position)
 	else:
-		var drop := _drop_position_at(stockpile)
+		var drop := _drop_position_at(stockpile, material_id)
 		if not drop.is_finite():
 			return false
 		target = _world.to_local(drop)
@@ -350,34 +487,82 @@ func _physics_process(delta: float) -> void:
 
 
 func _refresh() -> void:
-	if _refreshing:
+	if _refreshing or not _dirty:
 		return
 	_refreshing = true
+	_dirty = false
 	_stock.clear()
+	var next_stacks: Dictionary = {}
+	var candidates: Dictionary = {}
+	var next_signatures: Dictionary = {}
 	var next_occupied: Dictionary = {}
+	for cell in get_stockpile_cells():
+		next_stacks[cell] = _empty_stack()
+		candidates[cell] = []
 	if is_instance_valid(_world) and is_instance_valid(_debris_root) and _world.is_inside_tree():
 		for child in _debris_root.get_children():
-			var body := child as RigidBody3D
-			if body == null or not body.is_inside_tree() or body.is_queued_for_deletion() \
+			var body := child as Node3D
+			if body == null or not body.has_method("take_stored") or not body.is_inside_tree() or body.is_queued_for_deletion() \
 					or not body.get("stored") or body.get("picked_up"):
 				continue
 			var cell := _stockpile_for(body)
 			if cell != INVALID_CELL:
-				_stock.append(body)
-				next_occupied[cell] = true
+				candidates[cell].append(body)
 			else:
 				# Zburzenie podłoża lub wypchnięcie poza strefę przywraca HAUL.
-				body.set("stored", false)
+				body.release_from_stockpile()
+	for cell: Vector3i in next_stacks:
+		var bodies: Array = candidates[cell]
+		var previous: Array = stacks.get(cell, _empty_stack()).items
+		# Zachowujemy kolejność istniejących referencji; dostawy trafiają na górę.
+		var ordered: Array[Node3D] = []
+		for old in previous:
+			if is_instance_valid(old) and old in bodies:
+				ordered.append(old)
+		for body: Node3D in bodies:
+			if body not in ordered:
+				ordered.append(body)
+		var stack: Dictionary = next_stacks[cell]
+		var previous_type: int = stacks.get(cell, _empty_stack()).stored_type
+		# Zmieniony/obcy przedmiot nie może wyrzucić pozostałego, poprawnego
+		# stosu. Gdy zmienił się jedyny przedmiot, paleta przyjmuje jego typ.
+		for body in ordered:
+			if Catalog.is_resource_material(int(body.material_id)) and _resource_type(int(body.material_id)) == previous_type:
+				stack.stored_type = previous_type
+				break
+		var signature: Array = []
+		for body in ordered:
+			var material: int = body.material_id
+			if not Catalog.is_resource_material(material) or int(stack.current_count) >= MAX_STACK_SIZE \
+					or (int(stack.stored_type) != -1 and int(stack.stored_type) != _resource_type(material)):
+				body.release_from_stockpile()
+				continue
+			stack.stored_type = _resource_type(material)
+			stack.items.append(body)
+			stack.current_count = int(stack.current_count) + 1
+			_stock.append(body)
+			signature.append([body.get_instance_id(), material])
+		next_signatures[cell] = signature
+		if int(stack.current_count) > 0:
+			next_occupied[cell] = true
+		if signature != _stack_signatures.get(cell, []):
+			_repack(cell, stack.items)
+			_update_stack_collider(cell, stack.items)
+	for cell: Vector3i in _stack_colliders.keys():
+		if not next_stacks.has(cell) or int(next_stacks[cell].current_count) == 0:
+			_remove_stack_collider(cell)
+	stacks = next_stacks
 	for task_id: int in _reservations.keys():
 		var reference: WeakRef = _reservations[task_id]
-		var body := reference.get_ref() as RigidBody3D
+		var body := reference.get_ref() as Node3D
 		if not is_instance_valid(body) or not body in _stock or not body.sleeping \
 				or int(body.material_id) != int(_reservation_materials.get(task_id, 0)):
 			_reservations.erase(task_id)
 			_reservation_materials.erase(task_id)
 	var total := _stock.size()
 	var available := _count_available()
-	var changed := total != _last_total or available != _last_available
+	var changed := total != _last_total or available != _last_available or next_signatures != _stack_signatures
+	_stack_signatures = next_signatures
 	_last_total = total
 	_last_available = available
 	var dirty: Array[Vector3i] = []
@@ -389,12 +574,42 @@ func _refresh() -> void:
 			dirty.append(cell)
 	_occupied = next_occupied
 	_refreshing = false
+	# Zmiany wywołane w tej transakcji (repack/store) są już uwzględnione.
+	_dirty = false
 	# Reservations and the number of items do not decide passability. Only the
 	# transition zero <-> nonzero on an individual physical plate changes A*.
 	if not dirty.is_empty():
 		occupancy_changed.emit(dirty)
 	if changed:
 		stock_changed.emit()
+
+
+func _empty_stack() -> Dictionary:
+	var items: Array[Node3D] = []
+	return {"stored_type": -1, "current_count": 0, "items": items}
+
+
+func _resource_type(material_id: int) -> int:
+	match material_id:
+		3, 4: return DebrisBlock.ResourceType.ORE_CHUNK
+		Catalog.WOOD_LOG: return DebrisBlock.ResourceType.WOOD_LOG
+		Catalog.WOOD_PLANK: return DebrisBlock.ResourceType.WOOD_PLANK
+		Catalog.SWORD: return DebrisBlock.ResourceType.SWORD
+	return DebrisBlock.ResourceType.STONE_CHUNK
+
+
+func _material_half_extents(material_id: int) -> Vector3:
+	return (Catalog.resource_shape(material_id) as BoxShape3D).size * 0.5
+
+
+func _repack(cell: Vector3i, items: Array) -> void:
+	var center := _surface_center(cell)
+	for body: Node3D in items:
+		var half := _material_half_extents(int(body.material_id))
+		center.y += half.y
+		body.global_transform = Transform3D(_world.global_basis, _world.to_global(center))
+		body.store_on_stockpile()
+		center.y += half.y + STACK_GAP
 
 
 func _stockpile_for(body: Node3D) -> Vector3i:
@@ -409,6 +624,12 @@ func _inside_stockpile(body: Node3D, cell: Vector3i) -> bool:
 	var local := _world.to_local(body.global_position)
 	var center := _surface_center(cell)
 	var half_height := _body_half_extents(body).y
+	# Rekord nie ma fizyki i nie opada. Przy edytorskiej zmianie typu jego
+	# poprzedni środek pozostaje ważny do kanonicznego przepakowania stosu.
+	# Przykład: deska -> kamień nie może wypaść tylko dlatego, że nowa
+	# bryła ma większą wysokość od poprzedniej.
+	if body is StoredResource:
+		half_height = 0.0
 	return local.x >= cell.x and local.x < cell.x + 1.0 \
 		and local.z >= cell.z and local.z < cell.z + 1.0 \
 		and local.y - half_height >= center.y - 0.1 \
@@ -416,6 +637,10 @@ func _inside_stockpile(body: Node3D, cell: Vector3i) -> bool:
 
 
 func _body_half_extents(body: Node3D) -> Vector3:
+	if body.has_method("get_half_extents"):
+		var half: Vector3 = body.get_half_extents()
+		var basis := _world.global_basis.inverse() * body.global_basis
+		return basis.x.abs() * half.x + basis.y.abs() * half.y + basis.z.abs() * half.z
 	var collision := body.get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if collision != null and collision.shape is BoxShape3D:
 		var shape := collision.shape as BoxShape3D
@@ -425,11 +650,55 @@ func _body_half_extents(body: Node3D) -> Vector3:
 	return Vector3.ONE * 0.2
 
 
+func _update_stack_collider(cell: Vector3i, items: Array) -> void:
+	if items.is_empty():
+		_remove_stack_collider(cell)
+		return
+	var half_width := 0.0
+	var height := 0.0
+	for item: Node3D in items:
+		var half := _material_half_extents(int(item.material_id))
+		half_width = maxf(half_width, maxf(half.x, half.z))
+		height += half.y * 2.0 + STACK_GAP
+	height -= STACK_GAP
+	var body := _stack_colliders.get(cell) as StaticBody3D
+	if body == null:
+		body = StaticBody3D.new()
+		body.name = "StoredStackCollider_%d_%d_%d" % [cell.x, cell.y, cell.z]
+		body.collision_layer = 4
+		body.collision_mask = 1 | 2 | 4
+		var collision := CollisionShape3D.new()
+		collision.name = "CollisionShape3D"
+		collision.shape = BoxShape3D.new()
+		body.add_child(collision)
+		add_child(body)
+		_stack_colliders[cell] = body
+	var shape := body.get_node("CollisionShape3D").shape as BoxShape3D
+	shape.size = Vector3(half_width * 2.0, height, half_width * 2.0)
+	var center := _surface_center(cell) + Vector3.UP * height * 0.5
+	body.global_transform = Transform3D(_world.global_basis, _world.to_global(center))
+
+
+func _remove_stack_collider(cell: Vector3i) -> void:
+	var body := _stack_colliders.get(cell) as StaticBody3D
+	if body != null:
+		body.collision_layer = 0
+		body.collision_mask = 0
+		PhysicsServer3D.body_set_space(body.get_rid(), RID())
+		body.queue_free()
+	_stack_colliders.erase(cell)
+
+
+func _clear_stack_colliders() -> void:
+	for cell: Vector3i in _stack_colliders.keys():
+		_remove_stack_collider(cell)
+
+
 func _surface_center(cell: Vector3i) -> Vector3:
 	return Vector3(cell) + Vector3(0.5, Catalog.STOCKPILE_HEIGHT, 0.5)
 
 
-func _is_reserved(body: RigidBody3D) -> bool:
+func _is_reserved(body: Node3D) -> bool:
 	for reference: WeakRef in _reservations.values():
 		if reference.get_ref() == body:
 			return true
@@ -445,7 +714,7 @@ func _count_available(from_cell := Vector3i(-1, -1, -1), material_id: int = 0) -
 	return count
 
 
-func _pickup_cost(body: RigidBody3D, from_cell: Vector3i) -> float:
+func _pickup_cost(body: Node3D, from_cell: Vector3i) -> float:
 	if from_cell == INVALID_CELL:
 		return 0.0 # UI counts do not depend on a particular worker.
 	var navigation := _world.get_node_or_null("VoxelPathfinder") as VoxelPathfinder

@@ -22,7 +22,7 @@ func _run() -> void:
 	_test_resources()
 	_test_unreachable_and_mine_interrupt()
 	_test_unreachable_batch_fairness()
-	_test_all_destruction_generates_resources()
+	await _test_all_destruction_generates_resources()
 	await _test_click_dispatch()
 	await _test_end_to_end()
 	await _test_carry_interrupt_and_reset()
@@ -157,8 +157,10 @@ func _test_resources() -> void:
 	_check(body.take() == 0, "an already reserved resource cannot be picked up after it wakes")
 	body.sleeping = true
 	_check(body.take() == 3, "pickup returns the original material")
-	_check(body.take() == 0 and body.picked_up and body.is_queued_for_deletion(),
-		"pickup is synchronous and cannot duplicate an item before queue_free")
+	_check(body.take() == 0 and body.picked_up and not body.pool_active \
+		and body.get_parent() != world.get_node("Debris") \
+		and not PhysicsServer3D.body_get_space(body.get_rid()).is_valid(),
+		"pickup is synchronous, cannot duplicate an item and returns the actual body to its pool")
 	_check(manager.tasks.is_empty(), "pickup cancels the resource's haul reservation")
 	_check(manager.get_resource(task) == null, "stale haul handles cannot retrieve picked-up bodies")
 	var stored: Node = world.deposit_resource(3, WAREHOUSE)
@@ -167,15 +169,15 @@ func _test_resources() -> void:
 		scene.free()
 		return
 	stored.sleeping = true
-	stored._physics_process(0.3)
-	_check(manager.tasks.is_empty() and not stored.is_available() and stored.take() == 0,
+	world.get_warehouse().refresh_now()
+	_check(manager.tasks.is_empty() and stored is StoredResource and not stored.is_available(),
 		"warehouse deliveries do not become an endless hauling loop")
 	var vanished: Node = world.spawn_debris(2, world.to_global(Vector3(6.5, 1.3, 5.5)))
 	vanished.sleeping = true
 	vanished._physics_process(0.3)
 	_check(manager.tasks.size() == 1, "second live resource receives independent work")
-	vanished.free()
-	_check(manager.tasks.is_empty(), "freeing a resource clears its queued work immediately")
+	world.get_debris_pool().release(vanished)
+	_check(manager.tasks.is_empty(), "returning a resource to the pool clears its queued work immediately")
 	scene.free()
 
 
@@ -222,6 +224,14 @@ func _test_all_destruction_generates_resources() -> void:
 	world.request_remove_voxel(Vector3i(8, 0, 8))
 	for frame in range(5):
 		world._physics_process(0.1)
+	_check(_live_resources(world).size() + world.get_debris_pool().pending_count() == 35,
+		"mass destruction preserves every drop before time-sliced activation")
+	for frame in range(120):
+		if world.get_debris_pool().pending_count() == 0:
+			break
+		await physics_frame
+		await process_frame
+		world.get_debris_pool()._process(0.0)
 	var bodies := _live_resources(world)
 	_check(bodies.size() == 35, "one mined block plus 34 collapsed blocks yield exactly 35 resources")
 	var gold := 0

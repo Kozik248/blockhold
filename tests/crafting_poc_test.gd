@@ -6,6 +6,7 @@ const I = preload("res://scripts/structural_integrity_manager.gd")
 const Tasks = preload("res://scripts/task_manager.gd")
 const Worker = preload("res://scripts/worker_ai.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
+const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
 const STATION := Vector3i(6, 1, 5)
 const STOCKPILE := Vector3i(2, 0, 2)
@@ -110,7 +111,7 @@ func _loose(world: Node, material: int, offset := Vector3(4.5, 1.22, 5.5)) -> No
 
 
 func _stored(world: Node, material: int) -> Node:
-	var body: Node = world.deposit_resource(material, STOCKPILE)
+	var body: Node = StockpileFixture.deposit(world, material)
 	if body != null:
 		body.freeze = true
 		body.sleeping = true
@@ -201,10 +202,14 @@ func _test_exclusive_crafting() -> void:
 	_check(task.get("id", -1) == first_id and manager.owns_task(first_id, 202), "released batch can be retried by another worker")
 	_check(not stone.picked_up and not ore.picked_up, "irrelevant resources remain untouched during reservation")
 	manager.release_task(first_id, 202)
-	# Once a warehouse exists, loose logs must first enter the normal HAUL flow.
+	# Settled loose inputs remain useful even with an active warehouse.
 	world._register_block(STOCKPILE, 10, 0, PLANK)
 	_sync(world)
-	_check(manager.get_next_task(START, 101).is_empty(), "active warehouse disables the bootstrap shortcut for loose logs")
+	task = manager.get_next_task(START, 101)
+	_check(task.get("id", -1) == first_id and manager.is_build_resource_loose(first_id)
+		and manager.get_build_resource(first_id) in [log_a, log_b],
+		"active warehouse allows a direct settled log reservation for plank production")
+	_check(manager.release_task(first_id, 101), "direct log reservation releases both station and physical input")
 	var stored_log := _stored(world, LOG)
 	task = manager.get_next_task(START, 101)
 	_check(stored_log != null and task.get("id", -1) == first_id

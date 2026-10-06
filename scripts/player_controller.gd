@@ -5,6 +5,7 @@ extends Node
 enum Mode { MINE, QUARRY, BUILD, CRAFT, SUMMON }
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 
 @export var world_path: NodePath = ^"../VoxelWorldManager"
 @export var hud_path: NodePath = ^"../MainHUD"
@@ -221,11 +222,11 @@ func _pick_home_crystal(screen: Vector2) -> bool:
 
 
 func _place_quarry(anchor: Vector3i) -> void:
-	if anchor.x < 0 or anchor.y < 0 or anchor.z < 0 or anchor.x >= VoxelWorldManager.SIZE or anchor.y >= VoxelWorldManager.SIZE or anchor.z >= VoxelWorldManager.SIZE:
+	if not Integrity.contains(anchor):
 		return
 	_quarry_anchor = anchor
 	_quarry_active = true
-	_hud.set_quarry_bounds(Vector3i(VoxelWorldManager.SIZE - anchor.x, anchor.y + 1, VoxelWorldManager.SIZE - anchor.z))
+	_hud.set_quarry_bounds(Vector3i(Integrity.SIZE_X - anchor.x, anchor.y + 1, Integrity.SIZE_Z - anchor.z))
 	_marker.configure(_world, anchor, _hud.get_quarry_size())
 	_hud.show_quarry_panel(true)
 	_hud.set_status("Dopasuj obszar suwakami i zatwierdź · PPM / Esc: anuluj")

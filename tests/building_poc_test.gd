@@ -103,7 +103,7 @@ func _test_blueprint_validation() -> void:
 	var nav: Node = world.get_node("VoxelPathfinder")
 	var original_count: int = nav.astar.get_point_count()
 	_check(not world.place_blueprint(Vector3i(-1, 0, 0)), "blueprint rejects negative coordinates")
-	_check(not world.place_blueprint(Vector3i(16, 0, 0)), "blueprint rejects coordinates beyond chunk")
+	_check(not world.place_blueprint(Vector3i(Integrity.SIZE_X, 0, 0)), "blueprint rejects coordinates beyond world")
 	_check(not world.place_blueprint(Vector3i(7, 0, 7)), "blueprint rejects an occupied solid voxel")
 	_check(not world.place_blueprint(TARGET + Vector3i.UP), "unsupported blueprint cannot float above air")
 	_check(world.place_blueprint(TARGET), "empty cell directly above solid accepts a blueprint")
@@ -135,10 +135,10 @@ func _test_physical_stock() -> void:
 	_check(warehouse.total_count() == 0 and warehouse.available_count() == 0,
 		"empty warehouse counts zero real stored bodies")
 	var first: Node = world.deposit_resource(3)
-	_check(warehouse.total_count() == 1 and warehouse.available_count() == 0,
-		"newly dropped moving stock counts physically but cannot be withdrawn yet")
-	first.sleeping = true
-	_check(warehouse.available_count() == 1, "settled stored body becomes available for construction")
+	_check(warehouse.total_count() == 1 and warehouse.available_count() == 1
+		and first.freeze and first.sleeping,
+		"stored delivery is immediately frozen, sleeping and available")
+	_check(warehouse.available_count() == 1, "frozen stock is available for construction without a settling delay")
 	_check(warehouse.reserve(100) and warehouse.available_count() == 0,
 		"reservation removes a concrete body from available inventory")
 	_check(not warehouse.reserve(200), "two reservations cannot promise the same physical body")
@@ -155,6 +155,9 @@ func _test_physical_stock() -> void:
 	moved.global_position = world.to_global(Vector3(8.5, 1.3, 8.5))
 	_check(warehouse.total_count() == 0 and not warehouse.has_reservation(300) and not moved.stored,
 		"physical stock pushed outside warehouse loses both storage status and reservation")
+	_check(not moved.freeze and not moved.sleeping,
+		"displaced stored resource regains awake physics before advertising loose hauling")
+	moved.sleeping = true # Model its later Jolt settling in this synchronous fixture.
 	moved._physics_process(0.3)
 	_check(world.get_node("TaskManager").tasks.size() == 1,
 		"displaced settled stock advertises a new HAUL task")
@@ -500,11 +503,11 @@ func _fill_warehouse_space(world: Node) -> void:
 	var bottom: Node = world.spawn_debris(2,
 		world.to_global(Vector3(2.5, Catalog.STOCKPILE_HEIGHT + 0.5, 2.5)), false, true)
 	bottom.sleeping = true
-	for y in range(1, Integrity.SIZE):
+	for y in range(1, Integrity.SIZE_Y):
 		for x in range(1, 4):
 			for z in range(1, 4):
 				world.pending_voxels[Integrity.index_of(Vector3i(x, y, z))] = 2
-	var cap: Node = world.spawn_debris(2, world.to_global(Vector3(2.5, 16.5, 2.5)), false, true)
+	var cap: Node = world.spawn_debris(2, world.to_global(Vector3(2.5, float(Integrity.SIZE_Y) + 0.5, 2.5)), false, true)
 	cap.sleeping = true
 
 
@@ -512,11 +515,10 @@ func _test_warehouse_obstacles_and_capacity() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var warehouse: Node = world.get_warehouse()
-	# Fill the space immediately above the 15 cm platform first, so this test's
-	# y=1 obstacle intersects the first available slot without replacing ID10.
-	var bottom: Node = world.spawn_debris(2,
-		world.to_global(Vector3(2.5, Catalog.STOCKPILE_HEIGHT + 0.5, 2.5)), false, true)
-	bottom.sleeping = true
+	# Two real entries fill the bottom slots. A third entry would extend into
+	# y=1, where physical obstacles must reject the one ordered stack position.
+	world.deposit_resource(2)
+	world.deposit_resource(2)
 	var obstacle := Vector3i(2, 1, 2)
 	var cube := AABB(Vector3(obstacle), Vector3.ONE)
 	var default_drop: Vector3 = world.to_local(warehouse.next_drop_position())
@@ -524,23 +526,19 @@ func _test_warehouse_obstacles_and_capacity() -> void:
 		"obstacle fixture blocks a slot which the empty warehouse would normally select")
 	world.voxels[Integrity.index_of(obstacle)] = 2
 	var safe_drop: Vector3 = warehouse.next_drop_position()
-	_check(safe_drop.is_finite() and not AABB(world.to_local(safe_drop) - Vector3.ONE * 0.2,
-		Vector3.ONE * 0.4).intersects(cube),
-		"warehouse searches another slot instead of placing a resource inside a solid voxel")
+	_check(not safe_drop.is_finite(),
+		"ordered stack rejects its next position occupied by a solid voxel")
 	world.voxels[Integrity.index_of(obstacle)] = 0
 	world.pending_voxels[Integrity.index_of(obstacle)] = 2
 	safe_drop = warehouse.next_drop_position()
-	_check(safe_drop.is_finite() and not AABB(world.to_local(safe_drop) - Vector3.ONE * 0.2,
-		Vector3.ONE * 0.4).intersects(cube),
-		"warehouse also avoids pending collapse cubes before they acquire physics bodies")
+	_check(not safe_drop.is_finite(),
+		"ordered stack also rejects pending collapse cubes before they acquire physics bodies")
 	world.pending_voxels[Integrity.index_of(obstacle)] = 0
 	var loose: Node = world.spawn_debris(2, world.to_global(Vector3(obstacle) + Vector3.ONE * 0.5), false, true)
 	safe_drop = warehouse.next_drop_position()
-	_check(safe_drop.is_finite() and not AABB(world.to_local(safe_drop) - Vector3.ONE * 0.2,
-		Vector3.ONE * 0.4).intersects(cube),
-		"a full-size loose rubble body blocks a drop slot even when it is not stored stock")
+	_check(not safe_drop.is_finite(),
+		"full-size loose rubble blocks the next ordered slot without becoming stored stock")
 	loose.free()
-	bottom.free()
 	_fill_warehouse_space(world)
 	_check(not warehouse.next_drop_position().is_finite(),
 		"completely occupied bounded warehouse reports failure instead of searching above its stock zone")

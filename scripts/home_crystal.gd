@@ -25,6 +25,38 @@ var _retry_time := 0.0
 var _spawning := false
 var _completing := false
 
+
+func serialize() -> Dictionary:
+	return {
+		"cell": cell, "position": global_position, "transform": global_transform,
+		"health": health, "max_health": max_health, "active": _active,
+		"emergency_seconds": emergency_seconds,
+		# Przy zablokowanym sąsiedztwie licznik może przekroczyć termin.
+		# W zapisie zachowujemy „ratunek już gotowy”, bez nieograniczonego czasu.
+		"emergency_elapsed": minf(_emergency_elapsed, emergency_seconds), "retry_time": _retry_time,
+	}
+
+
+## Nie emitujemy crystal_destroyed podczas częściowego odczytu sceny.
+## GameFlowManager sprawdza przegraną dopiero po ukończeniu całego restore.
+func deserialize(data: Dictionary) -> void:
+	lifecycle_id += 1
+	cell = data.get("cell", cell)
+	max_health = maxi(1, int(data.get("max_health", max_health)))
+	health = clampi(int(data.get("health", max_health)), 0, max_health)
+	_active = bool(data.get("active", true))
+	emergency_seconds = maxf(0.1, float(data.get("emergency_seconds", emergency_seconds)))
+	_emergency_elapsed = clampf(float(data.get("emergency_elapsed", 0.0)), 0.0, emergency_seconds)
+	_retry_time = maxf(0.0, float(data.get("retry_time", 0.0)))
+	_spawning = false
+	_completing = false
+	var saved_transform: Transform3D = data.get("transform", global_transform)
+	global_transform = saved_transform
+	global_position = data.get("position", saved_transform.origin)
+	visible = _active and health > 0
+	_refresh_pick_area()
+	health_changed.emit(health, max_health)
+
 var emergency_remaining: float:
 	get:
 		return maxf(0.0, emergency_seconds - _emergency_elapsed)
@@ -224,6 +256,18 @@ func _spawn_space_clear(stand: Vector3i) -> bool:
 ## Publiczny darmowy spawn służy także inicjalizacji i ratowaniu gospodarki.
 func spawn_worker() -> WorkerAI:
 	return _create_worker(true)
+
+
+## Start nowej wyspy: istniejąca kapsułka pozostaje pierwszym cywilem.
+## Każdy następny spawn ponownie sprawdza zajętość kafelków, więc jednostki
+## nie nakładają się. Ta sama inicjalizacja służy rytuałom i ratowaniu bazy.
+func spawn_initial_workers(total: int = 4) -> int:
+	if not _usable():
+		return civilian_count()
+	while civilian_count() < total:
+		if spawn_worker() == null:
+			break # Brak miejsca nie pozwala teleportować kapsułki przez przeszkodę.
+	return civilian_count()
 
 
 func _create_worker(notify: bool) -> WorkerAI:

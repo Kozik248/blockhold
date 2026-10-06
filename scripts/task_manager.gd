@@ -16,10 +16,64 @@ var _next_id := 1
 var _loose_build_reservations: Dictionary = {} # Resource instance ID -> BUILD/CRAFT ID.
 var _pruning := false
 var _claiming := false # Sygnały magazynu są synchroniczne, także bez await.
+var active_workstations: Dictionary = {} # Vector3i -> ID ukończonej stacji, nigdy blueprintu.
+const INVALID_CELL := Vector3i(-1, -1, -1)
 
 
 func configure(world: Node3D) -> void:
 	_world = world
+	rebuild_workstations()
+
+
+func serialize() -> Dictionary:
+	# NIE zapisujemy kolejki, ID właścicieli ani pokwitowań rezerwacji.
+	# Składniki już dostarczone do receptury istnieją jako escrow zadania:
+	# snapshot zwraca je jako dane surowców, bez zmiany bieżącej rozgrywki.
+	var stations: Array[Dictionary] = []
+	var resources: Array[Dictionary] = []
+	for cell: Vector3i in active_workstations:
+		stations.append({"cell": cell, "id": active_workstations[cell]})
+	for task in tasks:
+		if task.get("consumed", false):
+			continue
+		var delivered: Array = task.get("delivered", [])
+		var positions: Array = task.get("delivered_positions", [])
+		for i in range(mini(delivered.size(), positions.size())):
+			resources.append({"material_id": int(delivered[i]), "position": positions[i] + Vector3.UP * (0.45 + i * 0.45)})
+	return {"active_workstations": stations, "delivered_resources": resources}
+
+
+func deserialize(_data: Dictionary = {}) -> void:
+	# Rejestr odtwarzamy z GOTOWYCH bloków. Nigdy z nieaktualnego handle'a.
+	clear_tasks()
+	rebuild_workstations()
+	for cell: Vector3i in _world.blueprint_states:
+		add_build_task(cell)
+	for body: Node3D in _world.get_node("Debris").get_children():
+		if body.is_available():
+			add_haul_task(body)
+	for rack: WeaponRack in _world.get_weapon_racks():
+		if rack.needs_supply():
+			add_supply_rack_task(rack)
+
+
+func register_workstation(cell: Vector3i) -> void:
+	if is_instance_valid(_world) and _world.is_crafting_station(cell):
+		active_workstations[cell] = int(_world.get_voxel_material(cell))
+	else:
+		active_workstations.erase(cell)
+
+
+func unregister_workstation(cell: Vector3i) -> void:
+	active_workstations.erase(cell)
+
+
+func rebuild_workstations() -> void:
+	active_workstations.clear()
+	if not is_instance_valid(_world):
+		return
+	for cell: Vector3i in _world.block_states:
+		register_workstation(cell)
 
 
 func add_mine_task(cell: Vector3i) -> int:
@@ -73,6 +127,13 @@ func add_build_task(cell: Vector3i) -> int:
 
 
 func add_craft_task(cell: Vector3i) -> int:
+	var id := _append_craft_task(cell)
+	if id >= 0:
+		tasks_changed.emit()
+	return id
+
+
+func _append_craft_task(cell: Vector3i, automatic: bool = false, parent_id: int = -1) -> int:
 	if not is_instance_valid(_world) or not _world.is_crafting_station(cell):
 		return -1
 	var station_id: int = _world.get_block_state(cell).id
@@ -82,8 +143,9 @@ func add_craft_task(cell: Vector3i) -> int:
 	# Usunięcie i odtworzenie stacji w tym samym miejscu nie wznawia zlecenia.
 	task.station_state = _world.block_states.get(cell)
 	task.station_id = station_id
+	task.automatic = automatic
+	task.dependency_of = parent_id
 	tasks.append(task)
-	tasks_changed.emit()
 	return task.id
 
 
@@ -216,6 +278,7 @@ func add_haul_task(resource: Node3D) -> int:
 	var task := _make_task(TaskType.HAUL, cell)
 	task.resource = weakref(resource)
 	task.resource_id = resource_id
+	task.resource_generation = _resource_generation(resource)
 	tasks.append(task)
 	tasks_changed.emit()
 	return task.id
@@ -233,6 +296,9 @@ func get_next_task(
 		return {}
 	_claiming = true
 	var changed := _prune_stale_tasks()
+	# Jeden wspólny bilans dla wszystkich cywilów. Dodane tutaj zadania CRAFT
+	# biorą udział już w tym odpytaniu, a BUILD nadal czeka na fizyczny produkt.
+	changed = _resolve_crafting_dependencies() or changed
 	var nearest: Dictionary = {}
 	var candidates: Array[Dictionary] = []
 	for task in tasks:
@@ -263,7 +329,7 @@ func get_next_task(
 		changed = true
 		var warehouse := _warehouse()
 		if warehouse != null:
-			warehouse.refresh_now()
+			warehouse._refresh() # Rezerwacje są dirty; MINE nie przebudowuje zapasu.
 		break
 	if changed:
 		tasks_changed.emit()
@@ -334,13 +400,15 @@ func _reserve_build_resource(task: Dictionary, worker_pos: Vector3i) -> bool:
 					"loose": false, "withdrawn": false})
 			_sync_current_input(task)
 			return true
-		if task.type not in [TaskType.SUPPLY_RACK, TaskType.SUMMON_WORKER]:
+		if task.type == TaskType.CRAFT_SWORD:
 			return false
 	elif task.type == TaskType.CRAFT_SWORD:
 		# Miecze produkujemy z zapasu magazynowego, nie z przypadkowych
 		# brył rudy pozostających po zawaleniu terenu.
 		return false
 	var selected: Array[Node3D] = []
+	# Gotowe deski można zabrać bezpośrednio z ziemi nawet przy istniejącym
+	# magazynie. Trwający HAUL ma pierwszeństwo; dwa zadania nie zabiorą ciała.
 	for material in requirements:
 		var resource := _find_loose_build_resource(worker_pos, material, selected)
 		if resource == null:
@@ -350,7 +418,8 @@ func _reserve_build_resource(task: Dictionary, worker_pos: Vector3i) -> bool:
 		var resource := selected[index]
 		var resource_id := resource.get_instance_id()
 		task.inputs.append({"material": requirements[index], "resource": weakref(resource),
-			"resource_id": resource_id, "loose": true, "withdrawn": false})
+			"resource_id": resource_id, "resource_generation": _resource_generation(resource),
+			"loose": true, "withdrawn": false})
 		_loose_build_reservations[resource_id] = task.id
 	_sync_current_input(task)
 	return true
@@ -379,7 +448,7 @@ func _input_resource(task: Dictionary, entry: Dictionary) -> Node3D:
 	if entry.loose:
 		var reference: WeakRef = entry.resource as WeakRef
 		var body := reference.get_ref() as Node3D if reference != null else null
-		return body if _loose_resource_available(body, task.id, entry.material) else null
+		return body if _generation_matches(body, entry) and _loose_resource_available(body, task.id, entry.material) else null
 	var warehouse := _warehouse()
 	var body: Node3D = warehouse.get_reserved_resource(entry.token) if warehouse != null else null
 	return body if body != null and int(body.get("material_id")) == entry.material else null
@@ -582,6 +651,9 @@ func invalidate_mine_cells(changed_cells: Array[Vector3i]) -> void:
 
 
 func cancel_resource(resource_id: int) -> void:
+	# InstanceID ciała jest stałe w puli. Rezerwacja dawnego użycia nie może
+	# blokować surowca, który za chwilę zajmie tę samą instancję.
+	_loose_build_reservations.erase(resource_id)
 	var removed := false
 	for i in range(tasks.size() - 1, -1, -1):
 		if tasks[i].type == TaskType.HAUL and tasks[i].resource_id == resource_id:
@@ -595,6 +667,7 @@ func clear_tasks() -> void:
 	# Reset sceny usuwa stare ciała osobno. Nie odtwarzamy tutaj składników
 	# z poprzedniej mapy, a sygnały magazynu widzą już pustą kolejkę.
 	tasks.clear()
+	active_workstations.clear()
 	_loose_build_reservations.clear()
 	var warehouse := _warehouse()
 	if warehouse != null:
@@ -608,9 +681,19 @@ func get_resource(task: Dictionary) -> Node3D:
 	if reference == null:
 		return null
 	var resource := reference.get_ref() as Node3D
+	if not _generation_matches(resource, task):
+		return null
 	if task.get("build_pickup", false):
 		return resource if _loose_resource_available(resource, task.build_task_id) else null
 	return resource if _resource_available(resource) else null
+
+
+func _resource_generation(resource: Node3D) -> int:
+	return resource.pool_generation if resource is DebrisBlock else 0
+
+
+func _generation_matches(resource: Node3D, entry: Dictionary) -> bool:
+	return is_instance_valid(resource) and int(entry.get("resource_generation", _resource_generation(resource))) == _resource_generation(resource)
 
 
 func _make_task(type: TaskType, cell: Vector3i) -> Dictionary:
@@ -756,3 +839,149 @@ func _station_busy(task: Dictionary) -> bool:
 				and other.target_cell == task.target_cell and other.state == TaskState.RESERVED:
 			return true
 	return false
+
+
+func _resolve_crafting_dependencies() -> bool:
+	if not is_instance_valid(_world):
+		return false
+	# Rejestr jest także weryfikowany przy odczycie: stara pozycja nie może
+	# zamienić ducha ani odtworzonej stacji w działające stare zlecenie.
+	for cell: Vector3i in active_workstations.keys():
+		register_workstation(cell)
+	var supply := _dependency_supply()
+	var snapshot := tasks.duplicate() # Nie iterujemy po dopisywanej kolejce.
+	# Najpierw odejmujemy składniki już oczekujących partii. Ich produkty
+	# są w supply, ale fizyczne wejścia jeszcze nie mają rezerwacji. Bez tej
+	# kolejności niedostępna stacja pozwalałaby obiecać tę samą kłodę ponownie.
+	snapshot.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if _is_crafting(a) != _is_crafting(b):
+			return _is_crafting(a)
+		return a.id < b.id)
+	var created := 0
+	for task: Dictionary in snapshot:
+		if task.state != TaskState.PENDING or not _needs_resource(task) or not _work_target_ready(task):
+			continue
+		# Cała receptura planowana atomowo. Brak rudy nie uruchomi produkcji
+		# niepotrzebnej deski dla miecza; nie rezerwujemy części składników.
+		var trial := supply.duplicate()
+		var planned: Array[Dictionary] = []
+		var possible := true
+		for material: int in task.requirements:
+			if not _plan_material(material, 1, trial, planned, task.target_cell, []):
+				possible = false
+				break
+		if not possible or created + planned.size() > 32:
+			continue # Budżet zleceń na odpytanie, ilości nadal wynikają z popytu.
+		supply = trial
+		var dependencies: Array = task.get("dependencies", [])
+		for batch: Dictionary in planned:
+			var id := _append_craft_task(batch.cell, true, task.id)
+			if id >= 0:
+				dependencies.append(id)
+				created += 1
+		task.dependencies = dependencies
+	return created > 0
+
+
+func _dependency_supply() -> Dictionary:
+	var supply: Dictionary = {}
+	var warehouse := _warehouse()
+	if warehouse != null and warehouse.is_active():
+		for material: int in [2, 3, Catalog.WOOD_LOG, Catalog.WOOD_PLANK, Catalog.SWORD]:
+			supply[material] = warehouse.available_count(INVALID_CELL, material)
+	var debris := _world.get_node_or_null("Debris")
+	if debris != null:
+		for body: Node3D in debris.get_children():
+			if body.is_queued_for_deletion() or body.get("picked_up") \
+					or _loose_build_reservations.has(body.get_instance_id()):
+				continue
+			var material: int = body.get("material_id")
+			if body.get("stored"):
+				# Normalny stos jest zamrożony i został policzony powyżej.
+				# Jawnie obudzony produkt nadal istnieje: nie dubluj produkcji.
+				if material in [Catalog.WOOD_PLANK, Catalog.SWORD] and not body.sleeping \
+						and warehouse != null and warehouse._stockpile_for(body) != INVALID_CELL:
+					supply[material] = int(supply.get(material, 0)) + 1
+				continue
+			# Wynik już istnieje, choć Jolt jeszcze go nie uśpił. Nie wolno
+			# zamówić następnej partii w czasie jego lotu lub transportu HAUL.
+			if body.is_available() or material in [Catalog.WOOD_PLANK, Catalog.SWORD]:
+				supply[material] = int(supply.get(material, 0)) + 1
+	# Produkt jest już wykonany, nawet gdy czeka na fizyczny slot puli.
+	# Ten kredyt zapobiega dublowaniu auto-craftingu przy dużym zawaleniu.
+	var queued_materials: Dictionary = _world.get_debris_pool().pending_material_counts()
+	for material: int in queued_materials:
+		if material in [Catalog.WOOD_PLANK, Catalog.SWORD]:
+			supply[material] = int(supply.get(material, 0)) + int(queued_materials[material])
+	for worker: WorkerAI in _world.get_workers():
+		# Po podniesieniu HAUL kończy zadanie źródłowe i czyści current_task.
+		# Sam stan transportu zachowuje kredyt produktu do chwili odłożenia.
+		if worker.carried_material > 0 and (worker.state == WorkerAI.State.HAULING \
+				or worker.current_task.get("type", -1) == TaskType.HAUL):
+			var material := worker.carried_material
+			supply[material] = int(supply.get(material, 0)) + 1
+	for task: Dictionary in tasks:
+		if _is_crafting(task) and not task.get("consumed", false) and _work_target_exists(task):
+			# Ręczne i automatyczne partie mają taki sam produkt. Rezerwacja
+			# lub przerwanie pracy nie usuwa obietnicy wyniku tego samego ID.
+			var material := Catalog.craft_output_material(task.station_id)
+			supply[material] = int(supply.get(material, 0)) + Catalog.craft_output_count(task.station_id)
+	return supply
+
+
+func _plan_material(
+	material: int, quantity: int, supply: Dictionary, planned: Array[Dictionary],
+	near_cell: Vector3i, ancestors: Array[int]
+) -> bool:
+	var available := int(supply.get(material, 0))
+	if available >= quantity:
+		supply[material] = available - quantity
+		return true
+	# Receptury są jawne, a stos przodków blokuje cykle po dodaniu kolejnych.
+	if material in ancestors:
+		return false
+	var station_id := 0
+	if material == Catalog.WOOD_PLANK:
+		station_id = Catalog.CHOPPING_BLOCK
+	elif material == Catalog.SWORD:
+		station_id = Catalog.FORGE
+	else:
+		return false # Kopanie i rąbanie nadal są świadomymi rozkazami gracza.
+	if station_id == Catalog.FORGE and (_warehouse() == null or not _warehouse().is_active()):
+		return false # Dotychczasowa receptura Kuźni korzysta z zapasu magazynu.
+	var station := _nearest_workstation(station_id, near_cell)
+	if station == INVALID_CELL:
+		return false
+	var output := Catalog.craft_output_count(station_id)
+	var shortage := quantity - available
+	var batches := ceili(float(shortage) / output)
+	if batches + planned.size() > 32:
+		return false
+	var trial := supply.duplicate()
+	trial[material] = 0
+	var children: Array[Dictionary] = []
+	var chain: Array[int] = ancestors.duplicate()
+	chain.append(material)
+	for input: int in Catalog.craft_inputs(station_id):
+		if not _plan_material(input, batches, trial, children, station, chain):
+			return false
+	trial[material] = int(trial.get(material, 0)) + batches * output - shortage
+	supply.clear()
+	supply.merge(trial)
+	planned.append_array(children)
+	for _batch in range(batches):
+		planned.append({"cell": station})
+	return true
+
+
+func _nearest_workstation(station_id: int, near_cell: Vector3i) -> Vector3i:
+	var best := INVALID_CELL
+	var distance := INF
+	for cell: Vector3i in active_workstations:
+		if int(active_workstations[cell]) != station_id:
+			continue
+		var squared := Vector3(cell).distance_squared_to(Vector3(near_cell))
+		if squared < distance:
+			best = cell
+			distance = squared
+	return best

@@ -7,7 +7,9 @@ const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Tasks = preload("res://scripts/task_manager.gd")
 const Debris = preload("res://scripts/debris_block.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
-const SIZE := 16
+const SIZE_X := Integrity.SIZE_X
+const SIZE_Y := Integrity.SIZE_Y
+const SIZE_Z := Integrity.SIZE_Z
 const SEEDS := [1, 2, 7, 17, 42, 100, 999, 12345, 16384, 65535,
 	987654, 20260928, 2147483, 314159, 456789, 777777]
 const NONE := Vector3i(-1, -1, -1)
@@ -22,6 +24,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	_test_generation()
+	_test_surface_ore_controls()
 	await _test_scene_integration()
 	await _test_fallback_and_void()
 	if _failures == 0:
@@ -51,7 +54,7 @@ func _sample(data: PackedByteArray, cell: Vector3i) -> int:
 
 
 func _top(data: PackedByteArray, x: int, z: int) -> Vector3i:
-	for y in range(SIZE - 1, -1, -1):
+	for y in range(SIZE_Y - 1, -1, -1):
 		var cell := Vector3i(x, y, z)
 		if _sample(data, cell) > 0:
 			return cell
@@ -60,9 +63,9 @@ func _top(data: PackedByteArray, x: int, z: int) -> Vector3i:
 
 func _connected_count(data: PackedByteArray) -> int:
 	var first := NONE
-	for y in range(SIZE):
-		for z in range(SIZE):
-			for x in range(SIZE):
+	for y in range(SIZE_Y):
+		for z in range(SIZE_Z):
+			for x in range(SIZE_X):
 				var cell := Vector3i(x, y, z)
 				if first == NONE and _sample(data, cell) > 0:
 					first = cell
@@ -91,27 +94,27 @@ func _test_generation() -> void:
 		world.generate_island(seed_value)
 		var data: PackedByteArray = world.voxels.duplicate()
 		var anchors: Array[Vector3i] = world.island_anchors.duplicate()
-		_check(data.size() == 4096, "seed %d: exactly one 16 cubed chunk" % seed_value)
-		if data.size() != 4096:
+		_check(data.size() == Integrity.VOLUME, "seed %d: complete 64 x 48 x 64 voxel data" % seed_value)
+		if data.size() != Integrity.VOLUME:
 			continue
 		_check(world.last_island_seed == seed_value, "seed %d: actual seed recorded" % seed_value)
-		_check(_count(data) > 100 and _count(data) < 2744,
+		_check(_count(data) > Integrity.VOLUME / 40 and _count(data) < (SIZE_X - 2) * (SIZE_Y - 2) * (SIZE_Z - 2),
 			"seed %d: nontrivial floating body with exterior air" % seed_value)
 		_check(_count(data, 1) > 0 and _count(data, 2) > 0 and _count(data, 3) > 0,
 			"seed %d: soil, stone and ore all present" % seed_value)
 		var margins_air := true
 		var valid_materials := true
-		var ore_inside := true
-		var lowest := SIZE
+		var embedded_ore := 0
+		var lowest := SIZE_Y
 		var highest := -1
 		var slices := PackedInt32Array()
-		slices.resize(SIZE)
-		for y in range(SIZE):
-			for z in range(SIZE):
-				for x in range(SIZE):
+		slices.resize(SIZE_Y)
+		for y in range(SIZE_Y):
+			for z in range(SIZE_Z):
+				for x in range(SIZE_X):
 					var cell := Vector3i(x, y, z)
 					var value := _sample(data, cell)
-					if x == 0 or x == 15 or y == 0 or y == 15 or z == 0 or z == 15:
+					if x == 0 or x == SIZE_X - 1 or y == 0 or y == SIZE_Y - 1 or z == 0 or z == SIZE_Z - 1:
 						margins_air = margins_air and value == 0
 					valid_materials = valid_materials and value >= 0 and value <= 3
 					if value > 0:
@@ -119,23 +122,28 @@ func _test_generation() -> void:
 						highest = maxi(highest, y)
 						slices[y] += 1
 					if value == 3:
+						var surrounded := true
 						for direction: Vector3i in Integrity.NEIGHBORS:
-							ore_inside = ore_inside and _sample(data, cell + direction) > 0
+							surrounded = surrounded and _sample(data, cell + direction) > 0
+						embedded_ore += int(surrounded)
 		_check(margins_air, "seed %d: all six outer margins stay air" % seed_value)
 		_check(valid_materials, "seed %d: generator writes only natural material IDs 0..3" % seed_value)
-		_check(ore_inside, "seed %d: ore begins embedded inside the island" % seed_value)
+		_check(embedded_ore > 0, "seed %d: deep veins remain embedded inside the island" % seed_value)
 		_check(_connected_count(data) == _count(data), "seed %d: island is one face-connected component" % seed_value)
-		var soil_roofs := true
-		for z in range(1, SIZE - 1):
-			for x in range(1, SIZE - 1):
+		var natural_roofs := true
+		var surface_ore := 0
+		for z in range(1, SIZE_Z - 1):
+			for x in range(1, SIZE_X - 1):
 				var top := _top(data, x, z)
 				if top != NONE:
-					soil_roofs = soil_roofs and _sample(data, top) == 1
-		_check(soil_roofs, "seed %d: every natural surface column has soil on top" % seed_value)
+					natural_roofs = natural_roofs and _sample(data, top) in [1, 3]
+					surface_ore += int(_sample(data, top) == 3)
+		_check(natural_roofs, "seed %d: surface columns end in soil or visible ore" % seed_value)
+		_check(surface_ore > 0, "seed %d: surface outcroppings supplement the deep ore veins" % seed_value)
 		var upper_width := 0
 		for y in range(floori(float(lowest + highest) / 2.0), highest + 1):
 			upper_width = maxi(upper_width, slices[y])
-		_check(highest - lowest >= 4 and slices[lowest] < upper_width,
+		_check(highest - lowest >= SIZE_Y / 4 and slices[lowest] < upper_width,
 			"seed %d: volumetric island tapers toward the lower tip" % seed_value)
 		var anchors_valid := not anchors.is_empty() and anchors.size() < 16
 		for anchor in anchors:
@@ -150,6 +158,48 @@ func _test_generation() -> void:
 	world.free()
 
 
+func _test_surface_ore_controls() -> void:
+	# Synthetic columns force the top-boundary case that normal island noise
+	# seldom reaches. No scene, collision or random natural relief is required.
+	var world: Node = World.new()
+	world.voxels.resize(Integrity.VOLUME)
+	world.voxels.fill(0)
+	world.last_island_seed = 12345
+	var soil := Vector3i(10, 5, 10)
+	var highest_soil := Vector3i(20, SIZE_Y - 2, 20)
+	var stone := Vector3i(30, 5, 30)
+	world.voxels[Integrity.index_of(soil)] = 1
+	world.voxels[Integrity.index_of(highest_soil)] = 1
+	world.voxels[Integrity.index_of(stone)] = 2
+	var before: PackedByteArray = world.voxels.duplicate()
+	world.surface_ore_probability = 0.0
+	world._generate_surface_ore()
+	_check(world.voxels == before, "zero surface probability preserves all original terrain")
+	world.surface_ore_probability = 1.0
+	world._generate_surface_ore()
+	_check(world.get_voxel_material(soil) == 3 and world.get_voxel_material(soil + Vector3i.UP) == 3,
+		"successful soil roll creates a supported two-voxel ore outcropping")
+	_check(world.get_voxel_material(highest_soil) == 3
+		and world.get_voxel_material(highest_soil + Vector3i.UP) == 0,
+		"ore at y=SIZE_Y-2 never fills the absolute-air upper margin")
+	_check(world.get_voxel_material(stone) == 2 and world.get_voxel_material(stone + Vector3i.UP) == 0,
+		"surface pass only replaces soil and does not decorate bare stone")
+	before = world.voxels.duplicate()
+	world._generate_surface_ore()
+	_check(world.voxels == before, "rerunning the surface pass cannot grow existing ore columns")
+	# A level ore tile would pass an equal-height check: base selection must
+	# reject its material too, including ore under a neighboring worker spawn.
+	world.voxels.fill(0)
+	var center := Vector3i(SIZE_X / 2, 5, SIZE_Z / 2)
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			world.voxels[Integrity.index_of(center + Vector3i(dx, 0, dz))] = 1
+	_check(world._find_base_site() == center, "base scanner accepts a clear flat soil patch")
+	world.voxels[Integrity.index_of(center + Vector3i.RIGHT)] = 3
+	_check(world._find_base_site() == NONE, "base scanner rejects level ore anywhere within its 3x3 patch")
+	world.free()
+
+
 func _fixture(seed_value: int = 12345, tree_chance: float = 0.05) -> Node:
 	var packed: PackedScene = load("res://scenes/main.tscn")
 	var scene := packed.instantiate()
@@ -158,9 +208,13 @@ func _fixture(seed_value: int = 12345, tree_chance: float = 0.05) -> Node:
 	world.island_seed = seed_value
 	world.tree_probability = tree_chance
 	world.enable_controls = false
+	# Ten zestaw ręcznie krokuje integrację generatora bez pętli renderowania.
+	# Asynchroniczne bariery i rzeczywiste ticki bada async_chunks_test.gd.
+	world.threaded_chunk_updates = false
 	root.add_child(scene)
 	world.set_physics_process(false)
-	world.get_node("WorkerAI").set_physics_process(false)
+	for worker in world.get_workers():
+		worker.set_physics_process(false)
 	world.get_node("EnemySpawner").set_physics_process(false)
 	scene.get_node("CameraBase").controls_enabled = false
 	return scene
@@ -176,19 +230,29 @@ func _test_scene_integration() -> void:
 	await physics_frame
 	await physics_frame
 	var base: Vector3i = world.base_cell
-	_check(base.y > 0 and base.y < 14, "base lives above the air boundary and below the sky")
+	_check(base.y > 0 and base.y < SIZE_Y - 2, "base lives above the air boundary and below the sky with headroom")
 	var base_flat := true
 	var base_clear := true
 	for dz in range(-1, 2):
 		for dx in range(-1, 2):
 			var cell := base + Vector3i(dx, 0, dz)
-			base_flat = base_flat and world.get_voxel_material(cell) > 0 \
+			base_flat = base_flat and world.get_voxel_material(cell) == 1 \
 				and world.get_voxel_material(cell + Vector3i.UP) == 0 \
 				and world.get_voxel_material(cell + Vector3i.UP * 2) == 0
 			base_clear = base_clear and world.tree_at(cell) == null
-	_check(base_flat, "base scans a flat 3x3 patch with full actor headroom")
+	_check(base_flat, "base scans a flat ore-free soil 3x3 patch with full actor headroom")
 	_check(base_clear, "crystal and starting workers have a tree-free base patch")
+	var trees_on_soil := true
+	for tree in world.get_node("Environment").get_children():
+		if tree is TreeEntity and tree.is_available():
+			trees_on_soil = trees_on_soil and world.get_voxel_material(tree.cell) == 1 \
+				and _top(world.voxels, tree.cell.x, tree.cell.z) == tree.cell
+	_check(trees_on_soil, "automatic trees stand only on soil and never on ore outcroppings")
 	_check(crystal.cell == base and crystal.is_alive(), "HomeCrystal uses the computed surface support")
+	_check(world.get_workers().size() == 4 and crystal.civilian_count() == 4,
+		"real floating-island start provides four civilians")
+	_check(world.get_node("Debris").get_child_count() == 0,
+		"starting resources remain in natural terrain and trees instead of debug loot")
 	_check(worker.is_alive() and nav.is_walkable(worker.current_cell)
 		and worker.current_cell != base, "worker starts on a reachable independent surface cell")
 	_check(not nav.find_path(worker.current_cell, base).is_empty(), "worker can walk from its spawn to the crystal")
@@ -215,7 +279,7 @@ func _test_detached_branch(world: Node, integrity: Node) -> void:
 	var bridge := anchor + Vector3i.UP
 	var tip := anchor + Vector3i.UP * 2
 	var data := PackedByteArray()
-	data.resize(4096)
+	data.resize(Integrity.VOLUME)
 	data[Integrity.index_of(anchor)] = 2
 	data[Integrity.index_of(bridge)] = 2
 	data[Integrity.index_of(tip)] = 2
@@ -230,9 +294,9 @@ func _test_detached_branch(world: Node, integrity: Node) -> void:
 
 func _test_core_mining(world: Node, integrity: Node) -> void:
 	var candidate := NONE
-	for y in range(2, 13):
-		for z in range(2, 14):
-			for x in range(2, 14):
+	for y in range(2, SIZE_Y - 2):
+		for z in range(2, SIZE_Z - 2):
+			for x in range(2, SIZE_X - 2):
 				var cell := Vector3i(x, y, z)
 				if candidate != NONE or world.island_anchors.has(cell) or world.get_voxel_material(cell) != 2:
 					continue
@@ -293,8 +357,9 @@ func _test_fallback_and_void() -> void:
 func _test_tree_entity(world: Node) -> void:
 	_check(world.has_node("Environment"), "surface trees have a separate Environment container")
 	var candidate := NONE
-	for z in range(12, 2, -1):
-		for x in range(12, 2, -1):
+	# Find a nearby free surface; the old 3..12 patch is now in the void.
+	for z in range(world.base_cell.z + 5, world.base_cell.z - 6, -1):
+		for x in range(world.base_cell.x + 5, world.base_cell.x - 6, -1):
 			var cell := _top(world.voxels, x, z)
 			if candidate == NONE and cell != NONE and world.tree_at(cell) == null \
 					and world.get_voxel_material(cell) == 1 \

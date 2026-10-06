@@ -14,6 +14,7 @@ const BUILD := 2
 const CRAFT := 3
 const SUMMON := 4
 const Catalog = preload("res://scripts/block_catalog.gd")
+const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const GOLD := Color("efc96f")
 const TEXT := Color("e1e8ed")
 const MUTED := Color("9aafbc")
@@ -54,6 +55,9 @@ func _ready() -> void:
 	_create_quarry_panel()
 	set_mode(MINE)
 	set_status("LPM: wykop blok lub zetnij drzewo")
+	var save_manager := get_node_or_null("/root/SaveManager")
+	if save_manager != null:
+		save_manager.status_changed.connect(set_status)
 
 
 func _box(fill: Color, border: Color, padding: int = 16) -> StyleBoxFlat:
@@ -194,7 +198,7 @@ func _create_quarry_panel() -> void:
 		var slider := HSlider.new()
 		slider.name = "Slider"
 		slider.min_value = 1
-		slider.max_value = 16
+		slider.max_value = Integrity.DIMENSIONS[axis]
 		slider.step = 1
 		slider.value = 3
 		slider.focus_mode = Control.FOCUS_NONE
@@ -262,7 +266,7 @@ func set_quarry_bounds(maximum: Vector3i) -> void:
 	for axis in range(3):
 		var slider := _sliders[axis]
 		slider.set_block_signals(true)
-		slider.max_value = clampi(maximum[axis], 1, 16)
+		slider.max_value = clampi(maximum[axis], 1, Integrity.DIMENSIONS[axis])
 		slider.value = clampi(_quarry_size[axis], 1, int(slider.max_value))
 		_quarry_size[axis] = int(slider.value)
 		_values[axis].text = str(_quarry_size[axis])

@@ -145,14 +145,14 @@ func _test_haul_reservation_conflict() -> void:
 	_check(manager.get_next_task(TARGET, 202).is_empty(),
 		"BUILD cannot take a loose body already reserved by a hauler")
 	manager.release_task(haul_id, 101)
-	var next_haul: Dictionary = manager.get_next_task(TARGET, 202)
-	var id: int = next_haul.get("id", -1)
-	_check(next_haul.get("type", -1) == Tasks.TaskType.HAUL and not manager.is_build_resource_loose(id),
-		"with an existing stockpile BUILD waits while the matching loose plank is hauled")
-	_check(manager.get_resource(next_haul) == body and manager.add_haul_task(body) == haul_id,
-		"the original physical plank stays associated with its single HAUL task")
+	var direct_build: Dictionary = manager.get_next_task(TARGET, 202)
+	var id: int = direct_build.get("id", -1)
+	_check(direct_build.get("type", -1) == Tasks.TaskType.BUILD and manager.is_build_resource_loose(id),
+		"after HAUL releases its claim the nearby BUILD can use the matching ground plank directly")
+	_check(manager.get_build_resource(id) == body and manager.add_haul_task(body) == -1,
+		"the direct BUILD owns the original physical plank and prevents a conflicting HAUL")
 	_check(manager.get_next_task(Vector3i(5, 0, 5), 303).is_empty(),
-		"another worker cannot claim the plank reserved by the active hauler")
+		"another worker cannot claim the plank reserved by the direct builder")
 	manager.release_task(id, 202)
 	_check(manager.add_haul_task(body) > 0 and body.is_available(),
 		"released material becomes haulable again without spawning another body")

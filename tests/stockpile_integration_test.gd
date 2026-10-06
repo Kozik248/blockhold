@@ -59,7 +59,7 @@ func _build_depot(world: Node, cell: Vector3i) -> bool:
 func _stock(world: Node, cell: Vector3i, material: int = 2) -> Node:
 	var body: Node = world.deposit_resource(material, cell)
 	if body != null:
-		# Mask tests isolate state changes; Jolt gets its own unfrozen test below.
+		# Mask tests isolate state changes; Jolt verifies frozen storage below.
 		body.sleeping = true
 		body.freeze = true
 	return body
@@ -90,8 +90,8 @@ func _test_last_resource_opens_cell() -> void:
 	_check(not nav.is_walkable(DEPOT) and not nav.astar.has_point(Integrity.index_of(DEPOT)), "deposit removes its A* point synchronously")
 	_check(nav.occupancy_revision > initial_revision and changes.size() == 1 and DEPOT in changes[0], "first body emits a cell change and increments occupancy revision")
 	var full_revision: int = nav.occupancy_revision
-	var second := _stock(world, DEPOT, 3)
-	_check(second != null and inventory.total_count() == 2, "two resources fit into the same stockpile")
+	var second := _stock(world, DEPOT, 2)
+	_check(second != null and inventory.total_count() == 2, "two resources of the same type fit into one ordered stack")
 	_check(nav.occupancy_revision == full_revision and changes.size() == 1, "additional stock does not issue redundant graph changes")
 	var start := Vector3i(3, 0, 2)
 	var access: Vector3i = inventory.get_access_cell(DEPOT, start, first)
@@ -210,7 +210,7 @@ func _test_jolt_flat_plate() -> void:
 			break
 	world.get_warehouse().refresh_now()
 	var local: Vector3 = world.to_local(body.global_position)
-	_check(body.sleeping, "Jolt settles deposited resource into a sleeping body")
+	_check(body.sleeping and body.freeze, "deposited resource remains frozen and sleeping under Jolt")
 	_check(absf(local.y - (cell.y + 0.15 + 0.2)) < 0.05, "resource rests on plate top at y+0.15 with its 0.2m half-height")
 	_check(local.x >= cell.x and local.x < cell.x + 1.0 and local.z >= cell.z and local.z < cell.z + 1.0, "real physics keeps first resource inside the stockpile footprint")
 	_check(body.stored and world.get_warehouse().total_count() == 1 and not world.get_node("VoxelPathfinder").is_walkable(cell), "settled stock remains counted and blocks exactly its flat plate")
