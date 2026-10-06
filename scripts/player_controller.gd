@@ -17,7 +17,10 @@ var block_rotation := 0 # Ćwierćobroty wokół Y, 0..3.
 var _world: VoxelWorldManager
 var _hud: MainHUD
 var _marker: QuarryMarker
-var _preview: MeshInstance3D
+var _preview: Node3D
+var _preview_meshes: Array[MeshInstance3D] = []
+var _preview_block_id := -1
+var _preview_valid := true
 var _valid_material: StandardMaterial3D
 var _invalid_material: StandardMaterial3D
 var _clicks: Array[Dictionary] = []
@@ -39,12 +42,8 @@ func _ready() -> void:
 	_hud.quarry_cancelled.connect(_cancel_quarry)
 	_world.world_reset.connect(_on_world_reset)
 	get_window().focus_exited.connect(_clear_pending_input)
-	_valid_material = _ghost_material(Color(0.25, 0.95, 0.65, 0.48))
+	_valid_material = _ghost_material(Color(0.22, 0.65, 1.0, 0.48))
 	_invalid_material = _ghost_material(Color(1.0, 0.25, 0.22, 0.48))
-	_preview = MeshInstance3D.new()
-	_preview.name = "BuildPreview"
-	_preview.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_world.add_child(_preview)
 	_refresh_preview_mesh()
 	set_mode(Mode.MINE)
 
@@ -63,7 +62,7 @@ func set_mode(next_mode: int) -> void:
 	_cancel_quarry()
 	mode = next_mode as Mode
 	_hud.set_mode(mode)
-	_preview.hide()
+	_hide_preview()
 	if mode == Mode.MINE:
 		_hud.set_status("LPM: wykop blok lub zetnij drzewo")
 	elif mode == Mode.QUARRY:
@@ -77,6 +76,8 @@ func set_mode(next_mode: int) -> void:
 
 
 func select_block(block_id: int) -> void:
+	if not Catalog.is_buildable(block_id):
+		return
 	selected_block = block_id
 	block_rotation = 0
 	_refresh_preview_mesh()
@@ -86,8 +87,57 @@ func select_block(block_id: int) -> void:
 
 
 func _refresh_preview_mesh() -> void:
-	_preview.mesh = Catalog.create_mesh(selected_block)
-	_preview.material_override = _valid_material
+	# Instantiate only on selection changes, never in the cursor/physics loop.
+	if is_instance_valid(_preview) and _preview_block_id == selected_block:
+		return
+	if is_instance_valid(_preview):
+		_preview.get_parent().remove_child(_preview)
+		_preview.queue_free()
+	_preview_meshes.clear()
+	_preview_block_id = selected_block
+	_preview = Catalog.instantiate_preview(selected_block)
+	if _preview == null:
+		return
+	_preview.name = "BuildPreview"
+	_preview.hide()
+	_collect_preview_meshes(_preview)
+	_preview_valid = false # Ensure a new scene receives its initial override.
+	_set_preview_valid(true)
+	_world.add_child(_preview)
+
+
+func _collect_preview_meshes(node: Node) -> void:
+	if node is MeshInstance3D:
+		var visual := node as MeshInstance3D
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		visual.material_overlay = null
+		_preview_meshes.append(visual)
+	for child: Node in node.get_children():
+		_collect_preview_meshes(child)
+
+
+func _set_preview_valid(valid: bool) -> void:
+	if _preview_valid == valid:
+		return
+	_preview_valid = valid
+	var hologram := _valid_material if valid else _invalid_material
+	for visual: MeshInstance3D in _preview_meshes:
+		# Overrides all mesh surfaces without editing shared meshes/materials.
+		visual.material_override = hologram
+
+
+func _hide_preview() -> void:
+	if is_instance_valid(_preview):
+		_preview.hide()
+
+
+## Shared by cursor updates and editor/tests that provide an already picked cell.
+func _show_build_preview(cell: Vector3i) -> void:
+	if not is_instance_valid(_preview):
+		return
+	_preview.transform = Catalog.placement_transform(selected_block, block_rotation, cell)
+	_set_preview_valid(_world.can_place_blueprint(cell, selected_block, block_rotation))
+	_preview.show()
 
 
 func _update_build_status() -> void:
@@ -143,7 +193,7 @@ func _rotate_block(direction: int) -> void:
 func _physics_process(_delta: float) -> void:
 	if not _world.enable_controls or not _world.can_issue_orders():
 		_clear_pending_input()
-		_preview.hide()
+		_hide_preview()
 		return
 	if _quarry_commit:
 		_quarry_commit = false
@@ -255,7 +305,7 @@ func _cancel_quarry() -> void:
 
 
 func _update_build_preview() -> void:
-	_preview.hide()
+	_hide_preview()
 	if mode != Mode.BUILD or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		return
 	var screen := get_viewport().get_mouse_position()
@@ -264,9 +314,7 @@ func _update_build_preview() -> void:
 	var cell := _world.pick_build_cell(screen)
 	if cell == VoxelWorldManager.NO_BUILD_HIT:
 		return
-	_preview.transform = Catalog.placement_transform(selected_block, block_rotation, cell)
-	_preview.material_override = _valid_material if _world.can_place_blueprint(cell, selected_block, block_rotation) else _invalid_material
-	_preview.show()
+	_show_build_preview(cell)
 
 
 func _on_world_reset() -> void:
@@ -281,4 +329,4 @@ func _clear_pending_input() -> void:
 
 func suspend_player_input() -> void:
 	_clear_pending_input()
-	_preview.hide()
+	_hide_preview()

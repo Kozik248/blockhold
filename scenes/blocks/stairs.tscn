@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/block_definition.gd" id="1_definition"]
+
+[sub_resource type="BoxShape3D" id="Footprint"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="Collision_0"]
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="Collision_1"]
+size = Vector3(1, 0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Material_0"]
+albedo_color = Color(0.6862745098039216, 0.7843137254901961, 0.8, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_0"]
+material = SubResource("Material_0")
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_1"]
+albedo_color = Color(0.6862745098039216, 0.7843137254901961, 0.8, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Material_1")
+size = Vector3(1, 0.5, 0.5)
+
+[node name="Stairs" type="Node3D"]
+script = ExtResource("1_definition")
+block_name = "Schody"
+block_id = 11
+is_functional_entity = false
+build_cost = {3: 1}
+greedy_cube = false
+nav_obstacle = false
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Footprint")
+disabled = true
+metadata/footprint = true
+
+[node name="PhysicalCollision0" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.25, 0.5)
+shape = SubResource("Collision_0")
+
+[node name="PhysicalCollision1" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.75, 0.25)
+shape = SubResource("Collision_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.25, 0.5)
+mesh = SubResource("Mesh_0")
+
+[node name="Detail1" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.75, 0.25)
+mesh = SubResource("Mesh_1")

@@ -1,0 +1,156 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/block_definition.gd" id="1_definition"]
+
+[sub_resource type="BoxShape3D" id="Footprint"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="Collision_0"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_0"]
+albedo_color = Color(0.5490196078431373, 0.6705882352941176, 0.7098039215686275, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_0"]
+material = SubResource("Material_0")
+size = Vector3(1, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_1"]
+albedo_color = Color(0.39215686274509803, 0.34901960784313724, 0.3254901960784314, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Material_1")
+size = Vector3(0.42, 0.53, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="Material_2"]
+albedo_color = Color(0.9176470588235294, 0.47058823529411764, 0.21176470588235294, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Material_2")
+size = Vector3(0.37, 0.025, 0.69)
+
+[sub_resource type="StandardMaterial3D" id="Material_3"]
+albedo_color = Color(0.6862745098039216, 0.7843137254901961, 0.8, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Material_3")
+size = Vector3(0.08, 0.14, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Material_4"]
+albedo_color = Color(0.6862745098039216, 0.7843137254901961, 0.8, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Material_4")
+size = Vector3(0.08, 0.14, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Material_5"]
+albedo_color = Color(0.39215686274509803, 0.34901960784313724, 0.3254901960784314, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Material_5")
+size = Vector3(0.42, 0.16, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="Material_6"]
+albedo_color = Color(0.44313725490196076, 0.29411764705882354, 0.19607843137254902, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Material_6")
+size = Vector3(0.37, 0.42, 0.56)
+
+[sub_resource type="StandardMaterial3D" id="Material_7"]
+albedo_color = Color(0.8, 0.8549019607843137, 0.8666666666666667, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("Material_7")
+size = Vector3(0.39, 0.1, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="Material_8"]
+albedo_color = Color(0.4666666666666667, 0.5333333333333333, 0.5647058823529412, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_8"]
+material = SubResource("Material_8")
+size = Vector3(0.22, 0.13, 0.37)
+
+[sub_resource type="StandardMaterial3D" id="Material_9"]
+albedo_color = Color(0.8, 0.8549019607843137, 0.8666666666666667, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_9"]
+material = SubResource("Material_9")
+size = Vector3(0.42, 0.12, 0.69)
+
+[node name="Forge" type="Node3D"]
+script = ExtResource("1_definition")
+block_name = "Kuźnia"
+block_id = 14
+is_functional_entity = true
+build_cost = {0: 2}
+greedy_cube = false
+nav_obstacle = true
+craft_inputs = {1: 1, 3: 1}
+craft_output = 4
+craft_output_count = 1
+craft_seconds = 2.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Footprint")
+disabled = true
+metadata/footprint = true
+
+[node name="PhysicalCollision0" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Collision_0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.075, 0.5)
+mesh = SubResource("Mesh_0")
+
+[node name="Detail1" type="MeshInstance3D" parent="."]
+position = Vector3(0.25, 0.41500000000000004, 0.42)
+mesh = SubResource("Mesh_1")
+
+[node name="Detail2" type="MeshInstance3D" parent="."]
+position = Vector3(0.245, 0.6925, 0.39499999999999996)
+mesh = SubResource("Mesh_2")
+
+[node name="Detail3" type="MeshInstance3D" parent="."]
+position = Vector3(0.06, 0.77, 0.42000000000000004)
+mesh = SubResource("Mesh_3")
+
+[node name="Detail4" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 0.77, 0.42000000000000004)
+mesh = SubResource("Mesh_4")
+
+[node name="Detail5" type="MeshInstance3D" parent="."]
+position = Vector3(0.25, 0.9199999999999999, 0.11000000000000001)
+mesh = SubResource("Mesh_5")
+
+[node name="Detail6" type="MeshInstance3D" parent="."]
+position = Vector3(0.7350000000000001, 0.36, 0.47000000000000003)
+mesh = SubResource("Mesh_6")
+
+[node name="Detail7" type="MeshInstance3D" parent="."]
+position = Vector3(0.7350000000000001, 0.62, 0.47)
+mesh = SubResource("Mesh_7")
+
+[node name="Detail8" type="MeshInstance3D" parent="."]
+position = Vector3(0.74, 0.7350000000000001, 0.455)
+mesh = SubResource("Mesh_8")
+
+[node name="Detail9" type="MeshInstance3D" parent="."]
+position = Vector3(0.74, 0.8600000000000001, 0.475)
+mesh = SubResource("Mesh_9")

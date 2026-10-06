@@ -107,6 +107,11 @@ static func _placements(records: Variant, buffer: PackedByteArray, blueprints: b
 		if not record is Dictionary or not _cell(record.get("anchor")) \
 				or not record.get("id") is int or not Catalog.is_buildable(record.id) or not _rotation(record.get("rotation")):
 			return false
+		# New saves pin the authored footprint to its ID. Legacy records without
+		# this optional field keep loading, provided their voxel coverage is valid.
+		if record.has("footprint_dimensions") and (not record.footprint_dimensions is Vector3i \
+				or record.footprint_dimensions != Catalog.dimensions(record.id)):
+			return false
 		if not blueprints and (not _integer(record.get("material"), 1, Catalog.SWORD) \
 				or not _materials(record.get("materials"))):
 			return false
@@ -150,7 +155,9 @@ static func _workstations(records: Array, voxels: PackedByteArray) -> bool:
 	var seen: Dictionary = {}
 	for record: Variant in records:
 		if not record is Dictionary or not _cell(record.get("cell")) \
-				or record.get("id", -1) not in [Catalog.CHOPPING_BLOCK, Catalog.FORGE] or seen.has(record.cell) \
+				or not record.get("id") is int or not Catalog.is_functional(record.id) \
+				or Catalog.craft_inputs(record.id).is_empty() or Catalog.craft_output_material(record.id) == 0 \
+				or Catalog.craft_output_count(record.id) <= 0 or seen.has(record.cell) \
 				or voxels[Integrity.index_of(record.cell)] != record.id:
 			return false
 		seen[record.cell] = true

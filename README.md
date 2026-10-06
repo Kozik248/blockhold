@@ -2,6 +2,8 @@
 
 Gotowy projekt dla Godot 4.4+ z wbudowanym Jolt. Zweryfikowano w lokalnym Godot 4.7.2. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
 
+**Bloki są teraz edytowalnymi scenami `.tscn`**: katalog pobiera ich nazwy, koszty, obrysy, modele i receptury z `BlockDefinition`, a nowe sceny dodane do `BlockRegistry → Block Scenes` automatycznie pojawiają się w menu. Podgląd używa sceny źródłowej, konstrukcje zachowują greedy meshing lub grupowane powierzchnie chunków, a budynki funkcyjne własne węzły i kolizje. Instrukcja edycji Kuźni i dodania pierwszego prefabu: [PREFAB_BLOCKS.md](PREFAB_BLOCKS.md). [Podgląd](output/prefab-preview.png).
+
 Nowy etap optymalizacji dodaje **pulę 300 ciał gruzu**, najwyżej **8 aktywacji na krok fizyki**, lekkie modele zapasu z jednym koliderem na stos oraz **aktualizacje nawigacji w porcjach**. Chunki wyspy wymieniają kształty bezpośrednio przez `PhysicsServer3D`, pomijając węzły kolizji i ponowne wgrywanie identycznej geometrii. Osobny greedy pass łączy kolizje różnych materiałów. Pula zachowuje oczekujące dropy także w zapisie. **RID nie usuwa kosztu budowania BVH Jolta**. Kod, konkretne pomiary i instrukcja: [EXTREME_OPTIMIZATION.md](EXTREME_OPTIMIZATION.md).
 
 Walidacja etapu puli/RID/nawigacji: **2100 sprawdzeń PASS w 26 zestawach**, dodatkowo **54 renderowane PASS**. Izolowane pomiary: alokacja 120 ciał **10,07 ms → zgłoszenie dropów + pierwsze 8 aktywacji 1,10 ms**; 2048 edycji grafu **52,95 ms → porcje do 2,34 ms** w zmierzonym przebiegu. Wgrywanie geometrii również ma limit jednego wyniku na krok fizyki, niezależnie od V-Sync. Duże fale mają opóźnienie aktywacji/ukończenia grafu, opisane w instrukcji.

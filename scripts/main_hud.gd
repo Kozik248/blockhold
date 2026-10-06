@@ -143,23 +143,35 @@ func _create_build_panel() -> void:
 	_build_panel = _panel("BuildPanel", -500, -461, 500, -160)
 	var column := _column(_build_panel)
 	_label(column, "BUDOWANIE", 18, GOLD)
-	_label(column, "Konstrukcje", 14, MUTED)
-	var structures := HBoxContainer.new()
+	# Custom prefabs extend the menu automatically. A scrollable grid keeps it
+	# inside the viewport even when the designer adds more block scenes.
+	var scroll := ScrollContainer.new()
+	scroll.name = "BlockList"
+	scroll.custom_minimum_size.y = 195
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(scroll)
+	var list := _column(scroll, "Categories")
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_label(list, "Konstrukcje", 14, MUTED)
+	var structures := GridContainer.new()
 	structures.name = "Structures"
-	structures.add_theme_constant_override("separation", 10)
-	column.add_child(structures)
-	_add_block(structures, "SmallBlock", "Mały klocek", 2)
-	_add_block(structures, "Brick", "Duży klocek · cegła", 9)
-	_add_block(structures, "Stairs", "Schody", 11)
-	_label(column, "Funkcjonalne", 14, MUTED)
-	var functional := HBoxContainer.new()
+	structures.columns = 4
+	structures.add_theme_constant_override("h_separation", 10)
+	structures.add_theme_constant_override("v_separation", 10)
+	list.add_child(structures)
+	_label(list, "Funkcjonalne", 14, MUTED)
+	var functional := GridContainer.new()
 	functional.name = "Functional"
-	functional.add_theme_constant_override("separation", 10)
-	column.add_child(functional)
-	_add_block(functional, "Stockpile", "Magazyn · Stockpile", 10)
-	_add_block(functional, "WeaponRack", "Stojak na broń", 12)
-	_add_block(functional, "ChoppingBlock", "Pień Cieśli", Catalog.CHOPPING_BLOCK)
-	_add_block(functional, "Forge", "Kuźnia", Catalog.FORGE)
+	functional.columns = 4
+	functional.add_theme_constant_override("h_separation", 10)
+	functional.add_theme_constant_override("v_separation", 10)
+	list.add_child(functional)
+	for block_id: int in Catalog.buildable_ids():
+		var data := Catalog.definition(block_id)
+		var parent: Node = functional if Catalog.is_functional(block_id) else structures
+		_add_block(parent, str(data.get("scene_name", "Block_%d" % block_id)),
+			Catalog.display_name(block_id), block_id)
 	_label(column, "LPM: postaw projekt     R / rolka: obrót 90°     PPM: zakończ     Esc: pauza", 13, MUTED)
 
 

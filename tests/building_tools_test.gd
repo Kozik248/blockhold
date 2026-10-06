@@ -29,8 +29,7 @@ func _fixture() -> Node:
 	world.enable_controls = false
 	world.set_physics_process(false)
 	world.get_node("WorkerAI").set_physics_process(false)
-	for resource in world.get_node("Debris").get_children():
-		resource.free()
+	world._clear_debris() # Return physical bodies to the prewarmed pool.
 	return scene
 
 
@@ -65,14 +64,21 @@ func _test_types_and_rotation() -> void:
 			world._physics_process(0.0)
 			for offset in Catalog.footprint(id, rotation):
 				_check(world.get_voxel_material(ANCHOR + offset) == 0, "whole object is removed")
-			var resources := world.get_node("Debris").get_children()
-			var salvage: Array[int] = []
-			for resource in resources:
-				salvage.append(resource.material_id)
+			var salvage := _salvage_materials(world)
 			_check(salvage == payment, "destruction returns exactly the paid material quantities")
-			for resource in resources:
-				resource.free()
+			world._clear_debris()
 	scene.free()
+
+
+func _salvage_materials(world: Node) -> Array[int]:
+	# Material conservation includes immutable drops waiting for the per-tick
+	# activation budget. A completed destruction must never lose its paid input.
+	var materials: Array[int] = []
+	for resource: Node in world.get_node("Debris").get_children():
+		materials.append(int(resource.material_id))
+	for request: Dictionary in world.get_debris_pool().serialize_pending():
+		materials.append(int(request.material_id))
+	return materials
 
 
 func _test_brick_atomicity() -> void:
@@ -143,8 +149,7 @@ func _test_shape_and_stockpile() -> void:
 	_check(world._trace_build_cell(solid_ray, Vector3.RIGHT, 3.0) == ANCHOR + Vector3i.LEFT, "upper stair tread obstructs the build ray")
 	world.request_remove_voxel(ANCHOR)
 	world._physics_process(0.0)
-	for resource in world.get_node("Debris").get_children():
-		resource.free()
+	world._clear_debris()
 	world.place_blueprint(ANCHOR, Catalog.STOCKPILE)
 	world.commit_build(ANCHOR, Catalog.build_material(Catalog.STOCKPILE))
 	var body: Node = world.deposit_resource(2, ANCHOR)

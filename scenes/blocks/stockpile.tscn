@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/block_definition.gd" id="1_definition"]
+
+[sub_resource type="BoxShape3D" id="Footprint"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="Collision_0"]
+size = Vector3(1, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_0"]
+albedo_color = Color(0.25882352941176473, 0.4117647058823529, 0.3137254901960784, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_0"]
+material = SubResource("Material_0")
+size = Vector3(1, 0.15, 1)
+
+[node name="Stockpile" type="Node3D"]
+script = ExtResource("1_definition")
+block_name = "Magazyn"
+block_id = 10
+is_functional_entity = true
+build_cost = {3: 1}
+greedy_cube = false
+nav_obstacle = false
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Footprint")
+disabled = true
+metadata/footprint = true
+
+[node name="PhysicalCollision0" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.075, 0.5)
+shape = SubResource("Collision_0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.075, 0.5)
+mesh = SubResource("Mesh_0")

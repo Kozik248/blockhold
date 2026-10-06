@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+BlockRegistry="*res://scenes/block_catalog.tscn"
 SettingsManager="*res://scripts/settings_manager.gd"
 SaveManager="*res://scripts/save_manager.gd"
 

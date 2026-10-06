@@ -1,9 +1,8 @@
 class_name BlockCatalog
-extends RefCounted
-## Shared definitions for build previews, committed blocks and their collision.
-## Mesh coordinates are positive: [0, size]. A placement anchor is always the
-## minimum occupied voxel, even after rotation. Stairs rise toward local -Z.
-
+extends Node
+## Scene registry initialized once on the main thread. Runtime workers receive
+## immutable value snapshots; gameplay never scans prefab Nodes for metadata.
+const Definition = preload("res://scripts/block_definition.gd")
 const SMALL := 2
 const BRICK := 9
 const STOCKPILE := 10
@@ -12,22 +11,11 @@ const STAIRS := 11
 const WEAPON_RACK := 12
 const CHOPPING_BLOCK := 13
 const FORGE := 14
-const WOOD_LOG := 5 # Resource only: trees never occupy the voxel array.
-const WOOD_PLANK := 6 # Crafted resource only: one log produces two planks.
-const SWORD := 7 # Forged physical equipment, transported like other resources.
-const BUILDABLE_IDS: Array[int] = [SMALL, BRICK, STAIRS, STOCKPILE, WEAPON_RACK, CHOPPING_BLOCK, FORGE]
-# Costs refer to DebrisBlock.material_id, never the separate ResourceType enum.
-# Each quantity reserves that many distinct physical resources.
-const BUILD_COSTS := {
-	SMALL: {SMALL: 1},
-	BRICK: {SMALL: 1},
-	STOCKPILE: {WOOD_PLANK: 1},
-	STAIRS: {WOOD_PLANK: 1},
-	WEAPON_RACK: {WOOD_PLANK: 1},
-	CHOPPING_BLOCK: {SMALL: 1},
-	FORGE: {SMALL: 2},
-}
-
+const WOOD_LOG := 5
+const WOOD_PLANK := 6
+const SWORD := 7
+const RESOURCE_TO_MATERIAL := [2, 3, 5, 6, 7]
+const DEFAULT_CATALOG := "res://scenes/block_catalog.tscn"
 const STONE := Color("8cabb5")
 const STONE_LIGHT := Color("afc8cc")
 const GREEN := Color("426950")
@@ -39,39 +27,200 @@ const GOLD := Color("d4af61")
 const EARTH := Color("8c7950")
 const ORE := Color("bf8952")
 const PLANK := Color("dbb77e")
-
+@export var block_scenes: Array[PackedScene] = []
+static var BUILDABLE_IDS: Array[int] = []
+static var _definitions: Dictionary = {}
+static var _initialized := false
+static var registry_revision: int = 0
+static var last_errors := PackedStringArray()
 static var _terrain_materials: Dictionary = {}
 static var _resource_materials: Dictionary = {}
 static var _resource_meshes: Dictionary = {}
 static var _resource_shapes: Dictionary = {}
 
 
+func _ready() -> void:
+	rebuild_registry(block_scenes)
+
+
+static func _ensure() -> void:
+	if not _initialized:
+		if OS.get_thread_caller_id() != OS.get_main_thread_id():
+			push_error("BlockCatalog must be initialized on the main thread; workers use snapshot_mesher_definitions().")
+			return
+		reload_defaults()
+
+
+static func reload_defaults() -> bool:
+	var scene := load(DEFAULT_CATALOG) as PackedScene
+	if scene == null:
+		return false
+	var catalogue := scene.instantiate()
+	var scenes: Array[PackedScene] = catalogue.block_scenes.duplicate()
+	catalogue.free()
+	return rebuild_registry(scenes)
+
+
+static func rebuild_registry(scenes: Array[PackedScene]) -> bool:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id():
+		push_error("BlockCatalog scene extraction is restricted to the main thread.")
+		return false
+	var collected := {}
+	last_errors = PackedStringArray()
+	for scene: PackedScene in scenes:
+		var record := _read_scene(scene)
+		if record.is_empty():
+			continue
+		if collected.has(record.id):
+			last_errors.append("Duplicate block ID %d: %s" % [int(record.id), scene.resource_path])
+		else:
+			collected[record.id] = record
+	if not last_errors.is_empty() or collected.is_empty():
+		for message: String in last_errors:
+			push_error("BlockCatalog: " + message)
+		if collected.is_empty():
+			push_error("BlockCatalog: no valid definitions.")
+		return false
+	_definitions = collected
+	BUILDABLE_IDS.assign(_definitions.keys())
+	_initialized = true
+	registry_revision += 1
+	return true
+
+
+static func register_scene(scene: PackedScene) -> bool:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id():
+		push_error("BlockCatalog scene registration is restricted to the main thread.")
+		return false
+	_ensure()
+	last_errors = PackedStringArray()
+	var record := _read_scene(scene)
+	if record.is_empty() or _definitions.has(record.get("id", -1)):
+		if not record.is_empty():
+			last_errors.append("Duplicate block ID %d" % int(record.id))
+		return false
+	_definitions[record.id] = record
+	BUILDABLE_IDS.append(int(record.id))
+	registry_revision += 1
+	return true
+
+
+static func _read_scene(scene: PackedScene) -> Dictionary:
+	var result: Dictionary = Definition.read_scene(scene)
+	if result.has("error"):
+		last_errors.append("%s: %s" % [scene.resource_path if scene != null else "<null scene>", str(result.error)])
+		return {}
+	return result
+
+
+static func buildable_ids() -> Array[int]:
+	_ensure()
+	return BUILDABLE_IDS.duplicate()
+
+
 static func is_buildable(block_id: int) -> bool:
-	return block_id in BUILDABLE_IDS
+	_ensure()
+	return _definitions.has(block_id)
+
+
+static func definition(block_id: int) -> Dictionary:
+	_ensure()
+	return (_definitions.get(block_id, {}) as Dictionary).duplicate(true)
+
+
+static func get_scene(block_id: int) -> PackedScene:
+	_ensure()
+	return _definitions.get(block_id, {}).get("scene") as PackedScene
+
+
+static func is_functional(block_id: int) -> bool:
+	_ensure()
+	return bool(_definitions.get(block_id, {}).get("is_functional", false))
+
+
+static func navigation_obstacle(block_id: int) -> bool:
+	_ensure()
+	return bool(_definitions.get(block_id, {}).get("nav_obstacle", false))
+
+
+static func instantiate_preview(block_id: int) -> Node3D:
+	var scene := get_scene(block_id)
+	if scene == null:
+		return null
+	var wrapper := Node3D.new()
+	wrapper.name = "PrefabPreview"
+	wrapper.process_mode = Node.PROCESS_MODE_DISABLED
+	var instance := scene.instantiate() as Node3D
+	_sanitize_preview(instance)
+	instance.position += _definitions[block_id].anchor_offset
+	wrapper.add_child(instance)
+	wrapper.set_meta("block_id", block_id)
+	return wrapper
+
+
+static func _sanitize_preview(node: Node) -> void:
+	for child: Node in node.get_children():
+		_sanitize_preview(child)
+	for info: Dictionary in node.get_signal_list():
+		for connection: Dictionary in node.get_signal_connection_list(info.name):
+			node.disconnect(info.name, connection.callable)
+	for group: StringName in node.get_groups():
+		node.remove_from_group(group)
+	node.process_mode = Node.PROCESS_MODE_DISABLED
+	if node is CollisionObject3D:
+		node.collision_layer = 0
+		node.collision_mask = 0
+	if node is CollisionShape3D:
+		node.disabled = true
+	if node is Area3D:
+		node.monitoring = false
+		node.monitorable = false
+	if node is RigidBody3D:
+		node.freeze = true
+		node.sleeping = true
+	if node is Timer:
+		node.autostart = false
+		node.stop()
+	if node is AnimationPlayer:
+		node.autoplay = ""
+		node.stop()
+	if node is GPUParticles3D or node is CPUParticles3D:
+		node.emitting = false
+	if node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D:
+		node.autoplay = false
+		node.stop()
+	if node is Light3D:
+		node.visible = false
+	node.set_script(null)
+
+
+static func snapshot_mesher_definitions() -> Dictionary:
+	_ensure()
+	var snapshot := {}
+	for id: int in _definitions:
+		var data: Dictionary = _definitions[id]
+		snapshot[id] = {
+			"is_functional": data.is_functional, "greedy_cube": data.greedy_cube,
+			"dimensions": data.dimensions, "surfaces": data.surfaces.duplicate(true),
+			"collision_faces": data.collision_faces.duplicate(), "color": data.color,
+		}
+	return snapshot
+
+
+static func mesh_material(block_id: int, material_index: int) -> Material:
+	_ensure()
+	var materials: Array = _definitions.get(block_id, {}).get("materials", [])
+	return materials[material_index] if material_index >= 0 and material_index < materials.size() else null
 
 
 static func display_name(block_id: int) -> String:
-	match block_id:
-		SMALL:
-			return "Mały Klocek"
-		BRICK:
-			return "Duży Klocek (Cegła)"
-		STOCKPILE:
-			return "Magazyn"
-		STAIRS:
-			return "Schody"
-		WEAPON_RACK:
-			return "Stojak na Broń"
-		CHOPPING_BLOCK:
-			return "Pień Cieśli"
-		FORGE:
-			return "Kuźnia"
-	return "Nieznany blok"
+	_ensure()
+	return str(_definitions.get(block_id, {}).get("name", "Nieznany blok"))
 
 
 static func build_cost(block_id: int) -> Dictionary:
-	# Return a copy so menus and reservations cannot mutate global recipes.
-	return (BUILD_COSTS.get(block_id, {}) as Dictionary).duplicate()
+	_ensure()
+	return (_definitions.get(block_id, {}).get("cost", {}) as Dictionary).duplicate()
 
 
 static func build_material(block_id: int) -> int:
@@ -80,14 +229,12 @@ static func build_material(block_id: int) -> int:
 
 
 static func build_materials(block_id: int) -> Array[int]:
-	# Expand quantities into one entry per physical pickup. Two stones cannot
-	# be satisfied by reserving the same body twice.
-	var materials: Array[int] = []
+	var result: Array[int] = []
 	var cost := build_cost(block_id)
 	for material_id: int in cost:
 		for _index in range(int(cost[material_id])):
-			materials.append(material_id)
-	return materials
+			result.append(material_id)
+	return result
 
 
 static func cost_text(block_id: int) -> String:
@@ -109,35 +256,39 @@ static func resource_name(material_id: int) -> String:
 
 
 static func craft_inputs(block_id: int) -> Array[int]:
-	match block_id:
-		CHOPPING_BLOCK: return [WOOD_LOG]
-		FORGE: return [3, WOOD_PLANK]
-	return []
+	_ensure()
+	var inputs: Array[int] = []
+	inputs.assign(_definitions.get(block_id, {}).get("craft_inputs", []))
+	return inputs
 
 
 static func craft_output_material(block_id: int) -> int:
-	match block_id:
-		CHOPPING_BLOCK: return WOOD_PLANK
-		FORGE: return SWORD
-	return 0
+	_ensure()
+	return int(_definitions.get(block_id, {}).get("craft_output", 0))
 
 
 static func craft_output_count(block_id: int) -> int:
-	match block_id:
-		CHOPPING_BLOCK: return 2
-		FORGE: return 1
-	return 0
+	_ensure()
+	return int(_definitions.get(block_id, {}).get("craft_output_count", 0))
 
 
-static func craft_seconds(_block_id: int = CHOPPING_BLOCK) -> float:
-	return 2.0
+static func craft_seconds(block_id: int = CHOPPING_BLOCK) -> float:
+	_ensure()
+	return float(_definitions.get(block_id, {}).get("craft_seconds", 2.0))
 
 
 static func craft_text(block_id: int) -> String:
-	match block_id:
-		CHOPPING_BLOCK: return "1 kłoda → 2 deski"
-		FORGE: return "1 ruda + 1 deska → 1 miecz"
-	return "Brak receptury"
+	var counts := {}
+	for input: int in craft_inputs(block_id):
+		counts[input] = int(counts.get(input, 0)) + 1
+	if counts.is_empty():
+		return "Brak receptury"
+	var parts := PackedStringArray()
+	for material: int in counts:
+		parts.append("%d %s" % [int(counts[material]), resource_name(material)])
+	var output := craft_output_material(block_id)
+	var output_name := "deski" if output == WOOD_PLANK and craft_output_count(block_id) == 2 else resource_name(output)
+	return "%s → %d %s" % [" + ".join(parts), craft_output_count(block_id), output_name]
 
 
 static func resource_material(block_id: int) -> int:
@@ -281,7 +432,7 @@ static func footprint(block_id: int, rotation: int = 0) -> Array[Vector3i]:
 	var result: Array[Vector3i] = []
 	if not is_buildable(block_id):
 		return result
-	var dimensions := _dimensions(block_id)
+	var dimensions := dimensions(block_id)
 	var minimum := Vector3i.ZERO
 	for x in range(dimensions.x):
 		for y in range(dimensions.y):
@@ -296,7 +447,7 @@ static func footprint(block_id: int, rotation: int = 0) -> Array[Vector3i]:
 
 static func placement_transform(block_id: int, rotation: int, cell: Vector3i) -> Transform3D:
 	var orientation := _rotation_basis(rotation)
-	var dimensions := Vector3(_dimensions(block_id))
+	var dimensions := Vector3(dimensions(block_id))
 	var minimum := Vector3.ZERO
 	# Rotate the eight geometric corners, not the cell indices. A voxel rotated
 	# 90 degrees around its origin also needs its one-unit width translated.
@@ -308,51 +459,25 @@ static func placement_transform(block_id: int, rotation: int, cell: Vector3i) ->
 	return Transform3D(orientation, Vector3(cell) - minimum)
 
 
-static func geometry_boxes(block_id: int) -> Array[AABB]:
-	var result: Array[AABB] = []
-	if not is_buildable(block_id):
-		return result
-	if block_id == STAIRS:
-		# Two non-overlapping volumes: lower tread at +Z, upper tread at -Z.
-		result.append(AABB(Vector3.ZERO, Vector3(1.0, 0.5, 1.0)))
-		result.append(AABB(Vector3(0.0, 0.5, 0.0), Vector3(1.0, 0.5, 0.5)))
-	elif block_id == STOCKPILE:
-		# Storage owns one grid cell, but its empty physical platform is flat.
-		result.append(AABB(Vector3.ZERO, Vector3(1.0, STOCKPILE_HEIGHT, 1.0)))
-	else:
-		result.append(AABB(Vector3.ZERO, Vector3(_dimensions(block_id))))
-	return result
-
-
-static func create_mesh(block_id: int) -> ArrayMesh:
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	match block_id:
-		SMALL, BRICK:
-			_append_box(surface, AABB(Vector3.ZERO, Vector3(_dimensions(block_id))), STONE)
-		STAIRS:
-			for box: AABB in geometry_boxes(block_id):
-				_append_box(surface, box, STONE_LIGHT)
-		STOCKPILE:
-			_append_stockpile(surface)
-		WEAPON_RACK:
-			_append_weapon_rack(surface)
-		CHOPPING_BLOCK:
-			_append_chopping_block(surface)
-		FORGE:
-			_append_forge(surface)
-		_:
-			return ArrayMesh.new()
-	var material := StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo = true
-	material.vertex_color_is_srgb = true
-	material.roughness = 0.9
-	surface.set_material(material)
-	return surface.commit()
+static func dimensions(block_id: int) -> Vector3i:
+	_ensure()
+	return _definitions.get(block_id, {}).get("dimensions", Vector3i.ZERO)
 
 
 static func _dimensions(block_id: int) -> Vector3i:
-	return Vector3i(2, 1, 1) if block_id == BRICK else Vector3i.ONE
+	return dimensions(block_id)
+
+
+static func geometry_boxes(block_id: int) -> Array[AABB]:
+	_ensure()
+	var boxes: Array[AABB] = []
+	boxes.assign(_definitions.get(block_id, {}).get("geometry_boxes", []))
+	return boxes
+
+
+static func create_mesh(block_id: int) -> ArrayMesh:
+	_ensure()
+	return _definitions[block_id].mesh if _definitions.has(block_id) else ArrayMesh.new()
 
 
 static func _rotate_cell(cell: Vector3i, rotation: int) -> Vector3i:
@@ -385,43 +510,3 @@ static func _append_box(surface: SurfaceTool, box: AABB, color: Color) -> void:
 		surface.set_color(color)
 		surface.set_normal(normals[index])
 		surface.add_vertex(vertices[index] + center)
-
-
-static func _append_stockpile(surface: SurfaceTool) -> void:
-	# Only real stored resources appear above this platform. Decorative rocks
-	# would imply inventory and obstruct the walkable empty storage surface.
-	_append_box(surface, AABB(Vector3.ZERO, Vector3(1.0, STOCKPILE_HEIGHT, 1.0)), GREEN)
-
-
-static func _append_weapon_rack(surface: SurfaceTool) -> void:
-	# Keep the detail inside the occupied voxel, with a slightly recessed front.
-	_append_box(surface, AABB(Vector3.ZERO, Vector3(1.0, 1.0, 0.80)), WOOD)
-	_append_box(surface, AABB(Vector3(0.0, 0.12, 0.96), Vector3(1.0, 0.1, 0.02)), WOOD_LIGHT)
-	_append_box(surface, AABB(Vector3(0.0, 0.76, 0.96), Vector3(1.0, 0.1, 0.04)), WOOD_LIGHT)
-	# Equipment is shown only by WeaponRack when its real charge is present.
-
-
-static func _append_chopping_block(surface: SurfaceTool) -> void:
-	# A full-cell collision reserves the whole workstation. Decorative geometry
-	# stays inside that cell, so previews, selection and solid occupancy agree.
-	_append_box(surface, AABB(Vector3.ZERO, Vector3(1.0, 0.12, 1.0)), STONE)
-	_append_box(surface, AABB(Vector3(0.1, 0.12, 0.1), Vector3(0.8, 0.57, 0.8)), WOOD)
-	_append_box(surface, AABB(Vector3(0.08, 0.69, 0.08), Vector3(0.84, 0.06, 0.84)), PLANK)
-	# Embedded axe: short handle and silver head, capped at one block high.
-	_append_box(surface, AABB(Vector3(0.53, 0.75, 0.45), Vector3(0.07, 0.25, 0.07)), WOOD_LIGHT)
-	_append_box(surface, AABB(Vector3(0.38, 0.81, 0.44), Vector3(0.16, 0.14, 0.09)), METAL)
-
-
-static func _append_forge(surface: SurfaceTool) -> void:
-	# Full-cell collision represents the hot work area. Brick hearth, glowing
-	# coals and a small anvil remain entirely inside that reserved voxel.
-	_append_box(surface, AABB(Vector3.ZERO, Vector3(1.0, 0.15, 1.0)), STONE)
-	_append_box(surface, AABB(Vector3(0.04, 0.15, 0.04), Vector3(0.42, 0.53, 0.76)), Color("645953"))
-	_append_box(surface, AABB(Vector3(0.06, 0.68, 0.05), Vector3(0.37, 0.025, 0.69)), Color("ea7836"))
-	_append_box(surface, AABB(Vector3(0.02, 0.70, 0.02), Vector3(0.08, 0.14, 0.8)), STONE_LIGHT)
-	_append_box(surface, AABB(Vector3(0.38, 0.70, 0.02), Vector3(0.08, 0.14, 0.8)), STONE_LIGHT)
-	_append_box(surface, AABB(Vector3(0.04, 0.84, 0.04), Vector3(0.42, 0.16, 0.14)), Color("645953"))
-	_append_box(surface, AABB(Vector3(0.55, 0.15, 0.19), Vector3(0.37, 0.42, 0.56)), WOOD)
-	_append_box(surface, AABB(Vector3(0.54, 0.57, 0.17), Vector3(0.39, 0.10, 0.60)), METAL)
-	_append_box(surface, AABB(Vector3(0.63, 0.67, 0.27), Vector3(0.22, 0.13, 0.37)), Color("778890"))
-	_append_box(surface, AABB(Vector3(0.53, 0.80, 0.13), Vector3(0.42, 0.12, 0.69)), METAL)

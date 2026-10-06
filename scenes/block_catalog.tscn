@@ -1,0 +1,14 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/block_catalog.gd" id="1_catalog"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/small_block.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/brick.tscn" id="3_block"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/stairs.tscn" id="4_block"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/stockpile.tscn" id="5_block"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/weapon_rack.tscn" id="6_block"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/chopping_block.tscn" id="7_block"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/forge.tscn" id="8_block"]
+
+[node name="BlockRegistry" type="Node"]
+script = ExtResource("1_catalog")
+block_scenes = Array[PackedScene]([ExtResource("2_block"), ExtResource("3_block"), ExtResource("4_block"), ExtResource("5_block"), ExtResource("6_block"), ExtResource("7_block"), ExtResource("8_block")])

@@ -58,7 +58,11 @@ func deserialize(_data: Dictionary = {}) -> void:
 
 
 func register_workstation(cell: Vector3i) -> void:
-	if is_instance_valid(_world) and _world.is_crafting_station(cell):
+	if is_instance_valid(_world):
+		cell = _world.get_block_state(cell).anchor
+	if is_instance_valid(_world) and _world.is_crafting_station(cell) \
+			and Catalog.is_functional(int(_world.get_voxel_material(cell))) \
+			and not Catalog.craft_inputs(int(_world.get_voxel_material(cell))).is_empty():
 		active_workstations[cell] = int(_world.get_voxel_material(cell))
 	else:
 		active_workstations.erase(cell)
@@ -134,10 +138,19 @@ func add_craft_task(cell: Vector3i) -> int:
 
 
 func _append_craft_task(cell: Vector3i, automatic: bool = false, parent_id: int = -1) -> int:
-	if not is_instance_valid(_world) or not _world.is_crafting_station(cell):
+	if not is_instance_valid(_world):
+		return -1
+	cell = _world.get_block_state(cell).anchor
+	if not _world.is_crafting_station(cell):
 		return -1
 	var station_id: int = _world.get_block_state(cell).id
-	var task := _make_task(TaskType.CRAFT_SWORD if station_id == Catalog.FORGE else TaskType.CRAFT_PLANKS, cell)
+	var output := Catalog.craft_output_material(station_id)
+	if not Catalog.is_functional(station_id) or output == 0 \
+			or Catalog.craft_output_count(station_id) <= 0 or Catalog.craft_inputs(station_id).is_empty():
+		return -1
+	# Task kinds preserve old saves/UI; the recipe itself comes entirely from
+	# the prefab definition. Another forge ID can produce equipment unchanged.
+	var task := _make_task(TaskType.CRAFT_SWORD if output == Catalog.SWORD else TaskType.CRAFT_PLANKS, cell)
 	_init_requirements(task, Catalog.craft_inputs(station_id))
 	# Metadane bloku są unikatowym obiektem Dictionary dla tej budowy.
 	# Usunięcie i odtworzenie stacji w tym samym miejscu nie wznawia zlecenia.
@@ -885,9 +898,14 @@ func _resolve_crafting_dependencies() -> bool:
 
 func _dependency_supply() -> Dictionary:
 	var supply: Dictionary = {}
+	var products: Dictionary = {Catalog.WOOD_PLANK: true, Catalog.SWORD: true}
+	for station_id: int in active_workstations.values():
+		var output := Catalog.craft_output_material(station_id)
+		if output > 0:
+			products[output] = true
 	var warehouse := _warehouse()
 	if warehouse != null and warehouse.is_active():
-		for material: int in [2, 3, Catalog.WOOD_LOG, Catalog.WOOD_PLANK, Catalog.SWORD]:
+		for material: int in range(1, Catalog.SWORD + 1):
 			supply[material] = warehouse.available_count(INVALID_CELL, material)
 	var debris := _world.get_node_or_null("Debris")
 	if debris != null:
@@ -899,19 +917,19 @@ func _dependency_supply() -> Dictionary:
 			if body.get("stored"):
 				# Normalny stos jest zamrożony i został policzony powyżej.
 				# Jawnie obudzony produkt nadal istnieje: nie dubluj produkcji.
-				if material in [Catalog.WOOD_PLANK, Catalog.SWORD] and not body.sleeping \
+				if products.has(material) and not body.sleeping \
 						and warehouse != null and warehouse._stockpile_for(body) != INVALID_CELL:
 					supply[material] = int(supply.get(material, 0)) + 1
 				continue
 			# Wynik już istnieje, choć Jolt jeszcze go nie uśpił. Nie wolno
 			# zamówić następnej partii w czasie jego lotu lub transportu HAUL.
-			if body.is_available() or material in [Catalog.WOOD_PLANK, Catalog.SWORD]:
+			if body.is_available() or products.has(material):
 				supply[material] = int(supply.get(material, 0)) + 1
 	# Produkt jest już wykonany, nawet gdy czeka na fizyczny slot puli.
 	# Ten kredyt zapobiega dublowaniu auto-craftingu przy dużym zawaleniu.
 	var queued_materials: Dictionary = _world.get_debris_pool().pending_material_counts()
 	for material: int in queued_materials:
-		if material in [Catalog.WOOD_PLANK, Catalog.SWORD]:
+		if products.has(material):
 			supply[material] = int(supply.get(material, 0)) + int(queued_materials[material])
 	for worker: WorkerAI in _world.get_workers():
 		# Po podniesieniu HAUL kończy zadanie źródłowe i czyści current_task.
@@ -940,38 +958,38 @@ func _plan_material(
 	# Receptury są jawne, a stos przodków blokuje cykle po dodaniu kolejnych.
 	if material in ancestors:
 		return false
-	var station_id := 0
-	if material == Catalog.WOOD_PLANK:
-		station_id = Catalog.CHOPPING_BLOCK
-	elif material == Catalog.SWORD:
-		station_id = Catalog.FORGE
-	else:
-		return false # Kopanie i rąbanie nadal są świadomymi rozkazami gracza.
-	if station_id == Catalog.FORGE and (_warehouse() == null or not _warehouse().is_active()):
+	# Installed recipes, not a switch over fixed station IDs, resolve demand.
+	# Mining and chopping remain deliberate orders unless a prefab explicitly
+	# defines a production recipe for that resource.
+	if material == Catalog.SWORD and (_warehouse() == null or not _warehouse().is_active()):
 		return false # Dotychczasowa receptura Kuźni korzysta z zapasu magazynu.
-	var station := _nearest_workstation(station_id, near_cell)
-	if station == INVALID_CELL:
-		return false
-	var output := Catalog.craft_output_count(station_id)
 	var shortage := quantity - available
-	var batches := ceili(float(shortage) / output)
-	if batches + planned.size() > 32:
-		return false
-	var trial := supply.duplicate()
-	trial[material] = 0
-	var children: Array[Dictionary] = []
-	var chain: Array[int] = ancestors.duplicate()
-	chain.append(material)
-	for input: int in Catalog.craft_inputs(station_id):
-		if not _plan_material(input, batches, trial, children, station, chain):
-			return false
-	trial[material] = int(trial.get(material, 0)) + batches * output - shortage
-	supply.clear()
-	supply.merge(trial)
-	planned.append_array(children)
-	for _batch in range(batches):
-		planned.append({"cell": station})
-	return true
+	for station: Vector3i in _production_stations(material, near_cell):
+		var station_id: int = active_workstations[station]
+		var output := Catalog.craft_output_count(station_id)
+		var batches := ceili(float(shortage) / output)
+		if batches + planned.size() > 32:
+			continue
+		var trial := supply.duplicate()
+		trial[material] = 0
+		var children: Array[Dictionary] = []
+		var chain: Array[int] = ancestors.duplicate()
+		chain.append(material)
+		var possible := true
+		for input: int in Catalog.craft_inputs(station_id):
+			if not _plan_material(input, batches, trial, children, station, chain):
+				possible = false
+				break
+		if not possible:
+			continue # Another prefab can supply the same output with a different recipe.
+		trial[material] = int(trial.get(material, 0)) + batches * output - shortage
+		supply.clear()
+		supply.merge(trial)
+		planned.append_array(children)
+		for _batch in range(batches):
+			planned.append({"cell": station})
+		return true
+	return false
 
 
 func _nearest_workstation(station_id: int, near_cell: Vector3i) -> Vector3i:
@@ -985,3 +1003,31 @@ func _nearest_workstation(station_id: int, near_cell: Vector3i) -> Vector3i:
 			best = cell
 			distance = squared
 	return best
+
+
+func _nearest_production_station(material: int, near_cell: Vector3i) -> Vector3i:
+	var stations := _production_stations(material, near_cell)
+	return stations[0] if not stations.is_empty() else INVALID_CELL
+
+
+func _production_stations(material: int, near_cell: Vector3i) -> Array[Vector3i]:
+	var stations: Array[Vector3i] = []
+	for cell: Vector3i in active_workstations:
+		var station_id: int = active_workstations[cell]
+		if not Catalog.is_functional(station_id) \
+				or Catalog.craft_output_material(station_id) != material \
+				or Catalog.craft_output_count(station_id) <= 0 \
+				or Catalog.craft_inputs(station_id).is_empty():
+			continue
+		stations.append(cell)
+	stations.sort_custom(func(a: Vector3i, b: Vector3i) -> bool:
+		var a_distance := Vector3(a).distance_squared_to(Vector3(near_cell))
+		var b_distance := Vector3(b).distance_squared_to(Vector3(near_cell))
+		if not is_equal_approx(a_distance, b_distance):
+			return a_distance < b_distance
+		if a.x != b.x:
+			return a.x < b.x
+		if a.y != b.y:
+			return a.y < b.y
+		return a.z < b.z)
+	return stations

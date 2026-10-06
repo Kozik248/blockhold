@@ -1,0 +1,96 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/block_definition.gd" id="1_definition"]
+
+[sub_resource type="BoxShape3D" id="Footprint"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="Collision_0"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_0"]
+albedo_color = Color(0.5490196078431373, 0.6705882352941176, 0.7098039215686275, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_0"]
+material = SubResource("Material_0")
+size = Vector3(1, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_1"]
+albedo_color = Color(0.44313725490196076, 0.29411764705882354, 0.19607843137254902, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Material_1")
+size = Vector3(0.8, 0.57, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Material_2"]
+albedo_color = Color(0.8588235294117647, 0.7176470588235294, 0.49411764705882355, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Material_2")
+size = Vector3(0.84, 0.06, 0.84)
+
+[sub_resource type="StandardMaterial3D" id="Material_3"]
+albedo_color = Color(0.6392156862745098, 0.4745098039215686, 0.2901960784313726, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Material_3")
+size = Vector3(0.07, 0.25, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="Material_4"]
+albedo_color = Color(0.8, 0.8549019607843137, 0.8666666666666667, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Material_4")
+size = Vector3(0.16, 0.14, 0.09)
+
+[node name="ChoppingBlock" type="Node3D"]
+script = ExtResource("1_definition")
+block_name = "Pień Cieśli"
+block_id = 13
+is_functional_entity = true
+build_cost = {0: 1}
+greedy_cube = false
+nav_obstacle = true
+craft_inputs = {2: 1}
+craft_output = 3
+craft_output_count = 2
+craft_seconds = 2.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Footprint")
+disabled = true
+metadata/footprint = true
+
+[node name="PhysicalCollision0" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Collision_0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.06, 0.5)
+mesh = SubResource("Mesh_0")
+
+[node name="Detail1" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.40499999999999997, 0.5)
+mesh = SubResource("Mesh_1")
+
+[node name="Detail2" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.72, 0.5)
+mesh = SubResource("Mesh_2")
+
+[node name="Detail3" type="MeshInstance3D" parent="."]
+position = Vector3(0.5650000000000001, 0.875, 0.485)
+mesh = SubResource("Mesh_3")
+
+[node name="Detail4" type="MeshInstance3D" parent="."]
+position = Vector3(0.46, 0.8800000000000001, 0.485)
+mesh = SubResource("Mesh_4")

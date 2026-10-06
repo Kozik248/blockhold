@@ -16,8 +16,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	# Only the main thread constructs resources; workers receive array copies.
-	for id: int in Mesher.SPECIAL_IDS:
-		_special[id] = Blocks.create_mesh(id).surface_get_arrays(0).duplicate(true)
+	_special = Blocks.snapshot_mesher_definitions()
 	_test_cubes()
 	_test_material_checkerboard()
 	_test_seams()
@@ -58,7 +57,10 @@ func _verify_surfaces(result: Dictionary, label: String) -> void:
 		var vertices: PackedVector3Array = surface.arrays[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = surface.arrays[Mesh.ARRAY_NORMAL]
 		var colors: PackedColorArray = surface.arrays[Mesh.ARRAY_COLOR]
-		var indices: PackedInt32Array = surface.arrays[Mesh.ARRAY_INDEX]
+		var indices: PackedInt32Array = surface.arrays[Mesh.ARRAY_INDEX] if surface.arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		if indices.is_empty():
+			for vertex_index in range(vertices.size()):
+				indices.append(vertex_index)
 		normal_sizes = normal_sizes and normals.size() == vertices.size() and colors.size() == vertices.size()
 		indices_valid = indices_valid and indices.size() % 3 == 0
 		for i in range(0, indices.size(), 3):
@@ -96,7 +98,8 @@ func _test_cubes() -> void:
 	_check(result.faces.size() == 36 and is_equal_approx(_area(result.faces), 10.0), "greedy merges adjacent cubes without hidden faces")
 	data[Integrity.index_of(cell + Vector3i.RIGHT)] = 3
 	result = Mesher.build(data, {}, _special)
-	_check(result.surfaces.size() == 2 and result.surfaces[1].material == 3, "ore has separate metallic material surface")
+	_check(result.surfaces.any(func(surface: Dictionary) -> bool: return surface.material == 3),
+		"ore has separate metallic material surface")
 	_check(is_equal_approx(_area(result.faces), 10.0), "material boundary does not create internal collision faces")
 	_verify_surfaces(result, "mixed material pair")
 	data = _empty()
@@ -174,7 +177,8 @@ func _test_material_checkerboard() -> void:
 	var result := Mesher.build(data, {}, _special, Vector3i.ZERO, Vector3i(16, 16, 16))
 	var render_faces := Mesher._collision_faces(result.surfaces)
 	_check(result.faces.size() == 36, "checkerboard solid box merges all materials into twelve collision triangles")
-	_check(render_faces.size() > result.faces.size() and result.surfaces.size() == 2,
+	_check(render_faces.size() > result.faces.size() and result.surfaces.size() >= 2 \
+		and result.surfaces.any(func(surface: Dictionary) -> bool: return surface.material == 3),
 		"checkerboard renderer still preserves material boundaries and metallic ore surface")
 	_check(is_equal_approx(_area(result.faces), 166.0) and is_equal_approx(_area(render_faces), 166.0),
 		"merged collider and renderer retain analytical box area")
@@ -194,14 +198,22 @@ func _test_material_checkerboard() -> void:
 
 
 func _test_specials() -> void:
-	for id: int in Mesher.SPECIAL_IDS:
+	for id: int in Blocks.buildable_ids():
+		if bool(_special[id].greedy_cube):
+			continue
 		for rotation in range(4):
 			var data := _empty()
 			var cell := Vector3i(4, 5, 6)
 			data[Integrity.index_of(cell)] = id
 			var rotations := {cell: rotation}
 			var result := Mesher.build(data, rotations, _special)
-			var source: Array = _special[id]
+			if Blocks.is_functional(id):
+				_check(result.surfaces.is_empty(), "functional ID%d rotation%d has no duplicate chunk rendering" % [id, rotation])
+				_check(result.faces.is_empty(), "functional ID%d rotation%d has no duplicate chunk collider" % [id, rotation])
+				_check(Blocks.create_mesh(id).get_surface_count() > 0 and not Blocks.geometry_boxes(id).is_empty(),
+					"functional ID%d keeps authored prefab visual and collision geometry" % id)
+				continue
+			var source: Array = _special[id].surfaces[0].arrays
 			var points: PackedVector3Array = source[Mesh.ARRAY_VERTEX]
 			var output: PackedVector3Array = result.surfaces[0].arrays[Mesh.ARRAY_VERTEX]
 			var placement := Blocks.placement_transform(id, rotation, cell)
@@ -209,18 +221,22 @@ func _test_specials() -> void:
 			for i in range(points.size()):
 				matches = matches and output[i].is_equal_approx(placement * points[i])
 			_check(matches, "special ID%d rotation%d matches catalog geometry" % [id, rotation])
-			if id in [Blocks.CHOPPING_BLOCK, Blocks.FORGE]:
-				_check(result.faces.size() == 36 and is_equal_approx(_area(result.faces), 6.0), "workstation ID%d rotation%d reserves full cube collision" % [id, rotation])
-			else:
-				var reference := Mesher._collision_faces(Mesher.build_arrays(data, rotations, _special, true))
-				_check(result.faces == reference, "special ID%d rotation%d collision follows exact treads/platform/rack" % [id, rotation])
-	# A decorative workstation beside terrain must not retain hidden collision.
+			var reference := PackedVector3Array()
+			for point: Vector3 in _special[id].collision_faces:
+				reference.append(placement * point)
+			_check(result.faces == reference, "structural shaped ID%d rotation%d collision follows authored physical boxes" % [id, rotation])
+	# The station's physical prefab owns its collider, not the chunk. Nearby
+	# terrain must still have visible/collidable outer geometry.
 	var adjacent := _empty()
 	adjacent[Integrity.index_of(Vector3i(4, 5, 6))] = Blocks.FORGE
 	adjacent[Integrity.index_of(Vector3i(5, 5, 6))] = 2
 	var pair := Mesher.build(adjacent, {}, _special)
-	_check(is_equal_approx(_area(pair.faces), 10.0), "full workstation cube hides neighbor collision faces")
-	_check(pair.faces.size() == 36, "full workstation and terrain merge into twelve rectangular-prism triangles")
+	var contains_station_geometry := false
+	for vertex: Vector3 in pair.faces:
+		contains_station_geometry = contains_station_geometry or vertex.x < 4.99999
+	_check(not contains_station_geometry, "functional workstation never appears in the neighboring chunk collider")
+	_check(is_equal_approx(_area(pair.faces), 6.0),
+		"neighbor terrain retains its outer collision surfaces beside the functional prefab")
 
 
 func _test_thread() -> void:

@@ -19,8 +19,8 @@ static func build(data: PackedByteArray, rotations: Dictionary,
 	var surfaces := build_arrays(data, rotations, special_arrays, false, region_from, region_to)
 	# Rendering preserves Dirt/Stone/Ore boundaries and their palettes. Physics
 	# needs only the outer solid surface: merge cube faces across materials to
-	# reduce Jolt's triangle/BVH input. Workstations reserve full cubes; other
-	# special blocks keep their actual stairs/platform/rack geometry.
+	# reduce Jolt's triangle/BVH input. Structural non-cubes keep authored
+	# geometry. Functional placeholders are omitted: their prefab owns physics.
 	var collision_surfaces := build_arrays(data, rotations, special_arrays, true, region_from, region_to)
 	return {"surfaces": surfaces, "faces": _collision_faces(collision_surfaces)}
 
@@ -54,6 +54,9 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 	var colors := PackedColorArray()
 	var indices := PackedInt32Array()
 	var ore_indices := PackedInt32Array()
+	var authored_groups: Dictionary = {}
+	var owners: Dictionary = rotations.get("__owners", {})
+	var fragments: bool = rotations.get("__fragments", false)
 	var mask := PackedInt32Array()
 	var strides := Vector3i(1, Integrity.SIZE_X * Integrity.SIZE_Z, Integrity.SIZE_X)
 	for axis in range(3):
@@ -68,10 +71,8 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 					var offset := (plane - 1) * strides[axis] + (i + region_from[u]) * strides[u] + (j + region_from[v]) * strides[v]
 					var a: int = data[offset] if plane > 0 else 0
 					var b: int = data[offset + strides[axis]] if plane < DIMENSIONS[axis] else 0
-					if a >= Blocks.STOCKPILE and a <= Blocks.FORGE and (not for_collision or a < Blocks.CHOPPING_BLOCK):
-						a = 0
-					if b >= Blocks.STOCKPILE and b <= Blocks.FORGE and (not for_collision or b < Blocks.CHOPPING_BLOCK):
-						b = 0
+					a = _cube_id(a, offset, special_arrays, owners, fragments)
+					b = _cube_id(b, offset + strides[axis], special_arrays, owners, fragments)
 					if for_collision:
 						# Special geometry was already excluded above. Ordinary cubes
 						# and full-height workstations can merge regardless of color.
@@ -117,7 +118,8 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 					normal[axis] = 1.0 if face > 0 else -1.0
 					var base := vertices.size()
 					vertices.append_array([origin, origin + du, origin + du + dv, origin + dv])
-					var color := Blocks.terrain_color(Blocks.resource_material(absi(face)))
+					var definition: Dictionary = special_arrays.get(absi(face), {})
+					var color: Color = definition.get("color", _terrain_color(absi(face)))
 					if absi(face) == 1 and normal == Vector3.UP:
 						color = Blocks.GREEN_LIGHT
 					for k in range(4):
@@ -141,34 +143,80 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 			for x in range(region_from.x, region_to.x):
 				var cell := Vector3i(x, y, z)
 				var block_id: int = data[Integrity.index_of(cell)]
-				if block_id not in SPECIAL_IDS:
+				var definition: Dictionary = special_arrays.get(block_id, {})
+				if fragments or definition.is_empty() or definition.is_functional or definition.greedy_cube:
 					continue
-				if for_collision and block_id in [Blocks.CHOPPING_BLOCK, Blocks.FORGE]:
+				var point_id := Integrity.index_of(cell)
+				if block_id == Blocks.SMALL and not owners.has(point_id):
+					continue # Natural rock remains a unit cube, independent of a build prefab.
+				if owners.has(point_id) and owners[point_id] != cell:
 					continue
-				assert(special_arrays.has(block_id))
-				var transform := Blocks.placement_transform(block_id, int(rotations.get(cell, 0)), cell)
-				var source: Array = special_arrays[block_id]
-				var base := vertices.size()
-				var points: PackedVector3Array = source[Mesh.ARRAY_VERTEX]
-				var source_normals: PackedVector3Array = source[Mesh.ARRAY_NORMAL]
-				var source_colors: PackedColorArray = source[Mesh.ARRAY_COLOR]
-				for i in range(points.size()):
-					vertices.append(transform * points[i])
-					normals.append(transform.basis * source_normals[i])
-					colors.append(source_colors[i])
-				var source_indices: PackedInt32Array = source[Mesh.ARRAY_INDEX] if source[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
-				if source_indices.is_empty():
-					for i in range(points.size()):
-						indices.append(base + i)
+				var transform := _placement_transform(definition.dimensions, int(rotations.get(cell, 0)), cell)
+				if for_collision:
+					# Actual authored BoxShape triangles, not decorative mesh triangles.
+					var faces: PackedVector3Array = definition.collision_faces
+					var base := vertices.size()
+					for triangle in range(0, faces.size(), 3):
+						var normal := -(faces[triangle + 1] - faces[triangle]).cross(faces[triangle + 2] - faces[triangle]).normalized()
+						for corner in range(3):
+							vertices.append(transform * faces[triangle + corner])
+							normals.append(transform.basis * normal)
+							colors.append(Color.WHITE)
+							indices.append(base + triangle + corner)
 				else:
-					for i in source_indices:
-						indices.append(base + i)
+					for source: Dictionary in definition.surfaces:
+						var arrays: Array = source.arrays.duplicate()
+						var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+						var source_normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+						var placed := PackedVector3Array()
+						var placed_normals := PackedVector3Array()
+						for index in range(points.size()):
+							placed.append(transform * points[index])
+							placed_normals.append(transform.basis * source_normals[index])
+						arrays[Mesh.ARRAY_VERTEX] = placed
+						arrays[Mesh.ARRAY_NORMAL] = placed_normals
+						if arrays[Mesh.ARRAY_TANGENT] != null:
+							var tangents: PackedFloat32Array = arrays[Mesh.ARRAY_TANGENT].duplicate()
+							for index in range(0, tangents.size(), 4):
+								var direction := transform.basis * Vector3(tangents[index], tangents[index + 1], tangents[index + 2])
+								tangents[index] = direction.x
+								tangents[index + 1] = direction.y
+								tangents[index + 2] = direction.z
+							arrays[Mesh.ARRAY_TANGENT] = tangents
+						# Kolejne schody/ozdobne cegły nie tworzą osobnych draw calli.
+						# Każdy materiał danego typu bloku ma jedną powierzchnię/chunk.
+						_append_authored_surface(authored_groups, block_id, source.material_index, arrays)
 	var surfaces: Array[Dictionary] = []
 	if not indices.is_empty():
 		surfaces.append({"arrays": _surface_arrays(vertices, normals, colors, indices), "material": 2})
 	if not ore_indices.is_empty():
 		surfaces.append({"arrays": _surface_arrays(vertices, normals, colors, ore_indices), "material": 3})
+	for group: Dictionary in authored_groups.values():
+		surfaces.append(group)
 	return surfaces
+
+
+static func _append_authored_surface(groups: Dictionary, block_id: int,
+		material_index: int, arrays: Array) -> void:
+	var key := Vector2i(block_id, material_index)
+	if not groups.has(key):
+		groups[key] = {"arrays": arrays, "material": 2,
+			"block_id": block_id, "material_index": material_index}
+		return
+	var combined: Array = groups[key].arrays
+	var vertex_offset: int = combined[Mesh.ARRAY_VERTEX].size()
+	for attribute in range(Mesh.ARRAY_MAX):
+		if arrays[attribute] == null:
+			continue
+		if attribute == Mesh.ARRAY_INDEX:
+			var indices: PackedInt32Array = combined[attribute]
+			for index: int in arrays[attribute]:
+				indices.append(vertex_offset + index)
+			combined[attribute] = indices
+		else:
+			var values: Variant = combined[attribute]
+			values.append_array(arrays[attribute])
+			combined[attribute] = values
 
 
 static func _surface_arrays(vertices: PackedVector3Array, normals: PackedVector3Array,
@@ -183,19 +231,55 @@ static func _surface_arrays(vertices: PackedVector3Array, normals: PackedVector3
 
 
 static func _collision_faces(surfaces: Array[Dictionary]) -> PackedVector3Array:
-	var count := 0
-	for surface: Dictionary in surfaces:
-		var indices: PackedInt32Array = surface.arrays[Mesh.ARRAY_INDEX]
-		count += indices.size()
 	var faces := PackedVector3Array()
-	faces.resize(count)
-	var cursor := 0
 	for surface: Dictionary in surfaces:
 		var vertices: PackedVector3Array = surface.arrays[Mesh.ARRAY_VERTEX]
-		var indices: PackedInt32Array = surface.arrays[Mesh.ARRAY_INDEX]
-		for index in indices:
-			faces[cursor] = vertices[index]
-			cursor += 1
+		var indices: PackedInt32Array = surface.arrays[Mesh.ARRAY_INDEX] if surface.arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		if indices.is_empty():
+			faces.append_array(vertices)
+		else:
+			for index in indices:
+				faces.append(vertices[index])
 	return faces
+
+
+static func _cube_id(id: int, point_id: int, definitions: Dictionary, owners: Dictionary,
+		fragments: bool = false) -> int:
+	var entry: Dictionary = definitions.get(id, {})
+	if fragments:
+		return 0 if entry.get("is_functional", false) else id
+	if entry.is_empty() or entry.get("greedy_cube", false):
+		return id
+	if entry.is_functional:
+		return 0 # Partial platforms must not hide neighboring cube faces.
+	if id == Blocks.SMALL and not owners.has(point_id):
+		return id
+	return 0
+
+
+static func _terrain_color(id: int) -> Color:
+	match id:
+		1: return Blocks.EARTH
+		2: return Blocks.STONE
+		3: return Blocks.ORE
+		4: return Blocks.GOLD
+		5: return Blocks.WOOD
+		6: return Blocks.PLANK
+		7: return Blocks.METAL
+	return Color.TRANSPARENT
+
+
+static func _placement_transform(dimensions: Vector3i, rotation: int, cell: Vector3i) -> Transform3D:
+	var orientation := Basis.IDENTITY
+	match posmod(rotation, 4):
+		1: orientation = Basis(Vector3(0, 0, -1), Vector3.UP, Vector3.RIGHT)
+		2: orientation = Basis(Vector3.LEFT, Vector3.UP, Vector3.FORWARD)
+		3: orientation = Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT)
+	var minimum := Vector3.ZERO
+	for x in range(2):
+		for y in range(2):
+			for z in range(2):
+				minimum = minimum.min(orientation * (Vector3(x, y, z) * Vector3(dimensions)))
+	return Transform3D(orientation, Vector3(cell) - minimum)
 
 

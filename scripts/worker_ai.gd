@@ -537,10 +537,9 @@ func _tick_brain(delta: float) -> void:
 					return
 				state = State.WORKING
 				_work_time = 0.0
-				if current_task.type == TaskManager.TaskType.CRAFT_PLANKS:
-					status_changed.emit("WORKING: wytwarzam 2 deski przez 2 sekundy.")
-				elif current_task.type == TaskManager.TaskType.CRAFT_SWORD:
-					status_changed.emit("WORKING: kuję miecz przez 2 sekundy.")
+				if _is_craft_task():
+					var station_id: int = current_task.get("station_id", 0)
+					status_changed.emit("WORKING: %s (%.2f s)." % [BlockCatalog.craft_text(station_id), BlockCatalog.craft_seconds(station_id)])
 				elif current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 					status_changed.emit("WORKING: przekazuję energię rudy Kryształowi przez 3 sekundy.")
 				else:
@@ -554,7 +553,7 @@ func _tick_brain(delta: float) -> void:
 				abort_task("Miejsce pracy stało się niedostępne.")
 				return
 			_work_time += delta
-			var duration := 2.0 if _is_craft_task() else 1.0
+			var duration := BlockCatalog.craft_seconds(int(current_task.get("station_id", 0))) if _is_craft_task() else 1.0
 			if current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 				duration = 3.0
 			if _work_time >= duration:
@@ -721,11 +720,17 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 						candidates.append(candidate)
 	elif task.type in [TaskManager.TaskType.MINE,
 		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
-		for direction: Vector3i in VoxelPathfinder.CARDINAL:
-			# Budowa z sąsiedniej kolumny: najwyżej jeden poziom różnicy.
-			var min_y := -2 if task.type == TaskManager.TaskType.MINE else -1
-			for offset_y in range(min_y, 1):
-				candidates.append(task.target_cell + direction + Vector3i.UP * offset_y)
+		# Większą stację lub cegłę obsługujemy z całego obwodu obrysu.
+		# Kotwica identyfikuje zadanie, lecz nie jest jedynym miejscem pracy.
+		var seen: Dictionary = {}
+		for occupied: Vector3i in _work_target_cells(task):
+			for direction: Vector3i in VoxelPathfinder.CARDINAL:
+				var min_y := -2 if task.type == TaskManager.TaskType.MINE else -1
+				for offset_y in range(min_y, 1):
+					var candidate := occupied + direction + Vector3i.UP * offset_y
+					if not seen.has(candidate):
+						seen[candidate] = true
+						candidates.append(candidate)
 	else:
 		var resource := _tasks.get_resource(task)
 		if resource == null or not resource.is_available():
@@ -775,13 +780,12 @@ func _in_reach(task: Dictionary, stand: Vector3i) -> bool:
 		return rack != null and rack.can_access_from(stand)
 	if task.type == TaskManager.TaskType.BUILD:
 		return _build_work_cell(task, stand).x >= 0
-	var target: Vector3
-	var allowed_solid := Vector3i(-1, -1, -1)
 	if task.type in [TaskManager.TaskType.MINE,
 		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
-		allowed_solid = task.target_cell
-		target = Vector3(task.target_cell) + Vector3.ONE * 0.5
-	elif task.type == TaskManager.TaskType.CHOP_TREE:
+		return _block_work_cell(task, stand).x >= 0
+	var target: Vector3
+	var allowed_solid := Vector3i(-1, -1, -1)
+	if task.type == TaskManager.TaskType.CHOP_TREE:
 		var tree := _tasks.get_tree_target(task)
 		if tree == null:
 			return false
@@ -792,6 +796,21 @@ func _in_reach(task: Dictionary, stand: Vector3i) -> bool:
 			return false
 		target = _world.to_local(resource.global_position)
 	return _can_reach_position(stand, target, allowed_solid)
+
+
+func _work_target_cells(task: Dictionary) -> Array[Vector3i]:
+	return _world.get_block_cells(task.target_cell)
+
+
+func _block_work_cell(task: Dictionary, stand: Vector3i) -> Vector3i:
+	var min_y := -2 if task.type == TaskManager.TaskType.MINE else -1
+	for occupied: Vector3i in _work_target_cells(task):
+		var offset := stand - occupied
+		if absi(offset.x) + absi(offset.z) != 1 or offset.y < min_y or offset.y > 0:
+			continue
+		if _can_reach_position(stand, Vector3(occupied) + Vector3.ONE * 0.5, occupied):
+			return occupied
+	return Vector3i(-1, -1, -1)
 
 
 func _build_work_cell(task: Dictionary, stand: Vector3i) -> Vector3i:
@@ -849,9 +868,8 @@ func _at_task_site() -> bool:
 		return _world.is_build_ready(current_task.target_cell) \
 			and _build_work_cell(current_task, current_cell).x >= 0
 	if _is_craft_task():
-		var offset: Vector3i = current_cell - current_task.target_cell
 		return _world.is_crafting_station(current_task.target_cell) \
-			and absi(offset.x) + absi(offset.z) == 1 and offset.y >= -1 and offset.y <= 0
+			and _block_work_cell(current_task, current_cell).x >= 0
 	if current_task.type == TaskManager.TaskType.CHOP_TREE:
 		var offset: Vector3i = current_cell - current_task.target_cell
 		return _tasks.get_tree_target(current_task) != null \
@@ -948,10 +966,8 @@ func _fetch_build_resource() -> void:
 		abort_task("Droga na budowę przerwana — upuszczam surowiec.")
 	else:
 		match current_task.type:
-			TaskManager.TaskType.CRAFT_PLANKS:
-				status_changed.emit("CRAFT: niosę kłodę do Pnia Cieśli.")
-			TaskManager.TaskType.CRAFT_SWORD:
-				status_changed.emit("CRAFT: niosę składnik do Kuźni.")
+			TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD:
+				status_changed.emit("CRAFT: niosę składnik do %s." % BlockCatalog.display_name(current_task.station_id))
 			TaskManager.TaskType.SUPPLY_RACK:
 				status_changed.emit("SUPPLY_RACK: dostarczam miecz do zbrojowni.")
 			TaskManager.TaskType.SUMMON_WORKER:
@@ -972,11 +988,10 @@ func _finish_summon() -> void:
 func _finish_craft() -> void:
 	# World atomowo sprawdza recepturę, własność oraz wolne miejsce na wyniki.
 	# Do tego momentu kłoda jest nadal ładunkiem i każdy interrupt ją upuszcza.
-	var forging: bool = current_task.type == TaskManager.TaskType.CRAFT_SWORD
+	var recipe := BlockCatalog.craft_text(int(current_task.get("station_id", 0)))
 	if _world.complete_craft(current_task.target_cell, self, current_task.id):
 		_carry_visual.hide()
-		_return_idle("Gotowe: ruda + deska → miecz. Czeka na transport." if forging \
-			else "Gotowe: 1 kłoda → 2 deski. Czekają na transport.")
+		_return_idle("Gotowe: %s. Produkty czekają na transport." % recipe)
 	else:
 		abort_task("Produkcja przerwana: stanowisko niedostępne lub brak miejsca na produkt.")
 

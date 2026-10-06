@@ -20,6 +20,7 @@ var _upload_total_samples: Array[float] = []
 var _latency_samples: Array[float] = []
 var _triangles := 0
 var _collision_triangles := 0
+var _definitions: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -53,7 +54,9 @@ func _mesh(surfaces: Array[Dictionary]) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	for surface: Dictionary in surfaces:
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface.arrays)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, Blocks.terrain_material(surface.material))
+		var material: Material = Blocks.mesh_material(int(surface.get("block_id", 0)), int(surface.get("material_index", -1)))
+		mesh.surface_set_material(mesh.get_surface_count() - 1,
+			material if material != null else Blocks.terrain_material(surface.material))
 	return mesh
 
 
@@ -62,7 +65,7 @@ func _synchronous(data: PackedByteArray) -> Dictionary:
 	var triangles := 0
 	var collision_faces: Array[PackedVector3Array] = []
 	for region: Vector3i in STARTS:
-		var surfaces := Mesher.build_arrays(data, {}, {}, false, region, region + Vector3i(16, 16, 16))
+		var surfaces := Mesher.build_arrays(data, {}, _definitions, false, region, region + Vector3i(16, 16, 16))
 		var mesh := _mesh(surfaces)
 		var shape := mesh.create_trimesh_shape() if mesh != null else null
 		if shape != null:
@@ -81,7 +84,7 @@ func _async(data: PackedByteArray) -> Dictionary:
 		var output := {"result": {}, "worker_ms": 0.0}
 		var task := WorkerThreadPool.add_task(func() -> void:
 			var worker_start := Time.get_ticks_usec()
-			output.result = Mesher.build(snapshot, {}, {}, region, region + Vector3i(16, 16, 16))
+			output.result = Mesher.build(snapshot, {}, _definitions, region, region + Vector3i(16, 16, 16))
 			output.worker_ms = float(Time.get_ticks_usec() - worker_start) / 1000.0,
 			false, "chunk timing")
 		jobs.append({"task": task, "output": output})
@@ -186,7 +189,7 @@ func _profile_procedural_collision() -> void:
 		for z in range(0, Integrity.SIZE_Z, 16):
 			for x in range(0, Integrity.SIZE_X, 16):
 				var origin := Vector3i(x, y, z)
-				var result := Mesher.build(data, {}, {}, origin, (origin + Vector3i(16, 16, 16)).min(Integrity.DIMENSIONS))
+				var result := Mesher.build(data, {}, _definitions, origin, (origin + Vector3i(16, 16, 16)).min(Integrity.DIMENSIONS))
 				var original := Mesher._collision_faces(result.surfaces)
 				before.append(original)
 				after.append(result.faces)
@@ -200,6 +203,7 @@ func _profile_procedural_collision() -> void:
 
 
 func _run() -> void:
+	_definitions = Blocks.snapshot_mesher_definitions()
 	var data := _fixture()
 	# Warm caches, materials and both execution paths before measurement.
 	_synchronous(data)

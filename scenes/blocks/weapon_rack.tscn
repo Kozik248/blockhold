@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/block_definition.gd" id="1_definition"]
+
+[sub_resource type="BoxShape3D" id="Footprint"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="Collision_0"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_0"]
+albedo_color = Color(0.44313725490196076, 0.29411764705882354, 0.19607843137254902, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_0"]
+material = SubResource("Material_0")
+size = Vector3(1, 1, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Material_1"]
+albedo_color = Color(0.6392156862745098, 0.4745098039215686, 0.2901960784313726, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Material_1")
+size = Vector3(1, 0.1, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="Material_2"]
+albedo_color = Color(0.6392156862745098, 0.4745098039215686, 0.2901960784313726, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Material_2")
+size = Vector3(1, 0.1, 0.04)
+
+[node name="WeaponRack" type="Node3D"]
+script = ExtResource("1_definition")
+block_name = "Stojak na Broń"
+block_id = 12
+is_functional_entity = true
+build_cost = {3: 1}
+greedy_cube = false
+nav_obstacle = false
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Footprint")
+disabled = true
+metadata/footprint = true
+
+[node name="PhysicalCollision0" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Collision_0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.5, 0.4)
+mesh = SubResource("Mesh_0")
+
+[node name="Detail1" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.16999999999999998, 0.97)
+mesh = SubResource("Mesh_1")
+
+[node name="Detail2" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.81, 0.98)
+mesh = SubResource("Mesh_2")

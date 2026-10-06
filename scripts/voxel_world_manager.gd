@@ -65,6 +65,9 @@ var _chunk_uploads: Dictionary = {}
 var _last_chunk_upload_frame := -1
 var _retired_chunk_jobs: Array[Dictionary] = []
 var _special_arrays: Dictionary = {} # Wyłącznie niemutowalne tablice, bez Mesh.
+var _catalog_revision := -1
+var _functional_root: Node3D
+var _functional_entities: Dictionary = {} # Anchor -> authored prefab instance.
 var _deferred_mined: Array[Dictionary] = []
 var last_chunk_enqueue_usec := 0
 var last_chunk_upload_usec := 0
@@ -142,6 +145,9 @@ func _ready() -> void:
 	_effects_root = Node3D.new()
 	_effects_root.name = "Effects"
 	add_child(_effects_root)
+	_functional_root = Node3D.new()
+	_functional_root.name = "FunctionalEntities"
+	add_child(_functional_root)
 	_feedback_budget = feedback_effects_per_tick
 	voxels.resize(VOLUME)
 	pending_voxels.resize(VOLUME)
@@ -198,9 +204,12 @@ func serialize() -> Dictionary:
 	for anchor: Vector3i in block_states:
 		var state: Dictionary = block_states[anchor].duplicate(true)
 		state.anchor = anchor
+		state.footprint_dimensions = Blocks.dimensions(state.id)
 		blocks.append(state)
 	for anchor: Vector3i in blueprint_states:
-		plans.append({"anchor": anchor, "id": blueprint_states[anchor].id, "rotation": blueprint_states[anchor].rotation})
+		var state: Dictionary = blueprint_states[anchor]
+		plans.append({"anchor": anchor, "id": state.id, "rotation": state.rotation,
+			"footprint_dimensions": Blocks.dimensions(state.id)})
 	for worker: WorkerAI in get_workers():
 		workers.append(worker.serialize())
 	for enemy: EnemyAI in _enemies.get_children():
@@ -266,6 +275,7 @@ func deserialize(data: Dictionary) -> Error:
 	# 1. Czyścimy uchwyty przed encjami. Bez refundów, lootów i śmierci
 	# przy resetowaniu: zapas nowego świata pochodzi wyłącznie ze snapshotu.
 	_tasks.clear_tasks()
+	_clear_functional_entities()
 	for worker: WorkerAI in get_workers(false):
 		worker.autonomy_enabled = false
 		worker.clear_assignment()
@@ -438,6 +448,7 @@ func _generate_demo() -> void:
 	_feedback_budget = feedback_effects_per_tick
 	_crystal.reset_crystal(false)
 	_tasks.clear_tasks()
+	_clear_functional_entities()
 	# Najpierw kasujemy stare pokwitowania, potem jednostki. Reset nie zwraca
 	# materiałów z usuwanego świata i nie zostawia przywołanych kapsułek.
 	for worker in get_workers(false):
@@ -1056,7 +1067,7 @@ func _transfer_detached(detached: Array[Vector3i], changed_cells: Array[Vector3i
 		var anchor: Vector3i = _block_owners.get(cell, cell)
 		var state: Dictionary = block_states.get(anchor, {})
 		_pending_rotations[cell] = int(state.get("rotation", 0))
-		_pending_salvage[cell] = _salvage_materials(state if not state.is_empty() else {"id": voxels[i]}) if cell == anchor else []
+		_pending_salvage[cell] = _salvage_materials(state if not state.is_empty() else {"id": voxels[i], "material": _mined_material(voxels[i])}) if cell == anchor else []
 		pending_voxels[i] = voxels[i]
 		voxels[i] = 0
 		_pending.append(cell)
@@ -1144,7 +1155,7 @@ func _spawn_wave() -> void:
 		_pending_head += 1
 		var i := Integrity.index_of(cell)
 		# Zawalenie zachowuje pełnowymiarowe bryły; każda też może być zabrana.
-		var salvage: Array = _pending_salvage.get(cell, _salvage_materials({"id": pending_voxels[i]}))
+		var salvage: Array = _pending_salvage.get(cell, _salvage_materials({"id": pending_voxels[i], "material": _mined_material(pending_voxels[i])}))
 		for slot in range(salvage.size()):
 			var offset := Vector3((slot - (salvage.size() - 1) * 0.5) * 0.44, 0, 0)
 			spawn_debris(salvage[slot], to_global(Vector3(cell) + Vector3.ONE * 0.5 + offset), false, salvage.size() == 1)
@@ -1455,7 +1466,8 @@ func get_cell_collision_boxes(cell: Vector3i, pending: bool = false) -> Array[AA
 	var block_id := _sample(pending_voxels, cell) if pending else get_voxel_material(cell)
 	if block_id == 0:
 		return result
-	if not Blocks.is_buildable(block_id):
+	if pending or not Blocks.is_buildable(block_id) \
+			or (block_id == Blocks.SMALL and not _block_owners.has(cell)):
 		result.append(AABB(Vector3(cell), Vector3.ONE))
 		return result
 	var state := get_block_state(cell)
@@ -1488,7 +1500,17 @@ func get_block_state(cell: Vector3i) -> Dictionary:
 		var result: Dictionary = block_states[anchor].duplicate()
 		result.anchor = anchor
 		return result
-	return {"id": get_voxel_material(cell), "rotation": 0, "anchor": cell}
+	var material := get_voxel_material(cell)
+	return {"id": material, "rotation": 0, "anchor": cell, "material": _mined_material(material)}
+
+
+func get_block_cells(cell: Vector3i) -> Array[Vector3i]:
+	# Skała naturalna współdzieli historyczne ID2 z Małym Klockiem, lecz
+	# nie ma właściciela prefabu: edycja jego obrysu nie powiększa żyły skały.
+	if not _block_owners.has(cell):
+		return [cell]
+	var state := get_block_state(cell)
+	return _footprint(state.anchor, state.id, state.rotation)
 
 
 func get_blueprint_state(cell: Vector3i) -> Dictionary:
@@ -1663,7 +1685,7 @@ func _register_block(anchor: Vector3i, block_id: int, rotation: int, material_id
 	for occupied in _footprint(anchor, block_id, rotation):
 		voxels[Integrity.index_of(occupied)] = block_id
 		_block_owners[occupied] = anchor
-	if block_id in [Blocks.CHOPPING_BLOCK, Blocks.FORGE]:
+	if is_crafting_station(anchor):
 		_tasks.register_workstation(anchor)
 
 
@@ -1686,12 +1708,13 @@ func _remove_block(cell: Vector3i, changed: Array[Vector3i], mined: Array[Dictio
 	for slot in range(salvage.size()):
 		mined.append({"cell": anchor, "material": salvage[slot],
 			"offset": Vector3((slot - (salvage.size() - 1) * 0.5) * 0.44, 0, 0)})
-	for occupied in _footprint(anchor, state.id, state.rotation):
+	for occupied in get_block_cells(cell):
 		spawn_voxel_feedback(occupied, state.id)
 		voxels[Integrity.index_of(occupied)] = 0
 		_block_owners.erase(occupied)
 		changed.append(occupied)
 	block_states.erase(anchor)
+	_remove_functional_entity(anchor)
 	_tasks.unregister_workstation(anchor)
 
 
@@ -1774,8 +1797,9 @@ func request_mine(cell: Vector3i) -> bool:
 func is_crafting_station(cell: Vector3i) -> bool:
 	# Projekt nie jest stacją. Rekord i fizyczna siatka muszą wskazywać gotowy pień.
 	var id := get_voxel_material(cell)
-	return id in [Blocks.CHOPPING_BLOCK, Blocks.FORGE] \
-		and block_states.get(cell, {}).get("id", 0) == id
+	var anchor: Vector3i = _block_owners.get(cell, cell)
+	return Blocks.is_functional(id) and not Blocks.craft_inputs(id).is_empty() \
+		and block_states.get(anchor, {}).get("id", 0) == id
 
 
 func request_craft(cell: Vector3i) -> bool:
@@ -1790,7 +1814,7 @@ func complete_craft(cell: Vector3i, worker: Node3D, task_id: int) -> bool:
 		return false
 	var task: Dictionary = worker.current_task
 	var station_id := get_voxel_material(cell)
-	var expected_type := TaskManager.TaskType.CRAFT_SWORD if station_id == Blocks.FORGE else TaskManager.TaskType.CRAFT_PLANKS
+	var expected_type := TaskManager.TaskType.CRAFT_SWORD if Blocks.craft_output_material(station_id) == Blocks.SWORD else TaskManager.TaskType.CRAFT_PLANKS
 	if not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN \
 			or worker.state != WorkerAI.State.WORKING or worker.is_moving or not worker._at_anchor \
 			or worker._work_time < Blocks.craft_seconds(station_id) \
@@ -1799,7 +1823,7 @@ func complete_craft(cell: Vector3i, worker: Node3D, task_id: int) -> bool:
 			or not _tasks.resources_ready(task_id, worker.get_instance_id(), worker.carried_material) or not worker._can_work_here():
 		return false
 	var count := Blocks.craft_output_count(station_id)
-	var positions := _craft_output_positions(cell, count)
+	var positions := _craft_output_positions(cell, count, Blocks.craft_output_material(station_id))
 	if positions.size() != count:
 		return false # Brak miejsca nie zużywa żadnego składnika.
 	if not _tasks.consume_resources(task_id, worker.get_instance_id(), worker.carried_material):
@@ -1813,37 +1837,45 @@ func complete_craft(cell: Vector3i, worker: Node3D, task_id: int) -> bool:
 	return true
 
 
-func _craft_output_positions(cell: Vector3i, count: int = 2) -> Array[Vector3]:
+func _craft_output_positions(cell: Vector3i, count: int = 2, material_id: int = Blocks.WOOD_PLANK) -> Array[Vector3]:
 	var positions: Array[Vector3] = []
 	var bounds: Array[AABB] = []
-	# Dwie deski mieszczą się obok siebie na sąsiednim kafelku. Nie pojawiają
-	# się w pniu, murze, postaci ani we wcześniej odłożonym fizycznym surowcu.
-	for direction: Vector3i in VoxelPathfinder.CARDINAL:
-		for dy in [-1, 0]:
-			var support: Vector3i = cell + direction + Vector3i.UP * dy
-			if not _pathfinder.is_walkable(support) or get_voxel_material(support) == Blocks.STOCKPILE:
-				continue
-			for side in [-0.23, 0.23]:
-				var point := _pathfinder.surface_position(support) + Vector3(side, 0.25, 0)
-				var box := AABB(point - Vector3(0.2, 0.07, 0.2), Vector3(0.4, 0.14, 0.4))
-				if _warehouse._overlaps_voxels(point, pending_voxels) \
-						or _cell_contains_worker(Vector3i(point.floor())):
+	var resource_shape := Blocks.resource_shape(material_id) as BoxShape3D
+	var half_size: Vector3 = resource_shape.size * 0.5 + Vector3.ONE * 0.01
+	var seen: Dictionary = {}
+	var state := get_block_state(cell)
+	# Wyniki odkładamy przy całym obwodzie edytowalnej stacji, z uwzględnieniem
+	# rozmiaru surowca. Obrys nie musi mieć dostępu od strony swojej kotwicy.
+	for occupied: Vector3i in _footprint(state.anchor, state.id, state.rotation):
+		for direction: Vector3i in VoxelPathfinder.CARDINAL:
+			for dy in [-1, 0]:
+				var support: Vector3i = occupied + direction + Vector3i.UP * dy
+				if seen.has(support):
 					continue
-				var blocked := false
-				for previous: AABB in bounds:
-					blocked = blocked or box.intersects(previous)
-				for body: Node3D in _debris_root.get_children():
-					if body.picked_up or body.is_queued_for_deletion():
+				seen[support] = true
+				if not _pathfinder.is_walkable(support) or get_voxel_material(support) == Blocks.STOCKPILE:
+					continue
+				for side in [-0.23, 0.23]:
+					var point := _pathfinder.surface_position(support) + Vector3(side, maxf(0.25, half_size.y + 0.05), 0)
+					var box := AABB(point - half_size, half_size * 2.0)
+					if _warehouse._overlaps_voxels(point, pending_voxels) \
+							or _cell_contains_worker(Vector3i(point.floor())):
 						continue
-					var half := _warehouse._body_half_extents(body)
-					var occupied := AABB(to_local(body.global_position) - half, half * 2.0)
-					blocked = blocked or box.intersects(occupied.grow(0.02))
-				if blocked:
-					continue
-				positions.append(to_global(point))
-				bounds.append(box)
-				if positions.size() == count:
-					return positions
+					var blocked := false
+					for previous: AABB in bounds:
+						blocked = blocked or box.intersects(previous)
+					for body: Node3D in _debris_root.get_children():
+						if body.picked_up or body.is_queued_for_deletion():
+							continue
+						var half := _warehouse._body_half_extents(body)
+						var body_bounds := AABB(to_local(body.global_position) - half, half * 2.0)
+						blocked = blocked or box.intersects(body_bounds.grow(0.02))
+					if blocked:
+						continue
+					positions.append(to_global(point))
+					bounds.append(box)
+					if positions.size() == count:
+						return positions
 	return []
 
 
@@ -1917,14 +1949,12 @@ func _configure_blueprint_mesh() -> void:
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material.albedo_color = Color(0.15, 0.65, 1.0, 0.38)
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	var box := BoxMesh.new()
-	box.size = Vector3.ONE * 0.98
-	box.material = material
 	var instances := MultiMesh.new()
 	instances.transform_format = MultiMesh.TRANSFORM_3D
-	instances.mesh = box
+	instances.mesh = Blocks.create_mesh(Blocks.SMALL) # Authored prefab geometry.
 	instances.custom_aabb = AABB(Vector3.ZERO, Vector3(DIMENSIONS))
 	_blueprint_mesh.multimesh = instances
+	_blueprint_mesh.material_override = material
 	_blueprint_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
@@ -1943,7 +1973,7 @@ func _rebuild_blueprints() -> void:
 	_blueprint_mesh.multimesh.instance_count = cubes.size()
 	for i in range(cubes.size()):
 		_blueprint_mesh.multimesh.set_instance_transform(i,
-			Transform3D(Basis.IDENTITY, Vector3(cubes[i]) + Vector3.ONE * 0.5))
+			Blocks.placement_transform(Blocks.SMALL, int(blueprint_states[cubes[i]].rotation), cubes[i]))
 	for child in _blueprint_mesh.get_children():
 		child.free()
 	for block_id: int in groups:
@@ -2134,20 +2164,30 @@ func _chunk_region(key: Vector3i) -> Dictionary:
 
 
 func _snapshot_special_arrays() -> Dictionary:
-	if _special_arrays.is_empty():
-		for id: int in ChunkMesher.SPECIAL_IDS:
-			_special_arrays[id] = _special_mesh(id).surface_get_arrays(0)
+	if _catalog_revision != Blocks.registry_revision:
+		_special_arrays = Blocks.snapshot_mesher_definitions()
+		_special_meshes.clear()
+		_catalog_revision = Blocks.registry_revision
 	return _special_arrays.duplicate() # Nigdy nie mutujemy tablic źródłowych.
 
 
 func _snapshot_rotations(pending: bool) -> Dictionary:
 	if pending:
-		return _pending_rotations.duplicate()
+		var fragments := _pending_rotations.duplicate()
+		# Ten bufor jest opróżniany pojedynczymi komórkami. Całego prefabu
+		# nie powielamy na każdym fragmencie ani po usunięciu jego kotwicy.
+		fragments["__fragments"] = true
+		return fragments
 	var rotations: Dictionary = {}
+	var owners: Dictionary = {}
+	var definitions := _snapshot_special_arrays()
 	for anchor: Vector3i in block_states:
 		var state: Dictionary = block_states[anchor]
-		if state.id in ChunkMesher.SPECIAL_IDS:
+		if not bool(definitions.get(state.id, {}).get("greedy_cube", false)):
 			rotations[anchor] = state.rotation
+			for occupied: Vector3i in _footprint(anchor, state.id, state.rotation):
+				owners[Integrity.index_of(occupied)] = anchor
+	rotations["__owners"] = owners # Deduplicate authored multi-cell special geometry.
 	return rotations
 
 
@@ -2300,7 +2340,9 @@ func _mesh_from_surfaces(surfaces: Array) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	for surface: Dictionary in surfaces:
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface.arrays)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, Blocks.terrain_material(surface.material))
+		var material: Material = Blocks.mesh_material(surface.block_id, surface.material_index) \
+			if surface.has("block_id") else Blocks.terrain_material(surface.material)
+		mesh.surface_set_material(mesh.get_surface_count() - 1, material)
 	return mesh
 
 
@@ -2415,9 +2457,8 @@ func _build_mesh(data: PackedByteArray, for_collision: bool = false,
 
 func _cube_sample(data: PackedByteArray, cell: Vector3i, for_collision: bool = false) -> int:
 	var block_id := _sample(data, cell)
-	if for_collision and block_id in [Blocks.CHOPPING_BLOCK, Blocks.FORGE]:
-		return block_id
-	return 0 if block_id in [Blocks.STOCKPILE, Blocks.STAIRS, Blocks.WEAPON_RACK, Blocks.CHOPPING_BLOCK, Blocks.FORGE] else block_id
+	var entry: Dictionary = _snapshot_special_arrays().get(block_id, {})
+	return 0 if not entry.is_empty() and (entry.is_functional or not entry.greedy_cube) else block_id
 
 
 func _special_mesh(block_id: int) -> ArrayMesh:
@@ -2432,6 +2473,7 @@ func _rack_occupies(cell: Vector3i) -> bool:
 
 
 func _sync_functional_blocks() -> void:
+	_sync_prefab_entities()
 	_warehouse.set_stockpile_cells(get_stockpile_cells())
 	var needed: Dictionary = {}
 	for anchor: Vector3i in block_states:
@@ -2454,3 +2496,54 @@ func _sync_functional_blocks() -> void:
 		rack.configure(self)
 		rack.set_active(true)
 		_additional_racks.append(rack)
+
+
+func get_functional_entity(cell: Vector3i) -> Node3D:
+	var anchor: Vector3i = _block_owners.get(cell, cell)
+	return _functional_entities.get(anchor) as Node3D
+
+
+func _sync_prefab_entities() -> void:
+	if not is_instance_valid(_functional_root):
+		return
+	var needed: Dictionary = {}
+	for anchor: Vector3i in block_states:
+		var state: Dictionary = block_states[anchor]
+		if Blocks.is_functional(state.id) and get_voxel_material(anchor) == state.id:
+			needed[anchor] = state
+	for anchor: Vector3i in _functional_entities.keys():
+		var instance := _functional_entities[anchor] as Node3D
+		if not needed.has(anchor) or not is_instance_valid(instance) \
+				or instance.get_meta("block_id", -1) != int(needed[anchor].id) \
+				or instance.get_meta("rotation", -1) != int(needed[anchor].rotation):
+			_remove_functional_entity(anchor)
+	for anchor: Vector3i in needed:
+		if _functional_entities.has(anchor):
+			continue
+		var state: Dictionary = needed[anchor]
+		var scene := Blocks.get_scene(state.id)
+		var instance := scene.instantiate() as Node3D
+		instance.name = "Block%d_%d_%d_%d" % [state.id, anchor.x, anchor.y, anchor.z]
+		var offset: Vector3 = Blocks.definition(state.id).anchor_offset
+		instance.transform = Blocks.placement_transform(state.id, state.rotation, anchor) \
+			* Transform3D(Basis.IDENTITY, offset)
+		instance.set_meta("world", self)
+		instance.set_meta("cell", anchor)
+		instance.set_meta("block_id", int(state.id))
+		instance.set_meta("rotation", int(state.rotation))
+		_functional_entities[anchor] = instance
+		if instance.has_method("configure_block"):
+			instance.configure_block(self, anchor, state.rotation)
+		_functional_root.add_child(instance) # Business scripts start only on a real build.
+
+
+func _remove_functional_entity(anchor: Vector3i) -> void:
+	var instance := _functional_entities.get(anchor) as Node3D
+	_functional_entities.erase(anchor)
+	if is_instance_valid(instance):
+		instance.free() # Removes its physical RID before the next grid/collider update.
+
+
+func _clear_functional_entities() -> void:
+	for anchor: Vector3i in _functional_entities.keys():
+		_remove_functional_entity(anchor)

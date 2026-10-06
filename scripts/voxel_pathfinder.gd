@@ -128,7 +128,7 @@ func rebuild(data: PackedByteArray) -> void:
 	last_update_cell_count = Integrity.VOLUME
 	for point_id in range(_voxels.size()):
 		var block_id := _voxels[point_id]
-		if block_id == 0 or block_id in [Catalog.CHOPPING_BLOCK, Catalog.FORGE]:
+		if block_id == 0 or Catalog.navigation_obstacle(block_id):
 			continue
 		var cell := _cell_from_id(point_id)
 		if block_id in [Catalog.STAIRS, Catalog.STOCKPILE]:
@@ -407,8 +407,8 @@ func _is_walkable_snapshot(cell: Vector3i) -> bool:
 func _is_walkable_support(cell: Vector3i) -> bool:
 	if not _solid(cell):
 		return false
-	if _voxels[Integrity.index_of(cell)] in [Catalog.CHOPPING_BLOCK, Catalog.FORGE]:
-		return false # Stół roboczy obsługujemy z boku, nie chodzimy po nim.
+	if Catalog.navigation_obstacle(_voxels[Integrity.index_of(cell)]):
+		return false # Scene metadata reserves workstation surfaces for work.
 	for overhead in _clearance_cells(cell, surface_position(cell).y):
 		if _solid(overhead) or _tree_occupancy.has(overhead):
 			return false
@@ -608,7 +608,7 @@ func can_siege_step(a: Vector3i, b: Vector3i) -> bool:
 func _siege_support_available(cell: Vector3i) -> bool:
 	if not _solid(cell) or is_stockpile_blocked(cell):
 		return false
-	if _voxels[Integrity.index_of(cell)] in [Catalog.CHOPPING_BLOCK, Catalog.FORGE]:
+	if Catalog.navigation_obstacle(_voxels[Integrity.index_of(cell)]):
 		return false
 	# Do not tunnel through the support below an occupied plate by treating
 	# its resource pile as a voxel wall that enemies could simply mine away.
@@ -744,7 +744,7 @@ func _ensure_siege_graph(force_immediate: bool = false) -> bool:
 		# Zapytanie AI nie skanuje ponownie 196608 bajtów świata.
 		for point_id: int in _solid_point_ids:
 			var block_id := _voxels[point_id]
-			if block_id == 0 or block_id in [Catalog.CHOPPING_BLOCK, Catalog.FORGE]:
+			if block_id == 0 or Catalog.navigation_obstacle(block_id):
 				continue
 			var cell := _cell_from_id(point_id)
 			if block_id in [Catalog.STAIRS, Catalog.STOCKPILE]:
