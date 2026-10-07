@@ -10,6 +10,20 @@ var checks := 0
 var failures := 0
 
 
+class PhysicsInvocation:
+	extends Node
+	signal finished
+	var callback: Callable
+
+	func _physics_process(_delta: float) -> void:
+		set_physics_process(false)
+		# Jolt direct body state is available in a physics notification even
+		# with its separate thread enabled. The callback may intentionally
+		# exercise multiple deterministic AI timer steps on this same tick.
+		callback.call()
+		finished.emit()
+
+
 func _initialize() -> void:
 	call_deferred("_run")
 
@@ -74,12 +88,23 @@ func _run() -> void:
 		worker.set_physics_process(false)
 	for enemy in enemies:
 		enemy.set_physics_process(false)
-	_test_event_interrupts(world, workers[0], enemies[0])
-	_test_intercept_reuse(world, workers[1], enemies)
-	_test_manual_cooldown(workers[2])
-	_test_wall_visibility_cache(world, enemies[0])
+	await _in_physics(func() -> void:
+		_test_event_interrupts(world, workers[0], enemies[0])
+		_test_intercept_reuse(world, workers[1], enemies)
+		_test_manual_cooldown(workers[2])
+		_test_wall_visibility_cache(world, enemies[0]))
+	# Resume outside the physics notification before freeing the scene.
+	await process_frame
 	scene.free()
 	_finish()
+
+
+func _in_physics(callback: Callable) -> void:
+	var invocation := PhysicsInvocation.new()
+	invocation.callback = callback
+	root.add_child(invocation)
+	await invocation.finished
+	invocation.queue_free()
 
 
 func _finish() -> void:
@@ -138,7 +163,7 @@ func _test_real_ticks(workers: Array[WorkerAI], enemies: Array[EnemyAI]) -> void
 	_check(_sum_metric(workers, "task_polls") > 0, "staggering does not starve civilian autonomy")
 	_check(_sum_metric(workers, "threat_scans") > 0, "staggering still samples threats")
 	_check(enemies[0].global_position.distance_to(initial_position) > 0.05,
-		"kinematic movement advances between heavy polling ticks")
+		"CharacterBody movement advances between heavy polling ticks")
 	_check(_sum_metric(enemies, "path_queries") == enemies.size(),
 		"valid siege routes are planned once, not recalculated every physics tick")
 	print("AI_METRICS: %d enemies, %d physics ticks, %d group scans (unthrottled baseline %d)." % [

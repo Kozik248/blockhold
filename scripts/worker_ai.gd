@@ -1,7 +1,7 @@
 class_name WorkerAI
 extends CharacterBody3D
 ## PoC ruchu po grafie. Origin = stopy; kapsułka zajmuje < 2 m wysokości.
-## Ruch kinematyczny move_toward; bez grawitacji i kolizji z ruchomym gruzem.
+## Ruch przez CharacterBody3D; wspólny motor schodów i swobodnego spadania.
 
 signal movement_cancelled(reason: String)
 signal destination_reached(cell: Vector3i)
@@ -12,6 +12,7 @@ signal died
 
 const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
 const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
+const Locomotion = preload("res://scripts/agent_locomotion.gd")
 
 @export_range(0.1, 10.0) var move_speed := 1.5
 @export var autonomy_enabled := false
@@ -20,6 +21,7 @@ const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
 @export var knight_attack_seconds := 1.5
 @export var knight_sense_radius := 8.0
 @export_range(1, 60, 1) var ai_tick_interval := 12
+@export var kill_z := -30.0
 @export_group("Visual feedback")
 @export_range(0.0, 0.2, 0.005) var walk_bob_height := 0.065
 @export_range(0.1, 6.0, 0.1) var walk_steps_per_second := 2.4
@@ -28,7 +30,7 @@ const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
 
 enum Role { CIVILIAN, KNIGHT }
 enum State { IDLE, MOVING_TO_TASK, WORKING, HAULING, FETCHING_RESOURCE, FLEEING,
-	EQUIPPING, GUARDING, INTERCEPTING, IN_COMBAT, DEAD }
+	EQUIPPING, GUARDING, INTERCEPTING, IN_COMBAT, DEAD, FALLING }
 var role: Role = Role.CIVILIAN
 var health := 100
 var state: State = State.IDLE:
@@ -70,11 +72,13 @@ var _waypoint_index := 0
 var _segment_to := Vector3i.ZERO
 var _at_anchor := true
 var _returning_to_anchor := false
+var _return_support := Vector3i.ZERO # Original live destination of a retraced step.
 var _occupancy_revision := 0
 var _restored_cargo_pending := false
 var _restored_step_pending := false
 var _ai_poll_slot := PollingSchedule.claim_slot()
 var _selected_intercept_cell := Vector3i(-1, -1, -1)
+var _contact_initialized := false
 ## Liczniki diagnostyczne; nie są częścią zapisu stanu gry.
 var polling_metrics := {"task_polls": 0, "threat_scans": 0, "knight_scans": 0,
 	"path_queries": 0, "intercept_plans": 0}
@@ -89,10 +93,11 @@ func serialize() -> Dictionary:
 		"cell": current_cell, "role": int(role), "health": health,
 		"max_health": max_health, "carried_material": carried_material,
 		"autonomy_enabled": autonomy_enabled,
+		"falling": state == State.FALLING, "velocity": velocity,
 		"segment": {
 			"at_anchor": _at_anchor, "target": _segment_to,
 			"waypoints": _waypoints.duplicate(), "waypoint_index": _waypoint_index,
-			"returning": _returning_to_anchor,
+			"returning": _returning_to_anchor, "return_support": _return_support,
 		},
 	}
 
@@ -130,6 +135,15 @@ func deserialize(data: Dictionary) -> void:
 	if health == 0:
 		state = State.DEAD
 	_restore_step(data.get("segment", {}))
+	_contact_initialized = false
+	if bool(data.get("falling", false)) and health > 0:
+		state = State.FALLING
+		velocity.y = minf(0.0, Vector3(data.get("velocity", Vector3.ZERO)).y)
+		is_moving = false
+		_path.clear()
+		_waypoints.clear()
+		_at_anchor = true
+		_restored_step_pending = false
 	_poll_time = 0.0
 	role_changed.emit(role)
 	health_changed.emit(health, max_health)
@@ -147,6 +161,7 @@ func _restore_step(segment: Dictionary) -> void:
 	_at_anchor = false
 	_segment_to = target
 	_returning_to_anchor = bool(segment.get("returning", false))
+	_return_support = segment.get("return_support", target)
 	_waypoints.assign(points)
 	_waypoint_index = index
 	if not _returning_to_anchor and not _pathfinder.can_step(current_cell, target, true):
@@ -160,6 +175,7 @@ func _restore_step(segment: Dictionary) -> void:
 		reverse.append(_world.to_global(_pathfinder.surface_position(current_cell)))
 		_waypoints = reverse
 		_waypoint_index = 0
+		_return_support = target
 		_segment_to = current_cell
 		_returning_to_anchor = true
 	_path.assign([current_cell] if _returning_to_anchor else [current_cell, _segment_to])
@@ -221,8 +237,8 @@ func configure(pathfinder: VoxelPathfinder, world: Node3D) -> void:
 	add_to_group("voxel_workers")
 	# Menedżer świata (priorytet 0) aktualizuje graf PRZED ruchem pracownika.
 	process_physics_priority = 10
-	collision_layer = 0
-	collision_mask = 0
+	Locomotion.configure(self)
+	_contact_initialized = false
 
 
 func reset_to(cell: Vector3i) -> bool:
@@ -235,6 +251,7 @@ func reset_to(cell: Vector3i) -> bool:
 	# Jawny spawn/reset to jedyne miejsce, które teleportuje pracownika.
 	is_moving = false
 	velocity = Vector3.ZERO
+	_contact_initialized = false
 	_path.clear()
 	_waypoints.clear()
 	_at_anchor = true
@@ -252,7 +269,7 @@ func reset_to(cell: Vector3i) -> bool:
 
 
 func move_to(target_cell: Vector3i) -> bool:
-	if _pathfinder == null or not is_alive():
+	if _pathfinder == null or not is_alive() or state == State.FALLING:
 		return false
 	# Zmiana rozkazu w połowie kroku zachowuje rozpoczęty odcinek.
 	# Nie szukamy 'najbliższego' punktu po drugiej stronie ściany/przepaści.
@@ -282,55 +299,127 @@ func move_to(target_cell: Vector3i) -> bool:
 	return true
 
 
-func _begin_segment(next_cell: Vector3i) -> void:
+func _begin_segment(next_cell: Vector3i) -> bool:
+	var points := _pathfinder.transition_waypoints(current_cell, next_cell, true)
+	if points.is_empty():
+		# A sliced graph rebuild can pause new steps; it cannot complete one.
+		_waypoints.clear()
+		_waypoint_index = 0
+		return false
 	_segment_to = next_cell
 	_at_anchor = false
 	_waypoints.clear()
 	_waypoint_index = 0
 	# Pathfinder odpowiada za rzeczywistą geometrię stopni i zwykłych bloków.
-	for waypoint in _pathfinder.transition_waypoints(current_cell, next_cell, true):
+	for waypoint in points:
 		_waypoints.append(_world.to_global(waypoint))
+	return true
 
 
 func _physics_process(delta: float) -> void:
-	if not is_alive():
+	if not is_alive() or delta <= 0.0 or not is_instance_valid(_world) or not is_instance_valid(_pathfinder):
 		if is_instance_valid(_feedback):
 			_feedback.reset_pose()
+		return
+	if global_position.y < kill_z:
+		_die("Pracownik wpadł w przepaść.")
+		return
+	var previous := global_position
+	var support := Locomotion.support_cell(self, _world)
+	var controlled_step := is_moving and Locomotion.allows_air_transition(
+		self, _world, _pathfinder, current_cell, _segment_to, _at_anchor)
+	if state != State.FALLING and not controlled_step \
+			and (support == Locomotion.INVALID or (_contact_initialized and not is_on_floor())):
+		_enter_falling()
+	if state == State.FALLING:
+		# Ładunek odczytany z zapisu w powietrzu też musi wrócić do fizyki.
+		if carried_material > 0:
+			var saved_y := velocity.y
+			abort_task("Spadam — upuszczam ładunek.")
+			state = State.FALLING
+			velocity.y = saved_y
+		Locomotion.tick_falling(self, delta)
+		_contact_initialized = true
+		if global_position.y < kill_z:
+			_die("Pracownik wpadł w przepaść.")
+		elif is_on_floor():
+			var landing := Locomotion.support_cell(self, _world)
+			if landing != Locomotion.INVALID:
+				_recover_landing(landing)
+		_update_visual_feedback(delta, false)
 		return
 	if autonomy_enabled and not _restored_step_pending:
 		if _restored_cargo_pending and not is_moving:
 			_recover_restored_cargo()
 		if role == Role.KNIGHT:
-			_tick_knight(delta)
+			# Don't cancel a riser halfway through to attack in midair.
+			if not controlled_step or is_on_floor():
+				_tick_knight(delta)
 		elif is_instance_valid(_tasks):
 			_scan_threats(delta)
 			_tick_brain(delta)
-	if not is_moving or delta <= 0.0:
+	if not is_moving:
+		Locomotion.tick_idle(self, delta)
+		_contact_initialized = true
 		_update_visual_feedback(delta, false)
 		return
-	var previous := global_position
-	var budget := move_speed * delta
-	# Stała prędkość niezależna od FPS; reszta kroku przechodzi na kolejny odcinek.
-	while is_moving and budget > 0.0:
-		var target := _waypoints[_waypoint_index]
-		var distance := global_position.distance_to(target)
-		if distance > budget:
-			global_position = global_position.move_toward(target, budget)
-			break
-		global_position = target
-		budget -= distance
-		_waypoint_index += 1
-		if _waypoint_index == _waypoints.size():
-			current_cell = _segment_to
-			_at_anchor = true
-			_returning_to_anchor = false
-			_path_index += 1
-			if _path_index == _path.size():
-				_finish()
-			else:
-				_begin_segment(_path[_path_index])
-	velocity = (global_position - previous) / delta if is_moving else Vector3.ZERO
+	if _at_anchor and not _begin_segment(_path[_path_index]):
+		Locomotion.tick_idle(self, delta)
+		_contact_initialized = true
+		_update_visual_feedback(delta, false)
+		return
+	var motion := Locomotion.advance_waypoints(self, _world, _pathfinder, current_cell,
+		_segment_to, _waypoints, _waypoint_index, move_speed, delta)
+	_contact_initialized = true
+	_waypoint_index = motion.index
+	if motion.falling:
+		_enter_falling()
+	elif _waypoint_index >= _waypoints.size():
+		current_cell = _segment_to
+		_at_anchor = true
+		_returning_to_anchor = false
+		_path_index += 1
+		if _path_index >= _path.size():
+			_finish()
+		else:
+			_begin_segment(_path[_path_index])
 	_update_visual_feedback(delta, not global_position.is_equal_approx(previous))
+	if global_position.y < kill_z:
+		_die("Pracownik wpadł w przepaść.")
+
+
+func _enter_falling() -> void:
+	if state == State.FALLING or not is_alive():
+		return
+	var falling_y := minf(velocity.y, 0.0)
+	var reason := "Utrata podłoża — spadam i porzucam zadanie."
+	if movement_cancelled.is_connected(abort_task):
+		movement_cancelled.emit(reason)
+	else:
+		abort_task(reason)
+		movement_cancelled.emit(reason)
+	_waypoints.clear()
+	_waypoint_index = 0
+	_at_anchor = true
+	_returning_to_anchor = false
+	state = State.FALLING
+	velocity = Vector3(0, falling_y, 0)
+
+
+func _recover_landing(cell: Vector3i) -> void:
+	current_cell = cell
+	_segment_to = cell
+	_at_anchor = true
+	_returning_to_anchor = false
+	_path.clear()
+	_waypoints.clear()
+	_waypoint_index = 0
+	_path_index = 1
+	velocity = Vector3.ZERO
+	_skipped_tasks.clear()
+	_poll_time = 0.0
+	state = State.GUARDING if role == Role.KNIGHT else State.IDLE
+	status_changed.emit("Wylądowałem na %s. Wracam do działania." % cell)
 
 
 func _heavy_poll_ready() -> bool:
@@ -338,9 +427,13 @@ func _heavy_poll_ready() -> bool:
 
 
 func _on_graph_changed() -> void:
+	if not is_inside_tree():
+		return
 	var occupancy_change := _occupancy_revision != _pathfinder.occupancy_revision
 	_occupancy_revision = _pathfinder.occupancy_revision
 	_skipped_tasks.clear()
+	if state == State.FALLING:
+		return # Nigdy nie zerujemy narastającej prędkości spadania.
 	# commit_build usuwa projekt i emituje graf synchronicznie. Dopiero po
 	# powrocie zatwierdzamy zużycie ładunku; własny sukces nie jest interruptem.
 	if _committing_build or _chopping_tree:
@@ -350,6 +443,10 @@ func _on_graph_changed() -> void:
 	if is_moving and not _pathfinder.is_path_valid(_path, maxi(0, _path_index - 1)):
 		if occupancy_change and _reroute_around_stockpile():
 			return
+		var support := Locomotion.support_cell(self, _world)
+		if support == Locomotion.INVALID:
+			_enter_falling()
+			return
 		is_moving = false
 		velocity = Vector3.ZERO
 		_feedback.update_motion(false, 0.0)
@@ -357,6 +454,15 @@ func _on_graph_changed() -> void:
 		last_interrupt_reason = "Droga przerwana — ruch anulowany."
 		movement_cancelled.emit(last_interrupt_reason)
 		status_changed.emit(last_interrupt_reason)
+		# A deleted destination must not leave a cancelled half-step as the
+		# planning origin forever. Keep the actual position on the live floor.
+		if is_on_floor() or not _contact_initialized:
+			current_cell = support
+			_segment_to = support
+			_at_anchor = true
+			_returning_to_anchor = false
+			_waypoints.clear()
+			_waypoint_index = 0
 	elif autonomy_enabled and state == State.WORKING:
 		if not _pathfinder.is_walkable(current_cell) or not _can_work_here():
 			abort_task("Utrata dostępu do miejsca pracy.")
@@ -394,6 +500,7 @@ func _reroute_around_stockpile() -> bool:
 	reverse.append(_world.to_global(_pathfinder.surface_position(current_cell)))
 	_waypoints = reverse
 	_waypoint_index = 0
+	_return_support = _segment_to
 	_segment_to = current_cell
 	_returning_to_anchor = true
 	_path = route
@@ -470,6 +577,8 @@ func clear_assignment() -> void:
 
 
 func abort_task(reason: String) -> void:
+	var was_falling := state == State.FALLING
+	var falling_y := velocity.y
 	_restored_cargo_pending = false
 	_restored_step_pending = false
 	var was_fleeing := state == State.FLEEING
@@ -497,6 +606,9 @@ func abort_task(reason: String) -> void:
 	_poll_time = 0.5
 	last_interrupt_reason = reason
 	status_changed.emit(reason)
+	if was_falling:
+		state = State.FALLING
+		velocity.y = falling_y
 
 
 func _tick_brain(delta: float) -> void:
@@ -1115,19 +1227,29 @@ func take_damage(amount: int, _attacker: Node3D = null) -> void:
 	_feedback.flash_hit()
 	_world.spawn_hit_feedback(global_position + Vector3.UP * 0.9)
 	health = maxi(0, health - amount)
-	health_changed.emit(health, max_health)
 	if health == 0:
-		# Węzeł pozostaje jako uchwyt sceny do resetu R; kapsułka znika.
-		# Zwalniamy również ewentualne zadanie i fizyczny ładunek cywila.
-		abort_task("Pracownik poległ. Home: rozpocznij próbę od nowa.")
-		state = State.DEAD
-		_panic_enemies.clear()
-		hide()
-		died.emit()
+		_die("Pracownik poległ. Home: rozpocznij próbę od nowa.")
+	else:
+		health_changed.emit(health, max_health)
+
+
+func _die(reason: String) -> void:
+	if state == State.DEAD:
+		return
+	health = 0
+	health_changed.emit(health, max_health)
+	abort_task(reason)
+	state = State.DEAD
+	velocity = Vector3.ZERO
+	_path.clear()
+	_waypoints.clear()
+	_panic_enemies.clear()
+	hide()
+	died.emit() # HomeCrystal.civilian_count() widzi od razu brak żywego cywila.
 
 
 func request_rearm(rack: Node3D) -> bool:
-	if not is_alive() or role != Role.CIVILIAN or not autonomy_enabled \
+	if not is_alive() or state == State.FALLING or role != Role.CIVILIAN or not autonomy_enabled \
 			or not is_instance_valid(rack) or rack.get("_world") != _world or not rack.is_available():
 		return false
 	if not rack.has_equipment():

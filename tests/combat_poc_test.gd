@@ -471,8 +471,16 @@ func _test_round_end_and_detached_targets() -> void:
 		_tick(world)
 	_check(worker.health == worker_hp and enemy.health == enemy_hp,
 		"destroying the crystal freezes both melee timers without post-game damage")
-	_check(worker.global_position == worker_position and enemy.global_position == enemy_position,
-		"combatants stay in place after the round ends")
+	_check(Vector2(worker.global_position.x, worker.global_position.z).is_equal_approx(
+		Vector2(worker_position.x, worker_position.z)) \
+		and Vector2(enemy.global_position.x, enemy.global_position.z).is_equal_approx(
+			Vector2(enemy_position.x, enemy_position.z)),
+		"round-ended combatants receive no horizontal movement input")
+	# AI stops after the crystal dies, but CharacterBody gravity must still run.
+	# Jolt may settle a newly configured capsule by its tiny safe margin.
+	_check(absf(worker.global_position.y - worker_position.y) <= 0.005 \
+		and absf(enemy.global_position.y - enemy_position.y) <= 0.005,
+		"idle physics only allows bounded floor-contact settling on this flat arena")
 	scene.free()
 
 	scene = _fixture()
@@ -534,9 +542,21 @@ func _test_melee_obstructions() -> void:
 		worker._physics_process(DT)
 	_check(enemy.health == before, "blocked knight cannot damage an enemy through newly inserted voxels")
 	# Utrata podpory podczas zwarcia natychmiast odbiera możliwość uderzenia.
-	world.voxels[I.index_of(worker.current_cell)] = 0
-	changed.assign([worker.current_cell])
+	# The preceding interception may already have moved the physical feet to
+	# the next cell while current_cell still names the segment's old source.
+	# Center this controlled fixture on its actual flat support before deleting
+	# that floor, otherwise recovery to an intact neighboring cell is correct.
+	var feet: Vector3 = world.to_local(worker.global_position)
+	var actual_support := Vector3i(floori(feet.x), floori(feet.y - 0.05), floori(feet.z))
+	_put(worker, world, actual_support)
+	worker.state = WorkerAI.State.IN_COMBAT
+	worker._knight_target = weakref(enemy)
+	_check(CombatRules.can_melee(worker, enemy), "loss-of-floor fixture begins in reachable supported melee")
+	world.voxels[I.index_of(actual_support)] = 0
+	changed.assign([actual_support])
 	world.get_node("VoxelPathfinder").update_cells(world.voxels, changed)
+	worker._physics_process(DT)
+	_check(worker.state == WorkerAI.State.FALLING, "physically deleted floor interrupts knight combat before another AI action")
 	_check(not CombatRules.can_melee(worker, enemy), "unsupported combatant cannot continue melee from floating coordinates")
 	scene.free()
 

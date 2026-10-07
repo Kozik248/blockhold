@@ -45,7 +45,7 @@ func _run() -> void:
 	_manager.save_path = SAVE_PATH
 	_remove_test_files()
 	_test_snapshot_and_compressed_roundtrip()
-	_test_partial_multi_input_refunds()
+	await _test_partial_multi_input_refunds()
 	_test_collapse_staging_survives_load()
 	_test_collapsing_build_receipts()
 	_test_invalid_state_does_not_destroy_world()
@@ -376,7 +376,12 @@ func _test_partial_multi_input_refunds() -> void:
 	_check(_live(world, 3).size() == 1 and world.get_workers()[0].carried_material == C.WOOD_PLANK,
 		"repeated partial-recipe load cannot duplicate delivered ingredients or cargo")
 	var loaded_worker: Node = world.get_workers()[0]
-	loaded_worker._physics_process(1.0 / 60.0)
+	# CharacterBody movement uses the engine's physics delta and space sync;
+	# recovery must run in real ticks, never a synthetic body callback.
+	loaded_worker.set_physics_process(true)
+	await physics_frame
+	await physics_frame
+	loaded_worker.set_physics_process(false)
 	_check(loaded_worker.carried_material == C.WOOD_PLANK or _live(world, C.WOOD_PLANK).size() == 1,
 		"fresh IDLE brain conserves carried resource while recovering autonomous logistics")
 	scene.free()

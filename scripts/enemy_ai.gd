@@ -8,9 +8,10 @@ signal state_changed(new_state: int)
 
 const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
 const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
+const Locomotion = preload("res://scripts/agent_locomotion.gd")
 var _feedback: VisualFeedback
 
-enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT }
+enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT, FALLING }
 @export_range(0.1, 10.0) var move_speed := 1.2
 @export_range(0.01, 30.0) var wall_attack_seconds := 2.0
 @export_range(0.01, 30.0) var crystal_attack_seconds := 1.0
@@ -19,6 +20,7 @@ enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT }
 @export_range(0.01, 30.0) var melee_attack_seconds := 1.5
 @export_range(1, 1000) var melee_damage := 20
 @export_range(1, 60, 1) var ai_tick_interval := 12
+@export var kill_z := -30.0
 
 var health := 80
 var state: State = State.MOVING_TO_CRYSTAL
@@ -45,6 +47,9 @@ var _ai_poll_slot := PollingSchedule.claim_slot()
 var _wall_visibility_revision := -1
 var _wall_hit_position := Vector3.ZERO
 var _wall_route_cell := Vector3i(-1, -1, -1)
+var _movement_applied := false
+var _controlled_air_step := false
+var _contact_initialized := false
 var polling_metrics := {"knight_scans": 0, "path_queries": 0, "wall_visibility_checks": 0}
 
 
@@ -54,6 +59,7 @@ func serialize() -> Dictionary:
 		"cell": current_cell, "health": health, "max_health": max_health,
 		"segment": {"at_anchor": _at_anchor, "target": _segment_to,
 			"waypoints": _waypoints.duplicate(), "waypoint_index": _waypoint_index},
+		"falling": state == State.FALLING, "velocity": velocity,
 	}
 
 
@@ -75,17 +81,22 @@ func deserialize(data: Dictionary) -> void:
 	_awaiting_removal = false
 	_retry_time = 0.0
 	_graph_dirty = true
-	state = State.MOVING_TO_CRYSTAL
-	velocity = Vector3.ZERO
+	state = State.FALLING if bool(data.get("falling", false)) else State.MOVING_TO_CRYSTAL
+	velocity = data.get("velocity", Vector3.ZERO) if state == State.FALLING else Vector3.ZERO
+	velocity.x = 0.0
+	velocity.z = 0.0
+	_contact_initialized = false
 	is_moving = false
 	_at_anchor = true
 	_segment_to = current_cell
 	_path.clear()
+	_path_index = 1
 	_waypoints.clear()
+	_waypoint_index = 0
 	var segment: Dictionary = data.get("segment", {})
 	var points: Array = segment.get("waypoints", [])
 	var index := int(segment.get("waypoint_index", 0))
-	if not _dead and not bool(segment.get("at_anchor", true)) \
+	if not _dead and state != State.FALLING and not bool(segment.get("at_anchor", true)) \
 			and not points.is_empty() and index >= 0 and index < points.size():
 		_at_anchor = false
 		_segment_to = segment.get("target", current_cell)
@@ -93,7 +104,7 @@ func deserialize(data: Dictionary) -> void:
 		_waypoint_index = index
 		_path.assign([current_cell, _segment_to])
 		_path_index = 1
-		is_moving = _pathfinder.can_step(current_cell, _segment_to)
+		is_moving = Locomotion.can_transition(_world, _pathfinder, current_cell, _segment_to)
 	_feedback.reset_pose()
 
 
@@ -130,9 +141,15 @@ func configure(pathfinder: VoxelPathfinder, world: Node3D, crystal: Node3D, star
 	_attack_time = 0.0
 	_wall_visibility_revision = -1
 	health = max_health
+	velocity = Vector3.ZERO
+	_contact_initialized = false
+	is_moving = false
+	_path.clear()
+	_path_index = 1
+	_waypoints.clear()
+	_waypoint_index = 0
 	_feedback.reset_pose()
-	collision_layer = 0
-	collision_mask = 0
+	Locomotion.configure(self)
 	process_physics_priority = 5
 	add_to_group("voxel_enemies")
 	return true
@@ -152,7 +169,8 @@ func take_damage(amount: int, attacker: Node3D = null) -> void:
 		_die(true)
 	elif _is_knight(attacker) and CombatRules.can_melee(self, attacker):
 		# Trafienie natychmiast przerywa także rozpoczęte bicie muru/kryształu.
-		_engage(attacker)
+		if state != State.FALLING:
+			_engage(attacker)
 
 
 func despawn() -> void:
@@ -177,16 +195,101 @@ func _die(drop_loot: bool) -> void:
 	queue_free()
 
 
+func _enter_falling() -> void:
+	if state == State.FALLING:
+		return
+	# Upadek ma priorytet nad ciosem i całą trasą oblężenia. Nie pozostawiamy
+	# rozpoczętego licznika, który mógłby uderzyć z innego piętra po lądowaniu.
+	_combat_target = null
+	_attack_time = 0.0
+	_wall_cell = Vector3i(-1, -1, -1)
+	_wall_visibility_revision = -1
+	_wall_route_cell = Vector3i(-1, -1, -1)
+	_awaiting_removal = false
+	_path.clear()
+	_path_index = 1
+	_waypoints.clear()
+	_waypoint_index = 0
+	_at_anchor = true
+	_segment_to = current_cell
+	_graph_dirty = true
+	_retry_time = 0.0
+	is_moving = false
+	velocity.x = 0.0
+	velocity.z = 0.0
+	velocity.y = minf(0.0, velocity.y)
+	_set_state(State.FALLING)
+	_feedback.reset_pose()
+
+
+func _recover_after_landing(support_cell: Vector3i) -> void:
+	# Komórka oznacza podporę pod STOPAMI, nie komórkę mieszczącą tułów.
+	# Nie przenosimy kapsułki do środka: zachowujemy pozycję kontaktu Jolta.
+	current_cell = support_cell
+	_segment_to = support_cell
+	_at_anchor = true
+	_path.clear()
+	_path_index = 1
+	_waypoints.clear()
+	_waypoint_index = 0
+	velocity = Vector3.ZERO
+	is_moving = false
+	_graph_dirty = true
+	_retry_time = 0.0
+	_set_state(State.MOVING_TO_CRYSTAL)
+
+
 func _physics_process(delta: float) -> void:
 	if not is_alive() or delta <= 0.0:
 		return
-	velocity = Vector3.ZERO
+	if global_position.y < kill_z:
+		_die(false) # Łup w pustce jest nieosiągalny, więc nie tworzymy go.
+		return
+	var support := Locomotion.support_cell(self, _world)
+	var stepping := state == State.MOVING_TO_CRYSTAL \
+		and Locomotion.allows_air_transition(self, _world, _pathfinder,
+			current_cell, _segment_to, _at_anchor)
+	_controlled_air_step = stepping and not is_on_floor()
+	if state != State.FALLING and not stepping \
+			and (support.x < 0 or (_contact_initialized and not is_on_floor())):
+		_enter_falling()
+	if state == State.FALLING:
+		Locomotion.tick_falling(self, delta)
+		_contact_initialized = true
+		if global_position.y < kill_z:
+			_die(false)
+			return
+		support = Locomotion.support_cell(self, _world)
+		if is_on_floor() and support.x >= 0:
+			_recover_after_landing(support)
+		return
+	# Jeden ruch fizyczny także podczas czekania, bicia muru oraz walki.
+	# _tick_grounded_ai() może wcześnie wrócić, ale nie pomija grawitacji.
+	_movement_applied = false
+	velocity.x = 0.0
+	velocity.z = 0.0
 	is_moving = false
+	_tick_grounded_ai(delta)
+	if not _movement_applied:
+		Locomotion.tick_idle(self, delta)
+	_contact_initialized = true
+	if global_position.y < kill_z:
+		_die(false)
+		return
+	support = Locomotion.support_cell(self, _world)
+	stepping = state == State.MOVING_TO_CRYSTAL \
+		and Locomotion.allows_air_transition(self, _world, _pathfinder,
+			current_cell, _segment_to, _at_anchor)
+	if not stepping and (support.x < 0 or not is_on_floor()):
+		_enter_falling()
+
+
+func _tick_grounded_ai(delta: float) -> void:
 	# Koniec rundy zatrzymuje również walkę wręcz, nie tylko marsz do kryształu.
 	if not is_instance_valid(_crystal) or not _crystal.is_alive():
 		return
 	# Walka z sąsiednim rycerzem ma pierwszeństwo przed całą logiką oblężenia.
-	if _tick_combat(delta):
+	if not _controlled_air_step and _tick_combat(delta):
 		return
 	_retry_time = maxf(0.0, _retry_time - delta)
 	if _at_anchor and current_cell == _crystal.cell and _pathfinder.is_walkable(current_cell):
@@ -206,17 +309,25 @@ func _physics_process(delta: float) -> void:
 		return
 	var next_cell := _path[_path_index] if _at_anchor else _segment_to
 	# Brak podporu nie jest ścianą. Nie niszczymy dna ani nie przeskakujemy dziury.
-	if not _pathfinder.can_siege_step(current_cell, next_cell):
+	var open_step := Locomotion.can_transition(_world, _pathfinder, current_cell, next_cell)
+	if not open_step and not _pathfinder.can_siege_step(current_cell, next_cell):
+		# Cel kroku mógł zniknąć, choć wróg jeszcze stoi nad starą podporą.
+		# Przerwanie segmentu umożliwia nowy A* z faktycznego pola bez
+		# przesuwania jednostki do środka; brak podłogi przejmie FALLING.
+		if not _at_anchor:
+			var support := Locomotion.support_cell(self, _world)
+			if support.x >= 0:
+				_recover_after_landing(support)
 		_set_state(State.MOVING_TO_CRYSTAL)
 		return
-	if not _pathfinder.can_step(current_cell, next_cell):
+	if not open_step:
 		_attack_wall(next_cell, delta)
 		return
 	_set_state(State.MOVING_TO_CRYSTAL)
 	_wall_cell = Vector3i(-1, -1, -1)
 	_awaiting_removal = false
-	if _at_anchor:
-		_begin_segment(next_cell)
+	if _at_anchor and not _begin_segment(next_cell):
+		return # Graf może chwilowo wstrzymać wydanie nowych waypointów.
 	_advance_segment(delta)
 
 
@@ -288,34 +399,31 @@ func _replan() -> void:
 	_path_index = 1
 
 
-func _begin_segment(next_cell: Vector3i) -> void:
+func _begin_segment(next_cell: Vector3i) -> bool:
+	var points := _pathfinder.transition_waypoints(current_cell, next_cell)
+	if points.is_empty():
+		return false
 	_segment_to = next_cell
 	_at_anchor = false
 	_waypoint_index = 0
 	_waypoints.clear()
-	for waypoint in _pathfinder.transition_waypoints(current_cell, next_cell):
+	for waypoint in points:
 		_waypoints.append(_world.to_global(waypoint))
+	return true
 
 func _advance_segment(delta: float) -> void:
-	var previous := global_position
-	var budget := move_speed * delta
-	is_moving = true
-	# Budżet kończy się na jednym odcinku. Następny krok ponownie sprawdzi mur.
-	while _waypoint_index < _waypoints.size() and budget > 0.0:
-		var destination := _waypoints[_waypoint_index]
-		var distance := global_position.distance_to(destination)
-		if distance > budget:
-			global_position = global_position.move_toward(destination, budget)
-			break
-		global_position = destination
-		budget -= distance
-		_waypoint_index += 1
-		if _waypoint_index == _waypoints.size():
-			current_cell = _segment_to
-			_at_anchor = true
-			_path_index += 1
-			is_moving = false
-	velocity = (global_position - previous) / delta
+	var result := Locomotion.advance_waypoints(self, _world, _pathfinder,
+		current_cell, _segment_to, _waypoints, _waypoint_index, move_speed, delta)
+	_movement_applied = true
+	_waypoint_index = int(result.index)
+	is_moving = bool(result.moving)
+	if bool(result.falling):
+		_enter_falling()
+	elif _waypoint_index >= _waypoints.size():
+		current_cell = _segment_to
+		_at_anchor = true
+		_path_index += 1
+		is_moving = false
 
 
 func _attack_wall(next_cell: Vector3i, delta: float) -> void:
@@ -374,13 +482,26 @@ func _can_hit(cell: Vector3i) -> bool:
 
 
 func _on_graph_changed() -> void:
+	if not is_inside_tree():
+		return # Tree removals can emit navigation changes during scene teardown.
 	_graph_dirty = true
 	_wall_visibility_revision = -1
-	# Zostawiamy waypoints i pozycję rozpoczętego odcinka. Odtworzenie podpory
-	# pozwoli ruszyć dalej bez teleportacji; aż do tego czasu wróg stoi.
+	# Zmiana grafu nie kasuje pionowej prędkości spadającej jednostki.
+	if state == State.FALLING:
+		return
+	if _configured and is_instance_valid(_world) \
+			and Locomotion.support_cell(self, _world).x < 0 \
+			and not (state == State.MOVING_TO_CRYSTAL \
+				and Locomotion.allows_air_transition(self, _world, _pathfinder,
+					current_cell, _segment_to, _at_anchor)):
+		_enter_falling()
+		return
+	# Zostawiamy waypointy rozpoczętego odcinka tylko wtedy, gdy fizyczna
+	# podpora istnieje. Zniknięcie podłogi przejmie następny tick fizyki.
 	if not _at_anchor and not _pathfinder.can_step(current_cell, _segment_to):
 		is_moving = false
-		velocity = Vector3.ZERO
+		velocity.x = 0.0
+		velocity.z = 0.0
 
 
 func _set_state(value: State) -> void:

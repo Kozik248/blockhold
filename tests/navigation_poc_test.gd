@@ -13,6 +13,10 @@ var _failures := 0
 
 
 func _initialize() -> void:
+	# Four times as many real ticks with a matching time scale keeps the motor's
+	# simulation delta at 1/60 s while shortening the integration test's wait.
+	Engine.physics_ticks_per_second = 240
+	Engine.time_scale = 4.0
 	call_deferred("_run")
 
 
@@ -21,8 +25,10 @@ func _run() -> void:
 	_test_step_rules()
 	_test_local_updates()
 	_test_incremental_equivalence()
-	_test_worker()
-	_test_world_collapse()
+	await _test_worker()
+	await _test_world_collapse()
+	Engine.time_scale = 1.0
+	Engine.physics_ticks_per_second = 60
 	if _failures == 0:
 		print("PASS: navigation PoC regression suite (%d checks)." % _checks)
 	else:
@@ -206,37 +212,59 @@ func _test_incremental_equivalence() -> void:
 
 
 func _test_worker() -> void:
-	var world := Node3D.new()
+	# The previous bare Node3D + Worker.new() fixture had no capsule, physics
+	# colliders or live voxel API. It cannot exercise CharacterBody gravity.
+	var scene: Node = load("res://scenes/main.tscn").instantiate()
+	var world: Node3D = scene.get_node("VoxelWorldManager")
+	world.generate_on_ready = false
+	world.enable_controls = false
+	world.visual_feedback_enabled = false
+	world.preset = 0
 	world.transform = Transform3D(Basis(Vector3.UP, 0.37), Vector3(4.0, 2.0, -3.0))
-	root.add_child(world)
-	var nav = Pathfinder.new()
-	world.add_child(nav)
+	root.add_child(scene)
+	world.set_physics_process(false)
+	scene.get_node("PlayerController").set_physics_process(false)
+	scene.get_node("CameraBase").controls_enabled = false
+	world.get_home_crystal().set_physics_process(false)
+	world.get_enemy_spawner().set_physics_process(false)
+	var ground: StaticBody3D = scene.get_node("Ground")
+	ground.collision_layer = 0
+	ground.collision_mask = 0
+	ground.get_node("CollisionShape3D").disabled = true
+	var nav: VoxelPathfinder = world.get_node("VoxelPathfinder")
 	var stairs: Array[Vector3i] = [Vector3i(2, 0, 4), Vector3i(3, 1, 4), Vector3i(4, 2, 4), Vector3i(5, 3, 4), Vector3i(6, 3, 4)]
 	var data := _data_for(stairs)
+	world.voxels = data
+	world._rebuild_static()
 	nav.rebuild(data)
-	var worker = Worker.new()
-	world.add_child(worker)
-	worker.configure(nav, world)
-	worker.set_physics_process(false)
+	var worker: WorkerAI = world.get_node("WorkerAI")
+	worker.autonomy_enabled = false
 	_check(worker.reset_to(stairs[0]), "worker can be placed on a walkable support")
 	_check(worker.global_position.is_equal_approx(world.to_global(nav.surface_position(stairs[0]))), "worker feet use transformed voxel world coordinates")
+	_check(await _await_floor(worker), "authored worker capsule establishes actual Jolt floor contact")
 	_check(worker.move_to(stairs[-1]), "worker accepts reachable stair destination")
 	var avoids_solids := true
 	for frame in range(1000):
 		if not worker.is_moving:
 			break
-		worker._physics_process(1.0 / 60.0)
+		await physics_frame
 		var feet: Vector3 = world.to_local(worker.global_position)
 		var inside := Vector3i((feet + Vector3.UP * 0.01).floor())
 		if Integrity.contains(inside) and data[Integrity.index_of(inside)] > 0:
 			avoids_solids = false
 	_check(not worker.is_moving and worker.current_cell == stairs[-1], "worker reaches top of three one-block stairs")
 	_check(avoids_solids, "ascending route lifts feet over each stair face")
-	_check(worker.global_position.is_equal_approx(world.to_global(nav.surface_position(stairs[-1]))), "worker arrives exactly at destination top center")
+	_check(worker.global_position.distance_to(world.to_global(nav.surface_position(stairs[-1]))) <= 0.03,
+		"worker arrives at destination top center within motor and floor-contact tolerance")
+	_check(worker.is_on_floor() and worker.state != Worker.State.FALLING,
+		"ascending route finishes on a real floor rather than hovering at an AStar point")
 	_check(worker.move_to(stairs[0]), "worker accepts descending stair route")
-	_advance_worker(worker)
+	await _advance_worker(worker)
 	_check(not worker.is_moving and worker.current_cell == stairs[0], "worker returns down all stairs")
-	_check(worker.global_position.is_equal_approx(world.to_global(nav.surface_position(stairs[0]))), "descending route ends at exact initial feet position")
+	_check(worker.global_position.distance_to(world.to_global(nav.surface_position(stairs[0]))) <= 0.03,
+		"descending route ends at initial feet position within motor and floor-contact tolerance")
+	_check(worker.is_on_floor() and worker.state != Worker.State.FALLING,
+		"descending route finishes on the actual lower support")
 
 	var line: Array[Vector3i] = []
 	for x in range(1, 7):
@@ -244,54 +272,83 @@ func _test_worker() -> void:
 	var unrelated := Vector3i(10, 0, 10)
 	data = _data_for(line)
 	data[Integrity.index_of(unrelated)] = 1
+	world.voxels = data
+	world._rebuild_static()
 	nav.rebuild(data)
 	worker.reset_to(line[0])
+	_check(await _await_floor(worker), "redirect fixture establishes its changed physical floor")
 	worker.move_to(line[-1])
-	worker._physics_process(0.1)
+	await _advance_frames(6)
 	var before: Vector3 = worker.global_position
 	_check(worker.move_to(line[0]), "worker can redirect toward origin during an active segment")
 	_check(worker.global_position.is_equal_approx(before), "new destination never teleports the worker to an anchor")
-	_advance_worker(worker)
+	await _advance_worker(worker)
 	_check(worker.current_cell == line[0] and not worker.is_moving, "redirected route finishes at the new target")
 
 	worker.reset_to(line[0])
+	await _await_floor(worker)
 	worker.move_to(line[-1])
-	worker._physics_process(0.1)
+	await _advance_frames(6)
 	before = worker.global_position
 	data[Integrity.index_of(unrelated)] = 0
+	world.voxels = data
+	world._rebuild_static()
 	nav.update_cells(data, [unrelated])
 	_check(worker.is_moving, "unrelated graph edit does not cancel an intact route")
 	_check(worker.global_position.is_equal_approx(before), "unrelated update does not move the worker")
 	data[Integrity.index_of(line[3])] = 0
+	world.voxels = data
+	world._rebuild_static()
 	nav.update_cells(data, [line[3]])
 	_check(not worker.is_moving, "future support deletion cancels movement synchronously")
 	_check(not worker.last_interrupt_reason.is_empty(), "interruption exposes a reason for task management")
 	_check(worker.global_position.is_equal_approx(before), "cancelled worker stays exactly at interruption position")
-	worker._physics_process(1.0)
-	_check(worker.global_position.is_equal_approx(before), "cancelled route cannot continue on the next physics tick")
+	await _advance_frames(10)
+	_check(Vector2(worker.global_position.x, worker.global_position.z).distance_to(
+		Vector2(before.x, before.z)) < 0.001 and absf(worker.global_position.y - before.y) < 0.01,
+		"cancelled route cannot continue while real physics keeps the standing worker grounded")
 
 	# Both endpoints still exist when a low ceiling invalidates their edge.
 	var low := Vector3i(2, 0, 2)
 	var high := Vector3i(3, 1, 2)
 	var ceiling := Vector3i(2, 3, 2)
 	data = _data_for([low, high])
+	world.voxels = data
+	world._rebuild_static()
 	nav.rebuild(data)
 	worker.reset_to(low)
+	await _await_floor(worker)
 	worker.move_to(high)
-	worker._physics_process(0.1)
+	await _advance_frames(6)
 	before = worker.global_position
 	data[Integrity.index_of(ceiling)] = 1
+	world.voxels = data
+	world._rebuild_static()
 	nav.update_cells(data, [ceiling])
 	_check(nav.is_walkable(low) and nav.is_walkable(high), "ceiling interruption retains both support nodes")
 	_check(not worker.is_moving and worker.global_position.is_equal_approx(before), "worker also cancels when only a future edge disappears")
-	world.free()
+	scene.free()
+	await process_frame
 
 
 func _advance_worker(worker: Node) -> void:
 	for frame in range(1000):
 		if not worker.is_moving:
 			return
-		worker._physics_process(1.0 / 60.0)
+		await physics_frame
+
+
+func _advance_frames(count: int) -> void:
+	for _frame in range(count):
+		await physics_frame
+
+
+func _await_floor(worker: WorkerAI) -> bool:
+	for _frame in range(120):
+		await physics_frame
+		if worker.is_on_floor() and worker.state != Worker.State.FALLING:
+			return true
+	return false
 
 
 func _test_world_collapse() -> void:
@@ -302,7 +359,7 @@ func _test_world_collapse() -> void:
 	world.enable_controls = false
 	world.set_physics_process(false)
 	root.add_child(scene)
-	var nav: Node = world.get_node("VoxelPathfinder")
+	var nav: VoxelPathfinder = world.get_node("VoxelPathfinder")
 	var worker: Node = world.get_node("WorkerAI")
 	worker.set_physics_process(false)
 	_check(nav.astar.get_point_count() > 0, "tower top is present in initial navigation graph")
@@ -320,9 +377,10 @@ func _test_world_collapse() -> void:
 	root.add_child(scene)
 	nav = world.get_node("VoxelPathfinder")
 	worker = world.get_node("WorkerAI")
-	worker.set_physics_process(false)
+	worker.autonomy_enabled = false
+	_check(await _await_floor(worker), "world stair demo establishes actual floor contact")
 	_check(worker.move_to(Vector3i(12, 4, 8)), "demonstration scene connects spawn to upper platform")
-	worker._physics_process(0.1)
+	await _advance_frames(6)
 	var before: Vector3 = worker.global_position
 	world.request_remove_voxel(Vector3i(7, 3, 8))
 	world._physics_process(0.0)

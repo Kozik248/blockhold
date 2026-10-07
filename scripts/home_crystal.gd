@@ -243,7 +243,8 @@ func _spawn_space_clear(stand: Vector3i) -> bool:
 			if bounds.intersects(occupied.grow(0.02)):
 				return false
 	var inventory: WarehouseInventory = _world.get_node("WarehouseMarker")
-	for body: DebrisBlock in _world.get_node("Debris").get_children():
+	# Both loose pooled DebrisBlock and lightweight StoredResource occupy space.
+	for body: Node3D in _world.get_node("Debris").get_children():
 		if body.picked_up or body.is_queued_for_deletion():
 			continue
 		var half := inventory._body_half_extents(body)

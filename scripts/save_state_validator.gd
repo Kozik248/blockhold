@@ -168,10 +168,15 @@ static func _unit(record: Variant) -> bool:
 	if not record is Dictionary or not _entity_transform(record) or not _cell(record.get("cell")) \
 			or not _integer(record.get("max_health"), 1, 10000) or not _integer(record.get("health"), 1, record.max_health):
 		return false
+	if (record.has("falling") and not record.falling is bool) \
+			or (record.has("velocity") and not _vector(record.velocity)):
+		return false
 	var segment: Variant = record.get("segment")
 	if not segment is Dictionary or not segment.get("at_anchor") is bool or not _cell(segment.get("target")) \
 			or not segment.get("waypoints") is Array or segment.waypoints.size() > 16 \
 			or not _integer(segment.get("waypoint_index"), 0, segment.waypoints.size()):
+		return false
+	if segment.has("return_support") and not _cell(segment.return_support):
 		return false
 	for point: Variant in segment.waypoints:
 		if not _vector(point):

@@ -11,6 +11,8 @@ var checks := 0
 var failures := 0
 
 func _initialize() -> void:
+	Engine.physics_ticks_per_second = 240
+	Engine.time_scale = 4.0 # Keep a normal 1/60 simulation delta, run fixtures faster.
 	call_deferred("_run")
 
 func _check(condition: bool, message: String) -> void:
@@ -23,37 +25,71 @@ func _fixture() -> Node:
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	world.preset = 6 # Stała geometria testu niezależnie od domyślnej wyspy.
+	world.enable_controls = false
+	world.visual_feedback_enabled = false
+	world.threaded_chunk_updates = false
 	root.add_child(scene)
 	world.set_physics_process(false)
 	world.get_warehouse().set_physics_process(false)
 	var worker: Node = world.get_node("WorkerAI")
 	worker.set_physics_process(false)
 	worker.autonomy_enabled = false
-	for body in world.get_node("Debris").get_children():
-		body.free()
+	world._clear_debris() # Return pooled bodies through their actual lifecycle.
 	world.place_blueprint(PLATE, 10)
 	world.commit_build(PLATE, Catalog.build_material(Catalog.STOCKPILE))
 	worker.reset_to(START)
 	worker.move_speed = 2.0
+	worker.set_physics_process(true)
+	for _tick in range(30):
+		await _step()
+		if worker.is_on_floor():
+			break
+	_check(worker.is_on_floor(), "fixture establishes an actual Jolt floor contact")
+	worker.set_physics_process(false)
 	return scene
 
 func _run() -> void:
-	_test_mid_step_reverse()
-	_test_occupied_source_escape()
-	_test_wait_for_crossing_actor()
-	_test_plate_shape_queries()
-	_test_haul_service_destination_blocked_mid_step()
-	_test_fetch_service_destination_blocked_mid_step()
+	await _test_mid_step_reverse()
+	await _test_occupied_source_escape()
+	await _test_wait_for_crossing_actor()
+	await _test_plate_shape_queries()
+	await _test_haul_service_destination_blocked_mid_step()
+	await _test_fetch_service_destination_blocked_mid_step()
+	Engine.physics_ticks_per_second = 60
+	Engine.time_scale = 1.0
 	print("%s: stockpile reroute (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)
 
+
+func _step() -> int:
+	var previous := Engine.get_physics_frames()
+	await physics_frame
+	await process_frame
+	return maxi(1, Engine.get_physics_frames() - previous)
+
+
+func _enter_plate(world: Node, worker: Node) -> bool:
+	# The 15 cm riser now takes real collision-swept ticks. Observe an actual
+	# crossing rather than pretending one synthetic 0.25 s tick moved 0.5 m.
+	worker.set_physics_process(true)
+	for _tick in range(60):
+		await _step()
+		if not world.is_stockpile_clear(PLATE) and not worker._at_anchor \
+				and worker._segment_to == PLATE:
+			worker.set_physics_process(false)
+			return true
+		if not worker.is_moving:
+			break
+	worker.set_physics_process(false)
+	return false
+
 func _test_mid_step_reverse() -> void:
-	var scene := _fixture()
+	var scene: Node = await _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	worker.carried_material = 3
 	_check(worker.move_to(DESTINATION) and worker._segment_to == PLATE, "empty plate is the shortest route")
-	worker._physics_process(0.25)
+	_check(await _enter_plate(world, worker), "the capsule physically begins entering the empty plate")
 	var before: Vector3 = worker.global_position
 	_check(not world.is_stockpile_clear(PLATE), "actor already entering plate prevents HAUL deposit")
 	# Simulate an external stored body sliding into the plate, bypassing HAUL's
@@ -64,10 +100,11 @@ func _test_mid_step_reverse() -> void:
 		"blocked current segment reverses with the carried material retained")
 	var continuous := true
 	var avoided := true
+	worker.set_physics_process(true)
 	for tick in range(240):
 		var old: Vector3 = worker.global_position
-		worker._physics_process(DT)
-		continuous = continuous and worker.global_position.distance_to(old) <= worker.move_speed * DT + 0.0001
+		var elapsed := await _step()
+		continuous = continuous and worker.global_position.distance_to(old) <= worker.move_speed * DT * elapsed + 0.002
 		avoided = avoided and worker.current_cell != PLATE
 		if not worker.is_moving:
 			break
@@ -77,22 +114,23 @@ func _test_mid_step_reverse() -> void:
 	scene.free()
 
 func _test_occupied_source_escape() -> void:
-	var scene := _fixture()
+	var scene: Node = await _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	worker.reset_to(PLATE)
 	world.deposit_resource(2, PLATE)
 	_check(not world.get_node("VoxelPathfinder").is_walkable(PLATE), "occupied source remains removed from public graph")
 	_check(worker.move_to(DESTINATION), "worker may leave its newly occupied source")
+	worker.set_physics_process(true)
 	for tick in range(120):
-		worker._physics_process(DT)
+		await _step()
 		if not worker.is_moving:
 			break
 	_check(worker.current_cell == DESTINATION, "escape reaches a free support without enabling transit through stock")
 	scene.free()
 
 func _test_wait_for_crossing_actor() -> void:
-	var scene := _fixture()
+	var scene: Node = await _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	# Use the existing worker as the passing actor; no animation or autonomous
@@ -104,7 +142,7 @@ func _test_wait_for_crossing_actor() -> void:
 	scene.free()
 
 func _test_plate_shape_queries() -> void:
-	var scene := _fixture()
+	var scene: Node = await _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	_check(world.is_solid_at(Vector3(PLATE) + Vector3(0.5, 0.1, 0.5)), "plate material obstructs physical reach")
 	_check(not world.is_solid_at(Vector3(PLATE) + Vector3(0.5, 0.4, 0.5)), "stored resource remains accessible in open plate cell")
@@ -116,7 +154,7 @@ func _test_plate_shape_queries() -> void:
 
 
 func _test_haul_service_destination_blocked_mid_step() -> void:
-	var scene := _fixture()
+	var scene: Node = await _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	var inventory: Node = world.get_warehouse()
@@ -130,7 +168,7 @@ func _test_haul_service_destination_blocked_mid_step() -> void:
 	var access: Vector3i = worker._warehouse_access()
 	_check(access == PLATE and worker.move_to(access) and worker._segment_to == access,
 		"HAUL service destination is the empty neighboring plate and current step")
-	worker._physics_process(0.25)
+	_check(await _enter_plate(world, worker), "HAUL physically begins its service-plate crossing")
 	var before: Vector3 = worker.global_position
 	var blocker: Node = world.deposit_resource(2, PLATE)
 	_check(blocker != null and worker.global_position.is_equal_approx(before),
@@ -142,10 +180,11 @@ func _test_haul_service_destination_blocked_mid_step() -> void:
 	var continuous := true
 	var avoided := true
 	var interrupted := false
+	worker.set_physics_process(true)
 	for tick in range(600):
 		var old: Vector3 = worker.global_position
-		worker._physics_process(DT)
-		continuous = continuous and worker.global_position.distance_to(old) <= worker.move_speed * DT + 0.0001
+		var elapsed := await _step()
+		continuous = continuous and worker.global_position.distance_to(old) <= worker.move_speed * DT * elapsed + 0.002
 		avoided = avoided and worker.current_cell != PLATE
 		interrupted = interrupted or not worker.last_interrupt_reason.is_empty()
 		if worker.state == WorkerAI.State.IDLE and worker.carried_material == 0:
@@ -159,7 +198,7 @@ func _test_haul_service_destination_blocked_mid_step() -> void:
 
 
 func _test_fetch_service_destination_blocked_mid_step() -> void:
-	var scene := _fixture()
+	var scene: Node = await _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	var inventory: Node = world.get_warehouse()
@@ -186,7 +225,7 @@ func _test_fetch_service_destination_blocked_mid_step() -> void:
 	_check(worker._build_pickup == PLATE and worker.move_to(worker._build_pickup)
 		and worker._segment_to == PLATE,
 		"FETCH service destination is the empty neighboring plate and current step")
-	worker._physics_process(0.25)
+	_check(await _enter_plate(world, worker), "FETCH physically begins its service-plate crossing")
 	var before: Vector3 = worker.global_position
 	var blocker: Node = world.deposit_resource(2, PLATE)
 	_check(blocker != null and worker.global_position.is_equal_approx(before),
@@ -201,10 +240,11 @@ func _test_fetch_service_destination_blocked_mid_step() -> void:
 	var avoided := true
 	var interrupted := false
 	var carried_original := false
+	worker.set_physics_process(true)
 	for tick in range(900):
 		var old: Vector3 = worker.global_position
-		worker._physics_process(DT)
-		continuous = continuous and worker.global_position.distance_to(old) <= worker.move_speed * DT + 0.0001
+		var elapsed := await _step()
+		continuous = continuous and worker.global_position.distance_to(old) <= worker.move_speed * DT * elapsed + 0.002
 		avoided = avoided and worker.current_cell != PLATE
 		interrupted = interrupted or not worker.last_interrupt_reason.is_empty()
 		carried_original = carried_original or worker.carried_material == Catalog.build_material(Catalog.SMALL)
