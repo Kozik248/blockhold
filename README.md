@@ -2,6 +2,10 @@
 
 Gotowy projekt dla Godot 4.4+ z wbudowanym Jolt. Zweryfikowano w lokalnym Godot 4.7.2. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
 
+**Boczny katalog budowy**: po lewej wybierz Kamień, Drewno lub Funkcje, a następnie klocek z przewijanej siatki podkategorii. Na dole są tylko Mine, Quarry, Craft i Summon. Kategorie i sekcje edytujesz w prefabach; UI i instrukcja: [BUILD_MENU.md](BUILD_MENU.md).
+
+**Identyfikatory bloków mają typ `BlockCatalog.BlockType`**. Generator, budowanie, nawigacja i logistyka używają nazw enuma; niejawne przekazanie `int` do enumowego API jest błędem kompilacji. Wartości ID i bajty istniejących zapisów pozostają zgodne, również dla własnych prefabów. Mapa ID, receptury surowców i zmienione API: [BLOCK_TYPES.md](BLOCK_TYPES.md).
+
 **Agenci podlegają grawitacji**: marsz, oczekiwanie, praca i walka używają `CharacterBody3D.move_and_slide()`. Utrata podpory przerywa zadanie i upuszcza ładunek; stan `FALLING` blokuje ruch poziomy. Po lądowaniu jednostka odzyskuje komórkę z rzeczywistej geometrii, a zejście poniżej Y=-30 powoduje śmierć i aktualizuje populację. Zapis zachowuje spadanie oraz prędkość. Kod i próba ze zniszczeniem słupa: [AGENT_GRAVITY.md](AGENT_GRAVITY.md).
 
 **Bloki są teraz edytowalnymi scenami `.tscn`**: katalog pobiera ich nazwy, koszty, obrysy, modele i receptury z `BlockDefinition`, a nowe sceny dodane do `BlockRegistry → Block Scenes` automatycznie pojawiają się w menu. Podgląd używa sceny źródłowej, konstrukcje zachowują greedy meshing lub grupowane powierzchnie chunków, a budynki funkcyjne własne węzły i kolizje. Instrukcja edycji Kuźni i dodania pierwszego prefabu: [PREFAB_BLOCKS.md](PREFAB_BLOCKS.md). [Podgląd](output/prefab-preview.png).
@@ -105,7 +109,7 @@ Main (Node3D)
 │           ├── MeshInstance3D (współdzielony BoxMesh)
 │           └── CollisionShape3D (współdzielony BoxShape3D)
 ├── HUD (CanvasLayer; panel stanu)
-├── MainHUD (CanvasLayer; dolny pasek i sub-panele)
+├── MainHUD (CanvasLayer; boczny katalog, dolne akcje i panel kamieniołomu)
 ├── QuarryMarker (Node3D; żółty obszar)
 ├── PlayerController (Node; narzędzia)
 └── GameFlowManager (CanvasLayer, Always; pauza i porażka)

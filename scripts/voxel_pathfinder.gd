@@ -118,20 +118,20 @@ func rebuild(data: PackedByteArray) -> void:
 	siege_astar.clear() # Koszt zwolnienia starego cache należy do ładowania świata.
 	_solid_point_ids.clear()
 	for point_id in range(_voxels.size()):
-		if _voxels[point_id] > 0:
+		if _voxels[point_id] != Catalog.BlockType.AIR:
 			_solid_point_ids[point_id] = true
-		if _voxels[point_id] == Catalog.STAIRS:
+		if _voxels[point_id] == Catalog.BlockType.STAIRS:
 			_refresh_stair_rotation(_cell_from_id(point_id))
 	astar.clear()
 	# Powierzchnia ma zwykle kilka tysięcy punktów, a nie VOLUME punktów.
 	astar.reserve_space(Integrity.SIZE_X * Integrity.SIZE_Z * 2)
 	last_update_cell_count = Integrity.VOLUME
 	for point_id in range(_voxels.size()):
-		var block_id := _voxels[point_id]
-		if block_id == 0 or Catalog.navigation_obstacle(block_id):
+		var block_type: Catalog.BlockType = _voxels[point_id] as Catalog.BlockType
+		if block_type == Catalog.BlockType.AIR or Catalog.navigation_obstacle(block_type):
 			continue
 		var cell := _cell_from_id(point_id)
-		if block_id in [Catalog.STAIRS, Catalog.STOCKPILE]:
+		if block_type in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
 			if is_walkable(cell):
 				astar.add_point(point_id, surface_position(cell))
 		elif _cube_clearance_free(cell, point_id):
@@ -166,7 +166,7 @@ func update_cells(data: PackedByteArray, changed_cells: Array[Vector3i]) -> void
 			continue
 		_voxels[Integrity.index_of(changed)] = data[Integrity.index_of(changed)]
 		var changed_id := Integrity.index_of(changed)
-		if _voxels[changed_id] > 0:
+		if _voxels[changed_id] != Catalog.BlockType.AIR:
 			_solid_point_ids[changed_id] = true
 		else:
 			_solid_point_ids.erase(changed_id)
@@ -201,7 +201,7 @@ func set_stockpile_occupancy(cells: Array[Vector3i]) -> void:
 	var dirty: Dictionary = {}
 	if _voxels.size() == Integrity.VOLUME:
 		for cell: Vector3i in changed:
-			if _voxels[Integrity.index_of(cell)] == Catalog.STOCKPILE:
+			if _voxels[Integrity.index_of(cell)] == Catalog.BlockType.STOCKPILE:
 				dirty[cell] = true
 				# Wnętrze grafu oblężenia może mieć podporę również pod płytą.
 				# Zajęty magazyn blokuje wtedy głowę i prześwit tego punktu.
@@ -213,7 +213,7 @@ func set_stockpile_occupancy(cells: Array[Vector3i]) -> void:
 
 
 func is_stockpile_blocked(cell: Vector3i) -> bool:
-	return _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.STOCKPILE \
+	return _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.BlockType.STOCKPILE \
 		and _stockpile_occupancy.has(cell)
 
 
@@ -328,7 +328,7 @@ func _advance_ordinary_update() -> void:
 			return
 		_raw_change_seen[changed] = true
 		var changed_id := Integrity.index_of(changed)
-		if _voxels[changed_id] > 0:
+		if _voxels[changed_id] != Catalog.BlockType.AIR:
 			_solid_point_ids[changed_id] = true
 		else:
 			_solid_point_ids.erase(changed_id)
@@ -407,7 +407,7 @@ func _is_walkable_snapshot(cell: Vector3i) -> bool:
 func _is_walkable_support(cell: Vector3i) -> bool:
 	if not _solid(cell):
 		return false
-	if Catalog.navigation_obstacle(_voxels[Integrity.index_of(cell)]):
+	if Catalog.navigation_obstacle(_voxels[Integrity.index_of(cell)] as Catalog.BlockType):
 		return false # Scene metadata reserves workstation surfaces for work.
 	for overhead in _clearance_cells(cell, surface_position(cell).y):
 		if _solid(overhead) or _tree_occupancy.has(overhead):
@@ -419,13 +419,13 @@ func surface_position(cell: Vector3i) -> Vector3:
 	# Początek CharacterBody3D to stopy, a nie środek kapsułki.
 	if is_stair(cell):
 		return _stair_transform(cell) * STAIR_HIGH_TREAD
-	if _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.STOCKPILE:
+	if _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.BlockType.STOCKPILE:
 		return Vector3(cell) + Vector3(0.5, Catalog.STOCKPILE_HEIGHT, 0.5)
 	return Vector3(cell) + Vector3(0.5, 1.0, 0.5)
 
 
 func is_stair(cell: Vector3i) -> bool:
-	return _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.STAIRS
+	return _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.BlockType.STAIRS
 
 
 func transition_waypoints(a: Vector3i, b: Vector3i, ignore_occupied_start: bool = false) -> Array[Vector3]:
@@ -608,7 +608,7 @@ func can_siege_step(a: Vector3i, b: Vector3i) -> bool:
 func _siege_support_available(cell: Vector3i) -> bool:
 	if not _solid(cell) or is_stockpile_blocked(cell):
 		return false
-	if Catalog.navigation_obstacle(_voxels[Integrity.index_of(cell)]):
+	if Catalog.navigation_obstacle(_voxels[Integrity.index_of(cell)] as Catalog.BlockType):
 		return false
 	# Do not tunnel through the support below an occupied plate by treating
 	# its resource pile as a voxel wall that enemies could simply mine away.
@@ -646,7 +646,7 @@ func _connection_level(cell: Vector3i, outward: Vector3i) -> float:
 
 
 func _is_stockpile(cell: Vector3i) -> bool:
-	return _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.STOCKPILE
+	return _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.BlockType.STOCKPILE
 
 
 func _stair_low_direction(cell: Vector3i) -> Vector3i:
@@ -654,7 +654,7 @@ func _stair_low_direction(cell: Vector3i) -> Vector3i:
 
 
 func _stair_transform(cell: Vector3i) -> Transform3D:
-	return Catalog.placement_transform(Catalog.STAIRS, int(_stair_rotations.get(cell, 0)), cell)
+	return Catalog.placement_transform(Catalog.BlockType.STAIRS, int(_stair_rotations.get(cell, 0)), cell)
 
 
 func _refresh_stair_rotation(cell: Vector3i) -> void:
@@ -695,8 +695,8 @@ func _siege_edge_cost(from_id: int, to_id: int) -> float:
 	var b := _cell_from_id(to_id)
 	var movement_cost := siege_astar.get_point_position(from_id).distance_to(siege_astar.get_point_position(to_id))
 	var blockers := 0
-	if _voxels[from_id] not in [Catalog.STAIRS, Catalog.STOCKPILE] \
-			and _voxels[to_id] not in [Catalog.STAIRS, Catalog.STOCKPILE]:
+	if _voxels[from_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE] \
+			and _voxels[to_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
 		# Callback A* otrzymuje istniejącą krawędź. Jej podpory, maski i limit
 		# kroku zostały sprawdzone przy budowie grafu. Dwie odrębne kolumny
 		# mają po dwa pola głowy, a schodek jedno dodatkowe pole niższej kolumny.
@@ -706,7 +706,7 @@ func _siege_edge_cost(from_id: int, to_id: int) -> float:
 			var lower := a if a.y < b.y else b
 			if lower.y + 3 < Integrity.SIZE_Y:
 				var lower_id := from_id if a.y < b.y else to_id
-				blockers += int(_voxels[lower_id + 3 * Integrity.SIZE_X * Integrity.SIZE_Z] > 0)
+				blockers += int(_voxels[lower_id + 3 * Integrity.SIZE_X * Integrity.SIZE_Z] != Catalog.BlockType.AIR)
 	else:
 		blockers = siege_blockers(a, b).size()
 	return movement_cost + SIEGE_DIG_COST * blockers
@@ -716,9 +716,9 @@ func _cube_headroom_block_count(cell: Vector3i, point_id: int) -> int:
 	var layer := Integrity.SIZE_X * Integrity.SIZE_Z
 	var count := 0
 	if cell.y + 1 < Integrity.SIZE_Y:
-		count += int(_voxels[point_id + layer] > 0)
+		count += int(_voxels[point_id + layer] != Catalog.BlockType.AIR)
 	if cell.y + 2 < Integrity.SIZE_Y:
-		count += int(_voxels[point_id + 2 * layer] > 0)
+		count += int(_voxels[point_id + 2 * layer] != Catalog.BlockType.AIR)
 	return count
 
 
@@ -743,11 +743,11 @@ func _ensure_siege_graph(force_immediate: bool = false) -> bool:
 		# ID podpór były zebrane przy ładowaniu i są podtrzymywane lokalnie.
 		# Zapytanie AI nie skanuje ponownie 196608 bajtów świata.
 		for point_id: int in _solid_point_ids:
-			var block_id := _voxels[point_id]
-			if block_id == 0 or Catalog.navigation_obstacle(block_id):
+			var block_type: Catalog.BlockType = _voxels[point_id] as Catalog.BlockType
+			if block_type == Catalog.BlockType.AIR or Catalog.navigation_obstacle(block_type):
 				continue
 			var cell := _cell_from_id(point_id)
-			if block_id in [Catalog.STAIRS, Catalog.STOCKPILE]:
+			if block_type in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
 				if _siege_support_available(cell):
 					siege_astar.add_point(point_id, surface_position(cell))
 			elif _cube_siege_clearance_available(cell):
@@ -847,7 +847,7 @@ func _refresh_siege_points() -> void:
 func _connect_siege_neighbors(cell: Vector3i, unique_edges: bool = false) -> void:
 	var point_id := Integrity.index_of(cell)
 	var a_height := siege_astar.get_point_position(point_id).y
-	var a_is_cube := _voxels[point_id] not in [Catalog.STAIRS, Catalog.STOCKPILE]
+	var a_is_cube := _voxels[point_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]
 	for direction: Vector3i in FORWARD_EDGES if unique_edges else CARDINAL:
 		for step_y in range(-1, 2):
 			var neighbor := cell + direction + Vector3i.UP * step_y
@@ -857,7 +857,7 @@ func _connect_siege_neighbors(cell: Vector3i, unique_edges: bool = false) -> voi
 			if not siege_astar.has_point(neighbor_id) \
 					or (not unique_edges and siege_astar.are_points_connected(point_id, neighbor_id)):
 				continue
-			if a_is_cube and _voxels[neighbor_id] not in [Catalog.STAIRS, Catalog.STOCKPILE]:
+			if a_is_cube and _voxels[neighbor_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
 				# Równe kostki już mają legalne podpory i prześwit stojącego
 				# agenta. Schodek potrzebuje jeszcze jednego pola ponad niższą
 				# kolumną; solidny sufit wolno zaplanować do rozbicia.
@@ -887,9 +887,9 @@ func _connect_siege_neighbors(cell: Vector3i, unique_edges: bool = false) -> voi
 
 func _cube_clearance_free(cell: Vector3i, point_id: int) -> bool:
 	var layer := Integrity.SIZE_X * Integrity.SIZE_Z
-	if cell.y + 1 < Integrity.SIZE_Y and _voxels[point_id + layer] > 0:
+	if cell.y + 1 < Integrity.SIZE_Y and _voxels[point_id + layer] != Catalog.BlockType.AIR:
 		return false
-	if cell.y + 2 < Integrity.SIZE_Y and _voxels[point_id + 2 * layer] > 0:
+	if cell.y + 2 < Integrity.SIZE_Y and _voxels[point_id + 2 * layer] != Catalog.BlockType.AIR:
 		return false
 	return not _tree_occupancy.has(cell + Vector3i.UP) \
 		and not _tree_occupancy.has(cell + Vector3i.UP * 2)
@@ -904,7 +904,7 @@ func _cube_siege_clearance_available(cell: Vector3i) -> bool:
 
 func _connect_neighbors(cell: Vector3i, unique_edges: bool = false) -> void:
 	var point_id := Integrity.index_of(cell)
-	var a_is_cube := _voxels[point_id] not in [Catalog.STAIRS, Catalog.STOCKPILE]
+	var a_is_cube := _voxels[point_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]
 	for direction: Vector3i in FORWARD_EDGES if unique_edges else CARDINAL:
 		for step_y in range(-1, 2):
 			var neighbor := cell + direction + Vector3i.UP * step_y
@@ -914,7 +914,7 @@ func _connect_neighbors(cell: Vector3i, unique_edges: bool = false) -> void:
 			if not astar.has_point(neighbor_id) \
 					or (not unique_edges and astar.are_points_connected(point_id, neighbor_id)):
 				continue
-			if a_is_cube and _voxels[neighbor_id] not in [Catalog.STAIRS, Catalog.STOCKPILE]:
+			if a_is_cube and _voxels[neighbor_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
 				var extra_head := (cell if step_y > 0 else neighbor) + Vector3i.UP * 3
 				if step_y == 0 or (not _solid(extra_head) and not _tree_occupancy.has(extra_head)):
 					astar.connect_points(point_id, neighbor_id, true)
@@ -925,7 +925,7 @@ func _connect_neighbors(cell: Vector3i, unique_edges: bool = false) -> void:
 func _solid(cell: Vector3i) -> bool:
 	# Poza chunkem jest powietrze; samo podparcie nadal musi należeć do chunka.
 	return _voxels.size() == Integrity.VOLUME and Integrity.contains(cell) \
-		and _voxels[Integrity.index_of(cell)] > 0
+		and _voxels[Integrity.index_of(cell)] != Catalog.BlockType.AIR
 
 
 func _cell_from_id(point_id: int) -> Vector3i:

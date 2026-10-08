@@ -44,19 +44,19 @@ func _check(condition: bool, description: String) -> void:
 func _count(data: PackedByteArray, material: int = -1) -> int:
 	var total := 0
 	for value in data:
-		if (material == -1 and value > 0) or value == material:
+		if (material == -1 and value > Catalog.BlockType.AIR) or value == material:
 			total += 1
 	return total
 
 
 func _sample(data: PackedByteArray, cell: Vector3i) -> int:
-	return data[Integrity.index_of(cell)] if Integrity.contains(cell) else 0
+	return data[Integrity.index_of(cell)] if Integrity.contains(cell) else Catalog.BlockType.AIR
 
 
 func _top(data: PackedByteArray, x: int, z: int) -> Vector3i:
 	for y in range(SIZE_Y - 1, -1, -1):
 		var cell := Vector3i(x, y, z)
-		if _sample(data, cell) > 0:
+		if _sample(data, cell) > Catalog.BlockType.AIR:
 			return cell
 	return NONE
 
@@ -67,7 +67,7 @@ func _connected_count(data: PackedByteArray) -> int:
 		for z in range(SIZE_Z):
 			for x in range(SIZE_X):
 				var cell := Vector3i(x, y, z)
-				if first == NONE and _sample(data, cell) > 0:
+				if first == NONE and _sample(data, cell) > Catalog.BlockType.AIR:
 					first = cell
 	if first == NONE:
 		return 0
@@ -79,7 +79,7 @@ func _connected_count(data: PackedByteArray) -> int:
 		head += 1
 		for direction: Vector3i in Integrity.NEIGHBORS:
 			var next := cell + direction
-			if _sample(data, next) > 0 and not visited.has(next):
+			if _sample(data, next) > Catalog.BlockType.AIR and not visited.has(next):
 				visited[next] = true
 				queue.append(next)
 	return queue.size()
@@ -100,7 +100,7 @@ func _test_generation() -> void:
 		_check(world.last_island_seed == seed_value, "seed %d: actual seed recorded" % seed_value)
 		_check(_count(data) > Integrity.VOLUME / 40 and _count(data) < (SIZE_X - 2) * (SIZE_Y - 2) * (SIZE_Z - 2),
 			"seed %d: nontrivial floating body with exterior air" % seed_value)
-		_check(_count(data, 1) > 0 and _count(data, 2) > 0 and _count(data, 3) > 0,
+		_check(_count(data, Catalog.BlockType.DIRT) > 0 and _count(data, Catalog.BlockType.STONE) > 0 and _count(data, Catalog.BlockType.ORE) > 0,
 			"seed %d: soil, stone and ore all present" % seed_value)
 		var margins_air := true
 		var valid_materials := true
@@ -115,16 +115,16 @@ func _test_generation() -> void:
 					var cell := Vector3i(x, y, z)
 					var value := _sample(data, cell)
 					if x == 0 or x == SIZE_X - 1 or y == 0 or y == SIZE_Y - 1 or z == 0 or z == SIZE_Z - 1:
-						margins_air = margins_air and value == 0
-					valid_materials = valid_materials and value >= 0 and value <= 3
-					if value > 0:
+						margins_air = margins_air and value == Catalog.BlockType.AIR
+					valid_materials = valid_materials and value >= Catalog.BlockType.AIR and value <= Catalog.BlockType.ORE
+					if value > Catalog.BlockType.AIR:
 						lowest = mini(lowest, y)
 						highest = maxi(highest, y)
 						slices[y] += 1
-					if value == 3:
+					if value == Catalog.BlockType.ORE:
 						var surrounded := true
 						for direction: Vector3i in Integrity.NEIGHBORS:
-							surrounded = surrounded and _sample(data, cell + direction) > 0
+							surrounded = surrounded and _sample(data, cell + direction) > Catalog.BlockType.AIR
 						embedded_ore += int(surrounded)
 		_check(margins_air, "seed %d: all six outer margins stay air" % seed_value)
 		_check(valid_materials, "seed %d: generator writes only natural material IDs 0..3" % seed_value)
@@ -136,8 +136,8 @@ func _test_generation() -> void:
 			for x in range(1, SIZE_X - 1):
 				var top := _top(data, x, z)
 				if top != NONE:
-					natural_roofs = natural_roofs and _sample(data, top) in [1, 3]
-					surface_ore += int(_sample(data, top) == 3)
+					natural_roofs = natural_roofs and _sample(data, top) in [Catalog.BlockType.DIRT, Catalog.BlockType.ORE]
+					surface_ore += int(_sample(data, top) == Catalog.BlockType.ORE)
 		_check(natural_roofs, "seed %d: surface columns end in soil or visible ore" % seed_value)
 		_check(surface_ore > 0, "seed %d: surface outcroppings supplement the deep ore veins" % seed_value)
 		var upper_width := 0
@@ -147,7 +147,7 @@ func _test_generation() -> void:
 			"seed %d: volumetric island tapers toward the lower tip" % seed_value)
 		var anchors_valid := not anchors.is_empty() and anchors.size() < 16
 		for anchor in anchors:
-			anchors_valid = anchors_valid and _sample(data, anchor) > 0 and anchor.y > 0
+			anchors_valid = anchors_valid and _sample(data, anchor) > Catalog.BlockType.AIR and anchor.y > 0
 		_check(anchors_valid, "seed %d: small internal anchor set exists above empty y=0" % seed_value)
 		world.generate_island(seed_value)
 		_check(world.voxels == data and world.island_anchors == anchors,
@@ -163,39 +163,39 @@ func _test_surface_ore_controls() -> void:
 	# seldom reaches. No scene, collision or random natural relief is required.
 	var world: Node = World.new()
 	world.voxels.resize(Integrity.VOLUME)
-	world.voxels.fill(0)
+	world.voxels.fill(Catalog.BlockType.AIR)
 	world.last_island_seed = 12345
 	var soil := Vector3i(10, 5, 10)
 	var highest_soil := Vector3i(20, SIZE_Y - 2, 20)
 	var stone := Vector3i(30, 5, 30)
-	world.voxels[Integrity.index_of(soil)] = 1
-	world.voxels[Integrity.index_of(highest_soil)] = 1
-	world.voxels[Integrity.index_of(stone)] = 2
+	world.voxels[Integrity.index_of(soil)] = Catalog.BlockType.DIRT
+	world.voxels[Integrity.index_of(highest_soil)] = Catalog.BlockType.DIRT
+	world.voxels[Integrity.index_of(stone)] = Catalog.BlockType.STONE
 	var before: PackedByteArray = world.voxels.duplicate()
 	world.surface_ore_probability = 0.0
 	world._generate_surface_ore()
 	_check(world.voxels == before, "zero surface probability preserves all original terrain")
 	world.surface_ore_probability = 1.0
 	world._generate_surface_ore()
-	_check(world.get_voxel_material(soil) == 3 and world.get_voxel_material(soil + Vector3i.UP) == 3,
+	_check(world.get_voxel_material(soil) == Catalog.BlockType.ORE and world.get_voxel_material(soil + Vector3i.UP) == Catalog.BlockType.ORE,
 		"successful soil roll creates a supported two-voxel ore outcropping")
-	_check(world.get_voxel_material(highest_soil) == 3
-		and world.get_voxel_material(highest_soil + Vector3i.UP) == 0,
+	_check(world.get_voxel_material(highest_soil) == Catalog.BlockType.ORE
+		and world.get_voxel_material(highest_soil + Vector3i.UP) == Catalog.BlockType.AIR,
 		"ore at y=SIZE_Y-2 never fills the absolute-air upper margin")
-	_check(world.get_voxel_material(stone) == 2 and world.get_voxel_material(stone + Vector3i.UP) == 0,
+	_check(world.get_voxel_material(stone) == Catalog.BlockType.STONE and world.get_voxel_material(stone + Vector3i.UP) == Catalog.BlockType.AIR,
 		"surface pass only replaces soil and does not decorate bare stone")
 	before = world.voxels.duplicate()
 	world._generate_surface_ore()
 	_check(world.voxels == before, "rerunning the surface pass cannot grow existing ore columns")
 	# A level ore tile would pass an equal-height check: base selection must
 	# reject its material too, including ore under a neighboring worker spawn.
-	world.voxels.fill(0)
+	world.voxels.fill(Catalog.BlockType.AIR)
 	var center := Vector3i(SIZE_X / 2, 5, SIZE_Z / 2)
 	for dz in range(-1, 2):
 		for dx in range(-1, 2):
-			world.voxels[Integrity.index_of(center + Vector3i(dx, 0, dz))] = 1
+			world.voxels[Integrity.index_of(center + Vector3i(dx, 0, dz))] = Catalog.BlockType.DIRT
 	_check(world._find_base_site() == center, "base scanner accepts a clear flat soil patch")
-	world.voxels[Integrity.index_of(center + Vector3i.RIGHT)] = 3
+	world.voxels[Integrity.index_of(center + Vector3i.RIGHT)] = Catalog.BlockType.ORE
 	_check(world._find_base_site() == NONE, "base scanner rejects level ore anywhere within its 3x3 patch")
 	world.free()
 
@@ -236,16 +236,16 @@ func _test_scene_integration() -> void:
 	for dz in range(-1, 2):
 		for dx in range(-1, 2):
 			var cell := base + Vector3i(dx, 0, dz)
-			base_flat = base_flat and world.get_voxel_material(cell) == 1 \
-				and world.get_voxel_material(cell + Vector3i.UP) == 0 \
-				and world.get_voxel_material(cell + Vector3i.UP * 2) == 0
+			base_flat = base_flat and world.get_voxel_material(cell) == Catalog.BlockType.DIRT \
+				and world.get_voxel_material(cell + Vector3i.UP) == Catalog.BlockType.AIR \
+				and world.get_voxel_material(cell + Vector3i.UP * 2) == Catalog.BlockType.AIR
 			base_clear = base_clear and world.tree_at(cell) == null
 	_check(base_flat, "base scans a flat ore-free soil 3x3 patch with full actor headroom")
 	_check(base_clear, "crystal and starting workers have a tree-free base patch")
 	var trees_on_soil := true
 	for tree in world.get_node("Environment").get_children():
 		if tree is TreeEntity and tree.is_available():
-			trees_on_soil = trees_on_soil and world.get_voxel_material(tree.cell) == 1 \
+			trees_on_soil = trees_on_soil and world.get_voxel_material(tree.cell) == Catalog.BlockType.DIRT \
 				and _top(world.voxels, tree.cell.x, tree.cell.z) == tree.cell
 	_check(trees_on_soil, "automatic trees stand only on soil and never on ore outcroppings")
 	_check(crystal.cell == base and crystal.is_alive(), "HomeCrystal uses the computed surface support")
@@ -280,15 +280,15 @@ func _test_detached_branch(world: Node, integrity: Node) -> void:
 	var tip := anchor + Vector3i.UP * 2
 	var data := PackedByteArray()
 	data.resize(Integrity.VOLUME)
-	data[Integrity.index_of(anchor)] = 2
-	data[Integrity.index_of(bridge)] = 2
-	data[Integrity.index_of(tip)] = 2
+	data[Integrity.index_of(anchor)] = Catalog.BlockType.STONE
+	data[Integrity.index_of(bridge)] = Catalog.BlockType.STONE
+	data[Integrity.index_of(tip)] = Catalog.BlockType.STONE
 	_check(integrity.find_detached(data).is_empty(), "floating anchor supports a face-connected artificial branch")
-	data[Integrity.index_of(bridge)] = 0
+	data[Integrity.index_of(bridge)] = Catalog.BlockType.AIR
 	var detached: Array[Vector3i] = integrity.find_detached(data)
 	_check(detached.size() == 1 and detached[0] == tip,
 		"severed branch detaches while the central floating anchor remains")
-	data[Integrity.index_of(anchor)] = 0
+	data[Integrity.index_of(anchor)] = Catalog.BlockType.AIR
 	_check(integrity.find_detached(data).has(tip), "floating support does not make arbitrary natural cells indestructible")
 
 
@@ -298,11 +298,11 @@ func _test_core_mining(world: Node, integrity: Node) -> void:
 		for z in range(2, SIZE_Z - 2):
 			for x in range(2, SIZE_X - 2):
 				var cell := Vector3i(x, y, z)
-				if candidate != NONE or world.island_anchors.has(cell) or world.get_voxel_material(cell) != 2:
+				if candidate != NONE or world.island_anchors.has(cell) or world.get_voxel_material(cell) != Catalog.BlockType.STONE:
 					continue
 				var surrounded := true
 				for direction: Vector3i in Integrity.NEIGHBORS:
-					surrounded = surrounded and world.get_voxel_material(cell + direction) > 0
+					surrounded = surrounded and world.get_voxel_material(cell + direction) > Catalog.BlockType.AIR
 				if surrounded:
 					candidate = cell
 	_check(candidate != NONE, "island has an ordinary interior stone voxel to mine")
@@ -312,7 +312,7 @@ func _test_core_mining(world: Node, integrity: Node) -> void:
 	var loot_before: int = world.get_node("Debris").get_child_count()
 	world.request_remove_voxel(candidate)
 	world._physics_process(1.0 / 60.0)
-	_check(world.get_voxel_material(candidate) == 0 and _count(world.voxels) == before - 1,
+	_check(world.get_voxel_material(candidate) == Catalog.BlockType.AIR and _count(world.voxels) == before - 1,
 		"mining an interior block preserves the rest of the floating island")
 	_check(integrity.find_detached(world.voxels).is_empty(), "mining retains BFS connectivity to the floating core")
 	_check(world.get_node("Debris").get_child_count() == loot_before + 1,
@@ -328,13 +328,13 @@ func _test_fallback_and_void() -> void:
 	for x in range(-1, 2):
 		for z in range(-1, 2):
 			var cell := base + Vector3i(x, 0, z)
-			clear = clear and world.tree_at(cell) == null and world.get_voxel_material(cell) == 1
+			clear = clear and world.tree_at(cell) == null and world.get_voxel_material(cell) == Catalog.BlockType.DIRT
 	_check(clear and world.get_node("WorkerAI").is_alive(), "base fallback clears only its flat terrace even in a dense forest")
-	_check(not world.can_place_blueprint(Vector3i(4, 0, 4), 2), "void y=0 cannot support a floating blueprint foundation")
+	_check(not world.can_place_blueprint(Vector3i(4, 0, 4), Catalog.BlockType.STONE), "void y=0 cannot support a floating blueprint foundation")
 	var ground: Node = scene.get_node("Ground")
 	_check(ground.collision_mask == 0 and ground.get_node("CollisionShape3D").disabled,
 		"old ground disables both broadphase filtering and its physical shape")
-	var body: Node = world.spawn_debris(2, world.to_global(Vector3(0.5, 3.0, 0.5)))
+	var body: Node = world.spawn_debris(Catalog.BlockType.STONE, world.to_global(Vector3(0.5, 3.0, 0.5)))
 	var fell_below := false
 	for frame in range(250):
 		await physics_frame
@@ -342,7 +342,9 @@ func _test_fallback_and_void() -> void:
 			break
 		fell_below = fell_below or body.global_position.y < -2.0
 	_check(fell_below, "Jolt rubble falls through y=0 into the void outside the island")
-	_check(not is_instance_valid(body), "void rubble reaches Kill-Z and frees its body")
+	# Kill-Z returns the preallocated body to the pool instead of freeing it.
+	_check(is_instance_valid(body) and not body.pool_active and body.freeze and body.collision_layer == 0,
+		"void rubble reaches Kill-Z and returns its disabled body to the pool")
 	world.preset = 6
 	world._generate_demo()
 	_check(ground.visible and not ground.get_node("CollisionShape3D").disabled,
@@ -362,7 +364,7 @@ func _test_tree_entity(world: Node) -> void:
 		for x in range(world.base_cell.x + 5, world.base_cell.x - 6, -1):
 			var cell := _top(world.voxels, x, z)
 			if candidate == NONE and cell != NONE and world.tree_at(cell) == null \
-					and world.get_voxel_material(cell) == 1 \
+					and world.get_voxel_material(cell) == Catalog.BlockType.DIRT \
 					and Vector2(cell.x - world.base_cell.x, cell.z - world.base_cell.z).length() > 2.5:
 				candidate = cell
 	_check(candidate != NONE, "natural soil away from the base is available for an independent tree")
@@ -375,11 +377,11 @@ func _test_tree_entity(world: Node) -> void:
 		return
 	_check(tree.get_parent() == world.get_node("Environment") and world.tree_at(candidate) == tree,
 		"tree belongs to Environment and is indexed by its surface support")
-	_check(world.voxels == original and world.get_voxel_material(candidate + Vector3i.UP) == 0,
+	_check(world.voxels == original and world.get_voxel_material(candidate + Vector3i.UP) == Catalog.BlockType.AIR,
 		"tree trunk and crown never become voxel materials")
 	_check(not world.get_node("VoxelPathfinder").is_walkable(candidate),
 		"tree trunk masks navigation without changing solid voxel data")
-	_check(not world.can_place_blueprint(candidate + Vector3i.UP, 2),
+	_check(not world.can_place_blueprint(candidate + Vector3i.UP, Catalog.BlockType.STONE),
 		"blueprints cannot materialize inside a standing tree")
 	await physics_frame
 	await physics_frame
@@ -416,7 +418,7 @@ func _test_tree_entity(world: Node) -> void:
 	var logs_valid := true
 	for index in range(before, debris_root.get_child_count()):
 		var body: Node = debris_root.get_child(index)
-		logs_valid = logs_valid and body is RigidBody3D and body.material_id == Catalog.WOOD_LOG \
+		logs_valid = logs_valid and body is RigidBody3D and body.material_id == Catalog.BlockType.WOOD_LOG \
 			and body.resource_type == Debris.ResourceType.WOOD_LOG and not body.stored \
 			and not body.sleeping and body.collision_layer != 0
 	_check(logs_valid, "logs carry WOOD_LOG type and start as live dynamic bodies")

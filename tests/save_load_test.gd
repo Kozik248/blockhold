@@ -4,6 +4,7 @@ extends SceneTree
 
 const I = preload("res://scripts/structural_integrity_manager.gd")
 const C = preload("res://scripts/block_catalog.gd")
+const UNKNOWN_BLOCK: C.BlockType = 255 as C.BlockType
 const W = preload("res://scripts/worker_ai.gd")
 const T = preload("res://scripts/task_manager.gd")
 const SAVE_PATH := "res://.godot/save-load-test.sav"
@@ -85,13 +86,13 @@ func _fixture(preset: int = 3) -> Node:
 		return scene
 	for z in range(1, 15):
 		for x in range(1, 15):
-			world.voxels[I.index_of(Vector3i(x, 0, z))] = C.SMALL
+			world.voxels[I.index_of(Vector3i(x, 0, z))] = C.BlockType.STONE
 	world.base_cell = Vector3i(8, 0, 8)
 	world.island_seed = 93177
 	world.last_island_seed = 93177
 	world.get_home_crystal().cell = world.base_cell
 	world.get_home_crystal().reset_crystal(true)
-	world._register_block(PLATE, C.STOCKPILE, 0, C.WOOD_PLANK)
+	world._register_block(PLATE, C.BlockType.STOCKPILE, 0, C.BlockType.WOOD_PLANK)
 	_sync(world)
 	world.get_node("WorkerAI").reset_to(Vector3i(3, 0, 5))
 	world.get_node("WorkerAI").autonomy_enabled = true
@@ -116,10 +117,10 @@ func _sync(world: Node) -> void:
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 
 
-func _live(world: Node, material: int = 0) -> Array[Node]:
+func _live(world: Node, material: C.BlockType = C.BlockType.AIR) -> Array[Node]:
 	var result: Array[Node] = []
 	for body: Node in world.get_node("Debris").get_children():
-		if not body.picked_up and not body.is_queued_for_deletion() and (material == 0 or body.material_id == material):
+		if not body.picked_up and not body.is_queued_for_deletion() and (material == C.BlockType.AIR or body.material_id == material):
 			result.append(body)
 	return result
 
@@ -152,19 +153,19 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 	var inv: Node = world.get_warehouse()
 	var tasks: Node = world.get_node("TaskManager")
 	for cell: Vector3i in [ORE_PLATE, PLANK_PLATE]:
-		world._register_block(cell, C.STOCKPILE, 0, C.WOOD_PLANK)
-	world._register_block(FORGE, C.FORGE, 2, C.SMALL, C.build_materials(C.FORGE))
-	world._register_block(CHOPPER, C.CHOPPING_BLOCK, 1, C.SMALL)
-	world._register_block(RACK, C.WEAPON_RACK, 3, C.WOOD_PLANK)
-	world._register_block(BRICK, C.BRICK, 1, C.SMALL)
-	world._register_block(STAIRS, C.STAIRS, 2, C.WOOD_PLANK)
-	world.voxels[I.index_of(TREE_CELL)] = 1
+		world._register_block(cell, C.BlockType.STOCKPILE, 0, C.BlockType.WOOD_PLANK)
+	world._register_block(FORGE, C.BlockType.FORGE, 2, C.BlockType.STONE, C.build_materials(C.BlockType.FORGE))
+	world._register_block(CHOPPER, C.BlockType.CHOPPING_BLOCK, 1, C.BlockType.STONE)
+	world._register_block(RACK, C.BlockType.WEAPON_RACK, 3, C.BlockType.WOOD_PLANK)
+	world._register_block(BRICK, C.BlockType.LARGE_BLOCK, 1, C.BlockType.STONE)
+	world._register_block(STAIRS, C.BlockType.STAIRS, 2, C.BlockType.WOOD_PLANK)
+	world.voxels[I.index_of(TREE_CELL)] = C.BlockType.DIRT
 	_sync(world)
 	for index in range(4):
-		_check(world.deposit_resource(C.WOOD_LOG, PLATE) != null, "roundtrip fixture deposits one of four physical logs")
-	world.deposit_resource(3, ORE_PLATE)
-	world.deposit_resource(C.WOOD_PLANK, PLANK_PLATE)
-	_check(world.place_blueprint(PROJECT, C.BRICK, 2), "roundtrip fixture creates a rotated multi-cell blueprint")
+		_check(world.deposit_resource(C.BlockType.WOOD_LOG, PLATE) != null, "roundtrip fixture deposits one of four physical logs")
+	world.deposit_resource(C.BlockType.ORE, ORE_PLATE)
+	world.deposit_resource(C.BlockType.WOOD_PLANK, PLANK_PLATE)
+	_check(world.place_blueprint(PROJECT, C.BlockType.LARGE_BLOCK, 2), "roundtrip fixture creates a rotated multi-cell blueprint")
 	var tree: Node = world.spawn_tree(TREE_CELL)
 	tree.rotation.y = 0.37
 	var rack: Node = world.get_rack_at(RACK)
@@ -172,7 +173,7 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 	rack._refresh_visuals()
 	var civilian: Node = world.get_node("WorkerAI")
 	civilian.health = 63
-	civilian.carried_material = C.WOOD_LOG
+	civilian.carried_material = C.BlockType.WOOD_LOG
 	civilian._show_carried_resource()
 	var knight: Node = load("res://scenes/worker.tscn").instantiate()
 	_check(world.initialize_worker(knight, Vector3i(5, 0, 8)), "second snapshot worker is configured through world initialization")
@@ -191,10 +192,10 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 		enemy.health = 31
 		enemy.set_physics_process(false)
 	world.get_home_crystal().health = 72
-	var loose: Node = world.spawn_debris(C.WOOD_PLANK, world.to_global(Vector3(8.5, 1.6, 3.5)))
+	var loose: Node = world.spawn_debris(C.BlockType.WOOD_PLANK, world.to_global(Vector3(8.5, 1.6, 3.5)))
 	loose.sleeping = true
 	loose.set_physics_process(false)
-	var falling: Node = world.spawn_debris(C.SMALL, world.to_global(Vector3(6.5, 6.0, 3.5)), false, true)
+	var falling: Node = world.spawn_debris(C.BlockType.STONE, world.to_global(Vector3(6.5, 6.0, 3.5)), false, true)
 	falling.rotation = Vector3(0.25, 0.55, 0.1)
 	falling.linear_velocity = Vector3(1.25, -2.0, 0.5)
 	falling.angular_velocity = Vector3(0.2, 0.4, 0.3)
@@ -226,11 +227,11 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 	if file != null:
 		file.close()
 	var good_bytes := FileAccess.get_file_as_bytes(SAVE_PATH)
-	world.voxels.fill(0)
-	world.blueprints_voxels.fill(0)
+	world.voxels.fill(C.BlockType.AIR)
+	world.blueprints_voxels.fill(C.BlockType.AIR)
 	world.get_home_crystal().health = 1
 	civilian.health = 1
-	civilian.carried_material = 0
+	civilian.carried_material = C.BlockType.AIR
 	rack.charges = 0
 	spawner.seconds_remaining = 0.25
 	_check(_manager.load_game(world) == OK and paused, "load applies a full snapshot atomically while remaining paused")
@@ -238,10 +239,10 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 	_check(world.voxels == expected_voxels and world.blueprints_voxels == expected_ghosts,
 		"edited static and ghost voxel buffers restore byte-for-byte")
 	_check(world.last_island_seed == 93177 and world.island_seed == 93177, "procedural seed survives load")
-	_check(world.get_block_state(BRICK).rotation == 1 and world.get_block_state(BRICK).id == C.BRICK,
+	_check(world.get_block_state(BRICK).rotation == 1 and world.get_block_state(BRICK).id == C.BlockType.LARGE_BLOCK,
 		"multi-cell block ownership and rotation survive serialization")
-	_check(world.get_block_state(FORGE).materials == [C.SMALL, C.SMALL], "forge preserves exact two-stone salvage payment")
-	_check(world.get_block_state(STAIRS).rotation == 2 and world.get_block_state(STAIRS).material == C.WOOD_PLANK,
+	_check(world.get_block_state(FORGE).materials == [C.BlockType.STONE, C.BlockType.STONE], "forge preserves exact two-stone salvage payment")
+	_check(world.get_block_state(STAIRS).rotation == 2 and world.get_block_state(STAIRS).material == C.BlockType.WOOD_PLANK,
 		"functional block rotation and material receipt are restored")
 	_check(world.get_blueprint_state(PROJECT).rotation == 2 and world.has_blueprint(PROJECT + Vector3i.RIGHT),
 		"entire rotated blueprint footprint and owner records survive load")
@@ -273,7 +274,7 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 		else:
 			loaded_knight = worker
 	_check(loaded_civilian != null and loaded_civilian.health == 63
-		and loaded_civilian.carried_material == C.WOOD_LOG and loaded_civilian.state == W.State.IDLE
+		and loaded_civilian.carried_material == C.BlockType.WOOD_LOG and loaded_civilian.state == W.State.IDLE
 		and loaded_civilian.global_position.is_equal_approx(civilian_position), "civilian HP, position and visible cargo survive reset to IDLE")
 	_check(loaded_civilian != null and loaded_civilian._carry_visual.visible, "restored cargo is attached to worker visual")
 	_check(loaded_knight != null and loaded_knight.health == 47 and loaded_knight.role == W.Role.KNIGHT,
@@ -287,12 +288,12 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 		"enabled wave clock resumes at its saved remaining time")
 	_check(world.get_rack_at(RACK).charges == 1 and world.get_rack_at(RACK).get_node("Sword").visible,
 		"rack equipment charge and visual survive load")
-	_check(world.get_node("TaskManager").active_workstations.get(FORGE) == C.FORGE
-		and world.get_node("TaskManager").active_workstations.get(CHOPPER) == C.CHOPPING_BLOCK,
+	_check(world.get_node("TaskManager").active_workstations.get(FORGE) == C.BlockType.FORGE
+		and world.get_node("TaskManager").active_workstations.get(CHOPPER) == C.BlockType.CHOPPING_BLOCK,
 		"workstation registry is reconstructed only from committed buildings")
 	_check(_live(world).size() == 8, "load neither duplicates physical stock nor emits reset/death salvage")
 	var loaded_falling: Node
-	for body: Node in _live(world, C.SMALL):
+	for body: Node in _live(world, C.BlockType.STONE):
 		if not body.stored:
 			loaded_falling = body
 	_check(loaded_falling != null and loaded_falling.global_position.is_equal_approx(falling_position)
@@ -332,12 +333,12 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 func _test_partial_multi_input_refunds() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	world._register_block(ORE_PLATE, C.STOCKPILE, 0, C.WOOD_PLANK)
-	world._register_block(PLANK_PLATE, C.STOCKPILE, 0, C.WOOD_PLANK)
-	world._register_block(FORGE, C.FORGE, 0, C.SMALL, C.build_materials(C.FORGE))
+	world._register_block(ORE_PLATE, C.BlockType.STOCKPILE, 0, C.BlockType.WOOD_PLANK)
+	world._register_block(PLANK_PLATE, C.BlockType.STOCKPILE, 0, C.BlockType.WOOD_PLANK)
+	world._register_block(FORGE, C.BlockType.FORGE, 0, C.BlockType.STONE, C.build_materials(C.BlockType.FORGE))
 	_sync(world)
-	world.deposit_resource(3, ORE_PLATE)
-	world.deposit_resource(C.WOOD_PLANK, PLANK_PLATE)
+	world.deposit_resource(C.BlockType.ORE, ORE_PLATE)
+	world.deposit_resource(C.BlockType.WOOD_PLANK, PLANK_PLATE)
 	var tasks: Node = world.get_node("TaskManager")
 	var worker: Node = world.get_node("WorkerAI")
 	var craft_id: int = tasks.add_craft_task(FORGE)
@@ -351,29 +352,29 @@ func _test_partial_multi_input_refunds() -> void:
 		scene.free()
 		return
 	worker.current_task = task
-	_check(tasks.take_build_resource(craft_id, worker.get_instance_id()) == 3, "recipe withdraws physical ore")
-	_check(tasks.deliver_task_resource(craft_id, worker.get_instance_id(), 3, world.to_global(Vector3(FORGE) + Vector3(1.3, 0.6, 0.5))),
+	_check(tasks.take_build_resource(craft_id, worker.get_instance_id()) == C.BlockType.ORE, "recipe withdraws physical ore")
+	_check(tasks.deliver_task_resource(craft_id, worker.get_instance_id(), C.BlockType.ORE, world.to_global(Vector3(FORGE) + Vector3(1.3, 0.6, 0.5))),
 		"first ingredient exists in the task's delivered receipt")
 	worker.carried_material = tasks.take_build_resource(craft_id, worker.get_instance_id())
 	worker.state = W.State.MOVING_TO_TASK
 	worker._show_carried_resource()
-	_check(worker.carried_material == C.WOOD_PLANK and _live(world, 3).is_empty() and _live(world, C.WOOD_PLANK).is_empty(),
+	_check(worker.carried_material == C.BlockType.WOOD_PLANK and _live(world, C.BlockType.ORE).is_empty() and _live(world, C.BlockType.WOOD_PLANK).is_empty(),
 		"before save both ingredients have left physical warehouse bodies")
 	var task_receipt: Dictionary = worker.current_task
 	_check(_manager.save_game(world) == OK, "partly delivered craft can be saved")
-	_check(worker.current_task == task_receipt and task_receipt.delivered == [3]
-		and worker.carried_material == C.WOOD_PLANK and _live(world).is_empty(),
+	_check(worker.current_task == task_receipt and task_receipt.delivered == [C.BlockType.ORE]
+		and worker.carried_material == C.BlockType.WOOD_PLANK and _live(world).is_empty(),
 		"saving does not abort live work, refund live inputs or mutate receipts")
 	_check(_manager.load_game(world) == OK, "partly delivered craft snapshot reloads")
 	_freeze_simulation(world)
 	var restored: Node = world.get_workers()[0]
-	_check(_live(world, 3).size() == 1 and _live(world, C.WOOD_PLANK).is_empty()
-		and restored.carried_material == C.WOOD_PLANK, "omitted task queue refunds delivered ore once and preserves carried plank once")
+	_check(_live(world, C.BlockType.ORE).size() == 1 and _live(world, C.BlockType.WOOD_PLANK).is_empty()
+		and restored.carried_material == C.BlockType.WOOD_PLANK, "omitted task queue refunds delivered ore once and preserves carried plank once")
 	_check(restored.current_task.is_empty() and _task_count(world.get_node("TaskManager"), T.TaskType.CRAFT_SWORD) == 0,
 		"unfinished manual craft is cancelled without resurrecting its ownership receipts")
 	_check(_manager.load_game(world) == OK, "partial-recipe save supports a second load")
 	_freeze_simulation(world)
-	_check(_live(world, 3).size() == 1 and world.get_workers()[0].carried_material == C.WOOD_PLANK,
+	_check(_live(world, C.BlockType.ORE).size() == 1 and world.get_workers()[0].carried_material == C.BlockType.WOOD_PLANK,
 		"repeated partial-recipe load cannot duplicate delivered ingredients or cargo")
 	var loaded_worker: Node = world.get_workers()[0]
 	# CharacterBody movement uses the engine's physics delta and space sync;
@@ -382,7 +383,7 @@ func _test_partial_multi_input_refunds() -> void:
 	await physics_frame
 	await physics_frame
 	loaded_worker.set_physics_process(false)
-	_check(loaded_worker.carried_material == C.WOOD_PLANK or _live(world, C.WOOD_PLANK).size() == 1,
+	_check(loaded_worker.carried_material == C.BlockType.WOOD_PLANK or _live(world, C.BlockType.WOOD_PLANK).size() == 1,
 		"fresh IDLE brain conserves carried resource while recovering autonomous logistics")
 	scene.free()
 
@@ -394,23 +395,23 @@ func _test_collapse_staging_survives_load() -> void:
 	world.wave_interval = 0.5
 	var base := Vector3i(6, 1, 10)
 	for y in range(1, 5):
-		world.voxels[I.index_of(Vector3i(base.x, y, base.z))] = 2
+		world.voxels[I.index_of(Vector3i(base.x, y, base.z))] = C.BlockType.STONE
 	_sync(world)
 	world.request_remove_voxel(base)
 	world._physics_process(1.0 / 60.0)
 	var pending_before: PackedByteArray = world.pending_voxels.duplicate()
 	var staged := 0
 	for byte in pending_before:
-		staged += 1 if byte != 0 else 0
+		staged += 1 if byte != C.BlockType.AIR else 0
 	_check(staged == 2 and world.blueprint_states.is_empty(), "fixture retains two collapsed voxels waiting for physics-wave conversion")
 	_check(_manager.save_game(world) == OK and _manager.load_game(world) == OK,
 		"save/load handles an in-progress structural collapse")
 	_freeze_simulation(world)
-	_check(world.pending_voxels == pending_before and world.blueprints_voxels.count(0) == I.VOLUME,
+	_check(world.pending_voxels == pending_before and world.blueprints_voxels.count(C.BlockType.AIR) == I.VOLUME,
 		"waiting debris is restored as collapse state, never converted into build blueprints")
 	for step in range(5):
 		world._physics_process(0.6)
-	_check(world.pending_voxels.count(0) == I.VOLUME and _live(world, C.SMALL).size() == 4,
+	_check(world.pending_voxels.count(C.BlockType.AIR) == I.VOLUME and _live(world, C.BlockType.STONE).size() == 4,
 		"resumed collapse creates exactly three detached blocks plus one mined block")
 	_check(world.get_node("TaskManager").tasks.is_empty(), "collapse staging creates no phantom blueprint BUILD task")
 	scene.free()
@@ -422,22 +423,22 @@ func _test_collapsing_build_receipts() -> void:
 	world.debris_per_wave = 1
 	world.wave_interval = 0.5
 	var column := Vector3i(6, 1, 10)
-	world.voxels[I.index_of(column)] = C.SMALL
-	world.voxels[I.index_of(column + Vector3i.UP)] = C.SMALL
-	world._register_block(column + Vector3i.UP * 2, C.FORGE, 3, C.SMALL, C.build_materials(C.FORGE))
-	world._register_block(column + Vector3i.UP * 3, C.BRICK, 0, C.SMALL, C.build_materials(C.BRICK))
+	world.voxels[I.index_of(column)] = C.BlockType.STONE
+	world.voxels[I.index_of(column + Vector3i.UP)] = C.BlockType.STONE
+	world._register_block(column + Vector3i.UP * 2, C.BlockType.FORGE, 3, C.BlockType.STONE, C.build_materials(C.BlockType.FORGE))
+	world._register_block(column + Vector3i.UP * 3, C.BlockType.LARGE_BLOCK, 0, C.BlockType.STONE, C.build_materials(C.BlockType.LARGE_BLOCK))
 	_sync(world)
 	world.request_remove_voxel(column)
 	world._physics_process(1.0 / 60.0)
-	_check(world.pending_voxels[I.index_of(column + Vector3i.UP * 2)] == C.FORGE
-		and world.pending_voxels[I.index_of(column + Vector3i.UP * 3)] == C.BRICK,
+	_check(world.pending_voxels[I.index_of(column + Vector3i.UP * 2)] == C.BlockType.FORGE
+		and world.pending_voxels[I.index_of(column + Vector3i.UP * 3)] == C.BlockType.LARGE_BLOCK,
 		"expensive and multi-cell constructed objects remain in collapse staging")
 	_check(_manager.save_game(world) == OK and _manager.load_game(world) == OK,
 		"in-progress collapse saves per-object payment receipts")
 	_freeze_simulation(world)
 	for step in range(8):
 		world._physics_process(0.6)
-	_check(_live(world, C.SMALL).size() == 5 and world.pending_voxels.count(0) == I.VOLUME,
+	_check(_live(world, C.BlockType.STONE).size() == 5 and world.pending_voxels.count(C.BlockType.AIR) == I.VOLUME,
 		"resumed collapse refunds forge twice and multi-cell brick once, preserving exactly five stones")
 	_check(world.get_node("TaskManager").active_workstations.is_empty(),
 		"collapsed forge is not restored as an active workstation")
@@ -447,7 +448,7 @@ func _test_collapsing_build_receipts() -> void:
 func _test_invalid_state_does_not_destroy_world() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	world.deposit_resource(C.WOOD_LOG, PLATE)
+	world.deposit_resource(C.BlockType.WOOD_LOG, PLATE)
 	var good: Dictionary = world.serialize()
 	var expected_voxels: PackedByteArray = world.voxels.duplicate()
 	var old_worker: Node = world.get_workers()[0]
@@ -458,7 +459,7 @@ func _test_invalid_state_does_not_destroy_world() -> void:
 	_check(world.voxels == expected_voxels and is_instance_valid(old_worker) and is_instance_valid(old_body)
 		and world.get_warehouse().total_count() == 1, "invalid in-memory snapshot leaves original scene and physical stock untouched")
 	broken = good.duplicate(true)
-	broken.voxels[I.index_of(Vector3i(3, 0, 3))] = 255
+	broken.voxels[I.index_of(Vector3i(3, 0, 3))] = UNKNOWN_BLOCK
 	_check(world.deserialize(broken) != OK and world.voxels == expected_voxels,
 		"unknown material ID cannot silently corrupt the restored world")
 	broken = good.duplicate(true)
@@ -518,7 +519,7 @@ func _test_loaded_stack_uses_real_jolt() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	for index in range(4):
-		world.deposit_resource(C.WOOD_LOG, PLATE)
+		world.deposit_resource(C.BlockType.WOOD_LOG, PLATE)
 	_check(_manager.save_game(world) == OK and _manager.load_game(world) == OK,
 		"Jolt stack fixture loads four physical logs")
 	_freeze_simulation(world)
@@ -526,7 +527,7 @@ func _test_loaded_stack_uses_real_jolt() -> void:
 	var positions: Array[Vector3] = []
 	for body: Node in bodies:
 		positions.append(body.global_position)
-	var falling: Node = world.spawn_debris(C.SMALL, world.to_global(Vector3(6.5, 5.0, 4.5)))
+	var falling: Node = world.spawn_debris(C.BlockType.STONE, world.to_global(Vector3(6.5, 5.0, 4.5)))
 	var initial_y: float = falling.global_position.y
 	for frame in range(45):
 		await physics_frame
@@ -540,7 +541,7 @@ func _test_loaded_stack_uses_real_jolt() -> void:
 	for index in range(bodies.size()):
 		var rematerialized := false
 		for body: Node in world.get_node("Debris").get_children():
-			if body is DebrisBlock and body.material_id == C.WOOD_LOG and not body.freeze \
+			if body is DebrisBlock and body.material_id == C.BlockType.WOOD_LOG and not body.freeze \
 					and body.global_position.is_equal_approx(positions[index]):
 				rematerialized = true
 		_check(bodies[index].picked_up and rematerialized,

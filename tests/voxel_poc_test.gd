@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Headless regression suite: run with --headless --path . --script res://tests/voxel_poc_test.gd
 ## Checks topology and exposed geometry independently of the demonstration scene.
 
@@ -47,14 +49,14 @@ func _check(condition: bool, description: String) -> void:
 func _empty_data() -> PackedByteArray:
 	var data := PackedByteArray()
 	data.resize(VOLUME)
-	data.fill(0)
+	data.fill(Catalog.BlockType.AIR)
 	return data
 
 
 func _data_for(cells: Array[Vector3i]) -> PackedByteArray:
 	var data := _empty_data()
 	for cell in cells:
-		data[Integrity.index_of(cell)] = 1
+		data[Integrity.index_of(cell)] = Catalog.BlockType.DIRT
 	return data
 
 
@@ -89,7 +91,7 @@ func _test_connectivity(integrity: Node) -> void:
 	_check_detached(integrity, _data_for([Vector3i.ZERO]), [], "single ground block")
 	_check_detached(integrity, _data_for([Vector3i(4, 4, 4)]), [Vector3i(4, 4, 4)], "single floating block")
 	var full := _empty_data()
-	full.fill(1)
+	full.fill(Catalog.BlockType.DIRT)
 	_check_detached(integrity, full, [], "full grounded chunk")
 
 	var tower: Array[Vector3i] = []
@@ -97,7 +99,7 @@ func _test_connectivity(integrity: Node) -> void:
 		tower.append(Vector3i(7, y, 7))
 	var data := _data_for(tower)
 	_check_detached(integrity, data, [], "intact tower")
-	data[Integrity.index_of(tower[0])] = 0
+	data[Integrity.index_of(tower[0])] = Catalog.BlockType.AIR
 	tower.remove_at(0)
 	_check_detached(integrity, data, tower, "tower after base removal")
 
@@ -109,9 +111,9 @@ func _test_connectivity(integrity: Node) -> void:
 		bridge.append(Vector3i(2, y, 4))
 		bridge.append(Vector3i(6, y, 4))
 	data = _data_for(bridge)
-	data[Integrity.index_of(Vector3i(2, 0, 4))] = 0
+	data[Integrity.index_of(Vector3i(2, 0, 4))] = Catalog.BlockType.AIR
 	_check_detached(integrity, data, [], "bridge retains second ground support")
-	data[Integrity.index_of(Vector3i(6, 0, 4))] = 0
+	data[Integrity.index_of(Vector3i(6, 0, 4))] = Catalog.BlockType.AIR
 	bridge.erase(Vector3i(2, 0, 4))
 	bridge.erase(Vector3i(6, 0, 4))
 	_check_detached(integrity, data, bridge, "bridge loses both ground supports")
@@ -120,7 +122,7 @@ func _test_connectivity(integrity: Node) -> void:
 	var hook: Array[Vector3i] = [Vector3i(1, 0, 1), Vector3i(1, 1, 1), Vector3i(1, 2, 1), Vector3i(2, 2, 1), Vector3i(3, 2, 1), Vector3i(3, 1, 1)]
 	_check_detached(integrity, _data_for(hook), [], "hanging hook requires downward BFS traversal")
 	data = _data_for(hook)
-	data[Integrity.index_of(hook[0])] = 0
+	data[Integrity.index_of(hook[0])] = Catalog.BlockType.AIR
 	hook.remove_at(0)
 	_check_detached(integrity, data, hook, "hanging hook loses anchor")
 
@@ -133,17 +135,17 @@ func _test_connectivity(integrity: Node) -> void:
 func _test_meshes(world: Node) -> void:
 	_check(world._build_mesh(_empty_data()) == null, "empty chunk has no mesh")
 	var full := _empty_data()
-	full.fill(1)
+	full.fill(Catalog.BlockType.DIRT)
 	var exterior_area := 2.0 * (SIZE_X * SIZE_Y + SIZE_X * SIZE_Z + SIZE_Y * SIZE_Z)
 	_check_mesh(world._build_mesh(full), full, 12, exterior_area, "full world volume")
 	var cavity := full.duplicate()
-	cavity[Integrity.index_of(Vector3i(7, 7, 7))] = 0
+	cavity[Integrity.index_of(Vector3i(7, 7, 7))] = Catalog.BlockType.AIR
 	_check_mesh(world._build_mesh(cavity), cavity, 24, exterior_area + 6.0, "internal cavity")
 	var single := _data_for([Vector3i(5, 6, 7)])
 	_check_mesh(world._build_mesh(single), single, 12, 6.0, "single block")
 	var pair := _data_for([Vector3i(5, 6, 7), Vector3i(6, 6, 7)])
 	_check_mesh(world._build_mesh(pair), pair, 12, 10.0, "two adjacent blocks")
-	pair[Integrity.index_of(Vector3i(6, 6, 7))] = 2
+	pair[Integrity.index_of(Vector3i(6, 6, 7))] = Catalog.BlockType.STONE
 	_check_mesh(world._build_mesh(pair), pair, 20, 10.0, "adjacent material boundary remains visible without internal faces")
 	var separated := _data_for([Vector3i(1, 1, 1), Vector3i(3, 3, 3)])
 	_check_mesh(world._build_mesh(separated), separated, 24, 12.0, "two disconnected blocks")
@@ -151,7 +153,7 @@ func _test_meshes(world: Node) -> void:
 
 func _occupied(data: PackedByteArray, point: Vector3) -> bool:
 	var cell := Vector3i(floori(point.x), floori(point.y), floori(point.z))
-	return Integrity.contains(cell) and data[Integrity.index_of(cell)] != 0
+	return Integrity.contains(cell) and data[Integrity.index_of(cell)] != Catalog.BlockType.AIR
 
 
 func _check_mesh(mesh: ArrayMesh, data: PackedByteArray, expected_triangles: int, expected_area: float, label: String) -> void:
@@ -216,7 +218,7 @@ func _find_world(node: Node) -> Node:
 func _occupied_count(data: PackedByteArray) -> int:
 	var count: int = 0
 	for value in data:
-		if value != 0:
+		if value != Catalog.BlockType.AIR:
 			count += 1
 	return count
 

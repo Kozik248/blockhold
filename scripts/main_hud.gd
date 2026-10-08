@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Interfejs narzędzi. Panel nie przechwytuje kliknięć poza swoim obszarem.
 
 signal tool_selected(mode: int)
-signal block_selected(block_id: int)
+signal block_selected(block_type: Catalog.BlockType)
 signal quarry_size_changed(size: Vector3i)
 signal quarry_confirmed
 signal quarry_cancelled
@@ -20,16 +20,28 @@ const TEXT := Color("e1e8ed")
 const MUTED := Color("9aafbc")
 
 var _root: Control
+# _build_panel keeps the existing integration point; it now refers to CatalogPanel.
 var _build_panel: PanelContainer
+var _sidebar: HBoxContainer
+var _category_bar: PanelContainer
+var _category_list: VBoxContainer
+var _category_buttons: Dictionary[String, Button] = {}
+var _catalog_title: Label
+var _catalog_count: Label
+var _catalog_scroll: ScrollContainer
+var _catalog_sections: VBoxContainer
+var _active_category: String = ""
+var _catalog_revision: int = -1
 var _quarry_panel: PanelContainer
 var _status: Label
-var _tool_buttons: Array[Button] = []
-var _block_buttons: Dictionary[int, Button] = {}
+# Tool IDs remain stable for PlayerController; BUILD has no bottom-bar button.
+var _tool_buttons: Array[Button] = [null, null, null, null, null]
+var _block_buttons: Dictionary[Catalog.BlockType, Button] = {}
 var _sliders: Array[HSlider] = []
 var _values: Array[Label] = []
 var _quarry_size := Vector3i(3, 3, 3) # X szerokość / Y głębokość / Z długość.
 var _mode := MINE
-var _selected_block := 2
+var _selected_block: Catalog.BlockType = Catalog.BlockType.STONE
 
 
 func _ready() -> void:
@@ -53,6 +65,8 @@ func _ready() -> void:
 	_create_bottom_bar()
 	_create_build_panel()
 	_create_quarry_panel()
+	_root.resized.connect(_layout_panels)
+	_layout_panels.call_deferred()
 	set_mode(MINE)
 	set_status("LPM: wykop blok lub zetnij drzewo")
 	var save_manager := get_node_or_null("/root/SaveManager")
@@ -82,6 +96,7 @@ func _panel(node_name: String, left: float, top: float, right: float, bottom: fl
 	panel.offset_right = right
 	panel.offset_bottom = bottom
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	_block_panel_input(panel)
 	panel.add_theme_stylebox_override("panel", _box(Color(0.045, 0.068, 0.095, 0.97), Color("3c5160")))
 	_root.add_child(panel)
 	return panel
@@ -117,74 +132,223 @@ func _button(parent: Node, node_name: String, caption: String, minimum: Vector2)
 
 
 func _create_bottom_bar() -> void:
-	var panel := _panel("BottomBar", -500, -146, 500, -20)
+	var panel := _panel("BottomBar", -420, -146, 420, -20)
 	var column := _column(panel)
 	_status = _label(column, "", 14, MUTED)
 	_status.name = "Status"
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.custom_minimum_size.y = 34
 	var row := HBoxContainer.new()
 	row.name = "Tools"
 	row.add_theme_constant_override("separation", 10)
 	column.add_child(row)
-	# Two lines preserve readable Polish labels while all five tools fit at 1280 px.
-	var captions := ["Kop pojedynczo\nMine", "Kamieniołom\nQuarry", "Buduj\nBuild", "Zleć produkcję\nOrder Craft", "Przyzwij Pracownika\nSummon"]
-	var names := ["Mine", "Quarry", "Build", "Craft", "Summon"]
-	for i in range(captions.size()):
-		var button := _button(row, names[i], captions[i], Vector2(178, 58))
+	var tools := [
+		{"id": MINE, "name": "Mine", "caption": "Kop pojedynczo\nMine"},
+		{"id": QUARRY, "name": "Quarry", "caption": "Kamieniołom\nQuarry"},
+		{"id": CRAFT, "name": "Craft", "caption": "Zleć produkcję\nOrder Craft"},
+		{"id": SUMMON, "name": "Summon", "caption": "Przyzwij Pracownika\nSummon"},
+	]
+	for tool: Dictionary in tools:
+		var button := _button(row, tool.name, tool.caption, Vector2(178, 58))
 		button.add_theme_font_size_override("font_size", 14)
 		button.toggle_mode = true
-		button.pressed.connect(_select_tool.bind(i))
-		_tool_buttons.append(button)
+		button.pressed.connect(_select_tool.bind(int(tool.id)))
+		_tool_buttons[int(tool.id)] = button
 	_tool_buttons[CRAFT].tooltip_text = "LPM na ukończoną stację. Pień: 1 kłoda → 2 deski. Kuźnia: 1 ruda + 1 deska → 1 miecz. Praca: 2 s."
 	_tool_buttons[SUMMON].tooltip_text = "LPM bezpośrednio na żywy Kryształ. Koszt: 1 ruda. Cywil przynosi ją z magazynu lub ziemi i pracuje 3 s."
 
 
 func _create_build_panel() -> void:
-	_build_panel = _panel("BuildPanel", -500, -461, 500, -160)
-	var column := _column(_build_panel)
-	_label(column, "BUDOWANIE", 18, GOLD)
-	# Custom prefabs extend the menu automatically. A scrollable grid keeps it
-	# inside the viewport even when the designer adds more block scenes.
-	var scroll := ScrollContainer.new()
-	scroll.name = "BlockList"
-	scroll.custom_minimum_size.y = 195
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	column.add_child(scroll)
-	var list := _column(scroll, "Categories")
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_label(list, "Konstrukcje", 14, MUTED)
-	var structures := GridContainer.new()
-	structures.name = "Structures"
-	structures.columns = 4
-	structures.add_theme_constant_override("h_separation", 10)
-	structures.add_theme_constant_override("v_separation", 10)
-	list.add_child(structures)
-	_label(list, "Funkcjonalne", 14, MUTED)
-	var functional := GridContainer.new()
-	functional.name = "Functional"
-	functional.columns = 4
-	functional.add_theme_constant_override("h_separation", 10)
-	functional.add_theme_constant_override("v_separation", 10)
-	list.add_child(functional)
-	for block_id: int in Catalog.buildable_ids():
-		var data := Catalog.definition(block_id)
-		var parent: Node = functional if Catalog.is_functional(block_id) else structures
-		_add_block(parent, str(data.get("scene_name", "Block_%d" % block_id)),
-			Catalog.display_name(block_id), block_id)
-	_label(column, "LPM: postaw projekt     R / rolka: obrót 90°     PPM: zakończ     Esc: pauza", 13, MUTED)
+	_sidebar = HBoxContainer.new()
+	_sidebar.name = "BuildSidebar"
+	_sidebar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_sidebar.anchor_bottom = 1.0
+	_sidebar.offset_left = 16
+	_sidebar.offset_top = 24
+	_sidebar.offset_bottom = -168
+	_sidebar.grow_horizontal = Control.GROW_DIRECTION_END
+	_sidebar.add_theme_constant_override("separation", 10)
+	_block_panel_input(_sidebar)
+	_root.add_child(_sidebar)
+	_category_bar = _side_panel(_sidebar, "CategoryBar", 88)
+	var rail_margin := _margin(_category_bar, 8)
+	var rail := _column(rail_margin, "Content")
+	var heading := _label(rail, "BUDUJ", 11, GOLD)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_category_list = _column(rail, "Categories")
+	_category_list.add_theme_constant_override("separation", 8)
+	var spacer := Control.new()
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	rail.add_child(spacer)
+	var hint := _label(rail, "WYBIERZ\nKATEGORIĘ", 9, MUTED)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_build_panel = _side_panel(_sidebar, "CatalogPanel", 360)
+	var column := _column(_margin(_build_panel, 14), "Content")
+	var header := HBoxContainer.new()
+	header.name = "Header"
+	column.add_child(header)
+	_catalog_title = _label(header, "", 23, TEXT)
+	_catalog_title.name = "CategoryTitle"
+	_catalog_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var close := _button(header, "Close", "X", Vector2(32, 32))
+	close.size_flags_horizontal = Control.SIZE_SHRINK_END
+	close.tooltip_text = "Zamknij katalog · wybrany klocek pozostaje aktywny"
+	close.pressed.connect(close_category)
+	_catalog_count = _label(column, "", 12, MUTED)
+	_catalog_count.name = "BlockCount"
+	_catalog_scroll = ScrollContainer.new()
+	_catalog_scroll.name = "Scroll"
+	_catalog_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_catalog_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_catalog_scroll.mouse_force_pass_scroll_events = false
+	column.add_child(_catalog_scroll)
+	_catalog_sections = _column(_catalog_scroll, "Sections")
+	_catalog_sections.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_catalog_sections.add_theme_constant_override("separation", 18)
+	var footer := _label(column, "Wybierz klocek, potem postaw projekt na mapie.\nR / rolka: obrót · PPM na mapie: zakończ", 12, MUTED)
+	footer.name = "Hint"
+	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_refresh_categories()
+	_build_panel.hide()
 
 
-func _add_block(parent: Node, node_name: String, caption: String, block_id: int) -> void:
-	var button := _button(parent, node_name, caption + "\n" + Catalog.cost_text(block_id), Vector2(210, 58))
-	button.tooltip_text = "%s · koszt: %s" % [Catalog.display_name(block_id), Catalog.cost_text(block_id)]
-	if not Catalog.craft_inputs(block_id).is_empty():
-		button.tooltip_text += "\nZleć produkcję: %s, praca: 2 s." % Catalog.craft_text(block_id)
-	elif block_id == Catalog.WEAPON_RACK:
+func _side_panel(parent: Node, node_name: String, width: float) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.name = node_name
+	panel.custom_minimum_size.x = width
+	panel.add_theme_stylebox_override("panel", _box(Color(0.045, 0.062, 0.08, 0.96), Color("42505a"), 0))
+	_block_panel_input(panel)
+	parent.add_child(panel)
+	return panel
+
+
+func _margin(parent: Node, padding: int) -> MarginContainer:
+	var margin := MarginContainer.new()
+	margin.name = "Margin"
+	for side: String in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, padding)
+	parent.add_child(margin)
+	return margin
+
+
+func _refresh_categories() -> void:
+	if _catalog_revision == Catalog.registry_revision:
+		return
+	for child: Node in _category_list.get_children():
+		_category_list.remove_child(child)
+		child.queue_free()
+	_category_buttons.clear()
+	for category: String in Catalog.build_categories():
+		var node_name: String = {"Kamień": "Stone", "Drewno": "Wood", "Funkcjonalne": "Functional"}.get(category, category.validate_node_name())
+		var caption := "Funkcje" if category == "Funkcjonalne" else category
+		var button := _button(_category_list, str(node_name), caption, Vector2(68, 64))
+		button.add_theme_font_size_override("font_size", 12)
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.tooltip_text = category
+		button.toggle_mode = true
+		button.pressed.connect(open_category.bind(category))
+		_category_buttons[category] = button
+	_catalog_revision = Catalog.registry_revision
+
+
+## Browsing does not change the active tool. Only choosing a block starts BUILD.
+func open_category(category_name: String) -> void:
+	_refresh_categories()
+	if not _category_buttons.has(category_name):
+		return
+	_active_category = category_name
+	_catalog_title.text = category_name
+	_block_buttons.clear()
+	for child: Node in _catalog_sections.get_children():
+		_catalog_sections.remove_child(child)
+		child.queue_free()
+	var total := 0
+	for subcategory: String in Catalog.build_subcategories(category_name):
+		var section := _column(_catalog_sections, "Section_%d" % total)
+		section.set_meta("subcategory", subcategory)
+		var heading := HBoxContainer.new()
+		section.add_child(heading)
+		_label(heading, subcategory.to_upper(), 12, GOLD)
+		var separator := HSeparator.new()
+		separator.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		separator.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		heading.add_child(separator)
+		var grid := GridContainer.new()
+		grid.name = "Blocks"
+		grid.columns = 3
+		grid.add_theme_constant_override("h_separation", 8)
+		grid.add_theme_constant_override("v_separation", 8)
+		section.add_child(grid)
+		for block_type: Catalog.BlockType in Catalog.build_ids_in_category(category_name, subcategory):
+			var data := Catalog.definition(block_type)
+			_add_block(grid, str(data.get("scene_name", "Block_%d" % block_type)), Catalog.display_name(block_type), block_type)
+			total += 1
+	_catalog_count.text = "%d dostępnych projektów" % total
+	_catalog_scroll.scroll_vertical = 0
+	_build_panel.show()
+	_sync_selection()
+	_sidebar.queue_sort()
+	_layout_panels.call_deferred()
+
+
+func close_category() -> void:
+	_build_panel.hide()
+	_active_category = ""
+	_sync_selection()
+	_sidebar.queue_sort()
+	_layout_panels.call_deferred()
+
+
+func _sync_selection() -> void:
+	for category: String in _category_buttons:
+		_category_buttons[category].set_pressed_no_signal(_build_panel.visible and category == _active_category)
+	for block_type: Catalog.BlockType in _block_buttons:
+		_block_buttons[block_type].set_pressed_no_signal(_mode == BUILD and block_type == _selected_block)
+
+
+## Prevent wheel fallback at scroll boundaries from reaching the RTS camera.
+func _block_panel_input(control: Control) -> void:
+	control.mouse_filter = Control.MOUSE_FILTER_STOP
+	control.mouse_force_pass_scroll_events = false
+	control.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton:
+			control.accept_event())
+
+
+func _layout_panels() -> void:
+	if not is_instance_valid(_sidebar):
+		return
+	var size := _root.size
+	var width := _category_bar.get_combined_minimum_size().x
+	if _build_panel.visible:
+		width += 10 + _build_panel.get_combined_minimum_size().x
+	_sidebar.offset_right = _sidebar.offset_left + width
+	_sidebar.offset_bottom = -168
+	# Content height is constrained by anchors; only the catalog scrolls.
+	_sidebar.offset_top = 24 if size.y >= 600 else 12
+	var bottom := _root.get_node("BottomBar") as Control
+	var bottom_width := minf(840, maxf(760, size.x - 32))
+	bottom.offset_left = -bottom_width * 0.5
+	bottom.offset_right = bottom_width * 0.5
+
+
+func _add_block(parent: Node, node_name: String, caption: String, block_type: Catalog.BlockType) -> void:
+	var button := _button(parent, node_name, caption + "\n" + Catalog.cost_text(block_type), Vector2(96, 84))
+	button.add_theme_font_size_override("font_size", 13)
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.add_theme_stylebox_override("normal", _box(Color("1d2a34"), Color("3a4b57"), 8))
+	button.add_theme_stylebox_override("hover", _box(Color("304657"), GOLD, 8))
+	button.add_theme_stylebox_override("pressed", _box(Color("494437"), GOLD, 8))
+	button.tooltip_text = "%s · koszt: %s" % [Catalog.display_name(block_type), Catalog.cost_text(block_type)]
+	if not Catalog.craft_inputs(block_type).is_empty():
+		button.tooltip_text += "\nZleć produkcję: %s, praca: 2 s." % Catalog.craft_text(block_type)
+	elif block_type == Catalog.BlockType.WEAPON_RACK:
 		button.tooltip_text += "\nPusty stojak czeka na dostawę miecza. Jeden miecz wyposaża jednego rycerza."
 	button.toggle_mode = true
-	button.pressed.connect(_select_block.bind(block_id))
-	_block_buttons[block_id] = button
+	button.pressed.connect(_select_block.bind(block_type))
+	_block_buttons[block_type] = button
 
 
 func _create_quarry_panel() -> void:
@@ -240,21 +404,26 @@ func _select_tool(mode: int) -> void:
 	tool_selected.emit(mode)
 
 
-func _select_block(block_id: int) -> void:
-	_selected_block = block_id
+func _select_block(block_type: Catalog.BlockType) -> void:
+	set_selected_block(block_type)
 	set_mode(BUILD)
 	tool_selected.emit(BUILD)
-	block_selected.emit(block_id)
+	block_selected.emit(block_type)
+
+
+func set_selected_block(block_type: Catalog.BlockType) -> void:
+	_selected_block = block_type
+	_sync_selection()
 
 
 func set_mode(mode: int) -> void:
 	_mode = mode
 	for i in range(_tool_buttons.size()):
-		_tool_buttons[i].set_pressed_no_signal(i == mode)
-	for block_id: int in _block_buttons:
-		_block_buttons[block_id].set_pressed_no_signal(block_id == _selected_block)
-	if is_instance_valid(_build_panel):
-		_build_panel.visible = mode == BUILD
+		if is_instance_valid(_tool_buttons[i]):
+			_tool_buttons[i].set_pressed_no_signal(i == mode)
+	if mode != BUILD:
+		close_category()
+	_sync_selection()
 	if is_instance_valid(_quarry_panel) and mode != QUARRY:
 		_quarry_panel.hide()
 
@@ -262,7 +431,7 @@ func set_mode(mode: int) -> void:
 func show_quarry_panel(show_panel: bool) -> void:
 	_quarry_panel.visible = show_panel
 	if show_panel:
-		_build_panel.hide()
+		close_category()
 
 
 func set_status(content: String) -> void:
@@ -294,8 +463,9 @@ func _on_size_changed(value: float, axis: int) -> void:
 
 ## Used before GUI dispatch solely for reserving Build's wheel input.
 func is_pointer_over_ui(screen_position: Vector2) -> bool:
-	for path in ["BottomBar", "BuildPanel", "QuarryPanel"]:
-		var panel := _root.get_node(path) as Control
+	if not visible:
+		return false
+	for panel: Control in [_sidebar, _root.get_node("BottomBar"), _quarry_panel]:
 		if panel.is_visible_in_tree() and panel.get_global_rect().has_point(screen_position):
 			return true
 	return false

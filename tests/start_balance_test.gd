@@ -86,7 +86,7 @@ func _run() -> void:
 			old_extras.append(worker.get_instance_id())
 		worker.role = Worker.Role.KNIGHT
 		worker.health = 1
-	world.spawn_debris(Catalog.SWORD, world.to_global(Vector3(world.base_cell) + Vector3.UP * 2.0))
+	world.spawn_debris(Catalog.BlockType.SWORD, world.to_global(Vector3(world.base_cell) + Vector3.UP * 2.0))
 	world._generate_demo()
 	for worker in world.get_workers():
 		worker.set_physics_process(false)
@@ -109,21 +109,21 @@ func _run() -> void:
 	_check(world.get_workers().size() == 1, "legacy logistics demo retains its single-worker fixture")
 	var manager: Node = world.get_node("TaskManager")
 	var station := Vector3i(5, 1, 5)
-	_check(world.place_blueprint(station, Catalog.CHOPPING_BLOCK), "place a workstation blueprint")
+	_check(world.place_blueprint(station, Catalog.BlockType.CHOPPING_BLOCK), "place a workstation blueprint")
 	_check(not manager.active_workstations.has(station), "a blueprint is not an active workstation")
-	_check(world.commit_build(station, Catalog.SMALL), "commit a real chopping block")
-	_check(manager.active_workstations.get(station, 0) == Catalog.CHOPPING_BLOCK,
+	_check(world.commit_build(station, Catalog.BlockType.STONE), "commit a real chopping block")
+	_check(manager.active_workstations.get(station, 0) == Catalog.BlockType.CHOPPING_BLOCK,
 		"commit_build registers the completed workstation")
 	world.request_remove_voxel(station)
 	world._physics_process(0.0)
 	_check(not manager.active_workstations.has(station), "mining removes the workstation registry entry")
 	station = Vector3i(6, 1, 5)
-	_check(world.place_blueprint(station, Catalog.FORGE) and world.commit_build(station, [Catalog.SMALL, Catalog.SMALL]),
+	_check(world.place_blueprint(station, Catalog.BlockType.FORGE) and world.commit_build(station, [Catalog.BlockType.STONE, Catalog.BlockType.STONE]),
 		"commit a real forge")
-	_check(manager.active_workstations.get(station, 0) == Catalog.FORGE, "forge registers too")
+	_check(manager.active_workstations.get(station, 0) == Catalog.BlockType.FORGE, "forge registers too")
 	world.request_remove_voxel(station + Vector3i.DOWN)
 	world._physics_process(0.0)
-	_check(not manager.active_workstations.has(station) and world.get_voxel_material(station) == 0,
+	_check(not manager.active_workstations.has(station) and world.get_voxel_material(station) == Catalog.BlockType.AIR,
 		"structural collapse removes a detached workstation from the registry")
 	scene.free()
 	print("%s: start balance (%d checks, %d failures)." % ["PASS" if _failures == 0 else "FAIL", _checks, _failures])

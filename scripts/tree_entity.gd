@@ -1,9 +1,11 @@
 class_name TreeEntity
 extends Node3D
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Osobna encja środowiska: nie zajmuje miejsca w tablicy wokseli.
 ## cell oznacza SOLIDNE podłoże pod pniem, tak jak w nawigacji pracownika.
 
-const WOOD_MATERIAL := 5
+const WOOD_MATERIAL: Catalog.BlockType = Catalog.BlockType.WOOD_LOG
 const LOG_COUNT := 3
 var cell := Vector3i.ZERO
 var voxel_world: Node3D
@@ -39,7 +41,7 @@ func is_available() -> bool:
 	return not _removed and is_inside_tree() and not is_queued_for_deletion() \
 		and is_instance_valid(voxel_world) and voxel_world.is_inside_tree() \
 		and not voxel_world.is_queued_for_deletion() \
-		and voxel_world.get_voxel_material(cell) > 0
+		and voxel_world.get_voxel_material(cell) > Catalog.BlockType.AIR
 
 
 func chop() -> bool:

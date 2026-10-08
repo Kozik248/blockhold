@@ -10,7 +10,7 @@ Każdy budowalny typ ma scenę w `res://scenes/blocks/`. Nazwa, koszt, obrys, ma
 2. Zmień **Block Name** lub **Build Cost**, a wygląd edytuj przez `MeshInstance3D` i `Detail1`–`Detail9`: pozycję, rozmiar ich `BoxMesh` oraz materiały. Przy edycji kopii sceny użyj **Make Unique** dla współdzielonych zasobów, jeśli oryginał ma zachować wygląd.
 3. Zostaw transformację korzenia jednostkową: pozycja i rotacja `0`, skala `1`. Przesuwaj dzieci. W gotowej Kuźni obrys zajmuje `[0,1]` na każdej osi; wizualne części i fizyczne kształty muszą mieścić się w zarezerwowanych komórkach. Dzieci `Node3D` nie mogą mieć `Top Level`.
 4. Zapisz scenę, zatrzymaj uruchomioną grę i uruchom ją ponownie. Katalog i geometria chunków korzystają z danych zebranych podczas ładowania; edycja sceny nie odświeża już działającej sesji.
-5. **F5 → Nowa Gra → Buduj → Kuźnia**. Sprawdź nowy wygląd ducha, obróć go klawiszem **R** i zleć budowę. Ukończony budynek ma tę samą scenę oraz działające kolizje.
+5. **F5 → Nowa Gra → Funkcje po lewej → Rzemiosło → Kuźnia**. Sprawdź nowy wygląd ducha, obróć go klawiszem **R** i zleć budowę. Ukończony budynek ma tę samą scenę oraz działające kolizje.
 
 Istniejąca Kuźnia zachowuje ID `14`, koszt dwóch kamieni i recepturę miecza:
 
@@ -68,7 +68,7 @@ Bez rzemiosła pozostaw `craft_inputs = {}`, `craft_output = -1`, `craft_output_
 3. Dla kuźni zostaw **Is Functional Entity = true**, **Greedy Cube = false**, **Nav Obstacle = true**. Dostosuj koszt i model. Jeśli zachowasz recepturę oryginalnej Kuźni, kopia będzie stacją produkcji mieczy.
 4. Otwórz `res://scenes/block_catalog.tscn`, zaznacz `BlockRegistry` i powiększ tablicę **Block Scenes**. Przeciągnij nową scenę z FileSystem do wolnego elementu. Zapisz katalog.
 5. W **Project Settings → Globals → Autoload** istnieje już `BlockRegistry` wskazujący tę scenę, przed `SaveManager`. Nie dodawaj kolejnego singletona o nazwie `BlockCatalog`, bo to nazwa klasy skryptu.
-6. Uruchom ponownie grę. Nowy typ pojawi się w **Konstrukcje** lub **Funkcjonalne** według definicji. Komunikaty `BlockCatalog` w Output wskazują błędną scenę, zduplikowany ID lub niespójny obrys.
+6. W polach **Build Menu → Build Category / Build Subcategory** wpisz np. `Funkcjonalne` / `Rzemiosło`. Uruchom ponownie grę. Nowy typ pojawi się w tej kategorii i sekcji; puste pola korzystają z wartości domyślnych. Szczegóły: [BUILD_MENU.md](BUILD_MENU.md). Komunikaty `BlockCatalog` w Output wskazują błędną scenę, zduplikowany ID lub niespójny obrys.
 
 Katalog nie skanuje automatycznie folderu: sceny dodaje się do eksportowanej tablicy. Domyślna lista obejmuje Mały Klocek, Duży Klocek, Schody, Magazyn, Stojak na Broń, Pień Cieśli i Kuźnię.
 

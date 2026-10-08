@@ -1,5 +1,7 @@
 class_name HomeCrystal
 extends Node3D
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Cel oblężenia. cell wskazuje solidny blok POD kryształem.
 
 signal health_changed(current: int, maximum: int)
@@ -13,7 +15,7 @@ signal status_changed(message: String)
 @export var worker_scene: PackedScene
 @export_range(0.1, 300.0, 0.1) var emergency_seconds := 15.0
 const INVALID := Vector3i(-1, -1, -1)
-const ORE := 3
+const ORE: Catalog.BlockType = Catalog.BlockType.ORE
 const SUMMON_SECONDS := 3.0
 var health := 100
 var lifecycle_id := 0 # Unieważnia zadania sprzed resetu lub zniszczenia.
@@ -155,7 +157,7 @@ func take_damage(amount: int) -> void:
 
 func notify_world_changed() -> void:
 	# Bez podpory nie utrzymujemy celu zawieszonego w powietrzu.
-	if is_alive() and is_instance_valid(_world) and _world.get_voxel_material(cell) == 0:
+	if is_alive() and is_instance_valid(_world) and _world.get_voxel_material(cell) == Catalog.BlockType.AIR:
 		take_damage(health)
 
 
@@ -321,7 +323,7 @@ func complete_summon(worker: WorkerAI) -> bool:
 		_world._on_population_changed()
 		_completing = false
 		return false
-	worker.carried_material = 0
+	worker.carried_material = Catalog.BlockType.AIR
 	manager.complete_task(task_id, worker.get_instance_id())
 	if is_instance_valid(newborn):
 		worker_spawned.emit(newborn)

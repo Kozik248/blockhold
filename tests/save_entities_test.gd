@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Entity checkpoints deliberately omit tasks, Node references and combat targets.
 const DT := 1.0 / 60.0
 var checks := 0
@@ -73,17 +75,17 @@ func _test_worker_cargo() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: WorkerAI = world.get_node("WorkerAI")
 	var saved := worker.serialize()
-	saved.carried_material = BlockCatalog.WOOD_LOG
+	saved.carried_material = BlockCatalog.BlockType.WOOD_LOG
 	saved.autonomy_enabled = true
 	worker.deserialize(saved)
-	_check(worker.carried_material == BlockCatalog.WOOD_LOG and worker.get_node("CarriedResource").visible,
+	_check(worker.carried_material == BlockCatalog.BlockType.WOOD_LOG and worker.get_node("CarriedResource").visible,
 		"saved physical log is attached before simulation resumes")
 	_check(worker.state == WorkerAI.State.IDLE and worker.current_task.is_empty(), "attached cargo does not resurrect a consumed task")
 	for _frame in range(1200):
 		worker._physics_process(DT)
-		if worker.carried_material == 0:
+		if worker.carried_material == Catalog.BlockType.AIR:
 			break
-	_check(worker.carried_material == 0 and world.get_warehouse().material_count(BlockCatalog.WOOD_LOG) == 1,
+	_check(worker.carried_material == Catalog.BlockType.AIR and world.get_warehouse().material_count(BlockCatalog.BlockType.WOOD_LOG) == 1,
 		"restored cargo delivers exactly one log to the typed stockpile")
 	_check(world.get_node("Debris").get_child_count() == 1, "cargo recovery creates no duplicate physical resource")
 	_check(world.get_warehouse().get_stack(Vector3i(2, 0, 2)).items[0].freeze, "recovered delivery is frozen in its canonical stack")
@@ -95,16 +97,16 @@ func _test_worker_no_storage() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: WorkerAI = world.get_node("WorkerAI")
-	world.deposit_resource(BlockCatalog.SMALL)
+	world.deposit_resource(BlockCatalog.BlockType.STONE)
 	var saved := worker.serialize()
-	saved.carried_material = BlockCatalog.WOOD_LOG
+	saved.carried_material = BlockCatalog.BlockType.WOOD_LOG
 	saved.autonomy_enabled = true
 	worker.deserialize(saved)
 	worker._physics_process(DT)
-	_check(worker.carried_material == 0 and worker.current_task.is_empty(), "incompatible stockpile causes one-time cargo release")
+	_check(worker.carried_material == Catalog.BlockType.AIR and worker.current_task.is_empty(), "incompatible stockpile causes one-time cargo release")
 	var logs := 0
 	for body: Node3D in world.get_node("Debris").get_children():
-		if body.material_id == BlockCatalog.WOOD_LOG and not body.picked_up:
+		if body.material_id == BlockCatalog.BlockType.WOOD_LOG and not body.picked_up:
 			logs += 1
 			_check(not body.stored and not body.freeze, "released log regains falling physics and later HAUL")
 	_check(logs == 1, "no-storage recovery preserves exactly one physical log")
@@ -163,7 +165,7 @@ func _test_enemy_step() -> void:
 func _test_debris() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	var body: DebrisBlock = world.spawn_debris(3, Vector3(5.2, 6.5, 3.1), false, true)
+	var body: DebrisBlock = world.spawn_debris(Catalog.BlockType.ORE, Vector3(5.2, 6.5, 3.1), false, true)
 	body.global_rotation = Vector3(0.3, 0.2, -0.1)
 	body.linear_velocity = Vector3(1.2, -2.0, 0.4)
 	body.angular_velocity = Vector3(0.2, 0.4, 0.6)
@@ -174,7 +176,7 @@ func _test_debris() -> void:
 	_check(body.global_transform.is_equal_approx(saved.transform), "loose debris restores position and rotation")
 	_check(body.linear_velocity.is_equal_approx(saved.linear_velocity) and body.angular_velocity.is_equal_approx(saved.angular_velocity)
 		and not body.freeze and not body.sleeping, "airborne debris restores velocity and remains dynamic")
-	var stored: Node3D = world.deposit_resource(BlockCatalog.WOOD_PLANK)
+	var stored: Node3D = world.deposit_resource(BlockCatalog.BlockType.WOOD_PLANK)
 	var stored_saved: Dictionary = stored.serialize()
 	stored.freeze = false
 	stored.sleeping = false

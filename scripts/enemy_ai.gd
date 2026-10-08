@@ -9,6 +9,7 @@ signal state_changed(new_state: int)
 const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
 const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
 const Locomotion = preload("res://scripts/agent_locomotion.gd")
+const Catalog = preload("res://scripts/block_catalog.gd")
 var _feedback: VisualFeedback
 
 enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT, FALLING }
@@ -190,7 +191,7 @@ func _die(drop_loot: bool) -> void:
 	# Flaga śmierci jest ustawiona PRZED sygnałem i spawnem; jeden wróg = jeden łup.
 	if drop_loot and is_inside_tree() and is_instance_valid(_world) \
 			and _world.is_inside_tree() and not _world.is_queued_for_deletion():
-		_world.spawn_debris(2, global_position + Vector3.UP * 0.4)
+		_world.spawn_debris(Catalog.BlockType.STONE, global_position + Vector3.UP * 0.4)
 	died.emit()
 	queue_free()
 
@@ -433,7 +434,7 @@ func _attack_wall(next_cell: Vector3i, delta: float) -> void:
 	if _wall_visibility_revision == _pathfinder.graph_revision \
 			and _wall_route_cell == next_cell \
 			and global_position.is_equal_approx(_wall_hit_position) \
-			and _world.get_voxel_material(_wall_cell) > 0:
+			and _world.get_voxel_material(_wall_cell) != Catalog.BlockType.AIR:
 		chosen = _wall_cell
 	else:
 		for cell in _pathfinder.siege_blockers(current_cell, next_cell):
@@ -466,7 +467,7 @@ func _attack_wall(next_cell: Vector3i, delta: float) -> void:
 
 func _can_hit(cell: Vector3i) -> bool:
 	polling_metrics.wall_visibility_checks += 1
-	if _world.get_voxel_material(cell) == 0:
+	if _world.get_voxel_material(cell) == Catalog.BlockType.AIR:
 		return false
 	var hand: Vector3 = _world.to_local(global_position) + Vector3.UP * 0.85
 	var target := Vector3(cell) + Vector3.ONE * 0.5
@@ -476,7 +477,7 @@ func _can_hit(cell: Vector3i) -> bool:
 	var steps := maxi(1, ceili(hand.distance_to(target) / 0.1))
 	for i in range(1, steps + 1):
 		var sample := Vector3i(hand.lerp(target, float(i) / steps).floor())
-		if sample != cell and _world.get_voxel_material(sample) > 0:
+		if sample != cell and _world.get_voxel_material(sample) != Catalog.BlockType.AIR:
 			return false
 	return true
 

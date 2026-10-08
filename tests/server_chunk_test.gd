@@ -40,9 +40,9 @@ func _fixture(offset := Vector3.ZERO, yaw := 0.0) -> Node3D:
 	world.get_node("WorkerAI").autonomy_enabled = false
 	for z in range(2, 13):
 		for x in range(2, 19):
-			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = Catalog.SMALL
-	world.voxels[Integrity.index_of(TARGET)] = 3
-	world.voxels[Integrity.index_of(NEXT)] = Catalog.SMALL
+			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = Catalog.BlockType.STONE
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.ORE
+	world.voxels[Integrity.index_of(NEXT)] = Catalog.BlockType.STONE
 	var anchors: Array[Vector3i] = []
 	world.get_node("StructuralIntegrityManager").set_anchors(anchors, true)
 	world._rebuild_static()
@@ -144,7 +144,7 @@ func _test_chunk_rays_and_reuse() -> void:
 	record = world._render_chunks[Vector3i.ZERO]
 	_check(record.body_rid == body and record.shape_rid == original
 		and record.faces == old_faces, "identical collision faces reuse the body and shape RID")
-	world.voxels[Integrity.index_of(TARGET)] = 0
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.AIR
 	_update(world, TARGET)
 	_check(world._render_chunks[Vector3i.ZERO].shape_rid == original, "enqueue retains collision until the replacement is committed")
 	_check(await _wait(world), "changed collision eventually commits a latest revision")
@@ -158,7 +158,7 @@ func _test_chunk_rays_and_reuse() -> void:
 	_check(not hit.is_empty() and is_equal_approx(world.to_local(hit.position).y, 1.0), "removed voxel no longer leaves a phantom top collision")
 	for z in range(2, 13):
 		for x in range(2, 16):
-			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = 0
+			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = Catalog.BlockType.AIR
 	_update(world, TARGET)
 	_check(await _wait(world), "emptying a chunk finishes its collision update")
 	record = world._render_chunks[Vector3i.ZERO]
@@ -175,7 +175,7 @@ func _test_chunk_rays_and_reuse() -> void:
 func _test_epoch_and_lifetime() -> void:
 	var scene := _fixture()
 	var world: Node3D = scene.get_node("VoxelWorldManager")
-	world.voxels[Integrity.index_of(TARGET)] = 0
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.AIR
 	_update(world, TARGET)
 	var obsolete_epoch: int = world._chunk_epoch
 	var saved: Dictionary = world.serialize()
@@ -195,7 +195,7 @@ func _test_epoch_and_lifetime() -> void:
 	scene.free()
 	scene = _fixture(Vector3(110.0, 20.0, 90.0))
 	world = scene.get_node("VoxelWorldManager")
-	world.voxels[Integrity.index_of(TARGET)] = 0
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.AIR
 	_update(world, TARGET)
 	var query := PhysicsRayQueryParameters3D.create(world.to_global(Vector3(NEXT) + Vector3(0.5, 6.0, 0.5)),
 		world.to_global(Vector3(NEXT) + Vector3(0.5, -4.0, 0.5)), 2)

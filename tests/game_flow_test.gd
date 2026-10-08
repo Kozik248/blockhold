@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Real scene changes, GUI input and physics pause. -- --capture exports screens.
 
 const Flow = preload("res://scripts/game_flow_manager.gd")
@@ -100,8 +102,8 @@ func _run() -> void:
 	var walker: Node = crystal.spawn_worker()
 	walker.autonomy_enabled = false
 	_check(walker.move_to(Vector3i(6, 0, 7)), "pause fixture includes an actual moving worker")
-	var body: Node = world.spawn_debris(2, world.to_global(Vector3(5.5, 7, 5.5)))
-	var effect: Node = world.spawn_voxel_feedback(Vector3i(5, 1, 5), 2)
+	var body: Node = world.spawn_debris(Catalog.BlockType.STONE, world.to_global(Vector3(5.5, 7, 5.5)))
+	var effect: Node = world.spawn_voxel_feedback(Vector3i(5, 1, 5), Catalog.BlockType.STONE)
 	var spawner: Node = world.get_enemy_spawner()
 	spawner.spawning_enabled = true
 	spawner.seconds_remaining = 10.0
@@ -157,7 +159,7 @@ func _run() -> void:
 	flow.resume_game()
 	await physics_frame
 	await physics_frame
-	_check(world.get_voxel_material(accepted) == 0, "accepted world transaction completes after resume")
+	_check(world.get_voxel_material(accepted) == Catalog.BlockType.AIR, "accepted world transaction completes after resume")
 	var signals: Array[int] = [0, 0]
 	crystal.destroyed.connect(func(): signals[0] += 1)
 	crystal.crystal_destroyed.connect(func(): signals[1] += 1)

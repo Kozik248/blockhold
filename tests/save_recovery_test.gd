@@ -89,12 +89,12 @@ func _test_resumed_dependency() -> void:
 	var integrity = preload("res://scripts/structural_integrity_manager.gd")
 	for z in range(1, 15):
 		for x in range(1, 15):
-			world.voxels[integrity.index_of(Vector3i(x, 0, z))] = Catalog.SMALL
+			world.voxels[integrity.index_of(Vector3i(x, 0, z))] = Catalog.BlockType.STONE
 	var plate := Vector3i(2, 0, 2)
 	var station := Vector3i(7, 1, 8)
 	var target := Vector3i(9, 1, 10)
-	world._register_block(plate, Catalog.STOCKPILE, 0, Catalog.WOOD_PLANK)
-	world._register_block(station, Catalog.CHOPPING_BLOCK, 0, Catalog.SMALL)
+	world._register_block(plate, Catalog.BlockType.STOCKPILE, 0, Catalog.BlockType.WOOD_PLANK)
+	world._register_block(station, Catalog.BlockType.CHOPPING_BLOCK, 0, Catalog.BlockType.STONE)
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	world.get_home_crystal().reset_crystal(true)
@@ -102,14 +102,14 @@ func _test_resumed_dependency() -> void:
 	world.get_enemy_spawner().set_physics_process(false)
 	world.get_node("WorkerAI").reset_to(Vector3i(3, 0, 5))
 	world.get_node("WorkerAI").autonomy_enabled = true
-	world.deposit_resource(Catalog.WOOD_LOG, plate)
-	_check(world.place_blueprint(target, Catalog.STAIRS), "resumption fixture creates a blueprint with a missing plank")
+	world.deposit_resource(Catalog.BlockType.WOOD_LOG, plate)
+	_check(world.place_blueprint(target, Catalog.BlockType.STAIRS), "resumption fixture creates a blueprint with a missing plank")
 	_check(manager.save_game(world) == OK and manager.load_game(world) == OK, "dependency fixture survives a compressed round trip")
 	var tasks: Node = world.get_node("TaskManager")
-	_check(tasks.active_workstations.get(station, 0) == Catalog.CHOPPING_BLOCK, "load discovers the actual built chopping station")
+	_check(tasks.active_workstations.get(station, 0) == Catalog.BlockType.CHOPPING_BLOCK, "load discovers the actual built chopping station")
 	var plank_outputs := [0]
 	world.get_node("Debris").child_entered_tree.connect(func(body: Node) -> void:
-		if not body.stored and body.material_id == Catalog.WOOD_PLANK:
+		if not body.stored and body.material_id == Catalog.BlockType.WOOD_PLANK:
 			plank_outputs[0] += 1)
 	Engine.physics_ticks_per_second = 240
 	Engine.time_scale = 4.0
@@ -120,15 +120,15 @@ func _test_resumed_dependency() -> void:
 	var finished := false
 	for _frame in range(14400):
 		await physics_frame
-		if world.get_voxel_material(target) == Catalog.STAIRS \
-				and world.get_warehouse().material_count(Catalog.WOOD_PLANK) == 1 \
+		if world.get_voxel_material(target) == Catalog.BlockType.STAIRS \
+				and world.get_warehouse().material_count(Catalog.BlockType.WOOD_PLANK) == 1 \
 				and tasks.tasks.is_empty():
 			finished = true
 			break
 	_check(finished, "fresh IDLE worker autonomously crafts, builds and stacks the unused output after load")
-	_check(plank_outputs[0] == 2 and world.get_warehouse().material_count(Catalog.WOOD_LOG) == 0,
+	_check(plank_outputs[0] == 2 and world.get_warehouse().material_count(Catalog.BlockType.WOOD_LOG) == 0,
 		"resumed recipe consumes one physical log and creates exactly two physical planks")
-	_check(world.get_workers()[0].carried_material == 0 and world.get_workers()[0].current_task.is_empty(),
+	_check(world.get_workers()[0].carried_material == Catalog.BlockType.AIR and world.get_workers()[0].current_task.is_empty(),
 		"completed resumption leaves no duplicate cargo or stale assignment")
 	if not finished:
 		printerr("RESUMED QUEUE: ", tasks.tasks)
@@ -143,12 +143,12 @@ func _test_accepted_removal() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var target := Vector3i(9, 1, 5)
-	_check(world.get_voxel_material(target) == 3, "queued removal test has a real ore voxel")
+	_check(world.get_voxel_material(target) == Catalog.BlockType.ORE, "queued removal test has a real ore voxel")
 	world.request_remove_voxel(target)
 	_check(manager.save_game(world) == OK and manager.load_game(world) == OK, "snapshot retains accepted but not yet processed world command")
-	_check(world.get_voxel_material(target) == 3 and target in world._removals, "restored removal remains queued before the next world transaction")
+	_check(world.get_voxel_material(target) == Catalog.BlockType.ORE and target in world._removals, "restored removal remains queued before the next world transaction")
 	world._physics_process(1.0 / 60.0)
-	_check(world.get_voxel_material(target) == 0 and world.get_node("Debris").get_child_count() == 1, "first resumed tick executes the accepted removal once")
+	_check(world.get_voxel_material(target) == Catalog.BlockType.AIR and world.get_node("Debris").get_child_count() == 1, "first resumed tick executes the accepted removal once")
 	world._physics_process(1.0 / 60.0)
 	_check(world.get_node("Debris").get_child_count() == 1 and world._removals.is_empty(), "later ticks cannot duplicate mined loot")
 	scene.free()

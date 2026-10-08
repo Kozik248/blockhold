@@ -52,7 +52,7 @@ func _test_types_and_rotation() -> void:
 			_check(world.request_blueprint(ANCHOR, id, rotation), "typed plan accepted %d/%d" % [id, rotation])
 			var plan: Dictionary = world.get_blueprint_state(ANCHOR)
 			_check(plan.get("id") == id and plan.get("rotation") == rotation, "plan retains type and quarter turn")
-			var material: int = Catalog.build_material(id)
+			var material: Catalog.BlockType = Catalog.build_material(id) as Catalog.BlockType
 			var payment: Array[int] = Catalog.build_materials(id)
 			_check(world.commit_build(ANCHOR, payment), "worker completion commits typed plan with its full cost")
 			for offset in Catalog.footprint(id, rotation):
@@ -63,7 +63,7 @@ func _test_types_and_rotation() -> void:
 			world.request_remove_voxel(ANCHOR)
 			world._physics_process(0.0)
 			for offset in Catalog.footprint(id, rotation):
-				_check(world.get_voxel_material(ANCHOR + offset) == 0, "whole object is removed")
+				_check(world.get_voxel_material(ANCHOR + offset) == Catalog.BlockType.AIR, "whole object is removed")
 			var salvage := _salvage_materials(world)
 			_check(salvage == payment, "destruction returns exactly the paid material quantities")
 			world._clear_debris()
@@ -75,9 +75,9 @@ func _salvage_materials(world: Node) -> Array[int]:
 	# activation budget. A completed destruction must never lose its paid input.
 	var materials: Array[int] = []
 	for resource: Node in world.get_node("Debris").get_children():
-		materials.append(int(resource.material_id))
+		materials.append(int(resource.material_id) as Catalog.BlockType)
 	for request: Dictionary in world.get_debris_pool().serialize_pending():
-		materials.append(int(request.material_id))
+		materials.append(int(request.material_id) as Catalog.BlockType)
 	return materials
 
 
@@ -85,24 +85,24 @@ func _test_brick_atomicity() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var boundary := Vector3i(Integrity.SIZE_X - 1, 5, 8)
-	world.voxels[Integrity.index_of(boundary + Vector3i.DOWN)] = 2
-	_check(not world.place_blueprint(boundary, Catalog.BRICK, 0), "brick rejects out-of-map second cell even with real support under its first half")
-	world.voxels[Integrity.index_of(boundary + Vector3i.DOWN)] = 0
-	world.place_blueprint(ANCHOR + Vector3i.RIGHT, Catalog.SMALL)
-	_check(not world.place_blueprint(ANCHOR, Catalog.BRICK), "brick rejects overlap at its second cell")
+	world.voxels[Integrity.index_of(boundary + Vector3i.DOWN)] = Catalog.BlockType.STONE
+	_check(not world.place_blueprint(boundary, Catalog.BlockType.LARGE_BLOCK, 0), "brick rejects out-of-map second cell even with real support under its first half")
+	world.voxels[Integrity.index_of(boundary + Vector3i.DOWN)] = Catalog.BlockType.AIR
+	world.place_blueprint(ANCHOR + Vector3i.RIGHT, Catalog.BlockType.STONE)
+	_check(not world.place_blueprint(ANCHOR, Catalog.BlockType.LARGE_BLOCK), "brick rejects overlap at its second cell")
 	_check(not world.has_blueprint(ANCHOR), "failed footprint validation leaves no partial plan")
 	world._erase_blueprint(ANCHOR + Vector3i.RIGHT)
 	world.get_node("TaskManager").clear_tasks()
-	world.place_blueprint(ANCHOR, Catalog.BRICK)
-	world.commit_build(ANCHOR, 2)
+	world.place_blueprint(ANCHOR, Catalog.BlockType.LARGE_BLOCK)
+	world.commit_build(ANCHOR, Catalog.BlockType.STONE)
 	_check(world.request_quarry(ANCHOR, Vector3i(2, 1, 1)) == 1, "both brick halves create one MINE")
 	_check(world.request_mine(ANCHOR + Vector3i.RIGHT) and world.get_node("TaskManager").tasks.size() == 1,
 		"single click on second half shares the existing whole-object MINE")
 	world.request_remove_voxel(ANCHOR + Vector3i.RIGHT)
 	world._physics_process(0.0)
 	_check(not world.block_states.has(ANCHOR) and world.get_node("TaskManager").tasks.is_empty(), "secondary-cell removal clears record and tasks")
-	world.place_blueprint(ANCHOR, Catalog.BRICK)
-	world.place_blueprint(ANCHOR + Vector3i.UP, Catalog.SMALL)
+	world.place_blueprint(ANCHOR, Catalog.BlockType.LARGE_BLOCK)
+	world.place_blueprint(ANCHOR + Vector3i.UP, Catalog.BlockType.STONE)
 	world.request_remove_voxel(ANCHOR + Vector3i.DOWN)
 	world._physics_process(0.0)
 	_check(world.has_blueprint(ANCHOR) and world.has_blueprint(ANCHOR + Vector3i.RIGHT)
@@ -119,7 +119,7 @@ func _test_quarry_bounds() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var boundary := Vector3i(Integrity.SIZE_X - 1, 4, Integrity.SIZE_Z - 1)
 	for y in range(2, 5):
-		world.voxels[Integrity.index_of(Vector3i(boundary.x, y, boundary.z))] = 2
+		world.voxels[Integrity.index_of(Vector3i(boundary.x, y, boundary.z))] = Catalog.BlockType.STONE
 	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 3, "quarry clips XZ at the 64 x 48 x 64 boundary and includes exactly three downward layers")
 	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 0, "repeat quarry adds no duplicates")
 	for task in world.get_node("TaskManager").tasks:
@@ -133,8 +133,8 @@ func _test_quarry_bounds() -> void:
 func _test_shape_and_stockpile() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	world.place_blueprint(ANCHOR, Catalog.STAIRS, 0)
-	world.commit_build(ANCHOR, Catalog.build_material(Catalog.STAIRS))
+	world.place_blueprint(ANCHOR, Catalog.BlockType.STAIRS, 0)
+	world.commit_build(ANCHOR, Catalog.build_material(Catalog.BlockType.STAIRS))
 	await physics_frame
 	await physics_frame
 	for depth in [0.25, 0.75]:
@@ -150,9 +150,9 @@ func _test_shape_and_stockpile() -> void:
 	world.request_remove_voxel(ANCHOR)
 	world._physics_process(0.0)
 	world._clear_debris()
-	world.place_blueprint(ANCHOR, Catalog.STOCKPILE)
-	world.commit_build(ANCHOR, Catalog.build_material(Catalog.STOCKPILE))
-	var body: Node = world.deposit_resource(2, ANCHOR)
+	world.place_blueprint(ANCHOR, Catalog.BlockType.STOCKPILE)
+	world.commit_build(ANCHOR, Catalog.build_material(Catalog.BlockType.STOCKPILE))
+	var body: Node = world.deposit_resource(Catalog.BlockType.STONE, ANCHOR)
 	_check(body != null, "completed depot accepts a real deposit")
 	if body != null:
 		var center: Vector3 = world.to_local(body.global_position)
@@ -168,8 +168,8 @@ func _test_built_rack() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
-	world.place_blueprint(ANCHOR, Catalog.WEAPON_RACK, 3)
-	world.commit_build(ANCHOR, Catalog.build_material(Catalog.WEAPON_RACK))
+	world.place_blueprint(ANCHOR, Catalog.BlockType.WEAPON_RACK, 3)
+	world.commit_build(ANCHOR, Catalog.build_material(Catalog.BlockType.WEAPON_RACK))
 	_check(world._additional_racks.size() == 1 and world._additional_racks[0].is_available(), "finished rack is usable")
 	_check(RackFixture.supply(world, world._additional_racks[0]), "built rack receives one reserved physical sword")
 	world._request_rearm()

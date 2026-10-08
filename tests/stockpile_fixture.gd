@@ -9,19 +9,19 @@ const EXTRA_CELLS := [Vector3i(4, 0, 2), Vector3i(2, 0, 4),
 	Vector3i(4, 0, 4), Vector3i(6, 0, 2), Vector3i(6, 0, 4), Vector3i(2, 0, 6)]
 
 
-static func deposit(world: Node, material: int) -> Node:
+static func deposit(world: Node, material: Catalog.BlockType) -> Node:
 	var body: Node = world.deposit_resource(material)
 	if body != null:
 		return body
 	if not world.get_warehouse().is_active():
 		return null
 	for cell: Vector3i in EXTRA_CELLS:
-		if world.get_voxel_material(cell) != Catalog.SMALL:
+		if world.get_voxel_material(cell) != Catalog.BlockType.STONE:
 			continue
-		if world.get_voxel_material(cell + Vector3i.UP) != 0 \
-				or world.get_voxel_material(cell + Vector3i.UP * 2) != 0:
+		if world.get_voxel_material(cell + Vector3i.UP) != Catalog.BlockType.AIR \
+				or world.get_voxel_material(cell + Vector3i.UP * 2) != Catalog.BlockType.AIR:
 			continue
-		world._register_block(cell, Catalog.STOCKPILE, 0, Catalog.WOOD_PLANK)
+		world._register_block(cell, Catalog.BlockType.STOCKPILE, 0, Catalog.BlockType.WOOD_PLANK)
 		world._rebuild_static()
 		var dirty: Array[Vector3i] = [cell]
 		world.get_node("VoxelPathfinder").update_cells(world.voxels, dirty)

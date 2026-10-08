@@ -1,5 +1,7 @@
 class_name WeaponRack
 extends Node3D
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Jeden dostarczony miecz = jedno przezbrojenie, bez darmowego ekwipunku.
 
 signal equipment_changed
@@ -40,7 +42,7 @@ func _ready() -> void:
 		_add_box("Post" + str(side), Vector3(0.1, 1.0, 0.12), Vector3(side * 0.37, 0.5, 0.15), wood)
 	var sword := MeshInstance3D.new()
 	sword.name = "Sword"
-	sword.mesh = BlockCatalog.resource_mesh(BlockCatalog.SWORD)
+	sword.mesh = BlockCatalog.resource_mesh(BlockCatalog.BlockType.SWORD)
 	sword.position = Vector3(0, 0.65, -0.04)
 	sword.rotation.x = PI * 0.5
 	sword.scale = Vector3.ONE * 1.8
@@ -95,7 +97,7 @@ func set_active(active: bool) -> void:
 		if is_instance_valid(_world):
 			_world.get_node("TaskManager").cancel_rack(get_instance_id())
 			if count > 0 and not _world.get("_resetting_environment"):
-				_world.spawn_debris(BlockCatalog.SWORD, global_position + Vector3.UP * 0.7)
+				_world.spawn_debris(BlockCatalog.BlockType.SWORD, global_position + Vector3.UP * 0.7)
 	_active = active
 	_update_transform()
 	_refresh_visuals()
@@ -130,7 +132,7 @@ func is_available() -> bool:
 	if not _active or not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(_world):
 		return false
 	if built_block:
-		return _world.get_voxel_material(cell) == BlockCatalog.WEAPON_RACK
+		return _world.get_voxel_material(cell) == BlockCatalog.BlockType.WEAPON_RACK
 	return _world.get_node("VoxelPathfinder").is_walkable(cell)
 
 
@@ -204,7 +206,7 @@ func accept_delivery(worker: Node3D, task_id: int) -> bool:
 	if not needs_supply() or not is_instance_valid(worker) or worker.get("_world") != _world \
 			or not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN \
 			or worker.state != WorkerAI.State.MOVING_TO_TASK or worker.is_moving or not worker._at_anchor \
-			or worker.carried_material != BlockCatalog.SWORD or not can_access_from(worker.current_cell):
+			or worker.carried_material != BlockCatalog.BlockType.SWORD or not can_access_from(worker.current_cell):
 		return false
 	var manager: TaskManager = _world.get_node("TaskManager")
 	var task: Dictionary = worker.current_task
@@ -213,7 +215,7 @@ func accept_delivery(worker: Node3D, task_id: int) -> bool:
 			or not manager.consume_resources(task_id, worker.get_instance_id(), worker.carried_material):
 		return false
 	# Po odbiorze miecz istnieje wyłącznie jako jeden ładunek stojaka.
-	worker.carried_material = 0
+	worker.carried_material = Catalog.BlockType.AIR
 	charges = 1
 	manager.complete_task(task_id, worker.get_instance_id())
 	_refresh_visuals()

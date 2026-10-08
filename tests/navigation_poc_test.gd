@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Headless checks of topology, local updates and movement interruption.
 ## Run: --headless --path . --script res://tests/navigation_poc_test.gd
 
@@ -46,14 +48,14 @@ func _check(condition: bool, description: String) -> void:
 func _empty_data() -> PackedByteArray:
 	var data := PackedByteArray()
 	data.resize(VOLUME)
-	data.fill(0)
+	data.fill(Catalog.BlockType.AIR)
 	return data
 
 
 func _data_for(cells: Array[Vector3i]) -> PackedByteArray:
 	var data := _empty_data()
 	for cell in cells:
-		data[Integrity.index_of(cell)] = 1
+		data[Integrity.index_of(cell)] = Catalog.BlockType.DIRT
 	return data
 
 
@@ -117,19 +119,19 @@ func _test_local_updates() -> void:
 	nav.rebuild(data)
 	_check(nav.is_walkable(low) and nav.is_walkable(high), "both step endpoints have standing headroom")
 	_check(not nav.can_step(low, high), "ceiling blocks the worker while lifted during a step")
-	data[Integrity.index_of(ceiling)] = 0
+	data[Integrity.index_of(ceiling)] = Catalog.BlockType.AIR
 	nav.update_cells(data, [ceiling])
 	_check(nav.can_step(low, high) and nav.can_step(high, low), "ceiling-only removal refreshes an existing edge in both directions")
 	_check(nav.last_update_cell_count <= 4, "single edit evaluates at most four support candidates")
 	_check(nav.astar.has_point(Integrity.index_of(low)) and nav.astar.has_point(Integrity.index_of(high)), "local edge update preserves surviving point IDs")
-	data[Integrity.index_of(ceiling)] = 1
+	data[Integrity.index_of(ceiling)] = Catalog.BlockType.DIRT
 	nav.update_cells(data, [ceiling])
 	_check(not nav.can_step(low, high), "adding overhead obstruction removes old step edge")
 	var bottom := Vector3i(7, 0, 7)
 	var top := Vector3i(7, 1, 7)
 	data = _data_for([bottom, top])
 	nav.rebuild(data)
-	data[Integrity.index_of(top)] = 0
+	data[Integrity.index_of(top)] = Catalog.BlockType.AIR
 	_check(nav.is_walkable(top) and not nav.is_walkable(bottom), "uncommitted PackedByteArray edit does not mutate navigation snapshot")
 	nav.update_cells(data, [top, top])
 	_check(nav.is_walkable(bottom) and not nav.is_walkable(top), "removal exposes and adds a previously buried support node")
@@ -138,7 +140,7 @@ func _test_local_updates() -> void:
 	data = _data_for(connected)
 	nav.rebuild(data)
 	var path: Array[Vector3i] = nav.find_path(connected[0], connected[2])
-	data[Integrity.index_of(connected[1])] = 0
+	data[Integrity.index_of(connected[1])] = Catalog.BlockType.AIR
 	nav.update_cells(data, [connected[1]])
 	_check(not nav.is_path_valid(path), "removing future path support invalidates cached route")
 	_check(nav.is_path_valid(path, 2), "already traversed missing cells do not invalidate remaining suffix")
@@ -194,7 +196,7 @@ func _test_incremental_equivalence() -> void:
 		for edit in range(rng.randi_range(1, 8)):
 			var cell := Vector3i(rng.randi_range(0, 15), rng.randi_range(0, 8), rng.randi_range(0, 15))
 			var index: int = Integrity.index_of(cell)
-			data[index] = 0 if data[index] > 0 else 1
+			data[index] = Catalog.BlockType.AIR if data[index] > Catalog.BlockType.AIR else Catalog.BlockType.DIRT
 			changed.append(cell)
 		incremental.update_cells(data, changed)
 		rebuilt.rebuild(data)
@@ -250,7 +252,7 @@ func _test_worker() -> void:
 		await physics_frame
 		var feet: Vector3 = world.to_local(worker.global_position)
 		var inside := Vector3i((feet + Vector3.UP * 0.01).floor())
-		if Integrity.contains(inside) and data[Integrity.index_of(inside)] > 0:
+		if Integrity.contains(inside) and data[Integrity.index_of(inside)] > Catalog.BlockType.AIR:
 			avoids_solids = false
 	_check(not worker.is_moving and worker.current_cell == stairs[-1], "worker reaches top of three one-block stairs")
 	_check(avoids_solids, "ascending route lifts feet over each stair face")
@@ -271,7 +273,7 @@ func _test_worker() -> void:
 		line.append(Vector3i(x, 0, 2))
 	var unrelated := Vector3i(10, 0, 10)
 	data = _data_for(line)
-	data[Integrity.index_of(unrelated)] = 1
+	data[Integrity.index_of(unrelated)] = Catalog.BlockType.DIRT
 	world.voxels = data
 	world._rebuild_static()
 	nav.rebuild(data)
@@ -290,13 +292,13 @@ func _test_worker() -> void:
 	worker.move_to(line[-1])
 	await _advance_frames(6)
 	before = worker.global_position
-	data[Integrity.index_of(unrelated)] = 0
+	data[Integrity.index_of(unrelated)] = Catalog.BlockType.AIR
 	world.voxels = data
 	world._rebuild_static()
 	nav.update_cells(data, [unrelated])
 	_check(worker.is_moving, "unrelated graph edit does not cancel an intact route")
 	_check(worker.global_position.is_equal_approx(before), "unrelated update does not move the worker")
-	data[Integrity.index_of(line[3])] = 0
+	data[Integrity.index_of(line[3])] = Catalog.BlockType.AIR
 	world.voxels = data
 	world._rebuild_static()
 	nav.update_cells(data, [line[3]])
@@ -321,7 +323,7 @@ func _test_worker() -> void:
 	worker.move_to(high)
 	await _advance_frames(6)
 	before = worker.global_position
-	data[Integrity.index_of(ceiling)] = 1
+	data[Integrity.index_of(ceiling)] = Catalog.BlockType.DIRT
 	world.voxels = data
 	world._rebuild_static()
 	nav.update_cells(data, [ceiling])

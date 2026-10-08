@@ -42,13 +42,14 @@ func configure(world: Node3D, active_root: Node3D, tasks: Node, count := DEFAULT
 	_parking.name = "InactiveBodies"
 	add_child(_parking)
 	# Wszystkie współdzielone zasoby powstają w fazie ładowania.
-	for material in range(1, Catalog.SWORD + 1):
+	for raw_material in range(Catalog.BlockType.DIRT, Catalog.BlockType.SWORD + 1):
+		var material := raw_material as Catalog.BlockType
 		Catalog.resource_mesh(material)
 		Catalog.resource_shape(material)
 	for index in range(capacity):
 		var body := DebrisBlock.new()
 		body.name = "PooledDebris%d" % index
-		body.configure(Catalog.resource_mesh(2), Catalog.resource_shape(2))
+		body.configure(Catalog.resource_mesh(Catalog.BlockType.STONE), Catalog.resource_shape(Catalog.BlockType.STONE))
 		body.set_pool(self)
 		_parking.add_child(body)
 		body.deactivate_for_pool()
@@ -57,7 +58,7 @@ func configure(world: Node3D, active_root: Node3D, tasks: Node, count := DEFAULT
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
 
-func request_spawn(material_id: int, world_position: Vector3, full_size := false,
+func request_spawn(material_id: Catalog.BlockType, world_position: Vector3, full_size := false,
 		saved: Dictionary = {}) -> DebrisBlock:
 	# Snapshot nie zawiera Node ani współdzielonych, modyfikowalnych tablic.
 	var request := {"material_id": Catalog.resource_material(material_id),
@@ -132,7 +133,7 @@ func _update_budget() -> void:
 
 func _activate(request: Dictionary) -> DebrisBlock:
 	var body: DebrisBlock = _free.pop_back()
-	var material: int = request.material_id
+	var material := int(request.material_id) as Catalog.BlockType
 	var use_full: bool = request.full_size and _full_shape != null and material < _meshes.size()
 	var block_mesh: Mesh = _meshes[material] if use_full else Catalog.resource_mesh(material)
 	var block_shape: Shape3D = _full_shape if use_full else Catalog.resource_shape(material)
@@ -158,7 +159,7 @@ func serialize_pending() -> Array[Dictionary]:
 			record = {"position": request.position,
 				"transform": Transform3D(_world.global_basis, request.position),
 				"rotation": _world.global_rotation, "material_id": request.material_id,
-				"resource_type": _resource_type(request.material_id),
+				"resource_type": _resource_type(int(request.material_id) as Catalog.BlockType),
 				"stored": false, "full_size": request.full_size, "sleeping": false,
 				"linear_velocity": Vector3.ZERO, "angular_velocity": Vector3.ZERO}
 		records.append(record)
@@ -196,10 +197,10 @@ func pending_material_counts() -> Dictionary:
 	return _pending_materials.duplicate()
 
 
-func _resource_type(material: int) -> int:
+func _resource_type(material: Catalog.BlockType) -> int:
 	match material:
-		3, 4: return DebrisBlock.ResourceType.ORE_CHUNK
-		Catalog.WOOD_LOG: return DebrisBlock.ResourceType.WOOD_LOG
-		Catalog.WOOD_PLANK: return DebrisBlock.ResourceType.WOOD_PLANK
-		Catalog.SWORD: return DebrisBlock.ResourceType.SWORD
+		Catalog.BlockType.ORE, Catalog.BlockType.GOLD: return DebrisBlock.ResourceType.ORE_CHUNK
+		Catalog.BlockType.WOOD_LOG: return DebrisBlock.ResourceType.WOOD_LOG
+		Catalog.BlockType.WOOD_PLANK: return DebrisBlock.ResourceType.WOOD_PLANK
+		Catalog.BlockType.SWORD: return DebrisBlock.ResourceType.SWORD
 	return DebrisBlock.ResourceType.STONE_CHUNK

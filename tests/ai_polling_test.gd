@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Realne ticki silnika: tłum nie skanuje i nie odpytuje kolejki naraz.
 ## --headless --path . --script res://tests/ai_polling_test.gd
 
@@ -46,7 +48,7 @@ func _run() -> void:
 	for y in range(1, 5):
 		for z in range(16):
 			for x in range(16):
-				world.voxels[I.index_of(Vector3i(x, y, z))] = 0
+				world.voxels[I.index_of(Vector3i(x, y, z))] = Catalog.BlockType.AIR
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	world._rebuild_static()
 	world.set_physics_process(false)
@@ -234,7 +236,7 @@ func _test_event_interrupts(world: VoxelWorldManager, knight: WorkerAI, enemy: E
 	world._physics_process(0.0)
 	_check(not knight.is_moving and knight.global_position.is_equal_approx(position),
 		"removed support interrupts movement synchronously without waiting for a heavy tick")
-	world.voxels[I.index_of(support)] = BlockCatalog.SMALL
+	world.voxels[I.index_of(support)] = BlockCatalog.BlockType.STONE
 	var changed: Array[Vector3i] = [support]
 	world.get_node("VoxelPathfinder").update_cells(world.voxels, changed)
 
@@ -271,8 +273,8 @@ func _test_wall_visibility_cache(world: VoxelWorldManager, enemy: EnemyAI) -> vo
 	_place(enemy, world, Vector3i(5, 0, 8))
 	var next_cell := Vector3i(6, 0, 8)
 	var wall := next_cell + Vector3i.UP
-	world.voxels[I.index_of(wall)] = BlockCatalog.SMALL
-	world.voxels[I.index_of(wall + Vector3i.UP)] = BlockCatalog.SMALL
+	world.voxels[I.index_of(wall)] = BlockCatalog.BlockType.STONE
+	world.voxels[I.index_of(wall + Vector3i.UP)] = BlockCatalog.BlockType.STONE
 	var changed: Array[Vector3i] = [wall, wall + Vector3i.UP]
 	world.get_node("VoxelPathfinder").update_cells(world.voxels, changed)
 	var queries: int = enemy.polling_metrics.wall_visibility_checks

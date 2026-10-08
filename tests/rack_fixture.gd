@@ -1,4 +1,6 @@
 extends RefCounted
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Setup for tests of combat/interrupts: supply a real sword through ownership APIs.
 ## Only movement is positioned explicitly; production still validates receipt and cost.
 
@@ -7,7 +9,7 @@ static func supply(world: Node, rack: Node) -> bool:
 	var worker: Node = world.get_node("WorkerAI")
 	var manager: Node = world.get_node("TaskManager")
 	var start: Vector3i = worker.current_cell
-	var sword: Node = world.spawn_debris(BlockCatalog.SWORD,
+	var sword: Node = world.spawn_debris(BlockCatalog.BlockType.SWORD,
 		world.to_global(world.get_node("VoxelPathfinder").surface_position(start) + Vector3.UP * 0.22))
 	if sword == null:
 		return false

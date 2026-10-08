@@ -9,8 +9,11 @@ const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Blocks = preload("res://scripts/block_catalog.gd")
 const DIMENSIONS := Integrity.DIMENSIONS
 const VOLUME := Integrity.VOLUME
-const SPECIAL_IDS := [Blocks.STOCKPILE, Blocks.STAIRS, Blocks.WEAPON_RACK,
-	Blocks.CHOPPING_BLOCK, Blocks.FORGE]
+const SPECIAL_IDS := [Blocks.BlockType.STOCKPILE, Blocks.BlockType.STAIRS, Blocks.BlockType.WEAPON_RACK,
+	Blocks.BlockType.CHOPPING_BLOCK, Blocks.BlockType.FORGE]
+# Greedy mask encodes positive/negative BlockType IDs as opposite face normals.
+# It therefore stores signed int values, never enum values or voxel bytes.
+const EMPTY_FACE := 0
 
 
 static func build(data: PackedByteArray, rotations: Dictionary,
@@ -37,7 +40,7 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 		var low := DIMENSIONS
 		var high := Vector3i.ZERO
 		for id in range(VOLUME):
-			if data[id] == 0:
+			if data[id] == Blocks.BlockType.AIR:
 				continue
 			var cell := Integrity.cell_of(id)
 			low = low.min(cell)
@@ -69,29 +72,29 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 			for j in range(height_limit):
 				for i in range(width_limit):
 					var offset := (plane - 1) * strides[axis] + (i + region_from[u]) * strides[u] + (j + region_from[v]) * strides[v]
-					var a: int = data[offset] if plane > 0 else 0
-					var b: int = data[offset + strides[axis]] if plane < DIMENSIONS[axis] else 0
+					var a: Blocks.BlockType = data[offset] as Blocks.BlockType if plane > 0 else Blocks.BlockType.AIR
+					var b: Blocks.BlockType = data[offset + strides[axis]] as Blocks.BlockType if plane < DIMENSIONS[axis] else Blocks.BlockType.AIR
 					a = _cube_id(a, offset, special_arrays, owners, fragments)
 					b = _cube_id(b, offset + strides[axis], special_arrays, owners, fragments)
 					if for_collision:
 						# Special geometry was already excluded above. Ordinary cubes
 						# and full-height workstations can merge regardless of color.
 						# Signed masks still retain all six outward face directions.
-						a = Blocks.SMALL if a != 0 else 0
-						b = Blocks.SMALL if b != 0 else 0
-					var face := 0
+						a = Blocks.BlockType.STONE if a != Blocks.BlockType.AIR else Blocks.BlockType.AIR
+						b = Blocks.BlockType.STONE if b != Blocks.BlockType.AIR else Blocks.BlockType.AIR
+					var face: int = EMPTY_FACE
 					# Emit only faces owned by this region. Neighbor samples remain
 					# global, preventing invisible internal faces on chunk borders.
-					if a != 0 and b == 0 and plane > region_from[axis]:
+					if a != Blocks.BlockType.AIR and b == Blocks.BlockType.AIR and plane > region_from[axis]:
 						face = a
-					elif a == 0 and b != 0 and plane < region_to[axis]:
+					elif a == Blocks.BlockType.AIR and b != Blocks.BlockType.AIR and plane < region_to[axis]:
 						face = -b
 					mask[i + j * width_limit] = face
 			for j in range(height_limit):
 				var i := 0
 				while i < width_limit:
 					var face := mask[i + j * width_limit]
-					if face == 0:
+					if face == EMPTY_FACE:
 						i += 1
 						continue
 					var width := 1
@@ -119,8 +122,8 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 					var base := vertices.size()
 					vertices.append_array([origin, origin + du, origin + du + dv, origin + dv])
 					var definition: Dictionary = special_arrays.get(absi(face), {})
-					var color: Color = definition.get("color", _terrain_color(absi(face)))
-					if absi(face) == 1 and normal == Vector3.UP:
+					var color: Color = definition.get("color", _terrain_color(absi(face) as Blocks.BlockType))
+					if absi(face) == Blocks.BlockType.DIRT and normal == Vector3.UP:
 						color = Blocks.GREEN_LIGHT
 					for k in range(4):
 						normals.append(normal)
@@ -128,13 +131,13 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 					# Godot front faces use clockwise winding when viewed outside.
 					var order := [0, 2, 1, 0, 3, 2] if face > 0 else [0, 1, 2, 0, 2, 3]
 					for k: int in order:
-						if absi(face) == 3:
+						if absi(face) == Blocks.BlockType.ORE:
 							ore_indices.append(base + k)
 						else:
 							indices.append(base + k)
 					for y in range(height):
 						for x in range(width):
-							mask[i + x + (j + y) * width_limit] = 0
+							mask[i + x + (j + y) * width_limit] = EMPTY_FACE
 					i += width
 	# Special geometry was copied from cached Mesh resources by the main thread.
 	# Rotations also come from a snapshot, never from mutable world ownership.
@@ -142,12 +145,12 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 		for z in range(region_from.z, region_to.z):
 			for x in range(region_from.x, region_to.x):
 				var cell := Vector3i(x, y, z)
-				var block_id: int = data[Integrity.index_of(cell)]
-				var definition: Dictionary = special_arrays.get(block_id, {})
+				var block_type: Blocks.BlockType = data[Integrity.index_of(cell)] as Blocks.BlockType
+				var definition: Dictionary = special_arrays.get(block_type, {})
 				if fragments or definition.is_empty() or definition.is_functional or definition.greedy_cube:
 					continue
 				var point_id := Integrity.index_of(cell)
-				if block_id == Blocks.SMALL and not owners.has(point_id):
+				if block_type == Blocks.BlockType.STONE and not owners.has(point_id):
 					continue # Natural rock remains a unit cube, independent of a build prefab.
 				if owners.has(point_id) and owners[point_id] != cell:
 					continue
@@ -185,23 +188,23 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 							arrays[Mesh.ARRAY_TANGENT] = tangents
 						# Kolejne schody/ozdobne cegły nie tworzą osobnych draw calli.
 						# Każdy materiał danego typu bloku ma jedną powierzchnię/chunk.
-						_append_authored_surface(authored_groups, block_id, source.material_index, arrays)
+						_append_authored_surface(authored_groups, block_type, source.material_index, arrays)
 	var surfaces: Array[Dictionary] = []
 	if not indices.is_empty():
-		surfaces.append({"arrays": _surface_arrays(vertices, normals, colors, indices), "material": 2})
+		surfaces.append({"arrays": _surface_arrays(vertices, normals, colors, indices), "material": Blocks.BlockType.STONE})
 	if not ore_indices.is_empty():
-		surfaces.append({"arrays": _surface_arrays(vertices, normals, colors, ore_indices), "material": 3})
+		surfaces.append({"arrays": _surface_arrays(vertices, normals, colors, ore_indices), "material": Blocks.BlockType.ORE})
 	for group: Dictionary in authored_groups.values():
 		surfaces.append(group)
 	return surfaces
 
 
-static func _append_authored_surface(groups: Dictionary, block_id: int,
+static func _append_authored_surface(groups: Dictionary, block_type: Blocks.BlockType,
 		material_index: int, arrays: Array) -> void:
-	var key := Vector2i(block_id, material_index)
+	var key := Vector2i(block_type, material_index)
 	if not groups.has(key):
-		groups[key] = {"arrays": arrays, "material": 2,
-			"block_id": block_id, "material_index": material_index}
+		groups[key] = {"arrays": arrays, "material": Blocks.BlockType.STONE,
+			"block_id": block_type, "material_index": material_index}
 		return
 	var combined: Array = groups[key].arrays
 	var vertex_offset: int = combined[Mesh.ARRAY_VERTEX].size()
@@ -243,29 +246,29 @@ static func _collision_faces(surfaces: Array[Dictionary]) -> PackedVector3Array:
 	return faces
 
 
-static func _cube_id(id: int, point_id: int, definitions: Dictionary, owners: Dictionary,
-		fragments: bool = false) -> int:
-	var entry: Dictionary = definitions.get(id, {})
+static func _cube_id(block_type: Blocks.BlockType, point_id: int, definitions: Dictionary, owners: Dictionary,
+		fragments: bool = false) -> Blocks.BlockType:
+	var entry: Dictionary = definitions.get(block_type, {})
 	if fragments:
-		return 0 if entry.get("is_functional", false) else id
+		return Blocks.BlockType.AIR if entry.get("is_functional", false) else block_type
 	if entry.is_empty() or entry.get("greedy_cube", false):
-		return id
+		return block_type
 	if entry.is_functional:
-		return 0 # Partial platforms must not hide neighboring cube faces.
-	if id == Blocks.SMALL and not owners.has(point_id):
-		return id
-	return 0
+		return Blocks.BlockType.AIR # Partial platforms must not hide neighboring cube faces.
+	if block_type == Blocks.BlockType.STONE and not owners.has(point_id):
+		return block_type
+	return Blocks.BlockType.AIR
 
 
-static func _terrain_color(id: int) -> Color:
-	match id:
-		1: return Blocks.EARTH
-		2: return Blocks.STONE
-		3: return Blocks.ORE
-		4: return Blocks.GOLD
-		5: return Blocks.WOOD
-		6: return Blocks.PLANK
-		7: return Blocks.METAL
+static func _terrain_color(block_type: Blocks.BlockType) -> Color:
+	match block_type:
+		Blocks.BlockType.DIRT: return Blocks.EARTH
+		Blocks.BlockType.STONE: return Blocks.STONE
+		Blocks.BlockType.ORE: return Blocks.ORE
+		Blocks.BlockType.GOLD: return Blocks.GOLD
+		Blocks.BlockType.WOOD_LOG: return Blocks.WOOD
+		Blocks.BlockType.WOOD_PLANK: return Blocks.PLANK
+		Blocks.BlockType.SWORD: return Blocks.METAL
 	return Color.TRANSPARENT
 
 

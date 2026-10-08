@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Autonomous paid summoning and recovery with actual Jolt-settled resources.
 ## Optional -- --capture exercises the real HUD button and crystal raycast.
 
@@ -75,11 +77,11 @@ func _until(predicate: Callable, stage: String, frames := 2400) -> bool:
 func _exercise() -> void:
 	_check(_world.get_workers().size() == 1 and _inventory.total_count() == 0, "world starts with one civilian and no invented ore")
 	_check(_world.request_mine(Vector3i(9, 1, 5)), "ordinary MINE supplies the summoning currency")
-	if not _check(await _until(func(): return _inventory.material_count(3) == 1, "ore mined, settled and hauled"),
+	if not _check(await _until(func(): return _inventory.material_count(Catalog.BlockType.ORE) == 1, "ore mined, settled and hauled"),
 		"first civilian physically mines and stores one ore"):
 		return
 	_check(await _order_summon(), "player queues paid summoning")
-	if not _check(await _until(func(): return _first.carried_material == 3, "reserved ore picked up"),
+	if not _check(await _until(func(): return _first.carried_material == Catalog.BlockType.ORE, "reserved ore picked up"),
 		"summoning worker actually carries its ore"):
 		return
 	_check(_world.get_workers().size() == 1, "pickup does not prematurely create a worker")
@@ -98,7 +100,7 @@ func _exercise() -> void:
 	_check(newcomer._tasks == _manager and newcomer._world == _world
 		and newcomer._pathfinder == _world.get_node("VoxelPathfinder") and newcomer._home_crystal == _crystal,
 		"newborn shares navigation, tasks, world and panic target")
-	_check(_inventory.material_count(3) == 0 and _first.carried_material == 0,
+	_check(_inventory.material_count(Catalog.BlockType.ORE) == 0 and _first.carried_material == Catalog.BlockType.AIR,
 		"one real ore was consumed without leaving duplicate cargo")
 	_check(newcomer.global_position.distance_to(_first.global_position) >= 0.56,
 		"new capsule does not spawn inside the summoner")
@@ -107,7 +109,7 @@ func _exercise() -> void:
 	_owners.clear()
 	_check(_world.request_mine(Vector3i(10, 1, 5)) and _world.request_mine(Vector3i(11, 1, 5)),
 		"two workers receive independent ordinary mining orders")
-	if not _check(await _until(func(): return _inventory.material_count(3) == 2, "both workers mined and hauled"),
+	if not _check(await _until(func(): return _inventory.material_count(Catalog.BlockType.ORE) == 2, "both workers mined and hauled"),
 		"newborn immediately participates in the physical economy"):
 		return
 	_check(_owners.has(_first.get_instance_id()) and _owners.has(newcomer.get_instance_id()),
@@ -116,7 +118,7 @@ func _exercise() -> void:
 	_first.take_damage(10000)
 	newcomer.take_damage(10000)
 	_check(_world.get_workers().is_empty(), "death of both civilians leaves zero living workers")
-	_check(_inventory.material_count(3) == 2, "pending unperformed ritual does not debit ore")
+	_check(_inventory.material_count(Catalog.BlockType.ORE) == 2, "pending unperformed ritual does not debit ore")
 	for _frame in range(720):
 		await physics_frame # 12 simulated seconds, below the emergency threshold.
 	_check(_world.get_workers().is_empty(), "emergency recovery waits instead of spawning immediately")
@@ -128,14 +130,14 @@ func _exercise() -> void:
 	var rescue: Node = _world.get_workers()[0]
 	_check(rescue != _first and rescue != newcomer and not _first.is_alive() and not newcomer.is_alive(),
 		"emergency creates a new civilian without resurrecting old units")
-	_check(_inventory.material_count(3) == 2 and "Awaryjne przyzwanie cywila!" in messages,
+	_check(_inventory.material_count(Catalog.BlockType.ORE) == 2 and "Awaryjne przyzwanie cywila!" in messages,
 		"emergency is free and emits the required HUD notification")
 	rescue.move_speed = 8.0
 	await _screenshot("res://output/population-emergency.png")
 	if not _check(await _until(func(): return _world.get_workers().size() == 2, "rescued economy finishes pending summon"),
 		"emergency civilian resumes the existing paid queue"):
 		return
-	_check(_inventory.material_count(3) == 1, "resumed paid task still costs exactly one ore")
+	_check(_inventory.material_count(Catalog.BlockType.ORE) == 1, "resumed paid task still costs exactly one ore")
 	for _frame in range(960):
 		await physics_frame
 	_check(_world.get_workers().size() == 2, "living civilians stop repeated free population growth")

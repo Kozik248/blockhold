@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## --headless --path . --script res://tests/visual_feedback_test.gd
 ## Wariant renderowany: pomiń --headless i dodaj -- --capture.
 
@@ -73,7 +75,7 @@ func _test_mining() -> void:
 	_check(effects.get_child_count() == 1, "duplicate removal emits exactly one burst after a real removal")
 	var effect: Node = effects.get_child(0)
 	_check(effect.global_position.is_equal_approx(expected), "dust follows the destroyed voxel in a translated world")
-	_check(effect.tint == BlockCatalog.ORE and world.get_voxel_material(cell) == 0, "ore-colored dust accompanies the committed world change")
+	_check(effect.tint == BlockCatalog.ORE and world.get_voxel_material(cell) == Catalog.BlockType.AIR, "ore-colored dust accompanies the committed world change")
 	_check(effect.get_node("Dust").one_shot and effect.get_node("Dust").explosiveness == 1.0
 		and effect.get_node("Shards").one_shot, "both GPU emitters are explosive one-shots")
 	_check(effect.find_children("*", "CollisionObject3D", true, false).is_empty(), "dust has no physical collision or resource body")
@@ -111,18 +113,18 @@ func _test_build() -> void:
 	var cell := Vector3i(7, 1, 7)
 	_check(world.place_blueprint(cell), "construction fixture accepts a supported blueprint")
 	_check(world.get_node("Effects").get_child_count() == 0, "planning a blueprint is not a completed building flash")
-	_check(not world.commit_build(cell, 3) and world.get_node("Effects").get_child_count() == 0,
+	_check(not world.commit_build(cell, Catalog.BlockType.ORE) and world.get_node("Effects").get_child_count() == 0,
 		"wrong payment creates neither a solid block nor a flash")
-	_check(world.commit_build(cell, 2), "valid payment commits the block")
+	_check(world.commit_build(cell, Catalog.BlockType.STONE), "valid payment commits the block")
 	var effect: Node = world.get_node("Effects").get_child(0)
 	_check(effect.kind == Dust.Kind.BUILD and effect.has_node("BuildFlash"), "successful construction emits gold particles and a temporary flash")
-	_check(world.get_voxel_material(cell) == 2 and not world.has_blueprint(cell)
+	_check(world.get_voxel_material(cell) == Catalog.BlockType.STONE and not world.has_blueprint(cell)
 		and world.get_node("VoxelPathfinder").is_walkable(cell), "build effect preserves occupancy and navigation updates")
 	_view(scene, world.to_global(Vector3(cell) + Vector3(0.5, 0.0, 0.5)), 11.0)
 	await create_timer(0.1).timeout
 	await _save("build")
 	var plate := Vector3i(7, 1, 8)
-	_check(world.place_blueprint(plate, BlockCatalog.STOCKPILE) and world.commit_build(plate, BlockCatalog.WOOD_PLANK),
+	_check(world.place_blueprint(plate, BlockCatalog.BlockType.STOCKPILE) and world.commit_build(plate, BlockCatalog.BlockType.WOOD_PLANK),
 		"functional building also commits with its specific cost")
 	var plate_effect: Node = world.get_node("Effects").get_child(world.get_node("Effects").get_child_count() - 1)
 	_check(is_equal_approx(plate_effect.extent.y, BlockCatalog.STOCKPILE_HEIGHT)
@@ -140,7 +142,7 @@ func _test_animation() -> void:
 	var rest := visual.transform
 	var collision_rest := collider.transform
 	worker.autonomy_enabled = false
-	worker.carried_material = 2
+	worker.carried_material = Catalog.BlockType.STONE
 	worker._show_carried_resource()
 	var carry: MeshInstance3D = worker.get_node("CarriedResource")
 	var carry_rest := carry.position
@@ -232,12 +234,12 @@ func _test_budget_and_reset() -> void:
 	world._physics_process(1.0 / 60.0)
 	var created := 0
 	for x in range(8):
-		if world.spawn_voxel_feedback(Vector3i(x, 1, 1), 2) != null:
+		if world.spawn_voxel_feedback(Vector3i(x, 1, 1), Catalog.BlockType.STONE) != null:
 			created += 1
 	_check(created == 2, "large bursts respect the per-tick creation budget")
 	world._physics_process(1.0 / 60.0)
-	world.spawn_voxel_feedback(Vector3i(4, 1, 1), 2)
-	_check(world.spawn_voxel_feedback(Vector3i(5, 1, 1), 2) == null
+	world.spawn_voxel_feedback(Vector3i(4, 1, 1), Catalog.BlockType.STONE)
+	_check(world.spawn_voxel_feedback(Vector3i(5, 1, 1), Catalog.BlockType.STONE) == null
 		and world.get_node("Effects").get_child_count() == 3, "next tick cannot exceed the global active effect limit")
 	world.visual_feedback_enabled = false
 	_check(world.spawn_hit_feedback(Vector3.ZERO) == null, "cosmetic feedback can be disabled independently")

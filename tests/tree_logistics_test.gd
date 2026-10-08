@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## CHOP_TREE: własność rezerwacji, praca z boku, przerwania i zachowanie drewna.
 ## --headless --path . --script res://tests/tree_logistics_test.gd
 
@@ -54,7 +56,7 @@ func _fixture(preset: int = 3) -> Node:
 
 
 func _tree(world: Node, cell := TREE_CELL) -> TreeEntity:
-	world.voxels[I.index_of(cell)] = 1
+	world.voxels[I.index_of(cell)] = Catalog.BlockType.DIRT
 	world._rebuild_static()
 	var changed: Array[Vector3i] = [cell]
 	world.get_node("VoxelPathfinder").update_cells(world.voxels, changed)
@@ -89,7 +91,7 @@ func _test_queue_and_external_removal() -> void:
 	_check(tree != null and tree.is_available(), "tree spawns as an available independent entity")
 	_check(tree.is_in_group("voxel_trees") and tree.get_node("PickArea").collision_layer == 16,
 		"tree exposes its group and dedicated click layer")
-	_check(world.get_voxel_material(TREE_CELL + Vector3i.UP) == 0,
+	_check(world.get_voxel_material(TREE_CELL + Vector3i.UP) == Catalog.BlockType.AIR,
 		"the trunk is absent from voxel data")
 	_check(not world.get_node("VoxelPathfinder").is_walkable(TREE_CELL),
 		"tree occupancy blocks walking through the trunk")
@@ -126,13 +128,13 @@ func _test_exactly_three_logs() -> void:
 	var wood_only := true
 	var awake := true
 	for log_body in logs:
-		wood_only = wood_only and log_body.material_id == 5 \
+		wood_only = wood_only and log_body.material_id == Catalog.BlockType.WOOD_LOG \
 			and log_body.resource_type == DebrisBlock.ResourceType.WOOD_LOG
 		awake = awake and not log_body.sleeping and not log_body.stored
 	_check(wood_only and awake, "all three rewards are loose awake WOOD_LOG bodies")
 	_check(manager.tasks.is_empty() and world.tree_at(TREE_CELL) == null,
 		"chop removes the old task and world index synchronously")
-	_check(world.get_voxel_material(TREE_CELL) == 1, "chopping preserves the soil underneath")
+	_check(world.get_voxel_material(TREE_CELL) == Catalog.BlockType.DIRT, "chopping preserves the soil underneath")
 	_check(world.get_node("VoxelPathfinder").is_walkable(TREE_CELL),
 		"chopping immediately restores the blocked AStar point")
 	scene.free()
@@ -172,19 +174,19 @@ func _test_worker_chopping_and_haul() -> void:
 	_check(manager.tasks.size() == 3, "settled logs independently register three HAUL tasks")
 	for frame in range(300):
 		_tick(world)
-		if worker.carried_material == 5:
+		if worker.carried_material == Catalog.BlockType.WOOD_LOG:
 			break
-	_check(worker.carried_material == 5 and worker.state == WorkerAI.State.HAULING,
+	_check(worker.carried_material == Catalog.BlockType.WOOD_LOG and worker.state == WorkerAI.State.HAULING,
 		"existing autonomous logistics picks up the wood without converting its type")
-	_check(worker.get_node("CarriedResource").mesh == BlockCatalog.resource_mesh(5) \
+	_check(worker.get_node("CarriedResource").mesh == BlockCatalog.resource_mesh(Catalog.BlockType.WOOD_LOG) \
 		and worker.get_node("CarriedResource").material_override == null,
 		"carried wood preserves the log shape and its per-surface materials")
 	worker.abort_task("test przerwania transportu drewna")
-	_check(worker.carried_material == 0 and _resources(world).size() == 3,
+	_check(worker.carried_material == Catalog.BlockType.AIR and _resources(world).size() == 3,
 		"interruption drops the carried log and preserves total resource count")
 	var all_wood := true
 	for body in _resources(world):
-		all_wood = all_wood and body.material_id == 5
+		all_wood = all_wood and body.material_id == Catalog.BlockType.WOOD_LOG
 	_check(all_wood, "dropped cargo retains wood type")
 	scene.free()
 
@@ -200,7 +202,7 @@ func _test_navigation_interrupt() -> void:
 	_check(worker.is_moving and worker.current_task.get("id", -1) == id,
 		"CHOP reserves and starts an ordinary navigation route")
 	var broken: Vector3i = worker._path[1]
-	world.voxels[I.index_of(broken)] = 0
+	world.voxels[I.index_of(broken)] = Catalog.BlockType.AIR
 	world._rebuild_static()
 	var changed: Array[Vector3i] = [broken]
 	world.get_node("VoxelPathfinder").update_cells(world.voxels, changed)
@@ -253,7 +255,7 @@ func _test_work_reach_and_rearm() -> void:
 	worker.reset_to(cell + Vector3i.LEFT)
 	worker.current_task = manager.get_next_task(worker.current_cell, worker.get_instance_id())
 	_check(worker._can_work_here(), "clear adjacent column is a valid chopping position")
-	world.voxels[I.index_of(cell + Vector3i.UP)] = 2
+	world.voxels[I.index_of(cell + Vector3i.UP)] = Catalog.BlockType.STONE
 	_check(not worker._can_work_here(), "solid material between hand and trunk blocks chopping")
 	_check(_resources(world).is_empty(), "blocked or interrupted work never creates logs")
 	scene.free()
@@ -307,6 +309,6 @@ func _test_tree_click() -> void:
 	var jobs: Array = world.get_node("TaskManager").tasks
 	_check(jobs.size() == 1 and jobs[0].type == TaskManager.TaskType.CHOP_TREE,
 		"MINE-tool LMB ray dispatches CHOP_TREE instead of digging the soil")
-	_check(world.get_voxel_material(TREE_CELL) == 1 and tree.is_available(),
+	_check(world.get_voxel_material(TREE_CELL) == Catalog.BlockType.DIRT and tree.is_available(),
 		"click queues work without immediately removing the tree or its support")
 	scene.free()

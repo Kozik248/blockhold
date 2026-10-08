@@ -25,7 +25,7 @@ func _empty() -> PackedByteArray:
 	return data
 
 
-func _put(data: PackedByteArray, cell: Vector3i, block_id: int = 2) -> void:
+func _put(data: PackedByteArray, cell: Vector3i, block_id: Catalog.BlockType = Catalog.BlockType.STONE) -> void:
 	data[Integrity.index_of(cell)] = block_id
 
 
@@ -97,7 +97,7 @@ func _test_local_siege() -> void:
 		"enemy can plan breaking obstruction beyond old 16x16x16 boundary")
 	_check(nav.siege_full_rebuild_count == 1 and nav.siege_rebuild_count == 1,
 		"first siege query creates the full cache exactly once")
-	_put(data, blocker, 0)
+	_put(data, blocker, Catalog.BlockType.AIR)
 	nav.update_cells(data, [blocker, blocker])
 	_check(nav.last_update_cell_count <= 4 and nav.siege_rebuild_count == 1,
 		"duplicate removal updates worker graph locally and defers enemy sync")
@@ -106,7 +106,7 @@ func _test_local_siege() -> void:
 		and nav.siege_rebuild_count == 2 and nav.last_siege_update_cell_count <= 4,
 		"enemy cache updates only four support candidates without full island rebuild")
 	var bridge := Vector3i(17, 25, 51)
-	_put(data, bridge, 0)
+	_put(data, bridge, Catalog.BlockType.AIR)
 	nav.update_cells(data, [bridge])
 	_check(nav.find_path(start, finish).is_empty() and not nav.is_path_valid(siege),
 		"destroying the bridge invalidates the worker route immediately")
@@ -216,7 +216,7 @@ func _test_incremental_equivalence() -> void:
 		var changed: Array[Vector3i] = []
 		for edit in range(3):
 			var cell := Vector3i(rng.randi_range(26, 38), rng.randi_range(15, 25), rng.randi_range(39, 46))
-			_put(data, cell, 0 if data[Integrity.index_of(cell)] > 0 else 2)
+			_put(data, cell, Catalog.BlockType.AIR if data[Integrity.index_of(cell)] > Catalog.BlockType.AIR else Catalog.BlockType.STONE)
 			changed.append(cell)
 		incremental.update_cells(data, changed)
 		incremental._ensure_siege_graph()
@@ -241,7 +241,7 @@ func _test_occupancy_equivalence() -> void:
 		for z in range(39, 45):
 			_put(data, Vector3i(x, 20, z))
 	var plate := Vector3i(43, 21, 42)
-	_put(data, plate, Catalog.STOCKPILE)
+	_put(data, plate, Catalog.BlockType.STOCKPILE)
 	var incremental := Pathfinder.new()
 	incremental.rebuild(data)
 	incremental._ensure_siege_graph()
@@ -288,7 +288,7 @@ func _benchmark() -> void:
 	var full_usec := Time.get_ticks_usec() - started
 	var point_count := nav.siege_astar.get_point_count()
 	var edit := Vector3i(32, 35, 32)
-	_put(data, edit, 0)
+	_put(data, edit, Catalog.BlockType.AIR)
 	started = Time.get_ticks_usec()
 	nav.update_cells(data, [edit])
 	nav._ensure_siege_graph()
@@ -319,7 +319,7 @@ func _benchmark_world() -> void:
 	var siege := nav.find_siege_path(start, finish)
 	var search_usec := Time.get_ticks_usec() - started
 	var cell := Integrity.cell_of(ids[ids.size() / 2])
-	world.voxels[Integrity.index_of(cell)] = 0
+	world.voxels[Integrity.index_of(cell)] = Catalog.BlockType.AIR
 	started = Time.get_ticks_usec()
 	nav.update_cells(world.voxels, [cell])
 	nav._ensure_siege_graph()

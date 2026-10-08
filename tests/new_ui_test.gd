@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## --headless --path . --script res://tests/new_ui_test.gd
 ## Menu routing, queued intent cancellation and bounded live quarry preview.
 
@@ -44,25 +46,33 @@ func _test_hud_and_marker() -> void:
 	await process_frame
 	_check(hud.get_quarry_size() == Vector3i(3, 3, 3), "new quarry starts at 3x3x3")
 	_check(not hud._build_panel.visible and not hud._quarry_panel.visible, "subpanels start hidden")
-	_check(hud._tool_buttons.size() == 5 and hud._block_buttons.size() == 7, "five tools and seven block types")
+	_check(hud.get_node("Root/BottomBar/Content/Tools").get_child_count() == 4
+		and hud._tool_buttons[Hud.BUILD] == null and hud._block_buttons.is_empty(),
+		"four bottom tools leave building to the initially closed category sidebar")
 	_check(not hud.is_pointer_over_ui(Vector2(5, 5)), "empty screen remains available for world clicks")
 	for button: Button in hud._tool_buttons:
+		if button == null:
+			continue
 		_check(button.focus_mode == Control.FOCUS_NONE, "tool selection cannot steal WASD keyboard focus")
 		_check(Rect2(Vector2.ZERO, Vector2(1280, 800)).encloses(button.get_global_rect()), "every tool fits in the target viewport")
-	hud._tool_buttons[Hud.BUILD].pressed.emit()
-	_check(hud._build_panel.visible and not hud._quarry_panel.visible, "Build opens its dedicated panel")
-	hud._block_buttons[11].pressed.emit()
-	_check(hud._block_buttons[11].button_pressed and not hud._block_buttons[2].button_pressed, "selected stairs are highlighted exclusively")
-	_check(hud._block_buttons[13].text.contains("Pień Cieśli") and hud._block_buttons[13].text.contains("1 × kamień"),
+	hud.open_category(Catalog.build_category(Catalog.BlockType.STAIRS))
+	_check(hud._build_panel.visible and not hud._quarry_panel.visible and hud._mode == Hud.MINE,
+		"browsing wooden structures opens the catalog without changing the active tool")
+	hud._block_buttons[Catalog.BlockType.STAIRS].pressed.emit()
+	_check(hud._block_buttons[Catalog.BlockType.STAIRS].button_pressed
+		and hud._block_buttons[Catalog.BlockType.STAIRS].text.contains("1 × deska"),
+		"selected wooden stairs are highlighted and show their crafted-resource cost")
+	hud.open_category(Catalog.build_category(Catalog.BlockType.CHOPPING_BLOCK))
+	_check(hud._block_buttons[Catalog.BlockType.CHOPPING_BLOCK].text.contains("Pień Cieśli") and hud._block_buttons[Catalog.BlockType.CHOPPING_BLOCK].text.contains("1 × kamień"),
 		"functional menu exposes chopping station with its startup cost")
-	_check(hud._block_buttons[10].text.contains("1 × deska") and hud._block_buttons[11].text.contains("1 × deska"),
-		"stockpile and stairs show their exact crafted-resource cost")
-	_check(hud._block_buttons[14].text.contains("Kuźnia") and hud._block_buttons[14].text.contains("2 × kamień"),
+	_check(hud._block_buttons[Catalog.BlockType.STOCKPILE].text.contains("1 × deska"),
+		"stockpile shows its exact crafted-resource cost")
+	_check(hud._block_buttons[Catalog.BlockType.FORGE].text.contains("Kuźnia") and hud._block_buttons[Catalog.BlockType.FORGE].text.contains("2 × kamień"),
 		"functional menu exposes forge with a two-stone construction cost")
 	await process_frame
 	for button: Button in hud._block_buttons.values():
 		_check(Rect2(Vector2.ZERO, Vector2(1280, 800)).encloses(button.get_global_rect()),
-			"all seven structure buttons fit inside the target viewport")
+			"functional structure buttons fit inside the target viewport")
 	hud._tool_buttons[Hud.CRAFT].pressed.emit()
 	_check(not hud._build_panel.visible and not hud._quarry_panel.visible
 		and hud._tool_buttons[Hud.CRAFT].button_pressed, "production tool hides unrelated panels and is selected exclusively")
@@ -132,7 +142,8 @@ func _test_controller() -> void:
 	await process_frame
 	await process_frame
 	_check(player.mode == Controller.Mode.MINE, "Main starts with single-cell mining")
-	hud._block_buttons[11].pressed.emit()
+	hud.open_category(Catalog.build_category(Catalog.BlockType.STAIRS))
+	hud._block_buttons[Catalog.BlockType.STAIRS].pressed.emit()
 	_check(player.mode == Controller.Mode.BUILD and player.selected_block == 11, "building menu selects actual controller block ID")
 	player._input(_wheel(true))
 	_check(player.block_rotation == 1, "unmodified wheel rotates blueprint")
@@ -174,21 +185,31 @@ func _test_controller() -> void:
 	_check(not player._quarry_commit and not player._quarry_active and not marker.visible and not hud._quarry_panel.visible,
 		"world reset cancels pending quarry confirmation and hides all quarry UI")
 	_check(player.mode == Controller.Mode.MINE and player.block_rotation == 0, "world reset restores Mine and default rotation")
-	var position := hud._tool_buttons[Hud.BUILD].get_global_rect().get_center()
+	var category_button := hud.get_node("Root/BuildSidebar/CategoryBar").find_child("Wood", true, false) as Button
+	var position := category_button.get_global_rect().get_center()
 	root.push_input(_click(MOUSE_BUTTON_LEFT, true, position), true)
 	root.push_input(_click(MOUSE_BUTTON_LEFT, false, position), true)
-	_check(player.mode == Controller.Mode.BUILD and player._clicks.is_empty(), "GUI button click selects tool without leaking a world click")
+	_check(player.mode == Controller.Mode.MINE and hud._build_panel.visible and player._clicks.is_empty(),
+		"actual category click browses structures without changing tool or leaking a world click")
+	await process_frame
+	await process_frame
+	position = hud._block_buttons[Catalog.BlockType.STAIRS].get_global_rect().get_center()
+	root.push_input(_click(MOUSE_BUTTON_LEFT, true, position), true)
+	root.push_input(_click(MOUSE_BUTTON_LEFT, false, position), true)
+	_check(player.mode == Controller.Mode.BUILD and player._clicks.is_empty(),
+		"actual structure click selects Build without leaking a world click")
 	var debug_click := _click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10))
 	debug_click.shift_pressed = true
 	player._unhandled_input(debug_click)
 	_check(player._clicks.is_empty(), "Shift+LMB remains owned by debug removal")
 	player._unhandled_input(_click(MOUSE_BUTTON_RIGHT, true, Vector2(10, 10)))
 	_check(player.mode == Controller.Mode.MINE and not player._preview.visible, "RMB exits Build and hides ghost")
-	hud._block_buttons[13].pressed.emit()
+	hud.open_category(Catalog.build_category(Catalog.BlockType.CHOPPING_BLOCK))
+	hud._block_buttons[Catalog.BlockType.CHOPPING_BLOCK].pressed.emit()
 	_check(player.mode == Controller.Mode.BUILD and player.selected_block == 13,
 		"functional menu routes the chopping station to blueprint placement")
 	_check(hud._status.text.contains("1 × kamień"), "build status shows the selected recipe cost")
-	hud._block_buttons[14].pressed.emit()
+	hud._block_buttons[Catalog.BlockType.FORGE].pressed.emit()
 	_check(player.mode == Controller.Mode.BUILD and player.selected_block == 14
 		and hud._status.text.contains("2 × kamień"), "forge selection routes correct ID and quantity to controller")
 	hud._tool_buttons[Hud.CRAFT].pressed.emit()

@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Integration checks for reservations, autonomous mining and physical transport.
 ## Run: --headless --path . --script res://tests/logistics_poc_test.gd
 
@@ -84,7 +86,7 @@ func _stored_count(world: Node) -> int:
 func _edit_support(world: Node, cell: Vector3i) -> void:
 	# Isolate navigation interruption from the additional loot created by mining.
 	# The real graph_changed signal must stop and release the running job.
-	world.voxels[Integrity.index_of(cell)] = 0
+	world.voxels[Integrity.index_of(cell)] = Catalog.BlockType.AIR
 	world._rebuild_static()
 	var changed: Array[Vector3i] = [cell]
 	world.get_node("VoxelPathfinder").update_cells(world.voxels, changed)
@@ -128,7 +130,7 @@ func _test_queue() -> void:
 	manager.invalidate_mine_cells(invalidated)
 	_check(not manager.owns_task(left, 404) and _task_by_id(manager, left).is_empty(),
 		"removing a reserved mine target invalidates its reservation")
-	world.voxels[Integrity.index_of(Vector3i(2, 0, 2))] = 0
+	world.voxels[Integrity.index_of(Vector3i(2, 0, 2))] = Catalog.BlockType.AIR
 	_check(manager.get_next_task(Vector3i.ZERO, 505).is_empty() and manager.tasks.is_empty(),
 		"claim operation also prunes mine work whose target has disappeared")
 	scene.free()
@@ -138,11 +140,11 @@ func _test_resources() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
-	var body: Node = world.spawn_debris(3, world.to_global(Vector3(5.5, 1.3, 5.5)))
+	var body: Node = world.spawn_debris(Catalog.BlockType.ORE, world.to_global(Vector3(5.5, 1.3, 5.5)))
 	body.set_physics_process(false)
 	body._physics_process(0.3)
 	_check(manager.tasks.is_empty(), "airborne rubble does not advertise a haul task")
-	_check(not body.is_available() and body.take() == 0, "moving rubble cannot be picked up")
+	_check(not body.is_available() and body.take() == Catalog.BlockType.AIR, "moving rubble cannot be picked up")
 	body.sleeping = true
 	body._physics_process(0.3)
 	_check(manager.tasks.size() == 1, "settled resource registers a haul task")
@@ -154,16 +156,16 @@ func _test_resources() -> void:
 	_check(task.get("type", -1) == Tasks.TaskType.HAUL and manager.get_resource(task) == body,
 		"haul reservation references the exact physical resource")
 	body.sleeping = false
-	_check(body.take() == 0, "an already reserved resource cannot be picked up after it wakes")
+	_check(body.take() == Catalog.BlockType.AIR, "an already reserved resource cannot be picked up after it wakes")
 	body.sleeping = true
-	_check(body.take() == 3, "pickup returns the original material")
-	_check(body.take() == 0 and body.picked_up and not body.pool_active \
+	_check(body.take() == Catalog.BlockType.ORE, "pickup returns the original material")
+	_check(body.take() == Catalog.BlockType.AIR and body.picked_up and not body.pool_active \
 		and body.get_parent() != world.get_node("Debris") \
 		and not PhysicsServer3D.body_get_space(body.get_rid()).is_valid(),
 		"pickup is synchronous, cannot duplicate an item and returns the actual body to its pool")
 	_check(manager.tasks.is_empty(), "pickup cancels the resource's haul reservation")
 	_check(manager.get_resource(task) == null, "stale haul handles cannot retrieve picked-up bodies")
-	var stored: Node = world.deposit_resource(3, WAREHOUSE)
+	var stored: Node = world.deposit_resource(Catalog.BlockType.ORE, WAREHOUSE)
 	if stored == null:
 		_check(false, "physical stockpile offers a valid deposit slot")
 		scene.free()
@@ -172,7 +174,7 @@ func _test_resources() -> void:
 	world.get_warehouse().refresh_now()
 	_check(manager.tasks.is_empty() and stored is StoredResource and not stored.is_available(),
 		"warehouse deliveries do not become an endless hauling loop")
-	var vanished: Node = world.spawn_debris(2, world.to_global(Vector3(6.5, 1.3, 5.5)))
+	var vanished: Node = world.spawn_debris(Catalog.BlockType.STONE, world.to_global(Vector3(6.5, 1.3, 5.5)))
 	vanished.sleeping = true
 	vanished._physics_process(0.3)
 	_check(manager.tasks.size() == 1, "second live resource receives independent work")
@@ -187,7 +189,7 @@ func _test_unreachable_and_mine_interrupt() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	var manager: Node = world.get_node("TaskManager")
 	var impossible := Vector3i(3, 5, 2)
-	world.voxels[Integrity.index_of(impossible)] = 3
+	world.voxels[Integrity.index_of(impossible)] = Catalog.BlockType.ORE
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	var impossible_id: int = manager.add_mine_task(impossible)
 	var reachable_id: int = manager.add_mine_task(ORE)
@@ -210,7 +212,7 @@ func _test_unreachable_and_mine_interrupt() -> void:
 		_check(worker.global_position.is_equal_approx(before), "mine interruption does not teleport the worker")
 		_check(_task_by_id(manager, reachable_id).get("state", -1) == Tasks.TaskState.PENDING,
 			"interrupted mining returns the task to the global pending pool")
-		_check(worker.current_task.is_empty() and worker.carried_material == 0,
+		_check(worker.current_task.is_empty() and worker.carried_material == Catalog.BlockType.AIR,
 			"mine interruption clears local reservation and cargo")
 	else:
 		_check(false, "mine fixture provides a future path segment to interrupt")
@@ -237,8 +239,8 @@ func _test_all_destruction_generates_resources() -> void:
 	var gold := 0
 	var stone := 0
 	for body in bodies:
-		gold += 1 if body.material_id == 4 else 0
-		stone += 1 if body.material_id == 2 else 0
+		gold += 1 if body.material_id == Catalog.BlockType.GOLD else 0
+		stone += 1 if body.material_id == Catalog.BlockType.STONE else 0
 	_check(gold == 1 and stone == 34, "collapse and direct mining preserve all original material IDs")
 	world.request_remove_voxel(Vector3i(8, 0, 8))
 	world._physics_process(0.1)
@@ -256,7 +258,7 @@ func _test_unreachable_batch_fairness() -> void:
 	for x in range(1, 7):
 		for z in range(1, 7):
 			var impossible := Vector3i(x, 5, z)
-			world.voxels[Integrity.index_of(impossible)] = 3
+			world.voxels[Integrity.index_of(impossible)] = Catalog.BlockType.ORE
 			manager.add_mine_task(impossible)
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	var reachable_id: int = manager.add_mine_task(Vector3i(11, 1, 5))
@@ -284,14 +286,14 @@ func _test_end_to_end() -> void:
 			break
 	_check(worker.state == Worker.State.WORKING, "worker reaches a mining stance and begins work")
 	_check(worker.current_cell != ORE, "worker mines from beside the target instead of standing on the removed block")
-	_check(world.get_voxel_material(ORE) == 3, "reaching the target does not delete it immediately")
+	_check(world.get_voxel_material(ORE) == Catalog.BlockType.ORE, "reaching the target does not delete it immediately")
 	for frame in range(50):
 		_tick(world)
-	_check(world.get_voxel_material(ORE) == 3 and _live_resources(world).is_empty(),
+	_check(world.get_voxel_material(ORE) == Catalog.BlockType.ORE and _live_resources(world).is_empty(),
 		"mining retains the voxel and creates no loot during the first 0.83 seconds")
 	for frame in range(15):
 		_tick(world)
-	_check(world.get_voxel_material(ORE) == 0, "one second of completed work queues and commits voxel removal")
+	_check(world.get_voxel_material(ORE) == Catalog.BlockType.AIR, "one second of completed work queues and commits voxel removal")
 	_check(_live_resources(world).size() == 1, "completed mine produces exactly one physical resource")
 	var saw_hauling := false
 	for frame in range(900):
@@ -303,7 +305,7 @@ func _test_end_to_end() -> void:
 	_check(saw_hauling, "Jolt settling makes the mined item eligible for autonomous pickup")
 	_check(_stored_count(world) == 1 and _live_resources(world).size() == 1,
 		"mine -> settle -> pickup -> warehouse conserves exactly one physical resource")
-	_check(worker.carried_material == 0 and worker.state == Worker.State.IDLE,
+	_check(worker.carried_material == Catalog.BlockType.AIR and worker.state == Worker.State.IDLE,
 		"warehouse arrival clears carried material and returns worker to IDLE")
 	var delivered := _live_resources(world)
 	_check(delivered.size() == 1 and worker.current_cell != WAREHOUSE
@@ -314,7 +316,7 @@ func _test_end_to_end() -> void:
 	for frame in range(90):
 		await physics_frame
 		_tick(world)
-	_check(manager.tasks.is_empty() and _stored_count(world) == 1 and worker.carried_material == 0,
+	_check(manager.tasks.is_empty() and _stored_count(world) == 1 and worker.carried_material == Catalog.BlockType.AIR,
 		"stored item remains stored after repeated polling, without a new haul task")
 	scene.free()
 
@@ -342,12 +344,12 @@ func _test_click_dispatch() -> void:
 	world._physics_process(0.0)
 	_check(manager.tasks.size() == 1 and manager.tasks[0].target_cell == ORE,
 		"LPM raycast dispatch creates MINE at the clicked voxel")
-	_check(world.get_voxel_material(ORE) == 3 and _live_resources(world).is_empty(),
+	_check(world.get_voxel_material(ORE) == Catalog.BlockType.ORE and _live_resources(world).is_empty(),
 		"LPM marks work without directly deleting the voxel")
 	click.shift_pressed = true
 	world._unhandled_input(click)
 	world._physics_process(0.0)
-	_check(world.get_voxel_material(ORE) == 0 and manager.tasks.is_empty(),
+	_check(world.get_voxel_material(ORE) == Catalog.BlockType.AIR and manager.tasks.is_empty(),
 		"Shift+LPM emergency removal destroys the clicked target and invalidates its pending MINE")
 	_check(_live_resources(world).size() == 1, "emergency removal also produces one haulable physical resource")
 	scene.free()
@@ -359,7 +361,7 @@ func _test_carry_interrupt_and_reset() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	var manager: Node = world.get_node("TaskManager")
 	worker.move_speed = 10.0
-	var body: Node = world.spawn_debris(3, world.to_global(Vector3(8.5, 1.3, 7.5)))
+	var body: Node = world.spawn_debris(Catalog.BlockType.ORE, world.to_global(Vector3(8.5, 1.3, 7.5)))
 	# Actual Jolt settling is exercised above. This fixture isolates interruption.
 	body.sleeping = true
 	body._physics_process(0.3)
@@ -367,7 +369,7 @@ func _test_carry_interrupt_and_reset() -> void:
 		_tick(world)
 		if worker.state == Worker.State.HAULING:
 			break
-	_check(worker.state == Worker.State.HAULING and worker.carried_material == 3,
+	_check(worker.state == Worker.State.HAULING and worker.carried_material == Catalog.BlockType.ORE,
 		"haul pickup transfers exactly one material into worker inventory")
 	_check(_live_resources(world).is_empty(), "carried item no longer has a live physical body")
 	var route: Array[Vector3i] = worker._path.duplicate()
@@ -378,10 +380,10 @@ func _test_carry_interrupt_and_reset() -> void:
 			"destroyed warehouse route immediately cancels carrying movement")
 		_check(worker.global_position.is_equal_approx(before), "carry interruption leaves worker at the exact current position")
 		var dropped := _live_resources(world)
-		_check(dropped.size() == 1 and worker.carried_material == 0,
+		_check(dropped.size() == 1 and worker.carried_material == Catalog.BlockType.AIR,
 			"carry interruption drops one physical item and clears cargo")
 		if dropped.size() == 1:
-			_check(dropped[0].material_id == 3 and not dropped[0].stored and not dropped[0].freeze,
+			_check(dropped[0].material_id == Catalog.BlockType.ORE and not dropped[0].stored and not dropped[0].freeze,
 				"dropped item keeps material, regains physics and is eligible for future transport")
 			_check(dropped[0].global_position.distance_to(before) < 1.5,
 				"interrupted cargo is dropped locally instead of at the old pickup or warehouse")
@@ -400,7 +402,7 @@ func _test_carry_interrupt_and_reset() -> void:
 	world._generate_demo()
 	_check(manager.tasks.is_empty() and _live_resources(world).is_empty(),
 		"world reset clears all pending/reserved tasks and physical resources")
-	_check(worker.current_task.is_empty() and worker.carried_material == 0 and worker.state == Worker.State.IDLE,
+	_check(worker.current_task.is_empty() and worker.carried_material == Catalog.BlockType.AIR and worker.state == Worker.State.IDLE,
 		"world reset leaves no active worker task or carried cargo")
 	_check(worker.current_cell == Vector3i(3, 0, 2), "world reset returns worker to the logistics spawn")
 	scene.free()
@@ -412,19 +414,19 @@ func _test_reset_active_cargo() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	var manager: Node = world.get_node("TaskManager")
 	worker.move_speed = 10.0
-	var body: Node = world.spawn_debris(3, world.to_global(Vector3(6.5, 1.3, 4.5)))
+	var body: Node = world.spawn_debris(Catalog.BlockType.ORE, world.to_global(Vector3(6.5, 1.3, 4.5)))
 	body.sleeping = true
 	body._physics_process(0.3)
 	for frame in range(180):
 		_tick(world)
-		if worker.carried_material > 0:
+		if worker.carried_material > Catalog.BlockType.AIR:
 			break
-	_check(worker.carried_material == 3 and worker.state == Worker.State.HAULING,
+	_check(worker.carried_material == Catalog.BlockType.ORE and worker.state == Worker.State.HAULING,
 		"reset fixture starts with a real picked-up resource")
 	manager.add_mine_task(ORE)
 	manager.get_next_task(ORE, 888)
 	world._generate_demo()
-	_check(worker.carried_material == 0 and worker.current_task.is_empty() and not worker.is_moving,
+	_check(worker.carried_material == Catalog.BlockType.AIR and worker.current_task.is_empty() and not worker.is_moving,
 		"reset cancels an active carrying route and clears its inventory")
 	_check(manager.tasks.is_empty() and _live_resources(world).is_empty(),
 		"resetting with cargo does not leak a dropped resource or a stale reservation into the new world")

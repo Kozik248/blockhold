@@ -35,8 +35,8 @@ func _fixture() -> Node:
 	worker.set_physics_process(false)
 	worker.autonomy_enabled = false
 	world._clear_debris() # Return pooled bodies through their actual lifecycle.
-	world.place_blueprint(PLATE, 10)
-	world.commit_build(PLATE, Catalog.build_material(Catalog.STOCKPILE))
+	world.place_blueprint(PLATE, Catalog.BlockType.STOCKPILE)
+	world.commit_build(PLATE, Catalog.build_material(Catalog.BlockType.STOCKPILE))
 	worker.reset_to(START)
 	worker.move_speed = 2.0
 	worker.set_physics_process(true)
@@ -87,16 +87,16 @@ func _test_mid_step_reverse() -> void:
 	var scene: Node = await _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
-	worker.carried_material = 3
+	worker.carried_material = Catalog.BlockType.ORE
 	_check(worker.move_to(DESTINATION) and worker._segment_to == PLATE, "empty plate is the shortest route")
 	_check(await _enter_plate(world, worker), "the capsule physically begins entering the empty plate")
 	var before: Vector3 = worker.global_position
 	_check(not world.is_stockpile_clear(PLATE), "actor already entering plate prevents HAUL deposit")
 	# Simulate an external stored body sliding into the plate, bypassing HAUL's
 	# deliberate wait. The graph still needs a safe continuous return route.
-	var body: Node = world.deposit_resource(2, PLATE)
+	var body: Node = world.deposit_resource(Catalog.BlockType.STONE, PLATE)
 	_check(body != null and worker.global_position.is_equal_approx(before), "graph update cannot teleport the worker")
-	_check(worker.is_moving and worker._returning_to_anchor and worker.carried_material == 3,
+	_check(worker.is_moving and worker._returning_to_anchor and worker.carried_material == Catalog.BlockType.ORE,
 		"blocked current segment reverses with the carried material retained")
 	var continuous := true
 	var avoided := true
@@ -109,7 +109,7 @@ func _test_mid_step_reverse() -> void:
 		if not worker.is_moving:
 			break
 	_check(continuous and avoided, "return and detour obey speed and never anchor on loaded plate")
-	_check(worker.current_cell == DESTINATION and worker.carried_material == 3,
+	_check(worker.current_cell == DESTINATION and worker.carried_material == Catalog.BlockType.ORE,
 		"mid-step reroute completes its original destination without losing cargo")
 	scene.free()
 
@@ -118,7 +118,7 @@ func _test_occupied_source_escape() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	worker.reset_to(PLATE)
-	world.deposit_resource(2, PLATE)
+	world.deposit_resource(Catalog.BlockType.STONE, PLATE)
 	_check(not world.get_node("VoxelPathfinder").is_walkable(PLATE), "occupied source remains removed from public graph")
 	_check(worker.move_to(DESTINATION), "worker may leave its newly occupied source")
 	worker.set_physics_process(true)
@@ -158,23 +158,23 @@ func _test_haul_service_destination_blocked_mid_step() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	var inventory: Node = world.get_warehouse()
-	_check(world.place_blueprint(SERVICE_DEPOT, 10) and world.commit_build(SERVICE_DEPOT, Catalog.build_material(Catalog.STOCKPILE)),
+	_check(world.place_blueprint(SERVICE_DEPOT, Catalog.BlockType.STOCKPILE) and world.commit_build(SERVICE_DEPOT, Catalog.build_material(Catalog.BlockType.STOCKPILE)),
 		"HAUL fixture builds depot A beside its empty service plate B")
 	# A real HAUL has already consumed its source task after pickup. Its state,
 	# destination depot and carried material must survive replanning together.
 	worker.state = WorkerAI.State.HAULING
-	worker.carried_material = 3
+	worker.carried_material = Catalog.BlockType.ORE
 	worker._warehouse = SERVICE_DEPOT
 	var access: Vector3i = worker._warehouse_access()
 	_check(access == PLATE and worker.move_to(access) and worker._segment_to == access,
 		"HAUL service destination is the empty neighboring plate and current step")
 	_check(await _enter_plate(world, worker), "HAUL physically begins its service-plate crossing")
 	var before: Vector3 = worker.global_position
-	var blocker: Node = world.deposit_resource(2, PLATE)
+	var blocker: Node = world.deposit_resource(Catalog.BlockType.STONE, PLATE)
 	_check(blocker != null and worker.global_position.is_equal_approx(before),
 		"blocking HAUL's service destination never teleports the worker")
 	_check(worker.is_moving and worker._returning_to_anchor and worker.state == WorkerAI.State.HAULING
-		and worker.carried_material == 3 and worker.last_interrupt_reason.is_empty(),
+		and worker.carried_material == Catalog.BlockType.ORE and worker.last_interrupt_reason.is_empty(),
 		"HAUL retains its cargo and state while reversing toward a safe planning origin")
 	worker.autonomy_enabled = true
 	var continuous := true
@@ -187,11 +187,11 @@ func _test_haul_service_destination_blocked_mid_step() -> void:
 		continuous = continuous and worker.global_position.distance_to(old) <= worker.move_speed * DT * elapsed + 0.002
 		avoided = avoided and worker.current_cell != PLATE
 		interrupted = interrupted or not worker.last_interrupt_reason.is_empty()
-		if worker.state == WorkerAI.State.IDLE and worker.carried_material == 0:
+		if worker.state == WorkerAI.State.IDLE and worker.carried_material == Catalog.BlockType.AIR:
 			break
 	_check(continuous and avoided and not interrupted,
 		"HAUL returns and chooses another service side without crossing stock or cancelling cargo")
-	_check(worker.state == WorkerAI.State.IDLE and worker.carried_material == 0
+	_check(worker.state == WorkerAI.State.IDLE and worker.carried_material == Catalog.BlockType.AIR
 		and SERVICE_DEPOT in inventory.get_occupied_cells() and inventory.total_count() == 2,
 		"HAUL delivers its original cargo into depot A despite the occupied service plate B")
 	scene.free()
@@ -203,10 +203,10 @@ func _test_fetch_service_destination_blocked_mid_step() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	var inventory: Node = world.get_warehouse()
 	var tasks: Node = world.get_node("TaskManager")
-	_check(world.place_blueprint(SERVICE_DEPOT, 10) and world.commit_build(SERVICE_DEPOT, Catalog.build_material(Catalog.STOCKPILE)),
+	_check(world.place_blueprint(SERVICE_DEPOT, Catalog.BlockType.STOCKPILE) and world.commit_build(SERVICE_DEPOT, Catalog.build_material(Catalog.BlockType.STOCKPILE)),
 		"FETCH fixture builds depot A beside its empty service plate B")
-	var reserved: Node = world.deposit_resource(Catalog.build_material(Catalog.SMALL), SERVICE_DEPOT)
-	_check(reserved != null and world.place_blueprint(BUILD_TARGET, 2),
+	var reserved: Node = world.deposit_resource(Catalog.build_material(Catalog.BlockType.STONE), SERVICE_DEPOT)
+	_check(reserved != null and world.place_blueprint(BUILD_TARGET, Catalog.BlockType.STONE),
 		"FETCH starts with a physical resource and a valid construction blueprint")
 	if reserved == null:
 		scene.free()
@@ -227,7 +227,7 @@ func _test_fetch_service_destination_blocked_mid_step() -> void:
 		"FETCH service destination is the empty neighboring plate and current step")
 	_check(await _enter_plate(world, worker), "FETCH physically begins its service-plate crossing")
 	var before: Vector3 = worker.global_position
-	var blocker: Node = world.deposit_resource(2, PLATE)
+	var blocker: Node = world.deposit_resource(Catalog.BlockType.STONE, PLATE)
 	_check(blocker != null and worker.global_position.is_equal_approx(before),
 		"blocking FETCH's service destination never teleports the builder")
 	_check(worker.is_moving and worker._returning_to_anchor and worker.state == WorkerAI.State.FETCHING_RESOURCE
@@ -247,12 +247,12 @@ func _test_fetch_service_destination_blocked_mid_step() -> void:
 		continuous = continuous and worker.global_position.distance_to(old) <= worker.move_speed * DT * elapsed + 0.002
 		avoided = avoided and worker.current_cell != PLATE
 		interrupted = interrupted or not worker.last_interrupt_reason.is_empty()
-		carried_original = carried_original or worker.carried_material == Catalog.build_material(Catalog.SMALL)
-		if world.get_voxel_material(BUILD_TARGET) == 2:
+		carried_original = carried_original or worker.carried_material == Catalog.build_material(Catalog.BlockType.STONE)
+		if world.get_voxel_material(BUILD_TARGET) == Catalog.BlockType.STONE:
 			break
 	_check(continuous and avoided and not interrupted and carried_original,
 		"FETCH preserves continuous movement and retrieves the originally reserved material after detouring")
-	_check(world.get_voxel_material(BUILD_TARGET) == 2 and not world.has_blueprint(BUILD_TARGET)
+	_check(world.get_voxel_material(BUILD_TARGET) == Catalog.BlockType.STONE and not world.has_blueprint(BUILD_TARGET)
 		and inventory.total_count() == 1 and PLATE in inventory.get_occupied_cells(),
 		"BUILD completes with the original reserved resource while the blocking stock remains on plate B")
 	scene.free()

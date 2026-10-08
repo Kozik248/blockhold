@@ -1,5 +1,6 @@
 class_name AgentLocomotion
 extends RefCounted
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Shared CharacterBody motor. Terrain data is authoritative while chunk RIDs
 ## are replaced asynchronously. No live path graph is needed to find a floor.
 const INVALID := Vector3i(-1, -1, -1)
@@ -29,7 +30,7 @@ static func support_cell(body: CharacterBody3D, world: Node3D) -> Vector3i:
 		var highest := floori(point.y + SUPPORT_EPSILON)
 		for y in range(highest, highest - 3, -1):
 			var cell := Vector3i(floori(point.x), y, floori(point.z))
-			if world.get_voxel_material(cell) <= 0:
+			if world.get_voxel_material(cell) == Catalog.BlockType.AIR:
 				continue
 			for box: AABB in world.get_cell_collision_boxes(cell):
 				if point.x >= box.position.x - 0.002 and point.x <= box.end.x + 0.002 \
@@ -42,7 +43,7 @@ static func support_cell(body: CharacterBody3D, world: Node3D) -> Vector3i:
 static func can_transition(world: Node3D, nav: VoxelPathfinder,
 		from_cell: Vector3i, to_cell: Vector3i) -> bool:
 	if not is_instance_valid(world) or not is_instance_valid(nav) \
-			or world.get_voxel_material(from_cell) <= 0 or world.get_voxel_material(to_cell) <= 0:
+			or world.get_voxel_material(from_cell) == Catalog.BlockType.AIR or world.get_voxel_material(to_cell) == Catalog.BlockType.AIR:
 		return false
 	# This is the immediate voxel snapshot check, not A*'s partially rebuilt graph.
 	return nav._can_step_snapshot(from_cell, to_cell, true)
@@ -64,7 +65,7 @@ static func allows_air_transition(body: CharacterBody3D, world: Node3D,
 		# it for transit. Removing either support must cancel this motor too.
 		original_to = body.get("_return_support")
 		if not is_instance_valid(world) or not is_instance_valid(nav) \
-				or world.get_voxel_material(from_cell) <= 0 or world.get_voxel_material(original_to) <= 0 \
+				or world.get_voxel_material(from_cell) == Catalog.BlockType.AIR or world.get_voxel_material(original_to) == Catalog.BlockType.AIR \
 				or not nav._is_walkable_support(from_cell) or not nav._is_walkable_support(original_to):
 			return false
 		if from_cell != original_to and not nav._stair_connection_allowed(from_cell, original_to):

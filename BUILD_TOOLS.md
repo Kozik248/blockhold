@@ -1,6 +1,6 @@
 # Narzędzia budowy i kamieniołomu
 
-Uruchom `scenes/main.tscn` przez **F5**. Domyślny scenariusz **8** zawiera latającą wyspę, drzewa, pracownika i trzy luźne kamienie. Zacznij od **Buduj → Funkcjonalne → Pień Cieśli**, następnie zetnij drzewo i zleć produkcję desek. Dopiero deska pozwala zbudować pierwszy magazyn. Pełna sekwencja i receptury: [CRAFTING_SYSTEM.md](CRAFTING_SYSTEM.md). Klawisz **7** wybiera starszy płaski teren; oprócz trzech kamieni otrzymuje jedną kłodę do uruchomienia produkcji, ponieważ nie ma drzew.
+Uruchom **F5 → Nowa Gra**. Domyślny scenariusz **8** zawiera latającą wyspę, drzewa, czterech cywilów i zero darmowych surowców. Wydobądź kamień, a następnie wybierz **Funkcje po lewej → Rzemiosło → Pień Cieśli** i postaw projekt. Zetnij drzewo; deski pozwolą zbudować magazyn i schody. Aktualny katalog boczny i jego konfiguracja: [BUILD_MENU.md](BUILD_MENU.md). Receptury: [CRAFTING_SYSTEM.md](CRAFTING_SYSTEM.md). Klawisz **7** wybiera starszy płaski demonstrator.
 
 ## Drzewo sceny
 
@@ -24,18 +24,22 @@ Main (Node3D)
 ├── HUD (CanvasLayer)                  zwięzły panel stanu
 ├── MainHUD (CanvasLayer)              main_hud.gd
 │   └── Root (Control, MouseFilter Ignore)
+│       ├── BuildSidebar (HBoxContainer, lewy bok)
+│       │   ├── CategoryBar: Kamień / Drewno / Funkcje
+│       │   └── CatalogPanel (domyślnie ukryty)
+│       │       └── Margin / Content
+│       │           ├── Header: CategoryTitle / Close
+│       │           ├── Scroll / Sections
+│       │           │   └── podkategorie: Label + HSeparator + GridContainer
+│       │           └── Hint
 │       ├── BottomBar
 │       │   └── Content
 │       │       ├── Status
 │       │       └── Tools
 │       │           ├── Mine
 │       │           ├── Quarry
-│       │           ├── Build
-│       │           └── Craft
-│       ├── BuildPanel
-│       │   └── Content
-│       │       ├── Structures: SmallBlock / Brick / Stairs
-│       │       └── Functional: Stockpile / WeaponRack / ChoppingBlock
+│       │           ├── Craft
+│       │           └── Summon
 │       └── QuarryPanel
 │           └── Content
 │               ├── Width / Depth / Length: Slider i wartość
@@ -55,10 +59,12 @@ Węzły paneli, grupy projektów i podglądy powstają w `_ready()` lub podczas 
 | Kamieniołom → LPM | Ustawienie początku żółtego obszaru i otwarcie panelu |
 | Suwaki szerokości, długości, głębokości | Natychmiastowa zmiana podglądu; całkowite rozmiary w blokach |
 | Zatwierdź · Start Mining | Dodanie nowych zleceń MINE, zamknięcie panelu i ukrycie znacznika |
-| Buduj → typ → LPM | Jeden projekt wybranego obiektu, bez natychmiastowej budowy |
+| Kategoria po lewej → typ → LPM na mapie | Jeden projekt wybranego obiektu, bez natychmiastowej budowy |
 | Zleć produkcję → LPM na ukończony Pień Cieśli | Jedna partia CRAFT_PLANKS: 1 kłoda → 2 deski |
 | R lub rolka w trybie Buduj | Obrót następnego projektu o 90° |
-| PPM lub Esc w narzędziu | Anulowanie podglądu i powrót do kopania pojedynczego |
+| X w katalogu | Zamknięcie katalogu, zachowanie wybranego klocka |
+| PPM na mapie | Anulowanie podglądu i powrót do kopania pojedynczego |
+| Esc | Menu pauzy |
 | F albo PPM na ukończony stojak w trybie Mine | Wysłanie cywila po wyposażenie |
 | Shift + LPM | Dotychczasowe awaryjne usunięcie bloku, do testów |
 | Home | Reset scenariusza; R jest przeznaczone na obrót |

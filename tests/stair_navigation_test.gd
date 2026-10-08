@@ -55,11 +55,11 @@ func _test_rotated_connections() -> void:
 		var nav := Pathfinder.new()
 		world.add_child(nav)
 		world.rotations[STAIR] = rotation
-		var transform := Catalog.placement_transform(Catalog.STAIRS, rotation, STAIR)
+		var transform := Catalog.placement_transform(Catalog.BlockType.STAIRS, rotation, STAIR)
 		var low := Vector3i(transform.basis * Vector3.BACK)
 		var low_cell := STAIR + low + Vector3i.DOWN
 		var high_cell := STAIR - low
-		var blocks: Dictionary = {STAIR: Catalog.STAIRS, low_cell: 2, high_cell: 2}
+		var blocks: Dictionary = {STAIR: Catalog.BlockType.STAIRS, low_cell: Catalog.BlockType.STONE, high_cell: Catalog.BlockType.STONE}
 		nav.rebuild(_data(blocks))
 		_check(nav.find_path(low_cell, high_cell) == [low_cell, STAIR, high_cell],
 			"rotation %d climbs from lower floor through oriented stairs" % rotation)
@@ -78,7 +78,7 @@ func _test_rotated_connections() -> void:
 			for delta_y in range(-1, 2):
 				var neighbor := STAIR + direction + Vector3i.UP * delta_y
 				var expected := (direction == low and delta_y == -1) or (direction == -low and delta_y == 0)
-				nav.rebuild(_data({STAIR: Catalog.STAIRS, neighbor: 2}))
+				nav.rebuild(_data({STAIR: Catalog.BlockType.STAIRS, neighbor: Catalog.BlockType.STONE}))
 				_check(nav.can_step(STAIR, neighbor) == expected and nav.can_step(neighbor, STAIR) == expected,
 					"stair only accepts correctly elevated low/high connections, symmetrically")
 				_check(nav.can_siege_step(STAIR, neighbor) == expected,
@@ -91,13 +91,13 @@ func _test_stair_chains() -> void:
 		var world := TestWorld.new()
 		var nav := Pathfinder.new()
 		world.add_child(nav)
-		var transform := Catalog.placement_transform(Catalog.STAIRS, rotation, STAIR)
+		var transform := Catalog.placement_transform(Catalog.BlockType.STAIRS, rotation, STAIR)
 		var low := Vector3i(transform.basis * Vector3.BACK)
 		var next_stair := STAIR - low + Vector3i.UP
 		var start := STAIR + low + Vector3i.DOWN
 		var finish := next_stair - low
 		world.rotations = {STAIR: rotation, next_stair: rotation}
-		var blocks: Dictionary = {STAIR: Catalog.STAIRS, next_stair: Catalog.STAIRS, start: 2, finish: 2}
+		var blocks: Dictionary = {STAIR: Catalog.BlockType.STAIRS, next_stair: Catalog.BlockType.STAIRS, start: Catalog.BlockType.STONE, finish: Catalog.BlockType.STONE}
 		nav.rebuild(_data(blocks))
 		_check(nav.find_path(start, finish) == [start, STAIR, next_stair, finish],
 			"consecutive rotated stairs connect into a two-level staircase")
@@ -112,9 +112,9 @@ func _test_metadata_updates() -> void:
 	var world := TestWorld.new()
 	var nav := Pathfinder.new()
 	world.add_child(nav)
-	var blocks: Dictionary = {STAIR: Catalog.STAIRS}
+	var blocks: Dictionary = {STAIR: Catalog.BlockType.STAIRS}
 	for direction: Vector3i in Pathfinder.CARDINAL:
-		blocks[STAIR + direction + Vector3i.DOWN] = 2
+		blocks[STAIR + direction + Vector3i.DOWN] = Catalog.BlockType.STONE
 	var data := _data(blocks)
 	nav.rebuild(data)
 	var old_position := nav.surface_position(STAIR)
@@ -142,7 +142,7 @@ func _test_metadata_updates() -> void:
 		and not nav.surface_position(STAIR).is_equal_approx(old_position),
 		"rotation refreshes the position of the existing AStar point")
 	_check(nav.last_update_cell_count <= 4, "stair update preserves bounded local rebuild")
-	data[Integrity.index_of(STAIR)] = 2
+	data[Integrity.index_of(STAIR)] = Catalog.BlockType.STONE
 	nav.update_cells(data, [STAIR])
 	_check(nav.surface_position(STAIR).is_equal_approx(Vector3(STAIR) + Vector3(0.5, 1.0, 0.5)),
 		"replacing stairs with a cube resets the standing anchor")
@@ -154,7 +154,7 @@ func _test_metadata_updates() -> void:
 func _test_standalone_fallback() -> void:
 	var nav := Pathfinder.new()
 	var low := STAIR + Vector3i.BACK + Vector3i.DOWN
-	nav.rebuild(_data({STAIR: Catalog.STAIRS, low: 2}))
+	nav.rebuild(_data({STAIR: Catalog.BlockType.STAIRS, low: Catalog.BlockType.STONE}))
 	_check(nav.can_step(low, STAIR), "standalone pathfinder defaults safely to rotation zero")
 	var waypoints: Array[Vector3] = nav.transition_waypoints(low, STAIR)
 	var has_lower_tread := false

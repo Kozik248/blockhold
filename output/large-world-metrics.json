@@ -1,11 +1,11 @@
 {
 	"mine_updated_chunks": 2,
-	"navigation_points": 2186,
-	"nonempty_render_chunks": 38,
-	"ore_voxels": 3895,
-	"scene_generation_ms": 5332.215,
-	"single_mine_ms": 128.388,
-	"solid_voxels": 34922,
+	"navigation_points": 2189,
+	"nonempty_render_chunks": 39,
+	"ore_voxels": 4001,
+	"scene_generation_ms": 8911.127,
+	"single_mine_ms": 8.728,
+	"solid_voxels": 34975,
 	"terrain_extent": "(57, 31, 54)",
-	"trees": 110
+	"trees": 107
 }

@@ -31,11 +31,11 @@ func _run() -> void:
 	scene.get_node("MainHUD").hide()
 	scene.get_node("PlayerController").set_process_input(false)
 	scene.get_node("PlayerController").set_physics_process(false)
-	var materials: Array[int] = [2, 3, Catalog.WOOD_LOG, Catalog.WOOD_PLANK, Catalog.SWORD]
+	var materials: Array[Catalog.BlockType] = [Catalog.BlockType.STONE, Catalog.BlockType.ORE, Catalog.BlockType.WOOD_LOG, Catalog.BlockType.WOOD_PLANK, Catalog.BlockType.SWORD]
 	var names := ["Kamień", "Ruda", "Kłody", "Deski", "Miecze"]
 	for i in range(5):
 		var cell := Vector3i(3 + i * 2, 1, 11)
-		world._register_block(cell, Catalog.STOCKPILE, 0, Catalog.WOOD_PLANK)
+		world._register_block(cell, Catalog.BlockType.STOCKPILE, 0, Catalog.BlockType.WOOD_PLANK)
 	world._rebuild_static()
 	for i in range(5):
 		var cell := Vector3i(3 + i * 2, 1, 11)

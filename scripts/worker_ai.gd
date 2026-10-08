@@ -1,5 +1,7 @@
 class_name WorkerAI
 extends CharacterBody3D
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## PoC ruchu po grafie. Origin = stopy; kapsułka zajmuje < 2 m wysokości.
 ## Ruch przez CharacterBody3D; wspólny motor schodów i swobodnego spadania.
 
@@ -39,7 +41,7 @@ var state: State = State.IDLE:
 		_sync_work_animation()
 var _feedback: VisualFeedback
 var current_task: Dictionary = {}
-var carried_material := 0
+var carried_material: Catalog.BlockType = Catalog.BlockType.AIR
 var _tasks: TaskManager
 var _warehouse := Vector3i(-1, -1, -1)
 var _build_pickup := Vector3i(-1, -1, -1)
@@ -123,11 +125,11 @@ func deserialize(data: Dictionary) -> void:
 	_at_anchor = true
 	_returning_to_anchor = false
 	_occupancy_revision = _pathfinder.occupancy_revision
-	carried_material = int(data.get("carried_material", 0))
+	carried_material = int(data.get("carried_material", Catalog.BlockType.AIR)) as Catalog.BlockType
 	if not BlockCatalog.is_resource_material(carried_material):
-		carried_material = 0
-	_restored_cargo_pending = carried_material > 0
-	if carried_material > 0 and is_instance_valid(_carry_visual):
+		carried_material = Catalog.BlockType.AIR
+	_restored_cargo_pending = carried_material > Catalog.BlockType.AIR
+	if carried_material > Catalog.BlockType.AIR and is_instance_valid(_carry_visual):
 		_show_carried_resource()
 	_apply_role_visual()
 	visible = health > 0
@@ -186,7 +188,7 @@ func _restore_step(segment: Dictionary) -> void:
 
 func _recover_restored_cargo() -> void:
 	_restored_cargo_pending = false
-	if carried_material <= 0:
+	if carried_material <= Catalog.BlockType.AIR:
 		return
 	if role == Role.KNIGHT:
 		abort_task("Odzyskany ładunek odkładam przed powrotem do obrony.")
@@ -333,7 +335,7 @@ func _physics_process(delta: float) -> void:
 		_enter_falling()
 	if state == State.FALLING:
 		# Ładunek odczytany z zapisu w powietrzu też musi wrócić do fizyki.
-		if carried_material > 0:
+		if carried_material > Catalog.BlockType.AIR:
 			var saved_y := velocity.y
 			abort_task("Spadam — upuszczam ładunek.")
 			state = State.FALLING
@@ -555,7 +557,7 @@ func clear_assignment() -> void:
 	if is_instance_valid(_tasks) and not current_task.is_empty():
 		_tasks.release_task(current_task.id, get_instance_id())
 	current_task = {}
-	carried_material = 0
+	carried_material = Catalog.BlockType.AIR
 	_warehouse = Vector3i(-1, -1, -1)
 	_build_pickup = Vector3i(-1, -1, -1)
 	state = State.IDLE
@@ -588,9 +590,9 @@ func abort_task(reason: String) -> void:
 	if not current_task.is_empty() and is_instance_valid(_tasks):
 		_skipped_tasks[current_task.id] = true
 		_tasks.release_task(current_task.id, get_instance_id())
-	if carried_material > 0:
+	if carried_material > Catalog.BlockType.AIR:
 		_world.spawn_debris(carried_material, global_position + Vector3.UP * 0.4)
-		carried_material = 0
+		carried_material = Catalog.BlockType.AIR
 		_carry_visual.hide()
 	current_task = {}
 	is_moving = false
@@ -650,7 +652,7 @@ func _tick_brain(delta: float) -> void:
 				state = State.WORKING
 				_work_time = 0.0
 				if _is_craft_task():
-					var station_id: int = current_task.get("station_id", 0)
+					var station_id := int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType
 					status_changed.emit("WORKING: %s (%.2f s)." % [BlockCatalog.craft_text(station_id), BlockCatalog.craft_seconds(station_id)])
 				elif current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 					status_changed.emit("WORKING: przekazuję energię rudy Kryształowi przez 3 sekundy.")
@@ -665,7 +667,7 @@ func _tick_brain(delta: float) -> void:
 				abort_task("Miejsce pracy stało się niedostępne.")
 				return
 			_work_time += delta
-			var duration := BlockCatalog.craft_seconds(int(current_task.get("station_id", 0))) if _is_craft_task() else 1.0
+			var duration := BlockCatalog.craft_seconds(int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType) if _is_craft_task() else 1.0
 			if current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 				duration = 3.0
 			if _work_time >= duration:
@@ -697,7 +699,7 @@ func _tick_brain(delta: float) -> void:
 					if not _retarget_warehouse():
 						abort_task("Magazyny są pełne lub zabudowane — upuszczam surowiec.")
 					return
-				carried_material = 0
+				carried_material = Catalog.BlockType.AIR
 				_carry_visual.hide()
 				_return_idle("Surowiec odłożony w magazynie.")
 
@@ -756,10 +758,10 @@ func _build_pickup_task(task_id: int, resource: Node3D) -> Dictionary:
 		"build_pickup": true, "build_task_id": task_id}
 
 
-func _select_warehouse(from_cell: Vector3i, material_id: int = 0,
+func _select_warehouse(from_cell: Vector3i, material_id: Catalog.BlockType = Catalog.BlockType.AIR,
 		excluded_cell := Vector3i(-1, -1, -1)) -> Vector3i:
-	if material_id == 0:
-		material_id = carried_material # 0 remains the legacy wildcard for previews/tests.
+	if material_id == Catalog.BlockType.AIR:
+		material_id = carried_material # AIR represents no cargo / legacy wildcard in previews.
 	var best := Vector3i(-1, -1, -1)
 	var distance := INF
 	var inventory: WarehouseInventory = _world.get_warehouse()
@@ -868,7 +870,7 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 		var warehouse := Vector3i(-1, -1, -1)
 		if task.type == TaskManager.TaskType.HAUL and not task.get("build_pickup", false):
 			var hauling_resource := _tasks.get_resource(task)
-			warehouse = _select_warehouse(cell, int(hauling_resource.material_id))
+			warehouse = _select_warehouse(cell, int(hauling_resource.material_id) as Catalog.BlockType)
 			if warehouse.x < 0:
 				continue # Nie podnosimy celowo ładunku bez drogi do magazynu.
 		var cost := 0.0
@@ -935,7 +937,7 @@ func _build_work_cell(task: Dictionary, stand: Vector3i) -> Vector3i:
 	# gotowy blok przeciąłby kapsułkę i commit_build musiałby go odrzucić.
 	var feet := _pathfinder.surface_position(stand)
 	var body := AABB(feet + Vector3(-0.28, 0.001, -0.28), Vector3(0.56, 1.698, 0.56))
-	for occupied: Vector3i in BlockCatalog.footprint(blueprint.id, blueprint.rotation):
+	for occupied: Vector3i in BlockCatalog.footprint(int(blueprint.id) as Catalog.BlockType, blueprint.rotation):
 		if body.intersects(AABB(Vector3(task.target_cell + occupied), Vector3.ONE)):
 			return Vector3i(-1, -1, -1)
 	for supported: Vector3i in _world.get_blueprint_support_cells(task.target_cell):
@@ -986,7 +988,7 @@ func _at_task_site() -> bool:
 		var offset: Vector3i = current_cell - current_task.target_cell
 		return _tasks.get_tree_target(current_task) != null \
 			and absi(offset.x) + absi(offset.z) == 1 and absi(offset.y) <= 1
-	return _world.get_voxel_material(current_task.target_cell) > 0
+	return _world.get_voxel_material(current_task.target_cell) > Catalog.BlockType.AIR
 
 
 func _is_craft_task() -> bool:
@@ -998,7 +1000,7 @@ func _has_multiple_inputs() -> bool:
 
 
 func _deliver_and_continue() -> bool:
-	if not _at_anchor or not _at_task_site() or carried_material <= 0:
+	if not _at_anchor or not _at_task_site() or carried_material <= Catalog.BlockType.AIR:
 		abort_task("Brak dostępu do miejsca dostawy składnika.")
 		return false
 	# Menedżer przejmuje własność dostawy; przy anulowaniu odda dokładnie te
@@ -1007,7 +1009,7 @@ func _deliver_and_continue() -> bool:
 			global_position + Vector3.UP * 0.4):
 		abort_task("Dostawa składnika została anulowana.")
 		return false
-	carried_material = 0
+	carried_material = Catalog.BlockType.AIR
 	_carry_visual.hide()
 	if not _tasks.has_more_task_resources(current_task.id):
 		return true
@@ -1069,7 +1071,7 @@ func _fetch_build_resource() -> void:
 		abort_task("Brak drogi od materiału do miejsca pracy.")
 		return
 	carried_material = _tasks.take_build_resource(current_task.id, get_instance_id())
-	if carried_material <= 0:
+	if carried_material <= Catalog.BlockType.AIR:
 		abort_task("Zarezerwowany surowiec jest już niedostępny.")
 		return
 	_show_carried_resource()
@@ -1079,7 +1081,7 @@ func _fetch_build_resource() -> void:
 	else:
 		match current_task.type:
 			TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD:
-				status_changed.emit("CRAFT: niosę składnik do %s." % BlockCatalog.display_name(current_task.station_id))
+				status_changed.emit("CRAFT: niosę składnik do %s." % BlockCatalog.display_name(int(current_task.station_id) as Catalog.BlockType))
 			TaskManager.TaskType.SUPPLY_RACK:
 				status_changed.emit("SUPPLY_RACK: dostarczam miecz do zbrojowni.")
 			TaskManager.TaskType.SUMMON_WORKER:
@@ -1100,7 +1102,7 @@ func _finish_summon() -> void:
 func _finish_craft() -> void:
 	# World atomowo sprawdza recepturę, własność oraz wolne miejsce na wyniki.
 	# Do tego momentu kłoda jest nadal ładunkiem i każdy interrupt ją upuszcza.
-	var recipe := BlockCatalog.craft_text(int(current_task.get("station_id", 0)))
+	var recipe := BlockCatalog.craft_text(int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType)
 	if _world.complete_craft(current_task.target_cell, self, current_task.id):
 		_carry_visual.hide()
 		_return_idle("Gotowe: %s. Produkty czekają na transport." % recipe)
@@ -1117,7 +1119,7 @@ func _commit_carried_block() -> void:
 		abort_task("Nie można postawić bloku: brak podpory lub zajęte miejsce.")
 		return
 	# World usunął zadanie razem z projektem. Jedna sztuka zmieniła się w voxel.
-	carried_material = 0
+	carried_material = Catalog.BlockType.AIR
 	_carry_visual.hide()
 	_return_idle("BUILD ukończony. Blok jest częścią konstrukcji.")
 
@@ -1127,12 +1129,12 @@ func _pick_up_resource() -> void:
 	if resource == null or not _in_reach(current_task, current_cell):
 		abort_task("Surowiec przesunął się poza zasięg.")
 		return
-	_warehouse = _select_warehouse(current_cell, int(resource.material_id))
+	_warehouse = _select_warehouse(current_cell, int(resource.material_id) as Catalog.BlockType)
 	if _warehouse.x < 0:
 		abort_task("Brak dostępnego zbudowanego magazynu.")
 		return
 	carried_material = resource.take() # take() usuwa stary HAUL i ciało ze świata.
-	if carried_material == 0:
+	if carried_material == Catalog.BlockType.AIR:
 		abort_task("Surowiec ponownie się porusza.")
 		return
 	current_task = {}

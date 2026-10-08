@@ -54,7 +54,7 @@ func _run() -> void:
 	var pool: Node = world.get_debris_pool()
 	var tasks: Node = world.get_node("TaskManager")
 	var inventory: Node = world.get_warehouse()
-	var body: DebrisBlock = world.spawn_debris(3, Vector3(5.5, 10.0, 5.5), false, true)
+	var body: DebrisBlock = world.spawn_debris(Catalog.BlockType.ORE, Vector3(5.5, 10.0, 5.5), false, true)
 	var original_id := body.get_instance_id()
 	var old_generation := body.pool_generation
 	body.linear_velocity = Vector3(7, 8, 9)
@@ -70,11 +70,11 @@ func _run() -> void:
 	tasks.add_haul_task(body)
 	_check(not tasks.tasks.is_empty(), "loose settled resource creates a live HAUL before consumption")
 	var old_task: Dictionary = tasks.tasks[0].duplicate(true)
-	_check(body.take() == 3 and pool.available_count() == 16 and pool.active_count() == 0,
+	_check(body.take() == Catalog.BlockType.ORE and pool.available_count() == 16 and pool.active_count() == 0,
 		"pickup returns the actual body to the fixed pool immediately")
 	_check(tasks.tasks.is_empty() and not PhysicsServer3D.body_get_space(body.get_rid()).is_valid(),
 		"pickup removes HAUL ownership and detaches the body from Jolt")
-	var reused: DebrisBlock = world.spawn_debris(Catalog.WOOD_PLANK, Vector3(6.5, 4.0, 6.5))
+	var reused: DebrisBlock = world.spawn_debris(Catalog.BlockType.WOOD_PLANK, Vector3(6.5, 4.0, 6.5))
 	_check(reused.get_instance_id() == original_id and reused.pool_generation > old_generation,
 		"pickup and respawn reuse the same instance with a new generation")
 	reused.sleeping = true
@@ -87,9 +87,9 @@ func _run() -> void:
 		and reused.constant_force == Vector3.ZERO and reused.constant_torque == Vector3.ZERO \
 		and reused.mass == 2.0 and reused.gravity_scale == 1.0 and not reused.axis_lock_linear_x,
 		"reactivation clears velocity, force, mass, gravity and axis locks")
-	_check(reused.material_id == Catalog.WOOD_PLANK and reused.resource_type == DebrisBlock.ResourceType.WOOD_PLANK \
-		and reused.get_node("MeshInstance3D").mesh == Catalog.resource_mesh(Catalog.WOOD_PLANK) \
-		and reused.get_node("CollisionShape3D").shape == Catalog.resource_shape(Catalog.WOOD_PLANK) \
+	_check(reused.material_id == Catalog.BlockType.WOOD_PLANK and reused.resource_type == DebrisBlock.ResourceType.WOOD_PLANK \
+		and reused.get_node("MeshInstance3D").mesh == Catalog.resource_mesh(Catalog.BlockType.WOOD_PLANK) \
+		and reused.get_node("CollisionShape3D").shape == Catalog.resource_shape(Catalog.BlockType.WOOD_PLANK) \
 		and reused.get_child_count() == 2 and reused.is_physics_processing() and not reused.continuous_cd,
 		"reactivation resets typed geometry, callback and CCD without allocating children")
 	reused._request_kill_z(old_generation)
@@ -97,13 +97,13 @@ func _run() -> void:
 	_check(reused.pool_active and pool.active_count() == 1,
 		"delayed Kill-Z for the old generation cannot release a reused body")
 	reused.sleeping = true
-	var old_input := {"material": Catalog.WOOD_PLANK, "resource": weakref(reused),
+	var old_input := {"material": Catalog.BlockType.WOOD_PLANK, "resource": weakref(reused),
 		"resource_id": original_id, "resource_generation": reused.pool_generation,
 		"loose": true, "withdrawn": false}
 	_check(tasks._input_resource({"id": 701}, old_input) == reused,
 		"typed BUILD/CRAFT input initially resolves its exact live resource generation")
 	pool.release(reused)
-	var replacement: DebrisBlock = world.spawn_debris(Catalog.WOOD_PLANK, Vector3(6.5, 4.0, 6.5))
+	var replacement: DebrisBlock = world.spawn_debris(Catalog.BlockType.WOOD_PLANK, Vector3(6.5, 4.0, 6.5))
 	replacement.sleeping = true
 	_check(replacement.get_instance_id() == original_id \
 		and tasks._input_resource({"id": 701}, old_input) == null,
@@ -115,7 +115,7 @@ func _run() -> void:
 	for index in range(21):
 		var point := Vector3(4.5 + index, 15.0, 6.5)
 		var saved := {"position": point, "transform": Transform3D(Basis.IDENTITY, point),
-			"rotation": Vector3.ZERO, "material_id": 2, "resource_type": 0,
+			"rotation": Vector3.ZERO, "material_id": Catalog.BlockType.STONE, "resource_type": 0,
 			"stored": false, "full_size": false, "sleeping": true,
 			"linear_velocity": Vector3.ZERO, "angular_velocity": Vector3.ZERO}
 		if pool.request_spawn(2, point, false, saved) != null:
@@ -123,8 +123,8 @@ func _run() -> void:
 	_check(immediate == 8 and pool.active_count() == 8 and pool.pending_count() == 13,
 		"mass spawn permits eight activations and preserves every remaining request")
 	var cached_counts: Dictionary = pool.pending_material_counts()
-	cached_counts[2] = 1000
-	_check(pool.pending_material_counts().get(2, 0) == 13,
+	cached_counts[Catalog.BlockType.STONE] = 1000
+	_check(pool.pending_material_counts().get(Catalog.BlockType.STONE, 0) == 13,
 		"pending product counts are cached independently and returned by value")
 	pool._process(0.0)
 	pool._process(0.0)
@@ -171,12 +171,12 @@ func _run() -> void:
 		"world reset discards old queued drops and reclaims every active body")
 	tasks.clear_tasks()
 
-	var record: Node3D = world.deposit_resource(Catalog.WOOD_LOG, PLATE)
+	var record: Node3D = world.deposit_resource(Catalog.BlockType.WOOD_LOG, PLATE)
 	_check(record is StoredResource and not record is RigidBody3D \
 		and pool.available_count() == 16 and inventory.total_count() == 1,
 		"deposit stores one visual record without occupying a physical pool slot")
 	for index in range(3):
-		world.deposit_resource(Catalog.WOOD_LOG, PLATE)
+		world.deposit_resource(Catalog.BlockType.WOOD_LOG, PLATE)
 	_check(inventory.get_stack(PLATE).current_count == 4 and inventory._stack_colliders.size() == 1,
 		"four resource visuals share exactly one aggregate static stack collider")
 	var no_rebuild: int = inventory._stack_colliders[PLATE].get_instance_id()
@@ -193,7 +193,7 @@ func _run() -> void:
 	world._physics_process(1.0 / 60.0)
 	var rematerialized := 0
 	for active: DebrisBlock in pool._active.values():
-		if active.material_id == Catalog.WOOD_LOG and active.global_position in positions:
+		if active.material_id == Catalog.BlockType.WOOD_LOG and active.global_position in positions:
 			rematerialized += 1
 	_check(rematerialized == 4 and inventory.total_count() == 0 and inventory._stack_colliders.is_empty(),
 		"pallet destruction replaces all four stored entries with physical resources at exact positions")

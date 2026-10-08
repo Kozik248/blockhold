@@ -4,6 +4,7 @@ extends RefCounted
 ## Komórka jednostki nadal oznacza podporę pod stopami, nie jej tułów.
 
 const MELEE_RANGE := 1.6
+const Catalog = preload("res://scripts/block_catalog.gd")
 
 
 static func valid_target(attacker: Node3D, target: Node3D) -> bool:
@@ -46,6 +47,6 @@ static func can_melee_from(world: Node3D, nav: Node, from_cell: Vector3i,
 	var steps := maxi(1, ceili(start.distance_to(finish) / 0.1))
 	for i in range(steps + 1):
 		var sample := Vector3i(start.lerp(finish, float(i) / steps).floor())
-		if world.get_voxel_material(sample) > 0:
+		if world.get_voxel_material(sample) != Catalog.BlockType.AIR:
 			return false
 	return true

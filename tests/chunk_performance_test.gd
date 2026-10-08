@@ -39,11 +39,11 @@ func _fixture() -> PackedByteArray:
 			var top := 25 + roundi(sin(float(x) * 0.39) * 3.0 + cos(float(z) * 0.29) * 3.0)
 			for y in range(8, top + 1):
 				var cell := Vector3i(x, y, z)
-				var value := 1 if y >= top - 1 else 2
-				if value == 2 and random.randf() < 0.10:
-					value = 3
+				var value: Blocks.BlockType = Blocks.BlockType.DIRT if y >= top - 1 else Blocks.BlockType.STONE
+				if value == Blocks.BlockType.STONE and random.randf() < 0.10:
+					value = Blocks.BlockType.ORE
 				if y < top - 2 and random.randf() < 0.025:
-					value = 0
+					value = Blocks.BlockType.AIR
 				data[Integrity.index_of(cell)] = value
 	return data
 
@@ -54,7 +54,7 @@ func _mesh(surfaces: Array[Dictionary]) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	for surface: Dictionary in surfaces:
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface.arrays)
-		var material: Material = Blocks.mesh_material(int(surface.get("block_id", 0)), int(surface.get("material_index", -1)))
+		var material: Material = Blocks.mesh_material(int(surface.get("block_id", Blocks.BlockType.AIR)) as Blocks.BlockType, int(surface.get("material_index", -1)))
 		mesh.surface_set_material(mesh.get_surface_count() - 1,
 			material if material != null else Blocks.terrain_material(surface.material))
 	return mesh

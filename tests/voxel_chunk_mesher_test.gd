@@ -80,7 +80,7 @@ func _test_cubes() -> void:
 	var result := Mesher.build(data, {}, _special)
 	_check(result.surfaces.is_empty() and result.faces.is_empty(), "empty volume has no geometry")
 	var cell := Vector3i(5, 6, 7)
-	data[Integrity.index_of(cell)] = 1
+	data[Integrity.index_of(cell)] = Blocks.BlockType.DIRT
 	var original := data.duplicate()
 	result = Mesher.build(data, {}, _special)
 	_check(data == original, "mesher never mutates input voxels")
@@ -93,17 +93,17 @@ func _test_cubes() -> void:
 	for i in range(normals.size()):
 		palette_correct = palette_correct and colors[i] == (Blocks.GREEN_LIGHT if normals[i] == Vector3.UP else Blocks.EARTH)
 	_check(palette_correct, "dirt retains green top and earth side palette")
-	data[Integrity.index_of(cell + Vector3i.RIGHT)] = 1
+	data[Integrity.index_of(cell + Vector3i.RIGHT)] = Blocks.BlockType.DIRT
 	result = Mesher.build(data, {}, _special)
 	_check(result.faces.size() == 36 and is_equal_approx(_area(result.faces), 10.0), "greedy merges adjacent cubes without hidden faces")
-	data[Integrity.index_of(cell + Vector3i.RIGHT)] = 3
+	data[Integrity.index_of(cell + Vector3i.RIGHT)] = Blocks.BlockType.ORE
 	result = Mesher.build(data, {}, _special)
-	_check(result.surfaces.any(func(surface: Dictionary) -> bool: return surface.material == 3),
+	_check(result.surfaces.any(func(surface: Dictionary) -> bool: return surface.material == Blocks.BlockType.ORE),
 		"ore has separate metallic material surface")
 	_check(is_equal_approx(_area(result.faces), 10.0), "material boundary does not create internal collision faces")
 	_verify_surfaces(result, "mixed material pair")
 	data = _empty()
-	data[Integrity.index_of(Integrity.DIMENSIONS - Vector3i.ONE)] = 2
+	data[Integrity.index_of(Integrity.DIMENSIONS - Vector3i.ONE)] = Blocks.BlockType.STONE
 	result = Mesher.build(data, {}, _special)
 	_check(result.faces.size() == 36 and is_equal_approx(_area(result.faces), 6.0), "last XYZ cell remains in bounds")
 
@@ -116,8 +116,8 @@ func _test_seams() -> void:
 		left[axis] = 15
 		var right := left
 		right[axis] = 16
-		data[Integrity.index_of(left)] = 2
-		data[Integrity.index_of(right)] = 3 # A material boundary across the seam.
+		data[Integrity.index_of(left)] = Blocks.BlockType.STONE
+		data[Integrity.index_of(right)] = Blocks.BlockType.ORE # A material boundary across the seam.
 		var start_a := Vector3i.ZERO
 		var end_a := Vector3i(16, 16, 16)
 		var start_b := Vector3i.ZERO
@@ -127,7 +127,7 @@ func _test_seams() -> void:
 		var first := Mesher.build(data, {}, _special, start_a, end_a)
 		var second := Mesher.build(data, {}, _special, start_b, end_b)
 		_check(is_equal_approx(_area(first.faces), 5.0) and is_equal_approx(_area(second.faces), 5.0), "axis %d seam has no duplicate internal faces" % axis)
-		data[Integrity.index_of(right)] = 0
+		data[Integrity.index_of(right)] = Blocks.BlockType.AIR
 		first = Mesher.build(data, {}, _special, start_a, end_a)
 		second = Mesher.build(data, {}, _special, start_b, end_b)
 		_check(is_equal_approx(_area(first.faces), 6.0) and second.faces.is_empty(), "axis %d seam exposes neighboring face after removal" % axis)
@@ -172,13 +172,13 @@ func _test_material_checkerboard() -> void:
 	for y in range(low.y, high.y):
 		for z in range(low.z, high.z):
 			for x in range(low.x, high.x):
-				data[Integrity.index_of(Vector3i(x, y, z))] = 1 + (x + y + z) % 3
+				data[Integrity.index_of(Vector3i(x, y, z))] = [Blocks.BlockType.DIRT, Blocks.BlockType.STONE, Blocks.BlockType.ORE][(x + y + z) % 3]
 	var snapshot := data.duplicate()
 	var result := Mesher.build(data, {}, _special, Vector3i.ZERO, Vector3i(16, 16, 16))
 	var render_faces := Mesher._collision_faces(result.surfaces)
 	_check(result.faces.size() == 36, "checkerboard solid box merges all materials into twelve collision triangles")
 	_check(render_faces.size() > result.faces.size() and result.surfaces.size() >= 2 \
-		and result.surfaces.any(func(surface: Dictionary) -> bool: return surface.material == 3),
+		and result.surfaces.any(func(surface: Dictionary) -> bool: return surface.material == Blocks.BlockType.ORE),
 		"checkerboard renderer still preserves material boundaries and metallic ore surface")
 	_check(is_equal_approx(_area(result.faces), 166.0) and is_equal_approx(_area(render_faces), 166.0),
 		"merged collider and renderer retain analytical box area")
@@ -198,7 +198,7 @@ func _test_material_checkerboard() -> void:
 
 
 func _test_specials() -> void:
-	for id: int in Blocks.buildable_ids():
+	for id: Blocks.BlockType in Blocks.buildable_ids():
 		if bool(_special[id].greedy_cube):
 			continue
 		for rotation in range(4):
@@ -228,8 +228,8 @@ func _test_specials() -> void:
 	# The station's physical prefab owns its collider, not the chunk. Nearby
 	# terrain must still have visible/collidable outer geometry.
 	var adjacent := _empty()
-	adjacent[Integrity.index_of(Vector3i(4, 5, 6))] = Blocks.FORGE
-	adjacent[Integrity.index_of(Vector3i(5, 5, 6))] = 2
+	adjacent[Integrity.index_of(Vector3i(4, 5, 6))] = Blocks.BlockType.FORGE
+	adjacent[Integrity.index_of(Vector3i(5, 5, 6))] = Blocks.BlockType.STONE
 	var pair := Mesher.build(adjacent, {}, _special)
 	var contains_station_geometry := false
 	for vertex: Vector3 in pair.faces:
@@ -241,8 +241,8 @@ func _test_specials() -> void:
 
 func _test_thread() -> void:
 	var snapshot := _empty()
-	snapshot[Integrity.index_of(Vector3i(4, 4, 4))] = Blocks.STAIRS
-	snapshot[Integrity.index_of(Vector3i(5, 4, 4))] = 3
+	snapshot[Integrity.index_of(Vector3i(4, 4, 4))] = Blocks.BlockType.STAIRS
+	snapshot[Integrity.index_of(Vector3i(5, 4, 4))] = Blocks.BlockType.ORE
 	var rotations := {Vector3i(4, 4, 4): 2}
 	var expected := Mesher.build(snapshot, rotations, _special, Vector3i.ZERO, Vector3i(16, 16, 16))
 	var output := {"result": {}}

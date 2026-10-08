@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Asymmetric world, real generation/edits and Forward+ visual captures.
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
@@ -48,8 +50,8 @@ func _area_and_exposure(mesh: ArrayMesh, data: PackedByteArray) -> Dictionary:
 			var center := (a + b + c) / 3.0
 			var inside := Vector3i((center - normal * 0.01).floor())
 			var outside := Vector3i((center + normal * 0.01).floor())
-			exposed = exposed and Integrity.contains(inside) and data[Integrity.index_of(inside)] != 0 \
-				and (not Integrity.contains(outside) or data[Integrity.index_of(outside)] == 0)
+			exposed = exposed and Integrity.contains(inside) and data[Integrity.index_of(inside)] != Catalog.BlockType.AIR \
+				and (not Integrity.contains(outside) or data[Integrity.index_of(outside)] == Catalog.BlockType.AIR)
 	return {"area": area, "exposed": exposed}
 
 
@@ -61,10 +63,10 @@ func _test_chunk_geometry() -> void:
 	for x in range(15, 18):
 		for y in range(15, 17):
 			for z in range(31, 33):
-				data[Integrity.index_of(Vector3i(x, y, z))] = 2
+				data[Integrity.index_of(Vector3i(x, y, z))] = Catalog.BlockType.STONE
 	for cut in [false, true]:
 		if cut:
-			data[Integrity.index_of(Vector3i(16, 15, 31))] = 0
+			data[Integrity.index_of(Vector3i(16, 15, 31))] = Catalog.BlockType.AIR
 		var expected_area := 34.0 if cut else 32.0
 		var full := _area_and_exposure(world._build_mesh(data), data)
 		_check(is_equal_approx(full.area, expected_area) and full.exposed, "full reference surface is correct after boundary cut=%s" % cut)
@@ -122,13 +124,13 @@ func _run() -> void:
 	var air_margins := true
 	for id in range(Integrity.VOLUME):
 		var cell := Integrity.cell_of(id)
-		var material: int = world.voxels[id]
+		var material: Catalog.BlockType = world.voxels[id] as Catalog.BlockType
 		if cell.x in [0, 63] or cell.y in [0, 47] or cell.z in [0, 63]:
-			air_margins = air_margins and material == 0
-		if material == 0:
+			air_margins = air_margins and material == Catalog.BlockType.AIR
+		if material == Catalog.BlockType.AIR:
 			continue
 		solid += 1
-		ore += int(material == 3)
+		ore += int(material == Catalog.BlockType.ORE)
 		low = Vector3i(mini(low.x, cell.x), mini(low.y, cell.y), mini(low.z, cell.z))
 		high = Vector3i(maxi(high.x, cell.x), maxi(high.y, cell.y), maxi(high.z, cell.z))
 	_metrics["solid_voxels"] = solid
@@ -154,6 +156,10 @@ func _run() -> void:
 	var camera: Node = scene.get_node("CameraBase")
 	_check(camera._target_zoom > 70 and camera._target_position.y >= base.y,
 		"overview camera uses the larger island and starts above the terrain")
+	# Verify the authored Forward+ environment profile as resource properties.
+	# Headless display capability gating is tested separately by settings suites.
+	scene.get_node("IslandLighting").apply_graphics_settings(
+		{"ssao": true, "volumetric_fog": true}, {"ssao": true, "volumetric_fog": true})
 	var environment: Environment = scene.get_node("WorldEnvironment").environment
 	var sun: DirectionalLight3D = scene.get_node("Sun")
 	var fog: FogVolume = scene.get_node("IslandLighting/VoidFog")
@@ -174,20 +180,20 @@ func _run() -> void:
 	await _save("underside")
 	# Real edit well beyond the old x/z16 boundary, measured before rebuilding.
 	var candidate := Vector3i(38, 22, 32)
-	_check(world.get_voxel_material(candidate) > 0 and not world.island_anchors.has(candidate), "interior mine fixture exists beyond the old bounds")
+	_check(world.get_voxel_material(candidate) > Catalog.BlockType.AIR and not world.island_anchors.has(candidate), "interior mine fixture exists beyond the old bounds")
 	start = Time.get_ticks_usec()
 	world.request_remove_voxel(candidate)
 	world._physics_process(1.0 / 60.0)
 	_metrics["single_mine_ms"] = (Time.get_ticks_usec() - start) / 1000.0
 	_metrics["mine_updated_chunks"] = world.last_updated_render_chunks
-	_check(world.get_voxel_material(candidate) == 0 and nav.last_update_cell_count <= 4,
+	_check(world.get_voxel_material(candidate) == Catalog.BlockType.AIR and nav.last_update_cell_count <= 4,
 		"large-world mining commits and keeps navigation updates local")
 	_check(world.last_updated_render_chunks <= 4, "single-block edit rebuilds only its chunk and relevant face neighbors")
 	# Cardinal neighbors now hold the four starting capsules; use the free
 	# corner of the guaranteed flat3x3 so construction still checks occupancy.
 	var cell := base + Vector3i.RIGHT + Vector3i.BACK + Vector3i.UP
-	_check(world.place_blueprint(cell, 2) and world.commit_build(cell), "blueprint can be built near the large-world base")
-	_check(world.get_voxel_material(cell) == 2 and not world.has_blueprint(cell), "build commits solid geometry and retires its blueprint")
+	_check(world.place_blueprint(cell, Catalog.BlockType.STONE) and world.commit_build(cell), "blueprint can be built near the large-world base")
+	_check(world.get_voxel_material(cell) == Catalog.BlockType.STONE and not world.has_blueprint(cell), "build commits solid geometry and retires its blueprint")
 	world.preset = 2
 	world._generate_demo()
 	_check(not fog.visible and not environment.volumetric_fog_enabled and world.get_node("Environment").get_child_count() == 0,

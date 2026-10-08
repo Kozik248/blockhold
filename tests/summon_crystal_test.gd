@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Crystal lifecycle, population recovery and transactional spawn validation.
 ## Deterministic clock stepping complements population_physics_test's Jolt loop.
 
@@ -56,7 +58,7 @@ func _fixture() -> Node:
 
 
 func _prepare_ritual(world: Node) -> bool:
-	var body: Node = world.deposit_resource(3)
+	var body: Node = world.deposit_resource(Catalog.BlockType.ORE)
 	if body == null:
 		return false
 	body.sleeping = true
@@ -78,7 +80,7 @@ func _prepare_ritual(world: Node) -> bool:
 func _loose_ore_count(world: Node) -> int:
 	var count := 0
 	for body: Node in world.get_node("Debris").get_children():
-		if body.material_id == 3 and not body.picked_up and not body.stored:
+		if body.material_id == Catalog.BlockType.ORE and not body.picked_up and not body.stored:
 			count += 1
 	return count
 
@@ -239,7 +241,7 @@ func _test_obstructed_spawn() -> void:
 	var blockers: Array[Node] = []
 	for direction: Vector3i in VoxelPathfinder.CARDINAL:
 		var feet: Vector3 = world.get_node("VoxelPathfinder").surface_position(crystal.cell + direction)
-		var body: Node = world.spawn_debris(2, world.to_global(feet + Vector3.UP * 0.3))
+		var body: Node = world.spawn_debris(Catalog.BlockType.STONE, world.to_global(feet + Vector3.UP * 0.3))
 		body.freeze = true
 		blockers.append(body)
 	_check(crystal.spawn_worker() == null, "physical debris occupying all four adjacent cells blocks direct spawning")
@@ -267,13 +269,13 @@ func _test_invalid_scene() -> void:
 		"non-WorkerAI PackedScene is rejected without a leaked node")
 	_check(_prepare_ritual(world), "invalid-scene fixture reaches paid finalization with a real receipt")
 	var worker: Node = world.get_node("WorkerAI")
-	_check(not crystal.complete_summon(worker) and worker.carried_material == 3,
+	_check(not crystal.complete_summon(worker) and worker.carried_material == Catalog.BlockType.ORE,
 		"invalid spawn scene cannot consume carried ore")
 	crystal.worker_scene = null
 	_check(crystal.spawn_worker() == null and not crystal.complete_summon(worker), "missing PackedScene fails safely for both public and paid spawn")
 	crystal.worker_scene = PackedScene.new()
 	_check(crystal.spawn_worker() == null and not crystal.complete_summon(worker), "empty PackedScene fails safely without attempting instantiation")
-	_check(world.get_workers().size() == 1 and worker.carried_material == 3, "repeated invalid-scene attempts create no units and preserve the input")
+	_check(world.get_workers().size() == 1 and worker.carried_material == Catalog.BlockType.ORE, "repeated invalid-scene attempts create no units and preserve the input")
 	scene.free()
 	_sections += 1
 
@@ -292,11 +294,11 @@ func _test_paid_obstruction_and_retry() -> void:
 			blockers.append(blocker)
 	_check(crystal._spawn_cell() == Vector3i(-1, -1, -1), "summoner plus three neighbors exhaust all safe spawn cells")
 	_check(not crystal.complete_summon(worker), "paid ritual cannot finalize into an occupied capsule")
-	_check(worker.carried_material == 3 and world.get_node("TaskManager").resources_ready(worker.current_task.id, worker.get_instance_id(), 3),
+	_check(worker.carried_material == Catalog.BlockType.ORE and world.get_node("TaskManager").resources_ready(worker.current_task.id, worker.get_instance_id(), Catalog.BlockType.ORE),
 		"blocked paid spawn preserves the carried ore and its task receipt")
 	blockers[0].free()
 	_check(crystal.complete_summon(worker), "same ritual can retry after one adjacent capsule leaves")
-	_check(worker.carried_material == 0 and world.get_workers().size() == 4,
+	_check(worker.carried_material == Catalog.BlockType.AIR and world.get_workers().size() == 4,
 		"successful retry spends one ore and fills exactly the freed slot")
 	scene.free()
 	_sections += 1
@@ -320,7 +322,7 @@ func _test_reentrant_cancellation() -> void:
 	_check(attempts == [true], "recursive spawn during newborn initialization is guarded")
 	_check(world.get_workers().size() == 1 and container.get_child_count() == 0,
 		"unpaid newborn is removed when configuration cancels its original ritual")
-	_check(worker.carried_material == 0 and _loose_ore_count(world) == 1,
+	_check(worker.carried_material == Catalog.BlockType.AIR and _loose_ore_count(world) == 1,
 		"cancelled reentrant ritual refunds exactly its one physical ore")
 	_check("Cywile: 1" in scene.get_node("HUD/Panel/Text/TaskCounts").text,
 		"rollback also refreshes the HUD population after removing the unpaid newborn")
@@ -341,7 +343,7 @@ func _test_reentrant_completion() -> void:
 	container.child_entered_tree.connect(func(node: Node):
 		node.role_changed.connect(func(_role: int): attempts.append(crystal.complete_summon(worker))))
 	_check(crystal.complete_summon(worker) and attempts == [false], "inner completion is rejected while the outer transaction succeeds")
-	_check(world.get_workers().size() == 2 and worker.carried_material == 0 and _loose_ore_count(world) == 0,
+	_check(world.get_workers().size() == 2 and worker.carried_material == Catalog.BlockType.AIR and _loose_ore_count(world) == 0,
 		"recursive completion cannot duplicate population or refund a consumed ore")
 	scene.free()
 	_sections += 1

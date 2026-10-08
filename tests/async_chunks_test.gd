@@ -39,9 +39,9 @@ func _fixture(threaded: bool = true) -> Node:
 	world.get_node("WorkerAI").autonomy_enabled = false
 	for z in range(2, 13):
 		for x in range(2, 19):
-			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = Catalog.SMALL
-	world.voxels[Integrity.index_of(TARGET)] = 3
-	world.voxels[Integrity.index_of(NEXT)] = Catalog.SMALL
+			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = Catalog.BlockType.STONE
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.ORE
+	world.voxels[Integrity.index_of(NEXT)] = Catalog.BlockType.STONE
 	var anchors: Array[Vector3i] = []
 	world.get_node("StructuralIntegrityManager").set_anchors(anchors, true)
 	world._rebuild_static()
@@ -90,8 +90,8 @@ func _test_upload_budget_per_physics_frame() -> void:
 	var original: Dictionary = {}
 	for key: Vector3i in [Vector3i.ZERO, Vector3i(1, 0, 0)]:
 		original[key] = world._render_chunks[key].shape_rid
-	world.voxels[Integrity.index_of(TARGET)] = 0
-	world.voxels[Integrity.index_of(NEXT)] = 0
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.AIR
+	world.voxels[Integrity.index_of(NEXT)] = Catalog.BlockType.AIR
 	_update(world, TARGET)
 	_check(world._chunk_jobs.size() == 2, "upload budget fixture schedules two actual neighboring worker jobs")
 	# wait_for_task_completion would delete task metadata before world._process
@@ -142,7 +142,7 @@ func _test_revision_coalescing() -> void:
 	var original_shapes: Dictionary = {}
 	for key: Vector3i in world._render_chunks:
 		original_shapes[key] = world._render_chunks[key].shape_rid
-	world.voxels[Integrity.index_of(TARGET)] = 0
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.AIR
 	_update(world, TARGET)
 	_check(world.is_chunk_update_pending(), "a gameplay edit schedules background work instead of waiting for meshes")
 	_check(world.last_updated_render_chunks == 2, "boundary edit invalidates both touching chunks")
@@ -153,16 +153,16 @@ func _test_revision_coalescing() -> void:
 	# The first worker result now belongs to an old snapshot. Intermediate edits
 	# must coalesce, while the very last snapshot still contains the ore cell.
 	for edit in range(7):
-		world.voxels[Integrity.index_of(TARGET)] = 0 if edit % 2 == 0 else Catalog.SMALL
+		world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.AIR if edit % 2 == 0 else Catalog.BlockType.STONE
 		_update(world, TARGET)
-	world.voxels[Integrity.index_of(TARGET)] = 3
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.ORE
 	_update(world, TARGET)
 	_check(world._chunk_revisions[Vector3i.ZERO] > first_revision, "each new edit invalidates older results")
 	_check(await _wait_updates(world), "coalesced background updates finish without a blocking wait")
 	for key: Vector3i in [Vector3i.ZERO, Vector3i(1, 0, 0)]:
 		_check(world._chunk_applied.get(key, -1) == world._chunk_revisions.get(key, -2),
 			"only the final revision becomes the active collider")
-	_check(world.get_voxel_material(TARGET) == 3, "worker jobs never mutate authoritative voxel buffers")
+	_check(world.get_voxel_material(TARGET) == Catalog.BlockType.ORE, "worker jobs never mutate authoritative voxel buffers")
 	_check(world.max_observed_chunk_jobs <= world.max_chunk_jobs, "in-flight job count respects the configured limit")
 	_check(world.chunk_jobs_started > 0, "gameplay actually used WorkerThreadPool")
 	_check(world.chunk_discarded_results > 0, "outdated snapshot results were discarded")
@@ -180,13 +180,13 @@ func _test_delayed_resource_and_save() -> void:
 	var started := Time.get_ticks_usec()
 	world._physics_process(1.0 / 60.0)
 	var tick_usec := Time.get_ticks_usec() - started
-	_check(world.get_voxel_material(TARGET) == 0, "removal updates authoritative occupancy immediately")
+	_check(world.get_voxel_material(TARGET) == Catalog.BlockType.AIR, "removal updates authoritative occupancy immediately")
 	_check(world.is_chunk_update_pending(), "mined terrain collision is still being replaced asynchronously")
 	_check(world.get_node("Debris").get_child_count() == 0, "ore cannot materialize inside the old static collider")
 	var snapshot: Dictionary = world.serialize()
 	var ore_records := 0
 	for record: Dictionary in snapshot.debris:
-		if record.material_id == 3:
+		if record.material_id == Catalog.BlockType.ORE:
 			ore_records += 1
 	_check(ore_records == 1, "saving before collision completion preserves the delayed resource exactly once")
 	_check(await _wait_updates(world), "mined chunk collision catches up")
@@ -194,14 +194,14 @@ func _test_delayed_resource_and_save() -> void:
 	world._physics_process(1.0 / 60.0)
 	_check(world.get_node("Debris").get_child_count() == 1, "finished collision update releases one physical ore chunk")
 	var body: Node3D = world.get_node("Debris").get_child(0)
-	_check(body.material_id == 3 and not body.freeze, "released resource keeps its type and active physics")
+	_check(body.material_id == Catalog.BlockType.ORE and not body.freeze, "released resource keeps its type and active physics")
 	_check(body.global_position.is_equal_approx(world.to_global(Vector3(TARGET) + Vector3.ONE * 0.5)),
 		"the delayed drop preserves its exact original position")
 	world._physics_process(1.0 / 60.0)
 	_check(world.get_node("Debris").get_child_count() == 1, "later world ticks do not duplicate an already released resource")
 	_check(world.deserialize(snapshot) == OK, "save taken during a background update restores successfully")
 	_check(not world.is_chunk_update_pending(), "load establishes all static collision before restoring physical debris")
-	_check(world.get_voxel_material(TARGET) == 0 and world.get_node("Debris").get_child_count() == 1,
+	_check(world.get_voxel_material(TARGET) == Catalog.BlockType.AIR and world.get_node("Debris").get_child_count() == 1,
 		"load restores the removal and its resource without resurrecting or losing either")
 	world._physics_process(1.0 / 60.0)
 	_check(world.get_node("Debris").get_child_count() == 1, "post-load world tick cannot replay the delayed drop")
@@ -212,9 +212,9 @@ func _test_adaptive_ccd() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var point: Vector3 = world.to_global(Vector3(8.5, 8.0, 8.5))
-	var small: RigidBody3D = world.spawn_debris(2, point)
-	var full: RigidBody3D = world.spawn_debris(2, point + Vector3.RIGHT * 2.0, false, true)
-	var stored: Node3D = world.spawn_debris(Catalog.WOOD_PLANK, point + Vector3.LEFT * 2.0, true)
+	var small: RigidBody3D = world.spawn_debris(Catalog.BlockType.STONE, point)
+	var full: RigidBody3D = world.spawn_debris(Catalog.BlockType.STONE, point + Vector3.RIGHT * 2.0, false, true)
+	var stored: Node3D = world.spawn_debris(Catalog.BlockType.WOOD_PLANK, point + Vector3.LEFT * 2.0, true)
 	_check(not small.continuous_cd, "a normal resource avoids CCD when first dropped slowly")
 	_check(full.continuous_cd, "full-size collapse debris keeps CCD protection")
 	_check(not stored is RigidBody3D and stored.freeze and not stored.continuous_cd,
@@ -244,7 +244,7 @@ func _profile_large_island_removal() -> void:
 	for z in range(1, Integrity.SIZE_Z - 1):
 		for x in range(1, Integrity.SIZE_X - 1):
 			var top: Vector3i = world._top_cell(x, z)
-			if world.get_voxel_material(top) == 3:
+			if world.get_voxel_material(top) == Catalog.BlockType.ORE:
 				target = top
 				break
 		if target.x >= 0:
@@ -273,21 +273,21 @@ func _test_collapse_barrier() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var support := Vector3i(7, 0, 7)
 	var top := support + Vector3i.UP
-	world.voxels[Integrity.index_of(top)] = Catalog.SMALL
+	world.voxels[Integrity.index_of(top)] = Catalog.BlockType.STONE
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	world.request_remove_voxel(support)
 	world._physics_process(1.0 / 60.0)
-	_check(world.voxels[Integrity.index_of(support)] == 0 and world.is_chunk_update_pending(),
+	_check(world.voxels[Integrity.index_of(support)] == Catalog.BlockType.AIR and world.is_chunk_update_pending(),
 		"removed support disappears immediately while structural proof runs in the background")
 	_check(world.get_node("Debris").get_child_count() == 0,
 		"collapse and mining both wait for outdated colliders to disappear")
 	_check(await _wait_updates(world), "collapsing chunk upload finishes")
-	_check(world.voxels[Integrity.index_of(top)] == 0 and world.pending_voxels[Integrity.index_of(top)] != 0,
+	_check(world.voxels[Integrity.index_of(top)] == Catalog.BlockType.AIR and world.pending_voxels[Integrity.index_of(top)] != Catalog.BlockType.AIR,
 		"completed BFS moves disconnected geometry to pending collapse before releasing physics")
 	world._physics_process(1.0 / 60.0)
 	_check(world.get_node("Debris").get_child_count() == 2, "mined support and detached top each become one physical resource")
-	_check(world.pending_voxels[Integrity.index_of(top)] == 0, "collapse consumes its pending voxel only after collider completion")
+	_check(world.pending_voxels[Integrity.index_of(top)] == Catalog.BlockType.AIR, "collapse consumes its pending voxel only after collider completion")
 	scene.free()
 
 
@@ -296,27 +296,27 @@ func _test_integrity_mutation_race() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var support := Vector3i(7, 1, 7)
 	var top := support + Vector3i.UP
-	world.voxels[Integrity.index_of(support)] = Catalog.SMALL
-	world.voxels[Integrity.index_of(top)] = Catalog.SMALL
+	world.voxels[Integrity.index_of(support)] = Catalog.BlockType.STONE
+	world.voxels[Integrity.index_of(top)] = Catalog.BlockType.STONE
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	world.get_home_crystal().reset_crystal(true)
 	world.request_remove_voxel(support)
 	world._physics_process(1.0 / 60.0)
 	_check(not world._integrity_job.is_empty(), "removal starts a real background structural scan")
-	_check(world.get_voxel_material(top) == Catalog.SMALL, "detachment is deferred until the scan result is accepted")
-	_check(world.place_blueprint(support, Catalog.SMALL), "a supported replacement blueprint can be issued during a structural scan")
-	_check(world.commit_build(support, Catalog.SMALL), "construction can change the scan snapshot before its deferred commit")
+	_check(world.get_voxel_material(top) == Catalog.BlockType.STONE, "detachment is deferred until the scan result is accepted")
+	_check(world.place_blueprint(support, Catalog.BlockType.STONE), "a supported replacement blueprint can be issued during a structural scan")
+	_check(world.commit_build(support, Catalog.BlockType.STONE), "construction can change the scan snapshot before its deferred commit")
 	world.request_remove_voxel(NEXT)
 	world._physics_process(1.0 / 60.0)
 	var discarded: int = world.integrity_discarded_results
 	_check(await _wait_updates(world), "build and another removal coalesce into a fresh structural proof")
 	_check(world.integrity_discarded_results > discarded, "the obsolete unsupported snapshot is discarded")
-	_check(world.get_voxel_material(support) == Catalog.SMALL and world.get_voxel_material(top) == Catalog.SMALL,
+	_check(world.get_voxel_material(support) == Catalog.BlockType.STONE and world.get_voxel_material(top) == Catalog.BlockType.STONE,
 		"a newly rebuilt support prevents stale BFS from collapsing the supported top")
-	_check(world.pending_voxels[Integrity.index_of(top)] == 0,
+	_check(world.pending_voxels[Integrity.index_of(top)] == Catalog.BlockType.AIR,
 		"discarded structural results cannot leave false pending-collapse material")
-	_check(world.get_voxel_material(NEXT) == 0, "the later removal is present in the accepted snapshot")
+	_check(world.get_voxel_material(NEXT) == Catalog.BlockType.AIR, "the later removal is present in the accepted snapshot")
 	world._physics_process(1.0 / 60.0)
 	_check(world.get_node("Debris").get_child_count() == 2, "both accepted mining operations retain exactly one resource")
 	scene.free()
@@ -333,12 +333,12 @@ func _test_integrity_load_and_reset() -> void:
 	_check(world.deserialize(snapshot) == OK, "loading cancels the current-world structural job safely")
 	_check(world._integrity_epoch > epoch and world._integrity_job.is_empty(),
 		"load changes the integrity epoch before making restored geometry live")
-	_check(world.get_voxel_material(TARGET) == 3 and not world.is_chunk_update_pending(),
+	_check(world.get_voxel_material(TARGET) == Catalog.BlockType.ORE and not world.is_chunk_update_pending(),
 		"the loaded world uses synchronous structural proof and collision even while an old job retires")
 	world.flush_chunk_updates()
 	await process_frame
 	world._physics_process(1.0 / 60.0)
-	_check(world.get_voxel_material(TARGET) == 3 and world.get_node("Debris").get_child_count() == 0,
+	_check(world.get_voxel_material(TARGET) == Catalog.BlockType.ORE and world.get_node("Debris").get_child_count() == 0,
 		"a cancelled structural result and its deferred mining reward cannot leak into the loaded world")
 	epoch = world._integrity_epoch
 	world.request_remove_voxel(TARGET)
@@ -362,8 +362,8 @@ func _test_integrity_anchor_race() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var support := Vector3i(7, 1, 7)
 	var top := support + Vector3i.UP
-	world.voxels[Integrity.index_of(support)] = Catalog.SMALL
-	world.voxels[Integrity.index_of(top)] = Catalog.SMALL
+	world.voxels[Integrity.index_of(support)] = Catalog.BlockType.STONE
+	world.voxels[Integrity.index_of(top)] = Catalog.BlockType.STONE
 	world._rebuild_static()
 	world.request_remove_voxel(support)
 	world._physics_process(1.0 / 60.0)
@@ -374,9 +374,9 @@ func _test_integrity_anchor_race() -> void:
 	world.get_node("StructuralIntegrityManager").set_anchors(anchors, false)
 	_check(await _wait_updates(world), "changing anchors and ground support restarts structural proof")
 	_check(world.integrity_discarded_results > discarded, "support configuration is part of structural snapshot validation")
-	_check(world.get_voxel_material(top) == Catalog.SMALL and world.pending_voxels[Integrity.index_of(top)] == 0,
+	_check(world.get_voxel_material(top) == Catalog.BlockType.STONE and world.pending_voxels[Integrity.index_of(top)] == Catalog.BlockType.AIR,
 		"a newly anchored component cannot collapse using an obsolete support configuration")
-	_check(world.get_voxel_material(Vector3i(8, 0, 8)) == Catalog.SMALL,
+	_check(world.get_voxel_material(Vector3i(8, 0, 8)) == Catalog.BlockType.STONE,
 		"the new floor anchor retains the surrounding grounded component")
 	scene.free()
 
@@ -386,21 +386,21 @@ func _test_save_before_integrity_commit() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var support := Vector3i(7, 1, 7)
 	var station := support + Vector3i.UP
-	world.voxels[Integrity.index_of(support)] = Catalog.SMALL
-	world._register_block(station, Catalog.FORGE, 0, Catalog.SMALL, Catalog.build_materials(Catalog.FORGE))
+	world.voxels[Integrity.index_of(support)] = Catalog.BlockType.STONE
+	world._register_block(station, Catalog.BlockType.FORGE, 0, Catalog.BlockType.STONE, Catalog.build_materials(Catalog.BlockType.FORGE))
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	world.request_remove_voxel(support)
 	world._physics_process(1.0 / 60.0)
-	_check(not world._integrity_job.is_empty() and world.get_voxel_material(station) == Catalog.FORGE,
+	_check(not world._integrity_job.is_empty() and world.get_voxel_material(station) == Catalog.BlockType.FORGE,
 		"snapshot captures an uncommitted structural scan with a physically unsupported workstation")
 	var snapshot: Dictionary = world.serialize()
-	_check(snapshot.debris.size() == 1 and snapshot.debris[0].material_id == Catalog.SMALL,
+	_check(snapshot.debris.size() == 1 and snapshot.debris[0].material_id == Catalog.BlockType.STONE,
 		"pre-proof save records its mining reward without prematurely creating collapse salvage")
 	_check(world.deserialize(snapshot) == OK, "pre-proof snapshot restores through the synchronous load barrier")
-	_check(world.get_voxel_material(station) == 0 and world.pending_voxels[Integrity.index_of(station)] == Catalog.FORGE,
+	_check(world.get_voxel_material(station) == Catalog.BlockType.AIR and world.pending_voxels[Integrity.index_of(station)] == Catalog.BlockType.FORGE,
 		"load-time BFS reconstructs the pending collapse that had not committed before save")
-	_check(world._pending_salvage.get(station, []) == Catalog.build_materials(Catalog.FORGE),
+	_check(world._pending_salvage.get(station, []) == Catalog.build_materials(Catalog.BlockType.FORGE),
 		"workstation collapse keeps its exact two-stone construction receipt")
 	_check(not world.get_node("TaskManager").active_workstations.has(station),
 		"reconstructed task registry excludes a workstation detached during load")
@@ -419,20 +419,20 @@ func _test_epoch_and_shutdown() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var snapshot: Dictionary = world.serialize()
 	var epoch: int = world._chunk_epoch
-	world.voxels[Integrity.index_of(TARGET)] = 0
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.AIR
 	_update(world, TARGET)
 	_check(world.is_chunk_update_pending(), "epoch test has a live job when load begins")
 	_check(world.deserialize(snapshot) == OK, "loading while an old-world job runs succeeds")
 	_check(world._chunk_epoch > epoch, "restore advances the epoch before replacing old-world state")
-	_check(world.get_voxel_material(TARGET) == 3 and not world.is_chunk_update_pending(),
+	_check(world.get_voxel_material(TARGET) == Catalog.BlockType.ORE and not world.is_chunk_update_pending(),
 		"restore synchronously establishes the saved world's colliders")
 	for _frame in range(8):
 		await process_frame
-	_check(world.get_voxel_material(TARGET) == 3, "late old-world results cannot overwrite the loaded state")
+	_check(world.get_voxel_material(TARGET) == Catalog.BlockType.ORE, "late old-world results cannot overwrite the loaded state")
 	for key: Vector3i in world._render_chunks:
 		_check(world._chunk_applied.get(key, -1) == world._chunk_revisions.get(key, -2),
 			"loaded collider revisions remain coherent after old results arrive")
-	world.voxels[Integrity.index_of(TARGET)] = 0
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.AIR
 	_update(world, TARGET)
 	_check(world.is_chunk_update_pending(), "shutdown test leaves a background job outstanding")
 	scene.free()
@@ -443,11 +443,11 @@ func _test_epoch_and_shutdown() -> void:
 func _test_synchronous_fallback() -> void:
 	var scene := _fixture(false)
 	var world: Node = scene.get_node("VoxelWorldManager")
-	world.voxels[Integrity.index_of(TARGET)] = 0
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.AIR
 	_update(world, TARGET)
 	_check(not world.is_chunk_update_pending(), "debug fallback applies gameplay edits synchronously")
 	world.threaded_chunk_updates = true
-	world.voxels[Integrity.index_of(TARGET)] = 3
+	world.voxels[Integrity.index_of(TARGET)] = Catalog.BlockType.ORE
 	_update(world, TARGET)
 	_check(world.is_chunk_update_pending(), "threading can be enabled again after a synchronous edit")
 	world.flush_chunk_updates()
@@ -467,11 +467,11 @@ func _test_loaded_bfs_repair_rebuilds_all_chunks() -> void:
 	var newly_supported := Vector3i(40, 0, 40)
 	var unsupported := Vector3i(55, 2, 36)
 	var grid: PackedByteArray = snapshot.voxels.duplicate()
-	grid[Integrity.index_of(newly_supported)] = Catalog.SMALL
-	grid[Integrity.index_of(unsupported)] = Catalog.SMALL
+	grid[Integrity.index_of(newly_supported)] = Catalog.BlockType.STONE
+	grid[Integrity.index_of(unsupported)] = Catalog.BlockType.STONE
 	snapshot.voxels = grid
 	_check(world.deserialize(snapshot) == OK, "a valid snapshot with unsupported geometry is repaired during load")
-	_check(world.get_voxel_material(unsupported) == 0 and world.pending_voxels[Integrity.index_of(unsupported)] != 0,
+	_check(world.get_voxel_material(unsupported) == Catalog.BlockType.AIR and world.pending_voxels[Integrity.index_of(unsupported)] != Catalog.BlockType.AIR,
 		"load-time BFS separates unsupported saved geometry into pending collapse")
 	_check(not world.is_chunk_update_pending(), "BFS repairs cannot turn the load barrier into an asynchronous gameplay edit")
 	var key: Vector3i = newly_supported / world.RENDER_CHUNK_SIZE

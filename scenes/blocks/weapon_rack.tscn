@@ -38,6 +38,8 @@ block_name = "Stojak na Broń"
 block_id = 12
 is_functional_entity = true
 build_cost = {3: 1}
+build_category = "Funkcjonalne"
+build_subcategory = "Obrona"
 greedy_cube = false
 nav_obstacle = false
 

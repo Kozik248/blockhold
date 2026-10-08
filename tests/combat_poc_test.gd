@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Integracja zbrojowni, ról, pojedynku i konsekwencji śmierci.
 ## --headless --path . --script res://tests/combat_poc_test.gd
 
@@ -112,7 +114,7 @@ func _open_arena(world: Node) -> void:
 	for y in range(1, 16):
 		for z in range(16):
 			for x in range(16):
-				world.voxels[I.index_of(Vector3i(x, y, z))] = 0
+				world.voxels[I.index_of(Vector3i(x, y, z))] = Catalog.BlockType.AIR
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 
@@ -162,7 +164,7 @@ func _test_rearm_mine_and_arrival() -> void:
 		_tick(world)
 	_check(worker.current_task.is_empty() and _task(manager, id).get("state", -1) == TaskManager.TaskState.PENDING,
 		"guard does not poll or reserve the pending civilian job")
-	_check(world.get_voxel_material(Vector3i(6, 1, 8)) > 0, "knight does not finish the abandoned mining action")
+	_check(world.get_voxel_material(Vector3i(6, 1, 8)) > Catalog.BlockType.AIR, "knight does not finish the abandoned mining action")
 	_check(_resources(world).is_empty(), "rearming without cargo does not create free material")
 	scene.free()
 
@@ -174,7 +176,7 @@ func _test_rearm_stock_and_cargo() -> void:
 	var manager: Node = world.get_node("TaskManager")
 	worker.reset_to(Vector3i(12, 0, 2))
 	world.place_blueprint(Vector3i(3, 1, 5))
-	var stock: Node = world.deposit_resource(2)
+	var stock: Node = world.deposit_resource(Catalog.BlockType.STONE)
 	stock.sleeping = true
 	worker._physics_process(0.51)
 	_check(worker.state == WorkerAI.State.FETCHING_RESOURCE and not worker.current_task.is_empty(),
@@ -195,21 +197,21 @@ func _test_rearm_stock_and_cargo() -> void:
 	manager = world.get_node("TaskManager")
 	worker.move_speed = 10.0
 	world.place_blueprint(Vector3i(3, 1, 5))
-	stock = world.deposit_resource(2)
+	stock = world.deposit_resource(Catalog.BlockType.STONE)
 	stock.sleeping = true
 	for frame in range(180):
 		_tick(world)
-		if worker.carried_material > 0:
+		if worker.carried_material > Catalog.BlockType.AIR:
 			break
-	_check(worker.carried_material == 2 and world.get_warehouse().total_count() == 0,
+	_check(worker.carried_material == Catalog.BlockType.STONE and world.get_warehouse().total_count() == 0,
 		"second build has withdrawn exactly one material before rearm")
 	id = worker.current_task.get("id", -1)
 	_check(world.get_weapon_rack().request_equip(worker), "rearm can interrupt a carried construction material")
-	_check(worker.carried_material == 0 and _resources(world).size() == 1,
+	_check(worker.carried_material == Catalog.BlockType.AIR and _resources(world).size() == 1,
 		"rearm drops the one carried build resource exactly once")
 	if not _resources(world).is_empty():
 		var drop: Node = _resources(world)[0]
-		_check(drop.material_id == 2 and not drop.stored and not drop.freeze,
+		_check(drop.material_id == Catalog.BlockType.STONE and not drop.stored and not drop.freeze,
 			"build interruption preserves material identity and restores physics")
 	_check(world.has_blueprint(Vector3i(3, 1, 5)) and _task(manager, id).get("state", -1) == TaskManager.TaskState.PENDING,
 		"changing class leaves the unbuilt blueprint and pending construction intact")
@@ -220,7 +222,7 @@ func _test_rearm_haul_and_unavailable_rack() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
-	var body: Node = world.spawn_debris(2, world.to_global(Vector3(3.5, 1.3, 9.5)))
+	var body: Node = world.spawn_debris(Catalog.BlockType.STONE, world.to_global(Vector3(3.5, 1.3, 9.5)))
 	body.sleeping = true
 	body._physics_process(0.3)
 	worker.move_speed = 6.0
@@ -228,9 +230,9 @@ func _test_rearm_haul_and_unavailable_rack() -> void:
 		_tick(world)
 		if worker.state == WorkerAI.State.HAULING:
 			break
-	_check(worker.state == WorkerAI.State.HAULING and worker.carried_material == 2, "haul fixture picks up a real physical body")
+	_check(worker.state == WorkerAI.State.HAULING and worker.carried_material == Catalog.BlockType.STONE, "haul fixture picks up a real physical body")
 	_check(world.get_weapon_rack().request_equip(worker), "haul can be interrupted by the equipment command")
-	_check(worker.carried_material == 0 and _resources(world).size() == 1,
+	_check(worker.carried_material == Catalog.BlockType.AIR and _resources(world).size() == 1,
 		"cancelled haul returns one body without retaining carried material")
 	if not _resources(world).is_empty():
 		var drop: Node = _resources(world)[0]
@@ -300,7 +302,7 @@ func _test_duel_timing_and_loot() -> void:
 	_check(_resources(world).size() == 1, "enemy death produces exactly one physical reward")
 	if not _resources(world).is_empty():
 		var loot: Node = _resources(world)[0]
-		_check(loot.material_id == 2 and not loot.stored and not loot.freeze,
+		_check(loot.material_id == Catalog.BlockType.STONE and not loot.stored and not loot.freeze,
 			"enemy reward is a real nonstored falling stone resource")
 		_check(loot.global_position.distance_to(enemy_position) < 1.0, "loot appears at the defeated enemy")
 		loot.sleeping = true
@@ -336,7 +338,7 @@ func _test_wall_priority_and_knight_death() -> void:
 	for frame in range(50):
 		world._physics_process(DT)
 		enemy._physics_process(DT)
-	_check(world.get_voxel_material(wall) > 0 and world._removals.is_empty(),
+	_check(world.get_voxel_material(wall) > Catalog.BlockType.AIR and world._removals.is_empty(),
 		"enemy does not keep attacking the wall in the background during melee")
 	_check(worker.health < 100, "siege interruption applies actual melee damage to the knight")
 	worker.take_damage(10000, enemy)
@@ -348,7 +350,7 @@ func _test_wall_priority_and_knight_death() -> void:
 	for frame in range(55):
 		world._physics_process(DT)
 		enemy._physics_process(DT)
-	_check(world.get_voxel_material(wall) == 0, "surviving enemy resumes and completes the interrupted siege after knight death")
+	_check(world.get_voxel_material(wall) == Catalog.BlockType.AIR, "surviving enemy resumes and completes the interrupted siege after knight death")
 	_check(enemy.state != EnemyAI.State.IN_COMBAT, "enemy releases a dead melee target instead of getting stuck")
 	scene.free()
 
@@ -531,8 +533,8 @@ func _test_melee_obstructions() -> void:
 	# Sam dystans modeli nie wystarcza: między modelami jest solidny voxel.
 	worker.global_position = world.to_global(Vector3(4.99, 1.0, 8.5))
 	enemy.global_position = world.to_global(Vector3(6.01, 1.0, 8.5))
-	world.voxels[I.index_of(Vector3i(5, 1, 8))] = 2
-	world.voxels[I.index_of(Vector3i(5, 2, 8))] = 2
+	world.voxels[I.index_of(Vector3i(5, 1, 8))] = Catalog.BlockType.STONE
+	world.voxels[I.index_of(Vector3i(5, 2, 8))] = Catalog.BlockType.STONE
 	world._rebuild_static()
 	var changed: Array[Vector3i] = [Vector3i(5, 1, 8), Vector3i(5, 2, 8)]
 	world.get_node("VoxelPathfinder").update_cells(world.voxels, changed)
@@ -552,7 +554,7 @@ func _test_melee_obstructions() -> void:
 	worker.state = WorkerAI.State.IN_COMBAT
 	worker._knight_target = weakref(enemy)
 	_check(CombatRules.can_melee(worker, enemy), "loss-of-floor fixture begins in reachable supported melee")
-	world.voxels[I.index_of(actual_support)] = 0
+	world.voxels[I.index_of(actual_support)] = Catalog.BlockType.AIR
 	changed.assign([actual_support])
 	world.get_node("VoxelPathfinder").update_cells(world.voxels, changed)
 	worker._physics_process(DT)
@@ -583,7 +585,7 @@ func _test_reset_and_civilian_recovery() -> void:
 	world.get_enemy_spawner().spawning_enabled = false
 	_check(worker.is_alive() and worker.visible and worker.health == 100 and worker.role == WorkerAI.Role.CIVILIAN,
 		"map reset revives the persistent worker as a healthy civilian")
-	_check(worker.current_task.is_empty() and worker.carried_material == 0, "reset clears all former combat and logistics ownership")
+	_check(worker.current_task.is_empty() and worker.carried_material == Catalog.BlockType.AIR, "reset clears all former combat and logistics ownership")
 	_check(world.get_enemy_spawner().alive_count() == 0 and _resources(world).is_empty(),
 		"reset removes enemies and resources without creating kill rewards")
 	_spawn(world, Vector3i(15, 0, 15))
@@ -613,6 +615,6 @@ func _test_rack_click() -> void:
 		"actual PPM raycast on rack issues equipment travel, not immediate role conversion")
 	var has_plan := false
 	for value: int in world.blueprints_voxels:
-		has_plan = has_plan or value > 0
+		has_plan = has_plan or value > Catalog.BlockType.AIR
 	_check(not has_plan, "PPM on rack is consumed without placing an accidental blueprint")
 	scene.free()

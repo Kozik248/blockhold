@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Regresje oddzielnego grafu oblężniczego; zwykła nawigacja musi pozostać bez zmian.
 
 const Pathfinder = preload("res://scripts/voxel_pathfinder.gd")
@@ -32,11 +34,11 @@ func _check(condition: bool, description: String) -> void:
 func _empty() -> PackedByteArray:
 	var data := PackedByteArray()
 	data.resize(Integrity.VOLUME)
-	data.fill(0)
+	data.fill(Catalog.BlockType.AIR)
 	return data
 
 
-func _put(data: PackedByteArray, cell: Vector3i, value: int = 1) -> void:
+func _put(data: PackedByteArray, cell: Vector3i, value: Catalog.BlockType = Catalog.BlockType.DIRT) -> void:
 	data[Integrity.index_of(cell)] = value
 
 
@@ -76,7 +78,7 @@ func _test_thin_wall_and_cache() -> void:
 	_check(nav.siege_rebuild_count == 1, "unchanged query reuses siege cache")
 	var changed: Array[Vector3i] = [Vector3i(5, 1, 6), Vector3i(5, 2, 6)]
 	for cell in changed:
-		_put(data, cell, 0)
+		_put(data, cell, Catalog.BlockType.AIR)
 	nav.update_cells(data, changed)
 	_check(nav.siege_rebuild_count == 1, "world edit only invalidates siege cache")
 	_check(not nav.find_path(start, end).is_empty(), "local worker update opens destroyed wall")
@@ -123,7 +125,7 @@ func _test_support_and_clearance() -> void:
 	_check(nav.find_siege_path(low, Vector3i(Integrity.SIZE_X, 0, 1)).is_empty(), "out-of-bounds target is rejected")
 	_check(nav.find_siege_path(low, Vector3i(0, 0, 0)).is_empty(), "empty target is rejected")
 	_check(nav.find_siege_path(low, low) == [low], "same support returns singleton route")
-	_put(data, ceiling, 0)
+	_put(data, ceiling, Catalog.BlockType.AIR)
 	nav.update_cells(data, [ceiling])
 	_check(nav.can_step(low, high), "removing swept ceiling opens ordinary movement")
 	_check(nav.siege_blockers(low, high).is_empty(), "removed ceiling is absent from blockers")

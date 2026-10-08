@@ -94,7 +94,7 @@ func set_stockpile_cells(cells: Array[Vector3i]) -> void:
 func get_stockpile_cells() -> Array[Vector3i]:
 	var result: Array[Vector3i] = []
 	for cell in _stockpile_cells:
-		if is_instance_valid(_world) and _world.get_voxel_material(cell) == 10:
+		if is_instance_valid(_world) and _world.get_voxel_material(cell) == Catalog.BlockType.STOCKPILE:
 			result.append(cell)
 	return result
 
@@ -130,29 +130,29 @@ func count_by_material() -> Dictionary:
 	_refresh()
 	var counts: Dictionary = {}
 	for body in _stock:
-		var material: int = body.get("material_id")
+		var material := int(body.get("material_id")) as Catalog.BlockType
 		counts[material] = int(counts.get(material, 0)) + 1
 	return counts
 
 
-func material_count(material_id: int) -> int:
+func material_count(material_id: Catalog.BlockType) -> int:
 	return int(count_by_material().get(material_id, 0))
 
 
-func available_count(from_cell := Vector3i(-1, -1, -1), material_id: int = 0) -> int:
+func available_count(from_cell := Vector3i(-1, -1, -1), material_id: Catalog.BlockType = Catalog.BlockType.AIR) -> int:
 	_refresh()
 	return _count_available(from_cell, material_id)
 
 
-func reserve(task_id: int, from_cell := Vector3i(-1, -1, -1), material_id: int = 0) -> bool:
+func reserve(task_id: int, from_cell := Vector3i(-1, -1, -1), material_id: Catalog.BlockType = Catalog.BlockType.AIR) -> bool:
 	_refresh()
 	if _reservations.has(task_id):
 		var existing := _reservations[task_id].get_ref() as Node3D
-		return existing != null and (material_id == 0 or existing.material_id == material_id)
+		return existing != null and (material_id == Catalog.BlockType.AIR or existing.material_id == material_id)
 	var best: Node3D
 	var best_cost := INF
 	for body in _stock:
-		if body.sleeping and not _is_reserved(body) and (material_id == 0 or body.material_id == material_id):
+		if body.sleeping and not _is_reserved(body) and (material_id == Catalog.BlockType.AIR or body.material_id == material_id):
 			var cost := _pickup_cost(body, from_cell)
 			if cost < best_cost:
 				best_cost = cost
@@ -226,18 +226,18 @@ func has_reservation(task_id: int) -> bool:
 	return _reservations.has(task_id)
 
 
-func take_reserved(task_id: int, expected_material: int = 0) -> int:
+func take_reserved(task_id: int, expected_material: Catalog.BlockType = Catalog.BlockType.AIR) -> Catalog.BlockType:
 	_refresh()
 	if not _reservations.has(task_id):
-		return 0
+		return Catalog.BlockType.AIR
 	var reference: WeakRef = _reservations[task_id]
 	var body := reference.get_ref() as Node3D
 	# Nie kasujemy surowca ani jego rezerwacji przy pomyłce wywołującego.
-	if not is_instance_valid(body) or (expected_material != 0 and body.material_id != expected_material):
-		return 0
+	if not is_instance_valid(body) or (expected_material != Catalog.BlockType.AIR and body.material_id != expected_material):
+		return Catalog.BlockType.AIR
 	# take_stored ustawia picked_up synchronicznie: zasobu nie da się użyć
 	# drugi raz, nawet zanim queue_free usunie węzeł pod koniec klatki.
-	var material: int = body.take_stored() if is_instance_valid(body) else 0
+	var material := int(body.take_stored()) as Catalog.BlockType if is_instance_valid(body) else Catalog.BlockType.AIR
 	_reservations.erase(task_id)
 	_reservation_materials.erase(task_id)
 	mark_dirty()
@@ -257,21 +257,21 @@ func get_stack(cell: Vector3i) -> Dictionary:
 	return stacks.get(cell, _empty_stack()).duplicate(true)
 
 
-func can_accept(cell: Vector3i, material_id: int) -> bool:
+func can_accept(cell: Vector3i, material_id: Catalog.BlockType) -> bool:
 	_refresh()
 	return _accepts(cell, material_id)
 
 
-func _accepts(cell: Vector3i, material_id: int) -> bool:
+func _accepts(cell: Vector3i, material_id: Catalog.BlockType) -> bool:
 	if not stacks.has(cell):
 		return false
 	var stack: Dictionary = stacks[cell]
 	return int(stack.current_count) < MAX_STACK_SIZE \
-		and (material_id == 0 or (Catalog.is_resource_material(material_id) \
+		and (material_id == Catalog.BlockType.AIR or (Catalog.is_resource_material(material_id) \
 		and (int(stack.current_count) == 0 or int(stack.stored_type) == _resource_type(material_id))))
 
 
-func create_stored_resource(material_id: int, world_position: Vector3, saved: Dictionary = {}) -> Node3D:
+func create_stored_resource(material_id: Catalog.BlockType, world_position: Vector3, saved: Dictionary = {}) -> Node3D:
 	var record := StoredResource.new()
 	record.configure(_world, self, material_id)
 	record.top_level = true
@@ -283,7 +283,7 @@ func create_stored_resource(material_id: int, world_position: Vector3, saved: Di
 	return record
 
 
-func deposit_resource(material_id: int, preferred_cell := INVALID_CELL) -> Node3D:
+func deposit_resource(material_id: Catalog.BlockType, preferred_cell := INVALID_CELL) -> Node3D:
 	var position := next_drop_position(preferred_cell, material_id)
 	if not position.is_finite():
 		return null
@@ -311,7 +311,7 @@ func register_stored(body: Node3D, cell: Vector3i) -> bool:
 	body.set("stored", false)
 	mark_dirty()
 	_refresh()
-	var material: int = body.get("material_id")
+	var material := int(body.get("material_id")) as Catalog.BlockType
 	if not _accepts(cell, material):
 		body.release_from_stockpile()
 		return false
@@ -334,7 +334,7 @@ func register_stored(body: Node3D, cell: Vector3i) -> bool:
 	return body in _stock and body in stacks[cell].items
 
 
-func next_drop_position(preferred_cell := Vector3i(-1, -1, -1), material_id: int = 0) -> Vector3:
+func next_drop_position(preferred_cell := Vector3i(-1, -1, -1), material_id: Catalog.BlockType = Catalog.BlockType.AIR) -> Vector3:
 	_refresh()
 	if not is_instance_valid(_world) or not is_instance_valid(_debris_root):
 		return Vector3.INF
@@ -350,18 +350,18 @@ func next_drop_position(preferred_cell := Vector3i(-1, -1, -1), material_id: int
 	return Vector3.INF
 
 
-func _drop_position_at(cell: Vector3i, material_id: int = 0, ignored_body: Node3D = null) -> Vector3:
+func _drop_position_at(cell: Vector3i, material_id: Catalog.BlockType = Catalog.BlockType.AIR, ignored_body: Node3D = null) -> Vector3:
 	if not _accepts(cell, material_id):
 		return Vector3.INF
 	var stack: Dictionary = stacks[cell]
 	# Wywołanie bez typu zachowujemy dla podglądu/legacy UI. HAUL zawsze
 	# przekazuje prawdziwy material_id, także dla pustej palety.
-	if material_id == 0:
-		material_id = stack.items[0].material_id if int(stack.current_count) > 0 else 2
+	if material_id == Catalog.BlockType.AIR:
+		material_id = stack.items[0].material_id if int(stack.current_count) > 0 else Catalog.BlockType.STONE
 	var half := _material_half_extents(material_id)
 	var candidate := _surface_center(cell)
 	for item: Node3D in stack.items:
-		candidate.y += _material_half_extents(int(item.material_id)).y * 2.0 + STACK_GAP
+		candidate.y += _material_half_extents(int(item.material_id) as Catalog.BlockType).y * 2.0 + STACK_GAP
 	candidate.y += half.y
 	var pending: Variant = _world.get("pending_voxels")
 	if _overlaps_voxels(candidate, pending, half):
@@ -395,7 +395,7 @@ func _overlaps_voxels(center: Vector3, pending: Variant, half_extents := Vector3
 						return true
 				if (pending is PackedByteArray or pending is PackedInt32Array) \
 						and pending.size() == Integrity.VOLUME and Integrity.contains(cell) \
-						and pending[Integrity.index_of(cell)] > 0:
+						and pending[Integrity.index_of(cell)] > Catalog.BlockType.AIR:
 					for box: AABB in _world.get_cell_collision_boxes(cell, true):
 						if bounds.intersects(box):
 							return true
@@ -420,7 +420,7 @@ func get_occupied_cells() -> Array[Vector3i]:
 	return cells
 
 
-func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D = null, material_id: int = 0) -> Vector3i:
+func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D = null, material_id: Catalog.BlockType = Catalog.BlockType.AIR) -> Vector3i:
 	var navigation := _world.get_node_or_null("VoxelPathfinder") as VoxelPathfinder
 	if navigation == null or not has_stockpile(stockpile):
 		return INVALID_CELL
@@ -439,7 +439,7 @@ func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D 
 	return best
 
 
-func can_access_from(stockpile: Vector3i, stand: Vector3i, resource: Node3D = null, material_id: int = 0) -> bool:
+func can_access_from(stockpile: Vector3i, stand: Vector3i, resource: Node3D = null, material_id: Catalog.BlockType = Catalog.BlockType.AIR) -> bool:
 	var navigation := _world.get_node_or_null("VoxelPathfinder") as VoxelPathfinder
 	if navigation == null or not has_stockpile(stockpile) or not navigation.is_walkable(stand):
 		return false
@@ -527,12 +527,12 @@ func _refresh() -> void:
 		# Zmieniony/obcy przedmiot nie może wyrzucić pozostałego, poprawnego
 		# stosu. Gdy zmienił się jedyny przedmiot, paleta przyjmuje jego typ.
 		for body in ordered:
-			if Catalog.is_resource_material(int(body.material_id)) and _resource_type(int(body.material_id)) == previous_type:
+			if Catalog.is_resource_material(int(body.material_id) as Catalog.BlockType) and _resource_type(int(body.material_id) as Catalog.BlockType) == previous_type:
 				stack.stored_type = previous_type
 				break
 		var signature: Array = []
 		for body in ordered:
-			var material: int = body.material_id
+			var material := int(body.material_id) as Catalog.BlockType
 			if not Catalog.is_resource_material(material) or int(stack.current_count) >= MAX_STACK_SIZE \
 					or (int(stack.stored_type) != -1 and int(stack.stored_type) != _resource_type(material)):
 				body.release_from_stockpile()
@@ -556,7 +556,7 @@ func _refresh() -> void:
 		var reference: WeakRef = _reservations[task_id]
 		var body := reference.get_ref() as Node3D
 		if not is_instance_valid(body) or not body in _stock or not body.sleeping \
-				or int(body.material_id) != int(_reservation_materials.get(task_id, 0)):
+				or int(body.material_id) != int(_reservation_materials.get(task_id, Catalog.BlockType.AIR)):
 			_reservations.erase(task_id)
 			_reservation_materials.erase(task_id)
 	var total := _stock.size()
@@ -589,23 +589,23 @@ func _empty_stack() -> Dictionary:
 	return {"stored_type": -1, "current_count": 0, "items": items}
 
 
-func _resource_type(material_id: int) -> int:
+func _resource_type(material_id: Catalog.BlockType) -> int:
 	match material_id:
-		3, 4: return DebrisBlock.ResourceType.ORE_CHUNK
-		Catalog.WOOD_LOG: return DebrisBlock.ResourceType.WOOD_LOG
-		Catalog.WOOD_PLANK: return DebrisBlock.ResourceType.WOOD_PLANK
-		Catalog.SWORD: return DebrisBlock.ResourceType.SWORD
+		Catalog.BlockType.ORE, Catalog.BlockType.GOLD: return DebrisBlock.ResourceType.ORE_CHUNK
+		Catalog.BlockType.WOOD_LOG: return DebrisBlock.ResourceType.WOOD_LOG
+		Catalog.BlockType.WOOD_PLANK: return DebrisBlock.ResourceType.WOOD_PLANK
+		Catalog.BlockType.SWORD: return DebrisBlock.ResourceType.SWORD
 	return DebrisBlock.ResourceType.STONE_CHUNK
 
 
-func _material_half_extents(material_id: int) -> Vector3:
+func _material_half_extents(material_id: Catalog.BlockType) -> Vector3:
 	return (Catalog.resource_shape(material_id) as BoxShape3D).size * 0.5
 
 
 func _repack(cell: Vector3i, items: Array) -> void:
 	var center := _surface_center(cell)
 	for body: Node3D in items:
-		var half := _material_half_extents(int(body.material_id))
+		var half := _material_half_extents(int(body.material_id) as Catalog.BlockType)
 		center.y += half.y
 		body.global_transform = Transform3D(_world.global_basis, _world.to_global(center))
 		body.store_on_stockpile()
@@ -657,7 +657,7 @@ func _update_stack_collider(cell: Vector3i, items: Array) -> void:
 	var half_width := 0.0
 	var height := 0.0
 	for item: Node3D in items:
-		var half := _material_half_extents(int(item.material_id))
+		var half := _material_half_extents(int(item.material_id) as Catalog.BlockType)
 		half_width = maxf(half_width, maxf(half.x, half.z))
 		height += half.y * 2.0 + STACK_GAP
 	height -= STACK_GAP
@@ -705,10 +705,10 @@ func _is_reserved(body: Node3D) -> bool:
 	return false
 
 
-func _count_available(from_cell := Vector3i(-1, -1, -1), material_id: int = 0) -> int:
+func _count_available(from_cell := Vector3i(-1, -1, -1), material_id: Catalog.BlockType = Catalog.BlockType.AIR) -> int:
 	var count := 0
 	for body in _stock:
-		if body.sleeping and not _is_reserved(body) and (material_id == 0 or body.material_id == material_id) \
+		if body.sleeping and not _is_reserved(body) and (material_id == Catalog.BlockType.AIR or body.material_id == material_id) \
 				and _pickup_cost(body, from_cell) < INF:
 			count += 1
 	return count

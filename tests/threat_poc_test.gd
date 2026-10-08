@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Integracja oblężenia, obrażeń kryształu i przerwań pracy.
 const I = preload("res://scripts/structural_integrity_manager.gd")
 const DT := 0.05
@@ -113,12 +115,12 @@ func _test_breach_and_crystal() -> void:
 	_check(target.y > 0 and enemy._can_hit(target), "enemy attacks a reachable obstruction, not its floor support")
 	for frame in range(35):
 		_tick(world)
-	_check(world.get_voxel_material(target) > 0 and world._removals.is_empty(), "wall remains intact before two seconds of attack")
+	_check(world.get_voxel_material(target) > Catalog.BlockType.AIR and world._removals.is_empty(), "wall remains intact before two seconds of attack")
 	_check(enemy.global_position.is_equal_approx(position_before), "enemy waits outside solid wall while attacking")
 	for frame in range(8):
 		_tick(world)
-	_check(world.get_voxel_material(target) == 0, "completed wall attack queues and commits a real voxel removal")
-	_check(world.get_voxel_material(enemy.current_cell) > 0, "excavation preserves the support beneath the enemy")
+	_check(world.get_voxel_material(target) == Catalog.BlockType.AIR, "completed wall attack queues and commits a real voxel removal")
+	_check(world.get_voxel_material(enemy.current_cell) > Catalog.BlockType.AIR, "excavation preserves the support beneath the enemy")
 	var passed_through_solid := false
 	var saw_flee := false
 	for frame in range(600):
@@ -158,7 +160,7 @@ func _test_interrupted_step() -> void:
 	enemy._physics_process(1.0)
 	_check(enemy.global_position.is_equal_approx(old_position) and not enemy.is_moving,
 		"destroying active step support stops the enemy without teleporting")
-	world.voxels[I.index_of(next_cell)] = 2
+	world.voxels[I.index_of(next_cell)] = Catalog.BlockType.STONE
 	world._rebuild_static()
 	var changed: Array[Vector3i] = [next_cell]
 	world.get_node("VoxelPathfinder").update_cells(world.voxels, changed)
@@ -177,13 +179,13 @@ func _test_worker_cargo_panic() -> void:
 	world.get_home_crystal().reset_crystal(true)
 	worker.move_speed = 8.0
 	world.place_blueprint(Vector3i(7, 1, 7))
-	var stock: Node = world.deposit_resource(2)
+	var stock: Node = world.deposit_resource(Catalog.BlockType.STONE)
 	stock.sleeping = true
 	for frame in range(200):
 		_tick(world)
-		if worker.carried_material > 0:
+		if worker.carried_material > Catalog.BlockType.AIR:
 			break
-	_check(worker.carried_material == 2 and world.get_warehouse().total_count() == 0,
+	_check(worker.carried_material == Catalog.BlockType.STONE and world.get_warehouse().total_count() == 0,
 		"panic fixture carries one genuinely withdrawn BUILD resource")
 	var task_id: int = worker.current_task.id
 	var enemy := _spawn(world, worker.current_cell)
@@ -191,10 +193,10 @@ func _test_worker_cargo_panic() -> void:
 	worker._threat_scan_time = 0.0
 	worker._physics_process(0.01)
 	_check(worker.state == WorkerAI.State.FLEEING and worker.current_task.is_empty(), "near enemy interrupts BUILD and enters FLEEING")
-	_check(worker.carried_material == 0 and _live_resources(world).size() == 1,
+	_check(worker.carried_material == Catalog.BlockType.AIR and _live_resources(world).size() == 1,
 		"panic returns exactly one carried material to a physical body")
 	var drop := _live_resources(world)[0]
-	_check(not drop.stored and not drop.freeze and drop.material_id == 2, "panic drop preserves material and restores physics")
+	_check(not drop.stored and not drop.freeze and drop.material_id == Catalog.BlockType.STONE, "panic drop preserves material and restores physics")
 	_check(not tasks.owns_task(task_id, worker.get_instance_id()) and tasks.tasks[0].state == TaskManager.TaskState.PENDING,
 		"abandoned construction releases its reservation into the queue")
 	for frame in range(120):
@@ -216,7 +218,7 @@ func _test_worker_stock_panic() -> void:
 	world.get_home_crystal().reset_crystal(true)
 	worker.reset_to(Vector3i(12, 0, 9))
 	world.place_blueprint(Vector3i(7, 1, 7))
-	var stock: Node = world.deposit_resource(2)
+	var stock: Node = world.deposit_resource(Catalog.BlockType.STONE)
 	stock.sleeping = true
 	worker._physics_process(0.51)
 	_check(worker.state == WorkerAI.State.FETCHING_RESOURCE and world.get_warehouse().available_count() == 0,
@@ -226,7 +228,7 @@ func _test_worker_stock_panic() -> void:
 	worker._physics_process(0.01)
 	_check(worker.state == WorkerAI.State.FLEEING and world.get_warehouse().available_count() == 1,
 		"panic while fetching releases unconsumed warehouse stock")
-	_check(_live_resources(world).size() == 1 and worker.carried_material == 0,
+	_check(_live_resources(world).size() == 1 and worker.carried_material == Catalog.BlockType.AIR,
 		"panic before pickup does not create a second resource")
 	enemy.free()
 	worker._physics_process(0.01)

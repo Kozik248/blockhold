@@ -7,11 +7,12 @@ const Definition = preload("res://scripts/block_definition.gd")
 const I = preload("res://scripts/structural_integrity_manager.gd")
 const Tasks = preload("res://scripts/task_manager.gd")
 const Mesher = preload("res://scripts/voxel_chunk_mesher.gd")
-const CUSTOM_STATION := 15
-const CUSTOM_BRICK := 16
-const ALTERNATIVE_STATION := 17
-const CUSTOM_SHAPED_BRICK := 18
-const CUSTOM_WIDE_STATION := 19
+const CUSTOM_STATION: Catalog.BlockType = Catalog.BlockType.CUSTOM
+const CUSTOM_BRICK: Catalog.BlockType = 16 as Catalog.BlockType
+const ALTERNATIVE_STATION: Catalog.BlockType = 17 as Catalog.BlockType
+const CUSTOM_SHAPED_BRICK: Catalog.BlockType = 18 as Catalog.BlockType
+const CUSTOM_WIDE_STATION: Catalog.BlockType = 19 as Catalog.BlockType
+const UNKNOWN_BLOCK: Catalog.BlockType = 254 as Catalog.BlockType
 const STATION := Vector3i(5, 1, 5)
 const PROJECT := Vector3i(10, 1, 5)
 var _checks := 0
@@ -66,7 +67,7 @@ func _run() -> void:
 	quit(0 if _failures == 0 else 1)
 
 
-func _make_prefab(id: int, size: Vector3i, functional: bool, greedy: bool = true) -> PackedScene:
+func _make_prefab(id: Catalog.BlockType, size: Vector3i, functional: bool, greedy: bool = true) -> PackedScene:
 	var definition := Definition.new()
 	definition.name = "EditorDefinedStation" if functional else "EditorDefinedBrick"
 	definition.block_id = id
@@ -154,7 +155,7 @@ func _fixture() -> Node:
 	scene.get_node("CameraBase").controls_enabled = false
 	for z in range(1, 15):
 		for x in range(1, 15):
-			world.voxels[I.index_of(Vector3i(x, 0, z))] = Catalog.SMALL
+			world.voxels[I.index_of(Vector3i(x, 0, z))] = Catalog.BlockType.STONE
 	world.base_cell = Vector3i(8, 0, 8)
 	world.get_home_crystal().cell = world.base_cell
 	world.get_home_crystal().reset_crystal(true)
@@ -200,8 +201,8 @@ func _test_build_and_persistence() -> void:
 	var hit := _ray(world, STATION)
 	_check(not hit.is_empty() and is_equal_approx(world.to_local(hit.position).y, 1.0),
 		"planned prefab has no physical collision before commit")
-	_check(not world.commit_build(STATION, [2]), "scene cost of two stones is enforced atomically")
-	_check(world.commit_build(STATION, [2, 2]), "custom station commits with exact declared cost")
+	_check(not world.commit_build(STATION, [Catalog.BlockType.STONE]), "scene cost of two stones is enforced atomically")
+	_check(world.commit_build(STATION, [Catalog.BlockType.STONE, Catalog.BlockType.STONE]), "custom station commits with exact declared cost")
 	await physics_frame
 	hit = _ray(world, STATION)
 	_check(not hit.is_empty() and is_equal_approx(world.to_local(hit.position).y, 2.0),
@@ -254,7 +255,7 @@ func _test_build_and_persistence() -> void:
 	_check(preload("res://scripts/save_state_validator.gd").validate(legacy) == OK,
 		"legacy save records without footprint metadata remain accepted")
 	var invalid: Dictionary = saved.duplicate(true)
-	invalid.voxels[I.index_of(Vector3i(13, 1, 13))] = 254
+	invalid.voxels[I.index_of(Vector3i(13, 1, 13))] = UNKNOWN_BLOCK
 	_check(preload("res://scripts/save_state_validator.gd").validate(invalid) != OK,
 		"unknown prefab ID fails validation before mutating the live world")
 	var old_entity_id := entity.get_instance_id() if entity != null else 0
@@ -296,12 +297,12 @@ func _ray(world: Node3D, cell: Vector3i) -> Dictionary:
 func _test_custom_dependencies() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	var paid: Array[int] = [2, 2]
-	world._register_block(STATION, CUSTOM_STATION, 0, 2, paid)
+	var paid: Array[int] = [Catalog.BlockType.STONE, Catalog.BlockType.STONE]
+	world._register_block(STATION, CUSTOM_STATION, 0, Catalog.BlockType.STONE, paid)
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
-	_check(world.place_blueprint(PROJECT, Catalog.STAIRS), "plank blueprint can wait on a custom recipe")
-	var log: Node = world.spawn_debris(Catalog.WOOD_LOG, world.to_global(Vector3(3.5, 1.25, 5.5)))
+	_check(world.place_blueprint(PROJECT, Catalog.BlockType.STAIRS), "plank blueprint can wait on a custom recipe")
+	var log: Node = world.spawn_debris(Catalog.BlockType.WOOD_LOG, world.to_global(Vector3(3.5, 1.25, 5.5)))
 	log.freeze = true
 	log.sleeping = true
 	var manager: Node = world.get_node("TaskManager")
@@ -330,7 +331,7 @@ func _test_structural_overhang() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var anchor := Vector3i(14, 1, 6) # x=14 supported; x=15 beyond the floor.
 	_check(world.place_blueprint(anchor, CUSTOM_BRICK), "scene-defined two-cell block preserves ANY support")
-	_check(world.commit_build(anchor, 2), "scene-defined overhang commits without a node per brick")
+	_check(world.commit_build(anchor, Catalog.BlockType.STONE), "scene-defined overhang commits without a node per brick")
 	_check(world.get_voxel_material(anchor) == CUSTOM_BRICK
 		and world.get_voxel_material(anchor + Vector3i.RIGHT) == CUSTOM_BRICK,
 		"structural prefab occupies its complete collision-derived footprint")
@@ -344,13 +345,13 @@ func _test_structural_overhang() -> void:
 func _test_alternative_recipes() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	var paid: Array[int] = [2, 2]
-	world._register_block(STATION, CUSTOM_STATION, 0, 2, paid)
-	world._register_block(Vector3i(9, 1, 5), ALTERNATIVE_STATION, 0, 2, paid)
+	var paid: Array[int] = [Catalog.BlockType.STONE, Catalog.BlockType.STONE]
+	world._register_block(STATION, CUSTOM_STATION, 0, Catalog.BlockType.STONE, paid)
+	world._register_block(Vector3i(9, 1, 5), ALTERNATIVE_STATION, 0, Catalog.BlockType.STONE, paid)
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
-	_check(world.place_blueprint(PROJECT, Catalog.STAIRS), "alternate production scenario accepts a plank blueprint")
-	var log: Node = world.spawn_debris(Catalog.WOOD_LOG, world.to_global(Vector3(3.5, 1.25, 5.5)))
+	_check(world.place_blueprint(PROJECT, Catalog.BlockType.STAIRS), "alternate production scenario accepts a plank blueprint")
+	var log: Node = world.spawn_debris(Catalog.BlockType.WOOD_LOG, world.to_global(Vector3(3.5, 1.25, 5.5)))
 	log.freeze = true
 	log.sleeping = true
 	var manager: Node = world.get_node("TaskManager")
@@ -367,11 +368,11 @@ func _test_alternative_recipes() -> void:
 func _test_custom_production() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	var paid: Array[int] = [2, 2]
-	world._register_block(STATION, CUSTOM_STATION, 0, 2, paid)
+	var paid: Array[int] = [Catalog.BlockType.STONE, Catalog.BlockType.STONE]
+	world._register_block(STATION, CUSTOM_STATION, 0, Catalog.BlockType.STONE, paid)
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
-	var log: Node = world.spawn_debris(Catalog.WOOD_LOG, world.to_global(Vector3(3.5, 1.25, 5.5)))
+	var log: Node = world.spawn_debris(Catalog.BlockType.WOOD_LOG, world.to_global(Vector3(3.5, 1.25, 5.5)))
 	log.freeze = true
 	log.sleeping = true
 	var manager: Node = world.get_node("TaskManager")
@@ -400,8 +401,8 @@ func _test_custom_production() -> void:
 	var logs := 0
 	for body: Node in world.get_node("Debris").get_children():
 		if not body.picked_up and not body.is_queued_for_deletion():
-			planks += 1 if body.material_id == Catalog.WOOD_PLANK else 0
-			logs += 1 if body.material_id == Catalog.WOOD_LOG else 0
+			planks += 1 if body.material_id == Catalog.BlockType.WOOD_PLANK else 0
+			logs += 1 if body.material_id == Catalog.BlockType.WOOD_LOG else 0
 	_check(planks == 3 and logs == 0, "custom recipe consumes one log and produces exactly three pooled planks")
 	scene.free()
 
@@ -410,11 +411,11 @@ func _test_structural_chunk_seam() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var anchor := Vector3i(15, 1, 6)
-	world.voxels[I.index_of(anchor + Vector3i.DOWN)] = Catalog.SMALL
+	world.voxels[I.index_of(anchor + Vector3i.DOWN)] = Catalog.BlockType.STONE
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	_check(world.place_blueprint(anchor, CUSTOM_SHAPED_BRICK), "baked two-cell structural prefab can straddle chunk boundary")
-	_check(world.commit_build(anchor, 2), "baked structural prefab spanning chunks commits normally")
+	_check(world.commit_build(anchor, Catalog.BlockType.STONE), "baked structural prefab spanning chunks commits normally")
 	var snapshot: PackedByteArray = world.voxels.duplicate()
 	var rotations: Dictionary = world._snapshot_rotations(false)
 	var definitions: Dictionary = world._snapshot_special_arrays()
@@ -433,8 +434,8 @@ func _test_structural_chunk_seam() -> void:
 		"baked two-cell visual emits exactly one complete cuboid at its anchor")
 	_check(authored_second.is_empty(), "neighbor chunk does not duplicate a baked prefab's second occupied cell")
 	var baseline := snapshot.duplicate()
-	baseline[I.index_of(anchor)] = 0
-	baseline[I.index_of(anchor + Vector3i.RIGHT)] = 0
+	baseline[I.index_of(anchor)] = Catalog.BlockType.AIR
+	baseline[I.index_of(anchor + Vector3i.RIGHT)] = Catalog.BlockType.AIR
 	var base_first := Mesher.build(baseline, rotations, definitions, Vector3i.ZERO, Vector3i(16, 16, 16))
 	var base_second := Mesher.build(baseline, rotations, definitions, Vector3i(16, 0, 0), Vector3i(32, 16, 16))
 	_check(first.faces.size() == base_first.faces.size() + 36
@@ -459,12 +460,12 @@ func _test_pending_fragment_bounds() -> void:
 	world.pending_voxels[I.index_of(anchor)] = CUSTOM_SHAPED_BRICK
 	world.pending_voxels[I.index_of(anchor + Vector3i.RIGHT)] = CUSTOM_SHAPED_BRICK
 	world._pending_rotations = {anchor: 0, anchor + Vector3i.RIGHT: 0}
-	world._pending_salvage = {anchor: [2], anchor + Vector3i.RIGHT: []}
+	world._pending_salvage = {anchor: [Catalog.BlockType.STONE], anchor + Vector3i.RIGHT: []}
 	var mesh: ArrayMesh = world._build_mesh(world.pending_voxels)
 	_check(mesh.get_aabb().position.is_equal_approx(Vector3(anchor))
 		and mesh.get_aabb().size.is_equal_approx(Vector3(2, 1, 1)),
 		"detached baked prefab preview stays inside its two occupied voxel fragments")
-	world.pending_voxels[I.index_of(anchor)] = 0
+	world.pending_voxels[I.index_of(anchor)] = Catalog.BlockType.AIR
 	mesh = world._build_mesh(world.pending_voxels)
 	_check(mesh.get_aabb().position.is_equal_approx(Vector3(anchor + Vector3i.RIGHT))
 		and mesh.get_aabb().size.is_equal_approx(Vector3.ONE),
@@ -477,7 +478,7 @@ func _test_structural_surface_batching() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var anchors: Array[Vector3i] = [Vector3i(4, 1, 6), Vector3i(8, 1, 6)]
 	for anchor: Vector3i in anchors:
-		_check(world.place_blueprint(anchor, CUSTOM_SHAPED_BRICK) and world.commit_build(anchor, 2),
+		_check(world.place_blueprint(anchor, CUSTOM_SHAPED_BRICK) and world.commit_build(anchor, Catalog.BlockType.STONE),
 			"same-material structural batching fixture commits a whole prefab")
 	var rotations: Dictionary = world._snapshot_rotations(false)
 	var definitions: Dictionary = world._snapshot_special_arrays()
@@ -492,8 +493,8 @@ func _test_structural_surface_batching() -> void:
 		"batched source surface retains both complete non-greedy block geometries")
 	var baseline: PackedByteArray = world.voxels.duplicate()
 	for anchor: Vector3i in anchors:
-		baseline[I.index_of(anchor)] = 0
-		baseline[I.index_of(anchor + Vector3i.RIGHT)] = 0
+		baseline[I.index_of(anchor)] = Catalog.BlockType.AIR
+		baseline[I.index_of(anchor + Vector3i.RIGHT)] = Catalog.BlockType.AIR
 	var reference := Mesher.build(baseline, rotations, definitions, Vector3i.ZERO, Vector3i(16, 16, 16))
 	_check(result.faces.size() == reference.faces.size() + 72
 		and is_equal_approx(_area(result.faces) - _area(reference.faces), 20.0),
@@ -504,8 +505,8 @@ func _test_structural_surface_batching() -> void:
 func _test_wide_station_access() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	var paid: Array[int] = [2, 2]
-	world._register_block(STATION, CUSTOM_WIDE_STATION, 0, 2, paid)
+	var paid: Array[int] = [Catalog.BlockType.STONE, Catalog.BlockType.STONE]
+	world._register_block(STATION, CUSTOM_WIDE_STATION, 0, Catalog.BlockType.STONE, paid)
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	var stand := STATION + Vector3i(3, -1, 0)
@@ -531,15 +532,15 @@ func _test_wide_station_access() -> void:
 func _test_natural_rock_independence() -> void:
 	# ID2 predates prefabs and denotes both natural rock and the editable Small
 	# Block. Replacing its definition must change only owned placed instances.
-	var replacement := _make_prefab(Catalog.SMALL, Vector3i(2, 1, 1), false)
+	var replacement := _make_prefab(Catalog.BlockType.STONE, Vector3i(2, 1, 1), false)
 	var definition: Node = replacement.instantiate()
 	definition.build_cost = {0: 2}
 	replacement = PackedScene.new()
 	_check(replacement.pack(definition) == OK, "modified ID2 scene packs with a larger footprint and two-stone cost")
 	definition.free()
 	var scenes: Array[PackedScene] = []
-	for id: int in Catalog.buildable_ids():
-		scenes.append(replacement if id == Catalog.SMALL else Catalog.get_scene(id))
+	for id: Catalog.BlockType in Catalog.buildable_ids():
+		scenes.append(replacement if id == Catalog.BlockType.STONE else Catalog.get_scene(id))
 	_check(Catalog.rebuild_registry(scenes), "catalogue atomically accepts an edited historical Small Block")
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
@@ -553,27 +554,27 @@ func _test_natural_rock_independence() -> void:
 	var changed: Array[Vector3i] = []
 	var mined: Array[Dictionary] = []
 	world._remove_block(natural, changed, mined)
-	_check(changed == [natural] and world.get_voxel_material(natural) == 0
-		and world.get_voxel_material(neighbor) == Catalog.SMALL,
+	_check(changed == [natural] and world.get_voxel_material(natural) == Catalog.BlockType.AIR
+		and world.get_voxel_material(neighbor) == Catalog.BlockType.STONE,
 		"mining natural rock removes only the requested voxel and preserves its neighbor")
-	_check(mined.size() == 1 and mined[0].material == Catalog.SMALL,
+	_check(mined.size() == 1 and mined[0].material == Catalog.BlockType.STONE,
 		"natural rock salvages one stone instead of the edited two-stone construction recipe")
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	var second_natural := Vector3i(8, 0, 6)
 	world.request_remove_voxel(second_natural)
 	world._physics_process(0.0)
-	_check(world.get_voxel_material(second_natural) == 0
-		and world.get_voxel_material(second_natural + Vector3i.RIGHT) == Catalog.SMALL,
+	_check(world.get_voxel_material(second_natural) == Catalog.BlockType.AIR
+		and world.get_voxel_material(second_natural + Vector3i.RIGHT) == Catalog.BlockType.STONE,
 		"public mining request also preserves adjacent natural ID2 voxels")
 	var stones := 0
 	for body: Node in world.get_node("Debris").get_children():
-		if not body.picked_up and body.material_id == Catalog.SMALL:
+		if not body.picked_up and body.material_id == Catalog.BlockType.STONE:
 			stones += 1
 	_check(stones == 1, "public mining spawns exactly one pooled stone for natural rock")
 	var anchor := Vector3i(10, 1, 10)
-	_check(world.place_blueprint(anchor, Catalog.SMALL), "edited ID2 build definition remains placeable")
-	_check(world.commit_build(anchor, [2, 2]), "owned ID2 construction enforces its edited two-stone cost")
+	_check(world.place_blueprint(anchor, Catalog.BlockType.STONE), "edited ID2 build definition remains placeable")
+	_check(world.commit_build(anchor, [Catalog.BlockType.STONE, Catalog.BlockType.STONE]), "owned ID2 construction enforces its edited two-stone cost")
 	boxes = world.get_cell_collision_boxes(anchor)
 	_check(boxes.size() == 1 and boxes[0] == AABB(Vector3(anchor), Vector3(2, 1, 1)),
 		"owned built ID2 instance uses the new larger collision geometry")

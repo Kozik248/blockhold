@@ -211,8 +211,12 @@ collision_mask = 4
 [node name="HUD" type="CanvasLayer" parent="." unique_id=866874764]
 
 [node name="Panel" type="PanelContainer" parent="HUD" unique_id=1549144331]
-offset_left = 24.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -385.0
 offset_top = 24.0
+offset_right = -16.0
+grow_horizontal = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_panel")
 

@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Structural BFS extraction, snapshot isolation and background lifecycle.
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
@@ -40,7 +42,7 @@ func _run() -> void:
 	var right := Vector3i(20, 6, 20)
 	var detached := Vector3i(42, 6, 42)
 	for cell in [left, left + Vector3i.UP, right, right + Vector3i.RIGHT, detached]:
-		data[Integrity.index_of(cell)] = 2
+		data[Integrity.index_of(cell)] = Catalog.BlockType.STONE
 	var supports: Array[Vector3i] = [left, right]
 	manager.set_anchors(supports, false)
 	var immutable := data.duplicate()
@@ -48,7 +50,7 @@ func _run() -> void:
 	_check_cells(pure, [detached], "both explicit sources support their components")
 	_check(manager.find_detached(data) == pure, "instance method delegates with identical ordered result")
 	_check(data == immutable and supports == [left, right], "pure BFS leaves voxel and anchor snapshots untouched")
-	data[Integrity.index_of(left)] = 0
+	data[Integrity.index_of(left)] = Catalog.BlockType.AIR
 	_check_cells(Integrity.compute_detached(data, supports, false), [left + Vector3i.UP, detached], "destroyed anchor cannot support its remaining tower")
 	# Six directions include horizontal overhangs and downward hooks.
 	data = _empty()
@@ -56,11 +58,11 @@ func _run() -> void:
 		Vector3i(4, 2, 7), Vector3i(5, 2, 7), Vector3i(6, 2, 7),
 		Vector3i(7, 2, 7), Vector3i(7, 1, 7), Vector3i(7, 0, 7)]
 	for cell: Vector3i in bridge:
-		data[Integrity.index_of(cell)] = 9
+		data[Integrity.index_of(cell)] = Catalog.BlockType.LARGE_BLOCK
 	_check(Integrity.compute_detached(data, [], true).is_empty(), "intact bridge spans grounded supports")
-	data[Integrity.index_of(bridge[0])] = 0
+	data[Integrity.index_of(bridge[0])] = Catalog.BlockType.AIR
 	_check(Integrity.compute_detached(data, [], true).is_empty(), "one remaining bridge support is enough")
-	data[Integrity.index_of(bridge.back())] = 0
+	data[Integrity.index_of(bridge.back())] = Catalog.BlockType.AIR
 	bridge.pop_back()
 	bridge.pop_front()
 	_check_cells(Integrity.compute_detached(data, [], true), bridge, "both bridge cuts detach all remaining cells")
@@ -77,24 +79,24 @@ func _run() -> void:
 	_check(job.take_result().is_empty() and result.size() == bridge.size(), "taking result twice cannot duplicate or clear first result")
 	# Snapshot isolation: edits after construction must not affect the task.
 	data = _empty()
-	data[Integrity.index_of(left)] = 2
-	data[Integrity.index_of(left + Vector3i.UP)] = 2
-	data[Integrity.index_of(right)] = 2
+	data[Integrity.index_of(left)] = Catalog.BlockType.STONE
+	data[Integrity.index_of(left + Vector3i.UP)] = Catalog.BlockType.STONE
+	data[Integrity.index_of(right)] = Catalog.BlockType.STONE
 	supports = [left]
 	job = Job.new(data, supports, false)
-	data[Integrity.index_of(right)] = 0
+	data[Integrity.index_of(right)] = Catalog.BlockType.AIR
 	supports.clear()
 	supports.append(right)
 	task_id = WorkerThreadPool.add_task(job.run, false, "structural snapshot test")
 	error = WorkerThreadPool.wait_for_task_completion(task_id)
 	_check(error == OK, "snapshot task was explicitly joined")
 	_check_cells(job.take_result(), [right], "job owns both voxels and original anchor list")
-	_check(data[Integrity.index_of(right)] == 0 and supports == [right], "worker does not undo subsequent main-thread mutations")
+	_check(data[Integrity.index_of(right)] == Catalog.BlockType.AIR and supports == [right], "worker does not undo subsequent main-thread mutations")
 	# Opposite edges must not wrap across linear index strides.
 	data = _empty()
-	data[Integrity.index_of(Vector3i(63, 0, 0))] = 2
-	data[Integrity.index_of(Vector3i(0, 1, 1))] = 2
-	data[Integrity.index_of(Integrity.DIMENSIONS - Vector3i.ONE)] = 2
+	data[Integrity.index_of(Vector3i(63, 0, 0))] = Catalog.BlockType.STONE
+	data[Integrity.index_of(Vector3i(0, 1, 1))] = Catalog.BlockType.STONE
+	data[Integrity.index_of(Integrity.DIMENSIONS - Vector3i.ONE)] = Catalog.BlockType.STONE
 	_check_cells(Integrity.compute_detached(data, [], true),
 		[Vector3i(0, 1, 1), Integrity.DIMENSIONS - Vector3i.ONE], "asymmetric bounds never wrap at world edges")
 	manager.free()

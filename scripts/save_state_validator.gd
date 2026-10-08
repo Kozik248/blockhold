@@ -16,11 +16,11 @@ static func validate(data: Dictionary) -> Error:
 		if not data.get(key) is PackedByteArray or data[key].size() != Integrity.VOLUME:
 			return ERR_FILE_CORRUPT
 		for id: int in data[key]:
-			if id != 0 and not _voxel_id(id):
+			if id != Catalog.BlockType.AIR and not _voxel_id(id):
 				return ERR_FILE_CORRUPT
 	for i in range(Integrity.VOLUME):
-		if data.voxels[i] != 0 and (data.pending_voxels[i] != 0 or data.blueprints_voxels[i] != 0) \
-				or data.pending_voxels[i] != 0 and data.blueprints_voxels[i] != 0:
+		if data.voxels[i] != Catalog.BlockType.AIR and (data.pending_voxels[i] != Catalog.BlockType.AIR or data.blueprints_voxels[i] != Catalog.BlockType.AIR) \
+				or data.pending_voxels[i] != Catalog.BlockType.AIR and data.blueprints_voxels[i] != Catalog.BlockType.AIR:
 			return ERR_FILE_CORRUPT
 	if not _placements(data.get("block_states"), data.voxels, false) \
 			or not _placements(data.get("blueprint_states"), data.blueprints_voxels, true):
@@ -32,7 +32,7 @@ static func validate(data: Dictionary) -> Error:
 		if not data.get(key) is Dictionary or data[key].size() > Integrity.VOLUME:
 			return ERR_FILE_CORRUPT
 		for cell: Variant in data[key]:
-			if not _cell(cell) or data.pending_voxels[Integrity.index_of(cell)] == 0:
+			if not _cell(cell) or data.pending_voxels[Integrity.index_of(cell)] == Catalog.BlockType.AIR:
 				return ERR_FILE_CORRUPT
 			if key == "pending_rotations" and not _rotation(data[key][cell]):
 				return ERR_FILE_CORRUPT
@@ -45,7 +45,7 @@ static func validate(data: Dictionary) -> Error:
 			return ERR_FILE_CORRUPT
 	for unit: Variant in data.workers:
 		if not _unit(unit) or not _integer(unit.get("role"), 0, 1) \
-				or not _integer(unit.get("carried_material"), 0, Catalog.SWORD) or not unit.get("autonomy_enabled") is bool:
+				or not _integer(unit.get("carried_material"), Catalog.BlockType.AIR, Catalog.BlockType.SWORD) or not unit.get("autonomy_enabled") is bool:
 			return ERR_FILE_CORRUPT
 	for unit: Variant in data.enemies:
 		if not _unit(unit):
@@ -53,12 +53,12 @@ static func validate(data: Dictionary) -> Error:
 	var tree_cells: Dictionary = {}
 	for tree: Variant in data.trees:
 		if not tree is Dictionary or not _entity_transform(tree) or not _cell(tree.get("cell")) \
-				or tree_cells.has(tree.cell) or data.voxels[Integrity.index_of(tree.cell)] == 0:
+				or tree_cells.has(tree.cell) or data.voxels[Integrity.index_of(tree.cell)] == Catalog.BlockType.AIR:
 			return ERR_FILE_CORRUPT
 		tree_cells[tree.cell] = true
 	for body: Variant in data.debris:
 		if not body is Dictionary or not _entity_transform(body) \
-				or not _integer(body.get("material_id"), 1, Catalog.SWORD) \
+				or not _integer(body.get("material_id"), Catalog.BlockType.DIRT, Catalog.BlockType.SWORD) \
 				or not _integer(body.get("resource_type"), 0, 4) \
 				or not body.get("stored") is bool or not body.get("sleeping") is bool \
 				or not body.get("full_size") is bool \
@@ -72,7 +72,7 @@ static func validate(data: Dictionary) -> Error:
 				or not rack.get("active") is bool or not _integer(rack.get("charges"), 0, 1) \
 				or rack_cells.has(rack.cell):
 			return ERR_FILE_CORRUPT
-		if rack.built_block and data.voxels[Integrity.index_of(rack.cell)] != Catalog.WEAPON_RACK:
+		if rack.built_block and data.voxels[Integrity.index_of(rack.cell)] != Catalog.BlockType.WEAPON_RACK:
 			return ERR_FILE_CORRUPT
 		rack_cells[rack.cell] = true
 	var crystal: Variant = data.get("crystal")
@@ -105,17 +105,17 @@ static func _placements(records: Variant, buffer: PackedByteArray, blueprints: b
 	var seen: Dictionary = {}
 	for record: Variant in records:
 		if not record is Dictionary or not _cell(record.get("anchor")) \
-				or not record.get("id") is int or not Catalog.is_buildable(record.id) or not _rotation(record.get("rotation")):
+				or not record.get("id") is int or not Catalog.is_buildable(int(record.id) as Catalog.BlockType) or not _rotation(record.get("rotation")):
 			return false
 		# New saves pin the authored footprint to its ID. Legacy records without
 		# this optional field keep loading, provided their voxel coverage is valid.
 		if record.has("footprint_dimensions") and (not record.footprint_dimensions is Vector3i \
-				or record.footprint_dimensions != Catalog.dimensions(record.id)):
+				or record.footprint_dimensions != Catalog.dimensions(int(record.id) as Catalog.BlockType)):
 			return false
-		if not blueprints and (not _integer(record.get("material"), 1, Catalog.SWORD) \
+		if not blueprints and (not _integer(record.get("material"), Catalog.BlockType.DIRT, Catalog.BlockType.SWORD) \
 				or not _materials(record.get("materials"))):
 			return false
-		for offset: Vector3i in Catalog.footprint(record.id, record.rotation):
+		for offset: Vector3i in Catalog.footprint(int(record.id) as Catalog.BlockType, record.rotation):
 			var cell: Vector3i = record.anchor + offset
 			if not Integrity.contains(cell) or seen.has(cell) or buffer[Integrity.index_of(cell)] != record.id:
 				return false
@@ -123,7 +123,7 @@ static func _placements(records: Variant, buffer: PackedByteArray, blueprints: b
 	# Natural terrain IDs have no placement metadata; every ghost and functional
 	# ID must, otherwise a large block or workstation would lose ownership.
 	for i in range(buffer.size()):
-		if buffer[i] != 0 and (blueprints or buffer[i] > Catalog.SWORD) and not seen.has(Integrity.cell_of(i)):
+		if buffer[i] != Catalog.BlockType.AIR and (blueprints or buffer[i] > Catalog.BlockType.SWORD) and not seen.has(Integrity.cell_of(i)):
 			return false
 	return true
 
@@ -133,7 +133,7 @@ static func _warehouse_records(records: Array, debris: Array, voxels: PackedByte
 	var used: Dictionary = {}
 	for stack: Variant in records:
 		if not stack is Dictionary or not _cell(stack.get("cell")) or cells.has(stack.cell) \
-				or voxels[Integrity.index_of(stack.cell)] != Catalog.STOCKPILE \
+				or voxels[Integrity.index_of(stack.cell)] != Catalog.BlockType.STOCKPILE \
 				or not _integer(stack.get("stored_type"), -1, 4) or not _integer(stack.get("current_count"), 0, 4) \
 				or not stack.get("item_indices") is Array or stack.item_indices.size() != stack.current_count:
 			return false
@@ -142,7 +142,7 @@ static func _warehouse_records(records: Array, debris: Array, voxels: PackedByte
 		cells[stack.cell] = true
 		for index: Variant in stack.item_indices:
 			if not _integer(index, 0, debris.size() - 1) or used.has(index) or not debris[index].stored \
-					or _resource_type(debris[index].material_id) != stack.stored_type:
+					or _resource_type(int(debris[index].material_id) as Catalog.BlockType) != stack.stored_type:
 				return false
 			used[index] = true
 	for i in range(debris.size()):
@@ -155,9 +155,9 @@ static func _workstations(records: Array, voxels: PackedByteArray) -> bool:
 	var seen: Dictionary = {}
 	for record: Variant in records:
 		if not record is Dictionary or not _cell(record.get("cell")) \
-				or not record.get("id") is int or not Catalog.is_functional(record.id) \
-				or Catalog.craft_inputs(record.id).is_empty() or Catalog.craft_output_material(record.id) == 0 \
-				or Catalog.craft_output_count(record.id) <= 0 or seen.has(record.cell) \
+				or not record.get("id") is int or not Catalog.is_functional(int(record.id) as Catalog.BlockType) \
+				or Catalog.craft_inputs(int(record.id) as Catalog.BlockType).is_empty() or Catalog.craft_output_material(int(record.id) as Catalog.BlockType) == Catalog.BlockType.AIR \
+				or Catalog.craft_output_count(int(record.id) as Catalog.BlockType) <= 0 or seen.has(record.cell) \
 				or voxels[Integrity.index_of(record.cell)] != record.id:
 			return false
 		seen[record.cell] = true
@@ -226,19 +226,20 @@ static func _materials(values: Variant, allow_empty: bool = false) -> bool:
 	if not values is Array or values.size() > 16 or (not allow_empty and values.is_empty()):
 		return false
 	for value: Variant in values:
-		if not _integer(value, 1, Catalog.SWORD):
+		if not _integer(value, Catalog.BlockType.DIRT, Catalog.BlockType.SWORD):
 			return false
 	return true
 
 
+# Wire IDs remain integers until validated; PackedByteArray and old saves retain the same byte values.
 static func _voxel_id(id: int) -> bool:
-	return id >= 1 and id <= Catalog.SWORD or Catalog.is_buildable(id)
+	return id >= Catalog.BlockType.DIRT and id <= Catalog.BlockType.SWORD or Catalog.is_buildable(id as Catalog.BlockType)
 
 
-static func _resource_type(material: int) -> int:
+static func _resource_type(material: Catalog.BlockType) -> DebrisBlock.ResourceType:
 	match material:
-		3, 4: return 1
-		Catalog.WOOD_LOG: return 2
-		Catalog.WOOD_PLANK: return 3
-		Catalog.SWORD: return 4
-	return 0
+		Catalog.BlockType.ORE, Catalog.BlockType.GOLD: return DebrisBlock.ResourceType.ORE_CHUNK
+		Catalog.BlockType.WOOD_LOG: return DebrisBlock.ResourceType.WOOD_LOG
+		Catalog.BlockType.WOOD_PLANK: return DebrisBlock.ResourceType.WOOD_PLANK
+		Catalog.BlockType.SWORD: return DebrisBlock.ResourceType.SWORD
+	return DebrisBlock.ResourceType.STONE_CHUNK

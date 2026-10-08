@@ -12,11 +12,11 @@ const STATION := Vector3i(6, 1, 5)
 const STOCKPILE := Vector3i(2, 0, 2)
 const START := Vector3i(3, 0, 5)
 const DT := 1.0 / 60.0
-const STONE := 2
-const ORE := 3
-const LOG := 5
-const PLANK := 6
-const CHOPPING_BLOCK := 13
+const STONE: Catalog.BlockType = Catalog.BlockType.STONE
+const ORE: Catalog.BlockType = Catalog.BlockType.ORE
+const LOG: Catalog.BlockType = Catalog.BlockType.WOOD_LOG
+const PLANK: Catalog.BlockType = Catalog.BlockType.WOOD_PLANK
+const CHOPPING_BLOCK: Catalog.BlockType = Catalog.BlockType.CHOPPING_BLOCK
 
 var _checks := 0
 var _failures := 0
@@ -74,7 +74,7 @@ func _fixture(with_warehouse: bool = false) -> Node:
 		for x in range(1, 14):
 			world.voxels[I.index_of(Vector3i(x, 0, z))] = STONE
 	if with_warehouse:
-		world._register_block(STOCKPILE, 10, 0, PLANK)
+		world._register_block(STOCKPILE, Catalog.BlockType.STOCKPILE, 0, PLANK)
 	_sync(world)
 	var worker: Node = world.get_node("WorkerAI")
 	worker.autonomy_enabled = true
@@ -93,16 +93,16 @@ func _station(world: Node, cell := STATION) -> void:
 	_sync(world)
 
 
-func _resources(world: Node, material: int = 0) -> Array[Node]:
+func _resources(world: Node, material: Catalog.BlockType = Catalog.BlockType.AIR) -> Array[Node]:
 	var found: Array[Node] = []
 	for body: Node in world.get_node("Debris").get_children():
 		if not body.is_queued_for_deletion() and not body.picked_up \
-				and (material == 0 or body.material_id == material):
+				and (material == Catalog.BlockType.AIR or body.material_id == material):
 			found.append(body)
 	return found
 
 
-func _loose(world: Node, material: int, offset := Vector3(4.5, 1.22, 5.5)) -> Node:
+func _loose(world: Node, material: Catalog.BlockType, offset := Vector3(4.5, 1.22, 5.5)) -> Node:
 	var body: Node = world.spawn_debris(material, world.to_global(offset))
 	body.freeze = true
 	body.sleeping = true
@@ -110,7 +110,7 @@ func _loose(world: Node, material: int, offset := Vector3(4.5, 1.22, 5.5)) -> No
 	return body
 
 
-func _stored(world: Node, material: int) -> Node:
+func _stored(world: Node, material: Catalog.BlockType) -> Node:
 	var body: Node = StockpileFixture.deposit(world, material)
 	if body != null:
 		body.freeze = true
@@ -142,8 +142,8 @@ func _run_to_work(world: Node, type: int = Tasks.TaskType.CRAFT_PLANKS) -> bool:
 
 
 func _test_typed_build_costs() -> void:
-	var costs := {2: STONE, 9: STONE, 10: PLANK, 11: PLANK, 12: PLANK, 13: STONE}
-	for block_id: int in costs:
+	var costs := {Catalog.BlockType.STONE: STONE, Catalog.BlockType.LARGE_BLOCK: STONE, Catalog.BlockType.STOCKPILE: PLANK, Catalog.BlockType.STAIRS: PLANK, Catalog.BlockType.WEAPON_RACK: PLANK, Catalog.BlockType.CHOPPING_BLOCK: STONE}
+	for block_id: Catalog.BlockType in costs:
 		var scene := _fixture(true)
 		var world: Node = scene.get_node("VoxelWorldManager")
 		var manager: Node = world.get_node("TaskManager")
@@ -156,7 +156,7 @@ func _test_typed_build_costs() -> void:
 		_check(manager.get_next_task(START, 101).is_empty(),
 			"build %d: stock of the wrong material cannot reserve BUILD" % block_id)
 		_check(not world.commit_build(target, wrong) and world.has_blueprint(target)
-			and world.get_voxel_material(target) == 0 and not wrong_body.picked_up,
+			and world.get_voxel_material(target) == Catalog.BlockType.AIR and not wrong_body.picked_up,
 			"build %d: wrong commit material leaves project, stock and terrain intact" % block_id)
 		var right_body := _stored(world, required)
 		var task: Dictionary = manager.get_next_task(START, 101)
@@ -165,7 +165,7 @@ func _test_typed_build_costs() -> void:
 		if not task.is_empty():
 			_check(manager.get_build_resource(task.id) == right_body,
 				"build %d: reservation points at the exact matching body" % block_id)
-			_check(manager.take_build_resource(task.id, 202) == 0 and not right_body.picked_up,
+			_check(manager.take_build_resource(task.id, 202) == Catalog.BlockType.AIR and not right_body.picked_up,
 				"build %d: other worker cannot consume the reserved material" % block_id)
 			_check(manager.take_build_resource(task.id, 101) == required and right_body.picked_up
 				and not wrong_body.picked_up, "build %d: owner consumes only its matching material" % block_id)
@@ -196,14 +196,14 @@ func _test_exclusive_crafting() -> void:
 		"bootstrap crafting reserves an available real log")
 	_check(manager.get_next_task(START, 202).is_empty(), "one station cannot reserve two production batches simultaneously")
 	_check(not manager.release_task(first_id, 202), "another worker cannot release the active station")
-	_check(manager.take_build_resource(first_id, 202) == 0, "another worker cannot steal the station's input")
+	_check(manager.take_build_resource(first_id, 202) == Catalog.BlockType.AIR, "another worker cannot steal the station's input")
 	_check(manager.release_task(first_id, 101), "owner can release both station and input")
 	task = manager.get_next_task(START, 202)
 	_check(task.get("id", -1) == first_id and manager.owns_task(first_id, 202), "released batch can be retried by another worker")
 	_check(not stone.picked_up and not ore.picked_up, "irrelevant resources remain untouched during reservation")
 	manager.release_task(first_id, 202)
 	# Settled loose inputs remain useful even with an active warehouse.
-	world._register_block(STOCKPILE, 10, 0, PLANK)
+	world._register_block(STOCKPILE, Catalog.BlockType.STOCKPILE, 0, PLANK)
 	_sync(world)
 	task = manager.get_next_task(START, 101)
 	_check(task.get("id", -1) == first_id and manager.is_build_resource_loose(first_id)
@@ -240,7 +240,7 @@ func _test_two_second_conversion() -> void:
 	_tick(world, 0.11)
 	_check(_resources(world, PLANK).size() == 2 and _resources(world, LOG).is_empty(),
 		"one completed recipe converts exactly one log into exactly two physical planks")
-	_check(worker.carried_material == 0 and worker.state == Worker.State.IDLE
+	_check(worker.carried_material == Catalog.BlockType.AIR and worker.state == Worker.State.IDLE
 		and _job(manager, id).is_empty(), "completion clears cargo, consumes the task and returns the worker to IDLE")
 	_check(not world.complete_craft(STATION, worker, id) and _resources(world, PLANK).size() == 2,
 		"reentrant completion cannot mint a second pair of planks")
@@ -293,7 +293,7 @@ func _test_blocked_output() -> void:
 	_tick(world, 2.01)
 	_check(_resources(world, PLANK).is_empty() and _resources(world, LOG).size() == 1,
 		"blocked output creates neither partial results nor loss of the original log")
-	_check(worker.carried_material == 0 and worker.state == Worker.State.IDLE
+	_check(worker.carried_material == Catalog.BlockType.AIR and worker.state == Worker.State.IDLE
 		and _job(manager, id).get("state", -1) == Tasks.TaskState.PENDING,
 		"blocked production safely drops its input and releases the station for retry")
 	scene.free()
@@ -314,7 +314,7 @@ func _test_station_loss_before_pickup() -> void:
 		"destroying the station invalidates unstarted production")
 	_check(not log_body.picked_up and _resources(world, LOG).size() == 1
 		and _resources(world, PLANK).is_empty(), "station loss before pickup preserves the log and produces no planks")
-	_check(manager.take_build_resource(id, 101) == 0, "stale production ownership cannot withdraw after station destruction")
+	_check(manager.take_build_resource(id, 101) == Catalog.BlockType.AIR, "stale production ownership cannot withdraw after station destruction")
 	scene.free()
 
 
@@ -364,7 +364,7 @@ func _test_station_loss_with_cargo() -> void:
 	_tick(world, 0.7)
 	world.request_remove_voxel(STATION)
 	_tick(world)
-	_check(worker.carried_material == 0 and worker.current_task.is_empty(),
+	_check(worker.carried_material == Catalog.BlockType.AIR and worker.current_task.is_empty(),
 		"station destruction interrupts the active carrier")
 	_check(_resources(world, LOG).size() == 1 and _resources(world, PLANK).is_empty(),
 		"interrupted production returns exactly its one log without partial output")
@@ -390,7 +390,7 @@ func _test_path_interrupt() -> void:
 	if worker.carried_material == LOG and worker.is_moving:
 		world.request_remove_voxel(worker._segment_to)
 		_tick(world)
-		_check(worker.carried_material == 0 and not worker.is_moving,
+		_check(worker.carried_material == Catalog.BlockType.AIR and not worker.is_moving,
 			"destroying the next support cancels transport and releases cargo")
 		_check(_resources(world, LOG).size() == 1 and _resources(world, PLANK).is_empty(),
 			"broken route conserves one log and creates no product")
@@ -416,7 +416,7 @@ func _test_rearm_interrupt() -> void:
 	_check(_run_to_work(world), "rearm fixture begins production")
 	_tick(world, 1.1)
 	_check(worker.request_rearm(rack), "class change can interrupt partially completed production")
-	_check(worker.carried_material == 0 and _resources(world, LOG).size() == 1
+	_check(worker.carried_material == Catalog.BlockType.AIR and _resources(world, LOG).size() == 1
 		and _resources(world, PLANK).is_empty(), "rearming drops the log and discards partial progress")
 	_check(_job(manager, id).get("state", -1) == Tasks.TaskState.PENDING,
 		"class change returns production to the global pending queue")
@@ -446,7 +446,7 @@ func _test_panic_interrupt() -> void:
 	if enemy != null:
 		enemy.set_physics_process(false)
 		worker._scan_threats(0.6)
-		_check(worker.state == Worker.State.FLEEING and worker.carried_material == 0,
+		_check(worker.state == Worker.State.FLEEING and worker.carried_material == Catalog.BlockType.AIR,
 			"nearby enemy interrupts production and drops the held input")
 		_check(_resources(world, LOG).size() == 1 and _resources(world, PLANK).is_empty()
 			and _job(manager, id).get("state", -1) == Tasks.TaskState.PENDING,
@@ -502,7 +502,7 @@ func _test_bootstrap() -> void:
 	_check(world.is_crafting_station(STATION) and _resources(world, STONE).is_empty(),
 		"worker builds the first station from loose stone without a warehouse")
 	var tree_cell := Vector3i(9, 0, 5)
-	world.voxels[I.index_of(tree_cell)] = 1
+	world.voxels[I.index_of(tree_cell)] = Catalog.BlockType.DIRT
 	_sync(world)
 	var tree: Node = world.spawn_tree(tree_cell)
 	_check(tree != null and manager.add_chop_task(tree) >= 0, "bootstrap can order fresh wood from a surface tree")
@@ -525,14 +525,14 @@ func _test_bootstrap() -> void:
 		body.sleeping = true
 		body.set_physics_process(false)
 	var first_stockpile := Vector3i(4, 1, 7)
-	_check(world.place_blueprint(first_stockpile, 10), "first stockpile project can be planned before storage exists")
+	_check(world.place_blueprint(first_stockpile, Catalog.BlockType.STOCKPILE), "first stockpile project can be planned before storage exists")
 	for frame in range(600):
 		_tick(world)
 		if world.get_warehouse().is_active():
 			break
-	_check(world.get_voxel_material(first_stockpile) == 10 and world.get_warehouse().is_active(),
+	_check(world.get_voxel_material(first_stockpile) == Catalog.BlockType.STOCKPILE and world.get_warehouse().is_active(),
 		"worker closes the bootstrap by building a physical stockpile from one plank")
-	_check(_resources(world, PLANK).size() == 1 and worker.carried_material == 0,
+	_check(_resources(world, PLANK).size() == 1 and worker.carried_material == Catalog.BlockType.AIR,
 		"first warehouse consumes exactly one plank and preserves the second")
 	scene.free()
 

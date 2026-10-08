@@ -12,14 +12,14 @@ const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 @export var quarry_marker_path: NodePath = ^"../QuarryMarker"
 
 var mode := Mode.MINE
-var selected_block := 2
+var selected_block: Catalog.BlockType = Catalog.BlockType.STONE
 var block_rotation := 0 # Ćwierćobroty wokół Y, 0..3.
 var _world: VoxelWorldManager
 var _hud: MainHUD
 var _marker: QuarryMarker
 var _preview: Node3D
 var _preview_meshes: Array[MeshInstance3D] = []
-var _preview_block_id := -1
+var _preview_block_id: Catalog.BlockType = Catalog.BlockType.AIR
 var _preview_valid := true
 var _valid_material: StandardMaterial3D
 var _invalid_material: StandardMaterial3D
@@ -75,10 +75,11 @@ func set_mode(next_mode: int) -> void:
 		_update_build_status()
 
 
-func select_block(block_id: int) -> void:
-	if not Catalog.is_buildable(block_id):
+func select_block(block_type: Catalog.BlockType) -> void:
+	if not Catalog.is_buildable(block_type):
 		return
-	selected_block = block_id
+	selected_block = block_type
+	_hud.set_selected_block(block_type)
 	block_rotation = 0
 	_refresh_preview_mesh()
 	if mode != Mode.BUILD:
@@ -172,6 +173,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_rotate_block(1)
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.pressed:
+		if _hud.is_pointer_over_ui(event.position):
+			return # Sidebar/scroll gestures never become queued world orders.
 		if not _world.can_issue_orders():
 			return
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -223,8 +226,8 @@ func _handle_world_click(click: Dictionary) -> void:
 		Mode.BUILD:
 			var cell := _world.pick_build_cell(screen)
 			if cell != VoxelWorldManager.NO_BUILD_HIT:
-				var accepted := _world.request_blueprint(cell, int(click["block"]), int(click["rotation"]))
-				_hud.set_status("Projekt postawiony · koszt: %s · R / rolka: obrót" % Catalog.cost_text(int(click["block"])) if accepted else "Brak miejsca lub podparcia dla tego projektu")
+				var accepted := _world.request_blueprint(cell, int(click["block"]) as Catalog.BlockType, int(click["rotation"]))
+				_hud.set_status("Projekt postawiony · koszt: %s · R / rolka: obrót" % Catalog.cost_text(int(click["block"]) as Catalog.BlockType) if accepted else "Brak miejsca lub podparcia dla tego projektu")
 		Mode.CRAFT:
 			var cell := _world.pick_mine_cell(screen)
 			if cell == VoxelWorldManager.NO_BUILD_HIT:
@@ -232,7 +235,7 @@ func _handle_world_click(click: Dictionary) -> void:
 				return
 			var accepted: bool = _world.request_craft(cell)
 			if accepted:
-				var station_id := _world.get_voxel_material(cell)
+				var station_id := int(_world.get_voxel_material(cell)) as Catalog.BlockType
 				_hud.set_status("Zlecono: %s · czeka na składniki i pracownika" % Catalog.craft_text(station_id))
 			else:
 				_hud.set_status("Wybierz ukończony Pień Cieśli lub Kuźnię · projekt nie produkuje")

@@ -28,6 +28,10 @@ window/size/viewport_height=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[debug]
+
+gdscript/warnings/int_as_enum_without_cast=2
+
 [layer_names]
 
 3d_physics/layer_1="Ground"

@@ -7,7 +7,7 @@ extends RigidBody3D
 enum ResourceType { STONE_CHUNK, ORE_CHUNK, WOOD_LOG, WOOD_PLANK, SWORD }
 const Catalog = preload("res://scripts/block_catalog.gd")
 
-var material_id: int = 2
+var material_id: Catalog.BlockType = Catalog.BlockType.STONE
 var resource_type: ResourceType = ResourceType.STONE_CHUNK
 var stored: bool = false
 var picked_up: bool = false
@@ -40,7 +40,7 @@ func serialize() -> Dictionary:
 ## Wywołaj po configure/configure_resource. Magazyn następnie przypisuje
 ## tę konkretną instancję do stosu i przywraca kanoniczną wysokość warstwy.
 func deserialize(data: Dictionary) -> void:
-	material_id = int(data.get("material_id", material_id))
+	material_id = int(data.get("material_id", material_id)) as Catalog.BlockType
 	_sync_resource_type()
 	picked_up = false
 	_registration_time = 0.0
@@ -109,7 +109,7 @@ func set_pool(pool: Node) -> void:
 	_pool = pool
 
 
-func activate_from_pool(task_manager: Node, world: Node3D, resource_material: int,
+func activate_from_pool(task_manager: Node, world: Node3D, resource_material: Catalog.BlockType,
 		world_position: Vector3, block_mesh: Mesh, block_shape: Shape3D) -> void:
 	pool_generation += 1
 	pool_active = true
@@ -166,7 +166,7 @@ func deactivate_for_pool() -> void:
 func configure_resource(
 	task_manager: Node,
 	world: Node3D,
-	resource_material: int,
+	resource_material: Catalog.BlockType,
 	is_stored: bool = false
 ) -> void:
 	# Osobna konfiguracja zachowuje API zwykłego gruzu z wcześniejszego PoC.
@@ -246,10 +246,10 @@ func _apply_resource_geometry() -> void:
 
 func _sync_resource_type() -> void:
 	match material_id:
-		3, 4: resource_type = ResourceType.ORE_CHUNK
-		Catalog.WOOD_LOG: resource_type = ResourceType.WOOD_LOG
-		Catalog.WOOD_PLANK: resource_type = ResourceType.WOOD_PLANK
-		Catalog.SWORD: resource_type = ResourceType.SWORD
+		Catalog.BlockType.ORE, Catalog.BlockType.GOLD: resource_type = ResourceType.ORE_CHUNK
+		Catalog.BlockType.WOOD_LOG: resource_type = ResourceType.WOOD_LOG
+		Catalog.BlockType.WOOD_PLANK: resource_type = ResourceType.WOOD_PLANK
+		Catalog.BlockType.SWORD: resource_type = ResourceType.SWORD
 		_: resource_type = ResourceType.STONE_CHUNK
 
 
@@ -258,23 +258,23 @@ func is_available() -> bool:
 		and not stored and not is_queued_for_deletion()
 
 
-func take() -> int:
+func take() -> Catalog.BlockType:
 	# Flaga jest ustawiana synchronicznie: dwóch pracowników nie może
 	# podnieść tego samego surowca przed odroczonym usunięciem węzła.
 	if not is_available():
-		return 0
+		return Catalog.BlockType.AIR
 	return _consume()
 
 
-func take_stored() -> int:
+func take_stored() -> Catalog.BlockType:
 	# Pobranie magazynowe jest osobnym API; zwykły HAUL nadal nie może
 	# zabrać odłożonego zasobu. Rezerwację sprawdza WarehouseInventory.
 	if not Catalog.is_resource_material(material_id) or not stored or not sleeping or picked_up or is_queued_for_deletion():
-		return 0
+		return Catalog.BlockType.AIR
 	return _consume()
 
 
-func _consume() -> int:
+func _consume() -> Catalog.BlockType:
 	var consumed_material := material_id
 	picked_up = true
 	hide()

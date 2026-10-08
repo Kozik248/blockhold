@@ -8,9 +8,15 @@ extends Node3D
 ## build_cost/craft_inputs keys are DebrisBlock.ResourceType (0..4), not voxel IDs.
 
 @export var block_name: String = "Nowy blok"
-@export_range(2, 255, 1) var block_id: int = 15
+@export_range(BlockCatalog.BlockType.STONE, 255, 1) var block_id: BlockCatalog.BlockType = BlockCatalog.BlockType.CUSTOM
 @export var is_functional_entity: bool = false
-@export var build_cost: Dictionary = {0: 1}
+@export var build_cost: Dictionary = {DebrisBlock.ResourceType.STONE_CHUNK: 1}
+@export_group("Build Menu")
+## Category and section labels shown in the build selector. Empty values use
+## the legacy recipe/classification fallback, so older prefabs remain visible.
+@export var build_category: String = ""
+@export var build_subcategory: String = ""
+@export_group("")
 ## Enable only for a full rectangular cuboid. Catalogue validates this hint.
 ## Structural cubes enter greedy meshing; other structural meshes are baked.
 @export var greedy_cube: bool = false
@@ -36,7 +42,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 	return warnings
 
 
-const RESOURCE_TO_MATERIAL := [2, 3, 5, 6, 7]
+const RESOURCE_TO_MATERIAL := BlockCatalog.RESOURCE_TO_MATERIAL
 
 
 ## This extraction never enters SceneTree. It runs only during loading/catalogue
@@ -60,7 +66,8 @@ static func _read_root(root: BlockDefinition, scene: PackedScene) -> Dictionary:
 		if child.top_level:
 			return {"error": "Prefab Node3D descendants must not use top_level."}
 	var id := root.block_id
-	if id < 2 or id > 255 or id in [3, 4, 5, 6, 7, 8]:
+	if id < BlockCatalog.BlockType.STONE or id > 255 \
+			or (id > BlockCatalog.BlockType.STONE and id < BlockCatalog.BlockType.LARGE_BLOCK):
 		return {"error": "ID must be 2 or 9..255; terrain/resource IDs 1 and 3..8 are reserved."}
 	var footprint := root.find_child("CollisionShape3D", true, false) as CollisionShape3D
 	var primary := root.find_child("MeshInstance3D", true, false) as MeshInstance3D
@@ -75,9 +82,14 @@ static func _read_root(root: BlockDefinition, scene: PackedScene) -> Dictionary:
 		return {"error": "Footprint CollisionShape3D must be disabled, metadata footprint=true, under StaticBody3D."}
 	if not _axis_aligned(relative.basis) or not bounds.position.is_equal_approx(bounds.position.round()) or dimensions.x < 1 or dimensions.y < 1 or dimensions.z < 1 or dimensions.x > 64 or dimensions.y > 48 or dimensions.z > 64:
 		return {"error": "Footprint must be axis-aligned, have an integer minimum and fit the voxel volume."}
-	if id in [10, 11, 12, 13, 14] and dimensions != Vector3i.ONE:
+	if id in [BlockCatalog.BlockType.STOCKPILE, BlockCatalog.BlockType.STAIRS,
+		BlockCatalog.BlockType.WEAPON_RACK, BlockCatalog.BlockType.CHOPPING_BLOCK,
+		BlockCatalog.BlockType.FORGE] and dimensions != Vector3i.ONE:
 		return {"error": "Legacy stockpile/stairs/rack/workstation IDs require a one-cell footprint."}
-	if (id in [2, 9, 11] and root.is_functional_entity) or (id in [10, 12, 13, 14] and not root.is_functional_entity):
+	if (id in [BlockCatalog.BlockType.STONE, BlockCatalog.BlockType.LARGE_BLOCK,
+		BlockCatalog.BlockType.STAIRS] and root.is_functional_entity) \
+		or (id in [BlockCatalog.BlockType.STOCKPILE, BlockCatalog.BlockType.WEAPON_RACK,
+			BlockCatalog.BlockType.CHOPPING_BLOCK, BlockCatalog.BlockType.FORGE] and not root.is_functional_entity):
 		return {"error": "Legacy ID has incompatible structural/functional classification."}
 	var cost := _convert_recipe(root.build_cost)
 	var input_cost := _convert_recipe(root.craft_inputs)
@@ -109,9 +121,9 @@ static func _read_root(root: BlockDefinition, scene: PackedScene) -> Dictionary:
 		if root.is_functional_entity:
 			return {"error": "Functional prefab requires at least one enabled physical BoxShape3D."}
 		boxes.append(AABB(Vector3.ZERO, bounds.size))
-	if id == 10 and (boxes.size() != 1 or not boxes[0].is_equal_approx(AABB(Vector3.ZERO, Vector3(1, 0.15, 1)))):
+	if id == BlockCatalog.BlockType.STOCKPILE and (boxes.size() != 1 or not boxes[0].is_equal_approx(AABB(Vector3.ZERO, Vector3(1, BlockCatalog.STOCKPILE_HEIGHT, 1)))):
 		return {"error": "Stockpile ID10 requires its 0.15 metre platform collision profile."}
-	if id == 11 and (boxes.size() != 2 or not boxes.has(AABB(Vector3.ZERO, Vector3(1, 0.5, 1))) or not boxes.has(AABB(Vector3(0, 0.5, 0), Vector3(1, 0.5, 0.5)))):
+	if id == BlockCatalog.BlockType.STAIRS and (boxes.size() != 2 or not boxes.has(AABB(Vector3.ZERO, Vector3(1, 0.5, 1))) or not boxes.has(AABB(Vector3(0, 0.5, 0), Vector3(1, 0.5, 0.5)))):
 		return {"error": "Stairs ID11 requires the existing two-tread 0.5/1 metre collision profile."}
 	var baked := _bake_mesh(root, offset)
 	if baked.is_empty():
@@ -136,21 +148,23 @@ static func _read_root(root: BlockDefinition, scene: PackedScene) -> Dictionary:
 		"id": id, "name": root.block_name.strip_edges(), "scene_name": str(root.name),
 		"is_functional": root.is_functional_entity, "nav_obstacle": root.nav_obstacle,
 		"greedy_cube": root.greedy_cube, "scene": scene, "cost": cost,
+		"build_category": root.build_category.strip_edges(),
+		"build_subcategory": root.build_subcategory.strip_edges(),
 		"dimensions": dimensions, "footprint_bounds": bounds, "anchor_offset": offset,
 		"geometry_boxes": boxes, "mesh": mesh, "surfaces": baked.surfaces,
 		"materials": baked.materials, "color": baked.color, "collision_faces": collision_faces,
-		"craft_inputs": inputs, "craft_output": RESOURCE_TO_MATERIAL[output] if output >= 0 else 0,
+		"craft_inputs": inputs, "craft_output": RESOURCE_TO_MATERIAL[output] if output >= 0 else BlockCatalog.BlockType.AIR,
 		"craft_output_count": output_count, "craft_seconds": root.craft_seconds,
 	}
 
 
-static func _convert_recipe(recipe: Dictionary) -> Dictionary:
-	var cost := {}
+static func _convert_recipe(recipe: Dictionary) -> Dictionary[BlockCatalog.BlockType, int]:
+	var cost: Dictionary[BlockCatalog.BlockType, int] = {}
 	for key: Variant in recipe:
 		var value: Variant = recipe[key]
 		if typeof(key) != TYPE_INT or int(key) < 0 or int(key) >= RESOURCE_TO_MATERIAL.size() or typeof(value) != TYPE_INT or int(value) < 1 or int(value) > 16:
 			return {}
-		cost[RESOURCE_TO_MATERIAL[int(key)]] = int(value)
+		cost[RESOURCE_TO_MATERIAL[int(key)] as BlockCatalog.BlockType] = int(value)
 	return cost
 
 

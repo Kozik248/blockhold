@@ -4,7 +4,7 @@ extends Node3D
 ## Cały stos ma jeden nieruchomy kolider w WarehouseInventory.
 
 const Catalog = preload("res://scripts/block_catalog.gd")
-var material_id := 2:
+var material_id: Catalog.BlockType = Catalog.BlockType.STONE:
 	set(value):
 		if material_id == value:
 			return
@@ -42,7 +42,7 @@ var _inventory: Node
 var _visual: MeshInstance3D
 
 
-func configure(world: Node3D, inventory: Node, resource_material: int) -> void:
+func configure(world: Node3D, inventory: Node, resource_material: Catalog.BlockType) -> void:
 	voxel_world = world
 	_inventory = inventory
 	material_id = resource_material
@@ -91,9 +91,9 @@ func release_from_stockpile() -> void:
 		voxel_world.spawn_debris(material, point)
 
 
-func take_stored() -> int:
+func take_stored() -> Catalog.BlockType:
 	if picked_up or not stored or not sleeping:
-		return 0
+		return Catalog.BlockType.AIR
 	var material := material_id
 	_discard()
 	return material

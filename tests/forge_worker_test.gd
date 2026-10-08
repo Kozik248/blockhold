@@ -11,8 +11,8 @@ const FORGE := Vector3i(9, 1, 5)
 const PLATE := Vector3i(2, 0, 2)
 const START := Vector3i(3, 0, 5)
 const DT := 1.0 / 60.0
-const STONE := 2
-const ORE := 3
+const STONE: Catalog.BlockType = Catalog.BlockType.STONE
+const ORE: Catalog.BlockType = Catalog.BlockType.ORE
 
 var _checks := 0
 var _failures := 0
@@ -63,7 +63,7 @@ func _fixture() -> Node:
 	for z in range(1, 14):
 		for x in range(1, 14):
 			world.voxels[I.index_of(Vector3i(x, 0, z))] = STONE
-	world._register_block(PLATE, Catalog.STOCKPILE, 0, Catalog.WOOD_PLANK)
+	world._register_block(PLATE, Catalog.BlockType.STOCKPILE, 0, Catalog.BlockType.WOOD_PLANK)
 	_sync(world)
 	var worker: Node = world.get_node("WorkerAI")
 	worker.autonomy_enabled = true
@@ -78,11 +78,11 @@ func _sync(world: Node) -> void:
 
 
 func _forge(world: Node) -> void:
-	world._register_block(FORGE, Catalog.FORGE, 0, STONE)
+	world._register_block(FORGE, Catalog.BlockType.FORGE, 0, STONE)
 	_sync(world)
 
 
-func _resources(world: Node, material: int) -> Array[Node]:
+func _resources(world: Node, material: Catalog.BlockType) -> Array[Node]:
 	var result: Array[Node] = []
 	for body in world.get_node("Debris").get_children():
 		if not body.is_queued_for_deletion() and not body.picked_up and body.material_id == material:
@@ -90,7 +90,7 @@ func _resources(world: Node, material: int) -> Array[Node]:
 	return result
 
 
-func _stored(world: Node, material: int) -> Node:
+func _stored(world: Node, material: Catalog.BlockType) -> Node:
 	var body: Node = StockpileFixture.deposit(world, material)
 	_check(body != null, "fixture has room for a physical stored ingredient")
 	if body != null:
@@ -101,7 +101,7 @@ func _stored(world: Node, material: int) -> Node:
 	return body
 
 
-func _loose(world: Node, material: int, position := Vector3(4.5, 1.22, 5.5)) -> Node:
+func _loose(world: Node, material: Catalog.BlockType, position := Vector3(4.5, 1.22, 5.5)) -> Node:
 	var body: Node = world.spawn_debris(material, world.to_global(position))
 	body.freeze = true
 	body.sleeping = true
@@ -132,16 +132,16 @@ func _test_two_stone_build() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	_stored(world, STONE)
 	_stored(world, STONE)
-	_check(world.place_blueprint(FORGE, Catalog.FORGE), "forge blueprint accepts its two-stone recipe")
+	_check(world.place_blueprint(FORGE, Catalog.BlockType.FORGE), "forge blueprint accepts its two-stone recipe")
 	var first_delivery := _until(world, func(): return worker.current_task.get("delivered", []).size() == 1)
-	_check(first_delivery and world.has_blueprint(FORGE) and world.get_voxel_material(FORGE) == 0,
+	_check(first_delivery and world.has_blueprint(FORGE) and world.get_voxel_material(FORGE) == Catalog.BlockType.AIR,
 		"first stone is physically delivered without prematurely building the forge")
-	_check(worker.state == Worker.State.FETCHING_RESOURCE and worker.carried_material == 0
+	_check(worker.state == Worker.State.FETCHING_RESOURCE and worker.carried_material == Catalog.BlockType.AIR
 		and _resources(world, STONE).size() == 1,
 		"worker leaves the first stone at the project and makes a second pickup trip")
-	_check(_until(world, func(): return world.get_voxel_material(FORGE) == Catalog.FORGE),
+	_check(_until(world, func(): return world.get_voxel_material(FORGE) == Catalog.BlockType.FORGE),
 		"worker completes the forge after delivering both separate stones")
-	_check(_resources(world, STONE).is_empty() and worker.carried_material == 0
+	_check(_resources(world, STONE).is_empty() and worker.carried_material == Catalog.BlockType.AIR
 		and worker.current_task.is_empty(), "successful multi-input building consumes exactly two stones")
 	scene.free()
 
@@ -153,7 +153,7 @@ func _test_two_courier_trips() -> void:
 	var manager: Node = world.get_node("TaskManager")
 	_forge(world)
 	var ore := _stored(world, ORE)
-	var plank := _stored(world, Catalog.WOOD_PLANK)
+	var plank := _stored(world, Catalog.BlockType.WOOD_PLANK)
 	var task_id: int = manager.add_craft_task(FORGE)
 	_check(task_id >= 0, "completed forge accepts a sword production order")
 	_check(_until(world, func(): return worker.carried_material == ORE),
@@ -164,26 +164,26 @@ func _test_two_courier_trips() -> void:
 	_check(_until(world, func(): return worker.current_task.get("delivered", []).size() == 1),
 		"ore reaches the forge before the plank can be fetched")
 	_check(worker.current_cell.x >= FORGE.x - 1 and worker.state == Worker.State.FETCHING_RESOURCE
-		and worker.carried_material == 0 and is_instance_valid(plank) and not plank.picked_up,
+		and worker.carried_material == Catalog.BlockType.AIR and is_instance_valid(plank) and not plank.picked_up,
 		"ore delivery starts a genuine empty-handed return trip")
-	_check(_until(world, func(): return worker.carried_material == Catalog.WOOD_PLANK),
+	_check(_until(world, func(): return worker.carried_material == Catalog.BlockType.WOOD_PLANK),
 		"second pickup retrieves the reserved plank")
 	_check(worker.current_cell.x < FORGE.x - 3 and is_instance_valid(plank) and plank.picked_up,
 		"the plank is fetched at storage, not teleported into the forge")
 	_check(_until(world, func(): return _working(worker, Tasks.TaskType.CRAFT_SWORD)),
 		"two completed deliveries unlock forging")
-	_check(worker.current_task.get("delivered", []) == [ORE, Catalog.WOOD_PLANK]
-		and worker.carried_material == 0 and worker.current_cell.x >= FORGE.x - 1,
+	_check(worker.current_task.get("delivered", []) == [ORE, Catalog.BlockType.WOOD_PLANK]
+		and worker.carried_material == Catalog.BlockType.AIR and worker.current_cell.x >= FORGE.x - 1,
 		"working starts next to the forge with both owned inputs deposited")
 	_tick(world, 1.9)
-	_check(_resources(world, Catalog.SWORD).is_empty(), "forging requires the full two seconds")
+	_check(_resources(world, Catalog.BlockType.SWORD).is_empty(), "forging requires the full two seconds")
 	_tick(world, 0.11)
-	_check(_resources(world, Catalog.SWORD).size() == 1
-		and _resources(world, ORE).is_empty() and _resources(world, Catalog.WOOD_PLANK).is_empty(),
+	_check(_resources(world, Catalog.BlockType.SWORD).size() == 1
+		and _resources(world, ORE).is_empty() and _resources(world, Catalog.BlockType.WOOD_PLANK).is_empty(),
 		"one recipe creates exactly one sword and consumes both ingredients")
 	_check(worker.state == Worker.State.IDLE and worker.current_task.is_empty(),
 		"successful forging returns the civilian to IDLE")
-	_check(not world.complete_craft(FORGE, worker, task_id) and _resources(world, Catalog.SWORD).size() == 1,
+	_check(not world.complete_craft(FORGE, worker, task_id) and _resources(world, Catalog.BlockType.SWORD).size() == 1,
 		"a stale completion cannot duplicate the sword")
 	scene.free()
 
@@ -194,17 +194,17 @@ func _test_interrupt_after_delivery() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	_forge(world)
 	_stored(world, ORE)
-	var plank := _stored(world, Catalog.WOOD_PLANK)
+	var plank := _stored(world, Catalog.BlockType.WOOD_PLANK)
 	world.request_craft(FORGE)
 	_check(_until(world, func(): return worker.current_task.get("delivered", []).size() == 1),
 		"interruption fixture delivers ore first")
 	worker.abort_task("Test interrupt after first delivery")
-	_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.WOOD_PLANK).size() == 1
+	_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.BlockType.WOOD_PLANK).size() == 1
 		and not plank.picked_up and plank.stored, "aborting refunds delivered ore while preserving the uncollected plank")
-	_check(world.get_warehouse().available_count(Vector3i(-1, -1, -1), Catalog.WOOD_PLANK) == 1,
+	_check(world.get_warehouse().available_count(Vector3i(-1, -1, -1), Catalog.BlockType.WOOD_PLANK) == 1,
 		"interruption releases the uncollected ingredient's reservation")
 	worker.abort_task("Repeated interruption")
-	_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.SWORD).is_empty(),
+	_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.BlockType.SWORD).is_empty(),
 		"repeated cancellation cannot duplicate the deposited ingredient")
 	scene.free()
 
@@ -215,17 +215,17 @@ func _test_interrupt_while_carrying_second() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	_forge(world)
 	_stored(world, ORE)
-	_stored(world, Catalog.WOOD_PLANK)
+	_stored(world, Catalog.BlockType.WOOD_PLANK)
 	world.request_craft(FORGE)
-	_check(_until(world, func(): return worker.carried_material == Catalog.WOOD_PLANK and worker.is_moving),
+	_check(_until(world, func(): return worker.carried_material == Catalog.BlockType.WOOD_PLANK and worker.is_moving),
 		"bridge-loss fixture carries the second ingredient toward the forge")
-	if worker.carried_material == Catalog.WOOD_PLANK and worker.is_moving:
+	if worker.carried_material == Catalog.BlockType.WOOD_PLANK and worker.is_moving:
 		world.request_remove_voxel(worker._segment_to)
 		_tick(world)
-		_check(worker.carried_material == 0 and not worker.is_moving and worker.current_task.is_empty(),
+		_check(worker.carried_material == Catalog.BlockType.AIR and not worker.is_moving and worker.current_task.is_empty(),
 			"removing the next support interrupts the second transport")
-		_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.WOOD_PLANK).size() == 1
-			and _resources(world, Catalog.SWORD).is_empty(),
+		_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.BlockType.WOOD_PLANK).size() == 1
+			and _resources(world, Catalog.BlockType.SWORD).is_empty(),
 			"bridge loss returns the stationed ore and drops the carried plank exactly once")
 	scene.free()
 
@@ -237,7 +237,7 @@ func _test_interrupt_before_second_pickup() -> void:
 	var manager: Node = world.get_node("TaskManager")
 	_forge(world)
 	_stored(world, ORE)
-	var plank := _stored(world, Catalog.WOOD_PLANK)
+	var plank := _stored(world, Catalog.BlockType.WOOD_PLANK)
 	var task_id: int = manager.add_craft_task(FORGE)
 	_check(_until(world, func(): return worker.current_task.get("delivered", []).size() == 1 \
 		and worker.state == Worker.State.FETCHING_RESOURCE and worker.is_moving),
@@ -245,18 +245,18 @@ func _test_interrupt_before_second_pickup() -> void:
 	if worker.current_task.get("delivered", []).size() == 1 and worker.is_moving:
 		world.request_remove_voxel(worker._segment_to)
 		_tick(world)
-		_check(worker.carried_material == 0 and worker.current_task.is_empty() and not worker.is_moving,
+		_check(worker.carried_material == Catalog.BlockType.AIR and worker.current_task.is_empty() and not worker.is_moving,
 			"support loss interrupts the empty-handed return trip before second pickup")
-		_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.WOOD_PLANK).size() == 1
+		_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.BlockType.WOOD_PLANK).size() == 1
 			and not plank.picked_up and plank.stored,
 			"return-trip interruption refunds only the delivered ore and leaves the plank stored")
-		_check(world.get_warehouse().available_count(Vector3i(-1, -1, -1), Catalog.WOOD_PLANK) == 1,
+		_check(world.get_warehouse().available_count(Vector3i(-1, -1, -1), Catalog.BlockType.WOOD_PLANK) == 1,
 			"return-trip interruption releases the reserved uncollected plank")
 		_check(not manager.owns_task(task_id, worker.get_instance_id())
-			and _resources(world, Catalog.SWORD).is_empty(),
+			and _resources(world, Catalog.BlockType.SWORD).is_empty(),
 			"the interrupted job loses its owner and produces no sword")
 		worker.abort_task("Repeated graph interruption")
-		_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.WOOD_PLANK).size() == 1,
+		_check(_resources(world, ORE).size() == 1 and _resources(world, Catalog.BlockType.WOOD_PLANK).size() == 1,
 			"repeating the interrupt cannot duplicate either recipe ingredient")
 	scene.free()
 
@@ -267,7 +267,7 @@ func _test_destroy_station() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	_forge(world)
 	_stored(world, ORE)
-	_stored(world, Catalog.WOOD_PLANK)
+	_stored(world, Catalog.BlockType.WOOD_PLANK)
 	world.request_craft(FORGE)
 	_check(_until(world, func(): return _working(worker, Tasks.TaskType.CRAFT_SWORD)),
 		"station-loss fixture has delivered both ingredients")
@@ -275,10 +275,10 @@ func _test_destroy_station() -> void:
 	world.request_remove_voxel(FORGE)
 	_tick(world)
 	_check(worker.current_task.is_empty() and _resources(world, ORE).size() == 1
-		and _resources(world, Catalog.WOOD_PLANK).size() == 1,
+		and _resources(world, Catalog.BlockType.WOOD_PLANK).size() == 1,
 		"destroying a working forge refunds both delivered ingredients")
 	_tick(world, 2.5)
-	_check(_resources(world, Catalog.SWORD).is_empty(), "destroyed forge cannot finish its old work timer")
+	_check(_resources(world, Catalog.BlockType.SWORD).is_empty(), "destroyed forge cannot finish its old work timer")
 	scene.free()
 
 
@@ -297,7 +297,7 @@ func _test_empty_rack_preserves_work() -> void:
 	var rack := _rack(world)
 	_check(not rack.has_equipment(), "new rack begins empty")
 	_stored(world, STONE)
-	world.place_blueprint(FORGE, Catalog.SMALL)
+	world.place_blueprint(FORGE, Catalog.BlockType.STONE)
 	_check(_until(world, func(): return worker.carried_material == STONE),
 		"empty-rack fixture has an active civilian delivery")
 	var task_id: int = worker.current_task.get("id", -1)
@@ -318,10 +318,10 @@ func _test_supply_and_equipment_race() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	var manager: Node = world.get_node("TaskManager")
 	var rack := _rack(world)
-	_loose(world, Catalog.SWORD)
+	_loose(world, Catalog.BlockType.SWORD)
 	_check(_until(world, func(): return rack.has_equipment()),
 		"empty rack automatically requests and receives a loose physical sword")
-	_check(_resources(world, Catalog.SWORD).is_empty() and worker.carried_material == 0,
+	_check(_resources(world, Catalog.BlockType.SWORD).is_empty() and worker.carried_material == Catalog.BlockType.AIR,
 		"delivery exchanges exactly one physical sword for one rack charge")
 	var second := Worker.new()
 	world.add_child(second)
@@ -353,9 +353,9 @@ func _test_built_rack_supply() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	var target := Vector3i(8, 1, 8)
-	_stored(world, Catalog.WOOD_PLANK)
-	_check(world.place_blueprint(target, Catalog.WEAPON_RACK), "constructed rack starts as a normal plank-cost blueprint")
-	_check(_until(world, func(): return world.get_voxel_material(target) == Catalog.WEAPON_RACK),
+	_stored(world, Catalog.BlockType.WOOD_PLANK)
+	_check(world.place_blueprint(target, Catalog.BlockType.WEAPON_RACK), "constructed rack starts as a normal plank-cost blueprint")
+	_check(_until(world, func(): return world.get_voxel_material(target) == Catalog.BlockType.WEAPON_RACK),
 		"worker builds the rack with the ordinary construction pipeline")
 	var rack: Node = world._additional_racks[0] if not world._additional_racks.is_empty() else null
 	_check(rack != null and rack.cell == target and not rack.has_equipment(),
@@ -363,7 +363,7 @@ func _test_built_rack_supply() -> void:
 	if rack == null:
 		scene.free()
 		return
-	_stored(world, Catalog.SWORD)
+	_stored(world, Catalog.BlockType.SWORD)
 	_check(_until(world, func(): return rack.has_equipment()), "built rack receives a stored sword from the warehouse")
 	_check(worker.current_cell != target and rack.can_access_from(worker.current_cell),
 		"rack delivery happens from an adjacent service tile")
@@ -377,7 +377,7 @@ func _test_equipment_reservation_interrupt() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
 	var rack := _rack(world)
-	_loose(world, Catalog.SWORD)
+	_loose(world, Catalog.BlockType.SWORD)
 	_check(_until(world, func(): return rack.has_equipment()),
 		"promotion interruption fixture receives a physical sword")
 	worker.reset_to(START)

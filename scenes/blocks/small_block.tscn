@@ -22,6 +22,8 @@ block_name = "Mały Klocek"
 block_id = 2
 is_functional_entity = false
 build_cost = {0: 1}
+build_category = "Kamień"
+build_subcategory = "Podstawowe"
 greedy_cube = true
 nav_obstacle = false
 

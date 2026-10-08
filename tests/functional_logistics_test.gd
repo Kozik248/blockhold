@@ -1,11 +1,13 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Built stockpiles, physical bootstrap materials and shared reservation safety.
 ## Run with --headless --path . --script res://tests/functional_logistics_test.gd.
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Tasks = preload("res://scripts/task_manager.gd")
 const Worker = preload("res://scripts/worker_ai.gd")
-const STOCKPILE := 10
+const STOCKPILE: Catalog.BlockType = Catalog.BlockType.STOCKPILE
 const DT := 1.0 / 60.0
 const ORIGINAL_STOCKPILE := Vector3i(2, 0, 2)
 const TARGET := Vector3i(7, 1, 7)
@@ -60,7 +62,7 @@ func _fixture(with_stockpile: bool = false) -> Node:
 	return scene
 
 
-func _loose(world: Node, material: int = 3) -> Node:
+func _loose(world: Node, material: Catalog.BlockType = Catalog.BlockType.ORE) -> Node:
 	var body: Node = world.spawn_debris(material, world.to_global(Vector3(5.5, 1.25, 5.5)))
 	body.sleeping = true
 	body.set_physics_process(false)
@@ -90,7 +92,7 @@ func _test_no_unbuilt_storage() -> void:
 		"no ID10 means no invisible fallback warehouse")
 	_check(manager.add_haul_task(body) == -1 and manager.tasks.is_empty(),
 		"sleeping loose resources cannot advertise HAUL before a stockpile exists")
-	_check(world.deposit_resource(3) == null and warehouse.total_count() == 0,
+	_check(world.deposit_resource(Catalog.BlockType.ORE) == null and warehouse.total_count() == 0,
 		"no warehouse means no remote deposit or fabricated stored resource")
 	_check(world.place_blueprint(TARGET, STOCKPILE, 1), "stockpile blueprint can be planned")
 	_check(not warehouse.is_active() and manager.add_haul_task(body) == -1,
@@ -102,7 +104,7 @@ func _test_loose_reservations() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
-	var body := _loose(world, 6)
+	var body := _loose(world, Catalog.BlockType.WOOD_PLANK)
 	world.place_blueprint(TARGET, STOCKPILE, 0)
 	world.place_blueprint(TARGET + Vector3i.RIGHT * 2, STOCKPILE, 0)
 	var claimed: Dictionary = manager.get_next_task(TARGET, 101)
@@ -111,7 +113,7 @@ func _test_loose_reservations() -> void:
 		"first builder reserves a concrete sleeping loose material without needing HAUL")
 	_check(manager.get_next_task(TARGET, 202).is_empty(),
 		"a second builder cannot promise the same loose material")
-	_check(manager.take_build_resource(id, 202) == 0 and not body.picked_up,
+	_check(manager.take_build_resource(id, 202) == Catalog.BlockType.AIR and not body.picked_up,
 		"another owner cannot withdraw the reserved bootstrap item")
 	_check(manager.release_task(id, 101) and manager.get_build_resource(id) == null,
 		"canceling a fetch releases its loose reservation without moving the item")
@@ -123,9 +125,9 @@ func _test_loose_reservations() -> void:
 	body.sleeping = true
 	claimed = manager.get_next_task(TARGET, 303)
 	id = claimed.get("id", -1)
-	_check(manager.take_build_resource(id, 303) == 6 and body.picked_up and _resources(world).is_empty(),
+	_check(manager.take_build_resource(id, 303) == Catalog.BlockType.WOOD_PLANK and body.picked_up and _resources(world).is_empty(),
 		"owner consumes exactly the original loose item into construction cargo")
-	_check(manager.take_build_resource(id, 303) == 0 and manager.owns_task(id, 303),
+	_check(manager.take_build_resource(id, 303) == Catalog.BlockType.AIR and manager.owns_task(id, 303),
 		"a carrying BUILD keeps ownership and cannot withdraw twice")
 	manager.release_task(id, 303)
 	_check(world.get_warehouse().total_count() == 0 and _resources(world).is_empty(),
@@ -137,7 +139,7 @@ func _test_haul_reservation_conflict() -> void:
 	var scene := _fixture(true)
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
-	var body := _loose(world, 6)
+	var body := _loose(world, Catalog.BlockType.WOOD_PLANK)
 	var haul_id: int = manager.add_haul_task(body)
 	var hauling: Dictionary = manager.get_next_task(Vector3i(5, 0, 5), 101)
 	_check(haul_id > 0 and hauling.get("id", -1) == haul_id, "hauler reserves a concrete loose body")
@@ -164,7 +166,7 @@ func _test_stockpile_removal() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
 	var warehouse: Node = world.get_warehouse()
-	var stored: Node = world.deposit_resource(4)
+	var stored: Node = world.deposit_resource(Catalog.BlockType.GOLD)
 	if stored == null:
 		_check(false, "completed stockpile accepts physical deposit")
 		scene.free()
@@ -178,11 +180,11 @@ func _test_stockpile_removal() -> void:
 	world._physics_process(0.0)
 	_check(not warehouse.is_active() and warehouse.total_count() == 0 and not stored.stored,
 		"destroying the last stockpile releases physical contents back into the world")
-	_check(not warehouse.has_reservation(909) and warehouse.take_reserved(909) == 0,
+	_check(not warehouse.has_reservation(909) and warehouse.take_reserved(909) == Catalog.BlockType.AIR,
 		"a destroyed stockpile cannot fulfill a stale inventory reservation")
 	_check(not manager.owns_task(hauling.get("id", -1), 808),
 		"a reserved HAUL loses ownership after the last destination disappears")
-	_check(manager.add_haul_task(loose) == -1 and world.deposit_resource(3, ORIGINAL_STOCKPILE) == null,
+	_check(manager.add_haul_task(loose) == -1 and world.deposit_resource(Catalog.BlockType.ORE, ORIGINAL_STOCKPILE) == null,
 		"removed stockpile coordinates remain ineligible for future deliveries")
 	scene.free()
 
@@ -191,18 +193,18 @@ func _test_bootstrap_interrupt() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var worker: Node = world.get_node("WorkerAI")
-	var body := _loose(world, 6)
+	var body := _loose(world, Catalog.BlockType.WOOD_PLANK)
 	worker.move_speed = 10.0
 	world.place_blueprint(TARGET, STOCKPILE, 0)
 	for frame in range(360):
 		_tick(world)
-		if worker.carried_material > 0:
+		if worker.carried_material > Catalog.BlockType.AIR:
 			break
-	_check(worker.carried_material == 6 and body.picked_up,
+	_check(worker.carried_material == Catalog.BlockType.WOOD_PLANK and body.picked_up,
 		"autonomous worker fetches a loose bootstrap item before construction")
 	worker.abort_task("Test bootstrap interruption")
 	var resources := _resources(world)
-	_check(worker.carried_material == 0 and resources.size() == 1 and resources[0].material_id == 6,
+	_check(worker.carried_material == Catalog.BlockType.AIR and resources.size() == 1 and resources[0].material_id == Catalog.BlockType.WOOD_PLANK,
 		"interrupting bootstrap restores exactly the carried physical material")
 	_check(not world.get_warehouse().is_active() and world.has_blueprint(TARGET),
 		"interrupted stockpile remains a blueprint and never activates HAUL")
@@ -215,7 +217,7 @@ func _test_bootstrap_completion() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	var manager: Node = world.get_node("TaskManager")
 	worker.move_speed = 10.0
-	_loose(world, 6)
+	_loose(world, Catalog.BlockType.WOOD_PLANK)
 	world.place_blueprint(TARGET, STOCKPILE, 2)
 	for frame in range(900):
 		_tick(world)
@@ -223,9 +225,9 @@ func _test_bootstrap_completion() -> void:
 			break
 	_check(world.get_voxel_material(TARGET) == STOCKPILE and not world.has_blueprint(TARGET),
 		"autonomous bootstrap commits requested stockpile ID from a loose plank")
-	_check(world.get_warehouse().has_stockpile(TARGET) and worker.carried_material == 0,
+	_check(world.get_warehouse().has_stockpile(TARGET) and worker.carried_material == Catalog.BlockType.AIR,
 		"only completed stockpile activates inventory and clears construction cargo")
-	var loose := _loose(world, 4)
+	var loose := _loose(world, Catalog.BlockType.GOLD)
 	_check(manager.add_haul_task(loose) > 0, "newly completed stockpile enables HAUL registration")
 	var saw_haul := false
 	for frame in range(900):
@@ -240,7 +242,7 @@ func _test_bootstrap_completion() -> void:
 		"post-bootstrap hauling serves the new stockpile from an adjacent reachable stance")
 	_check(not world.get_node("VoxelPathfinder").is_walkable(TARGET),
 		"the first delivered resource blocks passage over its stockpile plate")
-	_check(_resources(world).size() == 1 and worker.carried_material == 0,
+	_check(_resources(world).size() == 1 and worker.carried_material == Catalog.BlockType.AIR,
 		"bootstrap plus first delivery preserve one material per built object or live resource")
 	scene.free()
 
@@ -251,10 +253,10 @@ func _test_multiple_stockpiles() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	var second := Vector3i(10, 1, 8)
 	world.place_blueprint(second, STOCKPILE, 0)
-	_check(world.commit_build(second, 6), "second actual stockpile can be completed")
+	_check(world.commit_build(second, Catalog.BlockType.WOOD_PLANK), "second actual stockpile can be completed")
 	_check(world.get_warehouse().get_stockpile_cells().size() == 2,
 		"inventory discovers all built stockpiles")
-	var body: Node = world.deposit_resource(4, second)
+	var body: Node = world.deposit_resource(Catalog.BlockType.GOLD, second)
 	_check(body != null and world.to_local(body.global_position).distance_to(Vector3(second)) < 2.0,
 		"explicit delivery uses the selected stockpile's local storage area")
 	_check(worker._select_warehouse(Vector3i(11, 0, 8)) == second,

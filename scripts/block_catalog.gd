@@ -2,20 +2,41 @@ class_name BlockCatalog
 extends Node
 ## Scene registry initialized once on the main thread. Runtime workers receive
 ## immutable value snapshots; gameplay never scans prefab Nodes for metadata.
-const Definition = preload("res://scripts/block_definition.gd")
-const SMALL := 2
-const BRICK := 9
-const STOCKPILE := 10
+## Persistent byte IDs: never renumber these when editing scenes or save formats.
+## Trees are separate entities; GOLD is the historical demo support, not a trunk.
+enum BlockType {
+	AIR = 0,
+	DIRT = 1,
+	STONE = 2,
+	ORE = 3,
+	GOLD = 4,
+	WOOD_LOG = 5,
+	WOOD_PLANK = 6,
+	SWORD = 7,
+	# Byte 8 remains reserved; large blocks occupy two cells with the same ID.
+	LARGE_BLOCK = 9,
+	STOCKPILE = 10,
+	STAIRS = 11,
+	WEAPON_RACK = 12,
+	CHOPPING_BLOCK = 13,
+	FORGE = 14,
+	CUSTOM = 15, # First extension ID; authored prefabs can still use 15..255.
+}
+const SMALL: BlockType = BlockType.STONE # Compatibility aliases for old scripts.
+const BRICK: BlockType = BlockType.LARGE_BLOCK
+const STOCKPILE: BlockType = BlockType.STOCKPILE
 const STOCKPILE_HEIGHT := 0.15
-const STAIRS := 11
-const WEAPON_RACK := 12
-const CHOPPING_BLOCK := 13
-const FORGE := 14
-const WOOD_LOG := 5
-const WOOD_PLANK := 6
-const SWORD := 7
-const RESOURCE_TO_MATERIAL := [2, 3, 5, 6, 7]
+const STAIRS: BlockType = BlockType.STAIRS
+const WEAPON_RACK: BlockType = BlockType.WEAPON_RACK
+const CHOPPING_BLOCK: BlockType = BlockType.CHOPPING_BLOCK
+const FORGE: BlockType = BlockType.FORGE
+const WOOD_LOG: BlockType = BlockType.WOOD_LOG
+const WOOD_PLANK: BlockType = BlockType.WOOD_PLANK
+const SWORD: BlockType = BlockType.SWORD
+const RESOURCE_TO_MATERIAL := [BlockType.STONE, BlockType.ORE, BlockType.WOOD_LOG,
+	BlockType.WOOD_PLANK, BlockType.SWORD]
 const DEFAULT_CATALOG := "res://scenes/block_catalog.tscn"
+const BUILD_CATEGORY_ORDER := ["Kamień", "Drewno", "Funkcjonalne"]
 const STONE := Color("8cabb5")
 const STONE_LIGHT := Color("afc8cc")
 const GREEN := Color("426950")
@@ -28,15 +49,18 @@ const EARTH := Color("8c7950")
 const ORE := Color("bf8952")
 const PLANK := Color("dbb77e")
 @export var block_scenes: Array[PackedScene] = []
-static var BUILDABLE_IDS: Array[int] = []
-static var _definitions: Dictionary = {}
+static var BUILDABLE_IDS: Array[BlockType] = []
+static var _definitions: Dictionary[BlockType, Dictionary] = {}
+static var _build_categories: Array[String] = []
+static var _build_category_ids: Dictionary[String, Array] = {}
+static var _build_sections: Dictionary[String, Dictionary] = {}
 static var _initialized := false
 static var registry_revision: int = 0
 static var last_errors := PackedStringArray()
-static var _terrain_materials: Dictionary = {}
-static var _resource_materials: Dictionary = {}
-static var _resource_meshes: Dictionary = {}
-static var _resource_shapes: Dictionary = {}
+static var _terrain_materials: Dictionary[BlockType, StandardMaterial3D] = {}
+static var _resource_materials: Dictionary[BlockType, StandardMaterial3D] = {}
+static var _resource_meshes: Dictionary[BlockType, Mesh] = {}
+static var _resource_shapes: Dictionary[BlockType, Shape3D] = {}
 
 
 func _ready() -> void:
@@ -65,16 +89,17 @@ static func rebuild_registry(scenes: Array[PackedScene]) -> bool:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id():
 		push_error("BlockCatalog scene extraction is restricted to the main thread.")
 		return false
-	var collected := {}
+	var collected: Dictionary[BlockType, Dictionary] = {}
 	last_errors = PackedStringArray()
 	for scene: PackedScene in scenes:
 		var record := _read_scene(scene)
 		if record.is_empty():
 			continue
-		if collected.has(record.id):
+		var block_type := int(record.id) as BlockType
+		if collected.has(block_type):
 			last_errors.append("Duplicate block ID %d: %s" % [int(record.id), scene.resource_path])
 		else:
-			collected[record.id] = record
+			collected[block_type] = record
 	if not last_errors.is_empty() or collected.is_empty():
 		for message: String in last_errors:
 			push_error("BlockCatalog: " + message)
@@ -83,6 +108,7 @@ static func rebuild_registry(scenes: Array[PackedScene]) -> bool:
 		return false
 	_definitions = collected
 	BUILDABLE_IDS.assign(_definitions.keys())
+	_rebuild_build_groups()
 	_initialized = true
 	registry_revision += 1
 	return true
@@ -99,52 +125,131 @@ static func register_scene(scene: PackedScene) -> bool:
 		if not record.is_empty():
 			last_errors.append("Duplicate block ID %d" % int(record.id))
 		return false
-	_definitions[record.id] = record
-	BUILDABLE_IDS.append(int(record.id))
+	var block_type := int(record.id) as BlockType
+	_definitions[block_type] = record
+	BUILDABLE_IDS.append(block_type)
+	_rebuild_build_groups()
 	registry_revision += 1
 	return true
 
 
 static func _read_scene(scene: PackedScene) -> Dictionary:
-	var result: Dictionary = Definition.read_scene(scene)
+	# Lazy load avoids a preload cycle: BlockDefinition exports our enum type.
+	var definition_script: GDScript = load("res://scripts/block_definition.gd")
+	var result: Dictionary = definition_script.read_scene(scene)
 	if result.has("error"):
 		last_errors.append("%s: %s" % [scene.resource_path if scene != null else "<null scene>", str(result.error)])
 		return {}
+	# Resolve optional editor metadata once. Legacy and custom prefabs without
+	# labels still receive a deterministic place in the build selector.
+	var category := str(result.get("build_category", "")).strip_edges()
+	if category.is_empty():
+		var cost: Dictionary = result.cost
+		if result.is_functional:
+			category = "Funkcjonalne"
+		elif cost.has(BlockType.STONE):
+			category = "Kamień"
+		elif cost.has(BlockType.WOOD_PLANK):
+			category = "Drewno"
+		else:
+			category = "Kamień"
+	var subcategory := str(result.get("build_subcategory", "")).strip_edges()
+	if subcategory.is_empty():
+		subcategory = "Inne" if result.is_functional else "Podstawowe"
+	result.build_category = category
+	result.build_subcategory = subcategory
 	return result
 
 
-static func buildable_ids() -> Array[int]:
+static func _rebuild_build_groups() -> void:
+	_build_categories.clear()
+	_build_category_ids.clear()
+	_build_sections.clear()
+	for block_type: BlockType in BUILDABLE_IDS:
+		var record: Dictionary = _definitions[block_type]
+		var category: String = record.build_category
+		var subcategory: String = record.build_subcategory
+		if not _build_category_ids.has(category):
+			_build_category_ids[category] = []
+			_build_sections[category] = {}
+		_build_category_ids[category].append(block_type)
+		if not _build_sections[category].has(subcategory):
+			_build_sections[category][subcategory] = []
+		_build_sections[category][subcategory].append(block_type)
+	for category: String in BUILD_CATEGORY_ORDER:
+		if _build_category_ids.has(category):
+			_build_categories.append(category)
+	for category: String in _build_category_ids:
+		if not _build_categories.has(category):
+			_build_categories.append(category)
+
+
+static func buildable_ids() -> Array[BlockType]:
 	_ensure()
 	return BUILDABLE_IDS.duplicate()
 
 
-static func is_buildable(block_id: int) -> bool:
+## Build selector metadata comes from the cached prefab registry. Returned
+## arrays are copies; callers can filter them without modifying the catalogue.
+static func build_category(block_type: BlockType) -> String:
 	_ensure()
-	return _definitions.has(block_id)
+	return str(_definitions.get(block_type, {}).get("build_category", ""))
 
 
-static func definition(block_id: int) -> Dictionary:
+static func build_subcategory(block_type: BlockType) -> String:
 	_ensure()
-	return (_definitions.get(block_id, {}) as Dictionary).duplicate(true)
+	return str(_definitions.get(block_type, {}).get("build_subcategory", ""))
 
 
-static func get_scene(block_id: int) -> PackedScene:
+static func build_categories() -> Array[String]:
 	_ensure()
-	return _definitions.get(block_id, {}).get("scene") as PackedScene
+	return _build_categories.duplicate()
 
 
-static func is_functional(block_id: int) -> bool:
+static func build_subcategories(category: String) -> Array[String]:
 	_ensure()
-	return bool(_definitions.get(block_id, {}).get("is_functional", false))
+	var sections: Array[String] = []
+	sections.assign((_build_sections.get(category, {}) as Dictionary).keys())
+	return sections
 
 
-static func navigation_obstacle(block_id: int) -> bool:
+static func build_ids_in_category(category: String, subcategory: String = "") -> Array[BlockType]:
 	_ensure()
-	return bool(_definitions.get(block_id, {}).get("nav_obstacle", false))
+	var ids: Array[BlockType] = []
+	if subcategory.is_empty():
+		ids.assign(_build_category_ids.get(category, []))
+	else:
+		ids.assign((_build_sections.get(category, {}) as Dictionary).get(subcategory, []))
+	return ids
 
 
-static func instantiate_preview(block_id: int) -> Node3D:
-	var scene := get_scene(block_id)
+static func is_buildable(block_type: BlockType) -> bool:
+	_ensure()
+	return _definitions.has(block_type)
+
+
+static func definition(block_type: BlockType) -> Dictionary:
+	_ensure()
+	return (_definitions.get(block_type, {}) as Dictionary).duplicate(true)
+
+
+static func get_scene(block_type: BlockType) -> PackedScene:
+	_ensure()
+	return _definitions.get(block_type, {}).get("scene") as PackedScene
+
+
+static func is_functional(block_type: BlockType) -> bool:
+	_ensure()
+	return bool(_definitions.get(block_type, {}).get("is_functional", false))
+
+
+static func navigation_obstacle(block_type: BlockType) -> bool:
+	_ensure()
+	return bool(_definitions.get(block_type, {}).get("nav_obstacle", false))
+
+
+static func instantiate_preview(block_type: BlockType) -> Node3D:
+	var scene := get_scene(block_type)
 	if scene == null:
 		return null
 	var wrapper := Node3D.new()
@@ -152,9 +257,9 @@ static func instantiate_preview(block_id: int) -> Node3D:
 	wrapper.process_mode = Node.PROCESS_MODE_DISABLED
 	var instance := scene.instantiate() as Node3D
 	_sanitize_preview(instance)
-	instance.position += _definitions[block_id].anchor_offset
+	instance.position += _definitions[block_type].anchor_offset
 	wrapper.add_child(instance)
-	wrapper.set_meta("block_id", block_id)
+	wrapper.set_meta("block_id", block_type) # Stable metadata key used by previews.
 	return wrapper
 
 
@@ -196,8 +301,8 @@ static func _sanitize_preview(node: Node) -> void:
 
 static func snapshot_mesher_definitions() -> Dictionary:
 	_ensure()
-	var snapshot := {}
-	for id: int in _definitions:
+	var snapshot: Dictionary[BlockType, Dictionary] = {}
+	for id: BlockType in _definitions:
 		var data: Dictionary = _definitions[id]
 		snapshot[id] = {
 			"is_functional": data.is_functional, "greedy_cube": data.greedy_cube,
@@ -207,150 +312,153 @@ static func snapshot_mesher_definitions() -> Dictionary:
 	return snapshot
 
 
-static func mesh_material(block_id: int, material_index: int) -> Material:
+static func mesh_material(block_type: BlockType, material_index: int) -> Material:
 	_ensure()
-	var materials: Array = _definitions.get(block_id, {}).get("materials", [])
+	var materials: Array = _definitions.get(block_type, {}).get("materials", [])
 	return materials[material_index] if material_index >= 0 and material_index < materials.size() else null
 
 
-static func display_name(block_id: int) -> String:
+static func display_name(block_type: BlockType) -> String:
 	_ensure()
-	return str(_definitions.get(block_id, {}).get("name", "Nieznany blok"))
+	return str(_definitions.get(block_type, {}).get("name", "Nieznany blok"))
 
 
-static func build_cost(block_id: int) -> Dictionary:
+static func build_cost(block_type: BlockType) -> Dictionary[BlockType, int]:
 	_ensure()
-	return (_definitions.get(block_id, {}).get("cost", {}) as Dictionary).duplicate()
+	var cost: Dictionary[BlockType, int] = {}
+	cost.assign(_definitions.get(block_type, {}).get("cost", {}))
+	return cost
 
 
-static func build_material(block_id: int) -> int:
-	var cost := build_cost(block_id)
-	return int(cost.keys()[0]) if not cost.is_empty() else 0
+static func build_material(block_type: BlockType) -> BlockType:
+	var cost := build_cost(block_type)
+	return int(cost.keys()[0]) as BlockType if not cost.is_empty() else BlockType.AIR
 
 
-static func build_materials(block_id: int) -> Array[int]:
+static func build_materials(block_type: BlockType) -> Array[int]:
 	var result: Array[int] = []
-	var cost := build_cost(block_id)
-	for material_id: int in cost:
+	var cost := build_cost(block_type)
+	for material_id: BlockType in cost:
 		for _index in range(int(cost[material_id])):
 			result.append(material_id)
 	return result
 
 
-static func cost_text(block_id: int) -> String:
+static func cost_text(block_type: BlockType) -> String:
 	var parts := PackedStringArray()
-	var cost := build_cost(block_id)
-	for material_id: int in cost:
+	var cost := build_cost(block_type)
+	for material_id: BlockType in cost:
 		parts.append("%d × %s" % [int(cost[material_id]), resource_name(material_id)])
 	return " + ".join(parts) if not parts.is_empty() else "Brak receptury"
 
 
-static func resource_name(material_id: int) -> String:
+static func resource_name(material_id: BlockType) -> String:
 	match material_id:
-		SMALL: return "kamień"
-		3: return "ruda"
-		WOOD_LOG: return "kłoda"
-		WOOD_PLANK: return "deska"
-		SWORD: return "miecz"
+		BlockType.STONE: return "kamień"
+		BlockType.ORE: return "ruda"
+		BlockType.WOOD_LOG: return "kłoda"
+		BlockType.WOOD_PLANK: return "deska"
+		BlockType.SWORD: return "miecz"
 	return "surowiec"
 
 
-static func craft_inputs(block_id: int) -> Array[int]:
+static func craft_inputs(block_type: BlockType) -> Array[int]:
 	_ensure()
 	var inputs: Array[int] = []
-	inputs.assign(_definitions.get(block_id, {}).get("craft_inputs", []))
+	inputs.assign(_definitions.get(block_type, {}).get("craft_inputs", []))
 	return inputs
 
 
-static func craft_output_material(block_id: int) -> int:
+static func craft_output_material(block_type: BlockType) -> BlockType:
 	_ensure()
-	return int(_definitions.get(block_id, {}).get("craft_output", 0))
+	return int(_definitions.get(block_type, {}).get("craft_output", BlockType.AIR)) as BlockType
 
 
-static func craft_output_count(block_id: int) -> int:
+static func craft_output_count(block_type: BlockType) -> int:
 	_ensure()
-	return int(_definitions.get(block_id, {}).get("craft_output_count", 0))
+	return int(_definitions.get(block_type, {}).get("craft_output_count", 0))
 
 
-static func craft_seconds(block_id: int = CHOPPING_BLOCK) -> float:
+static func craft_seconds(block_type: BlockType = BlockType.CHOPPING_BLOCK) -> float:
 	_ensure()
-	return float(_definitions.get(block_id, {}).get("craft_seconds", 2.0))
+	return float(_definitions.get(block_type, {}).get("craft_seconds", 2.0))
 
 
-static func craft_text(block_id: int) -> String:
-	var counts := {}
-	for input: int in craft_inputs(block_id):
-		counts[input] = int(counts.get(input, 0)) + 1
+static func craft_text(block_type: BlockType) -> String:
+	var counts: Dictionary[BlockType, int] = {}
+	for input: int in craft_inputs(block_type):
+		var material := input as BlockType
+		counts[material] = int(counts.get(material, 0)) + 1
 	if counts.is_empty():
 		return "Brak receptury"
 	var parts := PackedStringArray()
-	for material: int in counts:
+	for material: BlockType in counts:
 		parts.append("%d %s" % [int(counts[material]), resource_name(material)])
-	var output := craft_output_material(block_id)
-	var output_name := "deski" if output == WOOD_PLANK and craft_output_count(block_id) == 2 else resource_name(output)
-	return "%s → %d %s" % [" + ".join(parts), craft_output_count(block_id), output_name]
+	var output := craft_output_material(block_type)
+	var output_name := "deski" if output == BlockType.WOOD_PLANK and craft_output_count(block_type) == 2 else resource_name(output)
+	return "%s → %d %s" % [" + ".join(parts), craft_output_count(block_type), output_name]
 
 
-static func resource_material(block_id: int) -> int:
+static func resource_material(block_type: BlockType) -> BlockType:
 	# Functional IDs describe an object, not an index in the raw-resource palette.
-	if block_id >= 1 and block_id <= SWORD:
-		return block_id
-	return build_material(block_id)
+	if block_type >= BlockType.DIRT and block_type <= BlockType.SWORD:
+		return block_type
+	return build_material(block_type)
 
 
-static func is_resource_material(material_id: int) -> bool:
+static func is_resource_material(material_id: BlockType) -> bool:
 	# IDs 1/4 remain valid for old PoC fixtures. Natural island drops are 2/3/5.
-	return material_id >= 1 and material_id <= SWORD
+	return material_id >= BlockType.DIRT and material_id <= BlockType.SWORD
 
 
-static func terrain_color(material_id: int) -> Color:
+static func terrain_color(material_id: BlockType) -> Color:
 	match material_id:
-		1: return EARTH
-		2: return STONE
-		3: return ORE
-		4: return GOLD
-		WOOD_LOG: return WOOD
-		WOOD_PLANK: return PLANK
-		SWORD: return METAL
+		BlockType.DIRT: return EARTH
+		BlockType.STONE: return STONE
+		BlockType.ORE: return ORE
+		BlockType.GOLD: return GOLD
+		BlockType.WOOD_LOG: return WOOD
+		BlockType.WOOD_PLANK: return PLANK
+		BlockType.SWORD: return METAL
 	return Color.TRANSPARENT
 
 
-static func terrain_material(material_id: int) -> StandardMaterial3D:
+static func terrain_material(material_id: BlockType) -> StandardMaterial3D:
 	# Separate ore surfaces retain metalness even when a chunk uses vertex colors.
 	if not _terrain_materials.has(material_id):
 		var material := StandardMaterial3D.new()
 		material.vertex_color_use_as_albedo = true
 		material.vertex_color_is_srgb = true
-		material.roughness = 0.28 if material_id == 3 else 0.9
-		material.metallic = 0.72 if material_id == 3 else 0.0
+		material.roughness = 0.28 if material_id == BlockType.ORE else 0.9
+		material.metallic = 0.72 if material_id == BlockType.ORE else 0.0
 		_terrain_materials[material_id] = material
 	return _terrain_materials[material_id]
 
 
-static func resource_visual_material(material_id: int) -> StandardMaterial3D:
+static func resource_visual_material(material_id: BlockType) -> StandardMaterial3D:
 	if not _resource_materials.has(material_id):
 		var material := StandardMaterial3D.new()
 		material.albedo_color = terrain_color(material_id)
-		material.roughness = 0.27 if material_id in [3, 4, SWORD] else 0.82
-		material.metallic = 0.8 if material_id in [3, 4, SWORD] else 0.0
+		material.roughness = 0.27 if material_id in [BlockType.ORE, BlockType.GOLD, BlockType.SWORD] else 0.82
+		material.metallic = 0.8 if material_id in [BlockType.ORE, BlockType.GOLD, BlockType.SWORD] else 0.0
 		_resource_materials[material_id] = material
 	return _resource_materials[material_id]
 
 
-static func resource_mesh(material_id: int) -> Mesh:
+static func resource_mesh(material_id: BlockType) -> Mesh:
 	if _resource_meshes.has(material_id):
 		return _resource_meshes[material_id]
 	var mesh: Mesh
-	if material_id == WOOD_LOG:
+	if material_id == BlockType.WOOD_LOG:
 		mesh = _create_log_mesh()
-	elif material_id == SWORD:
+	elif material_id == BlockType.SWORD:
 		mesh = _create_sword_mesh()
-	elif material_id == WOOD_PLANK:
+	elif material_id == BlockType.WOOD_PLANK:
 		var plank := BoxMesh.new()
 		plank.size = Vector3(0.38, 0.12, 0.38)
 		plank.material = resource_visual_material(material_id)
 		mesh = plank
-	elif material_id in [3, 4]:
+	elif material_id in [BlockType.ORE, BlockType.GOLD]:
 		var ore := SphereMesh.new()
 		ore.radius = 0.2
 		ore.height = 0.4
@@ -367,13 +475,13 @@ static func resource_mesh(material_id: int) -> Mesh:
 	return mesh
 
 
-static func resource_shape(material_id: int) -> Shape3D:
+static func resource_shape(material_id: BlockType) -> Shape3D:
 	if not _resource_shapes.has(material_id):
 		var shape := BoxShape3D.new()
 		# Conservative boxes prevent rolling logs from endlessly waking stockpiles.
 		# Magazyn wyrównuje orientację i układa stos według wysokości shape.
-		shape.size = Vector3(0.38, 0.24, 0.38) if material_id == WOOD_LOG else Vector3.ONE * 0.4
-		if material_id in [WOOD_PLANK, SWORD]:
+		shape.size = Vector3(0.38, 0.24, 0.38) if material_id == BlockType.WOOD_LOG else Vector3.ONE * 0.4
+		if material_id in [BlockType.WOOD_PLANK, BlockType.SWORD]:
 			shape.size = Vector3(0.38, 0.12, 0.38)
 		_resource_shapes[material_id] = shape
 	return _resource_shapes[material_id]
@@ -409,7 +517,7 @@ static func _create_log_mesh() -> ArrayMesh:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# The primitive's Y axis becomes horizontal Z, centered on its body origin.
 	surface.append_from(bark, 0, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3.ZERO))
-	surface.set_material(resource_visual_material(WOOD_LOG))
+	surface.set_material(resource_visual_material(BlockType.WOOD_LOG))
 	surface.commit(mesh)
 	var cut := CylinderMesh.new()
 	cut.top_radius = 0.12
@@ -428,11 +536,11 @@ static func _create_log_mesh() -> ArrayMesh:
 	return mesh
 
 
-static func footprint(block_id: int, rotation: int = 0) -> Array[Vector3i]:
+static func footprint(block_type: BlockType, rotation: int = 0) -> Array[Vector3i]:
 	var result: Array[Vector3i] = []
-	if not is_buildable(block_id):
+	if not is_buildable(block_type):
 		return result
-	var dimensions := dimensions(block_id)
+	var dimensions := dimensions(block_type)
 	var minimum := Vector3i.ZERO
 	for x in range(dimensions.x):
 		for y in range(dimensions.y):
@@ -445,9 +553,9 @@ static func footprint(block_id: int, rotation: int = 0) -> Array[Vector3i]:
 	return result
 
 
-static func placement_transform(block_id: int, rotation: int, cell: Vector3i) -> Transform3D:
+static func placement_transform(block_type: BlockType, rotation: int, cell: Vector3i) -> Transform3D:
 	var orientation := _rotation_basis(rotation)
-	var dimensions := Vector3(dimensions(block_id))
+	var dimensions := Vector3(dimensions(block_type))
 	var minimum := Vector3.ZERO
 	# Rotate the eight geometric corners, not the cell indices. A voxel rotated
 	# 90 degrees around its origin also needs its one-unit width translated.
@@ -459,25 +567,25 @@ static func placement_transform(block_id: int, rotation: int, cell: Vector3i) ->
 	return Transform3D(orientation, Vector3(cell) - minimum)
 
 
-static func dimensions(block_id: int) -> Vector3i:
+static func dimensions(block_type: BlockType) -> Vector3i:
 	_ensure()
-	return _definitions.get(block_id, {}).get("dimensions", Vector3i.ZERO)
+	return _definitions.get(block_type, {}).get("dimensions", Vector3i.ZERO)
 
 
-static func _dimensions(block_id: int) -> Vector3i:
-	return dimensions(block_id)
+static func _dimensions(block_type: BlockType) -> Vector3i:
+	return dimensions(block_type)
 
 
-static func geometry_boxes(block_id: int) -> Array[AABB]:
+static func geometry_boxes(block_type: BlockType) -> Array[AABB]:
 	_ensure()
 	var boxes: Array[AABB] = []
-	boxes.assign(_definitions.get(block_id, {}).get("geometry_boxes", []))
+	boxes.assign(_definitions.get(block_type, {}).get("geometry_boxes", []))
 	return boxes
 
 
-static func create_mesh(block_id: int) -> ArrayMesh:
+static func create_mesh(block_type: BlockType) -> ArrayMesh:
 	_ensure()
-	return _definitions[block_id].mesh if _definitions.has(block_id) else ArrayMesh.new()
+	return _definitions[block_type].mesh if _definitions.has(block_type) else ArrayMesh.new()
 
 
 static func _rotate_cell(cell: Vector3i, rotation: int) -> Vector3i:

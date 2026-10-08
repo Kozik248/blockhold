@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Catalog = preload("res://scripts/block_catalog.gd")
 ## Real input, modal navigation, frozen simulation and persisted graphics choices.
 ## Writes only an isolated .godot config; -- --capture adds rendered screenshots.
 
@@ -211,7 +213,7 @@ func _run() -> void:
 	_check(not game.get_node("IslandLighting/VoidFog").visible, "disabling fog also hides the local FogVolume")
 	var crystal: Node = world.get_home_crystal()
 	var flow: Node = game.get_node("GameFlowManager")
-	var body: Node = world.spawn_debris(2, world.to_global(Vector3(32.5, 40, 32.5)))
+	var body: Node = world.spawn_debris(Catalog.BlockType.STONE, world.to_global(Vector3(32.5, 40, 32.5)))
 	world.get_enemy_spawner().seconds_remaining = 14.0
 	world.get_enemy_spawner().spawning_enabled = true
 	await create_timer(0.08).timeout

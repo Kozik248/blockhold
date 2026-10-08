@@ -48,7 +48,7 @@ func _empty() -> PackedByteArray:
 	return data
 
 
-func _put(data: PackedByteArray, cell: Vector3i, block_id: int = 2) -> void:
+func _put(data: PackedByteArray, cell: Vector3i, block_id: Catalog.BlockType = Catalog.BlockType.STONE) -> void:
 	data[Integrity.index_of(cell)] = block_id
 
 
@@ -57,9 +57,9 @@ func _floor(with_detour: bool = true) -> PackedByteArray:
 	for x in range(3, 8):
 		for z in range(4, 7) if with_detour else [5]:
 			_put(data, Vector3i(x, 0, z))
-	_put(data, PLATE, Catalog.STOCKPILE)
+	_put(data, PLATE, Catalog.BlockType.STOCKPILE)
 	if with_detour:
-		_put(data, SECOND, Catalog.STOCKPILE)
+		_put(data, SECOND, Catalog.BlockType.STOCKPILE)
 	return data
 
 
@@ -98,7 +98,7 @@ func _test_flat_height_and_clearance() -> void:
 func _test_actual_step_limit() -> void:
 	var nav := Pathfinder.new()
 	var data := _empty()
-	_put(data, PLATE, Catalog.STOCKPILE)
+	_put(data, PLATE, Catalog.BlockType.STOCKPILE)
 	var cube := PLATE + Vector3i.RIGHT
 	var too_high := PLATE + Vector3i.LEFT + Vector3i.UP
 	_put(data, cube)
@@ -189,12 +189,12 @@ func _test_cached_initial_occupancy() -> void:
 	_check(nav.is_stockpile_blocked(PLATE) and nav.is_stockpile_blocked(SECOND) and _signals == 1,
 		"first full graph rebuild applies the cached occupancy mask")
 	var data := _floor()
-	_put(data, PLATE, 0)
+	_put(data, PLATE, Catalog.BlockType.AIR)
 	var changed: Array[Vector3i] = [PLATE]
 	nav.update_cells(data, changed)
 	_check(not nav.is_stockpile_blocked(PLATE) and nav.is_walkable(PLATE + Vector3i.DOWN),
 		"removing a stockpile restores its ground despite a previous occupancy snapshot")
-	_put(data, PLATE, Catalog.STOCKPILE)
+	_put(data, PLATE, Catalog.BlockType.STOCKPILE)
 	nav.update_cells(data, changed)
 	_check(nav.is_stockpile_blocked(PLATE) and not nav.is_walkable(PLATE),
 		"a cell mutation cannot bypass the authoritative occupancy snapshot")
@@ -251,10 +251,10 @@ func _test_stair_plate_connections() -> void:
 	var low_plate := stair + Vector3i.BACK
 	var high_plate := stair + Vector3i.FORWARD + Vector3i.UP
 	var side_plate := stair + Vector3i.RIGHT
-	_put(data, stair, Catalog.STAIRS)
-	_put(data, low_plate, Catalog.STOCKPILE)
-	_put(data, high_plate, Catalog.STOCKPILE)
-	_put(data, side_plate, Catalog.STOCKPILE)
+	_put(data, stair, Catalog.BlockType.STAIRS)
+	_put(data, low_plate, Catalog.BlockType.STOCKPILE)
+	_put(data, high_plate, Catalog.BlockType.STOCKPILE)
+	_put(data, side_plate, Catalog.BlockType.STOCKPILE)
 	nav.rebuild(data)
 	_check(nav.can_step(low_plate, stair) and nav.can_step(stair, low_plate),
 		"15 cm plate connects safely to the staircase's low entrance")

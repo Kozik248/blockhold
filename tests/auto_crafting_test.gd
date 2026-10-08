@@ -61,9 +61,9 @@ func _fixture(with_warehouse: bool = true) -> Node:
 	scene.get_node("CameraBase").controls_enabled = false
 	for z in range(1, 15):
 		for x in range(1, 15):
-			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = 2
+			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = Catalog.BlockType.STONE
 	if with_warehouse:
-		world._register_block(STOCKPILE, Catalog.STOCKPILE, 0, Catalog.WOOD_PLANK)
+		world._register_block(STOCKPILE, Catalog.BlockType.STOCKPILE, 0, Catalog.BlockType.WOOD_PLANK)
 	_sync(world)
 	var worker: Node = world.get_node("WorkerAI")
 	worker.autonomy_enabled = true
@@ -77,13 +77,13 @@ func _sync(world: Node) -> void:
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 
 
-func _station(world: Node, cell := STATION, block_id: int = Catalog.CHOPPING_BLOCK) -> void:
-	world._register_block(cell, block_id, 0, 2)
+func _station(world: Node, cell := STATION, block_id: Catalog.BlockType = Catalog.BlockType.CHOPPING_BLOCK) -> void:
+	world._register_block(cell, block_id, 0, Catalog.BlockType.STONE)
 	_sync(world)
 	_check(world.is_crafting_station(cell), "fixture installs a built workstation")
 
 
-func _stored(world: Node, material: int) -> Node:
+func _stored(world: Node, material: Catalog.BlockType) -> Node:
 	var body: Node = StockpileFixture.deposit(world, material)
 	_check(body != null, "fixture deposits an exact physical resource")
 	if body != null:
@@ -94,7 +94,7 @@ func _stored(world: Node, material: int) -> Node:
 	return body
 
 
-func _loose(world: Node, material: int, location := Vector3(4.5, 1.25, 5.5), awake: bool = false) -> Node:
+func _loose(world: Node, material: Catalog.BlockType, location := Vector3(4.5, 1.25, 5.5), awake: bool = false) -> Node:
 	var body: Node = world.spawn_debris(material, world.to_global(location))
 	body.freeze = true
 	body.sleeping = not awake
@@ -117,7 +117,7 @@ func _job(manager: Node, id: int) -> Dictionary:
 	return {}
 
 
-func _resources(world: Node, material: int) -> Array[Node]:
+func _resources(world: Node, material: Catalog.BlockType) -> Array[Node]:
 	var found: Array[Node] = []
 	for body: Node in world.get_node("Debris").get_children():
 		if not body.is_queued_for_deletion() and not body.picked_up and body.material_id == material:
@@ -156,13 +156,13 @@ func _test_missing_prerequisites() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
-	_check(world.place_blueprint(TARGET, Catalog.STAIRS), "plank-cost BUILD accepts a blueprint before ingredients exist")
+	_check(world.place_blueprint(TARGET, Catalog.BlockType.STAIRS), "plank-cost BUILD accepts a blueprint before ingredients exist")
 	var build: Dictionary = _jobs(manager, Tasks.TaskType.BUILD)[0]
-	_stored(world, Catalog.WOOD_LOG)
+	_stored(world, Catalog.BlockType.WOOD_LOG)
 	_poll(manager)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty() and build.state == Tasks.TaskState.PENDING,
 		"a missing built workstation leaves construction pending without phantom production")
-	_check(world.place_blueprint(STATION, Catalog.CHOPPING_BLOCK), "an unfinished workstation can be planned")
+	_check(world.place_blueprint(STATION, Catalog.BlockType.CHOPPING_BLOCK), "an unfinished workstation can be planned")
 	_poll(manager)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty(), "a ghost workstation cannot satisfy recipe dependencies")
 	world._erase_blueprint(STATION)
@@ -177,12 +177,12 @@ func _test_missing_prerequisites() -> void:
 	world = scene.get_node("VoxelWorldManager")
 	manager = world.get_node("TaskManager")
 	_station(world)
-	world.place_blueprint(TARGET, Catalog.STAIRS)
-	_stored(world, 2)
-	_stored(world, 3)
+	world.place_blueprint(TARGET, Catalog.BlockType.STAIRS)
+	_stored(world, Catalog.BlockType.STONE)
+	_stored(world, Catalog.BlockType.ORE)
 	_poll(manager)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty(), "stone and ore cannot substitute the missing raw log")
-	_stored(world, Catalog.WOOD_LOG)
+	_stored(world, Catalog.BlockType.WOOD_LOG)
 	_poll(manager)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).size() == 1, "new raw input unlocks a previously pending dependency")
 	scene.free()
@@ -194,9 +194,9 @@ func _test_shared_batch_and_polling() -> void:
 	var manager: Node = world.get_node("TaskManager")
 	_station(world)
 	for index in range(3):
-		_stored(world, Catalog.WOOD_LOG)
-	world.place_blueprint(TARGET, Catalog.STAIRS)
-	world.place_blueprint(TARGET + Vector3i.RIGHT * 3, Catalog.STOCKPILE)
+		_stored(world, Catalog.BlockType.WOOD_LOG)
+	world.place_blueprint(TARGET, Catalog.BlockType.STAIRS)
+	world.place_blueprint(TARGET + Vector3i.RIGHT * 3, Catalog.BlockType.STOCKPILE)
 	_poll(manager, 120)
 	var craft: Array[Dictionary] = _jobs(manager, Tasks.TaskType.CRAFT_PLANKS)
 	_check(craft.size() == 1, "four worker identities polling 120 times share a single two-plank output batch")
@@ -218,9 +218,9 @@ func _test_shared_batch_and_polling() -> void:
 	manager = world.get_node("TaskManager")
 	_station(world)
 	for index in range(4):
-		_stored(world, Catalog.WOOD_LOG)
+		_stored(world, Catalog.BlockType.WOOD_LOG)
 	for index in range(5):
-		world.place_blueprint(Vector3i(3 + index * 2, 1, 10), Catalog.STOCKPILE)
+		world.place_blueprint(Vector3i(3 + index * 2, 1, 10), Catalog.BlockType.STOCKPILE)
 	_poll(manager, 100)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).size() == 3,
 		"five one-plank construction bills request exactly three two-plank batches")
@@ -232,9 +232,9 @@ func _test_pending_raw_budget() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
 	_station(world)
-	_stored(world, Catalog.WOOD_LOG)
+	_stored(world, Catalog.BlockType.WOOD_LOG)
 	for index in range(3):
-		world.place_blueprint(Vector3i(4 + index * 3, 1, 10), Catalog.STOCKPILE)
+		world.place_blueprint(Vector3i(4 + index * 3, 1, 10), Catalog.BlockType.STOCKPILE)
 	# Wszyscy widzą popyt, ale nie mogą dojść do stacji. Produkcja pozostaje
 	# PENDING, a jej kłoda nadal fizycznie leży w magazynie bez rezerwacji.
 	manager._resolve_crafting_dependencies()
@@ -245,16 +245,16 @@ func _test_pending_raw_budget() -> void:
 		manager.get_next_task(START, 501, excluded)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).size() == 1,
 		"one unreserved log cannot fund multiple pending batches when all workers exclude the station")
-	_check(world.get_warehouse().available_count(INVALID, Catalog.WOOD_LOG) == 1,
+	_check(world.get_warehouse().available_count(INVALID, Catalog.BlockType.WOOD_LOG) == 1,
 		"forecast accounting does not physically reserve or consume the log of a pending recipe")
-	_stored(world, Catalog.WOOD_LOG)
+	_stored(world, Catalog.BlockType.WOOD_LOG)
 	manager._resolve_crafting_dependencies()
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).size() == 2,
 		"a second real log unlocks exactly the remaining third plank's batch")
 	var supply: Dictionary = {}
 	var plans: Array[Dictionary] = []
-	var ancestors: Array[int] = [Catalog.WOOD_PLANK]
-	_check(not manager._plan_material(Catalog.WOOD_PLANK, 1, supply, plans, TARGET, ancestors)
+	var ancestors: Array[int] = [Catalog.BlockType.WOOD_PLANK]
+	_check(not manager._plan_material(Catalog.BlockType.WOOD_PLANK, 1, supply, plans, TARGET, ancestors)
 		and plans.is_empty(), "a recipe ancestor guard rejects cyclic dependencies without creating tasks")
 	scene.free()
 
@@ -265,23 +265,23 @@ func _test_transport_credit() -> void:
 	var manager: Node = world.get_node("TaskManager")
 	var worker: Node = world.get_node("WorkerAI")
 	_station(world)
-	_stored(world, Catalog.WOOD_LOG)
-	world.place_blueprint(TARGET, Catalog.STOCKPILE)
-	var plank: Node = StockpileFixture.deposit(world, Catalog.WOOD_PLANK)
+	_stored(world, Catalog.BlockType.WOOD_LOG)
+	world.place_blueprint(TARGET, Catalog.BlockType.STOCKPILE)
+	var plank: Node = StockpileFixture.deposit(world, Catalog.BlockType.WOOD_PLANK)
 	plank.set_physics_process(false)
-	_check(plank.sleeping and plank.freeze and world.get_warehouse().available_count(INVALID, Catalog.WOOD_PLANK) == 1,
+	_check(plank.sleeping and plank.freeze and world.get_warehouse().available_count(INVALID, Catalog.BlockType.WOOD_PLANK) == 1,
 		"typed pallet deposit is frozen and immediately available without Jolt settling")
 	_poll(manager, 30)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty(),
 		"a deposited physical plank prevents duplicate automatic production")
 	plank.free()
 	worker.current_task = {"type": Tasks.TaskType.HAUL}
-	worker.carried_material = Catalog.WOOD_PLANK
+	worker.carried_material = Catalog.BlockType.WOOD_PLANK
 	_poll(manager, 30)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty(),
 		"a plank carried by a HAUL worker remains credited between physical bodies")
 	worker.current_task = {}
-	worker.carried_material = 0
+	worker.carried_material = Catalog.BlockType.AIR
 	scene.free()
 
 
@@ -290,11 +290,11 @@ func _test_manual_output_credit() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
 	_station(world)
-	_stored(world, Catalog.WOOD_LOG)
-	_stored(world, Catalog.WOOD_LOG)
+	_stored(world, Catalog.BlockType.WOOD_LOG)
+	_stored(world, Catalog.BlockType.WOOD_LOG)
 	var manual_id: int = manager.add_craft_task(STATION)
-	world.place_blueprint(TARGET, Catalog.STOCKPILE)
-	world.place_blueprint(TARGET + Vector3i.RIGHT * 3, Catalog.STOCKPILE)
+	world.place_blueprint(TARGET, Catalog.BlockType.STOCKPILE)
+	world.place_blueprint(TARGET + Vector3i.RIGHT * 3, Catalog.BlockType.STOCKPILE)
 	_poll(manager, 40)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).size() == 1 and not _job(manager, manual_id).is_empty(),
 		"an existing explicit recipe credits both its outputs against implicit construction demand")
@@ -308,9 +308,9 @@ func _test_output_gap_and_reentrancy() -> void:
 	var worker: Node = world.get_node("WorkerAI")
 	_station(world)
 	for index in range(3):
-		_stored(world, Catalog.WOOD_LOG)
-	world.place_blueprint(TARGET, Catalog.STOCKPILE)
-	world.place_blueprint(TARGET + Vector3i.RIGHT * 3, Catalog.STOCKPILE)
+		_stored(world, Catalog.BlockType.WOOD_LOG)
+	world.place_blueprint(TARGET, Catalog.BlockType.STOCKPILE)
+	world.place_blueprint(TARGET + Vector3i.RIGHT * 3, Catalog.BlockType.STOCKPILE)
 	var working := _run_to_work(world, Tasks.TaskType.CRAFT_PLANKS)
 	_check(working, "autonomous worker executes an implicit recipe without a manual production click")
 	if not working:
@@ -322,11 +322,11 @@ func _test_output_gap_and_reentrancy() -> void:
 		reentrant_claims.append(manager.get_next_task(TARGET, 202))
 	manager.tasks_changed.connect(reenter, CONNECT_ONE_SHOT)
 	_tick(world, 2.01)
-	_check(_job(manager, id).is_empty() and _resources(world, Catalog.WOOD_PLANK).size() == 2,
+	_check(_job(manager, id).is_empty() and _resources(world, Catalog.BlockType.WOOD_PLANK).size() == 2,
 		"one automatic recipe completes into exactly two live physical planks")
 	_check(not reentrant_claims.is_empty() and _jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty(),
 		"completion notification cannot request a second recipe before physical output is published")
-	var planks := _resources(world, Catalog.WOOD_PLANK)
+	var planks := _resources(world, Catalog.BlockType.WOOD_PLANK)
 	_check(planks.all(func(body: Node) -> bool: return not body.sleeping and not body.stored),
 		"new output promise survives the awake-body interval before HAUL registration")
 	_poll(manager, 60)
@@ -348,8 +348,8 @@ func _test_output_gap_and_reentrancy() -> void:
 		_check(manager.get_build_resource(first.id) != manager.get_build_resource(second.id)
 			and manager.is_build_resource_loose(first.id) and manager.is_build_resource_loose(second.id),
 			"two builders lock distinct output bodies without sharing a receipt")
-		_check(manager.take_build_resource(first.id, 301) == Catalog.WOOD_PLANK
-			and manager.take_build_resource(second.id, 302) == Catalog.WOOD_PLANK,
+		_check(manager.take_build_resource(first.id, 301) == Catalog.BlockType.WOOD_PLANK
+			and manager.take_build_resource(second.id, 302) == Catalog.BlockType.WOOD_PLANK,
 			"both matching planks can be consumed exactly once through their owning receipts")
 	_poll(manager, 30)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty(),
@@ -362,8 +362,8 @@ func _test_station_lifecycle() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
 	_station(world)
-	var log_body := _stored(world, Catalog.WOOD_LOG)
-	world.place_blueprint(TARGET, Catalog.STOCKPILE)
+	var log_body := _stored(world, Catalog.BlockType.WOOD_LOG)
+	world.place_blueprint(TARGET, Catalog.BlockType.STOCKPILE)
 	_poll(manager)
 	var craft := _jobs(manager, Tasks.TaskType.CRAFT_PLANKS)
 	var old_id: int = craft[0].id if not craft.is_empty() else -1
@@ -372,7 +372,7 @@ func _test_station_lifecycle() -> void:
 	_poll(manager)
 	_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty() and _job(manager, old_id).is_empty(),
 		"workstation destruction invalidates pending and reserved dependency recipes")
-	_check(not log_body.picked_up and world.get_warehouse().available_count(INVALID, Catalog.WOOD_LOG) == 1,
+	_check(not log_body.picked_up and world.get_warehouse().available_count(INVALID, Catalog.BlockType.WOOD_LOG) == 1,
 		"a destroyed dependency station releases its untouched physical input")
 	_check(_jobs(manager, Tasks.TaskType.BUILD).size() == 1,
 		"station destruction preserves the original blueprint for a later retry")
@@ -395,9 +395,9 @@ func _test_claimed_haul_is_not_stolen() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
-	world.place_blueprint(TARGET, Catalog.STOCKPILE)
+	world.place_blueprint(TARGET, Catalog.BlockType.STOCKPILE)
 	var build_id: int = _jobs(manager, Tasks.TaskType.BUILD)[0].id
-	var plank := _loose(world, Catalog.WOOD_PLANK)
+	var plank := _loose(world, Catalog.BlockType.WOOD_PLANK)
 	var haul_id: int = manager.add_haul_task(plank)
 	var exclude_build: Array[int] = [build_id]
 	var hauling: Dictionary = manager.get_next_task(Vector3i(4, 0, 5), 401, exclude_build)
@@ -417,23 +417,23 @@ func _test_dependency_bootstrap() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
 	_station(world)
-	_loose(world, Catalog.WOOD_LOG)
-	world.place_blueprint(TARGET, Catalog.STOCKPILE)
+	_loose(world, Catalog.BlockType.WOOD_LOG)
+	world.place_blueprint(TARGET, Catalog.BlockType.STOCKPILE)
 	var working := _run_to_work(world, Tasks.TaskType.CRAFT_PLANKS)
 	_check(working, "first warehouse implicitly requests planks using a real loose log and built station")
 	if working:
 		_tick(world, 2.01)
-		for plank in _resources(world, Catalog.WOOD_PLANK):
+		for plank in _resources(world, Catalog.BlockType.WOOD_PLANK):
 			plank.freeze = true
 			plank.sleeping = true
 			plank.set_physics_process(false)
 		for frame in range(900):
 			_tick(world)
-			if world.get_voxel_material(TARGET) == Catalog.STOCKPILE:
+			if world.get_voxel_material(TARGET) == Catalog.BlockType.STOCKPILE:
 				break
-		_check(world.get_voxel_material(TARGET) == Catalog.STOCKPILE and world.get_warehouse().is_active(),
+		_check(world.get_voxel_material(TARGET) == Catalog.BlockType.STOCKPILE and world.get_warehouse().is_active(),
 			"civilian builds the first warehouse autonomously after dependency production")
-		_check(_resources(world, Catalog.WOOD_PLANK).size() == 1 and _resources(world, Catalog.WOOD_LOG).is_empty(),
+		_check(_resources(world, Catalog.BlockType.WOOD_PLANK).size() == 1 and _resources(world, Catalog.BlockType.WOOD_LOG).is_empty(),
 			"one log pays one warehouse and leaves exactly one real unused plank")
 		_check(_jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty(), "finished bootstrap leaves no redundant implicit production batch")
 	scene.free()
@@ -444,18 +444,18 @@ func _test_nested_forge() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	var manager: Node = world.get_node("TaskManager")
 	_station(world)
-	_station(world, FORGE, Catalog.FORGE)
+	_station(world, FORGE, Catalog.BlockType.FORGE)
 	var rack: Node = world.get_weapon_rack()
 	rack.cell = Vector3i(12, 0, 10)
 	rack.configure(world)
 	rack.set_active(true)
-	_stored(world, 3)
-	_stored(world, Catalog.WOOD_LOG)
+	_stored(world, Catalog.BlockType.ORE)
+	_stored(world, Catalog.BlockType.WOOD_LOG)
 	var working := _run_to_work(world, Tasks.TaskType.CRAFT_PLANKS)
 	_check(working, "empty rack plus forge, ore and log recursively requests a plank prerequisite")
 	if working:
 		_tick(world, 2.01)
-		for plank in _resources(world, Catalog.WOOD_PLANK):
+		for plank in _resources(world, Catalog.BlockType.WOOD_PLANK):
 			plank.sleeping = true
 			plank.freeze = true
 			plank.set_physics_process(false)
@@ -464,9 +464,9 @@ func _test_nested_forge() -> void:
 		_check(forging, "forging automatically fetches both ore and the nested physical plank")
 		if forging:
 			_tick(world, 2.01)
-			var swords := _resources(world, Catalog.SWORD)
-			_check(swords.size() == 1 and _resources(world, 3).is_empty()
-				and _resources(world, Catalog.WOOD_PLANK).size() == 1,
+			var swords := _resources(world, Catalog.BlockType.SWORD)
+			_check(swords.size() == 1 and _resources(world, Catalog.BlockType.ORE).is_empty()
+				and _resources(world, Catalog.BlockType.WOOD_PLANK).size() == 1,
 				"recursive production consumes exactly one ore plus one plank and preserves the second plank")
 			for sword in swords:
 				sword.freeze = true
@@ -476,7 +476,7 @@ func _test_nested_forge() -> void:
 				_tick(world)
 				if rack.charges == 1:
 					break
-			_check(rack.charges == 1 and _resources(world, Catalog.SWORD).is_empty(),
+			_check(rack.charges == 1 and _resources(world, Catalog.BlockType.SWORD).is_empty(),
 				"automatically forged physical sword is delivered as one rack charge")
 			_check(_jobs(manager, Tasks.TaskType.CRAFT_SWORD).is_empty() and _jobs(manager, Tasks.TaskType.CRAFT_PLANKS).is_empty(),
 				"fulfilled rack demand leaves no nested production spam")
@@ -496,27 +496,27 @@ func _test_physical_bootstrap() -> void:
 	var tree_cell := Vector3i(8, 0, 3)
 	var stockpile := Vector3i(10, 1, 10)
 	var stairs := Vector3i(12, 1, 10)
-	world.voxels[Integrity.index_of(ore_cell)] = 2
-	world.voxels[Integrity.index_of(tree_cell)] = 1
+	world.voxels[Integrity.index_of(ore_cell)] = Catalog.BlockType.STONE
+	world.voxels[Integrity.index_of(tree_cell)] = Catalog.BlockType.DIRT
 	_sync(world)
 	var tree: Node = world.spawn_tree(tree_cell)
 	_check(world.get_node("Debris").get_child_count() == 0 and world.get_warehouse().total_count() == 0,
 		"physical economy begins without any loose or stored resource")
 	_check(manager.add_mine_task(ore_cell) > 0 and manager.add_chop_task(tree) > 0,
 		"only mining and chopping orders supply the economy's natural inputs")
-	_check(world.place_blueprint(STATION, Catalog.CHOPPING_BLOCK)
-		and world.place_blueprint(stockpile, Catalog.STOCKPILE)
-		and world.place_blueprint(stairs, Catalog.STAIRS),
+	_check(world.place_blueprint(STATION, Catalog.BlockType.CHOPPING_BLOCK)
+		and world.place_blueprint(stockpile, Catalog.BlockType.STOCKPILE)
+		and world.place_blueprint(stairs, Catalog.BlockType.STAIRS),
 		"player plans the stone workstation, warehouse and stairs before production exists")
 	var outputs: Dictionary = {"plank": 0, "log": 0, "stone": 0}
 	world.get_node("Debris").child_entered_tree.connect(func(body: Node) -> void:
 		if body.stored:
 			return
-		if body.material_id == Catalog.WOOD_PLANK:
+		if body.material_id == Catalog.BlockType.WOOD_PLANK:
 			outputs.plank += 1
-		elif body.material_id == Catalog.WOOD_LOG:
+		elif body.material_id == Catalog.BlockType.WOOD_LOG:
 			outputs.log += 1
-		elif body.material_id == 2:
+		elif body.material_id == Catalog.BlockType.STONE:
 			outputs.stone += 1)
 	Engine.physics_ticks_per_second = 240
 	Engine.time_scale = 4.0
@@ -527,9 +527,9 @@ func _test_physical_bootstrap() -> void:
 	var finished := false
 	for _frame in range(14400):
 		await physics_frame
-		if world.get_voxel_material(stockpile) == Catalog.STOCKPILE \
-				and world.get_voxel_material(stairs) == Catalog.STAIRS \
-				and world.get_warehouse().material_count(Catalog.WOOD_LOG) == 2 \
+		if world.get_voxel_material(stockpile) == Catalog.BlockType.STOCKPILE \
+				and world.get_voxel_material(stairs) == Catalog.BlockType.STAIRS \
+				and world.get_warehouse().material_count(Catalog.BlockType.WOOD_LOG) == 2 \
 				and manager.tasks.is_empty():
 			finished = true
 			break
@@ -540,9 +540,9 @@ func _test_physical_bootstrap() -> void:
 			printerr("WORKER: ", worker.current_cell, " state=", worker.state, " cargo=", worker.carried_material, " task=", worker.current_task)
 	_check(outputs.stone == 1 and outputs.log == 3 and outputs.plank == 2,
 		"one mined stone plus three tree logs create exactly one two-plank batch")
-	_check(world.get_voxel_material(STATION) == Catalog.CHOPPING_BLOCK \
-		and world.get_warehouse().material_count(Catalog.WOOD_LOG) == 2 \
-		and _resources(world, Catalog.WOOD_PLANK).is_empty(),
+	_check(world.get_voxel_material(STATION) == Catalog.BlockType.CHOPPING_BLOCK \
+		and world.get_warehouse().material_count(Catalog.BlockType.WOOD_LOG) == 2 \
+		and _resources(world, Catalog.BlockType.WOOD_PLANK).is_empty(),
 		"physical recipe balance leaves two stored logs and consumes both planks in the two buildings")
 	scene.free()
 	Engine.time_scale = 1.0

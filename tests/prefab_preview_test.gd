@@ -6,7 +6,8 @@ const Definition = preload("res://scripts/block_definition.gd")
 const Controller = preload("res://scripts/player_controller.gd")
 const Hud = preload("res://scripts/main_hud.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const CUSTOM_ID := 42
+const UNKNOWN_BLOCK: Catalog.BlockType = 255 as Catalog.BlockType
+const CUSTOM_ID: Catalog.BlockType = 42 as Catalog.BlockType
 const ANCHOR := Vector3i(12, 5, 12)
 
 class SideEffect extends Node3D:
@@ -73,7 +74,7 @@ func _test_preview_selection() -> void:
 	var hud: MainHUD = scene.get_node("MainHUD")
 	await process_frame
 	_check(not player._preview.visible, "Mine starts with a hidden scene preview")
-	for block_id: int in Catalog.buildable_ids():
+	for block_id: Catalog.BlockType in Catalog.buildable_ids():
 		player.select_block(block_id)
 		var instance_id := player._preview.get_instance_id()
 		_check(player._preview is Node3D and not player._preview_meshes.is_empty(),
@@ -100,20 +101,29 @@ func _test_preview_selection() -> void:
 			_check(visual.material_override == player._invalid_material, "invalid tint overrides every submesh")
 		player.set_mode(Controller.Mode.MINE)
 		_check(not player._preview.visible, "switching tools hides the instantiated prefab")
-	player.select_block(Catalog.BRICK)
+	player.select_block(Catalog.BlockType.LARGE_BLOCK)
 	# An overhang is valid when only one bottom cell retains solid support.
-	world.voxels[Integrity.index_of(ANCHOR + Vector3i.RIGHT + Vector3i.DOWN)] = 0
+	world.voxels[Integrity.index_of(ANCHOR + Vector3i.RIGHT + Vector3i.DOWN)] = Catalog.BlockType.AIR
 	player.block_rotation = 0
 	player._show_build_preview(ANCHOR)
 	_check(player._preview_valid, "large-block hologram accepts one supported half")
-	world.voxels[Integrity.index_of(ANCHOR + Vector3i.DOWN)] = 0
+	world.voxels[Integrity.index_of(ANCHOR + Vector3i.DOWN)] = Catalog.BlockType.AIR
 	player._show_build_preview(ANCHOR)
 	_check(not player._preview_valid, "large-block hologram rejects zero supported halves")
-	player.select_block(255)
-	_check(player.selected_block == Catalog.BRICK, "unknown scene IDs cannot replace the selected preview")
+	player.select_block(UNKNOWN_BLOCK)
+	_check(player.selected_block == Catalog.BlockType.LARGE_BLOCK, "unknown scene IDs cannot replace the selected preview")
 	player.suspend_player_input()
 	_check(not player._preview.visible, "game flow suspension hides the prefab")
-	_check(hud._block_buttons.size() == Catalog.buildable_ids().size(), "HUD exposes all registered default scenes")
+	var visible_ids: Array[Catalog.BlockType] = []
+	for category: String in Catalog.build_categories():
+		hud.open_category(category)
+		for block_id: Catalog.BlockType in hud._block_buttons:
+			_check(not visible_ids.has(block_id), "each default prefab appears in exactly one category")
+			visible_ids.append(block_id)
+	visible_ids.sort()
+	var registered_ids := Catalog.buildable_ids()
+	registered_ids.sort()
+	_check(visible_ids == registered_ids, "category browsing exposes all registered default scenes")
 	if "--render-preview" in OS.get_cmdline_user_args():
 		await _capture_preview(scene, player)
 	scene.free()
@@ -126,6 +136,8 @@ func _custom_scene() -> PackedScene:
 	definition.block_name = "Most edytowany w scenie"
 	definition.is_functional_entity = false
 	definition.build_cost = {0: 2}
+	definition.build_category = "Kamień"
+	definition.build_subcategory = "Mosty"
 	var body := StaticBody3D.new()
 	body.name = "Body"
 	body.position = Vector3(4, 0, 0)
@@ -214,11 +226,13 @@ func _test_custom_prefab() -> void:
 	var player: PlayerController = scene.get_node("PlayerController")
 	var hud: MainHUD = scene.get_node("MainHUD")
 	await process_frame
+	hud.open_category(Catalog.build_category(CUSTOM_ID))
 	_check(hud._block_buttons.has(CUSTOM_ID), "new prefab appears in the build menu automatically")
 	var button := hud._block_buttons[CUSTOM_ID]
 	_check(button.text.contains("Most edytowany w scenie") and button.text.contains("2 × kamień"),
 		"custom scene name and ResourceType recipe appear in the UI")
-	_check(button.get_parent().name == &"Structures", "structural prefab is categorized from its definition")
+	_check(Catalog.build_category(CUSTOM_ID) == "Kamień" and Catalog.build_subcategory(CUSTOM_ID) == "Mosty"
+		and button.get_parent() is GridContainer, "structural prefab appears under its authored category and subsection")
 	button.pressed.emit()
 	_check(player.selected_block == CUSTOM_ID, "custom prefab button routes its ID to the controller")
 	var original: Node3D = packed.instantiate()
@@ -249,8 +263,8 @@ func _test_custom_prefab() -> void:
 		player.block_rotation = rotation
 		player._show_build_preview(ANCHOR + Vector3i.BACK * rotation)
 	_check(player._preview.get_instance_id() == instance_id, "custom hover and rotation reuse the same scene")
-	player.select_block(Catalog.FORGE)
-	_check(player._preview.get_instance_id() != instance_id and player._preview_block_id == Catalog.FORGE,
+	player.select_block(Catalog.BlockType.FORGE)
+	_check(player._preview.get_instance_id() != instance_id and player._preview_block_id == Catalog.BlockType.FORGE,
 		"selecting another prefab replaces the previous scene exactly once")
 	original.free()
 	scene.free()
@@ -284,8 +298,9 @@ func _safe_preview(node: Node) -> bool:
 
 ## Optional Forward+ run: --script res://tests/prefab_preview_test.gd -- --render-preview
 func _capture_preview(scene: Node, player: PlayerController) -> void:
-	player._world.voxels[Integrity.index_of(ANCHOR + Vector3i.DOWN)] = 2
-	player._hud._block_buttons[Catalog.FORGE].pressed.emit()
+	player._world.voxels[Integrity.index_of(ANCHOR + Vector3i.DOWN)] = Catalog.BlockType.STONE
+	player._hud.open_category(Catalog.build_category(Catalog.BlockType.FORGE))
+	player._hud._block_buttons[Catalog.BlockType.FORGE].pressed.emit()
 	player._show_build_preview(ANCHOR)
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL

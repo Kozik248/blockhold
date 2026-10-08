@@ -62,8 +62,8 @@ func _run() -> void:
 	}
 	_check(_metrics.separate_physics_thread, "benchmark uses separate-thread physics configuration")
 	# Zasoby i Jolt inicjalizujemy przed mierzonym burstem.
-	Catalog.resource_mesh(2)
-	Catalog.resource_shape(2)
+	Catalog.resource_mesh(Catalog.BlockType.STONE)
+	Catalog.resource_shape(Catalog.BlockType.STONE)
 	await _sample_physics(6)
 	_metrics.debris = await _benchmark_debris()
 	_metrics.collision = await _benchmark_collision()
@@ -144,8 +144,8 @@ func _benchmark_debris() -> Dictionary:
 	var started := Time.get_ticks_usec()
 	for index in range(WAVE_SIZE):
 		var body := Debris.new()
-		body.configure(Catalog.resource_mesh(2), Catalog.resource_shape(2))
-		body.configure_resource(null, world, 2)
+		body.configure(Catalog.resource_mesh(Catalog.BlockType.STONE), Catalog.resource_shape(Catalog.BlockType.STONE))
+		body.configure_resource(null, world, Catalog.BlockType.STONE)
 		body.position = _air_position(index)
 		active.add_child(body)
 	var allocation_usec := Time.get_ticks_usec() - started
@@ -168,7 +168,7 @@ func _benchmark_debris() -> Dictionary:
 	var pool_idle := await _purged_idle_monitor()
 	started = Time.get_ticks_usec()
 	for index in range(WAVE_SIZE):
-		pool.request_spawn(2, _air_position(index))
+		pool.request_spawn(Catalog.BlockType.STONE, _air_position(index))
 	var enqueue_usec := Time.get_ticks_usec() - started
 	var latency_started := Time.get_ticks_usec()
 	_check(pool.active_count() <= 8 and pool.active_count() + pool.pending_count() == WAVE_SIZE,
@@ -341,7 +341,7 @@ func _benchmark_navigation() -> Dictionary:
 	# Deterministyczne 4096 podpór; usuwamy połowę powierzchni, bez RNG.
 	for x in range(Integrity.SIZE_X):
 		for z in range(Integrity.SIZE_Z):
-			data[Integrity.index_of(Vector3i(x, 12, z))] = 2
+			data[Integrity.index_of(Vector3i(x, 12, z))] = Catalog.BlockType.STONE
 	var baseline := Pathfinder.new()
 	var sliced := Pathfinder.new()
 	root.add_child(baseline)
@@ -355,7 +355,7 @@ func _benchmark_navigation() -> Dictionary:
 	for x in range(32):
 		for z in range(Integrity.SIZE_Z):
 			var cell := Vector3i(x, 12, z)
-			data[Integrity.index_of(cell)] = 0
+			data[Integrity.index_of(cell)] = Catalog.BlockType.AIR
 			changed.append(cell)
 	var started := Time.get_ticks_usec()
 	baseline.update_cells(data, changed)

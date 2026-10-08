@@ -88,10 +88,10 @@ func _fixture() -> Node:
 	# Dirt drops no ore/stone, so a single dropped cargo stays countable.
 	for z in range(3, 13):
 		for x in range(3, 13):
-			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = 1
+			world.voxels[Integrity.index_of(Vector3i(x, 0, z))] = Catalog.BlockType.DIRT
 	for y in range(1, PILLAR.y + 1):
-		world.voxels[Integrity.index_of(Vector3i(PILLAR.x, y, PILLAR.z))] = 1
-	world.voxels[Integrity.index_of(MINE)] = 1
+		world.voxels[Integrity.index_of(Vector3i(PILLAR.x, y, PILLAR.z))] = Catalog.BlockType.DIRT
+	world.voxels[Integrity.index_of(MINE)] = Catalog.BlockType.DIRT
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	var crystal: Node = world.get_home_crystal()
@@ -105,7 +105,7 @@ func _fixture() -> Node:
 	return scene
 
 
-func _debris_count(world: Node, material: int) -> int:
+func _debris_count(world: Node, material: Catalog.BlockType) -> int:
 	var count := 0
 	for body: Node in world.get_node("Debris").get_children():
 		if not body.picked_up and body.material_id == material:
@@ -131,7 +131,7 @@ func _test_worker_collapse_and_recovery() -> void:
 	_check(worker.current_task.get("id", -1) == task_id and manager.owns_task(task_id, worker.get_instance_id()),
 		"test begins with a genuine exclusive global task reservation")
 	worker.state = Worker.State.WORKING
-	worker.carried_material = Catalog.WOOD_LOG
+	worker.carried_material = Catalog.BlockType.WOOD_LOG
 	worker._show_carried_resource()
 	var fall_origin: Vector3 = worker.global_position
 	world.request_remove_voxel(BASE)
@@ -139,18 +139,18 @@ func _test_worker_collapse_and_recovery() -> void:
 		"worker falling after BFS collapse"), "BFS removal of the pillar puts a working civilian into FALLING"):
 		scene.free()
 		return
-	_check(world.get_voxel_material(PILLAR) == 0, "BFS actually removes the unsupported upper pillar")
+	_check(world.get_voxel_material(PILLAR) == Catalog.BlockType.AIR, "BFS actually removes the unsupported upper pillar")
 	_check(worker.current_task.is_empty() and not manager.owns_task(task_id, worker.get_instance_id()),
 		"falling immediately releases the work task reservation")
-	_check(worker.carried_material == 0 and not worker._carry_visual.visible,
+	_check(worker.carried_material == Catalog.BlockType.AIR and not worker._carry_visual.visible,
 		"falling immediately detaches the carried material and hides its visual")
 	_check(not worker.is_moving and absf(worker.velocity.x) + absf(worker.velocity.z) < 0.001,
 		"FALLING blocks all voluntary horizontal movement")
-	_check(await _until(func(): return _debris_count(world, Catalog.WOOD_LOG) == 1,
+	_check(await _until(func(): return _debris_count(world, Catalog.BlockType.WOOD_LOG) == 1,
 		"cargo returned to Jolt", 30), "exactly one physical log is returned to the debris pool")
 	var fallen: Node
 	for body: Node in world.get_node("Debris").get_children():
-		if body.material_id == Catalog.WOOD_LOG:
+		if body.material_id == Catalog.BlockType.WOOD_LOG:
 			fallen = body
 	_check(fallen != null and not fallen.freeze and not fallen.stored,
 		"dropped cargo has active rigid-body physics")
@@ -299,17 +299,17 @@ func _test_authored_stair_walks() -> void:
 			var nav: Node = world.get_node("VoxelPathfinder")
 			worker.move_speed = 4.0
 			for y in range(1, PILLAR.y + 1):
-				world.voxels[Integrity.index_of(Vector3i(PILLAR.x, y, PILLAR.z))] = 0
-			world.voxels[Integrity.index_of(MINE)] = 0
+				world.voxels[Integrity.index_of(Vector3i(PILLAR.x, y, PILLAR.z))] = Catalog.BlockType.AIR
+			world.voxels[Integrity.index_of(MINE)] = Catalog.BlockType.AIR
 			var first := Vector3i(7, 1, 7)
-			var transform: Transform3D = Catalog.placement_transform(Catalog.STAIRS, rotation, first)
+			var transform: Transform3D = Catalog.placement_transform(Catalog.BlockType.STAIRS, rotation, first)
 			var low_direction := Vector3i(transform.basis * Vector3.BACK)
 			var second := first + low_direction if valley else first - low_direction + Vector3i.UP
 			var second_rotation := (rotation + 2) % 4 if valley else rotation
 			if not valley:
-				world.voxels[Integrity.index_of(second + Vector3i.DOWN)] = 1
-			world._register_block(first, Catalog.STAIRS, rotation, Catalog.WOOD_PLANK)
-			world._register_block(second, Catalog.STAIRS, second_rotation, Catalog.WOOD_PLANK)
+				world.voxels[Integrity.index_of(second + Vector3i.DOWN)] = Catalog.BlockType.DIRT
+			world._register_block(first, Catalog.BlockType.STAIRS, rotation, Catalog.BlockType.WOOD_PLANK)
+			world._register_block(second, Catalog.BlockType.STAIRS, second_rotation, Catalog.BlockType.WOOD_PLANK)
 			world._rebuild_static()
 			nav.rebuild(world.voxels)
 			_check(nav.can_step(first, second) and nav.can_step(second, first),
@@ -384,7 +384,7 @@ func _test_async_chunk_collapse() -> void:
 		scene.free()
 		return
 	await _until(func(): return enemy.is_on_floor(), "async enemy initial contact")
-	worker.carried_material = Catalog.WOOD_PLANK
+	worker.carried_material = Catalog.BlockType.WOOD_PLANK
 	worker._show_carried_resource()
 	var origin: Vector3 = worker.global_position
 	var held := [false]
@@ -392,7 +392,7 @@ func _test_async_chunk_collapse() -> void:
 	# Physics continues against the OLD collider for several deliberate ticks.
 	# This models a slow mesh job without modifying engine or production code.
 	nav.graph_changed.connect(func():
-		if not held[0] and world.get_voxel_material(PILLAR) == 0:
+		if not held[0] and world.get_voxel_material(PILLAR) == Catalog.BlockType.AIR:
 			held[0] = true
 			world.set_process(false))
 	world.request_remove_voxel(BASE)
@@ -410,7 +410,7 @@ func _test_async_chunk_collapse() -> void:
 		"stale collider still produces a real floor contact at the old height")
 	_check(worker.state == Worker.State.FALLING and enemy.state == Enemy.State.FALLING,
 		"live voxel support loss keeps both agents FALLING despite stale floor contacts")
-	_check(worker.carried_material == 0 and _debris_count(world, Catalog.WOOD_PLANK) == 1,
+	_check(worker.carried_material == Catalog.BlockType.AIR and _debris_count(world, Catalog.BlockType.WOOD_PLANK) == 1,
 		"worker drops cargo before the delayed collision rebuild completes")
 	_check(not worker.is_moving and not enemy.is_moving,
 		"stale colliders cannot restart tasks or siege movement in mid-fall")
@@ -430,15 +430,15 @@ func _test_async_chunk_collapse() -> void:
 
 
 func _test_authored_lower_surfaces() -> void:
-	for block_id: int in [Catalog.STOCKPILE, Catalog.STAIRS]:
+	for block_id: Catalog.BlockType in [Catalog.BlockType.STOCKPILE, Catalog.BlockType.STAIRS]:
 		var scene := _fixture()
 		var world: Node = scene.get_node("VoxelWorldManager")
 		var worker: Node = world.get_node("WorkerAI")
-		world._register_block(LANDING, block_id, 0, Catalog.WOOD_PLANK)
-		if block_id == Catalog.STAIRS:
+		world._register_block(LANDING, block_id, 0, Catalog.BlockType.WOOD_PLANK)
+		if block_id == Catalog.BlockType.STAIRS:
 			# The low tread is half a cell deep. Leave the capsule's small
 			# overhang beyond the voxel in air, not in the neighboring high floor.
-			world.voxels[Integrity.index_of(LANDING + Vector3i.BACK)] = 0
+			world.voxels[Integrity.index_of(LANDING + Vector3i.BACK)] = Catalog.BlockType.AIR
 			worker.global_position = world.to_global(Vector3(5.5, 7.0, 5.82))
 		world._rebuild_static()
 		world.get_node("VoxelPathfinder").rebuild(world.voxels)
@@ -449,7 +449,7 @@ func _test_authored_lower_surfaces() -> void:
 			"authored surface fall"), "removing pillar initiates fall above authored geometry")
 		if _check(await _until(func(): return worker.is_on_floor() and worker.state != Worker.State.FALLING,
 			"authored surface recovery"), "capsule lands and recovers on a non-cubic block top"):
-			var expected_height := Catalog.STOCKPILE_HEIGHT if block_id == Catalog.STOCKPILE else 0.5
+			var expected_height := Catalog.STOCKPILE_HEIGHT if block_id == Catalog.BlockType.STOCKPILE else 0.5
 			_check(worker.current_cell == LANDING, "non-integer surface height still resolves to its correct support voxel")
 			_check(absf(world.to_local(worker.global_position).y - expected_height) < 0.06,
 				"physical landing height matches the authored stockpile/stair collider")
