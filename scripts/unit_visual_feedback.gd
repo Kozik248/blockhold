@@ -1,5 +1,6 @@
 class_name UnitVisualFeedback
 extends Node
+signal work_stroke
 ## Animuje wyłącznie bezpośrednie MeshInstance3D jednostki. Stopy logiczne,
 ## current_cell, graf oraz CollisionShape3D nie uczestniczą w animacji.
 
@@ -70,7 +71,13 @@ func set_working(working: bool) -> void:
 		_work_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		var half_cycle := maxf(0.05, work_cycle_seconds * 0.5)
 		_work_tween.tween_method(_set_lean, 0.0, deg_to_rad(work_angle_degrees), half_cycle)
+		_work_tween.tween_callback(_emit_work_stroke)
 		_work_tween.tween_method(_set_lean, deg_to_rad(work_angle_degrees), 0.0, half_cycle)
+
+
+func _emit_work_stroke() -> void:
+	if _working:
+		work_stroke.emit() # Dokładnie przy maksymalnym pochyleniu narzędzia.
 
 
 func _set_lean(angle: float) -> void:

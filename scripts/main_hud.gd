@@ -7,6 +7,8 @@ signal block_selected(block_type: Catalog.BlockType)
 signal quarry_size_changed(size: Vector3i)
 signal quarry_confirmed
 signal quarry_cancelled
+signal quarry_workers_changed(max_workers: int)
+signal quarry_deleted
 
 const MINE := 0
 const QUARRY := 1
@@ -15,6 +17,7 @@ const CRAFT := 3
 const SUMMON := 4
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const IconStudioScene = preload("res://scenes/block_icon_studio.tscn")
 const GOLD := Color("efc96f")
 const TEXT := Color("e1e8ed")
 const MUTED := Color("9aafbc")
@@ -32,6 +35,11 @@ var _catalog_scroll: ScrollContainer
 var _catalog_sections: VBoxContainer
 var _active_category: String = ""
 var _catalog_revision: int = -1
+var _icon_studio: BlockIconStudio
+var _icon_requests: Array[Dictionary] = []
+var _icon_queue_running: bool = false
+var _icon_generation: int = 0
+var _icon_catalog_revision: int = -1
 var _quarry_panel: PanelContainer
 var _status: Label
 # Tool IDs remain stable for PlayerController; BUILD has no bottom-bar button.
@@ -40,6 +48,12 @@ var _block_buttons: Dictionary[Catalog.BlockType, Button] = {}
 var _sliders: Array[HSlider] = []
 var _values: Array[Label] = []
 var _quarry_size := Vector3i(3, 3, 3) # X szerokość / Y głębokość / Z długość.
+var _quarry_bounds := Integrity.DIMENSIONS
+var _quarry_preserve_stairs := true
+var _quarry_hint: Label
+var _quarry_max_workers := 1
+var _quarry_assigned := 0
+var _allocation_label: Label
 var _mode := MINE
 var _selected_block: Catalog.BlockType = Catalog.BlockType.STONE
 
@@ -62,6 +76,10 @@ func _ready() -> void:
 	theme.set_stylebox("pressed", "Button", _box(Color("3f4036"), GOLD, 8))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	_root.theme = theme
+	# An offscreen SubViewport has no visible rectangle and receives no HUD input.
+	_icon_studio = IconStudioScene.instantiate() as BlockIconStudio
+	_icon_studio.name = "BlockIconStudio"
+	add_child(_icon_studio)
 	_create_bottom_bar()
 	_create_build_panel()
 	_create_quarry_panel()
@@ -207,7 +225,7 @@ func _create_build_panel() -> void:
 	_catalog_sections = _column(_catalog_scroll, "Sections")
 	_catalog_sections.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_catalog_sections.add_theme_constant_override("separation", 18)
-	var footer := _label(column, "Wybierz klocek, potem postaw projekt na mapie.\nR / rolka: obrót · PPM na mapie: zakończ", 12, MUTED)
+	var footer := _label(column, "LPM: klocek · przeciągnij: linia projektów.\nR / rolka: obrót · PPM na mapie: zakończ", 12, MUTED)
 	footer.name = "Hint"
 	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_refresh_categories()
@@ -258,6 +276,12 @@ func open_category(category_name: String) -> void:
 	_refresh_categories()
 	if not _category_buttons.has(category_name):
 		return
+	_icon_generation += 1
+	_icon_requests.clear()
+	# A registry reload can replace a prefab while retaining its persistent ID.
+	if _icon_catalog_revision != Catalog.registry_revision:
+		_icon_studio.invalidate_cache()
+		_icon_catalog_revision = Catalog.registry_revision
 	_active_category = category_name
 	_catalog_title.text = category_name
 	_block_buttons.clear()
@@ -291,9 +315,13 @@ func open_category(category_name: String) -> void:
 	_sync_selection()
 	_sidebar.queue_sort()
 	_layout_panels.call_deferred()
+	# Buttons become clickable immediately; only their images arrive asynchronously.
+	_populate_icons.call_deferred()
 
 
 func close_category() -> void:
+	_icon_generation += 1
+	_icon_requests.clear()
 	_build_panel.hide()
 	_active_category = ""
 	_sync_selection()
@@ -335,13 +363,16 @@ func _layout_panels() -> void:
 
 
 func _add_block(parent: Node, node_name: String, caption: String, block_type: Catalog.BlockType) -> void:
-	var button := _button(parent, node_name, caption + "\n" + Catalog.cost_text(block_type), Vector2(96, 84))
-	button.add_theme_font_size_override("font_size", 13)
-	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var button := _button(parent, node_name, "", Vector2(96, 84))
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	button.expand_icon = true
+	button.add_theme_constant_override("icon_max_width", 80)
+	button.set_meta("block_type", block_type)
 	button.add_theme_stylebox_override("normal", _box(Color("1d2a34"), Color("3a4b57"), 8))
 	button.add_theme_stylebox_override("hover", _box(Color("304657"), GOLD, 8))
 	button.add_theme_stylebox_override("pressed", _box(Color("494437"), GOLD, 8))
-	button.tooltip_text = "%s · koszt: %s" % [Catalog.display_name(block_type), Catalog.cost_text(block_type)]
+	button.tooltip_text = "%s · koszt: %s" % [caption, Catalog.cost_text(block_type)]
 	if not Catalog.craft_inputs(block_type).is_empty():
 		button.tooltip_text += "\nZleć produkcję: %s, praca: 2 s." % Catalog.craft_text(block_type)
 	elif block_type == Catalog.BlockType.WEAPON_RACK:
@@ -349,6 +380,42 @@ func _add_block(parent: Node, node_name: String, caption: String, block_type: Ca
 	button.toggle_mode = true
 	button.pressed.connect(_select_block.bind(block_type))
 	_block_buttons[block_type] = button
+	_icon_requests.append({"button": weakref(button), "scene": Catalog.get_scene(block_type),
+		"block_type": block_type, "generation": _icon_generation,
+		"revision": Catalog.registry_revision})
+
+
+## One consumer shares one studio. A switched category invalidates old targets,
+## but finishing its current render still fills the cache for a future visit.
+func _populate_icons() -> void:
+	if _icon_queue_running or not is_inside_tree():
+		return
+	_icon_queue_running = true
+	while not _icon_requests.is_empty() and is_inside_tree():
+		var request: Dictionary = _icon_requests.pop_front()
+		if not _icon_request_is_current(request):
+			continue
+		var texture: Texture2D = await _icon_studio.generate_icon(request.scene)
+		# The studio resolves pending requests during scene exit, before disposal.
+		if not is_inside_tree():
+			break
+		if texture != null and _icon_request_is_current(request):
+			var button := (request.button as WeakRef).get_ref() as Button
+			button.icon = texture
+	_icon_queue_running = false
+
+
+func _icon_request_is_current(request: Dictionary) -> bool:
+	if request.generation != _icon_generation or request.revision != Catalog.registry_revision:
+		return false
+	var button := (request.button as WeakRef).get_ref() as Button
+	return is_instance_valid(button) and not button.is_queued_for_deletion() \
+		and _block_buttons.get(request.block_type) == button and _build_panel.visible
+
+
+func _exit_tree() -> void:
+	_icon_generation += 1
+	_icon_requests.clear()
 
 
 func _create_quarry_panel() -> void:
@@ -358,10 +425,10 @@ func _create_quarry_panel() -> void:
 	_quarry_panel.offset_left = -454
 	_quarry_panel.offset_top = 24
 	_quarry_panel.offset_right = -24
-	_quarry_panel.offset_bottom = 356
+	_quarry_panel.offset_bottom = 414
 	var column := _column(_quarry_panel)
 	_label(column, "KAMIENIOŁOM", 18, GOLD)
-	_label(column, "Rozmiar obszaru · podgląd na żywo", 14, MUTED)
+	_label(column, "Flaga zadania · objętość i przydział", 14, MUTED)
 	var names := ["Szerokość", "Głębokość", "Długość"]
 	var node_names := ["Width", "Depth", "Length"]
 	for axis in range(3):
@@ -373,7 +440,7 @@ func _create_quarry_panel() -> void:
 		title.custom_minimum_size.x = 105
 		var slider := HSlider.new()
 		slider.name = "Slider"
-		slider.min_value = 1
+		slider.min_value = 1 if axis == 1 else 3
 		slider.max_value = Integrity.DIMENSIONS[axis]
 		slider.step = 1
 		slider.value = 3
@@ -386,8 +453,23 @@ func _create_quarry_panel() -> void:
 		var value := _label(row, "3", 16, GOLD)
 		value.custom_minimum_size.x = 32
 		_values.append(value)
-	var hint := _label(column, "Od znacznika: +X, +Z i w dół. Suwaki uwzględniają granice mapy.", 12, MUTED)
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var workers := HBoxContainer.new()
+	workers.name = "Workers"
+	workers.add_theme_constant_override("separation", 10)
+	column.add_child(workers)
+	var workers_title := _label(workers, "Pracownicy", 15)
+	workers_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var minus := _button(workers, "Minus", "−", Vector2(38, 36))
+	minus.pressed.connect(_change_quarry_workers.bind(-1))
+	_allocation_label = _label(workers, "0 / 1", 16, GOLD)
+	_allocation_label.name = "Value"
+	_allocation_label.custom_minimum_size.x = 64
+	_allocation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var plus := _button(workers, "Plus", "+", Vector2(38, 36))
+	plus.pressed.connect(_change_quarry_workers.bind(1))
+	_quarry_hint = _label(column, "", 12, MUTED)
+	_quarry_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_update_quarry_hint()
 	var actions := HBoxContainer.new()
 	actions.name = "Actions"
 	actions.add_theme_constant_override("separation", 10)
@@ -396,6 +478,10 @@ func _create_quarry_panel() -> void:
 	cancel.pressed.connect(func() -> void: quarry_cancelled.emit())
 	var confirm := _button(actions, "Confirm", "Zatwierdź · Start Mining", Vector2(250, 44))
 	confirm.pressed.connect(func() -> void: quarry_confirmed.emit())
+	var remove := _button(actions, "Delete", "Usuń Zadanie", Vector2(220, 44))
+	remove.pressed.connect(func() -> void: quarry_deleted.emit())
+	remove.hide()
+	set_quarry_bounds(_quarry_bounds, false)
 	_quarry_panel.hide()
 
 
@@ -443,21 +529,82 @@ func get_quarry_size() -> Vector3i:
 
 
 ## Przy krawędzi mapy UI pokazuje dokładnie objętość, która zostanie zlecona.
-func set_quarry_bounds(maximum: Vector3i) -> void:
-	for axis in range(3):
-		var slider := _sliders[axis]
-		slider.set_block_signals(true)
-		slider.max_value = clampi(maximum[axis], 1, Integrity.DIMENSIONS[axis])
-		slider.value = clampi(_quarry_size[axis], 1, int(slider.max_value))
-		_quarry_size[axis] = int(slider.value)
-		_values[axis].text = str(_quarry_size[axis])
-		slider.set_block_signals(false)
-	quarry_size_changed.emit(_quarry_size)
+func set_quarry_bounds(maximum: Vector3i, emit_change: bool = true) -> void:
+	_quarry_bounds = maximum.max(Vector3i.ONE).min(Integrity.DIMENSIONS)
+	_sync_quarry_size()
+	if emit_change:
+		quarry_size_changed.emit(_quarry_size)
+
+
+func set_quarry_size(size: Vector3i) -> void:
+	_quarry_size = size
+	_sync_quarry_size()
+
+
+## Mine zachowuje flagę 1×1; tylko kopalnia QUARRY wymaga miejsca na schody.
+func set_quarry_stairs(enabled: bool) -> void:
+	_quarry_preserve_stairs = enabled
+	_sync_quarry_size()
+	_update_quarry_hint()
+
+
+func _sync_quarry_size() -> void:
+	var side_minimum := 3 if _quarry_preserve_stairs else 1
+	# Najpierw X/Z, bo liczba stopni (a więc limit Y) zależy od obwodu.
+	for axis: int in [0, 2]:
+		_set_quarry_slider(axis, side_minimum, maxi(side_minimum, _quarry_bounds[axis]))
+	var depth_maximum := _quarry_bounds.y
+	if _quarry_preserve_stairs:
+		depth_maximum = mini(depth_maximum, TaskMarker3D.max_stair_depth(_quarry_size))
+	_set_quarry_slider(1, 1, depth_maximum)
+
+
+func _set_quarry_slider(axis: int, minimum: int, maximum: int) -> void:
+	var slider := _sliders[axis]
+	slider.set_block_signals(true)
+	slider.min_value = minimum
+	slider.max_value = maximum
+	slider.value = clampi(_quarry_size[axis], minimum, maximum)
+	_quarry_size[axis] = int(slider.value)
+	_values[axis].text = str(_quarry_size[axis])
+	slider.set_block_signals(false)
+
+
+func _update_quarry_hint() -> void:
+	if not is_instance_valid(_quarry_hint):
+		return
+	_quarry_hint.text = "Schody pozostają · min. 3×3 · głębokość ≤ obwód.\nLPM: przesuń flagę · limit 0 zwalnia górników." if _quarry_preserve_stairs else "Pojedyncze bloki · bez schodów.\nLPM: przesuń flagę · limit 0 zwalnia górników."
+
+
+func get_quarry_stairs_enabled() -> bool:
+	return _quarry_preserve_stairs
+
+
+func set_quarry_editing(editing: bool) -> void:
+	var actions := _quarry_panel.get_node("Content/Actions")
+	(actions.get_node("Confirm") as Button).visible = not editing
+	(actions.get_node("Delete") as Button).visible = editing
+	(actions.get_node("Cancel") as Button).text = "Zamknij" if editing else "Anuluj"
+
+
+func set_quarry_allocation(maximum: int, assigned: int) -> void:
+	_quarry_max_workers = clampi(maximum, 0, 64)
+	_quarry_assigned = assigned
+	_allocation_label.text = "%d / %d" % [assigned, _quarry_max_workers]
+
+
+func get_quarry_max_workers() -> int:
+	return _quarry_max_workers
+
+
+func _change_quarry_workers(direction: int) -> void:
+	set_quarry_allocation(_quarry_max_workers + direction, _quarry_assigned)
+	quarry_workers_changed.emit(_quarry_max_workers)
 
 
 func _on_size_changed(value: float, axis: int) -> void:
 	_quarry_size[axis] = int(value)
-	_values[axis].text = str(int(value))
+	_sync_quarry_size()
 	quarry_size_changed.emit(_quarry_size)
 
 

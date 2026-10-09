@@ -59,10 +59,10 @@ func configure(world: Node3D, active_root: Node3D, tasks: Node, count := DEFAULT
 
 
 func request_spawn(material_id: Catalog.BlockType, world_position: Vector3, full_size := false,
-		saved: Dictionary = {}) -> DebrisBlock:
+		saved: Dictionary = {}, activated: Callable = Callable()) -> DebrisBlock:
 	# Snapshot nie zawiera Node ani współdzielonych, modyfikowalnych tablic.
 	var request := {"material_id": Catalog.resource_material(material_id),
-		"position": world_position, "full_size": full_size, "saved": saved.duplicate(true)}
+		"position": world_position, "full_size": full_size, "saved": saved.duplicate(true), "activated": activated}
 	_update_budget()
 	# FIFO: starsze dropy nie mogą głodować przy ciągłym dopływie nowych.
 	if _pending_head < _pending.size() or _free.is_empty() or _activations >= activations_per_frame:
@@ -147,6 +147,11 @@ func _activate(request: Dictionary) -> DebrisBlock:
 	# callbackami, które mogą zamówić następne dropy.
 	body.reparent(_active_root, false)
 	PhysicsServer3D.body_set_space(body.get_rid(), _world.get_world_3d().space)
+	# Także odroczony drop zostaje przypisany górnikowi przed następnym
+	# odpytywaniem AI. Callback nie trafia do trwałego snapshotu.
+	var activated: Callable = request.get("activated", Callable())
+	if activated.is_valid():
+		activated.call(body)
 	return body
 
 

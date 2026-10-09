@@ -6,6 +6,8 @@ enum Mode { MINE, QUARRY, BUILD, CRAFT, SUMMON }
 
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const BuildLine = preload("res://scripts/voxel_build_line.gd")
+const PREVIEW_VALIDATION_INTERVAL := 0.1
 
 @export var world_path: NodePath = ^"../VoxelWorldManager"
 @export var hud_path: NodePath = ^"../MainHUD"
@@ -29,6 +31,31 @@ var _quarry_active := false
 var _quarry_commit := false
 var _confirmed_anchor := Vector3i.ZERO
 var _confirmed_size := Vector3i.ONE
+var _selected_task_marker: WeakRef
+var is_dragging_marker := false
+var _marker_drag_origin := Vector3i.ZERO
+var _marker_drag_volume := Vector3i.ONE
+var _marker_drag_start := Vector2.ZERO
+var _marker_drag_pointer := Vector2.ZERO
+var _marker_grab_offset := Vector3i.ZERO
+var _marker_motion_dirty := false
+var _marker_drag_started := false
+var _marker_edits: Dictionary = {}
+var is_dragging_build := false
+var start_cell := Vector3i.ZERO
+var end_cell := Vector3i.ZERO
+var _build_button_down := false
+var _drag_has_anchor := false
+var _drag_block: Catalog.BlockType = Catalog.BlockType.STONE
+var _drag_rotation := 0
+var _drag_pointer := Vector2.ZERO
+var _drag_plane_offset := Vector3.ZERO
+var _drag_cells: Array[Vector3i] = []
+var _drag_validity: Array[bool] = []
+var _drag_previews: Array[Node3D] = []
+var _drag_preview_meshes: Array = [] # Array of Array[MeshInstance3D].
+var _drag_preview_dirty := true
+var _drag_preview_elapsed := 0.0
 
 
 func _ready() -> void:
@@ -40,10 +67,16 @@ func _ready() -> void:
 	_hud.quarry_size_changed.connect(_on_quarry_size_changed)
 	_hud.quarry_confirmed.connect(_confirm_quarry)
 	_hud.quarry_cancelled.connect(_cancel_quarry)
+	_hud.quarry_workers_changed.connect(_on_quarry_workers_changed)
+	_hud.quarry_deleted.connect(_delete_selected_marker)
 	_world.world_reset.connect(_on_world_reset)
+	_world.blueprints_changed.connect(_mark_drag_preview_dirty)
 	get_window().focus_exited.connect(_clear_pending_input)
 	_valid_material = _ghost_material(Color(0.22, 0.65, 1.0, 0.48))
 	_invalid_material = _ghost_material(Color(1.0, 0.25, 0.22, 0.48))
+	# An occupied candidate shares faces with the real block. Draw its red
+	# overlay without depth testing to avoid flickering coplanar surfaces.
+	_invalid_material.no_depth_test = true
 	_refresh_preview_mesh()
 	set_mode(Mode.MINE)
 
@@ -59,12 +92,13 @@ func _ghost_material(color: Color) -> StandardMaterial3D:
 
 func set_mode(next_mode: int) -> void:
 	_clicks.clear()
+	_cancel_build_drag()
 	_cancel_quarry()
 	mode = next_mode as Mode
 	_hud.set_mode(mode)
 	_hide_preview()
 	if mode == Mode.MINE:
-		_hud.set_status("LPM: wykop blok lub zetnij drzewo")
+		_hud.set_status("LPM: flaga kopania lub ścinanie drzewa · kliknij flagę: przydział i przesuwanie")
 	elif mode == Mode.QUARRY:
 		_hud.set_status("LPM: ustaw początek kamieniołomu")
 	elif mode == Mode.CRAFT:
@@ -78,6 +112,8 @@ func set_mode(next_mode: int) -> void:
 func select_block(block_type: Catalog.BlockType) -> void:
 	if not Catalog.is_buildable(block_type):
 		return
+	_clicks.clear()
+	_cancel_build_drag()
 	selected_block = block_type
 	_hud.set_selected_block(block_type)
 	block_rotation = 0
@@ -94,6 +130,7 @@ func _refresh_preview_mesh() -> void:
 	if is_instance_valid(_preview):
 		_preview.get_parent().remove_child(_preview)
 		_preview.queue_free()
+	_free_drag_previews()
 	_preview_meshes.clear()
 	_preview_block_id = selected_block
 	_preview = Catalog.instantiate_preview(selected_block)
@@ -101,20 +138,20 @@ func _refresh_preview_mesh() -> void:
 		return
 	_preview.name = "BuildPreview"
 	_preview.hide()
-	_collect_preview_meshes(_preview)
+	_collect_preview_meshes(_preview, _preview_meshes)
 	_preview_valid = false # Ensure a new scene receives its initial override.
 	_set_preview_valid(true)
 	_world.add_child(_preview)
 
 
-func _collect_preview_meshes(node: Node) -> void:
+func _collect_preview_meshes(node: Node, into: Array[MeshInstance3D]) -> void:
 	if node is MeshInstance3D:
 		var visual := node as MeshInstance3D
 		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		visual.material_overlay = null
-		_preview_meshes.append(visual)
+		into.append(visual)
 	for child: Node in node.get_children():
-		_collect_preview_meshes(child)
+		_collect_preview_meshes(child, into)
 
 
 func _set_preview_valid(valid: bool) -> void:
@@ -130,6 +167,8 @@ func _set_preview_valid(valid: bool) -> void:
 func _hide_preview() -> void:
 	if is_instance_valid(_preview):
 		_preview.hide()
+	for preview: Node3D in _drag_previews:
+		preview.hide()
 
 
 ## Shared by cursor updates and editor/tests that provide an already picked cell.
@@ -142,11 +181,28 @@ func _show_build_preview(cell: Vector3i) -> void:
 
 
 func _update_build_status() -> void:
-	_hud.set_status("%s: %s · LPM: projekt · R / rolka: obrót %d° · Shift/Ctrl + rolka: kamera" % [
+	_hud.set_status("%s: %s · LPM / przeciągnij: projekty · R / rolka: obrót %d° · PPM: anuluj" % [
 		Catalog.display_name(selected_block), Catalog.cost_text(selected_block), block_rotation * 90])
 
 
 func _input(event: InputEvent) -> void:
+	# GUI can consume a release before _unhandled_input. Observe only an
+	# already active gesture here; releasing over a panel cancels the plan.
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed \
+			and (_hud.is_pointer_over_ui(event.position) or not get_viewport().get_visible_rect().has_point(event.position)):
+		_clicks.clear()
+		_cancel_build_drag()
+		_cancel_marker_drag(true)
+	if is_dragging_marker and event is InputEventMouseMotion:
+		_marker_drag_pointer = event.position
+		_marker_motion_dirty = true
+	if is_dragging_build:
+		if event is InputEventMouseMotion:
+			_drag_pointer = event.position
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			if _hud.is_pointer_over_ui(event.position) or not get_viewport().get_visible_rect().has_point(event.position):
+				_clicks.clear()
+				_cancel_build_drag()
 	# Camera handles scroll in _unhandled_input. Reserve only unmodified
 	# world-space Build scroll here; sliders and other GUI keep their input.
 	if not _world.enable_controls or not _world.can_issue_orders() or mode != Mode.BUILD or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -172,7 +228,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif mode == Mode.BUILD and (event.physical_keycode == KEY_R or event.keycode == KEY_R):
 			_rotate_block(1)
 			get_viewport().set_input_as_handled()
-	elif event is InputEventMouseButton and event.pressed:
+	elif event is InputEventMouseMotion and (is_dragging_build or is_dragging_marker):
+		if is_dragging_build:
+			_drag_pointer = event.position
+		if is_dragging_marker:
+			_marker_drag_pointer = event.position
+			_marker_motion_dirty = true
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			# The flag raycast runs in physics, so a fast press/release must
+			# preserve both intents even before is_dragging_marker becomes true.
+			_build_button_down = false
+			_clicks.append({"screen": event.position, "mode": mode, "action": "release"})
+			get_viewport().set_input_as_handled()
+			return
+		if not event.pressed:
+			return
 		if _hud.is_pointer_over_ui(event.position):
 			return # Sidebar/scroll gestures never become queued world orders.
 		if not _world.can_issue_orders():
@@ -180,8 +252,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.shift_pressed:
 				return # Existing world debug removal owns Shift+LMB.
-			_clicks.append({"screen": event.position, "mode": mode,
-				"block": selected_block, "rotation": block_rotation})
+			var click := {"screen": event.position, "mode": mode,
+				"block": selected_block, "rotation": block_rotation}
+			if mode == Mode.BUILD:
+				is_dragging_build = true
+				_build_button_down = true
+				_drag_has_anchor = false
+				_drag_pointer = event.position
+				click.action = "begin"
+			_clicks.append(click)
 			get_viewport().set_input_as_handled()
 		elif event.button_index == MOUSE_BUTTON_RIGHT and mode != Mode.MINE:
 			set_mode(Mode.MINE)
@@ -190,28 +269,55 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _rotate_block(direction: int) -> void:
 	block_rotation = posmod(block_rotation + direction, 4)
+	if is_dragging_build:
+		_drag_rotation = block_rotation
+		for click: Dictionary in _clicks:
+			if click.get("action", "") == "begin":
+				click.rotation = block_rotation
+		_mark_drag_preview_dirty()
 	_update_build_status()
 
 
-func _physics_process(_delta: float) -> void:
-	if not _world.enable_controls or not _world.can_issue_orders():
+func _physics_process(delta: float) -> void:
+	if not _world.enable_controls or not _world.can_issue_orders() or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_clear_pending_input()
 		_hide_preview()
 		return
 	if _quarry_commit:
 		_quarry_commit = false
 		if _quarry_active:
-			var count := _world.request_quarry(_confirmed_anchor, _confirmed_size)
+			var marker := _world.create_quarry_marker(_confirmed_anchor, _confirmed_size, _hud.get_quarry_max_workers())
 			_cancel_quarry()
-			_hud.set_status("Kamieniołom: %d nowych zleceń · LPM: następny obszar" % count)
-	for click: Dictionary in _clicks:
-		_handle_world_click(click)
+			if marker != null:
+				_select_task_marker(marker)
+				_hud.set_status("Flaga utworzona · suwaki: strefa · − / +: górnicy · przeciągnij LPM: przenieś")
+	_apply_marker_edits()
+	# A fast click may press and release before the same physics tick.
+	var clicks := _clicks.duplicate()
 	_clicks.clear()
+	for click: Dictionary in clicks:
+		_handle_world_click(click)
+	if is_dragging_marker and _marker_motion_dirty:
+		_update_marker_drag(_marker_drag_pointer)
+		_marker_motion_dirty = false
+	_drag_preview_elapsed += delta
 	_update_build_preview()
 
 
 func _handle_world_click(click: Dictionary) -> void:
 	var screen: Vector2 = click["screen"]
+	if click.get("action", "") == "release":
+		if is_dragging_marker:
+			_update_marker_drag(screen)
+			_cancel_marker_drag(false)
+		elif is_dragging_build:
+			_finish_build_drag(screen)
+		return
+	var picked_marker := _world.pick_task_marker(screen)
+	if picked_marker != null:
+		_select_task_marker(picked_marker)
+		_begin_marker_drag(screen)
+		return
 	match int(click["mode"]):
 		Mode.MINE:
 			var tree := _world.pick_tree(screen)
@@ -222,8 +328,14 @@ func _handle_world_click(click: Dictionary) -> void:
 			var cell := _world.pick_mine_cell(screen)
 			if cell != VoxelWorldManager.NO_BUILD_HIT:
 				var accepted := _world.request_mine(cell)
-				_hud.set_status("Zlecono wykopanie bloku" if accepted else "Ten blok nie może otrzymać zlecenia")
+				_hud.set_status("Ustawiono flagę kopania · kliknij ją, aby zmienić przydział" if accepted else "Ten blok nie może otrzymać zlecenia")
 		Mode.BUILD:
+			if click.get("action", "single") == "begin":
+				_begin_build_drag(screen, int(click["block"]) as Catalog.BlockType, int(click["rotation"]))
+				return
+			if click.get("action", "single") == "end":
+				_finish_build_drag(screen)
+				return
 			var cell := _world.pick_build_cell(screen)
 			if cell != VoxelWorldManager.NO_BUILD_HIT:
 				var accepted := _world.request_blueprint(cell, int(click["block"]) as Catalog.BlockType, int(click["rotation"]))
@@ -277,28 +389,175 @@ func _pick_home_crystal(screen: Vector2) -> bool:
 func _place_quarry(anchor: Vector3i) -> void:
 	if not Integrity.contains(anchor):
 		return
+	# Pełny kamieniołom zawsze mieści 3×3; przy prawym/dolnym brzegu
+	# przesuwamy początek strefy zamiast obcinać przestrzeń dla schodów.
+	anchor = _fit_quarry_anchor(anchor, true)
+	_cancel_marker_drag(true)
+	_deselect_task_marker()
+	_hud.set_quarry_editing(false)
+	_hud.set_quarry_allocation(1, 0)
+	_hud.set_quarry_stairs(true)
 	_quarry_anchor = anchor
 	_quarry_active = true
 	_hud.set_quarry_bounds(Vector3i(Integrity.SIZE_X - anchor.x, anchor.y + 1, Integrity.SIZE_Z - anchor.z))
 	_marker.configure(_world, anchor, _hud.get_quarry_size())
 	_hud.show_quarry_panel(true)
-	_hud.set_status("Dopasuj obszar suwakami i zatwierdź · PPM / Esc: anuluj")
+	_hud.set_status("Kamieniołom min. 3×3 · naturalne schody pozostaną przy krawędzi · zatwierdź objętość")
+
+
+func _fit_quarry_anchor(anchor: Vector3i, preserve_stairs: bool) -> Vector3i:
+	var side_minimum := 3 if preserve_stairs else 1
+	return Vector3i(clampi(anchor.x, 0, Integrity.SIZE_X - side_minimum),
+		clampi(anchor.y, 0, Integrity.SIZE_Y - 1),
+		clampi(anchor.z, 0, Integrity.SIZE_Z - side_minimum))
 
 
 func _on_quarry_size_changed(size: Vector3i) -> void:
 	if _quarry_active:
-		_marker.set_size(size)
+		var normalized := TaskMarker3D.normalize_volume(_quarry_anchor, size, true)
+		_hud.set_quarry_size(normalized)
+		_marker.set_size(normalized)
+	else:
+		var marker := get_selected_task_marker()
+		if marker != null:
+			_marker_edits.size = TaskMarker3D.normalize_volume(marker.anchor, size, marker.preserve_stairs)
+
+
+func _on_quarry_workers_changed(maximum: int) -> void:
+	if get_selected_task_marker() != null:
+		_marker_edits.workers = maximum
+
+
+func _delete_selected_marker() -> void:
+	if get_selected_task_marker() != null:
+		_marker_edits.delete = true
+
+
+func _apply_marker_edits() -> void:
+	var marker := get_selected_task_marker()
+	var edits := _marker_edits.duplicate()
+	_marker_edits.clear()
+	if marker == null:
+		return
+	if edits.get("delete", false):
+		_cancel_marker_drag(false)
+		marker.remove_marker()
+		return
+	if edits.has("size"):
+		marker.set_volume(edits.size)
+	if edits.has("workers"):
+		marker.set_max_workers(edits.workers)
+
+
+func get_selected_task_marker() -> TaskMarker3D:
+	var marker := _selected_task_marker.get_ref() as TaskMarker3D if _selected_task_marker != null else null
+	return marker if is_instance_valid(marker) and not marker.is_queued_for_deletion() else null
+
+
+func _select_task_marker(marker: TaskMarker3D) -> void:
+	set_mode(Mode.QUARRY)
+	_selected_task_marker = weakref(marker)
+	marker.zone_changed.connect(_on_selected_marker_zone_changed)
+	marker.allocation_changed.connect(_on_selected_marker_allocation_changed)
+	marker.marker_removed.connect(_on_selected_marker_removed)
+	_refresh_marker_panel()
+	_hud.show_quarry_panel(true)
+	_hud.set_status("Flaga kopalni · przeciągnij LPM: przenieś · suwaki: rozmiar · − / +: górnicy")
+
+
+func _deselect_task_marker() -> void:
+	var marker := get_selected_task_marker()
+	if marker != null:
+		marker.zone_changed.disconnect(_on_selected_marker_zone_changed)
+		marker.allocation_changed.disconnect(_on_selected_marker_allocation_changed)
+		marker.marker_removed.disconnect(_on_selected_marker_removed)
+	_selected_task_marker = null
+	_marker_edits.clear()
+
+
+func _refresh_marker_panel() -> void:
+	var marker := get_selected_task_marker()
+	if marker == null:
+		return
+	_hud.set_quarry_stairs(marker.preserve_stairs)
+	_hud.set_quarry_bounds(Vector3i(Integrity.SIZE_X - marker.anchor.x,
+		marker.anchor.y + 1, Integrity.SIZE_Z - marker.anchor.z), false)
+	_hud.set_quarry_size(marker.volume)
+	_hud.set_quarry_allocation(marker.max_workers, marker.assigned_workers.size())
+	_hud.set_quarry_editing(true)
+
+
+func _on_selected_marker_zone_changed(_marker_node: TaskMarker3D, _revision: int) -> void:
+	_refresh_marker_panel()
+
+
+func _on_selected_marker_allocation_changed(_marker_node: TaskMarker3D) -> void:
+	_refresh_marker_panel()
+
+
+func _on_selected_marker_removed(_marker_node: TaskMarker3D) -> void:
+	is_dragging_marker = false
+	_selected_task_marker = null
+	_marker_edits.clear()
+	if is_instance_valid(_hud):
+		_hud.show_quarry_panel(false)
+
+
+func _begin_marker_drag(screen: Vector2) -> void:
+	var marker := get_selected_task_marker()
+	if marker == null:
+		return
+	is_dragging_marker = true
+	marker.begin_relocation()
+	_marker_drag_origin = marker.anchor
+	_marker_drag_volume = marker.volume
+	_marker_drag_start = screen
+	_marker_drag_pointer = screen
+	_marker_motion_dirty = false
+	_marker_drag_started = false
+	_marker_grab_offset = Vector3i.ZERO
+	var picked := _world.pick_marker_ground_cell(screen)
+	if picked != VoxelWorldManager.NO_BUILD_HIT:
+		_marker_grab_offset = Vector3i(marker.anchor.x - picked.x, 0, marker.anchor.z - picked.z)
+
+
+func _update_marker_drag(screen: Vector2) -> void:
+	var marker := get_selected_task_marker()
+	if marker == null or not is_dragging_marker or _hud.is_pointer_over_ui(screen):
+		return
+	if not _marker_drag_started:
+		if screen.distance_to(_marker_drag_start) < 6.0:
+			return
+		_marker_drag_started = true
+	var picked := _world.pick_marker_ground_cell(screen)
+	if picked != VoxelWorldManager.NO_BUILD_HIT:
+		marker.relocate(_fit_quarry_anchor(picked + _marker_grab_offset, marker.preserve_stairs), _marker_drag_volume)
+
+
+func _cancel_marker_drag(restore: bool) -> void:
+	if is_dragging_marker:
+		var marker := get_selected_task_marker()
+		if marker != null:
+			if restore:
+				marker.relocate(_marker_drag_origin)
+				marker.set_volume(_marker_drag_volume)
+			marker.end_relocation()
+	is_dragging_marker = false
+	_marker_motion_dirty = false
+	_marker_drag_started = false
 
 
 func _confirm_quarry() -> void:
 	# UI may signal outside physics: task creation is deferred to next tick.
 	if _quarry_active:
 		_confirmed_anchor = _quarry_anchor
-		_confirmed_size = _hud.get_quarry_size()
+		_confirmed_size = TaskMarker3D.normalize_volume(_quarry_anchor, _hud.get_quarry_size(), true)
 		_quarry_commit = true
 
 
 func _cancel_quarry() -> void:
+	_cancel_marker_drag(true)
+	_deselect_task_marker()
 	_quarry_active = false
 	_quarry_commit = false
 	_marker.cancel()
@@ -308,6 +567,16 @@ func _cancel_quarry() -> void:
 
 
 func _update_build_preview() -> void:
+	if is_dragging_build:
+		if is_instance_valid(_preview):
+			_preview.hide()
+		if mode == Mode.BUILD and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED \
+				and _drag_has_anchor and not _hud.is_pointer_over_ui(_drag_pointer):
+			_update_build_drag(_drag_pointer)
+		else:
+			_hide_preview()
+			_mark_drag_preview_dirty()
+		return
 	_hide_preview()
 	if mode != Mode.BUILD or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		return
@@ -328,8 +597,154 @@ func _on_world_reset() -> void:
 func _clear_pending_input() -> void:
 	_clicks.clear()
 	_quarry_commit = false
+	_marker_edits.clear()
+	_cancel_marker_drag(true)
+	_refresh_marker_panel() # GUI szkic anulowany przed tickiem: pokaż rzeczywisty stan.
+	_cancel_build_drag()
 
 
 func suspend_player_input() -> void:
 	_clear_pending_input()
 	_hide_preview()
+
+
+func _begin_build_drag(screen: Vector2, block_type: Catalog.BlockType, rotation: int) -> void:
+	# Input may already contain motion received between press and this tick.
+	var latest_pointer := _drag_pointer if is_dragging_build else screen
+	var anchor := _world.pick_build_cell(screen)
+	if anchor == VoxelWorldManager.NO_BUILD_HIT or not _world.can_issue_orders():
+		_cancel_build_drag()
+		return
+	is_dragging_build = true
+	_build_button_down = true
+	_drag_has_anchor = true
+	_drag_block = block_type
+	_drag_rotation = posmod(rotation, 4)
+	start_cell = anchor
+	end_cell = anchor
+	_drag_pointer = latest_pointer
+	# Preserve the initial pick even when it hits a wall's side rather than its
+	# top. Subsequent picks use this fixed horizontal plane, including over void.
+	_drag_plane_offset = Vector3.ZERO
+	var intersection := _intersect_build_plane(screen)
+	if intersection.is_finite():
+		_drag_plane_offset = Vector3(anchor) + Vector3(0.5, 0.0, 0.5) - intersection
+	_drag_cells.clear()
+	_mark_drag_preview_dirty()
+	_update_build_drag(_drag_pointer)
+
+
+func _intersect_build_plane(screen: Vector2) -> Vector3:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return Vector3(INF, INF, INF)
+	var origin := _world.to_local(camera.project_ray_origin(screen))
+	var direction := _world.global_basis.inverse() * camera.project_ray_normal(screen)
+	if absf(direction.y) < 0.000001:
+		return Vector3(INF, INF, INF)
+	var distance := (float(start_cell.y) - origin.y) / direction.y
+	if distance < 0.0 or distance > camera.far:
+		return Vector3(INF, INF, INF)
+	return origin + direction * distance
+
+
+func _pick_drag_cell(screen: Vector2) -> Vector3i:
+	var intersection := _intersect_build_plane(screen)
+	if not intersection.is_finite():
+		return VoxelWorldManager.NO_BUILD_HIT
+	var point := intersection + _drag_plane_offset
+	# A cursor far beyond the map cannot allocate an unbounded number of ghosts.
+	return Vector3i(clampi(floori(point.x), 0, Integrity.SIZE_X - 1), start_cell.y,
+		clampi(floori(point.z), 0, Integrity.SIZE_Z - 1))
+
+
+func _drag_dimensions() -> Vector3i:
+	var result := Vector3i.ONE
+	for offset: Vector3i in Catalog.footprint(_drag_block, _drag_rotation):
+		result = result.max(offset + Vector3i.ONE)
+	return result
+
+
+func _update_build_drag(screen: Vector2) -> void:
+	if not is_dragging_build or not _drag_has_anchor:
+		return
+	var picked := _pick_drag_cell(screen)
+	if picked == VoxelWorldManager.NO_BUILD_HIT:
+		_hide_preview()
+		_mark_drag_preview_dirty()
+		return
+	end_cell = picked
+	var cells := BuildLine.get_block_line(start_cell, end_cell, _drag_dimensions())
+	if cells != _drag_cells:
+		_drag_cells = cells
+		_mark_drag_preview_dirty()
+	if _drag_preview_dirty or _drag_preview_elapsed >= PREVIEW_VALIDATION_INTERVAL:
+		_drag_validity = _world.preview_bulk_blueprints(_drag_cells, _drag_block, _drag_rotation)
+		_drag_preview_dirty = false
+		_drag_preview_elapsed = 0.0
+		_render_build_line()
+
+
+func _render_build_line() -> void:
+	# Grow only as needed; moving the cursor reuses sanitized prefab instances.
+	while _drag_previews.size() < _drag_cells.size():
+		var preview := Catalog.instantiate_preview(_drag_block)
+		if preview == null:
+			return
+		preview.name = "BuildLinePreview%d" % _drag_previews.size()
+		var meshes: Array[MeshInstance3D] = []
+		_collect_preview_meshes(preview, meshes)
+		_world.add_child(preview)
+		_drag_previews.append(preview)
+		_drag_preview_meshes.append(meshes)
+	for index in range(_drag_previews.size()):
+		var preview := _drag_previews[index]
+		preview.visible = index < _drag_cells.size()
+		if not preview.visible:
+			continue
+		preview.transform = Catalog.placement_transform(_drag_block, _drag_rotation, _drag_cells[index])
+		var valid := index < _drag_validity.size() and _drag_validity[index]
+		for mesh: MeshInstance3D in _drag_preview_meshes[index]:
+			mesh.material_override = _valid_material if valid else _invalid_material
+
+
+func _finish_build_drag(screen: Vector2) -> void:
+	if not is_dragging_build or not _drag_has_anchor:
+		_cancel_build_drag()
+		return
+	if _hud.is_pointer_over_ui(screen) or _pick_drag_cell(screen) == VoxelWorldManager.NO_BUILD_HIT:
+		_cancel_build_drag()
+		return
+	_update_build_drag(screen)
+	var planned := _drag_cells.size()
+	# Revalidate current world state, regardless of the cached preview colors.
+	var accepted := _world.place_bulk_blueprints(_drag_cells, _drag_block, _drag_rotation)
+	_cancel_build_drag()
+	_hud.set_status("Postawiono %d / %d projektów · czerwone pola pominięto · przeciągnij LPM: następna linia" % [accepted, planned])
+
+
+func _mark_drag_preview_dirty() -> void:
+	_drag_preview_dirty = true
+
+
+func _cancel_build_drag() -> void:
+	is_dragging_build = false
+	_build_button_down = false
+	_drag_has_anchor = false
+	_drag_cells.clear()
+	_drag_validity.clear()
+	_hide_preview()
+
+
+func _free_drag_previews() -> void:
+	for preview: Node3D in _drag_previews:
+		if is_instance_valid(preview):
+			preview.queue_free()
+	_drag_previews.clear()
+	_drag_preview_meshes.clear()
+
+
+func _exit_tree() -> void:
+	_free_drag_previews()
+	if is_instance_valid(_preview):
+		_preview.queue_free()

@@ -34,6 +34,13 @@ func _check(condition: bool, description: String) -> void:
 		printerr("FAIL: " + description)
 
 
+func _manual_worker_tick(worker: Node, delta: float) -> void:
+	# CharacterBody3D.get_gravity/move_and_slide wymagają dostępnego stanu
+	# solvera. Przy Jolt na osobnym wątku test też musi wejść w tick fizyki.
+	await physics_frame
+	worker._physics_process(delta)
+
+
 func _fixture(preset: int = 3) -> Node:
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	var world: Node = scene.get_node("VoxelWorldManager")
@@ -148,10 +155,14 @@ func _test_animation() -> void:
 	var carry_rest := carry.position
 	_check(worker.move_to(Vector3i(7, 0, 2)), "worker starts a real navigation route")
 	var before: Vector3 = worker.global_position
-	worker._physics_process(0.08)
+	await _manual_worker_tick(worker, 0.08)
 	_check(worker.global_position.distance_to(before) > 0.0 and visual.position.y > rest.origin.y,
 		"actual forward movement bobs the visible capsule")
-	_check(is_equal_approx(worker.position.y, 1.0) and collider.transform.is_equal_approx(collision_rest),
+	# Kontakt Jolt uwzględnia safe_margin, więc origin nie musi być dokładnie
+	# 1.0. Sprawdzamy przyczynowo, że sama zmiana pozy animacji nie rusza ciała.
+	var physical_pose: Transform3D = worker.global_transform
+	worker._feedback.update_motion(true, 0.02)
+	_check(worker.global_transform.is_equal_approx(physical_pose) and collider.transform.is_equal_approx(collision_rest),
 		"bobbing preserves logical feet and the collision transform")
 	_check(is_equal_approx(carry.position.y - carry_rest.y, visual.position.y - rest.origin.y)
 		and carry.scale.is_equal_approx(Vector3.ONE * 0.875), "carried resource follows the step without losing its configured scale")
@@ -163,12 +174,12 @@ func _test_animation() -> void:
 	worker.autonomy_enabled = true
 	world.request_mine(Vector3i(9, 1, 5))
 	for _tick in range(10):
-		worker._physics_process(0.1)
+		await _manual_worker_tick(worker, 0.1)
 		if worker.state == Worker.State.WORKING:
 			break
 	_check(worker.state == Worker.State.WORKING, "real mining job enters WORKING")
 	var work_tween: Tween = worker._feedback._work_tween
-	worker._physics_process(0.01)
+	await _manual_worker_tick(worker, 0.01)
 	_check(worker._feedback._work_tween == work_tween, "repeated work ticks reuse a single looping Tween")
 	var work_feet: Vector3 = worker.global_position
 	await create_timer(0.13).timeout

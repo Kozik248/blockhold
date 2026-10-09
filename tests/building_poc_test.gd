@@ -114,13 +114,20 @@ func _test_blueprint_validation() -> void:
 	_check(world.place_blueprint(TARGET + Vector3i.UP), "blueprint supports planning the next vertical layer")
 	_check(world.is_build_ready(TARGET) and not world.is_build_ready(TARGET + Vector3i.UP),
 		"upper planned layer waits for actual solid construction beneath it")
-	_check(not world.place_blueprint(TARGET + Vector3i(1, 1, 0)),
-		"a neighboring ghost cannot replace support directly underneath")
+	var overhang := TARGET + Vector3i(1, 1, 0)
+	_check(world.place_blueprint(overhang) and not world.is_build_ready(overhang),
+		"a neighboring anchored ghost supports an overhang plan, whose construction waits for real support")
 	_check(nav.astar.get_point_count() == original_count and not nav.is_walkable(TARGET),
 		"planning ghost cubes does not add navigation support or remove headroom")
 	var ghosts: MultiMeshInstance3D = world.get_node("Blueprints")
-	_check(ghosts.multimesh.instance_count == 2,
-		"separate MultiMesh renders exactly the two currently planned ghost cubes")
+	# Dummy RenderingServer used by --headless cannot read back instance
+	# transforms. Verify the planned population and authored geometry here;
+	# GPU input/render suites cover the resulting on-screen positions.
+	_check(ghosts.multimesh.instance_count == 3 and world.blueprint_states.size() == 3
+		and world.has_blueprint(TARGET) and world.has_blueprint(TARGET + Vector3i.UP) and world.has_blueprint(overhang)
+		and ghosts.multimesh.mesh != null and ghosts.material_override is StandardMaterial3D
+		and ghosts.material_override.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA,
+		"the transparent authored small-block MultiMesh has one instance for each of the three accepted plans")
 	_check(world.place_blueprint(Vector3i.ZERO) and world.is_build_ready(Vector3i.ZERO),
 		"an empty y=0 cell can start a structure on world ground")
 	_check(manager.get_next_task(Vector3i(3, 0, 2), 11).is_empty(),
@@ -152,15 +159,30 @@ func _test_physical_stock() -> void:
 		"withdrawal cannot duplicate a body while queue_free is still pending")
 	var moved: Node = _stock(world, Catalog.BlockType.GOLD)
 	_check(warehouse.reserve(300), "new delivery can be reserved after previous stock was consumed")
-	moved.global_position = world.to_global(Vector3(8.5, 1.3, 8.5))
-	_check(warehouse.total_count() == 0 and not warehouse.has_reservation(300) and not moved.stored,
-		"physical stock pushed outside warehouse loses both storage status and reservation")
-	_check(not moved.freeze and not moved.sleeping,
-		"displaced stored resource regains awake physics before advertising loose hauling")
-	moved.sleeping = true # Model its later Jolt settling in this synchronous fixture.
-	moved._physics_process(0.3)
-	_check(world.get_node("TaskManager").tasks.size() == 1,
-		"displaced settled stock advertises a new HAUL task")
+	var displaced_position: Vector3 = world.to_global(Vector3(8.5, 1.3, 8.5))
+	moved.global_position = displaced_position
+	warehouse.refresh_now() # Editor relocation dirties cached lightweight stock explicitly.
+	_check(moved is StoredResource and moved.picked_up and not moved.stored
+		and warehouse.total_count() == 0 and not warehouse.has_reservation(300),
+		"moving a stored visual outside its pallet retires the record and releases its exact reservation")
+	var displaced: Array[Node] = []
+	for body in _resources(world):
+		if body.material_id == Catalog.BlockType.GOLD:
+			displaced.append(body)
+	_check(displaced.size() == 1 and displaced[0] is DebrisBlock
+		and displaced[0].global_position.is_equal_approx(displaced_position)
+		and not displaced[0].freeze and not displaced[0].sleeping,
+		"displaced lightweight stock becomes exactly one awake pooled body at the same position")
+	if displaced.size() == 1:
+		displaced[0].sleeping = true # Model later Jolt settling in this synchronous fixture.
+		displaced[0]._physics_process(0.3)
+		var advertised := 0
+		for task: Dictionary in world.get_node("TaskManager").tasks:
+			if task.type == Tasks.TaskType.HAUL and task.resource_id == displaced[0].get_instance_id():
+				advertised += 1
+		_check(advertised == 1, "the rematerialized settled body advertises exactly one HAUL with its new resource identity")
+	else:
+		_check(false, "displaced stock provides one pooled physical body for haul registration")
 	scene.free()
 
 
@@ -361,24 +383,40 @@ func _test_click_dispatch() -> void:
 	click.position = camera.unproject_position(world.to_global(Vector3(TARGET) + Vector3(0.5, 0.001, 0.5)))
 	player._unhandled_input(click)
 	player._physics_process(0.0)
+	_check(player.is_dragging_build and not world.has_blueprint(TARGET),
+		"Build-mode LPM press starts a visible plan without prematurely committing the drag")
+	click.pressed = false
+	player._unhandled_input(click)
+	player._physics_process(0.0)
 	world._physics_process(0.0)
-	_check(world.has_blueprint(TARGET), "Build-mode LPM on a solid top places a blueprint in the immediately adjacent empty cell")
+	_check(world.has_blueprint(TARGET) and not player.is_dragging_build,
+		"Build-mode LPM release on a solid top commits one blueprint in the immediately adjacent empty cell")
 	_check(world.get_voxel_material(TARGET) == Catalog.BlockType.AIR, "Build-mode LPM places only a ghost and consumes no resource")
 	click.position = camera.unproject_position(world.to_global(Vector3(TARGET) + Vector3(0.5, 1.001, 0.5)))
+	click.pressed = true
+	player._unhandled_input(click)
+	player._physics_process(0.0)
+	click.pressed = false
 	player._unhandled_input(click)
 	player._physics_process(0.0)
 	world._physics_process(0.0)
 	_check(world.has_blueprint(TARGET + Vector3i.UP), "Build-mode LPM can pick an unbuilt ghost top to plan the next layer")
 	player.set_mode(PlayerController.Mode.MINE)
 	click.position = camera.unproject_position(world.to_global(Vector3(ORE) + Vector3(0.5, 1.001, 0.5)))
+	click.pressed = true
+	player._unhandled_input(click)
+	player._physics_process(0.0)
+	click.pressed = false
 	player._unhandled_input(click)
 	player._physics_process(0.0)
 	world._physics_process(0.0)
 	var mine_count := 0
 	for task: Dictionary in world.get_node("TaskManager").tasks:
 		mine_count += 1 if task.type == Tasks.TaskType.MINE and task.target_cell == ORE else 0
-	_check(mine_count == 1 and world.get_voxel_material(ORE) == Catalog.BlockType.ORE,
-		"Mine-mode LPM queues mining after leaving Build mode")
+	var markers: Array[TaskMarker3D] = world.get_task_markers()
+	_check(markers.size() == 1 and markers[0].anchor == ORE and markers[0].volume == Vector3i.ONE
+		and mine_count == 0 and world.get_voxel_material(ORE) == Catalog.BlockType.ORE,
+		"Mine-mode LPM creates one persistent one-cell quarry flag rather than loose MINE tasks or immediate destruction")
 	scene.free()
 
 
@@ -435,7 +473,7 @@ func _test_complete_core_loop() -> void:
 	world.voxels[Integrity.index_of(ORE)] = Catalog.BlockType.STONE
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
-	manager.add_mine_task(ORE)
+	_check(world.request_mine(ORE), "the autonomous build loop begins with a real player-style quarry flag")
 	var saw_mining := false
 	var saw_hauling := false
 	var saw_fetching := false
@@ -457,8 +495,8 @@ func _test_complete_core_loop() -> void:
 		"completed core loop removes ghost and consumes exactly its one warehouse resource")
 	_check(_resources(world).is_empty() and worker.carried_material == Catalog.BlockType.AIR,
 		"successful construction leaves no duplicated loose or carried resource")
-	_check(worker.state == Worker.State.IDLE and manager.tasks.is_empty(),
-		"successful construction completes BUILD ownership and returns worker to idle")
+	_check(worker.state == Worker.State.IDLE and manager.tasks.is_empty() and world.get_task_markers().is_empty(),
+		"successful construction completes BUILD ownership and the exhausted quarry flag, returning the worker to idle")
 	_check(world.get_node("VoxelPathfinder").is_walkable(TARGET),
 		"autonomously built block immediately participates in navigation")
 	scene.free()

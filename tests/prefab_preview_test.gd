@@ -229,8 +229,9 @@ func _test_custom_prefab() -> void:
 	hud.open_category(Catalog.build_category(CUSTOM_ID))
 	_check(hud._block_buttons.has(CUSTOM_ID), "new prefab appears in the build menu automatically")
 	var button := hud._block_buttons[CUSTOM_ID]
-	_check(button.text.contains("Most edytowany w scenie") and button.text.contains("2 × kamień"),
-		"custom scene name and ResourceType recipe appear in the UI")
+	_check(button.text.is_empty() and button.tooltip_text.contains("Most edytowany w scenie")
+		and button.tooltip_text.contains("2 × kamień"),
+		"custom scene name and ResourceType recipe appear in the icon tooltip")
 	_check(Catalog.build_category(CUSTOM_ID) == "Kamień" and Catalog.build_subcategory(CUSTOM_ID) == "Mosty"
 		and button.get_parent() is GridContainer, "structural prefab appears under its authored category and subsection")
 	button.pressed.emit()

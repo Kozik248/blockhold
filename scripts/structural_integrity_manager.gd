@@ -54,8 +54,10 @@ static func compute_detached(voxels: PackedByteArray,
 	# Mosty i nawisy: sześciokierunkowy BFS przekazuje połączenie z podporą
 	# także poziomo pomiędzy komórkami Dużego Klocka. Wystarczy jeden koniec
 	# połączony z kotwicą/podłożem; nie sprawdzamy podpory pod każdym voxelem.
-	# Blueprinty nie uczestniczą w tym BFS. Ich wielopolowe grupy i zależności
-	# pionowe usuwa VoxelWorldManager._prune_blueprints(), stosując regułę ANY.
+	# Blueprinty nie uczestniczą w tym BFS. Ich całe prefabowe grupy i zależności
+	# pionowe/poziome sprawdza osobny zakorzeniony BFS świata. Po zerwaniu
+	# ostatniego kontaktu z realnym voxelem _prune_blueprints() usuwa także
+	# wzajemnie stykające się duchy, zamiast pozwalać im podtrzymywać się w cyklu.
 	var visited := PackedByteArray()
 	visited.resize(VOLUME)
 	# Kolejka ID ma stałą pojemność; nie tworzymy Vector3i dla każdego z

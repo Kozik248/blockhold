@@ -101,8 +101,9 @@ func _test_browsing_and_registration() -> void:
 			_check(not discovered.has(block_type), "prefab %d is not duplicated across categories" % block_type)
 			discovered.append(block_type)
 			var button := hud._block_buttons[block_type]
-			_check(button.text.contains(Catalog.display_name(block_type)) and button.text.contains(Catalog.cost_text(block_type)),
-				"prefab %d shows its authored name and exact construction cost" % block_type)
+			_check(button.text.is_empty() and button.tooltip_text.contains(Catalog.display_name(block_type))
+				and button.tooltip_text.contains(Catalog.cost_text(block_type)),
+				"prefab %d uses an icon tile with its authored name and exact construction cost in the tooltip" % block_type)
 			_check(button.get_parent() is GridContainer and (button.get_parent() as GridContainer).columns == 3,
 				"prefab %d is presented in a three-column subsection" % block_type)
 		_check_sections(hud, category)
@@ -138,8 +139,9 @@ func _test_browsing_and_registration() -> void:
 	_check(hud._block_buttons.size() == CUSTOM_COUNT + 1 and hud._block_buttons.has(CUSTOM_FIRST),
 		"opening the category discovers every newly registered custom prefab")
 	var custom := hud._block_buttons[CUSTOM_FIRST]
-	_check(custom.text.contains("Belka testowa 42") and custom.text.contains("2 × deska"),
-		"custom authored label and recipe appear without a HUD code change")
+	_check(custom.text.is_empty() and custom.tooltip_text.contains("Belka testowa 42")
+		and custom.tooltip_text.contains("2 × deska"),
+		"custom authored name and recipe appear in the tooltip without a HUD code change")
 	_check_sections(hud, "Drewno")
 	await _test_responsive_layout(hud)
 	hud.free()

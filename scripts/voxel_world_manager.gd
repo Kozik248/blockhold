@@ -10,7 +10,9 @@ const Debris = preload("res://scripts/debris_block.gd")
 const Pool = preload("res://scripts/debris_pool.gd")
 const Blocks = preload("res://scripts/block_catalog.gd")
 const TreeScene := preload("res://scenes/tree.tscn")
+const TaskMarkerScene := preload("res://scenes/task_marker.tscn")
 const Dust = preload("res://scripts/voxel_dust.gd")
+const SpatialAudio = preload("res://scripts/audio_manager.gd")
 const DustScene := preload("res://scenes/voxel_dust.tscn")
 const ChunkMesher = preload("res://scripts/voxel_chunk_mesher.gd")
 const ChunkJob = preload("res://scripts/voxel_chunk_job.gd")
@@ -35,6 +37,7 @@ var base_cell := Vector3i(-1, -1, -1)
 var _trees: Dictionary = {} # Podpora -> TreeEntity (nigdy nie trafia do voxels).
 var _resetting_environment := false
 @export var generate_on_ready := true
+@export var audio_feedback_enabled := true
 @export var enable_controls := true
 @export_range(1, 64) var debris_per_wave := 24
 @export_range(0.05, 1.0) var wave_interval := 0.05
@@ -69,6 +72,8 @@ var _catalog_revision := -1
 var _functional_root: Node3D
 var _functional_entities: Dictionary = {} # Anchor -> authored prefab instance.
 var _deferred_mined: Array[Dictionary] = []
+var _markers_root: Node3D
+var _marker_mine_orders: Array[Dictionary] = []
 var last_chunk_enqueue_usec := 0
 var last_chunk_upload_usec := 0
 var last_chunk_worker_usec := 0
@@ -148,6 +153,9 @@ func _ready() -> void:
 	_functional_root = Node3D.new()
 	_functional_root.name = "FunctionalEntities"
 	add_child(_functional_root)
+	_markers_root = Node3D.new()
+	_markers_root.name = "TaskMarkers"
+	add_child(_markers_root)
 	_feedback_budget = feedback_effects_per_tick
 	voxels.resize(VOLUME)
 	pending_voxels.resize(VOLUME)
@@ -229,6 +237,9 @@ func serialize() -> Dictionary:
 		if rack.built_block or rack.get("_active"):
 			racks.append(rack.serialize())
 	var logistics := _tasks.serialize()
+	var markers: Array[Dictionary] = []
+	for marker in get_task_markers():
+		markers.append(marker.serialize())
 	# Escrow nie jest aktywną kolejką: zmieniamy już dostarczone, lecz
 	# jeszcze niezużyte składniki w dane fizycznych zwrotów po odczycie.
 	for input: Dictionary in logistics.delivered_resources:
@@ -263,6 +274,7 @@ func serialize() -> Dictionary:
 		"workers": workers, "enemies": enemies, "trees": trees, "debris": debris, "racks": racks,
 		"warehouses": _warehouse.serialize(debris_indices), "active_workstations": logistics.active_workstations,
 		"crystal": _crystal.serialize(), "spawner": _spawner.serialize(), "camera": camera,
+		"task_markers": markers,
 	}
 
 
@@ -272,10 +284,12 @@ func deserialize(data: Dictionary) -> Error:
 	if error != OK:
 		return error # Bezpieczna granica: obecny świat nadal istnieje w całości.
 	_resetting_environment = true
+	_stop_world_audio()
 	_cancel_chunk_updates(true)
 	# 1. Czyścimy uchwyty przed encjami. Bez refundów, lootów i śmierci
 	# przy resetowaniu: zapas nowego świata pochodzi wyłącznie ze snapshotu.
 	_tasks.clear_tasks()
+	_clear_task_markers()
 	_clear_functional_entities()
 	for worker: WorkerAI in get_workers(false):
 		worker.autonomy_enabled = false
@@ -405,6 +419,10 @@ func deserialize(data: Dictionary) -> Error:
 	# 6. Brak dawnej kolejki. BUILD z ghostów, HAUL z leżących surowców,
 	# SUPPLY_RACK z pustych stojaków; auto-craft rozwiązuje dalsze zależności.
 	_tasks.deserialize()
+	# Flagi są trwałą intencją gracza, nie zapisem aktywnych roszczeń AI.
+	# Po odczycie żywi cywile ponownie zajmują otwarte sloty.
+	for record: Dictionary in data.get("task_markers", []):
+		_spawn_quarry_marker(record.anchor, record.volume, record.max_workers, record.get("preserve_stairs", false))
 	_resetting_environment = false
 	var rig := get_node_or_null("../CameraBase") as RTSCameraController
 	if rig != null:
@@ -441,6 +459,7 @@ func get_weapon_racks() -> Array[WeaponRack]:
 
 
 func _generate_demo() -> void:
+	_stop_world_audio()
 	_resetting_environment = true
 	_cancel_chunk_updates(true)
 	# Reset nie zostawia dymu ani nakładek poprzedniej mapy.
@@ -449,6 +468,7 @@ func _generate_demo() -> void:
 	_feedback_budget = feedback_effects_per_tick
 	_crystal.reset_crystal(false)
 	_tasks.clear_tasks()
+	_clear_task_markers()
 	_clear_functional_entities()
 	# Najpierw kasujemy stare pokwitowania, potem jednostki. Reset nie zwraca
 	# materiałów z usuwanego świata i nie zostawia przywołanych kapsułek.
@@ -972,13 +992,14 @@ func _physics_process(delta: float) -> void:
 		if tree != null:
 			request_chop(tree)
 		else:
-			_tasks.add_mine_task(_pick_voxel(screen_position))
+			request_mine(_pick_voxel(screen_position))
 	_mine_clicks.clear()
 	var changed_cells: Array[Vector3i] = []
 	var mined: Array[Dictionary] = []
 	for cell in _removals:
 		_remove_block(cell, changed_cells, mined)
 	_removals.clear()
+	_apply_marker_mine_orders(changed_cells, mined)
 	if not changed_cells.is_empty():
 		_begin_collapse(changed_cells)
 		_notify_grid_changed(changed_cells)
@@ -1003,7 +1024,12 @@ func _physics_process(delta: float) -> void:
 	_move_clicks.clear()
 	if not is_chunk_update_pending(false):
 		for item: Dictionary in _deferred_mined:
-			spawn_debris(item.material as Blocks.BlockType, to_global(Vector3(item.cell) + Vector3.ONE * 0.5 + item.get("offset", Vector3.ZERO)))
+			var position := to_global(Vector3(item.cell) + Vector3.ONE * 0.5 + item.get("offset", Vector3.ZERO))
+			if item.has("marker_batch"):
+				_debris_pool.request_spawn(item.material as Blocks.BlockType, position, false, {},
+					_on_marker_drop_spawned.bind(item.marker_batch))
+			else:
+				spawn_debris(item.material as Blocks.BlockType, position)
 		_deferred_mined.clear()
 	_wave_time = maxf(0.0, _wave_time - delta)
 	var spawned := false
@@ -1163,6 +1189,9 @@ func _spawn_wave() -> void:
 		# Pył w chwili zamiany oczekującego mesha w spadający gruz,
 		# nie wszystkie efekty w jednym przebiegu BFS.
 		spawn_voxel_feedback(cell, pending_voxels[i] as Blocks.BlockType)
+		# Jedno trzaśnięcie na uwolniony voxel, niezależne od limitu cząsteczek
+		# oraz aktywacji z puli. Po odczycie nie odgrywamy historycznej katastrofy.
+		play_world_sound(SpatialAudio.COLLAPSE_DEBRIS, to_global(Vector3(cell) + Vector3.ONE * 0.5))
 		pending_voxels[i] = Blocks.BlockType.AIR
 		_pending_rotations.erase(cell)
 		_pending_salvage.erase(cell)
@@ -1533,35 +1562,106 @@ func _footprint(anchor: Vector3i, block_type: Blocks.BlockType, rotation: int) -
 func can_place_blueprint(cell: Vector3i, block_type: Blocks.BlockType = Blocks.BlockType.STONE, rotation: int = 0) -> bool:
 	if not can_issue_orders() or not Blocks.is_buildable(block_type):
 		return false
+	return _can_place_with_support(cell, block_type, posmod(rotation, 4), {}, _rooted_blueprint_cells())
+
+
+func _can_place_with_support(cell: Vector3i, block_type: Blocks.BlockType, rotation: int,
+		accepted_cells: Dictionary, rooted_blueprints: Dictionary) -> bool:
 	var cells := _footprint(cell, block_type, rotation)
 	# Cały obrys nadal musi być wolny i mieścić się w mapie (ALL).
 	for occupied in cells:
 		if not Integrity.contains(occupied) or get_voxel_material(occupied) != Blocks.BlockType.AIR \
-				or has_blueprint(occupied) or _sample(pending_voxels, occupied) != Blocks.BlockType.AIR \
+				or has_blueprint(occupied) or accepted_cells.has(occupied) \
+				or _sample(pending_voxels, occupied) != Blocks.BlockType.AIR \
 				or _crystal_occupies(occupied) or _rack_occupies(occupied) or _tree_occupies(occupied) or _cell_contains_worker(occupied):
 			return false
 		if preset == 7 and occupied.y == 0:
 			return false # Pod wyspą nie ma niezniszczalnej płaszczyzny.
-	# Podparcie jest ANY: jedna dolna komórka wystarcza dla całego obiektu.
-	# Gotowy, zwalidowany projekt pod spodem pozwala planować następne piętro.
-	return not _supported_bottom_cells(cells, true).is_empty()
+	# ANY podpora nadal wystarcza dla całego obiektu. Konstrukcje strukturalne
+	# mogą też przekazywać ją poziomo, dzięki czemu kolejne przęsło mostu nie
+	# potrzebuje nowego filaru. Stacje funkcjonalne wymagają podpory od dołu.
+	return not _supported_cells(cells, block_type, rooted_blueprints).is_empty()
 
 
-func _supported_bottom_cells(cells: Array[Vector3i], allow_blueprints: bool) -> Array[Vector3i]:
+func _support_directions(block_type: Blocks.BlockType) -> Array[Vector3i]:
+	var directions: Array[Vector3i] = [Vector3i.DOWN]
+	if not Blocks.is_functional(block_type):
+		directions.append_array([Vector3i.RIGHT, Vector3i.LEFT, Vector3i.FORWARD, Vector3i.BACK])
+	return directions
+
+
+func _supported_cells(cells: Array[Vector3i], block_type: Blocks.BlockType,
+		rooted_blueprints: Dictionary = {}) -> Array[Vector3i]:
 	var footprint: Dictionary = {}
 	for occupied in cells:
 		footprint[occupied] = true
 	var supported: Array[Vector3i] = []
+	var directions := _support_directions(block_type)
 	for occupied in cells:
-		var below := occupied + Vector3i.DOWN
-		if footprint.has(below):
-			continue # Własny voxel nie jest zewnętrzną podporą; tylko spód obiektu.
-		if occupied.y == 0:
-			if preset != 7:
-				supported.append(occupied)
-		elif get_voxel_material(below) != Blocks.BlockType.AIR or (allow_blueprints and has_blueprint(below)):
+		if occupied.y == 0 and preset != 7:
 			supported.append(occupied)
+			continue
+		for direction in directions:
+			var neighbor := occupied + direction
+			if footprint.has(neighbor):
+				continue # Własny voxel nie jest zewnętrzną podporą.
+			if _solid(neighbor) or rooted_blueprints.has(neighbor):
+				supported.append(occupied)
+				break
 	return supported
+
+
+func _rooted_blueprint_cells() -> Dictionary:
+	# BFS po WŁAŚCICIELACH projektów. Wzajemnie dotykające się duchy nie są
+	# korzeniami: wsparcie zawsze zaczyna się od rzeczywistego świata/podłoża.
+	# Jedno podparte pole zatwierdza cały prefab (także obrócony Duży Klocek).
+	# O(komórki projektów + styki), bez skanowania 196k voxeli przy ruchu myszy.
+	var dependents: Dictionary = {}
+	var rooted: Dictionary = {}
+	var footprints: Dictionary = {}
+	var queue: Array[Vector3i] = []
+	for anchor: Vector3i in blueprint_states:
+		var state: Dictionary = blueprint_states[anchor]
+		var block_type := state.id as Blocks.BlockType
+		var cells := _footprint(anchor, block_type, int(state.rotation))
+		footprints[anchor] = cells
+		var own_cells: Dictionary = {}
+		for occupied in cells:
+			own_cells[occupied] = true
+		var dependencies: Dictionary = {}
+		var has_real_support := false
+		for occupied in cells:
+			has_real_support = has_real_support or (occupied.y == 0 and preset != 7)
+			for direction in _support_directions(block_type):
+				var neighbor := occupied + direction
+				if own_cells.has(neighbor):
+					continue
+				if _solid(neighbor):
+					has_real_support = true
+				elif _blueprint_owners.has(neighbor):
+					var source: Vector3i = _blueprint_owners[neighbor]
+					if source != anchor and blueprint_states.has(source):
+						dependencies[source] = true
+		for source: Vector3i in dependencies:
+			if not dependents.has(source):
+				dependents[source] = []
+			dependents[source].append(anchor)
+		if has_real_support:
+			rooted[anchor] = true
+			queue.append(anchor)
+	var head := 0
+	while head < queue.size():
+		var source := queue[head]
+		head += 1
+		for dependent: Vector3i in dependents.get(source, []):
+			if not rooted.has(dependent):
+				rooted[dependent] = true
+				queue.append(dependent)
+	var result: Dictionary = {}
+	for anchor: Vector3i in rooted:
+		for occupied: Vector3i in footprints[anchor]:
+			result[occupied] = true
+	return result
 
 
 func get_blueprint_support_cells(cell: Vector3i, allow_blueprints: bool = false) -> Array[Vector3i]:
@@ -1569,23 +1669,63 @@ func get_blueprint_support_cells(cell: Vector3i, allow_blueprints: bool = false)
 	if not blueprint_states.has(anchor):
 		return []
 	var state: Dictionary = blueprint_states[anchor]
-	return _supported_bottom_cells(_footprint(anchor, state.id as Blocks.BlockType, state.rotation), allow_blueprints)
+	var block_type := state.id as Blocks.BlockType
+	# Zwracamy komórki BUDOWANEGO bloku, nie komórki jego podpory. Worker
+	# dzięki temu pracuje z poprzedniego, ukończonego przęsła obok nowego.
+	var rooted_blueprints := _rooted_blueprint_cells() if allow_blueprints else {}
+	return _supported_cells(_footprint(anchor, block_type, int(state.rotation)), block_type, rooted_blueprints)
+
+
+func preview_bulk_blueprints(cells: Array[Vector3i], block_type: Blocks.BlockType,
+		rotation: int = 0) -> Array[bool]:
+	# Pure preview: brak zmian tablic, właścicieli, meshy, sygnałów i zadań.
+	# Odrzucony projekt nie może stać się podporą dla dalszej części linii.
+	var result: Array[bool] = []
+	var selected_id := Blocks.BlockType.STONE if block_type == Blocks.BlockType.AIR else block_type
+	var accepted_cells: Dictionary = {}
+	var rooted_blueprints := _rooted_blueprint_cells()
+	var allowed := can_issue_orders() and Blocks.is_buildable(selected_id)
+	rotation = posmod(rotation, 4)
+	for anchor in cells:
+		var accepted := allowed and _can_place_with_support(anchor, selected_id, rotation,
+			accepted_cells, rooted_blueprints)
+		result.append(accepted)
+		if accepted:
+			for occupied in _footprint(anchor, selected_id, rotation):
+				accepted_cells[occupied] = true
+				rooted_blueprints[occupied] = true
+	return result
+
+
+func place_bulk_blueprints(cells: Array[Vector3i], block_type: Blocks.BlockType,
+		rotation: int = 0) -> int:
+	# Taka sama walidacja jak w podglądzie, ponowiona w chwili puszczenia LPM.
+	# Zapisujemy całą partię przed publikacją zadań; render i sygnał są pojedyncze.
+	var accepted := preview_bulk_blueprints(cells, block_type, rotation)
+	var selected_id := Blocks.BlockType.STONE if block_type == Blocks.BlockType.AIR else block_type
+	var anchors: Array[Vector3i] = []
+	rotation = posmod(rotation, 4)
+	for i in range(cells.size()):
+		if not accepted[i]:
+			continue
+		var anchor := cells[i]
+		blueprint_states[anchor] = {"id": selected_id, "rotation": rotation}
+		for occupied in _footprint(anchor, selected_id, rotation):
+			blueprints_voxels[Integrity.index_of(occupied)] = selected_id
+			_blueprint_owners[occupied] = anchor
+		anchors.append(anchor)
+	if anchors.is_empty():
+		return 0
+	_rebuild_blueprints()
+	for anchor in anchors:
+		_tasks.add_build_task(anchor)
+	blueprints_changed.emit()
+	return anchors.size()
 
 
 func place_blueprint(cell: Vector3i, block_type: Blocks.BlockType = Blocks.BlockType.AIR, rotation: int = 0) -> bool:
 	# Brak typu oznacza mały klocek; również to API przestrzega jego receptury.
-	var selected_id := Blocks.BlockType.STONE if block_type == Blocks.BlockType.AIR else block_type
-	rotation = posmod(rotation, 4)
-	if not can_place_blueprint(cell, selected_id, rotation):
-		return false
-	blueprint_states[cell] = {"id": selected_id, "rotation": rotation}
-	for occupied in _footprint(cell, selected_id, rotation):
-		blueprints_voxels[Integrity.index_of(occupied)] = selected_id
-		_blueprint_owners[occupied] = cell
-	_rebuild_blueprints()
-	_tasks.add_build_task(cell)
-	blueprints_changed.emit()
-	return true
+	return place_bulk_blueprints([cell], block_type, rotation) == 1
 
 
 func is_build_ready(cell: Vector3i) -> bool:
@@ -1598,8 +1738,9 @@ func is_build_ready(cell: Vector3i) -> bool:
 			return false
 	if _blueprint_intersects_stored_stock(cell, state):
 		return false # Projekt czeka na odebranie zamrożonego stosu, bez zużycia kosztu.
-	# Bottom-up: ANY rzeczywista podpora. Ghosty umożliwiają planowanie,
-	# ale pracownik zaczyna budowę dopiero po ukończeniu dolnej konstrukcji.
+	# Kolejność fizycznej budowy: ANY rzeczywista podpora dolna lub boczna.
+	# Ghosty umożliwiają planowanie, lecz nie odblokowują fizycznego commit:
+	# kolejne przęsło czeka na ukończenie poprzedniego i dojście pracownika.
 	return not get_blueprint_support_cells(cell).is_empty()
 
 
@@ -1672,6 +1813,7 @@ func commit_build(cell: Vector3i, payment: Variant = Blocks.BlockType.STONE, wor
 	# Kosmetyka dopiero po udanym zatwierdzeniu kosztu i aktualizacji grafu.
 	for occupied in changed:
 		spawn_voxel_feedback(occupied, state.id as Blocks.BlockType, Dust.Kind.BUILD)
+	play_world_sound(SpatialAudio.BUILD_BLOCK, to_global(Vector3(cell) + Vector3.ONE * 0.5))
 	return true
 
 
@@ -1717,6 +1859,19 @@ func _remove_block(cell: Vector3i, changed: Array[Vector3i], mined: Array[Dictio
 	block_states.erase(anchor)
 	_remove_functional_entity(anchor)
 	_tasks.unregister_workstation(anchor)
+
+
+func play_world_sound(sound_type: String, world_position: Vector3) -> bool:
+	if not audio_feedback_enabled or _resetting_environment or not is_inside_tree():
+		return false
+	var audio := get_node_or_null("/root/AudioManager")
+	return audio != null and audio.play_sound_3d(sound_type, world_position)
+
+
+func _stop_world_audio() -> void:
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.stop_all()
 
 
 func spawn_voxel_feedback(cell: Vector3i, block_type: Blocks.BlockType, kind: Dust.Kind = Dust.Kind.BREAK) -> Node3D:
@@ -1792,7 +1947,8 @@ func pick_build_cell(screen_position: Vector2) -> Vector3i:
 
 
 func request_mine(cell: Vector3i) -> bool:
-	return can_issue_orders() and _tasks.add_mine_task(cell) >= 0
+	return get_voxel_material(cell) != Blocks.BlockType.AIR and not is_marker_mine_protected(cell) \
+		and create_quarry_marker(cell, Vector3i.ONE, 1, false) != null
 
 
 func is_crafting_station(cell: Vector3i) -> bool:
@@ -1891,18 +2047,154 @@ func request_blueprint(cell: Vector3i, block_type: Blocks.BlockType, rotation: i
 
 
 func request_quarry(anchor: Vector3i, size: Vector3i) -> int:
-	# Origin is the top, minimum-XZ voxel; depth INCLUDES its layer.
-	if not can_issue_orders() or not Integrity.contains(anchor) or size.x < 1 or size.y < 1 or size.z < 1:
+	var marker := create_quarry_marker(anchor, size)
+	if marker == null:
 		return 0
-	var clipped := Vector3i(mini(size.x, SIZE_X - anchor.x), mini(size.y, anchor.y + 1), mini(size.z, SIZE_Z - anchor.z))
-	var cells: Array[Vector3i] = []
-	for y in range(anchor.y, anchor.y - clipped.y, -1):
-		for z in range(anchor.z, anchor.z + clipped.z):
-			for x in range(anchor.x, anchor.x + clipped.x):
-				var cell := Vector3i(x, y, z)
-				if get_voxel_material(cell) != Blocks.BlockType.AIR:
-					cells.append(cell)
-	return _tasks.add_mine_tasks(cells)
+	var targets: Dictionary = {}
+	for y in range(marker.anchor.y, marker.anchor.y - marker.volume.y, -1):
+		for z in range(marker.anchor.z, marker.anchor.z + marker.volume.z):
+			for x in range(marker.anchor.x, marker.anchor.x + marker.volume.x):
+				if get_voxel_material(Vector3i(x, y, z)) != Blocks.BlockType.AIR:
+					var target: Vector3i = get_block_state(Vector3i(x, y, z)).anchor
+					if not marker.is_mine_target_protected(target):
+						targets[target] = true
+	return targets.size() # Liczba logicznych bloków, bez kolejki luźnych MINE.
+
+
+func create_quarry_marker(anchor: Vector3i, size: Vector3i, max_workers: int = 1, preserve_stairs: bool = true) -> TaskMarker3D:
+	if not can_issue_orders() or not Integrity.contains(anchor) or size.x < 1 or size.y < 1 or size.z < 1:
+		return null
+	return _spawn_quarry_marker(anchor, size, max_workers, preserve_stairs)
+
+
+func _spawn_quarry_marker(anchor: Vector3i, size: Vector3i, max_workers: int, preserve_stairs: bool = true) -> TaskMarker3D:
+	var marker := TaskMarkerScene.instantiate() as TaskMarker3D
+	_markers_root.add_child(marker)
+	marker.configure(self, _tasks, anchor, size, max_workers, preserve_stairs)
+	return marker
+
+
+func get_task_markers() -> Array[TaskMarker3D]:
+	return _tasks.get_markers()
+
+
+func is_marker_mine_protected(cell: Vector3i) -> bool:
+	# Kopanie usuwa cały prefab. Także inna, nakładająca się flaga musi
+	# respektować każdą chronioną komórkę w jego obrysie.
+	var markers := get_task_markers()
+	for occupied in get_block_cells(cell):
+		for marker in markers:
+			if marker.is_stair_block(occupied):
+				return true
+	return false
+
+
+func _clear_task_markers() -> void:
+	_marker_mine_orders.clear()
+	for marker in _markers_root.get_children():
+		marker.free() # Reset usuwa encje; nie tworzy refundów ze starego świata.
+
+
+func pick_task_marker(screen: Vector2) -> TaskMarker3D:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return null
+	var origin := camera.project_ray_origin(screen)
+	var query := PhysicsRayQueryParameters3D.create(origin,
+		origin + camera.project_ray_normal(screen) * 500.0, 1 | 2 | 8 | 16 | 32)
+	query.collide_with_areas = true
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.get("collider") as TaskMarker3D
+
+
+func pick_marker_ground_cell(screen: Vector2) -> Vector3i:
+	var cell := pick_mine_cell(screen)
+	if cell != NO_BUILD_HIT:
+		return cell
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return NO_BUILD_HIT
+	var origin := camera.project_ray_origin(screen)
+	var query := PhysicsRayQueryParameters3D.create(origin,
+		origin + camera.project_ray_normal(screen) * 500.0, 1 | 2)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return NO_BUILD_HIT
+	cell = Vector3i(to_local(hit.position - hit.normal * 0.001).floor())
+	cell.y = maxi(0, cell.y)
+	return cell if Integrity.contains(cell) else NO_BUILD_HIT
+
+
+func request_marker_mine(cell: Vector3i, worker: WorkerAI, marker: TaskMarker3D, task_id: int) -> bool:
+	if not can_issue_orders() or not is_instance_valid(worker) or not is_instance_valid(marker) \
+			or marker not in get_task_markers() or not _tasks.owns_task(task_id, worker.get_instance_id()) \
+			or not worker.is_waiting_marker_drop(marker, marker.revision, task_id):
+		return false
+	var matched := false
+	for task: Dictionary in _tasks.tasks:
+		if task.id == task_id and task.type == TaskManager.TaskType.MINE and task.target_cell == cell \
+				and _tasks.get_marker_for_task(task) == marker and task.marker_revision == marker.revision:
+			matched = true
+			break
+	if not matched or worker.get("_world") != self:
+		return false
+	if is_marker_mine_protected(cell):
+		return false
+	for order in _marker_mine_orders:
+		if order.task_id == task_id:
+			return true # Powtórzone potwierdzenie nie zamyka biletu przed dropem.
+	_marker_mine_orders.append({"cell": cell, "worker": weakref(worker), "marker": weakref(marker),
+		"revision": marker.revision, "task_id": task_id})
+	return true
+
+
+func _marker_order_valid(order: Dictionary) -> bool:
+	var worker := (order.worker as WeakRef).get_ref() as WorkerAI
+	var marker := (order.marker as WeakRef).get_ref() as TaskMarker3D
+	return is_instance_valid(worker) and is_instance_valid(marker) \
+		and worker.is_waiting_marker_drop(marker, order.revision, order.task_id)
+
+
+func _apply_marker_mine_orders(changed: Array[Vector3i], mined: Array[Dictionary]) -> void:
+	var orders := _marker_mine_orders.duplicate()
+	_marker_mine_orders.clear()
+	for order: Dictionary in orders:
+		if not _marker_order_valid(order):
+			continue # Przesunięta flaga nigdy nie wykopie starego celu.
+		var batch: Dictionary = order.duplicate()
+		batch.remaining = 0
+		var worker := (order.worker as WeakRef).get_ref() as WorkerAI
+		if is_marker_mine_protected(order.cell) or not _tasks.owns_task(order.task_id, worker.get_instance_id()):
+			_tasks.release_task(order.task_id, worker.get_instance_id())
+			_finish_marker_batch(batch) # Nowa flaga mogła właśnie chronić ten blok.
+			continue
+		var drops: Array[Dictionary] = []
+		_remove_block(order.cell, changed, drops)
+		for item in drops:
+			if item.material != Blocks.BlockType.AIR:
+				batch.remaining += 1
+		for item in drops:
+			item.marker_batch = batch
+			mined.append(item)
+		if batch.remaining == 0:
+			_finish_marker_batch(batch) # Ziemia / już usunięty cel nie gubi górnika.
+
+
+func _on_marker_drop_spawned(body: DebrisBlock, batch: Dictionary) -> void:
+	if _marker_order_valid(batch):
+		var worker := (batch.worker as WeakRef).get_ref() as WorkerAI
+		var marker := (batch.marker as WeakRef).get_ref() as TaskMarker3D
+		_tasks.register_marker_drop(worker, marker, body)
+	batch.remaining -= 1
+	if batch.remaining <= 0:
+		_finish_marker_batch(batch)
+
+
+func _finish_marker_batch(batch: Dictionary) -> void:
+	if _marker_order_valid(batch):
+		var worker := (batch.worker as WeakRef).get_ref() as WorkerAI
+		var marker := (batch.marker as WeakRef).get_ref() as TaskMarker3D
+		worker.on_marker_mining_finished(marker, batch.revision, batch.task_id)
 
 
 func _cell_contains_worker(cell: Vector3i) -> bool:
@@ -1926,18 +2218,17 @@ func _crystal_occupies(cell: Vector3i) -> bool:
 
 
 func _prune_blueprints() -> void:
-	# Cały wielopolowy projekt przeżywa utratę jednej podpory, jeśli pozostała
-	# choć jedna dolna podpora (ANY). Po utracie ostatniej usuwamy cały obrys
-	# atomowo i powtarzamy dla projektów zależnych powyżej.
+	# Jeden BFS obejmuje pionowe kolumny, poziome mosty i całe prefaby.
+	# Po zerwaniu ostatniego realnego połączenia cykl duchów nie może sam
+	# utrzymywać się w powietrzu. Wynik nie zależy od kolejności słownika.
+	var rooted_blueprints := _rooted_blueprint_cells()
 	var removed: Array[Vector3i] = []
-	var repeat := true
-	while repeat:
-		repeat = false
-		for anchor: Vector3i in blueprint_states.keys():
-			if get_blueprint_support_cells(anchor, true).is_empty():
-				removed.append(anchor)
-				_erase_blueprint(anchor)
-				repeat = true
+	for anchor: Vector3i in blueprint_states.keys():
+		var state: Dictionary = blueprint_states[anchor]
+		var cells := _footprint(anchor, state.id as Blocks.BlockType, int(state.rotation))
+		if cells.is_empty() or not rooted_blueprints.has(cells[0]):
+			removed.append(anchor)
+			_erase_blueprint(anchor)
 	if not removed.is_empty():
 		_tasks.invalidate_build_cells(removed)
 		_rebuild_blueprints()
@@ -2413,6 +2704,7 @@ func flush_chunk_updates() -> void:
 
 
 func _exit_tree() -> void:
+	_stop_world_audio()
 	# Żadnych callbacków do usuniętej sceny. Pozostaje najwyżej mała pula jobów.
 	if not _integrity_job.is_empty():
 		WorkerThreadPool.wait_for_task_completion(_integrity_job.id)

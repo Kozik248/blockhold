@@ -43,6 +43,25 @@ static func validate(data: Dictionary) -> Error:
 	for key in ["workers", "enemies", "trees", "debris", "racks", "warehouses"]:
 		if not data.get(key) is Array or data[key].size() > MAX_ENTITIES:
 			return ERR_FILE_CORRUPT
+	# Starsze zapisy nie mają flag. Nowe definicje są walidowane przed
+	# resetem świata, bez zapisywania rezerwacji/uchwytów pracowników.
+	var markers: Variant = data.get("task_markers", [])
+	if not markers is Array or markers.size() > 4096:
+		return ERR_FILE_CORRUPT
+	for marker: Variant in markers:
+		if not marker is Dictionary or not _cell(marker.get("anchor")) \
+				or not _integer(marker.get("task_type"), 0, 0) or not _integer(marker.get("max_workers"), 0, 64) \
+				or not marker.get("volume") is Vector3i:
+			return ERR_FILE_CORRUPT
+		var size: Vector3i = marker.volume
+		var anchor: Vector3i = marker.anchor
+		if marker.has("preserve_stairs") and not marker.preserve_stairs is bool:
+			return ERR_FILE_CORRUPT
+		if marker.get("preserve_stairs", false) and (size.x < 3 or size.z < 3 or size.y > 2 * (size.x + size.z) - 4):
+			return ERR_FILE_CORRUPT
+		if size.x < 1 or size.y < 1 or size.z < 1 or size.x > Integrity.SIZE_X - anchor.x \
+				or size.y > anchor.y + 1 or size.z > Integrity.SIZE_Z - anchor.z:
+			return ERR_FILE_CORRUPT
 	for unit: Variant in data.workers:
 		if not _unit(unit) or not _integer(unit.get("role"), 0, 1) \
 				or not _integer(unit.get("carried_material"), Catalog.BlockType.AIR, Catalog.BlockType.SWORD) or not unit.get("autonomy_enabled") is bool:

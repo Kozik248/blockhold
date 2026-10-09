@@ -342,8 +342,10 @@ func _test_click_dispatch() -> void:
 	player._unhandled_input(click)
 	player._physics_process(0.0)
 	world._physics_process(0.0)
-	_check(manager.tasks.size() == 1 and manager.tasks[0].target_cell == ORE,
-		"LPM raycast dispatch creates MINE at the clicked voxel")
+	var flags: Array[TaskMarker3D] = world.get_task_markers()
+	_check(manager.tasks.is_empty() and flags.size() == 1 and flags[0].anchor == ORE
+		and flags[0].volume == Vector3i.ONE,
+		"LPM raycast dispatch creates a one-cell persistent mining flag instead of loose MINE work")
 	_check(world.get_voxel_material(ORE) == Catalog.BlockType.ORE and _live_resources(world).is_empty(),
 		"LPM marks work without directly deleting the voxel")
 	click.shift_pressed = true

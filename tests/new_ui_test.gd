@@ -60,14 +60,15 @@ func _test_hud_and_marker() -> void:
 		"browsing wooden structures opens the catalog without changing the active tool")
 	hud._block_buttons[Catalog.BlockType.STAIRS].pressed.emit()
 	_check(hud._block_buttons[Catalog.BlockType.STAIRS].button_pressed
-		and hud._block_buttons[Catalog.BlockType.STAIRS].text.contains("1 × deska"),
+		and hud._block_buttons[Catalog.BlockType.STAIRS].text.is_empty()
+		and hud._block_buttons[Catalog.BlockType.STAIRS].tooltip_text.contains("1 × deska"),
 		"selected wooden stairs are highlighted and show their crafted-resource cost")
 	hud.open_category(Catalog.build_category(Catalog.BlockType.CHOPPING_BLOCK))
-	_check(hud._block_buttons[Catalog.BlockType.CHOPPING_BLOCK].text.contains("Pień Cieśli") and hud._block_buttons[Catalog.BlockType.CHOPPING_BLOCK].text.contains("1 × kamień"),
+	_check(hud._block_buttons[Catalog.BlockType.CHOPPING_BLOCK].tooltip_text.contains("Pień Cieśli") and hud._block_buttons[Catalog.BlockType.CHOPPING_BLOCK].tooltip_text.contains("1 × kamień"),
 		"functional menu exposes chopping station with its startup cost")
-	_check(hud._block_buttons[Catalog.BlockType.STOCKPILE].text.contains("1 × deska"),
+	_check(hud._block_buttons[Catalog.BlockType.STOCKPILE].tooltip_text.contains("1 × deska"),
 		"stockpile shows its exact crafted-resource cost")
-	_check(hud._block_buttons[Catalog.BlockType.FORGE].text.contains("Kuźnia") and hud._block_buttons[Catalog.BlockType.FORGE].text.contains("2 × kamień"),
+	_check(hud._block_buttons[Catalog.BlockType.FORGE].tooltip_text.contains("Kuźnia") and hud._block_buttons[Catalog.BlockType.FORGE].tooltip_text.contains("2 × kamień"),
 		"functional menu exposes forge with a two-stone construction cost")
 	await process_frame
 	for button: Button in hud._block_buttons.values():
@@ -97,6 +98,11 @@ func _test_hud_and_marker() -> void:
 	_check(marker._box.scale == Vector3(5, 4, 6), "marker mesh scale represents voxel dimensions")
 	_check(marker._box.position == Vector3(6.5, 6, 8), "marker expands +X/+Z and down including anchor layer")
 	_check(marker.global_transform == world.global_transform, "marker retains voxel world's transform")
+	hud.set_quarry_bounds(Vector3i(2, 1, 1))
+	_check(hud.get_quarry_size() == Vector3i(3, 1, 3)
+		and hud._sliders[0].min_value == 3 and hud._sliders[2].min_value == 3,
+		"full Quarry keeps width and length at least 3 even when callers request smaller bounds")
+	hud.set_quarry_stairs(false)
 	hud.set_quarry_bounds(Vector3i(2, 1, 1))
 	_check(hud.get_quarry_size() == Vector3i(2, 1, 1) and marker.volume == hud.get_quarry_size(), "bounds clamp both sliders and rendered volume")
 	hud._sliders[0].value = 16
@@ -176,11 +182,12 @@ func _test_controller() -> void:
 	_check(player._clicks.is_empty(), "switching tools cancels stale queued clicks")
 	player._place_quarry(Vector3i(Integrity.SIZE_X - 1, 1, Integrity.SIZE_Z - 1))
 	_check(marker.visible and hud._quarry_panel.visible, "placing quarry reveals marker and panel")
-	_check(marker.volume == Vector3i(1, 2, 1), "world boundary clips exact planned volume")
+	_check(marker.anchor == Vector3i(Integrity.SIZE_X - 3, 1, Integrity.SIZE_Z - 3)
+		and marker.volume == Vector3i(3, 2, 3), "world boundary normalizes a safe minimum 3x3 quarry and clips only depth")
 	player._confirm_quarry()
 	_check(player._quarry_commit, "confirmation waits for physics tick")
 	hud._sliders[1].value = 1
-	_check(player._confirmed_size == Vector3i(1, 2, 1), "confirmation captures exact reviewed volume before subsequent UI edits")
+	_check(player._confirmed_size == Vector3i(3, 2, 3), "confirmation captures exact reviewed volume before subsequent UI edits")
 	world.world_reset.emit()
 	_check(not player._quarry_commit and not player._quarry_active and not marker.visible and not hud._quarry_panel.visible,
 		"world reset cancels pending quarry confirmation and hides all quarry UI")

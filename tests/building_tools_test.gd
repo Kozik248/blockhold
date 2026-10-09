@@ -95,9 +95,13 @@ func _test_brick_atomicity() -> void:
 	world.get_node("TaskManager").clear_tasks()
 	world.place_blueprint(ANCHOR, Catalog.BlockType.LARGE_BLOCK)
 	world.commit_build(ANCHOR, Catalog.BlockType.STONE)
-	_check(world.request_quarry(ANCHOR, Vector3i(2, 1, 1)) == 1, "both brick halves create one MINE")
-	_check(world.request_mine(ANCHOR + Vector3i.RIGHT) and world.get_node("TaskManager").tasks.size() == 1,
-		"single click on second half shares the existing whole-object MINE")
+	# Place the brick inside the excavation, away from its retained entrance.
+	_check(world.request_quarry(ANCHOR + Vector3i.FORWARD, Vector3i(3, 1, 3)) == 1, "both brick halves count as one logical quarry target")
+	_check(world.request_mine(ANCHOR + Vector3i.RIGHT) and world.get_node("TaskManager").tasks.is_empty()
+		and world.get_task_markers().size() == 2, "single Mine input creates its own persistent flag without publishing loose MINE work")
+	var secondary_marker: TaskMarker3D = world.get_task_markers()[1]
+	_check(secondary_marker.get_next_subtask() == ANCHOR,
+		"a flag over the second half still mines the whole object's unique anchor")
 	world.request_remove_voxel(ANCHOR + Vector3i.RIGHT)
 	world._physics_process(0.0)
 	_check(not world.block_states.has(ANCHOR) and world.get_node("TaskManager").tasks.is_empty(), "secondary-cell removal clears record and tasks")
@@ -121,10 +125,14 @@ func _test_quarry_bounds() -> void:
 	for y in range(2, 5):
 		world.voxels[Integrity.index_of(Vector3i(boundary.x, y, boundary.z))] = Catalog.BlockType.STONE
 	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 3, "quarry clips XZ at the 64 x 48 x 64 boundary and includes exactly three downward layers")
-	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 0, "repeat quarry adds no duplicates")
-	for task in world.get_node("TaskManager").tasks:
-		_check(task.target_cell.x == boundary.x and task.target_cell.z == boundary.z and task.target_cell.y in [2, 3, 4], "task lies inside the preview volume")
-	_check(world.request_quarry(Vector3i(0, 0, 0), Vector3i(1, 16, 1)) == 1, "depth clips at bottom of chunk")
+	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 3
+		and world.get_task_markers().size() == 2 and world.get_node("TaskManager").tasks.is_empty(),
+		"overlapping persistent flags coexist without materializing an eager duplicate MINE queue")
+	for marker: TaskMarker3D in world.get_task_markers():
+		_check(marker.anchor == boundary - Vector3i(2, 0, 2) and marker.volume == Vector3i(3, 3, 3),
+			"each persistent quarry normalizes a safe 3x3 preview at the chunk boundary")
+	_check(world.request_quarry(Vector3i(0, 0, 0), Vector3i(1, 16, 1)) == 8,
+		"depth clips at bottom while minimum 3x3 quarry retains one entrance voxel")
 	_check(world.request_quarry(Vector3i(8, 15, 8), Vector3i(3, 3, 3)) == 0, "air creates no MINE")
 	_check(world.request_quarry(Vector3i(-1, 4, 4), Vector3i.ONE) == 0, "outside anchor rejected")
 	scene.free()

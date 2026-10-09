@@ -4,6 +4,9 @@
 Kategorie są po lewej, a na dole pozostały tylko Mine, Quarry, Craft i Summon.
 Sam wybór kategorii otwiera katalog. Dopiero wybór klocka uruchamia BUILD.
 X zamyka panel, zachowując wybrany klocek; PPM na mapie kończy budowanie.
+Przytrzymaj LPM i przeciągnij, aby zaplanować linię. Niebieskie pola zostaną
+zatwierdzone po puszczeniu, czerwone pominięte. Podparcie mostów i zasady
+anulowania opisuje [LINE_BUILDING.md](LINE_BUILDING.md).
 
 Pełne źródła: [MainHUD.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/main_hud.gd),
 [PlayerController.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/player_controller.gd),
@@ -14,6 +17,7 @@ Pełne źródła: [MainHUD.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scrip
 
 ```text
 MainHUD (CanvasLayer)
+├── BlockIconStudio (SubViewport, własny świat i kamera)
 └── Root (Control, pełny ekran, Mouse Filter = Ignore)
     ├── BuildSidebar (HBoxContainer, lewy bok, Grow Horizontal = End)
     │   ├── CategoryBar (PanelContainer)
@@ -40,6 +44,10 @@ MainHUD (CanvasLayer)
     │   └── Tools: Mine / Quarry / Craft / Summon
     └── QuarryPanel
 ```
+
+QuarryPanel obsługuje teraz trwałe flagi zadań: rozmiar strefy, limit
+przydzielonych górników, usuwanie i przeciąganie flagi w świecie. Szczegóły:
+[TASK_MARKERS.md](TASK_MARKERS.md).
 
 Węzły powstają w `_ready()`; podczas gry widać je w drzewie **Remote**.
 Nie trzeba ręcznie dodawać kontenerów ani łączyć dodatkowych sygnałów.
@@ -68,8 +76,9 @@ Nowa etykieta kategorii tworzy dodatkowy przycisk. Puste pola zachowują zgodno�
 ze starszymi prefabami: funkcjonalne trafiają do Funkcjonalne / Inne, a
 konstrukcje do Kamień lub Drewno według receptury.
 
-Katalog zbiera grupy podczas rejestracji. HUD nie instancjonuje modeli 3D ani
-nie odczytuje scen w pętli renderowania. Kategorie nie zmieniają ID ani zapisu.
+Katalog zbiera grupy podczas rejestracji. Osobne studio instancjonuje modele
+tylko przy pierwszym zdjęciu prefabu i buforuje wynik. Kategorie nie zmieniają
+ID ani zapisu. Renderowanie ikon opisuje [BLOCK_ICONS.md](BLOCK_ICONS.md).
 
 ## Kod generowania i integracja
 
@@ -84,7 +93,7 @@ for subcategory: String in Catalog.build_subcategories(category_name):
         _add_block(grid, str(data.scene_name), Catalog.display_name(block_type), block_type)
 ```
 
-Przycisk pokazuje nazwę i koszt, a tooltip zawiera też recepturę stacji:
+Przycisk pokazuje ikonę modelu; tooltip zawiera nazwę, koszt i recepturę stacji:
 
 ```gdscript
 button.pressed.connect(_select_block.bind(block_type))
@@ -110,8 +119,8 @@ nie zmienia narzędzia ani nie kasuje aktywnego kamieniołomu.
 ## Styl i wejście
 
 Panele mają ciemne tło z alfa 0.96, cienkie obramowanie, zaokrąglone rogi oraz
-wewnętrzne marginesy. Złoty akcent wskazuje sekcje i wybór. Kafelki zawijają
-długie nazwy i receptury. Nadmiar bloków przewija się wewnątrz panelu.
+wewnętrzne marginesy. Złoty akcent wskazuje sekcje i wybór. Ikony mają
+przezroczyste tło i centralne wyrównanie. Nadmiar bloków przewija się wewnątrz panelu.
 
 Korzeń ignoruje mysz, a widoczne panele zatrzymują zdarzenia.
 `mouse_force_pass_scroll_events = false` i obsługa `gui_input` zatrzymują rolkę

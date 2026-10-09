@@ -20,6 +20,11 @@ config/icon="res://icon.svg"
 BlockRegistry="*res://scenes/block_catalog.tscn"
 SettingsManager="*res://scripts/settings_manager.gd"
 SaveManager="*res://scripts/save_manager.gd"
+AudioManager="*res://scenes/audio_manager.tscn"
+
+[debug]
+
+gdscript/warnings/int_as_enum_without_cast=2
 
 [display]
 
@@ -27,10 +32,6 @@ window/size/viewport_width=1280
 window/size/viewport_height=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-
-[debug]
-
-gdscript/warnings/int_as_enum_without_cast=2
 
 [layer_names]
 

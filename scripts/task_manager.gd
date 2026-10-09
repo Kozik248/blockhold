@@ -16,6 +16,9 @@ var _next_id := 1
 var _loose_build_reservations: Dictionary = {} # Resource instance ID -> BUILD/CRAFT ID.
 var _pruning := false
 var _claiming := false # Sygnały magazynu są synchroniczne, także bez await.
+var _markers: Array[TaskMarker3D] = []
+var _marker_drops: Dictionary = {} # Worker ID -> weak resources with pooled-generation receipts.
+var _marker_resource_owners: Dictionary = {} # Resource ID -> {worker_id,generation}.
 var active_workstations: Dictionary[Vector3i, Catalog.BlockType] = {} # Ukończone stacje, nigdy blueprinty.
 const INVALID_CELL := Vector3i(-1, -1, -1)
 
@@ -23,6 +26,231 @@ const INVALID_CELL := Vector3i(-1, -1, -1)
 func configure(world: Node3D) -> void:
 	_world = world
 	rebuild_workstations()
+
+
+func register_marker(marker: TaskMarker3D) -> void:
+	if not is_instance_valid(marker) or marker in _markers:
+		return
+	_markers.append(marker)
+	marker.zone_changed.connect(_on_marker_zone_changed)
+	_prune_stale_tasks()
+	tasks_changed.emit()
+
+
+func unregister_marker(marker: TaskMarker3D) -> void:
+	_markers.erase(marker)
+	if marker.zone_changed.is_connected(_on_marker_zone_changed):
+		marker.zone_changed.disconnect(_on_marker_zone_changed)
+	_cancel_marker_mines(marker)
+	for i in range(tasks.size() - 1, -1, -1):
+		var reference := tasks[i].get("marker") as WeakRef
+		if reference != null and reference.get_ref() == marker:
+			tasks.remove_at(i)
+	for worker: Node3D in marker.assigned_workers.duplicate():
+		release_marker_wait(worker)
+	tasks_changed.emit()
+
+
+func get_markers() -> Array[TaskMarker3D]:
+	var result: Array[TaskMarker3D] = []
+	for marker in _markers:
+		if is_instance_valid(marker) and marker.is_inside_tree() and not marker.is_queued_for_deletion():
+			result.append(marker)
+	return result
+
+
+func get_marker_for_worker(worker: Node3D) -> TaskMarker3D:
+	for marker in get_markers():
+		if marker.is_assigned(worker):
+			return marker
+	return null
+
+
+func claim_marker(worker: Node3D) -> TaskMarker3D:
+	var existing := get_marker_for_worker(worker)
+	if existing != null:
+		return existing
+	if not is_instance_valid(worker) or not worker.is_alive() or int(worker.role) != 0 \
+			or (worker is WorkerAI and worker.state == WorkerAI.State.FALLING):
+		return null
+	var candidates := get_markers()
+	candidates.sort_custom(func(a: TaskMarker3D, b: TaskMarker3D) -> bool:
+		return a.global_position.distance_squared_to(worker.global_position) < b.global_position.distance_squared_to(worker.global_position))
+	for marker in candidates:
+		if marker.has_open_slot() and marker.has_remaining_blocks() and marker.assign_worker(worker):
+			return marker
+	return null
+
+
+func release_marker(worker: Node3D) -> void:
+	if not is_instance_valid(worker):
+		return
+	var marker := get_marker_for_worker(worker)
+	for task: Dictionary in tasks.duplicate():
+		if task.has("marker") and task.owner_id == worker.get_instance_id():
+			release_task(task.id, worker.get_instance_id())
+	release_marker_wait(worker)
+	if marker != null:
+		marker.release_worker(worker)
+
+
+func is_mine_cell_claimed(cell: Vector3i) -> bool:
+	for task in tasks:
+		if task.type == TaskType.MINE and task.target_cell == cell:
+			return true
+	return false
+
+
+func get_marker_task(worker: Node3D, excluded_cells: Array[Vector3i] = []) -> Dictionary:
+	_prune_stale_tasks()
+	var marker := get_marker_for_worker(worker)
+	if marker == null or not is_instance_valid(_world):
+		return {}
+	var worker_id := worker.get_instance_id()
+	for task in tasks:
+		if task.owner_id == worker_id and task.type == TaskType.MINE and get_marker_for_task(task) == marker:
+			return {} # Jeden pracownik trzyma najwyżej jeden podrozkaz kopania.
+	var cell := marker.get_next_subtask(worker_id, excluded_cells)
+	if cell == INVALID_CELL:
+		marker.check_completion()
+		return {}
+	var task := _make_task(TaskType.MINE, cell)
+	task.state = TaskState.RESERVED
+	task.owner_id = worker_id
+	task.marker = weakref(marker)
+	task.marker_revision = marker.revision
+	tasks.append(task)
+	tasks_changed.emit()
+	return task
+
+
+func get_marker_for_task(task: Dictionary) -> TaskMarker3D:
+	var reference := task.get("marker") as WeakRef
+	var marker := reference.get_ref() as TaskMarker3D if reference != null else null
+	return marker if is_instance_valid(marker) and marker in _markers and not marker.is_queued_for_deletion() else null
+
+
+func _on_marker_zone_changed(marker: TaskMarker3D, _revision: int) -> void:
+	_cancel_marker_mines(marker)
+	_prune_stale_tasks() # Nowe schody mogą przecinać obrys zadania innej flagi.
+	tasks_changed.emit()
+
+
+func _cancel_marker_mines(marker: TaskMarker3D) -> void:
+	for i in range(tasks.size() - 1, -1, -1):
+		var task := tasks[i]
+		var reference := task.get("marker") as WeakRef
+		if task.type == TaskType.MINE and reference != null and reference.get_ref() == marker:
+			marker.release_claim(task.owner_id)
+			tasks.remove_at(i)
+
+
+func begin_marker_drop_wait(worker: Node3D, marker: TaskMarker3D) -> void:
+	if marker != null and marker.is_assigned(worker):
+		marker.hold_worker(worker.get_instance_id())
+		if not _marker_drops.has(worker.get_instance_id()):
+			_marker_drops[worker.get_instance_id()] = []
+
+
+func register_marker_drop(worker: Node3D, marker: TaskMarker3D, resource: Node3D) -> bool:
+	if not is_instance_valid(worker) or marker == null or not marker.is_assigned(worker) \
+			or not is_instance_valid(resource) or resource.is_queued_for_deletion():
+		return false
+	begin_marker_drop_wait(worker, marker)
+	var id := resource.get_instance_id()
+	var generation := _resource_generation(resource)
+	var existing_owner: Dictionary = _marker_resource_owners.get(id, {})
+	if not existing_owner.is_empty() and int(existing_owner.generation) == generation \
+			and int(existing_owner.worker_id) != worker.get_instance_id():
+		return false
+	var receipt := {"resource": weakref(resource), "resource_id": id, "resource_generation": generation,
+		"marker": weakref(marker), "marker_revision": marker.revision}
+	# Spawnowany zasób może już zgłosić zwykły HAUL. Przypisanie do kopalni
+	# dokonuje się na main thread przed kolejnym odpytywaniem pracowników.
+	for task: Dictionary in tasks.duplicate():
+		if task.type == TaskType.HAUL and task.resource_id == id:
+			if task.state == TaskState.RESERVED and task.owner_id != worker.get_instance_id():
+				return false
+			tasks.erase(task)
+	var receipts: Array = _marker_drops[worker.get_instance_id()]
+	for existing: Dictionary in receipts:
+		if existing.resource_id == id and existing.resource_generation == generation:
+			return true
+	receipts.append(receipt)
+	_marker_resource_owners[id] = {"worker_id": worker.get_instance_id(), "generation": generation}
+	return true
+
+
+func has_marker_resources(worker: Node3D) -> bool:
+	var receipts: Array = _marker_drops.get(worker.get_instance_id(), [])
+	for i in range(receipts.size() - 1, -1, -1):
+		var entry: Dictionary = receipts[i]
+		var body := (entry.resource as WeakRef).get_ref() as Node3D
+		if not _generation_matches(body, entry) or body.get("picked_up") or body.get("stored"):
+			_release_marker_resource_receipt(entry, worker.get_instance_id())
+			receipts.remove_at(i)
+	return not receipts.is_empty()
+
+
+func get_marker_haul(worker: Node3D) -> Dictionary:
+	if not has_marker_resources(worker):
+		return {}
+	var worker_id := worker.get_instance_id()
+	for task in tasks:
+		if task.type == TaskType.HAUL and task.owner_id == worker_id and task.has("marker"):
+			return task
+	for entry: Dictionary in _marker_drops[worker_id]:
+		var body := (entry.resource as WeakRef).get_ref() as Node3D
+		if not is_instance_valid(body) or not body.is_available() \
+				or _warehouse() == null or not _warehouse().is_active():
+			continue
+		var task := _make_task(TaskType.HAUL, Vector3i(_world.to_local(body.global_position).floor()))
+		task.state = TaskState.RESERVED
+		task.owner_id = worker_id
+		task.resource = entry.resource
+		task.resource_id = entry.resource_id
+		task.resource_generation = entry.resource_generation
+		task.marker = entry.marker
+		task.marker_revision = entry.marker_revision
+		tasks.append(task)
+		tasks_changed.emit()
+		return task
+	return {}
+
+
+func claim_marker_haul(worker: Node3D) -> Dictionary:
+	return get_marker_haul(worker)
+
+
+func release_marker_wait(worker: Node3D) -> void:
+	if not is_instance_valid(worker):
+		return
+	var worker_id := worker.get_instance_id()
+	var receipts: Array = _marker_drops.get(worker_id, [])
+	_marker_drops.erase(worker_id)
+	for i in range(tasks.size() - 1, -1, -1):
+		if tasks[i].type == TaskType.HAUL and tasks[i].has("marker") and tasks[i].owner_id == worker_id:
+			tasks.remove_at(i)
+	for entry: Dictionary in receipts:
+		_release_marker_resource_receipt(entry, worker_id)
+		var body := (entry.resource as WeakRef).get_ref() as Node3D
+		if _generation_matches(body, entry) and body.is_available():
+			add_haul_task(body)
+	for marker in get_markers():
+		marker.clear_worker_hold(worker_id)
+	tasks_changed.emit()
+
+
+func _release_marker_resource_receipt(entry: Dictionary, worker_id: int) -> void:
+	var owner: Dictionary = _marker_resource_owners.get(entry.resource_id, {})
+	# Stara karta własności nie może odblokować ponownie użytego ciała puli.
+	if not owner.is_empty() and int(owner.worker_id) == worker_id \
+			and int(owner.generation) == int(entry.resource_generation):
+		_marker_resource_owners.erase(entry.resource_id)
+
+
+func finish_marker_drop_wait(worker: Node3D) -> void:
+	release_marker_wait(worker)
 
 
 func serialize() -> Dictionary:
@@ -83,6 +311,8 @@ func rebuild_workstations() -> void:
 func add_mine_task(cell: Vector3i) -> int:
 	if not is_instance_valid(_world) or _world.get_voxel_material(cell) <= Catalog.BlockType.AIR:
 		return -1
+	if _world.has_method("is_marker_mine_protected") and _world.is_marker_mine_protected(cell):
+		return -1
 	cell = _world.get_block_state(cell).anchor
 	for task in tasks:
 		if task.type == TaskType.MINE and task.target_cell == cell:
@@ -103,6 +333,8 @@ func add_mine_tasks(cells: Array[Vector3i]) -> int:
 	var count := 0
 	for cell in cells:
 		if _world.get_voxel_material(cell) <= Catalog.BlockType.AIR:
+			continue
+		if _world.has_method("is_marker_mine_protected") and _world.is_marker_mine_protected(cell):
 			continue
 		var anchor: Vector3i = _world.get_block_state(cell).anchor
 		if existing.has(anchor):
@@ -280,6 +512,9 @@ func _tree_available(tree: Node3D) -> bool:
 
 
 func add_haul_task(resource: Node3D) -> int:
+	if is_instance_valid(resource) and _marker_resource_owners.has(resource.get_instance_id()):
+		# Własny wydobyty zasób należy do cyklu kopalni, nie do wolnej kolejki.
+		return -1
 	if not is_instance_valid(_world) or not _resource_available(resource) \
 			or _warehouse() == null or not _warehouse().is_active():
 		return -1
@@ -315,7 +550,7 @@ func get_next_task(
 	var nearest: Dictionary = {}
 	var candidates: Array[Dictionary] = []
 	for task in tasks:
-		if task.state != TaskState.PENDING or task.id in excluded_ids:
+		if task.has("marker") or task.state != TaskState.PENDING or task.id in excluded_ids:
 			continue
 		if _needs_resource(task) and (not _work_target_ready(task) or _station_busy(task)):
 			continue
@@ -578,6 +813,7 @@ func _loose_resource_available(resource: Node3D, task_id: int = -1, material_id:
 	return is_instance_valid(resource) and not resource.is_queued_for_deletion() \
 		and resource.has_method("is_available") and resource.is_available() \
 		and (material_id == Catalog.BlockType.AIR or int(resource.get("material_id")) == material_id) \
+		and not _marker_resource_owners.has(resource.get_instance_id()) \
 		and (not _loose_build_reservations.has(resource.get_instance_id()) \
 			or _loose_build_reservations[resource.get_instance_id()] == task_id)
 
@@ -588,6 +824,11 @@ func release_task(task_id: int, owner_id: int = 0) -> bool:
 			continue
 		if task.state != TaskState.RESERVED or task.owner_id != owner_id:
 			return false
+		if task.has("marker"):
+			_release_marker_task_claim(task)
+			tasks.erase(task)
+			tasks_changed.emit()
+			return true
 		task.state = TaskState.PENDING
 		task.owner_id = 0
 		_release_stock(task)
@@ -606,6 +847,7 @@ func complete_task(task_id: int, owner_id: int = 0) -> bool:
 		if task.state == TaskState.PENDING and owner_id != 0:
 			return false
 		tasks.remove_at(i)
+		_release_marker_task_claim(task)
 		_release_stock(task)
 		tasks_changed.emit()
 		return true
@@ -657,6 +899,7 @@ func invalidate_mine_cells(changed_cells: Array[Vector3i]) -> void:
 	var removed := false
 	for i in range(tasks.size() - 1, -1, -1):
 		if tasks[i].type == TaskType.MINE and changed.has(tasks[i].target_cell):
+			_release_marker_task_claim(tasks[i])
 			tasks.remove_at(i)
 			removed = true
 	if removed:
@@ -667,6 +910,7 @@ func cancel_resource(resource_id: int) -> void:
 	# InstanceID ciała jest stałe w puli. Rezerwacja dawnego użycia nie może
 	# blokować surowca, który za chwilę zajmie tę samą instancję.
 	_loose_build_reservations.erase(resource_id)
+	_marker_resource_owners.erase(resource_id)
 	var removed := false
 	for i in range(tasks.size() - 1, -1, -1):
 		if tasks[i].type == TaskType.HAUL and tasks[i].resource_id == resource_id:
@@ -680,6 +924,11 @@ func clear_tasks() -> void:
 	# Reset sceny usuwa stare ciała osobno. Nie odtwarzamy tutaj składników
 	# z poprzedniej mapy, a sygnały magazynu widzą już pustą kolejkę.
 	tasks.clear()
+	_marker_drops.clear()
+	_marker_resource_owners.clear()
+	for marker in get_markers():
+		marker.remove_marker()
+	_markers.clear()
 	active_workstations.clear()
 	_loose_build_reservations.clear()
 	var warehouse := _warehouse()
@@ -698,7 +947,7 @@ func get_resource(task: Dictionary) -> Node3D:
 		return null
 	if task.get("build_pickup", false):
 		return resource if _loose_resource_available(resource, task.build_task_id) else null
-	return resource if _resource_available(resource) else null
+	return resource if _resource_available(resource, task.owner_id if task.has("marker") else 0) else null
 
 
 func _resource_generation(resource: Node3D) -> int:
@@ -721,10 +970,21 @@ func _make_task(type: TaskType, cell: Vector3i) -> Dictionary:
 	return task
 
 
-func _resource_available(resource: Node3D) -> bool:
+func _resource_available(resource: Node3D, marker_worker_id: int = 0) -> bool:
 	return is_instance_valid(resource) and not resource.is_queued_for_deletion() \
 		and not resource.get("stored") and not resource.get("picked_up") \
+		and (not _marker_resource_owners.has(resource.get_instance_id()) \
+			or int(_marker_resource_owners[resource.get_instance_id()].worker_id) == marker_worker_id) \
 		and not _loose_build_reservations.has(resource.get_instance_id())
+
+
+func _release_marker_task_claim(task: Dictionary) -> void:
+	if task.type != TaskType.MINE or not task.has("marker"):
+		return
+	var reference := task.marker as WeakRef
+	var marker := reference.get_ref() as TaskMarker3D if reference != null else null
+	if is_instance_valid(marker):
+		marker.release_claim(task.owner_id)
 
 
 func _prune_stale_tasks() -> bool:
@@ -737,6 +997,11 @@ func _prune_stale_tasks() -> bool:
 		var valid := is_instance_valid(_world)
 		if task.type == TaskType.MINE:
 			valid = valid and _world.get_voxel_material(task.target_cell) > Catalog.BlockType.AIR
+			if valid and _world.has_method("is_marker_mine_protected"):
+				valid = not _world.is_marker_mine_protected(task.target_cell)
+			if task.has("marker"):
+				var marker := get_marker_for_task(task)
+				valid = valid and marker != null and marker.revision == task.marker_revision
 		elif task.type == TaskType.HAUL:
 			var resource := get_resource(task)
 			valid = valid and resource != null and _warehouse() != null and _warehouse().is_active()
@@ -758,6 +1023,7 @@ func _prune_stale_tasks() -> bool:
 			valid = valid and get_tree_target(task) != null
 		if not valid:
 			tasks.remove_at(i)
+			_release_marker_task_claim(task)
 			_release_stock(task)
 			changed = true
 	_pruning = false
