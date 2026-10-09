@@ -2,18 +2,26 @@ class_name PlayerController
 extends Node
 ## Intencje kliknięć są kolejkowane, a raycasty wykonywane wyłącznie w fizyce.
 
-enum Mode { MINE, QUARRY, BUILD, CRAFT, SUMMON }
+enum Mode { SELECT, QUARRY, BUILD, CRAFT, SUMMON, MINE }
 
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const BuildLine = preload("res://scripts/voxel_build_line.gd")
+const Marquee = preload("res://scripts/selection_marquee.gd")
 const PREVIEW_VALIDATION_INTERVAL := 0.1
+const SELECTION_DRAG_THRESHOLD := 6.0
 
 @export var world_path: NodePath = ^"../VoxelWorldManager"
 @export var hud_path: NodePath = ^"../MainHUD"
 @export var quarry_marker_path: NodePath = ^"../QuarryMarker"
 
-var mode := Mode.MINE
+var mode := Mode.SELECT
+var selected_workers: Array[WorkerAI] = []
+var is_dragging_selection := false
+var _selection_button_down := false
+var _selection_start := Vector2.ZERO
+var _selection_pointer := Vector2.ZERO
+var _selection_box: SelectionMarquee
 var selected_block: Catalog.BlockType = Catalog.BlockType.STONE
 var block_rotation := 0 # Ćwierćobroty wokół Y, 0..3.
 var _world: VoxelWorldManager
@@ -77,8 +85,15 @@ func _ready() -> void:
 	# An occupied candidate shares faces with the real block. Draw its red
 	# overlay without depth testing to avoid flickering coplanar surfaces.
 	_invalid_material.no_depth_test = true
+	var selection_layer := CanvasLayer.new()
+	selection_layer.name = "SelectionLayer"
+	selection_layer.layer = 4 # Nad światem, pod MainHUD (5) i menu pauzy (20).
+	add_child(selection_layer)
+	_selection_box = Marquee.new()
+	_selection_box.name = "SelectionMarquee"
+	selection_layer.add_child(_selection_box)
 	_refresh_preview_mesh()
-	set_mode(Mode.MINE)
+	set_mode(Mode.SELECT)
 
 
 func _ghost_material(color: Color) -> StandardMaterial3D:
@@ -92,12 +107,15 @@ func _ghost_material(color: Color) -> StandardMaterial3D:
 
 func set_mode(next_mode: int) -> void:
 	_clicks.clear()
+	_cancel_selection_drag()
 	_cancel_build_drag()
 	_cancel_quarry()
 	mode = next_mode as Mode
 	_hud.set_mode(mode)
 	_hide_preview()
-	if mode == Mode.MINE:
+	if mode == Mode.SELECT:
+		_hud.set_status("LPM: wybierz jednostkę · przeciągnij LPM: zaznacz grupę · PPM: ruch (%d zaznaczonych)" % selected_workers.size())
+	elif mode == Mode.MINE:
 		_hud.set_status("LPM: flaga kopania lub ścinanie drzewa · kliknij flagę: przydział i przesuwanie")
 	elif mode == Mode.QUARRY:
 		_hud.set_status("LPM: ustaw początek kamieniołomu")
@@ -191,8 +209,12 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed \
 			and (_hud.is_pointer_over_ui(event.position) or not get_viewport().get_visible_rect().has_point(event.position)):
 		_clicks.clear()
+		_cancel_selection_drag()
 		_cancel_build_drag()
 		_cancel_marker_drag(true)
+	if _selection_button_down and event is InputEventMouseMotion:
+		_selection_pointer = event.position
+		_refresh_selection_box()
 	if is_dragging_marker and event is InputEventMouseMotion:
 		_marker_drag_pointer = event.position
 		_marker_motion_dirty = true
@@ -223,12 +245,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			var flow := get_node_or_null("../GameFlowManager")
 			if flow != null and flow.owns_game_scene():
 				return # ESC należy do menedżera przepływu aktualnej sceny.
-			set_mode(Mode.MINE)
+			set_mode(Mode.SELECT)
 			get_viewport().set_input_as_handled()
 		elif mode == Mode.BUILD and (event.physical_keycode == KEY_R or event.keycode == KEY_R):
 			_rotate_block(1)
 			get_viewport().set_input_as_handled()
-	elif event is InputEventMouseMotion and (is_dragging_build or is_dragging_marker):
+	elif event is InputEventMouseMotion and (is_dragging_build or is_dragging_marker or _selection_button_down):
+		if _selection_button_down:
+			_selection_pointer = event.position
+			_refresh_selection_box()
 		if is_dragging_build:
 			_drag_pointer = event.position
 		if is_dragging_marker:
@@ -240,6 +265,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			# The flag raycast runs in physics, so a fast press/release must
 			# preserve both intents even before is_dragging_marker becomes true.
 			_build_button_down = false
+			_selection_button_down = false
 			_clicks.append({"screen": event.position, "mode": mode, "action": "release"})
 			get_viewport().set_input_as_handled()
 			return
@@ -260,10 +286,20 @@ func _unhandled_input(event: InputEvent) -> void:
 				_drag_has_anchor = false
 				_drag_pointer = event.position
 				click.action = "begin"
+			elif mode == Mode.SELECT:
+				_selection_button_down = true
+				_selection_start = event.position
+				_selection_pointer = event.position
+				click.action = "select_begin"
 			_clicks.append(click)
 			get_viewport().set_input_as_handled()
-		elif event.button_index == MOUSE_BUTTON_RIGHT and mode != Mode.MINE:
-			set_mode(Mode.MINE)
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			if mode == Mode.SELECT:
+				_cancel_selection_drag()
+				_clicks.clear()
+				_clicks.append({"screen": event.position, "mode": mode, "action": "direct_move"})
+			else:
+				set_mode(Mode.SELECT)
 			get_viewport().set_input_as_handled()
 
 
@@ -279,6 +315,7 @@ func _rotate_block(direction: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_prune_selection()
 	if not _world.enable_controls or not _world.can_issue_orders() or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_clear_pending_input()
 		_hide_preview()
@@ -297,6 +334,8 @@ func _physics_process(delta: float) -> void:
 	_clicks.clear()
 	for click: Dictionary in clicks:
 		_handle_world_click(click)
+	if is_dragging_selection:
+		_refresh_selection_box()
 	if is_dragging_marker and _marker_motion_dirty:
 		_update_marker_drag(_marker_drag_pointer)
 		_marker_motion_dirty = false
@@ -306,12 +345,17 @@ func _physics_process(delta: float) -> void:
 
 func _handle_world_click(click: Dictionary) -> void:
 	var screen: Vector2 = click["screen"]
+	if click.get("action", "") == "direct_move":
+		_issue_direct_move(screen)
+		return
 	if click.get("action", "") == "release":
 		if is_dragging_marker:
 			_update_marker_drag(screen)
 			_cancel_marker_drag(false)
 		elif is_dragging_build:
 			_finish_build_drag(screen)
+		elif is_dragging_selection:
+			_finish_selection_drag(screen)
 		return
 	var picked_marker := _world.pick_task_marker(screen)
 	if picked_marker != null:
@@ -319,6 +363,8 @@ func _handle_world_click(click: Dictionary) -> void:
 		_begin_marker_drag(screen)
 		return
 	match int(click["mode"]):
+		Mode.SELECT:
+			_begin_selection_drag(screen)
 		Mode.MINE:
 			var tree := _world.pick_tree(screen)
 			if tree != null:
@@ -384,6 +430,179 @@ func _pick_home_crystal(screen: Vector2) -> bool:
 		return false
 	var collider := hit["collider"] as Area3D
 	return is_instance_valid(collider) and collider.name == &"PickArea" and collider.get_parent() == crystal
+
+
+func _is_selectable(worker: WorkerAI) -> bool:
+	return is_instance_valid(worker) and worker.is_inside_tree() and not worker.is_queued_for_deletion() \
+		and worker.is_alive() and worker.is_visible_in_tree() and worker._world == _world \
+		and worker.is_in_group("voxel_workers")
+
+
+func set_selected_workers(workers: Array[WorkerAI]) -> void:
+	var accepted: Array[WorkerAI] = []
+	for worker: WorkerAI in workers:
+		if is_instance_valid(worker) and _is_selectable(worker) and not accepted.has(worker):
+			accepted.append(worker)
+	for worker: WorkerAI in selected_workers:
+		if is_instance_valid(worker):
+			worker.set_selected(false)
+			if worker.died.is_connected(_on_selected_worker_died):
+				worker.died.disconnect(_on_selected_worker_died)
+	selected_workers = accepted
+	for worker: WorkerAI in selected_workers:
+		worker.set_selected(true)
+		worker.died.connect(_on_selected_worker_died)
+	if is_instance_valid(_hud) and mode == Mode.SELECT:
+		_hud.set_status("Zaznaczono: %d · PPM na teren: bezpośredni ruch" % selected_workers.size())
+
+
+func clear_selection() -> void:
+	set_selected_workers([])
+
+
+func _prune_selection() -> void:
+	for worker: WorkerAI in selected_workers:
+		# Freed Object nie może trafić nawet jako argument typowany WorkerAI.
+		if not is_instance_valid(worker) or not _is_selectable(worker):
+			set_selected_workers(selected_workers)
+			return
+
+
+func _on_selected_worker_died() -> void:
+	_prune_selection()
+
+
+func select_workers_in_rect(rectangle: Rect2) -> void:
+	var camera := get_viewport().get_camera_3d()
+	var selected: Array[WorkerAI] = []
+	var rect := rectangle.abs()
+	var screen := get_viewport().get_visible_rect()
+	if camera != null:
+		for worker: WorkerAI in _world.get_workers():
+			if not _is_selectable(worker):
+				continue
+			# Punkt logicznej kapsułki: nie podskakuje razem z animacją modelu.
+			var center := worker.to_global(Vector3(0, 0.85, 0))
+			if camera.is_position_behind(center) or not camera.is_position_in_frustum(center):
+				continue
+			var point := camera.unproject_position(center)
+			if screen.has_point(point) and rect.has_point(point):
+				selected.append(worker)
+	set_selected_workers(selected)
+
+
+func _begin_selection_drag(screen: Vector2) -> void:
+	is_dragging_selection = true
+	_selection_start = screen
+	_refresh_selection_box()
+
+
+func _refresh_selection_box() -> void:
+	if not is_instance_valid(_selection_box):
+		return
+	if is_dragging_selection and _selection_pointer.distance_to(_selection_start) >= SELECTION_DRAG_THRESHOLD:
+		_selection_box.show_drag(_selection_start, _selection_pointer)
+	else:
+		_selection_box.cancel()
+
+
+func _finish_selection_drag(screen: Vector2) -> void:
+	var start := _selection_start
+	_cancel_selection_drag()
+	if _hud.is_pointer_over_ui(screen) or not get_viewport().get_visible_rect().has_point(screen):
+		return
+	if screen.distance_to(start) >= SELECTION_DRAG_THRESHOLD:
+		select_workers_in_rect(Rect2(start, screen - start))
+	else:
+		var worker := _pick_worker(screen)
+		var selected: Array[WorkerAI] = []
+		if worker != null:
+			selected.append(worker)
+		set_selected_workers(selected)
+
+
+func _cancel_selection_drag() -> void:
+	is_dragging_selection = false
+	_selection_button_down = false
+	if is_instance_valid(_selection_box):
+		_selection_box.cancel()
+
+
+func _pick_worker(screen: Vector2) -> WorkerAI:
+	# Kapsułki mają collision_layer=0 (nie blokują siebie). Ray/capsule jest
+	# analityczny, więc zaznaczanie nie wymaga nowych Area3D w broadphase Jolt.
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return null
+	var origin := camera.project_ray_origin(screen)
+	var direction := camera.project_ray_normal(screen)
+	var nearest := camera.far
+	var picked: WorkerAI
+	for worker: WorkerAI in _world.get_workers():
+		if not _is_selectable(worker):
+			continue
+		var collider := worker.get_node_or_null("CollisionShape3D") as CollisionShape3D
+		if collider == null or not collider.shape is CapsuleShape3D:
+			continue
+		var local_origin := collider.to_local(origin)
+		var local_direction := collider.global_basis.inverse() * direction
+		var distance := _ray_capsule_distance(local_origin, local_direction, collider.shape as CapsuleShape3D)
+		if distance >= 0.0 and distance < nearest:
+			picked = worker
+			nearest = distance
+	if picked == null:
+		return null
+	# Jeden raycast dopiero na kliknięcie: skała, drzewo, kryształ czy gruz
+	# przed jednostką zasłaniają ją. Prostokąt działa przez projekcję, bez rayów.
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * nearest, 1 | 2 | 4 | 8 | 16 | 32)
+	query.collide_with_areas = true
+	var hit := _world.get_world_3d().direct_space_state.intersect_ray(query)
+	return picked if hit.is_empty() else null
+
+
+func _ray_capsule_distance(origin: Vector3, direction: Vector3, shape: CapsuleShape3D) -> float:
+	var radius := shape.radius
+	var half_segment := maxf(0.0, shape.height * 0.5 - radius)
+	var nearest := INF
+	# Środkowy cylinder, następnie dwie sferyczne końcówki. Parametr t
+	# pozostaje odległością świata także po transformacji/skali kolidera.
+	var a := direction.x * direction.x + direction.z * direction.z
+	var b := 2.0 * (origin.x * direction.x + origin.z * direction.z)
+	var c := origin.x * origin.x + origin.z * origin.z - radius * radius
+	var discriminant := b * b - 4.0 * a * c
+	if a > 0.000001 and discriminant >= 0.0:
+		var root := sqrt(discriminant)
+		for distance: float in [(-b - root) / (2.0 * a), (-b + root) / (2.0 * a)]:
+			if distance >= 0.0 and absf(origin.y + direction.y * distance) <= half_segment:
+				nearest = minf(nearest, distance)
+	for y: float in [-half_segment, half_segment]:
+		var relative := origin - Vector3(0, y, 0)
+		a = direction.length_squared()
+		b = 2.0 * relative.dot(direction)
+		c = relative.length_squared() - radius * radius
+		discriminant = b * b - 4.0 * a * c
+		if a <= 0.000001 or discriminant < 0.0:
+			continue
+		var distance := (-b - sqrt(discriminant)) / (2.0 * a)
+		if distance >= 0.0:
+			nearest = minf(nearest, distance)
+	return nearest
+
+
+func _issue_direct_move(screen: Vector2) -> void:
+	_prune_selection()
+	if selected_workers.is_empty():
+		_hud.set_status("Najpierw zaznacz pracownika lub grupę jednostek")
+		return
+	var target := _world.pick_mine_cell(screen)
+	if target == VoxelWorldManager.NO_BUILD_HIT:
+		_hud.set_status("Wskaż teren, po którym jednostki mogą przejść")
+		return
+	var accepted := 0
+	for worker: WorkerAI in selected_workers:
+		if worker.command_direct_move(target):
+			accepted += 1
+	_hud.set_status("Rozkaz ruchu: %d/%d jednostek · cel %s" % [accepted, selected_workers.size(), target])
 
 
 func _place_quarry(anchor: Vector3i) -> void:
@@ -591,11 +810,13 @@ func _update_build_preview() -> void:
 
 func _on_world_reset() -> void:
 	block_rotation = 0
-	set_mode(Mode.MINE)
+	clear_selection()
+	set_mode(Mode.SELECT)
 
 
 func _clear_pending_input() -> void:
 	_clicks.clear()
+	_cancel_selection_drag()
 	_quarry_commit = false
 	_marker_edits.clear()
 	_cancel_marker_drag(true)
@@ -745,6 +966,7 @@ func _free_drag_previews() -> void:
 
 
 func _exit_tree() -> void:
+	clear_selection()
 	_free_drag_previews()
 	if is_instance_valid(_preview):
 		_preview.queue_free()

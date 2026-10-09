@@ -948,6 +948,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				_clicks.append(event.position)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			if has_controller:
+				return # PlayerController jest jedynym właścicielem rozkazów PPM.
 			if _worker.autonomy_enabled:
 				_build_clicks.append(event.position)
 			else:

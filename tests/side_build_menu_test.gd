@@ -70,9 +70,9 @@ func _test_browsing_and_registration() -> void:
 	var tools := bottom.find_child("Tools", true, false)
 	_check(bar.is_visible_in_tree() and not hud._build_panel.visible,
 		"category rail stays visible while the initial catalog is closed")
-	_check(tools.get_child_count() == 4 and tools.get_node_or_null("Build") == null,
-		"bottom toolbar exposes Mine, Quarry, Craft and Summon")
-	for name: String in ["Mine", "Quarry", "Craft", "Summon"]:
+	_check(tools.get_child_count() == 5 and tools.get_node_or_null("Build") == null,
+		"bottom toolbar exposes Select, Quarry, Craft, Summon and explicit Mine")
+	for name: String in ["Select", "Quarry", "Craft", "Summon", "Mine"]:
 		_check(tools.get_node_or_null(name) is Button, "%s stays available in the bottom toolbar" % name)
 	for name: String in ["Stone", "Wood", "Functional"]:
 		var button := _category_button(hud, name)
@@ -88,8 +88,8 @@ func _test_browsing_and_registration() -> void:
 	for category: String in CATEGORIES:
 		hud.open_category(category)
 		await _layout_frames()
-		_check(hud._build_panel.visible and hud._mode == Hud.MINE and tools_emitted.is_empty() and blocks_emitted.is_empty(),
-			"browsing %s preserves Mine and emits no placement selection" % category)
+		_check(hud._build_panel.visible and hud._mode == Hud.SELECT and tools_emitted.is_empty() and blocks_emitted.is_empty(),
+			"browsing %s preserves Select and emits no placement selection" % category)
 		var title := hud._build_panel.find_child("CategoryTitle", true, false) as Label
 		_check(title != null and title.text.to_lower().contains(category.to_lower()), "catalog header identifies %s" % category)
 		var actual: Array = hud._block_buttons.keys()
@@ -269,8 +269,8 @@ func _test_world_input_guard() -> void:
 	var original_camera_position := camera._target_position
 	var original_camera_zoom := camera._target_zoom
 	await _click(_category_button(hud, "Wood").get_global_rect().get_center())
-	_check(player.mode == PlayerController.Mode.MINE and hud._build_panel.visible,
-		"real category click opens browsing while Mine remains active")
+	_check(player.mode == PlayerController.Mode.SELECT and hud._build_panel.visible,
+		"real category click opens browsing while Select remains active")
 	await _click(hud._block_buttons[CUSTOM_FIRST].get_global_rect().get_center())
 	_check(player.mode == PlayerController.Mode.BUILD and player.selected_block == CUSTOM_FIRST,
 		"real custom-prefab click routes its typed ID into placement")

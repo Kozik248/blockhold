@@ -339,8 +339,8 @@ func _test_cancellations() -> void:
 	await _start(cell)
 	root.push_input(_mouse(_point(cell), true, MOUSE_BUTTON_RIGHT), true)
 	await _tick()
-	_check(not _player.is_dragging_build and _player.mode == PlayerController.Mode.MINE
-		and _world.blueprint_states.size() == before, "world RMB cancels the line and returns to Mine")
+	_check(not _player.is_dragging_build and _player.mode == PlayerController.Mode.SELECT
+		and _world.blueprint_states.size() == before, "world RMB cancels the line and returns to Select")
 	root.push_input(_mouse(_point(cell), false), true)
 	root.push_input(_mouse(_point(cell), false, MOUSE_BUTTON_RIGHT), true)
 	_player.select_block(Catalog.BlockType.STONE)

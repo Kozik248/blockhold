@@ -46,9 +46,16 @@ func _test_hud_and_marker() -> void:
 	await process_frame
 	_check(hud.get_quarry_size() == Vector3i(3, 3, 3), "new quarry starts at 3x3x3")
 	_check(not hud._build_panel.visible and not hud._quarry_panel.visible, "subpanels start hidden")
-	_check(hud.get_node("Root/BottomBar/Content/Tools").get_child_count() == 4
+	_check(hud.get_node("Root/BottomBar/Content/Tools").get_child_count() == 5
 		and hud._tool_buttons[Hud.BUILD] == null and hud._block_buttons.is_empty(),
-		"four bottom tools leave building to the initially closed category sidebar")
+		"five bottom tools leave building to the initially closed category sidebar")
+	_check(hud._mode == Hud.SELECT and hud._tool_buttons[Hud.SELECT].name == &"Select"
+		and hud._tool_buttons[Hud.SELECT].text.contains("Zaznacz")
+		and hud._tool_buttons[Hud.SELECT].button_pressed,
+		"Select replaces single-cell mining as the selected startup tool")
+	_check(hud._tool_buttons[Hud.MINE].name == &"Mine"
+		and hud._tool_buttons[Hud.MINE].text.contains("Kop / Ścinaj"),
+		"explicit mining and tree chopping remain available outside the default selection tool")
 	_check(not hud.is_pointer_over_ui(Vector2(5, 5)), "empty screen remains available for world clicks")
 	for button: Button in hud._tool_buttons:
 		if button == null:
@@ -56,7 +63,7 @@ func _test_hud_and_marker() -> void:
 		_check(button.focus_mode == Control.FOCUS_NONE, "tool selection cannot steal WASD keyboard focus")
 		_check(Rect2(Vector2.ZERO, Vector2(1280, 800)).encloses(button.get_global_rect()), "every tool fits in the target viewport")
 	hud.open_category(Catalog.build_category(Catalog.BlockType.STAIRS))
-	_check(hud._build_panel.visible and not hud._quarry_panel.visible and hud._mode == Hud.MINE,
+	_check(hud._build_panel.visible and not hud._quarry_panel.visible and hud._mode == Hud.SELECT,
 		"browsing wooden structures opens the catalog without changing the active tool")
 	hud._block_buttons[Catalog.BlockType.STAIRS].pressed.emit()
 	_check(hud._block_buttons[Catalog.BlockType.STAIRS].button_pressed
@@ -147,7 +154,14 @@ func _test_controller() -> void:
 	player.set_physics_process(false)
 	await process_frame
 	await process_frame
-	_check(player.mode == Controller.Mode.MINE, "Main starts with single-cell mining")
+	_check(player.mode == Controller.Mode.SELECT, "Main starts with RTS unit selection")
+	hud._tool_buttons[Hud.MINE].pressed.emit()
+	_check(player.mode == Controller.Mode.MINE and player.mode != Controller.Mode.SELECT,
+		"explicit Mine button routes to its separate mining/chopping mode")
+	hud._tool_buttons[Hud.SELECT].pressed.emit()
+	_check(player.mode == Controller.Mode.SELECT and hud._tool_buttons[Hud.SELECT].button_pressed
+		and not hud._tool_buttons[Hud.MINE].button_pressed,
+		"Select button restores unit control without leaving explicit Mine selected")
 	hud.open_category(Catalog.build_category(Catalog.BlockType.STAIRS))
 	hud._block_buttons[Catalog.BlockType.STAIRS].pressed.emit()
 	_check(player.mode == Controller.Mode.BUILD and player.selected_block == 11, "building menu selects actual controller block ID")
@@ -191,12 +205,12 @@ func _test_controller() -> void:
 	world.world_reset.emit()
 	_check(not player._quarry_commit and not player._quarry_active and not marker.visible and not hud._quarry_panel.visible,
 		"world reset cancels pending quarry confirmation and hides all quarry UI")
-	_check(player.mode == Controller.Mode.MINE and player.block_rotation == 0, "world reset restores Mine and default rotation")
+	_check(player.mode == Controller.Mode.SELECT and player.block_rotation == 0, "world reset restores Select and default rotation")
 	var category_button := hud.get_node("Root/BuildSidebar/CategoryBar").find_child("Wood", true, false) as Button
 	var position := category_button.get_global_rect().get_center()
 	root.push_input(_click(MOUSE_BUTTON_LEFT, true, position), true)
 	root.push_input(_click(MOUSE_BUTTON_LEFT, false, position), true)
-	_check(player.mode == Controller.Mode.MINE and hud._build_panel.visible and player._clicks.is_empty(),
+	_check(player.mode == Controller.Mode.SELECT and hud._build_panel.visible and player._clicks.is_empty(),
 		"actual category click browses structures without changing tool or leaking a world click")
 	await process_frame
 	await process_frame
@@ -210,7 +224,7 @@ func _test_controller() -> void:
 	player._unhandled_input(debug_click)
 	_check(player._clicks.is_empty(), "Shift+LMB remains owned by debug removal")
 	player._unhandled_input(_click(MOUSE_BUTTON_RIGHT, true, Vector2(10, 10)))
-	_check(player.mode == Controller.Mode.MINE and not player._preview.visible, "RMB exits Build and hides ghost")
+	_check(player.mode == Controller.Mode.SELECT and not player._preview.visible, "RMB exits Build into Select and hides ghost")
 	hud.open_category(Catalog.build_category(Catalog.BlockType.CHOPPING_BLOCK))
 	hud._block_buttons[Catalog.BlockType.CHOPPING_BLOCK].pressed.emit()
 	_check(player.mode == Controller.Mode.BUILD and player.selected_block == 13,
@@ -227,7 +241,7 @@ func _test_controller() -> void:
 	_check(player._clicks.size() == 1 and player._clicks[0]["mode"] == Controller.Mode.CRAFT,
 		"production clicks preserve their mode while awaiting the physics tick")
 	player._unhandled_input(_click(MOUSE_BUTTON_RIGHT, true, Vector2(10, 10)))
-	_check(player.mode == Controller.Mode.MINE and player._clicks.is_empty(),
+	_check(player.mode == Controller.Mode.SELECT and player._clicks.is_empty(),
 		"canceling production discards the queued work order")
 	position = hud._tool_buttons[Hud.SUMMON].get_global_rect().get_center()
 	root.push_input(_click(MOUSE_BUTTON_LEFT, true, position), true)
@@ -242,13 +256,13 @@ func _test_controller() -> void:
 	key.echo = false
 	key.keycode = KEY_ESCAPE
 	player._unhandled_input(key)
-	_check(player.mode == Controller.Mode.MINE and player._clicks.is_empty(), "Escape clears a queued Summon")
+	_check(player.mode == Controller.Mode.SELECT and player._clicks.is_empty(), "Escape clears a queued Summon into Select")
 	player.set_mode(Controller.Mode.SUMMON)
 	player._unhandled_input(_click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10)))
 	player._clear_pending_input()
 	_check(player._clicks.is_empty(), "focus loss clears a queued Summon")
 	player._unhandled_input(_click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10)))
 	world.world_reset.emit()
-	_check(player.mode == Controller.Mode.MINE and player._clicks.is_empty(), "map reset clears a queued Summon")
+	_check(player.mode == Controller.Mode.SELECT and player._clicks.is_empty(), "map reset clears a queued Summon into Select")
 	scene.free()
 	_controller_completed = true

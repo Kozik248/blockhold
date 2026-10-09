@@ -10,11 +10,12 @@ signal quarry_cancelled
 signal quarry_workers_changed(max_workers: int)
 signal quarry_deleted
 
-const MINE := 0
+const SELECT := 0
 const QUARRY := 1
 const BUILD := 2
 const CRAFT := 3
 const SUMMON := 4
+const MINE := 5 # Osobne, jawnie wybrane narzędzie wydobycia i drzew.
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const IconStudioScene = preload("res://scenes/block_icon_studio.tscn")
@@ -43,7 +44,7 @@ var _icon_catalog_revision: int = -1
 var _quarry_panel: PanelContainer
 var _status: Label
 # Tool IDs remain stable for PlayerController; BUILD has no bottom-bar button.
-var _tool_buttons: Array[Button] = [null, null, null, null, null]
+var _tool_buttons: Array[Button] = [null, null, null, null, null, null]
 var _block_buttons: Dictionary[Catalog.BlockType, Button] = {}
 var _sliders: Array[HSlider] = []
 var _values: Array[Label] = []
@@ -54,7 +55,7 @@ var _quarry_hint: Label
 var _quarry_max_workers := 1
 var _quarry_assigned := 0
 var _allocation_label: Label
-var _mode := MINE
+var _mode := SELECT
 var _selected_block: Catalog.BlockType = Catalog.BlockType.STONE
 
 
@@ -85,7 +86,7 @@ func _ready() -> void:
 	_create_quarry_panel()
 	_root.resized.connect(_layout_panels)
 	_layout_panels.call_deferred()
-	set_mode(MINE)
+	set_mode(SELECT)
 	set_status("LPM: wykop blok lub zetnij drzewo")
 	var save_manager := get_node_or_null("/root/SaveManager")
 	if save_manager != null:
@@ -162,7 +163,8 @@ func _create_bottom_bar() -> void:
 	row.add_theme_constant_override("separation", 10)
 	column.add_child(row)
 	var tools := [
-		{"id": MINE, "name": "Mine", "caption": "Kop pojedynczo\nMine"},
+		{"id": SELECT, "name": "Select", "caption": "Zaznacz\nSelect"},
+		{"id": MINE, "name": "Mine", "caption": "Kop / Ścinaj\nMine"},
 		{"id": QUARRY, "name": "Quarry", "caption": "Kamieniołom\nQuarry"},
 		{"id": CRAFT, "name": "Craft", "caption": "Zleć produkcję\nOrder Craft"},
 		{"id": SUMMON, "name": "Summon", "caption": "Przyzwij Pracownika\nSummon"},
@@ -174,6 +176,7 @@ func _create_bottom_bar() -> void:
 		button.pressed.connect(_select_tool.bind(int(tool.id)))
 		_tool_buttons[int(tool.id)] = button
 	_tool_buttons[CRAFT].tooltip_text = "LPM na ukończoną stację. Pień: 1 kłoda → 2 deski. Kuźnia: 1 ruda + 1 deska → 1 miecz. Praca: 2 s."
+	_tool_buttons[SELECT].tooltip_text = "LPM: wybierz pracownika · przeciągnij LPM: zaznacz grupę · PPM na teren: bezpośredni ruch"
 	_tool_buttons[SUMMON].tooltip_text = "LPM bezpośrednio na żywy Kryształ. Koszt: 1 ruda. Cywil przynosi ją z magazynu lub ziemi i pracuje 3 s."
 
 

@@ -33,9 +33,12 @@ const Locomotion = preload("res://scripts/agent_locomotion.gd")
 
 enum Role { CIVILIAN, KNIGHT }
 enum State { IDLE, MOVING_TO_TASK, WORKING, HAULING, FETCHING_RESOURCE, FLEEING,
-	EQUIPPING, GUARDING, INTERCEPTING, IN_COMBAT, DEAD, FALLING, MARKER_WAITING }
+	EQUIPPING, GUARDING, INTERCEPTING, IN_COMBAT, DEAD, FALLING, MARKER_WAITING, DIRECT_MOVE }
 var role: Role = Role.CIVILIAN
 var health := 100
+## Zaznaczenie i bezpośredni rozkaz są lokalnym stanem interfejsu, bez zapisu.
+var is_selected := false
+var _selection_visual: MeshInstance3D
 var state: State = State.IDLE:
 	set(value):
 		state = value
@@ -218,7 +221,78 @@ func _ready() -> void:
 	add_child(_feedback)
 	_feedback.configure(self)
 	_feedback.work_stroke.connect(_on_work_stroke)
+	_create_selection_indicator()
 	_sync_work_animation()
+
+
+func _create_selection_indicator() -> void:
+	# Osobny rodzic chroni pierścień przed bobbingiem i pochyleniem modeli
+	# w UnitVisualFeedback. Nie dodajemy ani kolidera, ani maski nawigacji.
+	var holder := Node3D.new()
+	holder.name = "SelectionIndicator"
+	add_child(holder)
+	_selection_visual = MeshInstance3D.new()
+	_selection_visual.name = "Ring"
+	holder.add_child(_selection_visual)
+	_selection_visual.position.y = 0.025
+	_selection_visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var vertices := PackedVector3Array()
+	const SEGMENTS := 48
+	for i in range(SEGMENTS):
+		var a := Vector3(cos(TAU * i / SEGMENTS), 0, sin(TAU * i / SEGMENTS))
+		var b := Vector3(cos(TAU * (i + 1) / SEGMENTS), 0, sin(TAU * (i + 1) / SEGMENTS))
+		vertices.append_array(PackedVector3Array([a * 0.37, a * 0.44, b * 0.44,
+			a * 0.37, b * 0.44, b * 0.37]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	material.albedo_color = Color(1.0, 0.86, 0.12)
+	mesh.surface_set_material(0, material)
+	_selection_visual.mesh = mesh
+	_selection_visual.visible = is_selected
+
+
+func set_selected(value: bool) -> void:
+	is_selected = value and is_alive()
+	if is_instance_valid(_selection_visual):
+		_selection_visual.visible = is_selected
+
+
+## Rozkaz RTS zastępuje zadanie, flagę, przezbrajanie, panikę i walkę.
+## move_to zachowuje już rozpoczęty fizyczny krok, więc nowy rozkaz nie
+## teleportuje jednostki ani nie omija schodów/ścian. False = brak drogi
+## lub jednostka martwa/spadająca; anulowane zadanie nie zostaje wznowione.
+func command_direct_move(target_cell: Vector3i) -> bool:
+	if not is_alive() or state == State.FALLING or not is_instance_valid(_world) \
+			or not is_instance_valid(_pathfinder):
+		return false
+	# Także pracownik sterowany ręcznie, bez configure_tasks, musi zwolnić
+	# DIRECT_MOVE przy zmianie grafu lub utracie podłoża.
+	if not movement_cancelled.is_connected(abort_task):
+		movement_cancelled.connect(abort_task)
+	abort_task("Rozkaz gracza — przerywam pracę i odkładam ładunek.")
+	_panic_enemies.clear()
+	_threat_scan_time = 0.0
+	_flee_retry_time = 0.0
+	_intercept_time = 0.0
+	_selected_intercept_cell = Vector3i(-1, -1, -1)
+	_work_time = 0.0
+	_warehouse = Vector3i(-1, -1, -1)
+	_build_pickup = Vector3i(-1, -1, -1)
+	state = State.DIRECT_MOVE
+	if not move_to(target_cell):
+		state = State.IDLE
+		_poll_time = 0.5
+		status_changed.emit("Rozkaz ruchu: cel niedostępny.")
+		return false
+	if state == State.DIRECT_MOVE:
+		status_changed.emit("DIRECT_MOVE: idę do %s." % target_cell)
+	return true
 
 
 func _on_work_stroke() -> void:
@@ -374,7 +448,7 @@ func _physics_process(delta: float) -> void:
 				_recover_landing(landing)
 		_update_visual_feedback(delta, false)
 		return
-	if autonomy_enabled and not _restored_step_pending:
+	if autonomy_enabled and not _restored_step_pending and state != State.DIRECT_MOVE:
 		if _restored_cargo_pending and not is_moving:
 			_recover_restored_cargo()
 		if role == Role.KNIGHT:
@@ -549,6 +623,12 @@ func _finish() -> void:
 	velocity = Vector3.ZERO
 	_feedback.update_motion(false, 0.0)
 	_path.clear()
+	if state == State.DIRECT_MOVE:
+		# Na końcu ramki obie role są IDLE. AI może wrócić do kolejki lub
+		# patrolowania dopiero przy kolejnym ticku, nigdy w trakcie rozkazu.
+		state = State.IDLE
+		_poll_time = 0.5
+		_knight_scan_time = 0.0
 	destination_reached.emit(current_cell)
 	status_changed.emit("FLEEING: przy krysztale. Czekam na zniknięcie zagrożenia." \
 		if state == State.FLEEING else "Cel osiągnięty: %s" % current_cell)
@@ -572,6 +652,7 @@ func configure_tasks(manager: TaskManager, _legacy_warehouse: Vector3i) -> void:
 
 
 func clear_assignment() -> void:
+	set_selected(false)
 	_restored_cargo_pending = false
 	_restored_step_pending = false
 	# Wywoływane PRZED resetem świata, bez tworzenia surowca w usuwanej mapie.
@@ -1524,6 +1605,7 @@ func _die(reason: String) -> void:
 	if state == State.DEAD:
 		return
 	health = 0
+	set_selected(false)
 	health_changed.emit(health, max_health)
 	abort_task(reason)
 	state = State.DEAD
