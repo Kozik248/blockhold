@@ -124,7 +124,7 @@ func _test_quarry_bounds() -> void:
 	var boundary := Vector3i(Integrity.SIZE_X - 1, 4, Integrity.SIZE_Z - 1)
 	for y in range(2, 5):
 		world.voxels[Integrity.index_of(Vector3i(boundary.x, y, boundary.z))] = Catalog.BlockType.STONE
-	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 3, "quarry clips XZ at the 64 x 48 x 64 boundary and includes exactly three downward layers")
+	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 3, "quarry clips XZ at the 128 x 64 x 128 boundary and includes exactly three downward layers")
 	_check(world.request_quarry(boundary, Vector3i(9, 3, 9)) == 3
 		and world.get_task_markers().size() == 2 and world.get_node("TaskManager").tasks.is_empty(),
 		"overlapping persistent flags coexist without materializing an eager duplicate MINE queue")

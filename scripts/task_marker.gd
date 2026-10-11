@@ -1,6 +1,7 @@
 class_name TaskMarker3D
 extends Area3D
 ## Trwała flaga kopalni. anchor jest najwyższą komórką przy minimum X/Z.
+## Model flagi jest niezależny od kotwicy danych: stoi na środku górnej powierzchni.
 ## Roszczenie nie oznacza wykopania: dolna warstwa czeka na faktyczne usunięcie górnej.
 
 signal zone_changed(marker: TaskMarker3D, revision: int)
@@ -14,7 +15,6 @@ const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 
 @export var task_type: TaskType = TaskType.QUARRY
-@export var max_workers: int = 1
 @export var preserve_stairs := true # Mine 1×1 ma false; QUARRY chroni naturalną rampę.
 var anchor := Vector3i.ZERO
 var volume := Vector3i(3, 3, 3)
@@ -31,13 +31,12 @@ var _relocation_in_progress := false # Pusty teren pod gestem nie kończy zadani
 var _check_time := 0.0
 
 
-func configure(world: Node3D, manager: TaskManager, cell: Vector3i, size: Vector3i, slots: int = 1, stairs: bool = true) -> void:
+func configure(world: Node3D, manager: TaskManager, cell: Vector3i, size: Vector3i, stairs: bool = true) -> void:
 	_world = world
 	_manager = manager
 	preserve_stairs = stairs
 	anchor = normalize_anchor(cell, preserve_stairs)
 	volume = _clip_volume(size)
-	max_workers = clampi(slots, 0, 64)
 	collision_layer = 32
 	collision_mask = 0
 	monitoring = false
@@ -49,7 +48,11 @@ func configure(world: Node3D, manager: TaskManager, cell: Vector3i, size: Vector
 
 func serialize() -> Dictionary:
 	return {"task_type": int(task_type), "anchor": anchor, "volume": volume,
-		"max_workers": max_workers, "preserve_stairs": preserve_stairs}
+		"preserve_stairs": preserve_stairs}
+
+
+func _ready() -> void:
+	_update_visual()
 
 
 func contains_cell(cell: Vector3i) -> bool:
@@ -191,13 +194,9 @@ func _prune_workers() -> void:
 	# Tablica jest już poprawna, zanim WorkerAI/HUD dostaną powiadomienie.
 	# Strażnik pozostaje aktywny także podczas synchronicznych callbacków.
 	if changed:
+		_update_worker_count()
 		allocation_changed.emit(self)
 	_pruning_workers = false
-
-
-func has_open_slot() -> bool:
-	_prune_workers()
-	return not _removed and assigned_workers.size() < max_workers
 
 
 func is_assigned(worker: Node3D) -> bool:
@@ -205,13 +204,23 @@ func is_assigned(worker: Node3D) -> bool:
 	return not _removed and is_instance_valid(worker) and worker in assigned_workers
 
 
+func get_assigned_worker_count() -> int:
+	# Public HUD read shares the marker's existing stale-reference cleanup.
+	# Pruning emits allocation_changed only when the actual membership changes.
+	_prune_workers()
+	return 0 if _removed else assigned_workers.size()
+
+
 func assign_worker(worker: Node3D) -> bool:
 	if is_assigned(worker):
 		return true
-	if not has_open_slot() or not is_instance_valid(worker) or not worker.is_alive() or int(worker.role) != 0 \
+	if _removed or not is_instance_valid(worker) or not worker.is_inside_tree() \
+			or worker.is_queued_for_deletion() or worker.get("_world") != _world \
+			or not worker.is_alive() or int(worker.role) != 0 \
 			or (worker is WorkerAI and worker.state == WorkerAI.State.FALLING):
 		return false
 	assigned_workers.append(worker)
+	_update_worker_count()
 	allocation_changed.emit(self)
 	return true
 
@@ -222,22 +231,7 @@ func release_worker(worker: Node3D) -> void:
 	assigned_workers.erase(worker)
 	_claims.erase(worker.get_instance_id())
 	_busy_workers.erase(worker.get_instance_id())
-	allocation_changed.emit(self)
-
-
-func set_max_workers(value: int) -> void:
-	if _removed:
-		return
-	max_workers = clampi(value, 0, 64)
-	_prune_workers()
-	# Zwolnienie nadmiarowych slotów jest deterministyczne. Sygnał pozwala
-	# pracownikowi od razu przerwać stary marsz, zamiast czekać na polling.
-	while assigned_workers.size() > max_workers:
-		var worker: Node3D = assigned_workers.back()
-		if is_instance_valid(_manager):
-			_manager.release_marker(worker)
-		else:
-			release_worker(worker)
+	_update_worker_count()
 	allocation_changed.emit(self)
 
 
@@ -336,6 +330,7 @@ func remove_marker() -> void:
 		_manager.unregister_marker(self)
 	marker_removed.emit(self)
 	assigned_workers.clear()
+	_update_worker_count()
 	_claims.clear()
 	_busy_workers.clear()
 	queue_free()
@@ -358,18 +353,20 @@ func _exit_tree() -> void:
 
 func _update_visual() -> void:
 	volume_bounds = AABB(Vector3(anchor - Vector3i(0, volume.y - 1, 0)), Vector3(volume))
+	var center := volume_bounds.get_center()
+	var flag_origin := Vector3(center.x, volume_bounds.end.y, center.z)
 	if is_instance_valid(_world) and is_inside_tree():
-		global_position = _world.to_global(Vector3(anchor) + Vector3(0.5, 1.0, 0.5))
+		global_position = _world.to_global(flag_origin)
 	var zone := get_node_or_null("Zone") as MeshInstance3D
 	if zone != null:
 		var box := BoxMesh.new()
 		box.size = Vector3(volume)
 		zone.mesh = box
-		zone.position = volume_bounds.get_center() - (Vector3(anchor) + Vector3(0.5, 1.0, 0.5))
+		zone.position = center - flag_origin
 	var outline := get_node_or_null("Outline") as MeshInstance3D
 	if outline != null:
 		var mesh := ImmediateMesh.new()
-		var minimum := volume_bounds.position - (Vector3(anchor) + Vector3(0.5, 1.0, 0.5))
+		var minimum := volume_bounds.position - flag_origin
 		var corners: Array[Vector3] = []
 		for i in range(8):
 			corners.append(minimum + Vector3(volume) * Vector3(i & 1, (i >> 1) & 1, (i >> 2) & 1))
@@ -381,3 +378,11 @@ func _update_visual() -> void:
 					mesh.surface_add_vertex(corners[i | axis])
 		mesh.surface_end()
 		outline.mesh = mesh
+	_update_worker_count()
+
+
+func _update_worker_count() -> void:
+	var label := get_node_or_null("WorkerCount") as Label3D
+	if label != null:
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.text = "Górnicy: %d" % assigned_workers.size()

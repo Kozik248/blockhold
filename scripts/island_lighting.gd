@@ -49,6 +49,10 @@ func configure_for_world(world: Node3D) -> void:
 	# Globalna gęstość zero: szczyt, pracownicy i kamera nie toną we mgle.
 	_environment.volumetric_fog_density = 0.0
 	var dimensions := Vector3(Integrity.DIMENSIONS)
+	var sun := get_node_or_null("../Sun") as DirectionalLight3D
+	if sun != null:
+		# Cover the overview camera as well as the far edge of a 128-wide island.
+		sun.directional_shadow_max_distance = maxf(160.0, maxf(dimensions.x, dimensions.z) * 2.5)
 	var top_y := dimensions.y * fog_top_fraction
 	var bottom_y := -dimensions.y * 0.5
 	_fog.size = Vector3(dimensions.x * fog_horizontal_span,

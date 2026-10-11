@@ -77,6 +77,7 @@ func _until(predicate: Callable, stage: String, frames := 2400) -> bool:
 func _exercise() -> void:
 	_check(_world.get_workers().size() == 1 and _inventory.total_count() == 0, "world starts with one civilian and no invented ore")
 	_check(_world.request_mine(Vector3i(9, 1, 5)), "ordinary MINE supplies the summoning currency")
+	_first.command_assign_marker(_world.get_task_markers()[0])
 	if not _check(await _until(func(): return _inventory.material_count(Catalog.BlockType.ORE) == 1, "ore mined, settled and hauled"),
 		"first civilian physically mines and stores one ore"):
 		return
@@ -109,6 +110,8 @@ func _exercise() -> void:
 	_owners.clear()
 	_check(_world.request_mine(Vector3i(10, 1, 5)) and _world.request_mine(Vector3i(11, 1, 5)),
 		"two workers receive independent ordinary mining orders")
+	_first.command_assign_marker(_world.get_task_markers()[0])
+	newcomer.command_assign_marker(_world.get_task_markers()[1])
 	if not _check(await _until(func(): return _inventory.material_count(Catalog.BlockType.ORE) == 2, "both workers mined and hauled"),
 		"newborn immediately participates in the physical economy"):
 		return

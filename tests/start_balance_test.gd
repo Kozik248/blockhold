@@ -28,6 +28,8 @@ func _fixture(seed_value: int, chance: float = 0.05, preset_value: int = 7) -> N
 	world.enable_controls = false
 	world.visual_feedback_enabled = false
 	root.add_child(scene)
+	while world.is_world_loading():
+		await process_frame
 	world.set_physics_process(false)
 	world.get_enemy_spawner().spawning_enabled = false
 	scene.get_node("PlayerController").set_physics_process(false)
@@ -73,7 +75,7 @@ func _population_checks(world: Node, label: String) -> void:
 
 
 func _run() -> void:
-	var scene := _fixture(12345)
+	var scene := await _fixture(12345)
 	var world: Node = scene.get_node("VoxelWorldManager")
 	_population_checks(world, "new game")
 	for _frame in range(4):
@@ -98,13 +100,13 @@ func _run() -> void:
 
 	# A dense forest forces the existing tiny terrain fallback. It must still
 	# provide four adjacent, tree-free cells rather than fewer or overlapping units.
-	scene = _fixture(98765, 1.0)
+	scene = await _fixture(98765, 1.0)
 	world = scene.get_node("VoxelWorldManager")
 	_population_checks(world, "dense-forest fallback")
 	scene.free()
 
 	# Historical presets are explicit diagnostics, not normal new-game balance.
-	scene = _fixture(1, 0.0, 3)
+	scene = await _fixture(1, 0.0, 3)
 	world = scene.get_node("VoxelWorldManager")
 	_check(world.get_workers().size() == 1, "legacy logistics demo retains its single-worker fixture")
 	var manager: Node = world.get_node("TaskManager")

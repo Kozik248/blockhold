@@ -203,7 +203,14 @@ static func _append_authored_surface(groups: Dictionary, block_type: Blocks.Bloc
 		material_index: int, arrays: Array) -> void:
 	var key := Vector2i(block_type, material_index)
 	if not groups.has(key):
-		groups[key] = {"arrays": arrays, "material": Blocks.BlockType.STONE,
+		# UVs/colors still refer to the immutable prefab snapshot. Packed arrays
+		# inside a Variant can share storage: appending a second stair must not
+		# grow the source attributes used by the next instance or worker job.
+		var owned: Array = arrays.duplicate()
+		for attribute in range(Mesh.ARRAY_MAX):
+			if arrays[attribute] != null:
+				owned[attribute] = arrays[attribute].duplicate()
+		groups[key] = {"arrays": owned, "material": Blocks.BlockType.STONE,
 			"block_id": block_type, "material_index": material_index}
 		return
 	var combined: Array = groups[key].arrays

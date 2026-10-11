@@ -359,7 +359,9 @@ func _test_crystal_destruction() -> void:
 	_check(spawned[0] != null and spawned[1] != null, "crystal-destruction fixture includes multiple added civilians")
 	world.request_mine(Vector3i(9, 1, 5))
 	world.request_mine(Vector3i(10, 1, 5))
-	for worker: Node in spawned:
+	for index in range(spawned.size()):
+		var worker: Node = spawned[index]
+		worker.command_assign_marker(world.get_task_markers()[index])
 		worker._physics_process(0.6)
 	_check(not spawned[0].current_task.is_empty() and not spawned[1].current_task.is_empty(),
 		"new civilians participate in distinct assignments before defeat")

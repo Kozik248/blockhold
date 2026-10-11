@@ -7,7 +7,6 @@ signal block_selected(block_type: Catalog.BlockType)
 signal quarry_size_changed(size: Vector3i)
 signal quarry_confirmed
 signal quarry_cancelled
-signal quarry_workers_changed(max_workers: int)
 signal quarry_deleted
 
 const SELECT := 0
@@ -16,12 +15,29 @@ const BUILD := 2
 const CRAFT := 3
 const SUMMON := 4
 const MINE := 5 # Osobne, jawnie wybrane narzędzie wydobycia i drzew.
+const DECONSTRUCT := 6 # Appended: earlier tool IDs stay stable.
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const IconStudioScene = preload("res://scenes/block_icon_studio.tscn")
+const TaskCardScene = preload("res://scenes/task_card.tscn")
 const GOLD := Color("efc96f")
 const TEXT := Color("e1e8ed")
 const MUTED := Color("9aafbc")
+
+@export var task_world_path: NodePath = ^"../VoxelWorldManager"
+@export var show_idle_task_card := true
+
+# Karty flag reagują na sygnały. Tylko stany wolnych cywilów są odpytywane.
+var task_list_container: HBoxContainer
+var task_list_scroll: ScrollContainer
+var task_list_panel: PanelContainer
+var general_task_card: TaskCard
+var idle_task_card: TaskCard
+var _marker_cards: Dictionary[int, TaskCard] = {}
+var _task_world: VoxelWorldManager
+var _task_manager: TaskManager
+var _task_card_timer: Timer
+var _task_tracking_configured := false
 
 var _root: Control
 # _build_panel keeps the existing integration point; it now refers to CatalogPanel.
@@ -44,7 +60,7 @@ var _icon_catalog_revision: int = -1
 var _quarry_panel: PanelContainer
 var _status: Label
 # Tool IDs remain stable for PlayerController; BUILD has no bottom-bar button.
-var _tool_buttons: Array[Button] = [null, null, null, null, null, null]
+var _tool_buttons: Array[Button] = [null, null, null, null, null, null, null]
 var _block_buttons: Dictionary[Catalog.BlockType, Button] = {}
 var _sliders: Array[HSlider] = []
 var _values: Array[Label] = []
@@ -52,7 +68,6 @@ var _quarry_size := Vector3i(3, 3, 3) # X szerokość / Y głębokość / Z dłu
 var _quarry_bounds := Integrity.DIMENSIONS
 var _quarry_preserve_stairs := true
 var _quarry_hint: Label
-var _quarry_max_workers := 1
 var _quarry_assigned := 0
 var _allocation_label: Label
 var _mode := SELECT
@@ -82,6 +97,7 @@ func _ready() -> void:
 	_icon_studio.name = "BlockIconStudio"
 	add_child(_icon_studio)
 	_create_bottom_bar()
+	_create_task_list()
 	_create_build_panel()
 	_create_quarry_panel()
 	_root.resized.connect(_layout_panels)
@@ -91,6 +107,173 @@ func _ready() -> void:
 	var save_manager := get_node_or_null("/root/SaveManager")
 	if save_manager != null:
 		save_manager.status_changed.connect(set_status)
+	# HUD działa także samodzielnie w testach/edytorze. Wiązanie po ready
+	# pozwala światu dokończyć konfigurację i odtwarza już istniejące flagi.
+	_bind_initial_task_world.call_deferred()
+
+
+func _create_task_list() -> void:
+	task_list_panel = _panel("TaskList", -480, -262, 480, -158)
+	task_list_panel.add_theme_stylebox_override("panel",
+		_box(Color(0.045, 0.062, 0.08, 0.96), Color("3c5160"), 10))
+	task_list_scroll = ScrollContainer.new()
+	task_list_scroll.name = "Scroll"
+	task_list_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	task_list_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	task_list_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	task_list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	task_list_scroll.mouse_filter = Control.MOUSE_FILTER_STOP
+	task_list_scroll.mouse_force_pass_scroll_events = false
+	task_list_scroll.gui_input.connect(_on_task_list_input)
+	task_list_panel.add_child(task_list_scroll)
+	task_list_container = HBoxContainer.new()
+	task_list_container.name = "TaskListContainer"
+	task_list_container.add_theme_constant_override("separation", 10)
+	task_list_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	task_list_scroll.add_child(task_list_container)
+	general_task_card = _new_task_card("GeneralTaskCard", "Budowanie / Logistyka")
+	general_task_card.tooltip_text = "Aktywni cywile bez przydziału do flagi · odświeżanie co 0,5 s"
+	if show_idle_task_card:
+		idle_task_card = _new_task_card("IdleTaskCard", "Bezczynni")
+		idle_task_card.tooltip_text = "Cywile w IDLE bez przydziału do flagi"
+	_task_card_timer = Timer.new()
+	_task_card_timer.name = "TaskCardPollTimer"
+	_task_card_timer.wait_time = 0.5
+	_task_card_timer.timeout.connect(refresh_general_cards)
+	add_child(_task_card_timer)
+	_task_card_timer.start() # Inherit: pauza gry zatrzymuje również odpytywanie.
+
+
+func _on_task_list_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN,
+				MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]:
+			var direction := 1.0 if event.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_RIGHT] else -1.0
+			# Przewijamy przed accept_event: ogólny filtr paneli celowo blokuje
+			# rolkę, zanim ScrollContainer obsłuży ją natywnie. Range zaciska końce.
+			task_list_scroll.get_h_scroll_bar().value += direction * 64.0 * event.factor
+		task_list_scroll.accept_event() # Również na końcu paska: bez zoomu kamery.
+
+
+func _new_task_card(node_name: String, caption: String) -> TaskCard:
+	var card := TaskCardScene.instantiate() as TaskCard
+	card.name = node_name
+	task_list_container.add_child(card)
+	card.set_task_name(caption)
+	return card
+
+
+func _bind_initial_task_world() -> void:
+	if is_inside_tree() and not _task_tracking_configured:
+		configure_task_tracking(get_node_or_null(task_world_path) as VoxelWorldManager)
+
+
+## Zmiana świata odłącza poprzednie sygnały, bez pozostawiania kart/referencji.
+func configure_task_tracking(world: VoxelWorldManager) -> void:
+	_task_tracking_configured = true # Jawne wiązanie ma pierwszeństwo przed deferred.
+	var manager := world.get_node_or_null("TaskManager") as TaskManager if is_instance_valid(world) else null
+	if _task_world == world and _task_manager == manager:
+		_sync_task_cards() # Ponowne wiązanie tego samego świata zachowuje karty.
+		return
+	_disconnect_task_tracking()
+	_clear_marker_cards()
+	_task_world = world
+	_task_manager = manager
+	if is_instance_valid(_task_manager):
+		_task_manager.marker_created.connect(_on_task_marker_created)
+		_task_manager.marker_destroyed.connect(_on_task_marker_destroyed)
+		_task_manager.workers_assigned_changed.connect(_on_task_workers_assigned_changed)
+	if is_instance_valid(_task_world):
+		_task_world.world_reset.connect(_sync_task_cards)
+	_sync_task_cards()
+
+
+func _disconnect_task_tracking() -> void:
+	if is_instance_valid(_task_manager):
+		if _task_manager.marker_created.is_connected(_on_task_marker_created):
+			_task_manager.marker_created.disconnect(_on_task_marker_created)
+		if _task_manager.marker_destroyed.is_connected(_on_task_marker_destroyed):
+			_task_manager.marker_destroyed.disconnect(_on_task_marker_destroyed)
+		if _task_manager.workers_assigned_changed.is_connected(_on_task_workers_assigned_changed):
+			_task_manager.workers_assigned_changed.disconnect(_on_task_workers_assigned_changed)
+	if is_instance_valid(_task_world) and _task_world.world_reset.is_connected(_sync_task_cards):
+		_task_world.world_reset.disconnect(_sync_task_cards)
+	_task_world = null
+	_task_manager = null
+
+
+func _sync_task_cards() -> void:
+	var alive_ids: Dictionary = {}
+	if is_instance_valid(_task_manager):
+		for marker: TaskMarker3D in _task_manager.get_markers():
+			alive_ids[marker.get_instance_id()] = true
+			_on_task_marker_created(marker)
+	for marker_id: int in _marker_cards.keys():
+		if not alive_ids.has(marker_id):
+			_remove_marker_card(marker_id)
+	refresh_general_cards()
+
+
+func _on_task_marker_created(marker: TaskMarker3D) -> void:
+	if not is_instance_valid(marker) or marker.is_queued_for_deletion():
+		return
+	var marker_id := marker.get_instance_id()
+	if get_marker_card(marker_id) == null:
+		var card := _new_task_card("MarkerCard_%d" % marker_id, "Kopalnia")
+		card.tooltip_text = "Górnicy ręcznie przypisani do tej flagi"
+		_marker_cards[marker_id] = card
+	# Pruning może synchronicznie wywołać inne callbacki przydziału.
+	_on_task_workers_assigned_changed(marker_id, marker.get_assigned_worker_count())
+
+
+func _on_task_marker_destroyed(marker: TaskMarker3D) -> void:
+	if is_instance_valid(marker):
+		_remove_marker_card(marker.get_instance_id())
+
+
+func _on_task_workers_assigned_changed(marker_id: int, count: int) -> void:
+	var card := get_marker_card(marker_id)
+	if card != null:
+		card.update_dots(count)
+
+
+func get_marker_card(marker_id: int) -> TaskCard:
+	var card := _marker_cards.get(marker_id) as TaskCard
+	return card if is_instance_valid(card) and not card.is_queued_for_deletion() else null
+
+
+func _remove_marker_card(marker_id: int) -> void:
+	var card := get_marker_card(marker_id)
+	_marker_cards.erase(marker_id)
+	if card != null:
+		# Usunięta karta nie zajmuje miejsca do końca klatki i nie reaguje na UI.
+		if card.get_parent() != null:
+			card.get_parent().remove_child(card)
+		card.queue_free()
+
+
+func _clear_marker_cards() -> void:
+	for marker_id: int in _marker_cards.keys():
+		_remove_marker_card(marker_id)
+
+
+## Definicja użytkownika: żywy cywil, bez flagi, stan inny niż IDLE.
+## Ruch ręczny/panika/spadanie także są aktywnością; rycerze nie są logistyką.
+func refresh_general_cards() -> void:
+	var active_count := 0
+	var idle_count := 0
+	if is_instance_valid(_task_world):
+		for worker: WorkerAI in _task_world.get_workers():
+			if worker.role != WorkerAI.Role.CIVILIAN or worker.assigned_marker() != null:
+				continue
+			if worker.state == WorkerAI.State.IDLE:
+				idle_count += 1
+			else:
+				active_count += 1
+	if is_instance_valid(general_task_card):
+		general_task_card.update_dots(active_count)
+	if is_instance_valid(idle_task_card):
+		idle_task_card.update_dots(idle_count)
 
 
 func _box(fill: Color, border: Color, padding: int = 16) -> StyleBoxFlat:
@@ -187,7 +370,7 @@ func _create_build_panel() -> void:
 	_sidebar.anchor_bottom = 1.0
 	_sidebar.offset_left = 16
 	_sidebar.offset_top = 24
-	_sidebar.offset_bottom = -168
+	_sidebar.offset_bottom = -278
 	_sidebar.grow_horizontal = Control.GROW_DIRECTION_END
 	_sidebar.add_theme_constant_override("separation", 10)
 	_block_panel_input(_sidebar)
@@ -199,6 +382,12 @@ func _create_build_panel() -> void:
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_category_list = _column(rail, "Categories")
 	_category_list.add_theme_constant_override("separation", 8)
+	var deconstruct := _button(rail, "Deconstruct", "Rozbierz", Vector2(68, 48))
+	deconstruct.add_theme_font_size_override("font_size", 11)
+	deconstruct.toggle_mode = true
+	deconstruct.tooltip_text = "Deconstruct · LPM na ukończony mur, schody lub budynek gracza. Praca: 2 s, zwrot kosztu budowy. Teren i projekty pozostają bez zmian."
+	deconstruct.pressed.connect(_select_tool.bind(DECONSTRUCT))
+	_tool_buttons[DECONSTRUCT] = deconstruct
 	var spacer := Control.new()
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -356,13 +545,16 @@ func _layout_panels() -> void:
 	if _build_panel.visible:
 		width += 10 + _build_panel.get_combined_minimum_size().x
 	_sidebar.offset_right = _sidebar.offset_left + width
-	_sidebar.offset_bottom = -168
+	_sidebar.offset_bottom = -278
 	# Content height is constrained by anchors; only the catalog scrolls.
 	_sidebar.offset_top = 24 if size.y >= 600 else 12
 	var bottom := _root.get_node("BottomBar") as Control
-	var bottom_width := minf(840, maxf(760, size.x - 32))
+	var bottom_width := maxf(bottom.get_combined_minimum_size().x, minf(840, maxf(760, size.x - 32)))
 	bottom.offset_left = -bottom_width * 0.5
 	bottom.offset_right = bottom_width * 0.5
+	if is_instance_valid(task_list_panel):
+		task_list_panel.offset_left = bottom.offset_left
+		task_list_panel.offset_right = bottom.offset_right
 
 
 func _add_block(parent: Node, node_name: String, caption: String, block_type: Catalog.BlockType) -> void:
@@ -419,6 +611,9 @@ func _icon_request_is_current(request: Dictionary) -> bool:
 func _exit_tree() -> void:
 	_icon_generation += 1
 	_icon_requests.clear()
+	_disconnect_task_tracking()
+	if is_instance_valid(_task_card_timer):
+		_task_card_timer.stop()
 
 
 func _create_quarry_panel() -> void:
@@ -462,14 +657,10 @@ func _create_quarry_panel() -> void:
 	column.add_child(workers)
 	var workers_title := _label(workers, "Pracownicy", 15)
 	workers_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var minus := _button(workers, "Minus", "−", Vector2(38, 36))
-	minus.pressed.connect(_change_quarry_workers.bind(-1))
-	_allocation_label = _label(workers, "0 / 1", 16, GOLD)
+	_allocation_label = _label(workers, "Górnicy: 0", 16, GOLD)
 	_allocation_label.name = "Value"
-	_allocation_label.custom_minimum_size.x = 64
+	_allocation_label.custom_minimum_size.x = 120
 	_allocation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var plus := _button(workers, "Plus", "+", Vector2(38, 36))
-	plus.pressed.connect(_change_quarry_workers.bind(1))
 	_quarry_hint = _label(column, "", 12, MUTED)
 	_quarry_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_update_quarry_hint()
@@ -576,7 +767,7 @@ func _set_quarry_slider(axis: int, minimum: int, maximum: int) -> void:
 func _update_quarry_hint() -> void:
 	if not is_instance_valid(_quarry_hint):
 		return
-	_quarry_hint.text = "Schody pozostają · min. 3×3 · głębokość ≤ obwód.\nLPM: przesuń flagę · limit 0 zwalnia górników." if _quarry_preserve_stairs else "Pojedyncze bloki · bez schodów.\nLPM: przesuń flagę · limit 0 zwalnia górników."
+	_quarry_hint.text = "Schody pozostają · min. 3×3 · głębokość ≤ obwód.\nZaznacz ekipę i PPM na flagę · LPM: przesuń flagę." if _quarry_preserve_stairs else "Pojedyncze bloki · bez schodów.\nZaznacz ekipę i PPM na flagę · LPM: przesuń flagę."
 
 
 func get_quarry_stairs_enabled() -> bool:
@@ -590,19 +781,9 @@ func set_quarry_editing(editing: bool) -> void:
 	(actions.get_node("Cancel") as Button).text = "Zamknij" if editing else "Anuluj"
 
 
-func set_quarry_allocation(maximum: int, assigned: int) -> void:
-	_quarry_max_workers = clampi(maximum, 0, 64)
+func set_quarry_allocation(assigned: int) -> void:
 	_quarry_assigned = assigned
-	_allocation_label.text = "%d / %d" % [assigned, _quarry_max_workers]
-
-
-func get_quarry_max_workers() -> int:
-	return _quarry_max_workers
-
-
-func _change_quarry_workers(direction: int) -> void:
-	set_quarry_allocation(_quarry_max_workers + direction, _quarry_assigned)
-	quarry_workers_changed.emit(_quarry_max_workers)
+	_allocation_label.text = "Górnicy: %d" % assigned
 
 
 func _on_size_changed(value: float, axis: int) -> void:
@@ -615,7 +796,7 @@ func _on_size_changed(value: float, axis: int) -> void:
 func is_pointer_over_ui(screen_position: Vector2) -> bool:
 	if not visible:
 		return false
-	for panel: Control in [_sidebar, _root.get_node("BottomBar"), _quarry_panel]:
+	for panel: Control in [_sidebar, _root.get_node("BottomBar"), _quarry_panel, task_list_panel]:
 		if panel.is_visible_in_tree() and panel.get_global_rect().has_point(screen_position):
 			return true
 	return false

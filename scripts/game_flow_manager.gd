@@ -140,6 +140,8 @@ func _input(event: InputEvent) -> void:
 		return
 	# ESC jest zarezerwowany dla przepływu gry także podczas orbity kamery.
 	get_viewport().set_input_as_handled()
+	if _world.has_method("is_world_loading") and _world.is_world_loading():
+		return # SceneTree must keep pumping background uploads and physics sync.
 	if not event.is_pressed() or event.is_echo():
 		return
 	if _settings_open:
@@ -174,7 +176,8 @@ func close_settings() -> void:
 
 
 func pause_game() -> bool:
-	if not owns_game_scene() or state != State.RUNNING:
+	if not owns_game_scene() or state != State.RUNNING \
+			or (_world.has_method("is_world_loading") and _world.is_world_loading()):
 		return false
 	_set_state(State.PAUSED)
 	_refresh_save_availability()

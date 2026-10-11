@@ -39,6 +39,16 @@ material_override = SubResource("Gold")
 position = Vector3(0.34, 1.15, 0)
 mesh = SubResource("FlagMesh")
 material_override = SubResource("Gold")
+[node name="WorkerCount" type="Label3D" parent="."]
+position = Vector3(0, 1.8, 0)
+billboard = 1
+modulate = Color(1, 0.91, 0.45, 1)
+outline_modulate = Color(0.04, 0.04, 0.03, 0.95)
+text = "Górnicy: 0"
+font_size = 64
+outline_size = 10
+pixel_size = 0.01
+no_depth_test = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0.3, 0.7, 0)
 shape = SubResource("PickShape")

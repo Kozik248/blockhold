@@ -53,7 +53,7 @@ func _world(scene: Node) -> VoxelWorldManager:
 
 
 func _stairs(world: VoxelWorldManager, top: Vector3i, size: Vector3i) -> TaskMarker3D:
-	var marker := Fixture.marker(world, top, size, 0, true)
+	var marker := Fixture.marker(world, top, size, true)
 	marker.set_process(false)
 	return marker
 
@@ -254,7 +254,7 @@ func _test_pending_mine_guard() -> void:
 	Fixture.sync(world)
 	worker.autonomy_enabled = true
 	var mine := Fixture.marker(world, target, Vector3i.ONE)
-	manager.claim_marker(worker)
+	manager.assign_marker(worker, mine)
 	worker._attach_marker(mine)
 	worker.current_task = manager.get_marker_task(worker)
 	worker.state = WorkerAI.State.WORKING
@@ -291,7 +291,6 @@ func _test_autonomous_excavation() -> void:
 				Fixture.set_cell(world, Vector3i(x, y, z), C.BlockType.DIRT)
 	Fixture.sync(world)
 	var marker := _stairs(world, top, size)
-	marker.set_max_workers(1)
 	marker.set_process(true)
 	var retained: Array[Vector3i] = []
 	var excavated: Array[Vector3i] = []
@@ -305,6 +304,7 @@ func _test_autonomous_excavation() -> void:
 	worker.move_speed = 6.0
 	worker.ai_tick_interval = 1
 	worker.autonomy_enabled = true
+	worker.command_assign_marker(marker)
 	var safe_orders := true
 	var saw_deep_mine := false
 	var finished := false

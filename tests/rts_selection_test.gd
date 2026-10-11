@@ -224,6 +224,7 @@ func _test_order_releases_logistics() -> void:
 	var marker := Fixture.marker(world, target, Vector3i.ONE)
 	worker.autonomy_enabled = true
 	worker.ai_tick_interval = 1
+	worker.command_assign_marker(marker)
 	if _check(await _until(func(): return worker.assigned_marker() == marker and not worker.current_task.is_empty(),
 		"mine reservation"), "civilian really owns a quarry slot and MINE before direct command"):
 		var task_id: int = worker.current_task.id
@@ -324,8 +325,9 @@ func _test_physical_orders_and_resume() -> void:
 	var marker := Fixture.marker(world, target, Vector3i.ONE)
 	worker.autonomy_enabled = true
 	worker._poll_time = 0.0
-	_check(await _until(func(): return worker.assigned_marker() == marker,
-		"autonomy after direct order", 180), "civilian resumes global work allocation after arrival")
+	await _frames(40)
+	_check(worker.assigned_marker() == null and marker.assigned_workers.is_empty(),
+		"civilian does not automatically steal a flag after direct-move arrival")
 	_cleanup(scene)
 
 

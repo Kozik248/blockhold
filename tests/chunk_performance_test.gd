@@ -77,7 +77,7 @@ func _synchronous(data: PackedByteArray) -> Dictionary:
 
 func _async(data: PackedByteArray) -> Dictionary:
 	var start := Time.get_ticks_usec()
-	# One immutable 196,608-byte snapshot shared by four read-only tasks.
+	# One immutable 1,048,576-byte snapshot shared by four read-only tasks.
 	var snapshot := data.duplicate()
 	var jobs: Array[Dictionary] = []
 	for region: Vector3i in STARTS:

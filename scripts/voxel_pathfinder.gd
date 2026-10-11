@@ -149,7 +149,7 @@ func update_cells(data: PackedByteArray, changed_cells: Array[Vector3i]) -> void
 	assert(data.size() == Integrity.VOLUME)
 	assert(_voxels.size() == Integrity.VOLUME, "Najpierw wywołaj rebuild().")
 	if is_inside_tree() and changed_cells.size() > synchronous_update_limit:
-		# Stały rozmiar bufora (~196 KB) kopiuje się taniej niż synchroniczne
+		# Stały rozmiar bufora (1 MiB) kopiuje się taniej niż synchroniczne
 		# rozwijanie tysięcy zmian w 4x większy słownik podpór. Przy dużej fali
 		# również deduplikację, metadane i indeks solid IDs wykonujemy w slices.
 		_voxels = data.duplicate()
@@ -741,7 +741,7 @@ func _ensure_siege_graph(force_immediate: bool = false) -> bool:
 		siege_astar.clear()
 		siege_astar.edge_cost = _siege_edge_cost
 		# ID podpór były zebrane przy ładowaniu i są podtrzymywane lokalnie.
-		# Zapytanie AI nie skanuje ponownie 196608 bajtów świata.
+		# Zapytanie AI nie skanuje ponownie miliona bajtów świata.
 		for point_id: int in _solid_point_ids:
 			var block_type: Catalog.BlockType = _voxels[point_id] as Catalog.BlockType
 			if block_type == Catalog.BlockType.AIR or Catalog.navigation_obstacle(block_type):

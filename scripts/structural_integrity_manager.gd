@@ -6,11 +6,11 @@ const Catalog = preload("res://scripts/block_catalog.gd")
 ## Spójność siatki: O(V + E), sześciu sąsiadów, bez rekurencji.
 ## W PoC każdy zajęty voxel y=0 dotyka niezniszczalnego podłoża.
 
-const SIZE_X := 64
-const SIZE_Y := 48
-const SIZE_Z := 64
+const SIZE_X := 128
+const SIZE_Y := 64
+const SIZE_Z := 128
 const DIMENSIONS := Vector3i(SIZE_X, SIZE_Y, SIZE_Z)
-const VOLUME := SIZE_X * SIZE_Y * SIZE_Z # 196 608 bajtów na bufor.
+const VOLUME := SIZE_X * SIZE_Y * SIZE_Z # 1 048 576 bajtów (1 MiB) na bufor.
 const NEIGHBORS := [Vector3i.RIGHT, Vector3i.LEFT, Vector3i.UP,
 	Vector3i.DOWN, Vector3i.FORWARD, Vector3i.BACK]
 
@@ -61,7 +61,8 @@ static func compute_detached(voxels: PackedByteArray,
 	var visited := PackedByteArray()
 	visited.resize(VOLUME)
 	# Kolejka ID ma stałą pojemność; nie tworzymy Vector3i dla każdego z
-	# sześciu sąsiadów dziesiątek tysięcy bloków.
+	# sześciu sąsiadów. Milion ID nadal mieści się w PackedInt32Array
+	# (największy indeks to 1 048 575), a bufor kolejki zajmuje 4 MiB.
 	var queue := PackedInt32Array()
 	queue.resize(VOLUME)
 	var head := 0

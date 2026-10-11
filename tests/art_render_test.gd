@@ -50,6 +50,8 @@ func _run() -> void:
 	world.set("island_seed", 12345)
 	world.set("enable_controls", false)
 	root.add_child(scene)
+	while world.is_world_loading():
+		await process_frame
 	current_scene = scene
 	scene.get_node("PlayerController").set_process_input(false)
 	scene.get_node("PlayerController").set_physics_process(false)

@@ -73,12 +73,12 @@ func _test_layers_and_slots() -> void:
 	var manager := world.get_node("TaskManager") as TaskManager
 	var workers := _make_workers(world)
 	_populate(world, TOP, Vector3i(2, 3, 1))
-	var marker := Fixture.marker(world, TOP, Vector3i(2, 3, 1), 2)
+	var marker := Fixture.marker(world, TOP, Vector3i(2, 3, 1))
 	_check(marker.task_type == TaskMarker3D.TaskType.QUARRY, "the persistent flag represents a QUARRY order")
-	_check(manager.claim_marker(workers[0]) == marker and manager.claim_marker(workers[1]) == marker,
-		"two civilians claim two configured slots")
+	_check(manager.assign_marker(workers[0], marker) and manager.assign_marker(workers[1], marker),
+		"two civilians join the explicitly chosen flag")
 	_check(manager.claim_marker(workers[2]) == null and marker.assigned_workers.size() == 2,
-		"a third civilian cannot exceed max_workers")
+		"an unassigned civilian does not capture a flag automatically")
 	var first := manager.get_marker_task(workers[0])
 	var second := manager.get_marker_task(workers[1])
 	if _check(not first.is_empty() and not second.is_empty(), "both workers reserve one top-layer subtask"):
@@ -128,9 +128,9 @@ func _test_relocation_resize_delete() -> void:
 	_populate(world, TOP, Vector3i(2, 2, 2))
 	var relocated := Vector3i(12, 3, 8)
 	_populate(world, relocated, Vector3i(2, 2, 2))
-	var marker := Fixture.marker(world, TOP, Vector3i(2, 2, 2), 2)
-	manager.claim_marker(workers[0])
-	manager.claim_marker(workers[1])
+	var marker := Fixture.marker(world, TOP, Vector3i(2, 2, 2))
+	manager.assign_marker(workers[0], marker)
+	manager.assign_marker(workers[1], marker)
 	var original := manager.get_marker_task(workers[0])
 	var other := manager.get_marker_task(workers[1])
 	var old_bounds: AABB = marker.volume_bounds
@@ -150,13 +150,12 @@ func _test_relocation_resize_delete() -> void:
 	_check(marker.set_volume(Vector3i(1, 1, 1)), "changing editable bounds resets the quarry plan")
 	_check(marker.volume == Vector3i.ONE and not manager.owns_task(renewed.id, workers[0].get_instance_id()),
 		"resize changes bounds and cancels a stale active claim")
-	marker.set_max_workers(1)
-	_check(marker.assigned_workers.size() == 1, "decreasing allocation detaches surplus civilians immediately")
-	marker.set_max_workers(0)
+	manager.release_marker(workers[0])
+	_check(marker.assigned_workers.size() == 1, "explicitly detaching one civilian preserves its teammate")
+	manager.release_marker(workers[1])
 	_check(marker.assigned_workers.is_empty() and manager.claim_marker(workers[2]) == null,
-		"zero slots pauses mining without erasing the volume")
-	marker.set_max_workers(1)
-	manager.claim_marker(workers[2])
+		"empty allocation waits for an explicit order without erasing the volume")
+	manager.assign_marker(workers[2], marker)
 	manager.get_marker_task(workers[2])
 	marker.remove_marker()
 	_check(workers[2].assigned_marker() == null, "explicit deletion releases allocated workers synchronously")
@@ -212,10 +211,10 @@ func _test_pooled_resource_receipts() -> void:
 	Fixture.set_cell(world, TOP, C.BlockType.STONE)
 	world._register_block(Vector3i(2, 0, 2), C.BlockType.STOCKPILE, 0, C.BlockType.WOOD_PLANK)
 	Fixture.sync(world)
-	var marker := Fixture.marker(world, TOP, Vector3i.ONE, 2)
-	manager.claim_marker(worker)
+	var marker := Fixture.marker(world, TOP, Vector3i.ONE)
+	manager.assign_marker(worker, marker)
 	var other := Fixture.extra_worker(world, Vector3i(4, 0, 3))
-	manager.claim_marker(other)
+	manager.assign_marker(other, marker)
 	var resource := world.spawn_debris(C.BlockType.STONE, world.to_global(Vector3(5.5, 1.5, 5.5)))
 	resource.sleeping = true
 	resource.set_physics_process(false)
@@ -253,7 +252,7 @@ func _test_drop_wait_owner_cleanup() -> void:
 		world._register_block(Vector3i(2, 0, 2), C.BlockType.STOCKPILE, 0, C.BlockType.WOOD_PLANK)
 		Fixture.sync(world)
 		var marker := Fixture.marker(world, TOP, Vector3i.ONE)
-		manager.claim_marker(worker)
+		manager.assign_marker(worker, marker)
 		worker._attach_marker(marker)
 		var allocation_updates: Array[int] = [0]
 		marker.allocation_changed.connect(func(_updated: TaskMarker3D) -> void: allocation_updates[0] += 1)
@@ -288,7 +287,7 @@ func _test_queued_mine_move_guard() -> void:
 	Fixture.sync(world)
 	worker.reset_to(Vector3i(7, 0, 8))
 	var marker := Fixture.marker(world, old_target, Vector3i.ONE)
-	manager.claim_marker(worker)
+	manager.assign_marker(worker, marker)
 	worker._attach_marker(marker)
 	worker.current_task = manager.get_marker_task(worker)
 	worker.state = WorkerAI.State.WORKING
@@ -314,8 +313,8 @@ func _test_save_restore() -> void:
 	worker.autonomy_enabled = true
 	_populate(world, TOP, Vector3i(2, 3, 1))
 	Fixture.sync(world)
-	var marker := Fixture.marker(world, TOP, Vector3i(2, 3, 1), 2)
-	manager.claim_marker(worker)
+	var marker := Fixture.marker(world, TOP, Vector3i(2, 3, 1))
+	manager.assign_marker(worker, marker)
 	worker.current_task = manager.get_marker_task(worker)
 	worker.state = WorkerAI.State.MOVING_TO_TASK
 	var snapshot := world.serialize()
@@ -329,12 +328,12 @@ func _test_save_restore() -> void:
 		"load reconstructs the flag but does not resurrect a reserved mining subtask")
 	var restored: TaskMarker3D = manager.get_markers()[0] if not manager.get_markers().is_empty() else null
 	if restored != null:
-		_check(restored.anchor == TOP and restored.volume == Vector3i(2, 3, 1) and restored.max_workers == 2,
-			"restored marker retains edited position, volume and allocation capacity")
+		_check(restored.anchor == TOP and restored.volume == Vector3i(2, 3, 1) and not restored.serialize().has("max_workers"),
+			"restored marker retains edited position and volume without a capacity field")
 		_check(restored.assigned_workers.is_empty() and worker.assigned_marker() == null
 			and worker.current_task.is_empty() and worker.state == WorkerAI.State.IDLE,
-			"loaded civilians begin IDLE and claim flags again without stale ownership")
-		_check(manager.claim_marker(worker) == restored and not manager.get_marker_task(worker).is_empty(),
+			"loaded civilians begin IDLE without stale marker ownership")
+		_check(manager.assign_marker(worker, restored) and not manager.get_marker_task(worker).is_empty(),
 			"reconstructed marker immediately provides valid new mining work")
 	var legacy := snapshot.duplicate(true)
 	legacy.erase("task_markers")

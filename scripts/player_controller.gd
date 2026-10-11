@@ -2,7 +2,7 @@ class_name PlayerController
 extends Node
 ## Intencje kliknięć są kolejkowane, a raycasty wykonywane wyłącznie w fizyce.
 
-enum Mode { SELECT, QUARRY, BUILD, CRAFT, SUMMON, MINE }
+enum Mode { SELECT, QUARRY, BUILD, CRAFT, SUMMON, MINE, DECONSTRUCT }
 
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
@@ -75,7 +75,6 @@ func _ready() -> void:
 	_hud.quarry_size_changed.connect(_on_quarry_size_changed)
 	_hud.quarry_confirmed.connect(_confirm_quarry)
 	_hud.quarry_cancelled.connect(_cancel_quarry)
-	_hud.quarry_workers_changed.connect(_on_quarry_workers_changed)
 	_hud.quarry_deleted.connect(_delete_selected_marker)
 	_world.world_reset.connect(_on_world_reset)
 	_world.blueprints_changed.connect(_mark_drag_preview_dirty)
@@ -114,7 +113,7 @@ func set_mode(next_mode: int) -> void:
 	_hud.set_mode(mode)
 	_hide_preview()
 	if mode == Mode.SELECT:
-		_hud.set_status("LPM: wybierz jednostkę · przeciągnij LPM: zaznacz grupę · PPM: ruch (%d zaznaczonych)" % selected_workers.size())
+		_hud.set_status("LPM: wybierz / zaznacz grupę · PPM: ruch lub przydział do flagi (%d zaznaczonych)" % selected_workers.size())
 	elif mode == Mode.MINE:
 		_hud.set_status("LPM: flaga kopania lub ścinanie drzewa · kliknij flagę: przydział i przesuwanie")
 	elif mode == Mode.QUARRY:
@@ -123,6 +122,8 @@ func set_mode(next_mode: int) -> void:
 		_hud.set_status("LPM na pień: 1 kłoda → 2 deski · na kuźnię: 1 ruda + 1 deska → 1 miecz · PPM: zakończ · Esc: pauza")
 	elif mode == Mode.SUMMON:
 		_hud.set_status("LPM na Kryształ: przyzwij cywila · koszt: 1 ruda · praca: 3 s · PPM: zakończ · Esc: pauza")
+	elif mode == Mode.DECONSTRUCT:
+		_hud.set_status("LPM na ukończoną konstrukcję: rozbiórka · praca: 2 s · zwrot kosztu budowy · PPM: zakończ")
 	else:
 		_update_build_status()
 
@@ -204,6 +205,8 @@ func _update_build_status() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _world.is_world_loading():
+		return
 	# GUI can consume a release before _unhandled_input. Observe only an
 	# already active gesture here; releasing over a panel cancels the plan.
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed \
@@ -238,7 +241,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _world.enable_controls or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if not _world.enable_controls or _world.is_world_loading() or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
@@ -294,17 +297,22 @@ func _unhandled_input(event: InputEvent) -> void:
 			_clicks.append(click)
 			get_viewport().set_input_as_handled()
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			if mode == Mode.SELECT:
+			var allow_move := mode == Mode.SELECT
+			if allow_move:
 				_cancel_selection_drag()
 				_clicks.clear()
-				_clicks.append({"screen": event.position, "mode": mode, "action": "direct_move"})
 			else:
 				set_mode(Mode.SELECT)
+			# Sprawdzenie flagi jest odroczone do fizyki. Przydział ma priorytet
+			# również przy otwartym panelu kopalni; teren kończy inne narzędzia.
+			if allow_move or not selected_workers.is_empty():
+				_clicks.append({"screen": event.position, "mode": mode,
+					"action": "context_order", "allow_move": allow_move})
 			get_viewport().set_input_as_handled()
 
 
 func _rotate_block(direction: int) -> void:
-	block_rotation = posmod(block_rotation + direction, 4)
+	block_rotation = Catalog.normalize_rotation(block_rotation + direction)
 	if is_dragging_build:
 		_drag_rotation = block_rotation
 		for click: Dictionary in _clicks:
@@ -323,11 +331,11 @@ func _physics_process(delta: float) -> void:
 	if _quarry_commit:
 		_quarry_commit = false
 		if _quarry_active:
-			var marker := _world.create_quarry_marker(_confirmed_anchor, _confirmed_size, _hud.get_quarry_max_workers())
+			var marker := _world.create_quarry_marker(_confirmed_anchor, _confirmed_size)
 			_cancel_quarry()
 			if marker != null:
 				_select_task_marker(marker)
-				_hud.set_status("Flaga utworzona · suwaki: strefa · − / +: górnicy · przeciągnij LPM: przenieś")
+				_hud.set_status("Flaga utworzona · zaznacz ekipę i PPM na flagę · przeciągnij LPM: przenieś")
 	_apply_marker_edits()
 	# A fast click may press and release before the same physics tick.
 	var clicks := _clicks.duplicate()
@@ -345,8 +353,8 @@ func _physics_process(delta: float) -> void:
 
 func _handle_world_click(click: Dictionary) -> void:
 	var screen: Vector2 = click["screen"]
-	if click.get("action", "") == "direct_move":
-		_issue_direct_move(screen)
+	if click.get("action", "") == "context_order":
+		_issue_context_order(screen, click.get("allow_move", true))
 		return
 	if click.get("action", "") == "release":
 		if is_dragging_marker:
@@ -374,7 +382,7 @@ func _handle_world_click(click: Dictionary) -> void:
 			var cell := _world.pick_mine_cell(screen)
 			if cell != VoxelWorldManager.NO_BUILD_HIT:
 				var accepted := _world.request_mine(cell)
-				_hud.set_status("Ustawiono flagę kopania · kliknij ją, aby zmienić przydział" if accepted else "Ten blok nie może otrzymać zlecenia")
+				_hud.set_status("Ustawiono flagę kopania · zaznacz ekipę i PPM na flagę" if accepted else "Ten blok nie może otrzymać zlecenia")
 		Mode.BUILD:
 			if click.get("action", "single") == "begin":
 				_begin_build_drag(screen, int(click["block"]) as Catalog.BlockType, int(click["rotation"]))
@@ -397,6 +405,16 @@ func _handle_world_click(click: Dictionary) -> void:
 				_hud.set_status("Zlecono: %s · czeka na składniki i pracownika" % Catalog.craft_text(station_id))
 			else:
 				_hud.set_status("Wybierz ukończony Pień Cieśli lub Kuźnię · projekt nie produkuje")
+		Mode.DECONSTRUCT:
+			# The same physics-only picking supports greedy structures and
+			# functional prefabs. Ownership, not a shared terrain ID, decides.
+			var cell := _world.pick_mine_cell(screen)
+			if cell == VoxelWorldManager.NO_BUILD_HIT or not _world.can_deconstruct(cell):
+				_hud.set_status("Wybierz ukończoną konstrukcję gracza · teren i projekty nie podlegają rozbiórce")
+				return
+			var task_id: int = _world.get_task_manager().add_deconstruct_task(cell)
+			_hud.set_status("Zlecono rozbiórkę · cywil odzyska materiały po 2 s pracy" if task_id >= 0
+				else "Nie można zlecić rozbiórki tej konstrukcji")
 		Mode.QUARRY:
 			var anchor := _world.pick_mine_cell(screen)
 			if anchor == VoxelWorldManager.NO_BUILD_HIT:
@@ -589,6 +607,25 @@ func _ray_capsule_distance(origin: Vector3, direction: Vector3, shape: CapsuleSh
 	return nearest
 
 
+## Flaga jest celem kontekstowym PPM; nie wydajemy potem rozkazu ruchu.
+func _issue_context_order(screen: Vector2, allow_move: bool = true) -> void:
+	_prune_selection()
+	if selected_workers.is_empty():
+		if allow_move:
+			_hud.set_status("Najpierw zaznacz pracownika lub grupę jednostek")
+		return
+	var marker := _world.pick_task_marker(screen)
+	if marker != null:
+		var accepted := 0
+		for worker: WorkerAI in selected_workers:
+			if worker.command_assign_marker(marker):
+				accepted += 1
+		_hud.set_status("Przydział do flagi: %d/%d jednostek · górnikami mogą być cywile" % [accepted, selected_workers.size()])
+		return
+	if allow_move:
+		_issue_direct_move(screen)
+
+
 func _issue_direct_move(screen: Vector2) -> void:
 	_prune_selection()
 	if selected_workers.is_empty():
@@ -614,7 +651,7 @@ func _place_quarry(anchor: Vector3i) -> void:
 	_cancel_marker_drag(true)
 	_deselect_task_marker()
 	_hud.set_quarry_editing(false)
-	_hud.set_quarry_allocation(1, 0)
+	_hud.set_quarry_allocation(0)
 	_hud.set_quarry_stairs(true)
 	_quarry_anchor = anchor
 	_quarry_active = true
@@ -642,11 +679,6 @@ func _on_quarry_size_changed(size: Vector3i) -> void:
 			_marker_edits.size = TaskMarker3D.normalize_volume(marker.anchor, size, marker.preserve_stairs)
 
 
-func _on_quarry_workers_changed(maximum: int) -> void:
-	if get_selected_task_marker() != null:
-		_marker_edits.workers = maximum
-
-
 func _delete_selected_marker() -> void:
 	if get_selected_task_marker() != null:
 		_marker_edits.delete = true
@@ -664,8 +696,6 @@ func _apply_marker_edits() -> void:
 		return
 	if edits.has("size"):
 		marker.set_volume(edits.size)
-	if edits.has("workers"):
-		marker.set_max_workers(edits.workers)
 
 
 func get_selected_task_marker() -> TaskMarker3D:
@@ -681,7 +711,7 @@ func _select_task_marker(marker: TaskMarker3D) -> void:
 	marker.marker_removed.connect(_on_selected_marker_removed)
 	_refresh_marker_panel()
 	_hud.show_quarry_panel(true)
-	_hud.set_status("Flaga kopalni · przeciągnij LPM: przenieś · suwaki: rozmiar · − / +: górnicy")
+	_hud.set_status("Flaga kopalni · przeciągnij LPM: przenieś · suwaki: rozmiar · PPM z ekipą: przydziel")
 
 
 func _deselect_task_marker() -> void:
@@ -702,7 +732,7 @@ func _refresh_marker_panel() -> void:
 	_hud.set_quarry_bounds(Vector3i(Integrity.SIZE_X - marker.anchor.x,
 		marker.anchor.y + 1, Integrity.SIZE_Z - marker.anchor.z), false)
 	_hud.set_quarry_size(marker.volume)
-	_hud.set_quarry_allocation(marker.max_workers, marker.assigned_workers.size())
+	_hud.set_quarry_allocation(marker.assigned_workers.size())
 	_hud.set_quarry_editing(true)
 
 
@@ -840,7 +870,7 @@ func _begin_build_drag(screen: Vector2, block_type: Catalog.BlockType, rotation:
 	_build_button_down = true
 	_drag_has_anchor = true
 	_drag_block = block_type
-	_drag_rotation = posmod(rotation, 4)
+	_drag_rotation = Catalog.normalize_rotation(rotation)
 	start_cell = anchor
 	end_cell = anchor
 	_drag_pointer = latest_pointer

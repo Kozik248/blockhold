@@ -94,6 +94,7 @@ func _run() -> void:
 	var first := await _create_marker(FIRST)
 	var second := await _create_marker(SECOND)
 	if _check(first != null and second != null and first != second, "two separate player-created flags persist in one world"):
+		await _test_context_assignment(first)
 		await _test_pick_and_allocation(first)
 		await _test_queued_edits_cancel(first)
 		await _test_move_and_cancel(first)
@@ -146,6 +147,11 @@ func _create_marker(anchor: Vector3i) -> TaskMarker3D:
 	await _click(_point(anchor))
 	if not _check(_hud._quarry_panel.visible, "terrain click opens the editable quarry preview"):
 		return null
+	var size := _hud.get_quarry_size()
+	var preview := _player._marker.get_node("FlagPreview") as Node3D
+	var expected := Vector3(anchor) + Vector3(size.x * 0.5, 1, size.z * 0.5)
+	_check(preview.position.is_equal_approx(expected), "uncommitted preview flag is centered on top of the actual HUD dimensions")
+	_check(preview.find_children("*", "CollisionShape3D").is_empty(), "flag preview adds no picking or navigation collider")
 	await _control_click(_quarry_control("Actions/Confirm"))
 	var found: TaskMarker3D
 	for marker: TaskMarker3D in _world.get_task_markers():
@@ -155,15 +161,66 @@ func _create_marker(anchor: Vector3i) -> TaskMarker3D:
 	return found
 
 
+func _test_context_assignment(marker: TaskMarker3D) -> void:
+	var first := _world.get_node("WorkerAI") as WorkerAI
+	first.show()
+	first.reset_to(Vector3i(19, 4, 26))
+	var second := Fixture.extra_worker(_world, Vector3i(21, 4, 27))
+	var knight := Fixture.extra_worker(_world, Vector3i(23, 4, 27))
+	knight.role = WorkerAI.Role.KNIGHT
+	knight.autonomy_enabled = false
+	knight._apply_role_visual()
+	_player.set_mode(PlayerController.Mode.SELECT)
+	_player.set_selected_workers([first, second, knight])
+	await _frames()
+	var point := _flag_point(marker)
+	root.push_input(_motion(point), true)
+	for pressed: bool in [true, false]:
+		var event := _mouse(point, pressed)
+		event.button_index = MOUSE_BUTTON_RIGHT
+		event.button_mask = MOUSE_BUTTON_MASK_RIGHT if pressed else 0
+		root.push_input(event, true)
+	await _frames()
+	_check(first.assigned_marker() == marker and second.assigned_marker() == marker,
+		"actual PPM flag ray assigns every selected civilian")
+	_check(first.state != WorkerAI.State.DIRECT_MOVE and second.state != WorkerAI.State.DIRECT_MOVE,
+		"flag context order has priority over terrain DIRECT_MOVE")
+	_check(knight.assigned_marker() == null and not knight.is_moving,
+		"mixed selection does not convert its knight into a quarry worker or terrain mover")
+	_check(marker.assigned_workers.size() == 2 and marker.get_node("WorkerCount").text == "Górnicy: 2",
+		"flag Label3D mirrors actual live context assignment")
+	_check(_player.selected_workers.size() == 3 and first.is_selected and second.is_selected,
+		"context assignment preserves selected unit rings")
+	_player.set_mode(PlayerController.Mode.QUARRY)
+	var repeat := _mouse(point, true)
+	repeat.button_index = MOUSE_BUTTON_RIGHT
+	repeat.button_mask = MOUSE_BUTTON_MASK_RIGHT
+	root.push_input(repeat, true)
+	await _frames()
+	_check(_player.mode == PlayerController.Mode.SELECT and first.assigned_marker() == marker,
+		"PPM on flag also routes the selected team while canceling a previously active tool")
+	_check(marker.assigned_workers.size() == 2 and marker.get_node("WorkerCount").text == "Górnicy: 2",
+		"repeated real context input never duplicates selected worker membership")
+	_player.clear_selection()
+	# PPM with no selected units never triggers legacy first-worker assignment.
+	var count := marker.assigned_workers.size()
+	var event := _mouse(point, true)
+	event.button_index = MOUSE_BUTTON_RIGHT
+	event.button_mask = MOUSE_BUTTON_MASK_RIGHT
+	root.push_input(event, true)
+	await _frames()
+	_check(marker.assigned_workers.size() == count, "empty-selection PPM cannot assign a hidden default worker")
+
+
 func _test_pick_and_allocation(marker: TaskMarker3D) -> void:
 	await _click(_flag_point(marker))
 	_check(_hud._quarry_panel.visible and _quarry_control("Actions/Delete").visible
 		and not _quarry_control("Actions/Confirm").visible, "picking the 3D flag opens editing and Delete rather than creating a new quarry")
-	var previous := marker.max_workers
-	await _control_click(_quarry_control("Workers/Plus"))
-	_check(marker.max_workers == previous + 1, "the actual plus button changes the flag's worker capacity")
-	await _control_click(_quarry_control("Workers/Minus"))
-	_check(marker.max_workers == previous, "the actual minus button changes allocation in the selected flag")
+	_check(_quarry_control("Workers").get_node_or_null("Plus") == null
+		and _quarry_control("Workers").get_node_or_null("Minus") == null,
+		"allocation UI has a live worker count and no plus/minus capacity controls")
+	_check(_quarry_control("Workers/Value").text == "Górnicy: 2",
+		"panel mirrors the actual two assigned civilians")
 	var old_volume := marker.volume
 	var slider := _hud._sliders[0]
 	var rect := slider.get_global_rect()
@@ -189,25 +246,20 @@ func _start_drag(marker: TaskMarker3D) -> void:
 
 func _test_queued_edits_cancel(marker: TaskMarker3D) -> void:
 	await _click(_flag_point(marker))
-	var old_maximum := marker.max_workers
 	var old_volume := marker.volume
-	var plus := _quarry_control("Workers/Plus")
-	var point := plus.get_global_rect().get_center()
-	root.push_input(_motion(point), true)
-	root.push_input(_mouse(point, true), true)
-	root.push_input(_mouse(point, false), true)
+	var point := Vector2.ZERO
 	var rect := _hud._sliders[0].get_global_rect()
 	point = Vector2(rect.position.x + rect.size.x * 0.34, rect.get_center().y)
 	root.push_input(_motion(point), true)
 	root.push_input(_mouse(point, true), true)
 	root.push_input(_mouse(point, false), true)
-	_check(marker.max_workers == old_maximum and marker.volume == old_volume,
+	_check(marker.volume == old_volume,
 		"GUI edits remain pending until a physics tick rather than mutating marker state inside input")
 	root.focus_exited.emit()
 	await _frames()
-	_check(marker.max_workers == old_maximum and marker.volume == old_volume,
-		"focus loss discards pending allocation and volume edits before their physics commit")
-	_check(_hud.get_quarry_max_workers() == old_maximum and _hud.get_quarry_size() == old_volume,
+	_check(marker.volume == old_volume,
+		"focus loss discards pending volume edits before their physics commit")
+	_check(_hud.get_quarry_size() == old_volume,
 		"cancelled pending edits restore the actual marker values in the displayed panel")
 
 
@@ -230,11 +282,13 @@ func _test_edge_drag(marker: TaskMarker3D) -> void:
 	await _start_drag(marker)
 	var offset := _player._marker_grab_offset
 	var edge := Vector3i(62, 4, 23)
-	var point := _point(edge - offset)
+	var point := _point(edge)
 	root.push_input(_motion(point, true), true)
 	await _frames()
-	_check(marker.anchor == Vector3i(61, edge.y, edge.z) and marker.volume.x == 3,
-		"array-edge drag normalizes the anchor and keeps a safe 3-wide spiral quarry")
+	var expected := TaskMarker3D.normalize_anchor(edge + offset, true)
+	_check(marker.anchor == expected and marker.volume.x >= 3
+		and marker.anchor.x + marker.volume.x <= _world.SIZE_X,
+		"array-edge drag preserves the centered flag grab offset and an in-bounds safe quarry")
 	var back := Vector3i(54, 4, 23)
 	point = initial_pointer
 	root.push_input(_motion(point, true), true)
@@ -314,25 +368,23 @@ func _test_build_and_ui_guard(marker: TaskMarker3D) -> void:
 	_check(_world.blueprint_states.size() == before + 4, "line building still receives terrain drag input alongside persistent flag picking")
 	await _click(_flag_point(marker))
 	before = _world.blueprint_states.size()
-	await _control_click(_quarry_control("Workers/Plus"))
+	await _control_click(_quarry_control("Workers/Value"))
 	_check(_world.blueprint_states.size() == before and not _player.is_dragging_build,
-		"allocation UI input cannot place or begin a blueprint behind the panel")
+		"worker-count UI input cannot place or begin a blueprint behind the panel")
 
 
 func _capture(marker: TaskMarker3D) -> void:
 	await _click(_flag_point(marker))
 	if "--capture" in OS.get_cmdline_user_args():
-		var worker := _world.get_node("WorkerAI") as WorkerAI
+		var worker := Fixture.extra_worker(_world, marker.anchor + Vector3i.LEFT)
 		worker.show()
-		worker.autonomy_enabled = true
-		worker.reset_to(marker.anchor + Vector3i.LEFT)
 		var manager := _world.get_node("TaskManager") as TaskManager
-		if manager.claim_marker(worker) == marker:
+		if manager.assign_marker(worker, marker):
 			worker._attach_marker(marker)
-		_check(_hud._quarry_assigned == 1,
-			"the rendered allocation panel shows its actual newly assigned live civilian")
+		_check(_hud._quarry_assigned == 3,
+			"the rendered panel and central flag show three actual assigned civilians")
 	await _frames()
 	var image := root.get_texture().get_image()
 	_check(image != null and not image.is_empty(), "GPU renders the flag and translucent volume in the world")
 	if image != null and not image.is_empty() and "--capture" in OS.get_cmdline_user_args():
-		_check(image.save_png("res://output/task-markers.png") == OK, "the actual engine exports the marker/editor demonstrator")
+		_check(image.save_png("res://output/task-marker-assignment.png") == OK, "the actual engine exports the marker/editor demonstrator")

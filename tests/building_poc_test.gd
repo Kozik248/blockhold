@@ -474,6 +474,7 @@ func _test_complete_core_loop() -> void:
 	world._rebuild_static()
 	world.get_node("VoxelPathfinder").rebuild(world.voxels)
 	_check(world.request_mine(ORE), "the autonomous build loop begins with a real player-style quarry flag")
+	worker.command_assign_marker(world.get_task_markers()[0])
 	var saw_mining := false
 	var saw_hauling := false
 	var saw_fetching := false

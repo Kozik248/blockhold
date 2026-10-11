@@ -51,12 +51,12 @@ static func extra_worker(world: VoxelWorldManager, cell: Vector3i, physical: boo
 
 
 static func marker(world: VoxelWorldManager, anchor: Vector3i, volume: Vector3i,
-		capacity: int = 1, stairs: bool = false) -> TaskMarker3D:
+		stairs: bool = false) -> TaskMarker3D:
 	var instance := load("res://scenes/task_marker.tscn").instantiate() as TaskMarker3D
 	world.add_child(instance)
 	# Historical lifecycle tests intentionally use a single-cell Mine flag.
 	# The dedicated spiral suite opts into a real >= 3x3 quarry explicitly.
-	instance.configure(world, world.get_node("TaskManager"), anchor, volume, capacity, stairs)
+	instance.configure(world, world.get_node("TaskManager"), anchor, volume, stairs)
 	return instance
 
 

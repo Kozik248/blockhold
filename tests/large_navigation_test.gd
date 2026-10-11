@@ -47,18 +47,18 @@ func _run() -> void:
 
 
 func _test_dimensions_and_routes() -> void:
-	_check(Integrity.DIMENSIONS == Vector3i(64, 48, 64) and Integrity.VOLUME == 196608,
-		"world has independent 64x48x64 dimensions")
+	_check(Integrity.DIMENSIONS == Vector3i(128, 64, 128) and Integrity.VOLUME == 1048576,
+		"world has independent 128x64x128 dimensions")
 	var round_trip := true
 	for point_id in range(Integrity.VOLUME):
 		var cell := Integrity.cell_of(point_id)
 		if not Integrity.contains(cell) or Integrity.index_of(cell) != point_id:
 			round_trip = false
 			break
-	_check(round_trip, "all 196608 linear IDs map bijectively to asymmetric cells")
+	_check(round_trip, "all 1048576 linear IDs map bijectively to asymmetric cells")
 	var data := _empty()
-	var start := Vector3i(60, 46, 58)
-	var finish := Vector3i(61, 47, 58)
+	var start := Vector3i(124, 62, 122)
+	var finish := Vector3i(125, 63, 122)
 	_put(data, start)
 	_put(data, finish)
 	var nav := Pathfinder.new()
@@ -66,12 +66,12 @@ func _test_dimensions_and_routes() -> void:
 	_check(nav.find_path(start, finish) == [start, finish], "upper Y border can be reached by one-block ascent")
 	_check(nav.find_siege_path(start, finish) == [start, finish], "siege IDs decode correctly at upper Y border")
 	_check(nav.find_path(finish, start) == [finish, start], "one-block descent remains bidirectional")
-	var outside := [Vector3i(64, 0, 0), Vector3i(0, 48, 0), Vector3i(0, 0, 64), Vector3i(-1, 0, 0)]
+	var outside := [Vector3i(128, 0, 0), Vector3i(0, 64, 0), Vector3i(0, 0, 128), Vector3i(-1, 0, 0)]
 	for cell in outside:
 		_check(not Integrity.contains(cell) and nav.find_path(start, cell).is_empty(),
 			"a border coordinate cannot alias another valid row: %s" % cell)
 	data = _empty()
-	var edge := Vector3i(63, 22, 49)
+	var edge := Vector3i(127, 22, 49)
 	var next_row := Vector3i(0, 22, 50)
 	_put(data, edge)
 	_put(data, next_row)
@@ -230,7 +230,7 @@ func _test_incremental_equivalence() -> void:
 		_check(_costs_match_public_rules(incremental),
 			"batch %d: optimized edge weights match explicit standing and swept blockers" % batch)
 		_check(incremental.siege_full_rebuild_count == 1 and incremental.last_siege_update_cell_count <= 12,
-			"batch %d: three edits stay local regardless of 196608-cell world" % batch)
+			"batch %d: three edits stay local regardless of 1048576-cell world" % batch)
 		reference.free()
 	incremental.free()
 

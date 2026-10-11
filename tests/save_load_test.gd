@@ -206,8 +206,8 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 	tasks.add_summon_task(world.get_home_crystal())
 	var snapshot: Dictionary = world.serialize()
 	_check(_value_only(snapshot), "world DTO contains no Node, WeakRef, Resource or live task references")
-	_check(snapshot.voxels is PackedByteArray and snapshot.voxels.size() == 196608,
-		"all asymmetric-world voxels are serialized as 196608 packed bytes")
+	_check(snapshot.voxels is PackedByteArray and snapshot.voxels.size() == I.VOLUME,
+		"all million-cell-world voxels are serialized as 1048576 packed bytes")
 	_check(snapshot.pending_voxels is PackedByteArray and snapshot.blueprints_voxels is PackedByteArray,
 		"physical collapse staging and ghost blueprint grids remain separate")
 	_check(not snapshot.has("tasks"), "active global task queue is deliberately absent from the save")

@@ -163,6 +163,7 @@ func _economy_to_military() -> void:
 		"new rack has no free equipment and leaves exactly one plank for the sword")
 	_check(not _worker.request_rearm(rack), "empty completed rack refuses free knight promotion")
 	_check(_world.request_mine(ORE), "player orders extraction of a real ore voxel")
+	_worker.command_assign_marker(_world.get_task_markers()[0])
 	if not _check(await _until(func(): return _inventory.material_count(Catalog.BlockType.ORE) == 1,
 		"ore mined, settled and hauled"), "mining supplies a stored physical ore chunk"):
 		return

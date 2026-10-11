@@ -5,6 +5,8 @@ W gotowej scenie wszystko tworzy się automatycznie; nie trzeba dopisywać
 węzłów ani akcji do Input Map. Jawne **Kop / Ścinaj / Mine** zachowuje dostęp
 do pojedynczych flag wydobycia i rąbania drzew. Pozostałe narzędzia i menu
 budowania działają jak wcześniej.
+PPM na flagę przypisuje zaznaczonych cywilów do jej podzadań; szczegóły
+centralnej flagi, licznika i nieograniczonej ekipy: [TASK_MARKERS.md](TASK_MARKERS.md).
 
 ## Struktura sceny
 
@@ -104,8 +106,9 @@ IDLE; nie przechodzi przez ściany.
 
 PPM bez zaznaczenia nie tworzy blueprintu. Dawny handler świata pomija PPM,
 gdy istnieje PlayerController, aby jedno zdarzenie miało jednego właściciela.
-PPM podczas BUILD/QUARRY/CRAFT/SUMMON/MINE kończy narzędzie i wraca do SELECT;
-kolejny PPM może wydać rozkaz grupie.
+PPM podczas BUILD/QUARRY/CRAFT/SUMMON/MINE kończy narzędzie i wraca do SELECT.
+Jeżeli kliknięto flagę i jest zaznaczona ekipa, ten sam PPM od razu ją przydziela;
+PPM na teren w tych trybach tylko kończy narzędzie. Kolejny PPM może wydać ruch.
 
 Zaznaczenie i pełny rozkaz RTS są stanem tymczasowym i nie trafiają do zapisu.
 Save/Load nadal zachowuje rozpoczęty fizyczny krok, zgodnie z istniejącym
@@ -118,8 +121,9 @@ mechanizmem odtwarzania ruchu, a następnie jednostka wraca do autonomii.
    prostokąt, a po puszczeniu pozostaną żółte pierścienie.
 3. Kliknij LPM jednego pracownika: pierścienie pozostałych znikną.
 4. Zaznacz grupę i kliknij PPM na chodzalny teren. Jednostki ruszą przez A*.
-5. Zleć kopanie przez Kop / Ścinaj albo Kamieniołom. Wróć do Zaznacz i wydaj
-   zajętemu pracownikowi PPM: porzuci zadanie i upuści niesiony surowiec.
+5. Postaw flagę przez Kop / Ścinaj albo Kamieniołom. Wróć do Zaznacz,
+   wybierz cywilów i kliknij PPM na flagę: rozpoczną wydobycie.
+   PPM na teren przerwie pracę i upuści niesiony surowiec.
 6. Podczas przeciągania naciśnij ESC albo puść LPM na dolnym pasku. Gest
    zostanie anulowany, a zaznaczenie pozostanie bez zmian.
 7. Dla próby spadania usuń podporę przez Shift+LPM podczas marszu.

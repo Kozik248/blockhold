@@ -37,6 +37,7 @@ const RESOURCE_TO_MATERIAL := [BlockType.STONE, BlockType.ORE, BlockType.WOOD_LO
 	BlockType.WOOD_PLANK, BlockType.SWORD]
 const DEFAULT_CATALOG := "res://scenes/block_catalog.tscn"
 const BUILD_CATEGORY_ORDER := ["Kamień", "Drewno", "Funkcjonalne"]
+const ROTATION_COUNT := 4
 const STONE := Color("8cabb5")
 const STONE_LIGHT := Color("afc8cc")
 const GREEN := Color("426950")
@@ -541,14 +542,17 @@ static func footprint(block_type: BlockType, rotation: int = 0) -> Array[Vector3
 	if not is_buildable(block_type):
 		return result
 	var dimensions := dimensions(block_type)
+	var quarter_turn := normalize_rotation(rotation)
 	var minimum := Vector3i.ZERO
 	for x in range(dimensions.x):
 		for y in range(dimensions.y):
 			for z in range(dimensions.z):
-				var offset := _rotate_cell(Vector3i(x, y, z), rotation)
+				var offset := _rotate_cell(Vector3i(x, y, z), quarter_turn)
 				minimum = minimum.min(offset)
 				result.append(offset)
 	for index in range(result.size()):
+		# Rebase rotated integer offsets to the placement anchor. This keeps
+		# every occupied cell nonnegative while preserving all four directions.
 		result[index] -= minimum
 	return result
 
@@ -588,8 +592,15 @@ static func create_mesh(block_type: BlockType) -> ArrayMesh:
 	return _definitions[block_type].mesh if _definitions.has(block_type) else ArrayMesh.new()
 
 
+## Quarter turns around +Y: 0, 90, 180, 270 degrees. Reverse scroll and save
+## data use the same normalization as the footprint and visual transform.
+static func normalize_rotation(rotation: int) -> int:
+	return posmod(rotation, ROTATION_COUNT)
+
+
 static func _rotate_cell(cell: Vector3i, rotation: int) -> Vector3i:
-	match wrapi(rotation, 0, 4):
+	# Exact right-handed Y rotation (x,z) -> (z,-x), without float rounding.
+	match normalize_rotation(rotation):
 		1:
 			return Vector3i(cell.z, cell.y, -cell.x)
 		2:

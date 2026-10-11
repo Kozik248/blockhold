@@ -22,7 +22,7 @@ extends Node3D
 
 @export_group("Zoom")
 @export_range(0.1, 1000.0, 0.1) var min_zoom := 4.0
-@export_range(0.1, 1000.0, 0.1) var max_zoom := 120.0
+@export_range(0.1, 1000.0, 0.1) var max_zoom := 256.0
 @export_range(0.1, 50.0, 0.1) var zoom_step := 3.0
 
 @export_group("Smoothing")

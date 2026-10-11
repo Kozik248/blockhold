@@ -203,6 +203,8 @@ func _run() -> void:
 		_finish()
 		return
 	var world: Node = game.get_node("VoxelWorldManager")
+	while world.is_world_loading():
+		await process_frame
 	world.get_enemy_spawner().spawning_enabled = false
 	for worker: Node in world.get_workers():
 		worker.autonomy_enabled = false

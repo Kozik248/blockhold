@@ -28,6 +28,7 @@ func _scene(path: String) -> Node:
 	_check(change_scene_to_file(path) == OK, "scene opens: " + path)
 	await process_frame
 	await process_frame
+	await _wait_world_ready()
 	return current_scene
 
 
@@ -48,6 +49,16 @@ func _click(button: Button) -> void:
 	Input.parse_input_event(event)
 	await process_frame
 	await process_frame
+	await _wait_world_ready()
+
+
+func _wait_world_ready() -> void:
+	if current_scene == null:
+		return
+	var world := current_scene.get_node_or_null("VoxelWorldManager")
+	if world != null:
+		while world.is_world_loading():
+			await process_frame
 
 
 func _stop_autonomy(world: Node) -> void:

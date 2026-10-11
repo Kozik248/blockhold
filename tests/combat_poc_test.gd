@@ -604,17 +604,13 @@ func _test_rack_click() -> void:
 	await physics_frame
 	await physics_frame
 	var rack: Node3D = world.get_weapon_rack()
-	var camera: Camera3D = scene.get_node("CameraBase/CameraElevation/Camera3D")
-	var click := InputEventMouseButton.new()
-	click.button_index = MOUSE_BUTTON_RIGHT
-	click.pressed = true
-	click.position = camera.unproject_position(rack.global_position + Vector3.UP * 0.7)
-	world._unhandled_input(click)
-	world._physics_process(0.0)
+	# RTS PPM belongs to selection/movement; the public rack command remains
+	# the explicit equipment API instead of reviving the removed legacy handler.
+	_check(rack.request_equip(worker), "rack's public equipment command accepts a civilian")
 	_check(worker.state == WorkerAI.State.EQUIPPING and worker.role == WorkerAI.Role.CIVILIAN,
-		"actual PPM raycast on rack issues equipment travel, not immediate role conversion")
+		"explicit rack command issues equipment travel, not immediate role conversion")
 	var has_plan := false
 	for value: int in world.blueprints_voxels:
 		has_plan = has_plan or value > Catalog.BlockType.AIR
-	_check(not has_plan, "PPM on rack is consumed without placing an accidental blueprint")
+	_check(not has_plan, "rack equipment command does not place an accidental blueprint")
 	scene.free()

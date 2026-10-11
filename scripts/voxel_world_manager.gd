@@ -1,9 +1,10 @@
 class_name VoxelWorldManager
 extends Node3D
-## Świat 64×48×64. Voxel = bajt danych, nie osobny Node3D.
+## Świat 128×64×128. Voxel = bajt danych, nie osobny Node3D.
 
 signal blueprints_changed
 signal world_reset
+signal world_ready # All initial colliders have reached the physics server.
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Debris = preload("res://scripts/debris_block.gd")
@@ -29,13 +30,25 @@ const NO_BUILD_HIT := Vector3i(-999, -999, -999)
 
 @export_enum("Tower", "Solid chunk", "Stairs + Worker", "Mine + Haul + Build", "Siege + Crystal", "Knight + Combat", "Builder sandbox", "Floating island") var preset := 0
 @export var island_seed: int = 0 # 0 = nowy losowy seed przy każdym resecie.
-@export_range(0.0, 1.0) var tree_probability := 0.05
+@export_range(0.0, 1.0) var tree_probability := 0.065
 @export_range(0.0, 1.0, 0.01) var surface_ore_probability := 0.03
+@export_group("Island terraces")
+@export_range(2, 8, 1) var terrace_height: int = 4
+@export_range(0.5, 4.0, 0.05) var terrace_noise_scale: float = 1.4
+@export_range(0.3, 0.46, 0.01) var island_radius_fraction: float = 0.43
+var last_generation_usec := 0
 var last_island_seed: int = 0
 var island_anchors: Array[Vector3i] = []
 var base_cell := Vector3i(-1, -1, -1)
 var _trees: Dictionary = {} # Podpora -> TreeEntity (nigdy nie trafia do voxels).
 var _resetting_environment := false
+var _world_loading := false
+var _loading_release_frame := -1
+var _loading_total_chunks := 0
+var _loading_modes: Dictionary[int, Dictionary] = {}
+var _loading_overlay: CanvasLayer
+var _loading_caption: Label
+var _loading_progress: ProgressBar
 @export var generate_on_ready := true
 @export var audio_feedback_enabled := true
 @export var enable_controls := true
@@ -74,6 +87,15 @@ var _functional_entities: Dictionary = {} # Anchor -> authored prefab instance.
 var _deferred_mined: Array[Dictionary] = []
 var _markers_root: Node3D
 var _marker_mine_orders: Array[Dictionary] = []
+var _deconstruction_root: Node3D
+var _deconstruction_previews: Dictionary = {} # Anchor -> {visual, token}.
+var _deconstruction_material: StandardMaterial3D
+var _deconstruction_highlight_update_pending := false
+var _deconstruction_orders: Array[Dictionary] = []
+# Runtime generations are separate from serialized block definitions. A queued
+# command must never demolish a new building placed at an old target's anchor.
+var _block_generations: Dictionary[Vector3i, int] = {}
+var _next_block_generation := 0
 var last_chunk_enqueue_usec := 0
 var last_chunk_upload_usec := 0
 var last_chunk_worker_usec := 0
@@ -156,6 +178,14 @@ func _ready() -> void:
 	_markers_root = Node3D.new()
 	_markers_root.name = "TaskMarkers"
 	add_child(_markers_root)
+	_deconstruction_root = Node3D.new()
+	_deconstruction_root.name = "DeconstructionHighlights"
+	add_child(_deconstruction_root)
+	_deconstruction_material = StandardMaterial3D.new()
+	_deconstruction_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_deconstruction_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_deconstruction_material.albedo_color = Color(1.0, 0.16, 0.12, 0.32)
+	_deconstruction_material.no_depth_test = true
 	_feedback_budget = feedback_effects_per_tick
 	voxels.resize(VOLUME)
 	pending_voxels.resize(VOLUME)
@@ -182,6 +212,7 @@ func _ready() -> void:
 	_warehouse.configure(self, _debris_root, WAREHOUSE)
 	_tasks.configure(self)
 	_tasks.tasks_changed.connect(_show_task_counts)
+	_tasks.tasks_changed.connect(_queue_deconstruction_highlights)
 	_warehouse.stock_changed.connect(_show_task_counts)
 	_warehouse.occupancy_changed.connect(_on_stockpile_occupancy_changed)
 	_crystal.configure(self)
@@ -197,7 +228,7 @@ func _ready() -> void:
 		if saves.apply_pending_load(self) == OK:
 			return # Nie generuj losowej wyspy ani darmowego startu przed restore.
 	if generate_on_ready:
-		_generate_demo()
+		_generate_demo(true)
 
 
 func serialize() -> Dictionary:
@@ -263,6 +294,14 @@ func serialize() -> Dictionary:
 		camera = {"position": rig.global_position, "yaw": rad_to_deg(rig.global_rotation.y),
 			"pitch": rad_to_deg(rig.get_node("CameraElevation").rotation.x),
 			"distance": rig.get_node("CameraElevation/Camera3D").position.z}
+	# An accepted demolition is already a world mutation, like queued mining.
+	# Reuse the existing save field; pending TaskManager jobs remain transient.
+	var queued_removals := _removals.duplicate()
+	for order: Dictionary in _deconstruction_orders:
+		var target := get_deconstruction_state(order.anchor)
+		if not target.is_empty() and int(target.token) == int(order.token) \
+				and order.anchor not in queued_removals:
+			queued_removals.append(order.anchor)
 	return {
 		"dimensions": DIMENSIONS, "transform": global_transform, "preset": preset,
 		"island_seed": island_seed, "last_island_seed": last_island_seed, "base_cell": base_cell,
@@ -270,7 +309,7 @@ func serialize() -> Dictionary:
 		"blueprints_voxels": blueprints_voxels.duplicate(), "block_states": blocks, "blueprint_states": plans,
 		"integrity": {"anchors": _integrity.anchors.duplicate(), "use_ground": _integrity.use_ground},
 		"pending_rotations": _pending_rotations.duplicate(true), "pending_salvage": _pending_salvage.duplicate(true),
-		"queued_removals": _removals.duplicate(), "collapse_remaining": _wave_time,
+		"queued_removals": queued_removals, "collapse_remaining": _wave_time,
 		"workers": workers, "enemies": enemies, "trees": trees, "debris": debris, "racks": racks,
 		"warehouses": _warehouse.serialize(debris_indices), "active_workstations": logistics.active_workstations,
 		"crystal": _crystal.serialize(), "spawner": _spawner.serialize(), "camera": camera,
@@ -280,12 +319,17 @@ func serialize() -> Dictionary:
 
 func deserialize(data: Dictionary) -> Error:
 	var validator = preload("res://scripts/save_state_validator.gd")
-	var error: Error = validator.validate(data)
+	var normalized: Dictionary = validator.normalize_world(data)
+	var error: Error = normalized.error
 	if error != OK:
 		return error # Bezpieczna granica: obecny świat nadal istnieje w całości.
+	data = normalized.data
+	_cancel_world_loading() # Restore old actor modes before a synchronous restore.
 	_resetting_environment = true
 	_stop_world_audio()
 	_cancel_chunk_updates(true)
+	_deconstruction_orders.clear()
+	_clear_deconstruction_highlights()
 	# 1. Czyścimy uchwyty przed encjami. Bez refundów, lootów i śmierci
 	# przy resetowaniu: zapas nowego świata pochodzi wyłącznie ze snapshotu.
 	_tasks.clear_tasks()
@@ -329,6 +373,7 @@ func deserialize(data: Dictionary) -> Error:
 	pending_voxels = data.pending_voxels.duplicate()
 	blueprints_voxels = data.blueprints_voxels.duplicate()
 	block_states.clear()
+	_block_generations.clear()
 	blueprint_states.clear()
 	_block_owners.clear()
 	_blueprint_owners.clear()
@@ -383,7 +428,7 @@ func deserialize(data: Dictionary) -> Error:
 		# wskazują utworzone lekkie wpisy magazynowe, nigdy odroczony drop.
 		bodies.append(body)
 	_warehouse.deserialize(data.warehouses, bodies)
-	_pathfinder.flush_updates(preset in [4, 5, 7]) # Graf oblężenia też powstaje podczas odczytu.
+	_pathfinder.flush_updates(preset in [4, 5]) # Monumental siege graph stays lazy/time-sliced.
 	# 5. Wszystkie jednostki otrzymują aktualny świat/graf/kolejkę/kryształ.
 	var worker_scene := load("res://scenes/worker.tscn") as PackedScene
 	var workers_root := get_node_or_null("Workers") as Node3D
@@ -420,9 +465,9 @@ func deserialize(data: Dictionary) -> Error:
 	# SUPPLY_RACK z pustych stojaków; auto-craft rozwiązuje dalsze zależności.
 	_tasks.deserialize()
 	# Flagi są trwałą intencją gracza, nie zapisem aktywnych roszczeń AI.
-	# Po odczycie żywi cywile ponownie zajmują otwarte sloty.
+	# Po odczycie czekają na ręczny przydział; cywile wracają do logistyki.
 	for record: Dictionary in data.get("task_markers", []):
-		_spawn_quarry_marker(record.anchor, record.volume, record.max_workers, record.get("preserve_stairs", false))
+		_spawn_quarry_marker(record.anchor, record.volume, record.get("preserve_stairs", false))
 	_resetting_environment = false
 	var rig := get_node_or_null("../CameraBase") as RTSCameraController
 	if rig != null:
@@ -458,10 +503,15 @@ func get_weapon_racks() -> Array[WeaponRack]:
 	return racks
 
 
-func _generate_demo() -> void:
+func _generate_demo(async_startup: bool = false) -> void:
+	_cancel_world_loading()
+	if async_startup and preset == 7 and threaded_chunk_updates and is_inside_tree():
+		_begin_world_loading()
 	_stop_world_audio()
 	_resetting_environment = true
 	_cancel_chunk_updates(true)
+	_deconstruction_orders.clear()
+	_clear_deconstruction_highlights()
 	# Reset nie zostawia dymu ani nakładek poprzedniej mapy.
 	for effect in _effects_root.get_children():
 		effect.queue_free()
@@ -508,6 +558,7 @@ func _generate_demo() -> void:
 	pending_voxels.fill(Blocks.BlockType.AIR)
 	blueprints_voxels.fill(Blocks.BlockType.AIR)
 	block_states.clear()
+	_block_generations.clear()
 	blueprint_states.clear()
 	_block_owners.clear()
 	_blueprint_owners.clear()
@@ -588,9 +639,9 @@ func _generate_demo() -> void:
 	_waiting_mesh.mesh = null
 	# Pełny rebuild tylko przy generowaniu/resetowaniu mapy.
 	_pathfinder.rebuild(voxels)
-	# Wstępny cache oblężenia należy do ładowania mapy, nie pierwszego
-	# physics ticku wroga. Późniejsze korekty dużych fal są time-sliced.
-	_pathfinder.flush_updates(preset in [4, 5, 7])
+	# Small combat demonstrators prewarm their cache. On the million-cell
+	# island, the first enemy request schedules a time-sliced siege graph.
+	_pathfinder.flush_updates(preset in [4, 5])
 	var spawn_cell := Vector3i(-1, -1, -1)
 	if preset == 2:
 		spawn_cell = Vector3i(2, 0, 8)
@@ -643,36 +694,65 @@ func _generate_demo() -> void:
 		var overview_zoom := maxf(SIZE_X, SIZE_Z) * 1.28
 		camera_rig.set_view(pivot, 40.0, -40.0 if preset == 7 else (-57.5 if preset >= 4 else -35.0), overview_zoom if preset == 7 else 34.0, preset == 7)
 	world_reset.emit()
+	if not _world_loading:
+		world_ready.emit()
 
 
 func generate_island(seed_value: int) -> void:
 	# Dane terenu są deterministyczne dla podanego seeda. Zero wybiera nowy.
+	var started := Time.get_ticks_usec()
 	last_island_seed = seed_value if seed_value != 0 else int(randi() & 0x7fffffff) + 1
 	voxels.resize(VOLUME)
 	voxels.fill(Blocks.BlockType.AIR)
-	var noise := FastNoiseLite.new()
-	noise.seed = last_island_seed
-	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	# Około trzech szerokich pól szumu wzdłuż wyspy, niezależnie od wymiarów.
-	noise.frequency = 3.04 / float(maxi(SIZE_X, SIZE_Z))
-	noise.fractal_octaves = 3
+	var horizontal_size := float(maxi(SIZE_X, SIZE_Z))
+	var height_noise := FastNoiseLite.new()
+	height_noise.seed = last_island_seed
+	height_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	height_noise.frequency = terrace_noise_scale / horizontal_size
+	height_noise.fractal_octaves = 2 # Wide formations; no high-frequency peaks.
+	var outline_noise := FastNoiseLite.new()
+	outline_noise.seed = last_island_seed ^ 0x51a9
+	outline_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	outline_noise.frequency = 2.0 / horizontal_size
+	outline_noise.fractal_octaves = 2
+	var ore_noise := FastNoiseLite.new()
+	ore_noise.seed = last_island_seed ^ 0x6f7265
+	ore_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	ore_noise.frequency = 7.0 / horizontal_size
+	ore_noise.fractal_octaves = 2
 	var rng := RandomNumberGenerator.new()
 	rng.seed = last_island_seed
-	var center := Vector3(SIZE_X * 0.5, SIZE_Y * 0.5, SIZE_Z * 0.5)
-	# Znormalizowana elipsoida: rozłożyste plateau i wąski dolny szpic.
-	# Szum jest próbkowany w 3D, więc zmienia również ściany i spód bryły.
-	for y in range(1, SIZE_Y - 1):
-		var taper := smoothstep(SIZE_Y * 0.04, center.y, float(y))
-		var radius_x := lerpf(SIZE_X * 0.09, SIZE_X * 0.42, taper)
-		var radius_z := lerpf(SIZE_Z * 0.09, SIZE_Z * 0.42, taper)
-		for z in range(1, SIZE_Z - 1):
-			for x in range(1, SIZE_X - 1):
-				var p := Vector3(x + 0.5, y + 0.5, z + 0.5) - center
-				var vertical_radius := SIZE_Y * (0.22 if p.y >= 0.0 else 0.44)
-				var normalized := Vector3(p.x / radius_x, p.y / vertical_radius, p.z / radius_z)
-				var density := 1.0 - normalized.length_squared() + noise.get_noise_3d(x, y, z) * 0.23
-				if density > 0.0:
-					voxels[Integrity.index_of(Vector3i(x, y, z))] = Blocks.BlockType.STONE
+	var step := clampi(terrace_height, 2, 8)
+	var center := Vector2(SIZE_X * 0.5, SIZE_Z * 0.5)
+	var radius := Vector2(SIZE_X, SIZE_Z) * clampf(island_radius_fraction, 0.3, 0.46)
+	var layer_stride := SIZE_X * SIZE_Z
+	var core_candidates := PackedInt32Array()
+	# Sample broad roof/outline fields once per XZ column, rather than sampling
+	# 3D density in all one million cells (most of which are empty). Filling the
+	# bounded solid interval still produces a real 3D voxel body for mining/BFS.
+	for z in range(1, SIZE_Z - 1):
+		for x in range(1, SIZE_X - 1):
+			var normalized := (Vector2(x + 0.5, z + 0.5) - center) / radius
+			var radial := normalized.length() + outline_noise.get_noise_2d(x, z) * 0.065
+			if radial >= 1.0:
+				continue # Falloff leaves all four outer side layers as AIR.
+			radial = maxf(radial, 0.0)
+			var rim_falloff := smoothstep(0.65, 1.0, radial)
+			var raw_height := SIZE_Y * 0.66 + height_noise.get_noise_2d(x, z) * SIZE_Y * 0.15 \
+				- rim_falloff * SIZE_Y * 0.14
+			# Quantize AFTER falloff: neighboring columns stay perfectly level,
+			# then jump by a complete terrace instead of becoming rolling slopes.
+			var top_y := clampi(roundi(raw_height / step) * step, step, SIZE_Y - 4)
+			var underside := outline_noise.get_noise_3d(x, SIZE_Y * 0.19, z) * 2.0
+			var bottom_y := clampi(roundi(lerpf(SIZE_Y * 0.08, top_y - 5.0, \
+				pow(radial, 1.7)) + underside), 1, top_y - 3)
+			var soil_depth := rng.randi_range(1, 2)
+			var column_id := x + SIZE_X * z
+			for y in range(bottom_y, top_y + 1):
+				var point_id := column_id + layer_stride * y
+				voxels[point_id] = Blocks.BlockType.DIRT if y > top_y - soil_depth else Blocks.BlockType.STONE
+				if y > bottom_y and y < top_y - 2:
+					core_candidates.append(point_id)
 	# Usuwamy odizolowane piksele szumu jeszcze przed tworzeniem fizyki.
 	island_anchors.clear()
 	for x in [SIZE_X / 2 - 1, SIZE_X / 2]:
@@ -680,54 +760,28 @@ func generate_island(seed_value: int) -> void:
 			var anchor := Vector3i(x, floori(SIZE_Y * 0.375), z)
 			if get_voxel_material(anchor) != Blocks.BlockType.AIR:
 				island_anchors.append(anchor)
-	var check := StructuralIntegrityManager.new()
-	check.set_anchors(island_anchors)
-	for cell in check.find_detached(voxels):
+	for cell in Integrity.compute_detached(voxels, island_anchors, false):
 		voxels[Integrity.index_of(cell)] = Blocks.BlockType.AIR
-	check.free()
-	for z in range(1, SIZE_Z - 1):
-		for x in range(1, SIZE_X - 1):
-			var top := _top_cell(x, z)
-			if top.y < 1:
-				continue
-			var depth := rng.randi_range(1, 2)
-			for offset in range(depth):
-				var cell := top + Vector3i.DOWN * offset
-				if get_voxel_material(cell) == Blocks.BlockType.STONE:
-					voxels[Integrity.index_of(cell)] = Blocks.BlockType.DIRT
-	# Około 10% wnętrza skały w krótkich, sąsiadujących żyłach. Start żyły
-	# jest losowy, wzrost nie przekracza powietrza ani warstwy ziemi.
-	var ore_candidates: Array[Vector3i] = []
-	for y in range(2, SIZE_Y - 2):
-		for z in range(2, SIZE_Z - 2):
-			for x in range(2, SIZE_X - 2):
-				var cell := Vector3i(x, y, z)
-				if _interior_rock(cell):
-					ore_candidates.append(cell)
-	for start in ore_candidates:
-		if rng.randf() > 0.04:
+	# A correlated 3D field produces clustered veins at every depth, with
+	# density scaled to the larger rock volume. Only fully embedded rock is ore.
+	var first_interior := -1
+	for point_id: int in core_candidates:
+		var cell := Integrity.cell_of(point_id)
+		if ore_noise.get_noise_3d(cell.x, cell.y, cell.z) <= 0.2:
 			continue
-		var cell := start
-		for step in range(rng.randi_range(2, 5)):
-			if _interior_rock(cell):
-				voxels[Integrity.index_of(cell)] = Blocks.BlockType.ORE
-			var options: Array[Vector3i] = []
-			for direction: Vector3i in Integrity.NEIGHBORS:
-				if _interior_rock(cell + direction):
-					options.append(cell + direction)
-			if options.is_empty():
-				break
-			cell = options[rng.randi_range(0, options.size() - 1)]
+		if _interior_rock(cell):
+			voxels[point_id] = Blocks.BlockType.ORE
+			first_interior = point_id
 	# Ekonomia startowa zawsze ma co najmniej jedną użyteczną żyłę.
-	if not voxels.has(Blocks.BlockType.ORE) and not ore_candidates.is_empty():
-		var first := ore_candidates[rng.randi_range(0, ore_candidates.size() - 1)]
-		voxels[Integrity.index_of(first)] = Blocks.BlockType.ORE
-		for direction: Vector3i in Integrity.NEIGHBORS:
-			if _interior_rock(first + direction):
-				voxels[Integrity.index_of(first + direction)] = Blocks.BlockType.ORE
+	if first_interior < 0:
+		for point_id: int in core_candidates:
+			var cell := Integrity.cell_of(point_id)
+			if _interior_rock(cell):
+				voxels[point_id] = Blocks.BlockType.ORE
 				break
-	# Oddzielny przebieg/RNG zachowuje rozkład skały i dawnych żył głębinowych.
+	# Independent RNG for visible outcrops, which remain incompatible with trees.
 	_generate_surface_ore()
+	last_generation_usec = Time.get_ticks_usec() - started
 
 
 func _generate_surface_ore() -> void:
@@ -778,24 +832,54 @@ func _spawn_island_trees() -> void:
 
 
 func _find_base_site() -> Vector3i:
-	var best := Vector3i(-1, -1, -1)
-	var score := INF
-	# Płaskie 3×3 ziemi bez drzew i rudy: czyste pole Kryształu i cywilów.
-	for z in range(3, SIZE_Z - 3):
-		for x in range(3, SIZE_X - 3):
+	# Search outward from the center. On a broad plateau a safe 3×3 patch is
+	# normally found within the first few candidates; scanning every column
+	# and all nine neighbor heights first would stall monumental startup.
+	var center := Vector2i(SIZE_X / 2, SIZE_Z / 2)
+	var world_center := Vector2(SIZE_X * 0.5, SIZE_Z * 0.5)
+	var max_radius := maxi(maxi(center.x - 3, SIZE_X - 4 - center.x),
+		maxi(center.y - 3, SIZE_Z - 4 - center.y))
+	for radius in range(max_radius + 1):
+		var best := Vector3i(-1, -1, -1)
+		var score := INF
+		var candidates: Array[Vector2i] = []
+		if radius == 0:
+			candidates.append(center)
+		else:
+			for offset in range(-radius, radius + 1):
+				candidates.append(center + Vector2i(offset, -radius))
+				candidates.append(center + Vector2i(offset, radius))
+			for offset in range(-radius + 1, radius):
+				candidates.append(center + Vector2i(-radius, offset))
+				candidates.append(center + Vector2i(radius, offset))
+		for candidate: Vector2i in candidates:
+			var x := candidate.x
+			var z := candidate.y
+			if x < 3 or z < 3 or x >= SIZE_X - 3 or z >= SIZE_Z - 3:
+				continue
 			var top := _top_cell(x, z)
-			var valid := top.y > 1 and top.y < SIZE_Y - 2
-			for dz in range(-1, 2):
-				for dx in range(-1, 2):
-					var neighbor := _top_cell(x + dx, z + dz)
-					if neighbor.y != top.y or get_voxel_material(neighbor) != Blocks.BlockType.DIRT \
-							or tree_at(neighbor) != null:
-						valid = false
-			var distance := Vector2(x + 0.5 - SIZE_X * 0.5, z + 0.5 - SIZE_Z * 0.5).length_squared()
-			if valid and distance < score:
+			if not _is_clear_base_patch(top):
+				continue
+			var distance := (Vector2(x + 0.5, z + 0.5) - world_center).length_squared()
+			if distance < score:
 				best = top
 				score = distance
-	return best
+		if best.x >= 0:
+			return best
+	return Vector3i(-1, -1, -1)
+
+
+func _is_clear_base_patch(top: Vector3i) -> bool:
+	# Flat dirt, no trees, no surface ore; reject at the first bad column.
+	if top.y <= 1 or top.y >= SIZE_Y - 2:
+		return false
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			var neighbor := _top_cell(top.x + dx, top.z + dz)
+			if neighbor.y != top.y or get_voxel_material(neighbor) != Blocks.BlockType.DIRT \
+					or tree_at(neighbor) != null:
+				return false
+	return true
 
 
 func _make_base_terrace() -> Vector3i:
@@ -921,6 +1005,41 @@ func request_remove_voxel(cell: Vector3i) -> void:
 		_removals.append(cell)
 
 
+func can_deconstruct(cell: Vector3i) -> bool:
+	return not get_deconstruction_state(cell).is_empty()
+
+
+func get_deconstruction_state(cell: Vector3i) -> Dictionary:
+	# STONE is both natural rock and the small authored brick. ID alone cannot
+	# distinguish them: only a completed prefab has an owner and paid materials.
+	if not _block_owners.has(cell):
+		return {}
+	var anchor: Vector3i = _block_owners[cell]
+	if not block_states.has(anchor) or not _block_generations.has(anchor):
+		return {}
+	var state := get_block_state(cell)
+	if not Blocks.is_buildable(state.id as Blocks.BlockType):
+		return {}
+	for occupied: Vector3i in get_block_cells(cell):
+		if get_voxel_material(occupied) != int(state.id) \
+				or _block_owners.get(occupied, NO_BUILD_HIT) != anchor:
+			return {}
+	state.token = _block_generations[anchor]
+	state.materials = _salvage_materials(state)
+	return state
+
+
+func request_deconstruct_voxel(cell: Vector3i, expected_token: int = -1) -> bool:
+	var target := get_deconstruction_state(cell)
+	if target.is_empty() or (expected_token >= 0 and int(target.token) != expected_token):
+		return false
+	for order: Dictionary in _deconstruction_orders:
+		if order.anchor == target.anchor and order.token == target.token:
+			return true # One refund per logical block, even for duplicate commands.
+	_deconstruction_orders.append({"anchor": target.anchor, "token": target.token})
+	return true
+
+
 func clear_pending_player_input() -> void:
 	_clicks.clear()
 	_move_clicks.clear()
@@ -934,7 +1053,7 @@ func clear_pending_player_input() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not enable_controls:
+	if not enable_controls or _world_loading:
 		return
 	var has_controller := has_node("../PlayerController")
 	if event is InputEventMouseButton and event.pressed:
@@ -970,12 +1089,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _world_loading:
+		return # Colliders are incomplete; no mining, spawning or AI mutations.
 	# Stan świata/AI zmieniamy tylko na main thread. Ciężkie obliczenia
 	# WorkerThreadPool wykonuje na niezmiennych kopiach buforów.
 	_feedback_budget = feedback_effects_per_tick
 	if _reset_requested:
 		_reset_requested = false
-		_generate_demo()
+		_generate_demo(true)
+		if _world_loading:
+			return
 	if _clear_enemies_requested:
 		_clear_enemies_requested = false
 		_spawner.clear_enemies()
@@ -1001,6 +1124,15 @@ func _physics_process(delta: float) -> void:
 	for cell in _removals:
 		_remove_block(cell, changed_cells, mined)
 	_removals.clear()
+	# Apply on the same main-thread transaction as mining/enemy damage. The
+	# shared _remove_block returns paid materials once and _begin_collapse below
+	# performs the very same six-neighbour BFS (including threaded islands).
+	var demolition_orders := _deconstruction_orders.duplicate()
+	_deconstruction_orders.clear()
+	for order: Dictionary in demolition_orders:
+		var target := get_deconstruction_state(order.anchor)
+		if not target.is_empty() and int(target.token) == int(order.token):
+			_remove_block(target.anchor, changed_cells, mined)
 	_apply_marker_mine_orders(changed_cells, mined)
 	if not changed_cells.is_empty():
 		_begin_collapse(changed_cells)
@@ -1073,6 +1205,7 @@ func _begin_collapse(changed_cells: Array[Vector3i]) -> void:
 
 func _notify_grid_changed(changed_cells: Array[Vector3i]) -> void:
 	_tasks.invalidate_mine_cells(changed_cells)
+	_tasks.invalidate_deconstruct_cells(changed_cells)
 	_tasks.invalidate_craft_cells(changed_cells)
 	_prune_blueprints()
 	# Nawigacja/interrupt jest natychmiastowy dla edycji gracza. Wynik BFS
@@ -1104,6 +1237,7 @@ func _transfer_detached(detached: Array[Vector3i], changed_cells: Array[Vector3i
 	for cell in detached:
 		var anchor: Vector3i = _block_owners.get(cell, cell)
 		block_states.erase(anchor)
+		_block_generations.erase(anchor)
 		_block_owners.erase(cell)
 		_tasks.unregister_workstation(anchor)
 	_pending.sort_custom(func(a: Vector3i, b: Vector3i) -> bool: return a.y < b.y)
@@ -1316,6 +1450,8 @@ func initialize_worker(worker: WorkerAI, spawn_cell: Vector3i) -> bool:
 
 
 func _on_worker_spawned(_new_worker: WorkerAI) -> void:
+	if _world_loading:
+		_suspend_loading_node(_new_worker)
 	_on_population_changed()
 
 
@@ -1522,6 +1658,10 @@ func get_warehouse() -> WarehouseInventory:
 	return _warehouse
 
 
+func get_task_manager() -> TaskManager:
+	return _tasks
+
+
 func has_blueprint(cell: Vector3i) -> bool:
 	return blueprints_voxels.size() == VOLUME and _sample(blueprints_voxels, cell) != Blocks.BlockType.AIR
 
@@ -1617,7 +1757,7 @@ func _rooted_blueprint_cells() -> Dictionary:
 	# BFS po WŁAŚCICIELACH projektów. Wzajemnie dotykające się duchy nie są
 	# korzeniami: wsparcie zawsze zaczyna się od rzeczywistego świata/podłoża.
 	# Jedno podparte pole zatwierdza cały prefab (także obrócony Duży Klocek).
-	# O(komórki projektów + styki), bez skanowania 196k voxeli przy ruchu myszy.
+	# O(komórki projektów + styki), bez skanowania miliona voxeli przy ruchu myszy.
 	var dependents: Dictionary = {}
 	var rooted: Dictionary = {}
 	var footprints: Dictionary = {}
@@ -1827,6 +1967,8 @@ func _register_block(anchor: Vector3i, block_type: Blocks.BlockType, rotation: i
 		else:
 			materials.append(material_id)
 	block_states[anchor] = {"id": block_type, "rotation": posmod(rotation, 4), "material": material_id, "materials": materials}
+	_next_block_generation += 1
+	_block_generations[anchor] = _next_block_generation
 	for occupied in _footprint(anchor, block_type, rotation):
 		voxels[Integrity.index_of(occupied)] = block_type
 		_block_owners[occupied] = anchor
@@ -1859,8 +2001,70 @@ func _remove_block(cell: Vector3i, changed: Array[Vector3i], mined: Array[Dictio
 		_block_owners.erase(occupied)
 		changed.append(occupied)
 	block_states.erase(anchor)
+	_block_generations.erase(anchor)
 	_remove_functional_entity(anchor)
 	_tasks.unregister_workstation(anchor)
+
+
+func _queue_deconstruction_highlights() -> void:
+	if _deconstruction_highlight_update_pending or not is_inside_tree():
+		return
+	_deconstruction_highlight_update_pending = true
+	_refresh_deconstruction_highlights.call_deferred()
+
+
+func _refresh_deconstruction_highlights() -> void:
+	_deconstruction_highlight_update_pending = false
+	if not is_inside_tree() or not is_instance_valid(_deconstruction_root):
+		return
+	var needed: Dictionary = {}
+	for task: Dictionary in _tasks.tasks:
+		if task.type != TaskManager.TaskType.DECONSTRUCT:
+			continue
+		var target := get_deconstruction_state(task.target_cell)
+		if not target.is_empty() and int(target.token) == int(task.get("deconstruction_token", -1)):
+			needed[target.anchor] = target
+	for anchor: Vector3i in _deconstruction_previews.keys():
+		var record: Dictionary = _deconstruction_previews[anchor]
+		if not needed.has(anchor) or int(record.token) != int(needed[anchor].token):
+			_remove_deconstruction_highlight(anchor)
+	for anchor: Vector3i in needed:
+		if _deconstruction_previews.has(anchor):
+			continue
+		var target: Dictionary = needed[anchor]
+		var preview := Blocks.instantiate_preview(target.id as Blocks.BlockType)
+		if preview == null:
+			continue
+		preview.name = "Deconstruct_%d_%d_%d" % [anchor.x, anchor.y, anchor.z]
+		preview.transform = Blocks.placement_transform(target.id as Blocks.BlockType, int(target.rotation), anchor)
+		_tint_deconstruction_preview(preview)
+		_deconstruction_root.add_child(preview)
+		_deconstruction_previews[anchor] = {"visual": preview, "token": target.token}
+
+
+func _tint_deconstruction_preview(node: Node) -> void:
+	if node is MeshInstance3D:
+		var visual := node as MeshInstance3D
+		visual.material_override = _deconstruction_material
+		visual.material_overlay = null
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for child: Node in node.get_children():
+		_tint_deconstruction_preview(child)
+
+
+func _remove_deconstruction_highlight(anchor: Vector3i) -> void:
+	var record: Dictionary = _deconstruction_previews.get(anchor, {})
+	_deconstruction_previews.erase(anchor)
+	var preview := record.get("visual") as Node3D
+	if is_instance_valid(preview):
+		if preview.get_parent() != null:
+			preview.get_parent().remove_child(preview)
+		preview.queue_free()
+
+
+func _clear_deconstruction_highlights() -> void:
+	for anchor: Vector3i in _deconstruction_previews.keys():
+		_remove_deconstruction_highlight(anchor)
 
 
 func play_world_sound(sound_type: String, world_position: Vector3) -> bool:
@@ -1950,7 +2154,7 @@ func pick_build_cell(screen_position: Vector2) -> Vector3i:
 
 func request_mine(cell: Vector3i) -> bool:
 	return get_voxel_material(cell) != Blocks.BlockType.AIR and not is_marker_mine_protected(cell) \
-		and create_quarry_marker(cell, Vector3i.ONE, 1, false) != null
+		and create_quarry_marker(cell, Vector3i.ONE, false) != null
 
 
 func is_crafting_station(cell: Vector3i) -> bool:
@@ -2039,9 +2243,130 @@ func _craft_output_positions(cell: Vector3i, count: int = 2, material_id: Blocks
 
 
 func can_issue_orders() -> bool:
+	if _world_loading:
+		return false
 	if is_inside_tree() and get_tree().paused:
 		return false
 	return preset not in [4, 5, 7] or _crystal.is_alive()
+
+
+func is_world_loading() -> bool:
+	return _world_loading
+
+
+func _suspend_loading_node(node: Node) -> void:
+	if not is_instance_valid(node):
+		return
+	var instance_id := node.get_instance_id()
+	if not _loading_modes.has(instance_id):
+		_loading_modes[instance_id] = {"node": node, "mode": node.process_mode}
+	node.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func _begin_world_loading() -> void:
+	_world_loading = true
+	_loading_release_frame = -1
+	_loading_total_chunks = 0
+	# Do not pause SceneTree: the main-thread upload pump must keep running.
+	# Disabling CharacterBody scripts also prevents gravity before their floor exists.
+	for node: Node in [_tasks, _warehouse, _crystal, _spawner, _enemies, _rack,
+			get_node_or_null("../CameraBase")]:
+		_suspend_loading_node(node)
+	for worker: WorkerAI in get_workers(false):
+		_suspend_loading_node(worker)
+	var controller := get_node_or_null("../PlayerController")
+	if controller != null and controller.has_method("suspend_player_input"):
+		controller.suspend_player_input()
+	_create_loading_overlay()
+	_loading_overlay.show()
+	_update_loading_status()
+
+
+func _create_loading_overlay() -> void:
+	if is_instance_valid(_loading_overlay):
+		return
+	_loading_overlay = CanvasLayer.new()
+	_loading_overlay.name = "WorldLoadingOverlay"
+	_loading_overlay.layer = 100
+	_loading_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_loading_overlay)
+	var overlay := Control.new()
+	overlay.name = "Overlay"
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_loading_overlay.add_child(overlay)
+	var shade := ColorRect.new()
+	shade.color = Color(0.015, 0.025, 0.04, 0.9)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(shade)
+	var center := CenterContainer.new()
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var content := VBoxContainer.new()
+	content.custom_minimum_size.x = 420.0
+	content.add_theme_constant_override("separation", 18)
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	center.add_child(content)
+	var title := Label.new()
+	title.text = "Tworzenie wyspy…"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 28)
+	title.add_theme_color_override("font_color", Color("f2cf58"))
+	content.add_child(title)
+	_loading_caption = Label.new()
+	_loading_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(_loading_caption)
+	_loading_progress = ProgressBar.new()
+	_loading_progress.custom_minimum_size.y = 18.0
+	_loading_progress.show_percentage = false
+	content.add_child(_loading_progress)
+
+
+func _update_loading_status() -> void:
+	if not _world_loading or not is_instance_valid(_loading_caption):
+		return
+	var applied := _chunk_applied.size() - int(_chunk_applied.has(PENDING_PREVIEW_KEY))
+	_loading_caption.text = "Przygotowywanie terenu: %d / %d" % [applied, _loading_total_chunks]
+	_loading_progress.value = 100.0 * applied / maxi(1, _loading_total_chunks)
+
+
+func _poll_world_loading() -> void:
+	if not _world_loading:
+		return
+	_update_loading_status()
+	if is_chunk_update_pending(false):
+		_loading_release_frame = -1
+		return
+	# Two physics synchronization boundaries after the final RID upload prevent
+	# a newly enabled worker from falling through a shape still queued for Jolt.
+	if _loading_release_frame < 0:
+		_loading_release_frame = Engine.get_physics_frames() + 2
+	elif Engine.get_physics_frames() >= _loading_release_frame:
+		_finish_world_loading()
+
+
+func _cancel_world_loading() -> void:
+	_world_loading = false
+	_loading_release_frame = -1
+	for record: Dictionary in _loading_modes.values():
+		# A reset may free old workers, and scene teardown may free siblings
+		# before World exits. Check the stored handle before assigning a Node.
+		if is_instance_valid(record.node):
+			var node: Node = record.node
+			node.process_mode = record.mode
+	_loading_modes.clear()
+	if is_instance_valid(_loading_overlay):
+		_loading_overlay.hide()
+
+
+func _finish_world_loading() -> void:
+	if not _world_loading:
+		return
+	_cancel_world_loading()
+	_show_worker_status("Wyspa gotowa · 4 cywilów · wydobądź kamień i zetnij drzewa.")
+	world_ready.emit()
 
 
 func request_blueprint(cell: Vector3i, block_type: Blocks.BlockType, rotation: int = 0) -> bool:
@@ -2063,16 +2388,16 @@ func request_quarry(anchor: Vector3i, size: Vector3i) -> int:
 	return targets.size() # Liczba logicznych bloków, bez kolejki luźnych MINE.
 
 
-func create_quarry_marker(anchor: Vector3i, size: Vector3i, max_workers: int = 1, preserve_stairs: bool = true) -> TaskMarker3D:
+func create_quarry_marker(anchor: Vector3i, size: Vector3i, preserve_stairs: bool = true) -> TaskMarker3D:
 	if not can_issue_orders() or not Integrity.contains(anchor) or size.x < 1 or size.y < 1 or size.z < 1:
 		return null
-	return _spawn_quarry_marker(anchor, size, max_workers, preserve_stairs)
+	return _spawn_quarry_marker(anchor, size, preserve_stairs)
 
 
-func _spawn_quarry_marker(anchor: Vector3i, size: Vector3i, max_workers: int, preserve_stairs: bool = true) -> TaskMarker3D:
+func _spawn_quarry_marker(anchor: Vector3i, size: Vector3i, preserve_stairs: bool = true) -> TaskMarker3D:
 	var marker := TaskMarkerScene.instantiate() as TaskMarker3D
 	_markers_root.add_child(marker)
-	marker.configure(self, _tasks, anchor, size, max_workers, preserve_stairs)
+	marker.configure(self, _tasks, anchor, size, preserve_stairs)
 	return marker
 
 
@@ -2426,9 +2751,9 @@ func _rebuild_render_chunks(changed_cells: Array[Vector3i]) -> void:
 				if Integrity.contains(neighbor):
 					dirty[neighbor / RENDER_CHUNK_SIZE] = true
 	last_updated_render_chunks = dirty.size()
-	# Start/reset/odczyt są kontrolowaną barierą przed grą. Aktualizacje podczas
-	# rozgrywki z niepustą listą zmian działają asynchronicznie.
-	if changed_cells.is_empty() or not threaded_chunk_updates:
+	# Initial monumental terrain uses the same background queue as edits.
+	# Restore and explicit test fixtures keep their synchronous collision barrier.
+	if (changed_cells.is_empty() and not _world_loading) or not threaded_chunk_updates:
 		for key: Vector3i in _chunk_dirty:
 			if key != PENDING_PREVIEW_KEY:
 				dirty[key] = true
@@ -2447,6 +2772,9 @@ func _rebuild_render_chunks(changed_cells: Array[Vector3i]) -> void:
 			_chunk_revisions[key] = 1
 			_chunk_applied[key] = 1
 	else:
+		if changed_cells.is_empty():
+			_cancel_chunk_updates()
+			_loading_total_chunks = dirty.size()
 		for key: Vector3i in dirty:
 			_queue_chunk_key(key)
 		_kick_chunk_jobs()
@@ -2542,6 +2870,7 @@ func _process(_delta: float) -> void:
 		_apply_chunk_result.call_deferred(key, record.epoch, record.revision)
 		uploads += 1
 	_kick_chunk_jobs()
+	_poll_world_loading()
 
 
 func _apply_chunk_result(key: Vector3i, epoch: int, revision: int) -> void:
@@ -2703,9 +3032,13 @@ func flush_chunk_updates() -> void:
 			var record: Dictionary = _chunk_uploads[key]
 			_apply_chunk_result(key, record.epoch, record.revision)
 	_pathfinder.flush_updates()
+	# Explicit tools/tests already chose a blocking geometry barrier.
+	# Normal startup instead waits for the two non-blocking physics boundaries.
+	_finish_world_loading()
 
 
 func _exit_tree() -> void:
+	_cancel_world_loading()
 	_stop_world_audio()
 	# Żadnych callbacków do usuniętej sceny. Pozostaje najwyżej mała pula jobów.
 	if not _integrity_job.is_empty():
@@ -2732,7 +3065,7 @@ func _rebuild_pending_mesh() -> void:
 		return
 	_queue_chunk_key(PENDING_PREVIEW_KEY)
 	if _pending.is_empty():
-		# Unieważnienie ewentualnego starszego joba: pusty podgląd nie wymaga skanu196k.
+		# Pusty podgląd unieważnia stary job bez ponownego skanowania 1 MiB.
 		_waiting_mesh.mesh = null
 		_chunk_dirty.erase(PENDING_PREVIEW_KEY)
 		_chunk_applied[PENDING_PREVIEW_KEY] = _chunk_revisions[PENDING_PREVIEW_KEY]

@@ -23,8 +23,11 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	_test_generation()
-	_test_surface_ore_controls()
+	# Targeted scene verification is useful after a camera or input-fixture
+	# correction; the default run retains every deterministic terrain seed.
+	if not "--scene-only" in OS.get_cmdline_user_args():
+		_test_generation()
+		_test_surface_ore_controls()
 	await _test_scene_integration()
 	await _test_fallback_and_void()
 	if _failures == 0:
@@ -94,7 +97,7 @@ func _test_generation() -> void:
 		world.generate_island(seed_value)
 		var data: PackedByteArray = world.voxels.duplicate()
 		var anchors: Array[Vector3i] = world.island_anchors.duplicate()
-		_check(data.size() == Integrity.VOLUME, "seed %d: complete 64 x 48 x 64 voxel data" % seed_value)
+		_check(data.size() == Integrity.VOLUME, "seed %d: complete 128 x 64 x 128 voxel data" % seed_value)
 		if data.size() != Integrity.VOLUME:
 			continue
 		_check(world.last_island_seed == seed_value, "seed %d: actual seed recorded" % seed_value)
@@ -385,13 +388,20 @@ func _test_tree_entity(world: Node) -> void:
 		"blueprints cannot materialize inside a standing tree")
 	await physics_frame
 	await physics_frame
+	# The monumental overview includes cliffs and hundreds of other trees.
+	# Frame the specific fixture from almost directly above so a ray cannot
+	# legitimately hit a neighboring terrace/tree before this target.
+	world.get_node("../CameraBase").set_view(tree.global_position + Vector3.UP * 1.7,
+		45.0, -85.0, 8.0, true)
+	world.get_node("../HUD").hide()
+	world.get_node("../MainHUD").hide()
 	var camera := root.get_camera_3d()
 	var screen: Vector2 = camera.unproject_position(tree.global_position + Vector3.UP * 1.7)
 	_check(world.pick_tree(screen) == tree, "real physics ray picks the tree scene instead of underlying soil")
 	var player: Node = world.get_node("../PlayerController")
 	var manager: Node = world.get_node("TaskManager")
 	world.enable_controls = true
-	player.set_mode(0)
+	player.set_mode(PlayerController.Mode.MINE)
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true

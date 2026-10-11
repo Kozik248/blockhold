@@ -173,6 +173,7 @@ func _test_animation() -> void:
 	worker.reset_to(Vector3i(8, 0, 5))
 	worker.autonomy_enabled = true
 	world.request_mine(Vector3i(9, 1, 5))
+	worker.command_assign_marker(world.get_task_markers()[0])
 	for _tick in range(10):
 		await _manual_worker_tick(worker, 0.1)
 		if worker.state == Worker.State.WORKING:

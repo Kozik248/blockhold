@@ -94,7 +94,7 @@ func _run() -> void:
 	_check(data[Integrity.index_of(right)] == Catalog.BlockType.AIR and supports == [right], "worker does not undo subsequent main-thread mutations")
 	# Opposite edges must not wrap across linear index strides.
 	data = _empty()
-	data[Integrity.index_of(Vector3i(63, 0, 0))] = Catalog.BlockType.STONE
+	data[Integrity.index_of(Vector3i(Integrity.SIZE_X - 1, 0, 0))] = Catalog.BlockType.STONE
 	data[Integrity.index_of(Vector3i(0, 1, 1))] = Catalog.BlockType.STONE
 	data[Integrity.index_of(Integrity.DIMENSIONS - Vector3i.ONE)] = Catalog.BlockType.STONE
 	_check_cells(Integrity.compute_detached(data, [], true),

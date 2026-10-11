@@ -84,6 +84,7 @@ func _test_mine_haul_loop() -> void:
 	var manager := world.get_node("TaskManager") as TaskManager
 	var marker := Fixture.marker(world, TARGET, Vector3i(2, 1, 1))
 	worker.autonomy_enabled = true
+	worker.command_assign_marker(marker)
 	var saw_mining := false
 	var saw_own_pickup := false
 	var started_second_before_deposit := false
@@ -124,6 +125,7 @@ func _test_threaded_mined_drop() -> void:
 	world.threaded_chunk_updates = true
 	var marker := Fixture.marker(world, TARGET, Vector3i.ONE)
 	worker.autonomy_enabled = true
+	worker.command_assign_marker(marker)
 	var waited_for_activation := false
 	var transported := false
 	for frame in range(1500):
@@ -154,6 +156,7 @@ func _test_move_interrupt() -> void:
 	var marker := Fixture.marker(world, TARGET, Vector3i.ONE)
 	worker.move_speed = 1.5
 	worker.autonomy_enabled = true
+	worker.command_assign_marker(marker)
 	if _check(await _until(func(): return (worker.state == WorkerAI.State.MOVING_TO_TASK
 		and not worker.current_task.is_empty()), "old quarry route begins"), "worker starts towards the original flag"):
 		var old_task_id: int = worker.current_task.id
@@ -173,7 +176,7 @@ func _test_move_interrupt() -> void:
 
 
 func _test_cargo_survives_edits() -> void:
-	for remove_slot: bool in [false, true]:
+	for remove_marker: bool in [false, true]:
 		var scene := _setup(true)
 		var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
 		var worker := world.get_node("WorkerAI") as WorkerAI
@@ -183,14 +186,15 @@ func _test_cargo_survives_edits() -> void:
 		Fixture.set_cell(world, new_target, C.BlockType.STONE)
 		Fixture.sync(world)
 		worker.autonomy_enabled = true
+		worker.command_assign_marker(marker)
 		if _check(await _until(func(): return (worker.state == WorkerAI.State.HAULING
 			and worker.carried_material == C.BlockType.STONE), "cargo leaves quarry"),
 			"a mined stone enters a real return trip before editing the flag"):
 			worker.move_speed = 1.5
-			if remove_slot:
-				marker.set_max_workers(0)
-				_check(worker.assigned_marker() == null and marker.assigned_workers.is_empty(),
-					"zero allocation releases its slot while the miner has cargo")
+			if remove_marker:
+				marker.remove_marker()
+				_check(worker.assigned_marker() == null and marker.is_queued_for_deletion(),
+					"deleting a flag releases allocation while the miner has cargo")
 			else:
 				marker.relocate(new_target)
 				_check(worker.assigned_marker() == marker, "relocation keeps the allocated miner's return trip")
@@ -200,12 +204,12 @@ func _test_cargo_survives_edits() -> void:
 				"edited cargo delivery", 1500), "the already carried stone reaches its canonical stockpile")
 			_check(world.get_voxel_material(TARGET + Vector3i.RIGHT) == C.BlockType.STONE,
 				"the worker never mines the next obsolete cell after an edit")
-			if not remove_slot:
+			if not remove_marker:
 				_check(await _until(func(): return (not worker.current_task.is_empty()
 					and worker.current_task.get("target_cell") == new_target), "new target after cargo", 1000),
 					"after delivery, the existing allocation resumes at the relocated flag")
 			else:
-				_check(manager.get_marker_task(worker).is_empty(), "zero slots cannot silently recreate mining ownership")
+				_check(manager.get_marker_task(worker).is_empty(), "deleted flags cannot silently recreate mining ownership")
 		scene.free()
 
 
@@ -224,8 +228,9 @@ func _test_no_warehouse_bootstrap() -> void:
 	_check(world.request_blueprint(project, C.BlockType.CHOPPING_BLOCK),
 		"bootstrap creates a stone-cost workstation blueprint before a warehouse exists")
 	_check(not world.get_warehouse().is_active(), "bootstrap begins without free inventory or a stockpile")
-	Fixture.marker(world, TARGET, Vector3i(2, 1, 1))
+	var marker := Fixture.marker(world, TARGET, Vector3i(2, 1, 1))
 	worker.autonomy_enabled = true
+	worker.command_assign_marker(marker)
 	if _check(await _until(func(): return world.get_voxel_material(TARGET) == C.BlockType.AIR,
 		"first bootstrap mining"), "the assigned miner supplies stone from actual terrain"):
 		var settled := await _until(func():
@@ -252,8 +257,9 @@ func _test_panic_and_death() -> void:
 	var marker := Fixture.marker(world, TARGET, Vector3i.ONE)
 	worker.move_speed = 1.5
 	worker.autonomy_enabled = true
+	worker.command_assign_marker(marker)
 	if _check(await _until(func(): return worker.assigned_marker() == marker, "quarry allocation"),
-		"a live civilian becomes assigned through its IDLE poll"):
+		"a live civilian accepts an explicit flag command"):
 		var enemy := load("res://scenes/enemy.tscn").instantiate() as EnemyAI
 		world.get_node("Enemies").add_child(enemy)
 		enemy.configure(world.get_node("VoxelPathfinder"), world, world.get_home_crystal(), Vector3i(5, 0, 8))
@@ -263,8 +269,9 @@ func _test_panic_and_death() -> void:
 			_check(worker.assigned_marker() == null and marker.assigned_workers.is_empty(),
 				"panic releases the flag slot and its mining claim")
 		enemy.free()
-		_check(await _until(func(): return worker.assigned_marker() == marker, "allocation after panic", 1500),
-			"civilian can rejoin the surviving flag after the threat disappears")
+		await _until(func(): return worker.state == WorkerAI.State.IDLE, "panic recovery", 1500)
+		_check(worker.command_assign_marker(marker) and worker.assigned_marker() == marker,
+			"civilian can be reassigned to the surviving flag after the threat disappears")
 		worker.take_damage(1000)
 		_check(not worker.is_alive() and worker.assigned_marker() == null and marker.assigned_workers.is_empty(),
 			"death releases marker ownership immediately for population recovery")
@@ -285,6 +292,7 @@ func _test_falling_release() -> void:
 	worker.reset_to(pillar)
 	worker.autonomy_enabled = true
 	var marker := Fixture.marker(world, high_target, Vector3i.ONE)
+	worker.command_assign_marker(marker)
 	if _check(await _until(func(): return worker.is_on_floor() and worker.assigned_marker() == marker,
 		"pillar allocation", 400), "a miner begins work beside its tall physical support"):
 		world.request_remove_voxel(pillar)

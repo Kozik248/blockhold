@@ -132,7 +132,13 @@ func _read_file(path: String) -> Dictionary:
 	var decoded: Variant = bytes_to_var(payload)
 	if not decoded is Dictionary or decoded.get("version", -1) != FORMAT_VERSION or not decoded.get("world") is Dictionary:
 		return {"error": ERR_FILE_CORRUPT, "data": {}}
-	var error: Error = Validator.validate(decoded.world)
+	# Dimension-aware migration also validates the former layout before reindexing.
+	# Reading never overwrites the player's old file; the next explicit save uses
+	# the new dimensions, with the original kept by the regular backup transaction.
+	var normalized := Validator.normalize_world(decoded.world)
+	var error: Error = normalized.error
+	if error == OK:
+		decoded.world = normalized.data
 	return {"error": error, "data": decoded if error == OK else {}}
 
 

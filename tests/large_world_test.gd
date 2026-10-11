@@ -87,8 +87,8 @@ func _test_chunk_geometry() -> void:
 
 func _run() -> void:
 	root.size = Vector2i(1600, 1000)
-	_check(Integrity.DIMENSIONS == Vector3i(64, 48, 64) and Integrity.VOLUME == 196608,
-		"world stores 64x48x64 cells (48 times the previous volume)")
+	_check(Integrity.DIMENSIONS == Vector3i(128, 64, 128) and Integrity.VOLUME == 1048576,
+		"world stores 128x64x128 cells (256 times the original 16cubed volume)")
 	var unique := PackedByteArray()
 	unique.resize(Integrity.VOLUME)
 	var bijective := true
@@ -101,7 +101,7 @@ func _run() -> void:
 				unique[id] = 1
 	_check(bijective and not unique.has(0), "every cell has a unique reversible ID including the noncubic Y boundary")
 	_test_chunk_geometry()
-	for cell in [Vector3i(64, 0, 0), Vector3i(0, 48, 0), Vector3i(0, 0, 64), Vector3i(-1, 0, 0)]:
+	for cell in [Vector3i(128, 0, 0), Vector3i(0, 64, 0), Vector3i(0, 0, 128), Vector3i(-1, 0, 0)]:
 		_check(not Integrity.contains(cell), "independent axis bounds reject %s" % cell)
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	var world: Node = scene.get_node("VoxelWorldManager")
@@ -109,6 +109,10 @@ func _run() -> void:
 	world.enable_controls = false
 	var start := Time.get_ticks_usec()
 	root.add_child(scene)
+	# A normal new game now amortizes its initial collider uploads. The test
+	# verifies the fully playable world, not the temporary loading shell.
+	while world.is_world_loading():
+		await process_frame
 	_metrics["scene_generation_ms"] = (Time.get_ticks_usec() - start) / 1000.0
 	world.set_physics_process(false)
 	for worker in world.get_workers():
@@ -125,7 +129,7 @@ func _run() -> void:
 	for id in range(Integrity.VOLUME):
 		var cell := Integrity.cell_of(id)
 		var material: Catalog.BlockType = world.voxels[id] as Catalog.BlockType
-		if cell.x in [0, 63] or cell.y in [0, 47] or cell.z in [0, 63]:
+		if cell.x in [0, Integrity.SIZE_X - 1] or cell.y in [0, Integrity.SIZE_Y - 1] or cell.z in [0, Integrity.SIZE_Z - 1]:
 			air_margins = air_margins and material == Catalog.BlockType.AIR
 		if material == Catalog.BlockType.AIR:
 			continue
@@ -138,19 +142,20 @@ func _run() -> void:
 	_metrics["trees"] = world.get_node("Environment").get_child_count()
 	_metrics["terrain_extent"] = str(high - low + Vector3i.ONE)
 	_check(air_margins, "six outside layers remain absolute air")
-	_check(solid > 10000 and high.x - low.x >= 40 and high.z - low.z >= 40 and high.y - low.y >= 24,
+	_check(solid > 40000 and high.x - low.x >= 90 and high.z - low.z >= 90 and high.y - low.y >= 32,
 		"noise creates a large three-dimensional island rather than stretching the old model")
-	_check(ore > 500 and _metrics.trees > 50, "veins and independent trees scale with rock volume and surface area")
+	_check(ore > 2000 and _metrics.trees > 200, "veins and independent trees scale with rock volume and surface area")
 	_check(world.get_node("StructuralIntegrityManager").find_detached(world.voxels).is_empty(),
 		"whole island remains face-connected to its explicit floating anchors")
 	var base: Vector3i = world.base_cell
-	_check(Vector2(base.x - 32, base.z - 32).length() < 12 and base.y > 24, "base is placed near the new center on its upper surface")
+	_check(Vector2(base.x - Integrity.SIZE_X / 2, base.z - Integrity.SIZE_Z / 2).length() < 16 and base.y > 32,
+		"base is placed near the monumental world's center on its upper surface")
 	var nav: Node = world.get_node("VoxelPathfinder")
 	var spawn: Vector3i = world.get_node("EnemySpawner").spawn_cell
 	_check(spawn.distance_to(base) > 18 and not nav.find_path(spawn, base).is_empty(),
 		"enemy spawn is far away and belongs to the reachable surface component")
 	_metrics["navigation_points"] = nav.astar.get_point_count()
-	_check(world._render_chunks.size() > 10 and world._render_chunks.size() <= 48
+	_check(world._render_chunks.size() > 48 and world._render_chunks.size() <= 256
 		and world.get_node("Chunk/MeshInstance3D").mesh == null, "island geometry uses bounded 16cubed meshes instead of a global rebuild")
 	_metrics["nonempty_render_chunks"] = world._render_chunks.size()
 	var camera: Node = scene.get_node("CameraBase")
@@ -168,7 +173,7 @@ func _run() -> void:
 	_check(sun.shadow_enabled and sun.shadow_blur > 1 and sun.light_angular_distance > 0,
 		"sun casts soft directional shadows")
 	_check(environment.volumetric_fog_enabled and is_zero_approx(environment.volumetric_fog_density)
-		and fog.visible and fog.size == Vector3(96, 48, 96), "fog occupies a local volume rather than hiding the upper island")
+		and fog.visible and fog.size == Vector3(192, 64, 192), "fog occupies a local volume rather than hiding the upper island")
 	_check(world.to_local(fog.global_position).y + fog.size.y * 0.5 == Integrity.SIZE_Y * 0.5,
 		"local fog ends halfway up the world")
 	scene.get_node("HUD").hide()
@@ -176,10 +181,21 @@ func _run() -> void:
 	await _save("overview")
 	camera.set_view(world.to_global(Vector3(base) + Vector3(0.5, 0.0, 0.5)), 40, -57.5, 22, true)
 	await _save("detail")
-	camera.set_view(world.to_global(Vector3(32, 14, 32)), 35, -12, 88, true)
+	camera.set_view(world.to_global(Vector3(Integrity.SIZE_X / 2, Integrity.SIZE_Y / 4, Integrity.SIZE_Z / 2)), 70, -12, 88, true)
 	await _save("underside")
 	# Real edit well beyond the old x/z16 boundary, measured before rebuilding.
-	var candidate := Vector3i(38, 22, 32)
+	# The new noise has intentionally different relief; select real unanchored
+	# core stone below the saved base instead of relying on the former seed's
+	# hardcoded (38,22,32) material. Keep the edit beyond the old 64-wide map.
+	var candidate := Vector3i(-1, -1, -1)
+	for dz in range(-8, 9):
+		for dx in range(-8, 9):
+			for depth in range(4, 16):
+				var cell := base + Vector3i(dx, -depth, dz)
+				if candidate.x < 0 and (cell.x >= 64 or cell.z >= 64) \
+						and world.get_voxel_material(cell) == Catalog.BlockType.STONE \
+						and not world.island_anchors.has(cell):
+					candidate = cell
 	_check(world.get_voxel_material(candidate) > Catalog.BlockType.AIR and not world.island_anchors.has(candidate), "interior mine fixture exists beyond the old bounds")
 	start = Time.get_ticks_usec()
 	world.request_remove_voxel(candidate)

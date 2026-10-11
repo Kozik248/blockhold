@@ -55,7 +55,7 @@ func _run() -> void:
 		for x in range(17, 32):
 			for y in range(11):
 				Fixture.set_cell(world, Vector3i(x, y, z), C.BlockType.DIRT if y == 10 else C.BlockType.STONE)
-	var marker := Fixture.marker(world, top, size, 2, true)
+	var marker := Fixture.marker(world, top, size, true)
 	marker.set_process(false)
 	var protected_count := 0
 	for depth in range(size.y):

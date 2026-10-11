@@ -85,14 +85,13 @@ var _restored_step_pending := false
 var _ai_poll_slot := PollingSchedule.claim_slot()
 var _selected_intercept_cell := Vector3i(-1, -1, -1)
 var _contact_initialized := false
-## Przydział do flagi jest oddzielny od pojedynczego MINE/HAUL. Nie zapisujemy
-## rezerwacji: po odczycie cywile ponownie obejmują wolne sloty znaczników.
+## Przydział do flagi jest oddzielny od pojedynczego MINE/HAUL i ręczny.
+## Nie zapisujemy rezerwacji: po odczycie ekipa czeka na nowy rozkaz PPM.
 var _assigned_marker: WeakRef
 var _marker_revision := -1
 var _marker_mine_task_id := -1
 var _marker_spawn_pending := false
 var _marker_retry_time := 0.0
-var _marker_allocation_retry := 0.0
 var _marker_excluded_cells: Array[Vector3i] = []
 ## Liczniki diagnostyczne; nie są częścią zapisu stanu gry.
 var polling_metrics := {"task_polls": 0, "threat_scans": 0, "knight_scans": 0,
@@ -295,13 +294,46 @@ func command_direct_move(target_cell: Vector3i) -> bool:
 	return true
 
 
+## PPM na flagę przełącza cywila z logistyki/ruchu do jej podzadań.
+## Walidacja PRZED abort_task chroni stary rozkaz przed kliknięciem martwej,
+## obcej lub usuwanej flagi. Rozpoczęty krok nadal kończy motor move_to.
+func command_assign_marker(marker: TaskMarker3D) -> bool:
+	if not is_inside_tree() or is_queued_for_deletion() or not is_alive() \
+			or role != Role.CIVILIAN or state == State.FALLING \
+			or not is_instance_valid(_world) or not is_instance_valid(_pathfinder) \
+			or not is_instance_valid(_tasks) or not is_instance_valid(marker) \
+			or not marker.is_inside_tree() or marker.is_queued_for_deletion() \
+			or marker._world != _world or marker._manager != _tasks \
+			or marker not in _tasks.get_markers():
+		return false
+	abort_task("Rozkaz flagi — przerywam pracę i odkładam ładunek.")
+	_panic_enemies.clear()
+	_threat_scan_time = 0.0
+	_flee_retry_time = 0.0
+	_intercept_time = 0.0
+	_selected_intercept_cell = Vector3i(-1, -1, -1)
+	_work_time = 0.0
+	_warehouse = Vector3i(-1, -1, -1)
+	_build_pickup = Vector3i(-1, -1, -1)
+	state = State.IDLE
+	_poll_time = 0.0
+	if not _tasks.assign_marker(self, marker):
+		return false
+	_attach_marker(marker)
+	# Ręczny rozkaz włącza pełny cykl MINE -> własny HAUL także dla jednostki,
+	# której autonomia była wyłączona przed zaznaczeniem przez gracza.
+	autonomy_enabled = true
+	_claim_marker_work()
+	return assigned_marker() == marker
+
+
 func _on_work_stroke() -> void:
 	if state != State.WORKING or is_moving or not is_alive() or current_task.is_empty() \
 			or not is_instance_valid(_world) or not _world.has_method("play_world_sound"):
 		return
 	var kind := ""
 	match current_task.get("type", -1):
-		TaskManager.TaskType.MINE: kind = SpatialAudio.MINE_STONE
+		TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT: kind = SpatialAudio.MINE_STONE
 		TaskManager.TaskType.CHOP_TREE: kind = SpatialAudio.CHOP_WOOD
 		_: return # Budowa brzmi dopiero po commit, nie przy samym planowaniu.
 	var target: Vector3i = current_task.get("target_cell", current_cell)
@@ -662,7 +694,6 @@ func clear_assignment() -> void:
 	if is_instance_valid(_tasks) and not current_task.is_empty():
 		_tasks.release_task(current_task.id, get_instance_id())
 	_release_marker_assignment()
-	_marker_allocation_retry = 0.0
 	current_task = {}
 	carried_material = Catalog.BlockType.AIR
 	_warehouse = Vector3i(-1, -1, -1)
@@ -730,9 +761,8 @@ func _tick_brain(delta: float) -> void:
 		return # W panice nie rezerwujemy kolejnych zadań ani materiałów.
 	_retry_round_time = maxf(0.0, _retry_round_time - delta)
 	_marker_retry_time = maxf(0.0, _marker_retry_time - delta)
-	_marker_allocation_retry = maxf(0.0, _marker_allocation_retry - delta)
-	# Usunięcie flagi albo zmniejszenie limitu nie może zostawić cywila
-	# przypisanego do nieistniejącego slotu. Ładunek nadal trafia do magazynu.
+	# Usunięcie flagi albo zwolnienie przydziału nie może zostawić cywila
+	# przypisanego do nieistniejącego zadania. Ładunek nadal trafia do magazynu.
 	var marker := assigned_marker()
 	if marker != null and not marker.is_assigned(self):
 		_on_marker_allocation_changed(marker)
@@ -763,7 +793,8 @@ func _tick_brain(delta: float) -> void:
 				return
 			if current_task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.BUILD,
 					TaskManager.TaskType.CHOP_TREE, TaskManager.TaskType.CRAFT_PLANKS,
-					TaskManager.TaskType.CRAFT_SWORD, TaskManager.TaskType.SUMMON_WORKER]:
+					TaskManager.TaskType.CRAFT_SWORD, TaskManager.TaskType.SUMMON_WORKER,
+					TaskManager.TaskType.DECONSTRUCT]:
 				if _has_multiple_inputs() and not _deliver_and_continue():
 					return
 				if not _can_work_here():
@@ -776,6 +807,8 @@ func _tick_brain(delta: float) -> void:
 					status_changed.emit("WORKING: %s (%.2f s)." % [BlockCatalog.craft_text(station_id), BlockCatalog.craft_seconds(station_id)])
 				elif current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 					status_changed.emit("WORKING: przekazuję energię rudy Kryształowi przez 3 sekundy.")
+				elif current_task.type == TaskManager.TaskType.DECONSTRUCT:
+					status_changed.emit("WORKING: rozbieram konstrukcję przez 2 sekundy.")
 				else:
 					var action := "buduję" if current_task.type == TaskManager.TaskType.BUILD \
 						else ("rąbię drzewo" if current_task.type == TaskManager.TaskType.CHOP_TREE else "kopię")
@@ -790,6 +823,8 @@ func _tick_brain(delta: float) -> void:
 			var duration := BlockCatalog.craft_seconds(int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType) if _is_craft_task() else 1.0
 			if current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 				duration = 3.0
+			elif current_task.type == TaskManager.TaskType.DECONSTRUCT:
+				duration = 2.0
 			if _work_time >= duration:
 				if current_task.type == TaskManager.TaskType.BUILD:
 					_commit_carried_block()
@@ -799,6 +834,8 @@ func _tick_brain(delta: float) -> void:
 					_finish_craft()
 				elif current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 					_finish_summon()
+				elif current_task.type == TaskManager.TaskType.DECONSTRUCT:
+					_finish_deconstruction()
 				else:
 					if _tasks.get_marker_for_task(current_task) != null:
 						_finish_marker_mine()
@@ -836,10 +873,8 @@ func _claim_task() -> void:
 	polling_metrics.task_polls += 1
 	# Flaga rezerwuje PRACOWNIKA, nie tylko pojedynczy klocek. Cywil z takim
 	# przydziałem wykonuje wyłącznie kolejne podzadania i własny transport.
-	if assigned_marker() == null and _marker_allocation_retry <= 0.0:
-		var marker := _tasks.claim_marker(self)
-		if marker != null:
-			_attach_marker(marker)
+	# Flaga jest przydzielana wyłącznie rozkazem gracza. Cywile bez przydziału
+	# nadal biorą HAUL/CRAFT/BUILD i pozostałe zlecenia globalnej kolejki.
 	if assigned_marker() != null:
 		_claim_marker_work()
 		return
@@ -900,7 +935,7 @@ func _attach_marker(marker: TaskMarker3D) -> void:
 
 func _release_marker_assignment() -> void:
 	var marker := assigned_marker()
-	_assigned_marker = null # Callback zwolnienia slotu nie może wejść ponownie.
+	_assigned_marker = null # Callback zwolnienia przydziału nie może wejść ponownie.
 	_marker_spawn_pending = false
 	_marker_mine_task_id = -1
 	_marker_revision = -1
@@ -960,8 +995,7 @@ func _on_marker_allocation_changed(marker: TaskMarker3D) -> void:
 		return
 	_cancel_marker_step()
 	_release_marker_assignment()
-	_marker_allocation_retry = 1.0
-	status_changed.emit("Zwolniono slot flagi. Wracam do ogólnej kolejki.")
+	status_changed.emit("Zwolniono przydział do flagi. Wracam do ogólnej kolejki.")
 
 
 func _on_marker_removed(marker: TaskMarker3D) -> void:
@@ -1004,7 +1038,6 @@ func _claim_marker_work() -> void:
 				status_changed.emit("Flaga: zbieram własny urobek i odnoszę do magazynu.")
 				return
 		abort_task("Urobek flagi lub magazyn jest nieosiągalny — zwalniam przydział.")
-		_marker_allocation_retry = 2.0
 		return
 	if _tasks.has_marker_resources(self):
 		state = State.MARKER_WAITING
@@ -1046,8 +1079,7 @@ func _claim_marker_work() -> void:
 func _release_unreachable_marker() -> void:
 	_cancel_marker_step()
 	_release_marker_assignment()
-	_marker_allocation_retry = 2.0
-	_return_idle("Najwyższa warstwa kopalni jest niedostępna. Zwalniam slot flagi.")
+	_return_idle("Najwyższa warstwa kopalni jest niedostępna. Zwalniam przydział do flagi.")
 
 
 func _finish_marker_mine() -> void:
@@ -1158,6 +1190,8 @@ func _planning_start() -> Vector3i:
 
 func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vector3i:
 	var candidates: Array[Vector3i] = []
+	if task.type == TaskManager.TaskType.DECONSTRUCT and not _tasks.deconstruction_target_matches(task):
+		return Vector3i(-1, -1, -1)
 	if task.type == TaskManager.TaskType.SUMMON_WORKER:
 		var crystal := _tasks.get_summon_crystal(task)
 		return crystal.get_access_cell(from_cell if from_cell.x >= 0 else _planning_start()) \
@@ -1185,14 +1219,14 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 					if not seen.has(candidate):
 						seen[candidate] = true
 						candidates.append(candidate)
-	elif task.type in [TaskManager.TaskType.MINE,
+	elif task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT,
 		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
 		# Większą stację lub cegłę obsługujemy z całego obwodu obrysu.
 		# Kotwica identyfikuje zadanie, lecz nie jest jedynym miejscem pracy.
 		var seen: Dictionary = {}
 		for occupied: Vector3i in _work_target_cells(task):
 			for direction: Vector3i in VoxelPathfinder.CARDINAL:
-				var min_y := -2 if task.type == TaskManager.TaskType.MINE else -1
+				var min_y := -2 if task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT] else -1
 				for offset_y in range(min_y, 1):
 					var candidate := occupied + direction + Vector3i.UP * offset_y
 					if not seen.has(candidate):
@@ -1247,7 +1281,7 @@ func _in_reach(task: Dictionary, stand: Vector3i) -> bool:
 		return rack != null and rack.can_access_from(stand)
 	if task.type == TaskManager.TaskType.BUILD:
 		return _build_work_cell(task, stand).x >= 0
-	if task.type in [TaskManager.TaskType.MINE,
+	if task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT,
 		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
 		return _block_work_cell(task, stand).x >= 0
 	var target: Vector3
@@ -1270,8 +1304,21 @@ func _work_target_cells(task: Dictionary) -> Array[Vector3i]:
 
 
 func _block_work_cell(task: Dictionary, stand: Vector3i) -> Vector3i:
-	var min_y := -2 if task.type == TaskManager.TaskType.MINE else -1
-	for occupied: Vector3i in _work_target_cells(task):
+	var min_y := -2 if task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT] else -1
+	var occupied_cells := _work_target_cells(task)
+	if task.type == TaskManager.TaskType.DECONSTRUCT:
+		if not _tasks.deconstruction_target_matches(task):
+			return Vector3i(-1, -1, -1)
+		# A stair or stockpile may itself be walkable. Work from outside its
+		# complete footprint so removing it does not deliberately drop us.
+		if stand in occupied_cells:
+			return Vector3i(-1, -1, -1)
+		var feet := _pathfinder.surface_position(stand)
+		var body := AABB(feet + Vector3(-0.28, 0.001, -0.28), Vector3(0.56, 1.698, 0.56))
+		for occupied: Vector3i in occupied_cells:
+			if body.intersects(AABB(Vector3(occupied), Vector3.ONE)):
+				return Vector3i(-1, -1, -1)
+	for occupied: Vector3i in occupied_cells:
 		var offset := stand - occupied
 		if absi(offset.x) + absi(offset.z) != 1 or offset.y < min_y or offset.y > 0:
 			continue
@@ -1339,6 +1386,9 @@ func _at_task_site() -> bool:
 	if current_task.type == TaskManager.TaskType.BUILD:
 		return _world.is_build_ready(current_task.target_cell) \
 			and _build_work_cell(current_task, current_cell).x >= 0
+	if current_task.type == TaskManager.TaskType.DECONSTRUCT:
+		return _tasks.deconstruction_target_matches(current_task) \
+			and _block_work_cell(current_task, current_cell).x >= 0
 	if _is_craft_task():
 		return _world.is_crafting_station(current_task.target_cell) \
 			and _block_work_cell(current_task, current_cell).x >= 0
@@ -1446,6 +1496,25 @@ func _fetch_build_resource() -> void:
 				status_changed.emit("SUMMON_WORKER: niosę rudę do Kryształu.")
 			_:
 				status_changed.emit("BUILD: niosę materiał do projektu.")
+
+
+func _finish_deconstruction() -> void:
+	# The world owns removal, the material refund and the shared BFS trigger.
+	# Keeping the refund there also makes a queued, stale or duplicate order
+	# incapable of producing resources twice.
+	if not _can_work_here() or not _tasks.owns_task(current_task.id, get_instance_id()):
+		abort_task("Rozbiórka przerwana: konstrukcja lub dostęp już nie istnieje.")
+		return
+	var task_id: int = current_task.id
+	var target: Vector3i = current_task.target_cell
+	var expected_token: int = current_task.deconstruction_token
+	var accepted: bool = _world.request_deconstruct_voxel(target, expected_token)
+	if not accepted:
+		abort_task("Rozbiórka anulowana: zaznaczony blok został już usunięty lub zastąpiony.")
+		return
+	# Removal can synchronously invalidate this task through tasks_changed.
+	_tasks.complete_task(task_id, get_instance_id())
+	_return_idle("Rozbiórka zlecona. Odzyskane materiały czekają na transport.")
 
 
 func _finish_summon() -> void:

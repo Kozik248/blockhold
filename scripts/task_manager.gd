@@ -4,8 +4,12 @@ extends Node
 ## Rezerwacja nie zawiera await: drugi pracownik nie pobierze tego samego zadania.
 
 signal tasks_changed
+## Lifecycle events let the HUD keep one card per registered marker.
+signal marker_created(marker: TaskMarker3D)
+signal marker_destroyed(marker: TaskMarker3D)
+signal workers_assigned_changed(marker_id: int, count: int)
 
-enum TaskType { MINE, HAUL, BUILD, CHOP_TREE, CRAFT_PLANKS, CRAFT_SWORD, SUPPLY_RACK, SUMMON_WORKER }
+enum TaskType { MINE, HAUL, BUILD, CHOP_TREE, CRAFT_PLANKS, CRAFT_SWORD, SUPPLY_RACK, SUMMON_WORKER, DECONSTRUCT }
 enum TaskState { PENDING, RESERVED }
 
 const Catalog = preload("res://scripts/block_catalog.gd")
@@ -17,6 +21,7 @@ var _loose_build_reservations: Dictionary = {} # Resource instance ID -> BUILD/C
 var _pruning := false
 var _claiming := false # Sygnały magazynu są synchroniczne, także bez await.
 var _markers: Array[TaskMarker3D] = []
+var _marker_worker_counts: Dictionary[int, int] = {} # Last emitted allocation, not a second worker registry.
 var _marker_drops: Dictionary = {} # Worker ID -> weak resources with pooled-generation receipts.
 var _marker_resource_owners: Dictionary = {} # Resource ID -> {worker_id,generation}.
 var active_workstations: Dictionary[Vector3i, Catalog.BlockType] = {} # Ukończone stacje, nigdy blueprinty.
@@ -33,22 +38,53 @@ func register_marker(marker: TaskMarker3D) -> void:
 		return
 	_markers.append(marker)
 	marker.zone_changed.connect(_on_marker_zone_changed)
+	marker.allocation_changed.connect(_on_marker_allocation_changed)
+	_marker_worker_counts[marker.get_instance_id()] = -1
 	_prune_stale_tasks()
+	# A listener can remove the marker synchronously. Never publish its count
+	# after that removal, and never emit another created event for a duplicate.
+	marker_created.emit(marker)
+	if is_instance_valid(marker) and marker in _markers:
+		_on_marker_allocation_changed(marker)
 	tasks_changed.emit()
 
 
 func unregister_marker(marker: TaskMarker3D) -> void:
+	if not is_instance_valid(marker) or marker not in _markers:
+		return
+	var workers := marker.assigned_workers.duplicate()
 	_markers.erase(marker)
+	_marker_worker_counts.erase(marker.get_instance_id())
 	if marker.zone_changed.is_connected(_on_marker_zone_changed):
 		marker.zone_changed.disconnect(_on_marker_zone_changed)
+	if marker.allocation_changed.is_connected(_on_marker_allocation_changed):
+		marker.allocation_changed.disconnect(_on_marker_allocation_changed)
 	_cancel_marker_mines(marker)
 	for i in range(tasks.size() - 1, -1, -1):
 		var reference := tasks[i].get("marker") as WeakRef
 		if reference != null and reference.get_ref() == marker:
 			tasks.remove_at(i)
-	for worker: Node3D in marker.assigned_workers.duplicate():
-		release_marker_wait(worker)
+	# Emit while the departing node is still valid, after removing it from
+	# get_markers(). Callbacks and an external free can re-enter unregister.
+	marker_destroyed.emit(marker)
+	for worker in workers:
+		if is_instance_valid(worker):
+			release_marker_wait(worker as Node3D)
 	tasks_changed.emit()
+
+
+func _on_marker_allocation_changed(marker: TaskMarker3D) -> void:
+	if not is_instance_valid(marker) or marker not in _markers:
+		return
+	var marker_id := marker.get_instance_id()
+	var count := marker.get_assigned_worker_count()
+	# Pruning can itself emit allocation_changed. The cache suppresses the
+	# outer duplicate and release_worker calls which did not change a count.
+	if not is_instance_valid(marker) or marker not in _markers \
+			or _marker_worker_counts.get(marker_id, -1) == count:
+		return
+	_marker_worker_counts[marker_id] = count
+	workers_assigned_changed.emit(marker_id, count)
 
 
 func get_markers() -> Array[TaskMarker3D]:
@@ -67,19 +103,24 @@ func get_marker_for_worker(worker: Node3D) -> TaskMarker3D:
 
 
 func claim_marker(worker: Node3D) -> TaskMarker3D:
-	var existing := get_marker_for_worker(worker)
-	if existing != null:
-		return existing
-	if not is_instance_valid(worker) or not worker.is_alive() or int(worker.role) != 0 \
+	# Wyłącznie odczyt ręcznego przydziału. IDLE nie zabiera teraz wszystkich
+	# cywilów do kopalni o nieograniczonej pojemności: zostają przy HAUL/CRAFT.
+	return get_marker_for_worker(worker) if is_instance_valid(worker) else null
+
+
+func assign_marker(worker: Node3D, marker: TaskMarker3D) -> bool:
+	if not is_instance_valid(worker) or not is_instance_valid(marker) \
+			or marker not in get_markers() or marker.get("_world") != _world \
+			or worker.get("_world") != _world or not worker.is_inside_tree() \
+			or worker.is_queued_for_deletion() or not worker.is_alive() or int(worker.role) != 0 \
 			or (worker is WorkerAI and worker.state == WorkerAI.State.FALLING):
-		return null
-	var candidates := get_markers()
-	candidates.sort_custom(func(a: TaskMarker3D, b: TaskMarker3D) -> bool:
-		return a.global_position.distance_squared_to(worker.global_position) < b.global_position.distance_squared_to(worker.global_position))
-	for marker in candidates:
-		if marker.has_open_slot() and marker.has_remaining_blocks() and marker.assign_worker(worker):
-			return marker
-	return null
+		return false
+	if get_marker_for_worker(worker) == marker:
+		return true
+	# Jeden cywil należy do jednej flagi. WorkerAI przed tym wywołaniem
+	# przerywa własną pracę i bezpiecznie upuszcza fizyczny ładunek.
+	release_marker(worker)
+	return marker.assign_worker(worker)
 
 
 func release_marker(worker: Node3D) -> void:
@@ -345,6 +386,43 @@ func add_mine_tasks(cells: Array[Vector3i]) -> int:
 	if count > 0:
 		tasks_changed.emit()
 	return count
+
+
+func add_deconstruct_task(cell: Vector3i) -> int:
+	# A footprint cell identifies the whole authored block, not a piece of it.
+	# Natural terrain and pending blueprints never become demolition jobs.
+	if not is_instance_valid(_world) or not _world.has_method("get_deconstruction_state"):
+		return -1
+	if _prune_stale_tasks():
+		tasks_changed.emit()
+	var structure: Dictionary = _world.get_deconstruction_state(cell)
+	if structure.is_empty():
+		return -1
+	var anchor: Vector3i = structure.anchor
+	for task in tasks:
+		if task.type == TaskType.DECONSTRUCT and task.target_cell == anchor:
+			return task.id
+	var task := _make_task(TaskType.DECONSTRUCT, anchor)
+	# The generation distinguishes a replacement at the same anchor, even
+	# when its material and rotation match the old structure exactly.
+	task.deconstruction_token = int(structure.token)
+	task.block_id = int(structure.id)
+	task.rotation = int(structure.rotation)
+	task.refund_materials = structure.get("materials", []).duplicate()
+	tasks.append(task)
+	tasks_changed.emit()
+	return task.id
+
+
+func deconstruction_target_matches(task: Dictionary) -> bool:
+	if task.get("type", -1) != TaskType.DECONSTRUCT or not is_instance_valid(_world) \
+			or not _world.has_method("get_deconstruction_state"):
+		return false
+	var structure: Dictionary = _world.get_deconstruction_state(task.target_cell)
+	return not structure.is_empty() \
+		and int(structure.token) == int(task.get("deconstruction_token", -1)) \
+		and int(structure.id) == int(task.get("block_id", Catalog.BlockType.AIR)) \
+		and int(structure.rotation) == int(task.get("rotation", -1))
 
 
 func add_build_task(cell: Vector3i) -> int:
@@ -906,6 +984,23 @@ func invalidate_mine_cells(changed_cells: Array[Vector3i]) -> void:
 		tasks_changed.emit()
 
 
+func invalidate_deconstruct_cells(changed_cells: Array[Vector3i]) -> void:
+	# Invoked after removal/BFS has committed its data. By then a replacement
+	# at this anchor may exist: retain only jobs with a matching generation.
+	var changed: Dictionary = {}
+	for cell in changed_cells:
+		changed[cell] = true
+	var removed := false
+	for i in range(tasks.size() - 1, -1, -1):
+		var task := tasks[i]
+		if task.type == TaskType.DECONSTRUCT and changed.has(task.target_cell) \
+				and not deconstruction_target_matches(task):
+			tasks.remove_at(i)
+			removed = true
+	if removed:
+		tasks_changed.emit()
+
+
 func cancel_resource(resource_id: int) -> void:
 	# InstanceID ciała jest stałe w puli. Rezerwacja dawnego użycia nie może
 	# blokować surowca, który za chwilę zajmie tę samą instancję.
@@ -926,9 +1021,17 @@ func clear_tasks() -> void:
 	tasks.clear()
 	_marker_drops.clear()
 	_marker_resource_owners.clear()
-	for marker in get_markers():
+	# get_markers() deliberately omits nodes queued for deletion. Reset must
+	# still unregister those nodes before _markers is cleared, so their later
+	# _exit_tree cannot leave a stale HUD card or allocation-cache entry.
+	for marker in _markers.duplicate():
+		if not is_instance_valid(marker):
+			continue
 		marker.remove_marker()
+		if is_instance_valid(marker) and marker in _markers:
+			unregister_marker(marker)
 	_markers.clear()
+	_marker_worker_counts.clear()
 	active_workstations.clear()
 	_loose_build_reservations.clear()
 	var warehouse := _warehouse()
@@ -1021,6 +1124,8 @@ func _prune_stale_tasks() -> bool:
 					changed = true
 		elif task.type == TaskType.CHOP_TREE:
 			valid = valid and get_tree_target(task) != null
+		elif task.type == TaskType.DECONSTRUCT:
+			valid = valid and deconstruction_target_matches(task)
 		if not valid:
 			tasks.remove_at(i)
 			_release_marker_task_claim(task)
