@@ -1,0 +1,1053 @@
+{
+  "date": "2026-10-11",
+  "source_commit": "412e63f",
+  "engine_version": "4.7.2.stable.steam.ed1daf0bf",
+  "physics": "Jolt Physics",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "renderer": "Forward+ / D3D12",
+  "gameplay_sources_modified": false,
+  "user_data_isolation": "APPDATA and LOCALAPPDATA redirected into the temporary audit directory",
+  "summary": {
+    "headless_suites": 62,
+    "headless_passed": 58,
+    "headless_failed": 4,
+    "headless_assertions": 6821,
+    "headless_failed_assertions": 4,
+    "additional_gpu_suites": 6,
+    "additional_gpu_passed": 6,
+    "additional_gpu_assertions": 348,
+    "summon_ui_gpu_repeat_passed": false,
+    "unique_original_suites_exercised": 68,
+    "unique_original_suites_passed": 64,
+    "repository_suites": 70,
+    "omitted_suites": [
+      "large_world_test.gd",
+      "extreme_performance_test.gd"
+    ]
+  },
+  "limits": [
+    "No manual full-session playtest.",
+    "No long-running performance or network tests.",
+    "GPU render and input coverage uses automated scenes and simulated viewport input.",
+    "Diagnostic variants are separate probes, not fixes to the original tests.",
+    "Capture paths alone were redirected for two GPU tests to preserve historical screenshots."
+  ],
+  "known_engine_messages": {
+    "environment": "ERROR: Failed to read the root certificate store.",
+    "expected_negative_tests": [
+      "BlockCatalog rejects duplicate block ID 42.",
+      "ConfigFile rejects intentionally malformed settings."
+    ]
+  },
+  "headless_results": [
+    {
+      "test": "game_flow_test.gd",
+      "exit_code": 0,
+      "seconds": 19.2,
+      "summary": [
+        "PASS: game flow (42 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 42,
+      "script_errors": []
+    },
+    {
+      "test": "start_balance_test.gd",
+      "exit_code": 0,
+      "seconds": 24.05,
+      "summary": [
+        "PASS: start balance (104 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 104,
+      "script_errors": []
+    },
+    {
+      "test": "auto_crafting_test.gd",
+      "exit_code": 0,
+      "seconds": 7.26,
+      "summary": [
+        "PASS: auto crafting (89 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 89,
+      "script_errors": []
+    },
+    {
+      "test": "forge_physics_test.gd",
+      "exit_code": 0,
+      "seconds": 12.84,
+      "summary": [
+        "PASS: forge physical economy suite (40 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 40,
+      "script_errors": []
+    },
+    {
+      "test": "population_physics_test.gd",
+      "exit_code": 0,
+      "seconds": 14.97,
+      "summary": [
+        "PASS: population physics (27 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 27,
+      "script_errors": []
+    },
+    {
+      "test": "task_marker_worker_test.gd",
+      "exit_code": 0,
+      "seconds": 13.03,
+      "summary": [
+        "PASS: marker worker Jolt (45 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 45,
+      "script_errors": []
+    },
+    {
+      "test": "quarry_spiral_test.gd",
+      "exit_code": 0,
+      "seconds": 17.66,
+      "summary": [
+        "PASS: quarry spiral (94 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 94,
+      "script_errors": []
+    },
+    {
+      "test": "line_building_test.gd",
+      "exit_code": 0,
+      "seconds": 12.55,
+      "summary": [
+        "PASS: line building (801 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 801,
+      "script_errors": []
+    },
+    {
+      "test": "combat_poc_test.gd",
+      "exit_code": 0,
+      "seconds": 5.64,
+      "summary": [
+        "PASS: combat PoC regression suite (132 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 132,
+      "script_errors": []
+    },
+    {
+      "test": "save_load_test.gd",
+      "exit_code": 0,
+      "seconds": 16.28,
+      "summary": [
+        "PASS: save/load persistence (108 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 108,
+      "script_errors": []
+    },
+    {
+      "test": "save_recovery_test.gd",
+      "exit_code": 0,
+      "seconds": 8.45,
+      "summary": [
+        "PASS: save recovery (29 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 29,
+      "script_errors": []
+    },
+    {
+      "test": "agent_gravity_test.gd",
+      "exit_code": 0,
+      "seconds": 15.61,
+      "summary": [
+        "PASS: agent gravity Jolt suite (213 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 213,
+      "script_errors": []
+    },
+    {
+      "test": "ai_polling_test.gd",
+      "exit_code": 0,
+      "seconds": 4.03,
+      "summary": [
+        "PASS: AI staggered polling (77 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 77,
+      "script_errors": []
+    },
+    {
+      "test": "async_chunks_test.gd",
+      "exit_code": 0,
+      "seconds": 58.08,
+      "summary": [
+        "PASS: async chunks (101 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 101,
+      "script_errors": []
+    },
+    {
+      "test": "block_catalog_test.gd",
+      "exit_code": 0,
+      "seconds": 0.78,
+      "summary": [
+        "PASS: block catalog (698 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 698,
+      "script_errors": []
+    },
+    {
+      "test": "block_type_enum_test.gd",
+      "exit_code": 0,
+      "seconds": 0.78,
+      "summary": [
+        "PASS: block type enum persistence (36 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 36,
+      "script_errors": []
+    },
+    {
+      "test": "building_poc_test.gd",
+      "exit_code": 0,
+      "seconds": 9.34,
+      "summary": [
+        "PASS: building PoC regression suite (102 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 102,
+      "script_errors": []
+    },
+    {
+      "test": "building_tools_test.gd",
+      "exit_code": 0,
+      "seconds": 6.42,
+      "summary": [
+        "PASS: building tools (233 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 233,
+      "script_errors": []
+    },
+    {
+      "test": "chunk_performance_test.gd",
+      "exit_code": 0,
+      "seconds": 6.99,
+      "summary": [
+        "PASS: chunk performance benchmark (8 equivalent oriented collision coverage checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 8,
+      "script_errors": []
+    },
+    {
+      "test": "craft_inventory_test.gd",
+      "exit_code": 0,
+      "seconds": 2.53,
+      "summary": [
+        "PASS: crafting inventory (77 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 77,
+      "script_errors": []
+    },
+    {
+      "test": "crafting_poc_test.gd",
+      "exit_code": 0,
+      "seconds": 9.23,
+      "summary": [
+        "PASS: crafting PoC regression suite (142 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 142,
+      "script_errors": []
+    },
+    {
+      "test": "debris_pool_test.gd",
+      "exit_code": 0,
+      "seconds": 2.06,
+      "summary": [
+        "PASS: debris pooling (30 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 30,
+      "script_errors": []
+    },
+    {
+      "test": "floating_island_test.gd",
+      "exit_code": 0,
+      "seconds": 60.97,
+      "summary": [
+        "PASS: floating island regression suite (278 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 278,
+      "script_errors": []
+    },
+    {
+      "test": "forge_inventory_test.gd",
+      "exit_code": 0,
+      "seconds": 3.09,
+      "summary": [
+        "PASS: forge inventory (88 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 88,
+      "script_errors": []
+    },
+    {
+      "test": "forge_worker_test.gd",
+      "exit_code": 1,
+      "seconds": 3.27,
+      "summary": [
+        "FAIL: replacement civilian reaches the rack and consumes the retained charge exactly once",
+        "FAIL: forge worker integration suite: 1 failed / 75 checks."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 75,
+      "script_errors": []
+    },
+    {
+      "test": "forge_world_test.gd",
+      "exit_code": 0,
+      "seconds": 2.17,
+      "summary": [
+        "PASS: forge world (31 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 31,
+      "script_errors": []
+    },
+    {
+      "test": "functional_logistics_test.gd",
+      "exit_code": 0,
+      "seconds": 2.66,
+      "summary": [
+        "PASS: functional logistics (41 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 41,
+      "script_errors": []
+    },
+    {
+      "test": "large_navigation_test.gd",
+      "exit_code": 0,
+      "seconds": 3.11,
+      "summary": [
+        "PASS: large navigation (138 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 138,
+      "script_errors": []
+    },
+    {
+      "test": "logistics_poc_test.gd",
+      "exit_code": 0,
+      "seconds": 6.7,
+      "summary": [
+        "PASS: logistics PoC regression suite (70 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 70,
+      "script_errors": []
+    },
+    {
+      "test": "navigation_poc_test.gd",
+      "exit_code": 0,
+      "seconds": 5.78,
+      "summary": [
+        "PASS: navigation PoC regression suite (253 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 253,
+      "script_errors": []
+    },
+    {
+      "test": "navigation_slicing_test.gd",
+      "exit_code": 0,
+      "seconds": 1.97,
+      "summary": [
+        "PASS: navigation time slicing (51 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 51,
+      "script_errors": []
+    },
+    {
+      "test": "new_ui_test.gd",
+      "exit_code": 0,
+      "seconds": 1.74,
+      "summary": [
+        "PASS: tool UI (71 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 71,
+      "script_errors": []
+    },
+    {
+      "test": "overhang_building_test.gd",
+      "exit_code": 0,
+      "seconds": 4.42,
+      "summary": [
+        "PASS: overhang building (206 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 206,
+      "script_errors": []
+    },
+    {
+      "test": "prefab_catalog_test.gd",
+      "exit_code": 0,
+      "seconds": 0.78,
+      "summary": [
+        "PASS: prefab catalogue (110 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store.",
+        "ERROR: BlockCatalog: Duplicate block ID 42: "
+      ],
+      "assertions": 110,
+      "script_errors": []
+    },
+    {
+      "test": "prefab_preview_test.gd",
+      "exit_code": 0,
+      "seconds": 1.89,
+      "summary": [
+        "PASS: prefab preview (266 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 266,
+      "script_errors": []
+    },
+    {
+      "test": "prefab_world_test.gd",
+      "exit_code": 0,
+      "seconds": 3.86,
+      "summary": [
+        "PASS: prefab world (93 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 93,
+      "script_errors": []
+    },
+    {
+      "test": "resource_types_test.gd",
+      "exit_code": 0,
+      "seconds": 4.67,
+      "summary": [
+        "PASS: resource types (38 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 38,
+      "script_errors": []
+    },
+    {
+      "test": "rts_camera_test.gd",
+      "exit_code": 0,
+      "seconds": 7.08,
+      "summary": [
+        "PASS: RTS camera (73 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 73,
+      "script_errors": []
+    },
+    {
+      "test": "save_entities_test.gd",
+      "exit_code": 0,
+      "seconds": 2.19,
+      "summary": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 34,
+      "script_errors": []
+    },
+    {
+      "test": "save_load_ui_test.gd",
+      "exit_code": 0,
+      "seconds": 22.64,
+      "summary": [
+        "PASS: save/load UI (30 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 30,
+      "script_errors": []
+    },
+    {
+      "test": "server_chunk_test.gd",
+      "exit_code": 0,
+      "seconds": 11.25,
+      "summary": [
+        "PASS: server chunks (32 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 32,
+      "script_errors": []
+    },
+    {
+      "test": "settings_manager_test.gd",
+      "exit_code": 0,
+      "seconds": 12.17,
+      "summary": [
+        "PASS: settings manager (63 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store.",
+        "ERROR: ConfigFile parse error at res://.godot/settings-manager-test.cfg:0: Unexpected EOF while parsing simple tag."
+      ],
+      "assertions": 63,
+      "script_errors": []
+    },
+    {
+      "test": "settings_ui_test.gd",
+      "exit_code": 0,
+      "seconds": 12.72,
+      "summary": [
+        "PASS: settings UI (54 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 54,
+      "script_errors": []
+    },
+    {
+      "test": "side_build_menu_test.gd",
+      "exit_code": 0,
+      "seconds": 2.5,
+      "summary": [
+        "PASS: side build menu (203 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 203,
+      "script_errors": []
+    },
+    {
+      "test": "siege_pathfinder_test.gd",
+      "exit_code": 0,
+      "seconds": 0.94,
+      "summary": [
+        "PASS: siege pathfinder regression suite (64 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 64,
+      "script_errors": []
+    },
+    {
+      "test": "spatial_audio_mix_test.gd",
+      "exit_code": 0,
+      "seconds": 3.88,
+      "summary": [
+        "PASS: spatial audio DSP (7 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 7,
+      "script_errors": []
+    },
+    {
+      "test": "spatial_audio_test.gd",
+      "exit_code": 0,
+      "seconds": 4.5,
+      "summary": [
+        "PASS: spatial audio (54 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 54,
+      "script_errors": []
+    },
+    {
+      "test": "stair_navigation_test.gd",
+      "exit_code": 0,
+      "seconds": 2.0,
+      "summary": [
+        "PASS: stair navigation (145 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 145,
+      "script_errors": []
+    },
+    {
+      "test": "stockpile_integration_test.gd",
+      "exit_code": 0,
+      "seconds": 8.39,
+      "summary": [
+        "PASS: stockpile integration (55 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 55,
+      "script_errors": []
+    },
+    {
+      "test": "stockpile_navigation_test.gd",
+      "exit_code": 0,
+      "seconds": 0.95,
+      "summary": [
+        "PASS: stockpile navigation (43 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 43,
+      "script_errors": []
+    },
+    {
+      "test": "stockpile_reroute_test.gd",
+      "exit_code": 0,
+      "seconds": 5.05,
+      "summary": [
+        "PASS: stockpile reroute (39 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 39,
+      "script_errors": []
+    },
+    {
+      "test": "summon_crystal_test.gd",
+      "exit_code": 1,
+      "seconds": 2.72,
+      "summary": [
+        "FAIL: summoning crystal (74 checks, 1 failures).",
+        "FAIL: new civilians participate in distinct assignments before defeat"
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 74,
+      "script_errors": []
+    },
+    {
+      "test": "summon_jobs_test.gd",
+      "exit_code": 0,
+      "seconds": 2.38,
+      "summary": [
+        "PASS: summoning jobs (49 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 49,
+      "script_errors": []
+    },
+    {
+      "test": "summon_ui_test.gd",
+      "exit_code": 1,
+      "seconds": 2.28,
+      "summary": [
+        "FAIL: summon UI (12 checks, 1 failures).",
+        "FAIL: click on visible crystal does not create work outside the physics tick"
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 12,
+      "script_errors": []
+    },
+    {
+      "test": "task_marker_test.gd",
+      "exit_code": 0,
+      "seconds": 3.2,
+      "summary": [
+        "PASS: task markers (62 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 62,
+      "script_errors": []
+    },
+    {
+      "test": "threat_poc_test.gd",
+      "exit_code": 1,
+      "seconds": 2.94,
+      "summary": [
+        "FAIL: worker reaches refuge and remains in panic even after moving away from the seen enemy",
+        "FAIL: threat PoC: 1/48 checks failed."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 48,
+      "script_errors": []
+    },
+    {
+      "test": "tree_logistics_test.gd",
+      "exit_code": 0,
+      "seconds": 2.45,
+      "summary": [
+        "PASS: tree logistics (48 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 48,
+      "script_errors": []
+    },
+    {
+      "test": "visual_feedback_test.gd",
+      "exit_code": 0,
+      "seconds": 4.52,
+      "summary": [
+        "PASS: visual feedback (45 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 45,
+      "script_errors": []
+    },
+    {
+      "test": "voxel_chunk_mesher_test.gd",
+      "exit_code": 0,
+      "seconds": 1.83,
+      "summary": [
+        "PASS: pure voxel chunk mesher (89 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 89,
+      "script_errors": []
+    },
+    {
+      "test": "voxel_integrity_job_test.gd",
+      "exit_code": 0,
+      "seconds": 0.88,
+      "summary": [
+        "PASS: structural integrity background job (19 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 19,
+      "script_errors": []
+    },
+    {
+      "test": "voxel_poc_test.gd",
+      "exit_code": 0,
+      "seconds": 14.53,
+      "summary": [
+        "PASS: voxel PoC regression suite (177 checks)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 177,
+      "script_errors": []
+    },
+    {
+      "test": "warehouse_stack_test.gd",
+      "exit_code": 0,
+      "seconds": 4.49,
+      "summary": [
+        "PASS: warehouse stacks (265 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 265,
+      "script_errors": []
+    }
+  ],
+  "gpu_results": [
+    {
+      "test": "block_icon_render_test.gd",
+      "exit_code": 0,
+      "seconds": 7.12,
+      "only_capture_path_redirected": false,
+      "summary": [
+        "GPU silhouettes: cube=(186, 214) brick=(214, 206) stockpile=(214, 142)",
+        "PASS: GPU block icons (189 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 189,
+      "script_errors": []
+    },
+    {
+      "test": "line_build_input_test.gd",
+      "exit_code": 0,
+      "seconds": 7.77,
+      "only_capture_path_redirected": false,
+      "summary": [
+        "PASS: GPU line input (81 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 81,
+      "script_errors": []
+    },
+    {
+      "test": "quarry_spiral_render_test.gd",
+      "exit_code": 0,
+      "seconds": 7.67,
+      "only_capture_path_redirected": false,
+      "summary": [
+        "PASS: quarry spiral GPU (5 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 5,
+      "script_errors": []
+    },
+    {
+      "test": "task_marker_input_test.gd",
+      "exit_code": 0,
+      "seconds": 9.19,
+      "only_capture_path_redirected": false,
+      "summary": [
+        "PASS: GPU task marker input (34 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 34,
+      "script_errors": []
+    },
+    {
+      "test": "art_render_test.gd",
+      "exit_code": 0,
+      "seconds": 13.64,
+      "only_capture_path_redirected": true,
+      "summary": [
+        "GPU overview: objects=778, draw_calls=193, primitives=122778",
+        "GPU underside: objects=879, draw_calls=217, primitives=133330",
+        "PASS: island art render (17 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 17,
+      "script_errors": []
+    },
+    {
+      "test": "warehouse_stack_render_test.gd",
+      "exit_code": 0,
+      "seconds": 7.73,
+      "only_capture_path_redirected": true,
+      "summary": [
+        "PASS: warehouse stack render (22 checks, 0 failures)."
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 22,
+      "script_errors": []
+    },
+    {
+      "test": "summon_ui_test.gd",
+      "exit_code": 1,
+      "seconds": 7.59,
+      "only_capture_path_redirected": false,
+      "summary": [
+        "FAIL: summon UI (12 checks, 1 failures).",
+        "FAIL: click on visible crystal does not create work outside the physics tick"
+      ],
+      "errors": [
+        "ERROR: Failed to read the root certificate store."
+      ],
+      "assertions": 12,
+      "script_errors": []
+    }
+  ],
+  "unmodified_repeats_and_diagnostic_variants": [
+    {
+      "name": "repeat-forge_worker_test.gd",
+      "group": "unmodified repeat",
+      "exit_code": 1,
+      "summary": [
+        "FAIL: replacement civilian reaches the rack and consumes the retained charge exactly once",
+        "FAIL: forge worker integration suite: 1 failed / 75 checks."
+      ]
+    },
+    {
+      "name": "repeat-summon_crystal_test.gd",
+      "group": "unmodified repeat",
+      "exit_code": 1,
+      "summary": [
+        "FAIL: summoning crystal (74 checks, 1 failures).",
+        "FAIL: new civilians participate in distinct assignments before defeat"
+      ]
+    },
+    {
+      "name": "repeat-summon_ui_test.gd",
+      "group": "unmodified repeat",
+      "exit_code": 1,
+      "summary": [
+        "FAIL: summon UI (12 checks, 1 failures).",
+        "FAIL: click on visible crystal does not create work outside the physics tick"
+      ]
+    },
+    {
+      "name": "repeat-threat_poc_test.gd",
+      "group": "unmodified repeat",
+      "exit_code": 1,
+      "summary": [
+        "FAIL: worker reaches refuge and remains in panic even after moving away from the seen enemy",
+        "FAIL: threat PoC: 1/48 checks failed."
+      ]
+    },
+    {
+      "name": "forge_worker_real_scene_probe",
+      "group": "diagnostic variant: real worker scene",
+      "exit_code": 0,
+      "summary": [
+        "PASS: forge worker integration suite (75 checks)."
+      ]
+    },
+    {
+      "name": "summon_crystal_manual_poll_probe",
+      "group": "diagnostic variant: manual polling",
+      "exit_code": 0,
+      "summary": [
+        "PASS: summoning crystal (74 checks, 0 failures)."
+      ]
+    },
+    {
+      "name": "summon_ui_press_release_probe",
+      "group": "diagnostic variant: press and release events",
+      "exit_code": 0,
+      "summary": [
+        "PASS: summon UI (12 checks, 0 failures)."
+      ]
+    },
+    {
+      "name": "threat_state_probe",
+      "group": "diagnostic: unchanged condition, state reporting",
+      "exit_code": 1,
+      "summary": [
+        "DIAGNOSTIC: state=5 cell=(8, 0, 7) target=(8, 0, 8) position=(0.484855, 1.00088, -0.233398) reason=",
+        "FAIL: worker reaches refuge and remains in panic even after moving away from the seen enemy",
+        "FAIL: threat PoC: 1/48 checks failed."
+      ]
+    },
+    {
+      "name": "threat_longer_budget_probe",
+      "group": "diagnostic variant: 240 manual ticks instead of 120",
+      "exit_code": 0,
+      "summary": [
+        "PASS: threat PoC regression suite (48 checks)."
+      ]
+    }
+  ],
+  "confirmed_start": {
+    "workers": 4,
+    "resources": 0,
+    "enemies": 0,
+    "spawning_enabled": false,
+    "preset": 7,
+    "gpu_smoke_exit_code": 0
+  },
+  "sources": [
+    "https://store.steampowered.com/app/227860/Castle_Story/",
+    "https://store.steampowered.com/news/posts/?appids=227860&enddate=1516389381",
+    "https://steamcommunity.com/app/227860/allnews/"
+  ]
+}

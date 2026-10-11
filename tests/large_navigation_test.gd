@@ -57,8 +57,8 @@ func _test_dimensions_and_routes() -> void:
 			break
 	_check(round_trip, "all 1048576 linear IDs map bijectively to asymmetric cells")
 	var data := _empty()
-	var start := Vector3i(124, 62, 122)
-	var finish := Vector3i(125, 63, 122)
+	var start := Integrity.DIMENSIONS - Vector3i(4, 2, 6)
+	var finish := start + Vector3i(1, 1, 0)
 	_put(data, start)
 	_put(data, finish)
 	var nav := Pathfinder.new()
@@ -66,12 +66,13 @@ func _test_dimensions_and_routes() -> void:
 	_check(nav.find_path(start, finish) == [start, finish], "upper Y border can be reached by one-block ascent")
 	_check(nav.find_siege_path(start, finish) == [start, finish], "siege IDs decode correctly at upper Y border")
 	_check(nav.find_path(finish, start) == [finish, start], "one-block descent remains bidirectional")
-	var outside := [Vector3i(128, 0, 0), Vector3i(0, 64, 0), Vector3i(0, 0, 128), Vector3i(-1, 0, 0)]
+	var outside := [Vector3i(Integrity.SIZE_X, 0, 0), Vector3i(0, Integrity.SIZE_Y, 0),
+		Vector3i(0, 0, Integrity.SIZE_Z), Vector3i(-1, 0, 0)]
 	for cell in outside:
 		_check(not Integrity.contains(cell) and nav.find_path(start, cell).is_empty(),
 			"a border coordinate cannot alias another valid row: %s" % cell)
 	data = _empty()
-	var edge := Vector3i(127, 22, 49)
+	var edge := Vector3i(Integrity.SIZE_X - 1, 22, 49)
 	var next_row := Vector3i(0, 22, 50)
 	_put(data, edge)
 	_put(data, next_row)
@@ -230,7 +231,7 @@ func _test_incremental_equivalence() -> void:
 		_check(_costs_match_public_rules(incremental),
 			"batch %d: optimized edge weights match explicit standing and swept blockers" % batch)
 		_check(incremental.siege_full_rebuild_count == 1 and incremental.last_siege_update_cell_count <= 12,
-			"batch %d: three edits stay local regardless of 1048576-cell world" % batch)
+			"batch %d: three edits stay local regardless of million-cell world" % batch)
 		reference.free()
 	incremental.free()
 

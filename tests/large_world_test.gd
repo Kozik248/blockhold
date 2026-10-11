@@ -159,7 +159,7 @@ func _run() -> void:
 		and world.get_node("Chunk/MeshInstance3D").mesh == null, "island geometry uses bounded 16cubed meshes instead of a global rebuild")
 	_metrics["nonempty_render_chunks"] = world._render_chunks.size()
 	var camera: Node = scene.get_node("CameraBase")
-	_check(camera._target_zoom > 70 and camera._target_position.y >= base.y,
+	_check(camera._target_zoom >= Integrity.SIZE_X * 1.28 and camera._target_position.y >= base.y,
 		"overview camera uses the larger island and starts above the terrain")
 	# Verify the authored Forward+ environment profile as resource properties.
 	# Headless display capability gating is tested separately by settings suites.

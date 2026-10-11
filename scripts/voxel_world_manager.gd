@@ -5,6 +5,9 @@ extends Node3D
 signal blueprints_changed
 signal world_reset
 signal world_ready # All initial colliders have reached the physics server.
+signal world_generation_started
+signal world_generation_complete
+signal world_generation_failed(message: String)
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Debris = preload("res://scripts/debris_block.gd")
@@ -18,6 +21,7 @@ const DustScene := preload("res://scenes/voxel_dust.tscn")
 const ChunkMesher = preload("res://scripts/voxel_chunk_mesher.gd")
 const ChunkJob = preload("res://scripts/voxel_chunk_job.gd")
 const IntegrityJob = preload("res://scripts/voxel_integrity_job.gd")
+const GenerationJob = preload("res://scripts/voxel_generation_job.gd")
 const SIZE_X := Integrity.SIZE_X
 const SIZE_Y := Integrity.SIZE_Y
 const SIZE_Z := Integrity.SIZE_Z
@@ -26,6 +30,7 @@ const DEMO_SIZE := 16 # Historyczne demonstratory zachowują swój układ.
 const VOLUME := Integrity.VOLUME
 const RENDER_CHUNK_SIZE := 16
 const STARTING_CIVILIANS := 4
+const ISLAND_TERRACE_HEIGHT := GenerationJob.ISLAND_TERRACE_HEIGHT
 const NO_BUILD_HIT := Vector3i(-999, -999, -999)
 
 @export_enum("Tower", "Solid chunk", "Stairs + Worker", "Mine + Haul + Build", "Siege + Crystal", "Knight + Combat", "Builder sandbox", "Floating island") var preset := 0
@@ -49,6 +54,17 @@ var _loading_modes: Dictionary[int, Dictionary] = {}
 var _loading_overlay: CanvasLayer
 var _loading_caption: Label
 var _loading_progress: ProgressBar
+var _initial_generation_pending := false
+var _generation_task_id := -1
+var _generation_job: RefCounted
+var _generation_result: Dictionary = {}
+var _generation_chunk_keys: Array = []
+var _generation_tree_cursor := 0
+var _generation_chunk_cursor := 0
+var _generation_active := false
+var _generation_previous_process_mode := Node.PROCESS_MODE_INHERIT
+var _generation_process_modes: Dictionary = {}
+var last_generation_slice_usec := 0
 @export var generate_on_ready := true
 @export var audio_feedback_enabled := true
 @export var enable_controls := true
@@ -228,7 +244,122 @@ func _ready() -> void:
 		if saves.apply_pending_load(self) == OK:
 			return # Nie generuj losowej wyspy ani darmowego startu przed restore.
 	if generate_on_ready:
-		_generate_demo(true)
+		if preset == 7 and get_tree().current_scene == get_parent():
+			_initial_generation_pending = true # GameFlowManager owns the loading UI.
+		else:
+			_generate_demo(true) # Isolated scenes retain chunk readiness gating.
+
+
+func is_world_generating() -> bool:
+	return _generation_active
+
+
+func begin_world_generation() -> bool:
+	if _generation_active or not is_inside_tree() or preset != 7:
+		return false
+	_initial_generation_pending = false
+	_generation_active = true
+	_generation_previous_process_mode = process_mode
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	world_generation_started.emit()
+	_reset_world_for_generation()
+	_free_render_chunks()
+	_mesh.mesh = null
+	_shape.shape = null
+	_generation_process_modes.clear()
+	for child in get_children():
+		_generation_process_modes[child] = child.process_mode
+		child.process_mode = Node.PROCESS_MODE_DISABLED
+	_generation_job = GenerationJob.new()
+	_generation_job.seed_value = island_seed if island_seed != 0 else int(randi() & 0x7fffffff) + 1
+	_generation_job.tree_probability = tree_probability
+	_generation_job.surface_ore_probability = surface_ore_probability
+	_generation_job.terrace_height = terrace_height
+	_generation_job.terrace_noise_scale = terrace_noise_scale
+	_generation_job.island_radius_fraction = island_radius_fraction
+	_generation_job.special_arrays = _snapshot_special_arrays()
+	_generation_task_id = WorkerThreadPool.add_task(_generation_job._generate_island_thread, true, "World Generation")
+	return true
+
+
+func _poll_world_generation() -> void:
+	if _generation_task_id >= 0:
+		if not WorkerThreadPool.is_task_completed(_generation_task_id):
+			return
+		WorkerThreadPool.wait_for_task_completion(_generation_task_id) # Completed task only.
+		_generation_task_id = -1
+		_generation_result = _generation_job.take_result()
+		_generation_job = null
+		if _generation_result.is_empty():
+			_cancel_world_generation()
+			world_generation_failed.emit("Nie udało się wygenerować świata.")
+			return
+		voxels = _generation_result.voxels
+		last_island_seed = _generation_result.seed
+		island_anchors = _generation_result.anchors
+		base_cell = _generation_result.base
+		_crystal.cell = base_cell
+		_integrity.set_anchors(island_anchors)
+		_generation_chunk_keys = _generation_result.chunks.keys()
+		_resetting_environment = true
+		_pathfinder.begin_generated_rebuild(voxels, _generation_result.solid_ids,
+			_generation_result.walkable_ids, _generation_result.tree_occupancy)
+	var started := Time.get_ticks_usec()
+	# Nodes and physics uploads stay on the main thread, spread across frames.
+	while _generation_tree_cursor < _generation_result.trees.size():
+		spawn_tree(_generation_result.trees[_generation_tree_cursor])
+		_generation_tree_cursor += 1
+		if Time.get_ticks_usec() - started >= 2000:
+			break
+	if _generation_chunk_cursor < _generation_chunk_keys.size():
+		var key: Vector3i = _generation_chunk_keys[_generation_chunk_cursor]
+		_apply_chunk_geometry(key, _generation_result.chunks[key])
+		_generation_result.chunks.erase(key)
+		_chunk_revisions[key] = 1
+		_chunk_applied[key] = 1
+		_generation_chunk_cursor += 1
+	_pathfinder.advance_generated_rebuild(2000)
+	last_generation_slice_usec = Time.get_ticks_usec() - started
+	if _generation_tree_cursor < _generation_result.trees.size() \
+			or _generation_chunk_cursor < _generation_chunk_keys.size() or _pathfinder.is_update_pending():
+		return
+	_generation_result = {}
+	_generation_chunk_keys.clear()
+	_generation_tree_cursor = 0
+	_generation_chunk_cursor = 0
+	_resetting_environment = false
+	process_mode = _generation_previous_process_mode
+	_restore_generation_process_modes()
+	_tasks.rebuild_workstations()
+	_finish_demo_startup()
+	_generation_active = false
+	world_generation_complete.emit()
+
+
+func _restore_generation_process_modes() -> void:
+	for child: Node in _generation_process_modes:
+		if is_instance_valid(child):
+			child.process_mode = _generation_process_modes[child]
+	_generation_process_modes.clear()
+
+
+func _cancel_world_generation() -> void:
+	var was_generating := _generation_active
+	if _generation_task_id >= 0:
+		_generation_job.cancel()
+		# Cooperative cancellation checks bound shutdown to the current work slice.
+		WorkerThreadPool.wait_for_task_completion(_generation_task_id)
+	_generation_task_id = -1
+	_generation_job = null
+	_generation_result = {}
+	_generation_chunk_keys.clear()
+	_generation_tree_cursor = 0
+	_generation_chunk_cursor = 0
+	_generation_active = false
+	_resetting_environment = false
+	if was_generating:
+		process_mode = _generation_previous_process_mode
+	_restore_generation_process_modes()
 
 
 func serialize() -> Dictionary:
@@ -325,6 +456,7 @@ func deserialize(data: Dictionary) -> Error:
 		return error # Bezpieczna granica: obecny świat nadal istnieje w całości.
 	data = normalized.data
 	_cancel_world_loading() # Restore old actor modes before a synchronous restore.
+	_cancel_world_generation()
 	_resetting_environment = true
 	_stop_world_audio()
 	_cancel_chunk_updates(true)
@@ -503,10 +635,7 @@ func get_weapon_racks() -> Array[WeaponRack]:
 	return racks
 
 
-func _generate_demo(async_startup: bool = false) -> void:
-	_cancel_world_loading()
-	if async_startup and preset == 7 and threaded_chunk_updates and is_inside_tree():
-		_begin_world_loading()
+func _reset_world_for_generation() -> void:
 	_stop_world_audio()
 	_resetting_environment = true
 	_cancel_chunk_updates(true)
@@ -577,6 +706,14 @@ func _generate_demo(async_startup: bool = false) -> void:
 	_rearm_requested = false
 	_wave_time = 0.0
 	_clear_debris()
+
+
+func _generate_demo(async_startup: bool = false) -> void:
+	_cancel_world_generation()
+	_cancel_world_loading()
+	if async_startup and preset == 7 and threaded_chunk_updates and is_inside_tree():
+		_begin_world_loading()
+	_reset_world_for_generation()
 	if preset == 7:
 		generate_island(island_seed)
 		_spawn_island_trees()
@@ -639,9 +776,13 @@ func _generate_demo(async_startup: bool = false) -> void:
 	_waiting_mesh.mesh = null
 	# Pełny rebuild tylko przy generowaniu/resetowaniu mapy.
 	_pathfinder.rebuild(voxels)
-	# Small combat demonstrators prewarm their cache. On the million-cell
-	# island, the first enemy request schedules a time-sliced siege graph.
+	# Wstępny cache oblężenia należy do ładowania mapy, nie pierwszego
+	# physics ticku wroga. Późniejsze korekty dużych fal są time-sliced.
 	_pathfinder.flush_updates(preset in [4, 5])
+	_finish_demo_startup()
+
+
+func _finish_demo_startup() -> void:
 	var spawn_cell := Vector3i(-1, -1, -1)
 	if preset == 2:
 		spawn_cell = Vector3i(2, 0, 8)
@@ -692,6 +833,8 @@ func _generate_demo(async_startup: bool = false) -> void:
 			pivot = to_global(Vector3(base_cell) + Vector3(0.5, 0.0, 0.5))
 		# Większa odległość pokazuje całe plateau; rolka pozwala przybliżyć bazę.
 		var overview_zoom := maxf(SIZE_X, SIZE_Z) * 1.28
+		if preset == 7:
+			camera_rig.max_zoom = maxf(camera_rig.max_zoom, overview_zoom)
 		camera_rig.set_view(pivot, 40.0, -40.0 if preset == 7 else (-57.5 if preset >= 4 else -35.0), overview_zoom if preset == 7 else 34.0, preset == 7)
 	world_reset.emit()
 	if not _world_loading:
@@ -699,115 +842,28 @@ func _generate_demo(async_startup: bool = false) -> void:
 
 
 func generate_island(seed_value: int) -> void:
-	# Dane terenu są deterministyczne dla podanego seeda. Zero wybiera nowy.
-	var started := Time.get_ticks_usec()
-	last_island_seed = seed_value if seed_value != 0 else int(randi() & 0x7fffffff) + 1
-	voxels.resize(VOLUME)
-	voxels.fill(Blocks.BlockType.AIR)
-	var horizontal_size := float(maxi(SIZE_X, SIZE_Z))
-	var height_noise := FastNoiseLite.new()
-	height_noise.seed = last_island_seed
-	height_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	height_noise.frequency = terrace_noise_scale / horizontal_size
-	height_noise.fractal_octaves = 2 # Wide formations; no high-frequency peaks.
-	var outline_noise := FastNoiseLite.new()
-	outline_noise.seed = last_island_seed ^ 0x51a9
-	outline_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	outline_noise.frequency = 2.0 / horizontal_size
-	outline_noise.fractal_octaves = 2
-	var ore_noise := FastNoiseLite.new()
-	ore_noise.seed = last_island_seed ^ 0x6f7265
-	ore_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	ore_noise.frequency = 7.0 / horizontal_size
-	ore_noise.fractal_octaves = 2
-	var rng := RandomNumberGenerator.new()
-	rng.seed = last_island_seed
-	var step := clampi(terrace_height, 2, 8)
-	var center := Vector2(SIZE_X * 0.5, SIZE_Z * 0.5)
-	var radius := Vector2(SIZE_X, SIZE_Z) * clampf(island_radius_fraction, 0.3, 0.46)
-	var layer_stride := SIZE_X * SIZE_Z
-	var core_candidates := PackedInt32Array()
-	# Sample broad roof/outline fields once per XZ column, rather than sampling
-	# 3D density in all one million cells (most of which are empty). Filling the
-	# bounded solid interval still produces a real 3D voxel body for mining/BFS.
-	for z in range(1, SIZE_Z - 1):
-		for x in range(1, SIZE_X - 1):
-			var normalized := (Vector2(x + 0.5, z + 0.5) - center) / radius
-			var radial := normalized.length() + outline_noise.get_noise_2d(x, z) * 0.065
-			if radial >= 1.0:
-				continue # Falloff leaves all four outer side layers as AIR.
-			radial = maxf(radial, 0.0)
-			var rim_falloff := smoothstep(0.65, 1.0, radial)
-			var raw_height := SIZE_Y * 0.66 + height_noise.get_noise_2d(x, z) * SIZE_Y * 0.15 \
-				- rim_falloff * SIZE_Y * 0.14
-			# Quantize AFTER falloff: neighboring columns stay perfectly level,
-			# then jump by a complete terrace instead of becoming rolling slopes.
-			var top_y := clampi(roundi(raw_height / step) * step, step, SIZE_Y - 4)
-			var underside := outline_noise.get_noise_3d(x, SIZE_Y * 0.19, z) * 2.0
-			var bottom_y := clampi(roundi(lerpf(SIZE_Y * 0.08, top_y - 5.0, \
-				pow(radial, 1.7)) + underside), 1, top_y - 3)
-			var soil_depth := rng.randi_range(1, 2)
-			var column_id := x + SIZE_X * z
-			for y in range(bottom_y, top_y + 1):
-				var point_id := column_id + layer_stride * y
-				voxels[point_id] = Blocks.BlockType.DIRT if y > top_y - soil_depth else Blocks.BlockType.STONE
-				if y > bottom_y and y < top_y - 2:
-					core_candidates.append(point_id)
-	# Usuwamy odizolowane piksele szumu jeszcze przed tworzeniem fizyki.
-	island_anchors.clear()
-	for x in [SIZE_X / 2 - 1, SIZE_X / 2]:
-		for z in [SIZE_Z / 2 - 1, SIZE_Z / 2]:
-			var anchor := Vector3i(x, floori(SIZE_Y * 0.375), z)
-			if get_voxel_material(anchor) != Blocks.BlockType.AIR:
-				island_anchors.append(anchor)
-	for cell in Integrity.compute_detached(voxels, island_anchors, false):
-		voxels[Integrity.index_of(cell)] = Blocks.BlockType.AIR
-	# A correlated 3D field produces clustered veins at every depth, with
-	# density scaled to the larger rock volume. Only fully embedded rock is ore.
-	var first_interior := -1
-	for point_id: int in core_candidates:
-		var cell := Integrity.cell_of(point_id)
-		if ore_noise.get_noise_3d(cell.x, cell.y, cell.z) <= 0.2:
-			continue
-		if _interior_rock(cell):
-			voxels[point_id] = Blocks.BlockType.ORE
-			first_interior = point_id
-	# Ekonomia startowa zawsze ma co najmniej jedną użyteczną żyłę.
-	if first_interior < 0:
-		for point_id: int in core_candidates:
-			var cell := Integrity.cell_of(point_id)
-			if _interior_rock(cell):
-				voxels[point_id] = Blocks.BlockType.ORE
-				break
-	# Independent RNG for visible outcrops, which remain incompatible with trees.
-	_generate_surface_ore()
-	last_generation_usec = Time.get_ticks_usec() - started
+	var job := GenerationJob.new()
+	job.surface_ore_probability = surface_ore_probability
+	job.terrace_height = terrace_height
+	job.terrace_noise_scale = terrace_noise_scale
+	job.island_radius_fraction = island_radius_fraction
+	job.generate_island(seed_value)
+	voxels = job.voxels
+	last_island_seed = job.last_island_seed
+	island_anchors = job.island_anchors
+	last_generation_usec = job.last_generation_usec
 
 
 func _generate_surface_ore() -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = last_island_seed ^ 0x6f7265
-	for z in range(1, SIZE_Z - 1):
-		for x in range(1, SIZE_X - 1):
-			var top := _top_cell(x, z)
-			# Tylko istniejąca warstwa ziemi: nic w pustce ani na obrzeżach.
-			if get_voxel_material(top) != Blocks.BlockType.DIRT or rng.randf() >= surface_ore_probability:
-				continue
-			voxels[Integrity.index_of(top)] = Blocks.BlockType.ORE
-			var raised := top + Vector3i.UP
-			# contains() dopuszcza ostatnią warstwę, lecz margines musi być pusty.
-			if Integrity.contains(raised) and raised.y < SIZE_Y - 1 \
-					and get_voxel_material(raised) == Blocks.BlockType.AIR:
-				voxels[Integrity.index_of(raised)] = Blocks.BlockType.ORE
-
-
-func _interior_rock(cell: Vector3i) -> bool:
-	if get_voxel_material(cell) != Blocks.BlockType.STONE:
-		return false
-	for direction: Vector3i in Integrity.NEIGHBORS:
-		if get_voxel_material(cell + direction) == Blocks.BlockType.AIR:
-			return false
-	return true
+	var job := GenerationJob.new()
+	job.voxels = voxels
+	job.last_island_seed = last_island_seed
+	job.surface_ore_probability = surface_ore_probability
+	job.terrace_height = terrace_height
+	job.terrace_noise_scale = terrace_noise_scale
+	job.island_radius_fraction = island_radius_fraction
+	job._generate_surface_ore()
+	voxels = job.voxels
 
 
 func _top_cell(x: int, z: int) -> Vector3i:
@@ -818,6 +874,8 @@ func _top_cell(x: int, z: int) -> Vector3i:
 
 
 func _spawn_island_trees() -> void:
+	# Czterokrotna powierzchnia daje znacznie więcej drzew przy 4% pokrycia,
+	# pozostawiając otwarte półki do budowy bazy.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = last_island_seed ^ 0x51f03
 	_resetting_environment = true # Jedna aktualizacja maski po całym generowaniu.
@@ -1053,7 +1111,7 @@ func clear_pending_player_input() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not enable_controls or _world_loading:
+	if not enable_controls or _world_loading or _generation_active or get_tree().paused:
 		return
 	var has_controller := has_node("../PlayerController")
 	if event is InputEventMouseButton and event.pressed:
@@ -1089,13 +1147,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _world_loading:
-		return # Colliders are incomplete; no mining, spawning or AI mutations.
+	if _world_loading or _generation_active or get_tree().paused:
+		return
 	# Stan świata/AI zmieniamy tylko na main thread. Ciężkie obliczenia
 	# WorkerThreadPool wykonuje na niezmiennych kopiach buforów.
 	_feedback_budget = feedback_effects_per_tick
 	if _reset_requested:
 		_reset_requested = false
+		if preset == 7 and get_tree().current_scene == get_parent():
+			begin_world_generation()
+			return
 		_generate_demo(true)
 		if _world_loading:
 			return
@@ -2243,7 +2304,7 @@ func _craft_output_positions(cell: Vector3i, count: int = 2, material_id: Blocks
 
 
 func can_issue_orders() -> bool:
-	if _world_loading:
+	if _world_loading or _generation_active:
 		return false
 	if is_inside_tree() and get_tree().paused:
 		return false
@@ -2251,7 +2312,7 @@ func can_issue_orders() -> bool:
 
 
 func is_world_loading() -> bool:
-	return _world_loading
+	return _world_loading or _generation_active or _initial_generation_pending
 
 
 func _suspend_loading_node(node: Node) -> void:
@@ -2843,6 +2904,11 @@ func _kick_chunk_jobs() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _generation_active:
+		_poll_world_generation()
+		return
+	if get_tree().paused:
+		return
 	_reap_retired_integrity_jobs()
 	_kick_integrity_job()
 	_poll_integrity_job()
@@ -3039,6 +3105,7 @@ func flush_chunk_updates() -> void:
 
 func _exit_tree() -> void:
 	_cancel_world_loading()
+	_cancel_world_generation()
 	_stop_world_audio()
 	# Żadnych callbacków do usuniętej sceny. Pozostaje najwyżej mała pula jobów.
 	if not _integrity_job.is_empty():

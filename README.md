@@ -1,5 +1,7 @@
 # Blockhold: duże latające wyspy, logistyka i obrona
 
+**Audyt i plan pełnej gry (11.10.2026):** [PLAN_CASTLE_STORY.md](PLAN_CASTLE_STORY.md) opisuje bieżący stan, różnice względem Castle Story, kolejność etapów i warunki odbioru. Świeża walidacja obejmuje 68 z 70 zestawów: 64 PASS i 4 FAIL wynikające z założeń fixture'ów/wejścia/pollingu/budżetu kroków; warianty diagnostyczne i pierwszy backlog stabilizacji są opisane w planie. [Raport audytu](output/audit-2026-10-11.json).
+
 Gotowy projekt dla Godot 4.4+ z wbudowanym Jolt. Zweryfikowano w lokalnym Godot 4.7.2. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
 
 **Monumentalne płaskowyże**: świat ma teraz **128×64×128**, czyli **1 048 576 komórek**, i 256 regionów chunków 16³. Powierzchnia szumu jest zaokrąglana do poziomów co 4 bloki, tworząc szerokie tarasy i strome klify; spód wyspy nadal zwęża się ku dołowi. Początkowe chunki są przygotowywane w tle z paskiem postępu i bezpiecznym wstrzymaniem agentów do gotowości kolizji. Zwiększono liczebność drzew i złóż, zakres kamery oraz cieni. Stare zapisy 64×48×64 są migrowane bez przesuwania encji. **415 nowych sprawdzeń PASS**, regresje oraz render GPU. Matematyka, parametry i pomiary: [MONUMENTAL_ISLANDS.md](MONUMENTAL_ISLANDS.md). [Podgląd](output/monumental-island-overview.png).

@@ -68,6 +68,10 @@ var _siege_job_full: bool = false
 var _siege_job_ids: Array[int] = []
 var _siege_job_phase: int = 0
 var _siege_job_cursor: int = 0
+var _loading_point_ids := PackedInt32Array()
+var _loading_cursor := 0
+var _loading_phase := 0
+var _generated_rebuild_active := false
 
 
 func _process(_delta: float) -> void:
@@ -90,6 +94,10 @@ func flush_updates(build_siege: bool = false) -> void:
 
 
 func _clear_update_jobs() -> void:
+	_generated_rebuild_active = false
+	_loading_point_ids = PackedInt32Array()
+	_loading_cursor = 0
+	_loading_phase = 0
 	_ordinary_pending = false
 	_pending_dirty.clear()
 	_raw_change_batches.clear()
@@ -143,6 +151,56 @@ func rebuild(data: PackedByteArray) -> void:
 		_connect_neighbors(_cell_from_id(point_id), true)
 	graph_revision += 1
 	graph_changed.emit()
+
+
+func begin_generated_rebuild(data: PackedByteArray, solid_ids: Dictionary,
+		walkable_ids: PackedInt32Array, tree_occupancy: Dictionary) -> void:
+	# The worker supplies only integer IDs/masks. AStar3D stays on main thread.
+	_clear_update_jobs()
+	_voxels = data.duplicate()
+	_stair_rotations.clear()
+	_stockpile_occupancy.clear()
+	_tree_occupancy = tree_occupancy
+	_solid_point_ids = solid_ids
+	_siege_needs_rebuild = true
+	_siege_dirty.clear()
+	_siege_revision = -1
+	siege_astar.clear()
+	astar.clear()
+	astar.reserve_space(Integrity.SIZE_X * Integrity.SIZE_Z * 2)
+	_loading_point_ids = walkable_ids
+	_loading_cursor = 0
+	_loading_phase = 0
+	_ordinary_pending = true
+	_generated_rebuild_active = true
+	last_update_cell_count = Integrity.VOLUME
+	graph_changed.emit()
+
+
+func advance_generated_rebuild(time_budget_usec: int) -> void:
+	if not _generated_rebuild_active:
+		return
+	var started := Time.get_ticks_usec()
+	while Time.get_ticks_usec() - started < time_budget_usec:
+		if _loading_cursor >= _loading_point_ids.size():
+			_loading_cursor = 0
+			_loading_phase += 1
+			if _loading_phase >= 2:
+				_loading_point_ids = PackedInt32Array()
+				_ordinary_pending = false
+				_generated_rebuild_active = false
+				graph_revision += 1
+				graph_changed.emit()
+				updates_completed.emit()
+				return
+			continue
+		var id := _loading_point_ids[_loading_cursor]
+		var cell := Integrity.cell_of(id)
+		if _loading_phase == 0:
+			astar.add_point(id, Vector3(cell) + Vector3(0.5, 1.0, 0.5))
+		else:
+			_connect_neighbors(cell, true)
+		_loading_cursor += 1
 
 
 func update_cells(data: PackedByteArray, changed_cells: Array[Vector3i]) -> void:
@@ -294,6 +352,9 @@ func _refresh_points_immediately(dirty: Dictionary) -> void:
 
 
 func _process_updates(operation_limit: int, time_limit_usec: int) -> void:
+	if _generated_rebuild_active:
+		advance_generated_rebuild(time_limit_usec if time_limit_usec > 0 else 2147483647)
+		return
 	var started := Time.get_ticks_usec()
 	var operations := 0
 	while operations < maxi(1, operation_limit):

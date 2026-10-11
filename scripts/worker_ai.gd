@@ -16,6 +16,8 @@ const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
 const SpatialAudio = preload("res://scripts/audio_manager.gd")
 const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
 const Locomotion = preload("res://scripts/agent_locomotion.gd")
+const MOVEMENT_WATCHDOG_SECONDS := 1.0
+const MOVEMENT_WATCHDOG_DISTANCE := 0.1
 
 @export_range(0.1, 10.0) var move_speed := 1.5
 @export var autonomy_enabled := false
@@ -85,6 +87,8 @@ var _restored_step_pending := false
 var _ai_poll_slot := PollingSchedule.claim_slot()
 var _selected_intercept_cell := Vector3i(-1, -1, -1)
 var _contact_initialized := false
+var _movement_watchdog_time := 0.0
+var _movement_watchdog_position := Vector3.ZERO
 ## Przydział do flagi jest oddzielny od pojedynczego MINE/HAUL i ręczny.
 ## Nie zapisujemy rezerwacji: po odczycie ekipa czeka na nowy rozkaz PPM.
 var _assigned_marker: WeakRef
@@ -420,6 +424,7 @@ func move_to(target_cell: Vector3i) -> bool:
 		route.push_front(current_cell)
 	_path = route
 	_path_index = 0 if _returning_to_anchor else 1
+	_reset_movement_watchdog()
 	last_interrupt_reason = ""
 	if _path.size() == 1 and not _returning_to_anchor:
 		_finish()
@@ -480,6 +485,10 @@ func _physics_process(delta: float) -> void:
 				_recover_landing(landing)
 		_update_visual_feedback(delta, false)
 		return
+	if _tick_movement_watchdog(delta):
+		Locomotion.tick_idle(self, delta)
+		_update_visual_feedback(delta, false)
+		return
 	if autonomy_enabled and not _restored_step_pending and state != State.DIRECT_MOVE:
 		if _restored_cargo_pending and not is_moving:
 			_recover_restored_cargo()
@@ -518,6 +527,58 @@ func _physics_process(delta: float) -> void:
 	_update_visual_feedback(delta, not global_position.is_equal_approx(previous))
 	if global_position.y < kill_z:
 		_die("Pracownik wpadł w przepaść.")
+
+
+func _reset_movement_watchdog() -> void:
+	_movement_watchdog_time = 0.0
+	_movement_watchdog_position = global_position
+
+
+func _tick_movement_watchdog(delta: float) -> bool:
+	# Transport i dojście po składnik mogą utknąć tak samo jak marsz na budowę.
+	if not is_moving or state not in [State.MOVING_TO_TASK, State.FETCHING_RESOURCE, State.HAULING]:
+		_reset_movement_watchdog()
+		return false
+	# Tolerancja jest taka sama jak w motorze ruchu. Zablokowanie tuż PRZED
+	# końcem trasy nadal musi być wykrywane, dopóki motor nie osiągnie celu.
+	if not _path.is_empty() and global_position.distance_to(
+			_world.to_global(_pathfinder.surface_position(_path.back()))) <= Locomotion.ARRIVAL_EPSILON:
+		_reset_movement_watchdog()
+		return false
+	_movement_watchdog_time += delta
+	if _movement_watchdog_time < MOVEMENT_WATCHDOG_SECONDS:
+		return false
+	var distance := global_position.distance_to(_movement_watchdog_position)
+	# Zachowaj możliwość legalnego marszu również przy minimalnym move_speed.
+	var minimum_progress := minf(MOVEMENT_WATCHDOG_DISTANCE, move_speed * 0.5)
+	_reset_movement_watchdog()
+	if distance >= minimum_progress:
+		return false
+	_cancel_blocked_movement("Zaciąłem się!")
+	return true
+
+
+func _cancel_blocked_movement(reason: String) -> void:
+	# configure_tasks łączy sygnał z abort_task: zwolnienie zadania, materiałów
+	# i flagi oraz jeden fizyczny drop. Standalone agent też musi się zatrzymać.
+	if movement_cancelled.is_connected(abort_task):
+		movement_cancelled.emit(reason)
+	else:
+		abort_task(reason)
+		movement_cancelled.emit(reason)
+	_waypoints.clear()
+	_waypoint_index = 0
+	_path_index = 1
+	_returning_to_anchor = false
+	_at_anchor = true
+	# Porzucony półkrok nie może zostać początkiem nowej ścieżki. Odczytujemy
+	# rzeczywistą podporę bez teleportowania kapsułki do poprzedniej kotwicy.
+	var support := Locomotion.support_cell(self, _world)
+	if support != Locomotion.INVALID:
+		current_cell = support
+		_segment_to = support
+	else:
+		state = State.FALLING
 
 
 func _enter_falling() -> void:
@@ -650,6 +711,7 @@ func _on_blueprints_changed() -> void:
 
 
 func _finish() -> void:
+	_reset_movement_watchdog()
 	_restored_step_pending = false
 	is_moving = false
 	velocity = Vector3.ZERO
@@ -685,6 +747,7 @@ func configure_tasks(manager: TaskManager, _legacy_warehouse: Vector3i) -> void:
 
 func clear_assignment() -> void:
 	set_selected(false)
+	_reset_movement_watchdog()
 	_restored_cargo_pending = false
 	_restored_step_pending = false
 	# Wywoływane PRZED resetem świata, bez tworzenia surowca w usuwanej mapie.
@@ -717,6 +780,7 @@ func clear_assignment() -> void:
 
 
 func abort_task(reason: String) -> void:
+	_reset_movement_watchdog()
 	var was_falling := state == State.FALLING
 	var falling_y := velocity.y
 	_restored_cargo_pending = false
@@ -1538,6 +1602,9 @@ func _finish_craft() -> void:
 
 
 func _commit_carried_block() -> void:
+	if _blueprint_intersects_body(current_task.target_cell):
+		_cancel_blocked_movement("Stoję w miejscu budowy — przerywam i szukam nowego dojścia.")
+		return
 	_committing_build = true
 	var paid: Variant = current_task.get("delivered", []).duplicate() if _has_multiple_inputs() else carried_material
 	var succeeded: bool = _world.commit_build(current_task.target_cell, paid, self)
@@ -1549,6 +1616,26 @@ func _commit_carried_block() -> void:
 	carried_material = Catalog.BlockType.AIR
 	_carry_visual.hide()
 	_return_idle("BUILD ukończony. Blok jest częścią konstrukcji.")
+
+
+func _blueprint_intersects_body(anchor: Vector3i) -> bool:
+	var blueprint: Dictionary = _world.get_blueprint_state(anchor)
+	if blueprint.is_empty():
+		return false
+	var feet: Vector3 = _world.to_local(global_position)
+	var bounds := AABB(feet + Vector3(-0.28, 0.001, -0.28), Vector3(0.56, 1.698, 0.56))
+	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collision != null and collision.shape is CapsuleShape3D:
+		var capsule := collision.shape as CapsuleShape3D
+		var local_bounds := AABB(Vector3(-capsule.radius, -capsule.height * 0.5, -capsule.radius),
+			Vector3(capsule.radius * 2.0, capsule.height, capsule.radius * 2.0)).grow(-0.001)
+		# Faktyczna kapsułka, także po przesunięciu/skalowaniu węzła. Mały margines
+		# pozwala stać na powierzchni podpory bez uznawania jej za przecięcie.
+		bounds = (_world.global_transform.affine_inverse() * collision.global_transform) * local_bounds
+	for offset: Vector3i in Catalog.footprint(int(blueprint.id) as Catalog.BlockType, blueprint.rotation):
+		if bounds.intersects(AABB(Vector3(anchor + offset), Vector3.ONE)):
+			return true
+	return false
 
 
 func _pick_up_resource() -> void:

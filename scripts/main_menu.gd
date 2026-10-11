@@ -111,4 +111,3 @@ func quit_game() -> void:
 	_set_switching(true)
 	get_tree().paused = false
 	get_tree().quit()
-

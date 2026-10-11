@@ -6,6 +6,7 @@ extends RigidBody3D
 
 enum ResourceType { STONE_CHUNK, ORE_CHUNK, WOOD_LOG, WOOD_PLANK, SWORD }
 const Catalog = preload("res://scripts/block_catalog.gd")
+const MAX_AWAKE_SECONDS := 3.0
 
 var material_id: Catalog.BlockType = Catalog.BlockType.STONE
 var resource_type: ResourceType = ResourceType.STONE_CHUNK
@@ -20,6 +21,7 @@ var _visual: MeshInstance3D
 var _collision: CollisionShape3D
 
 var _quiet_time := 0.0
+var _awake_time := 0.0
 var _task_manager: Node
 var _registration_time := 0.0
 var _full_size_geometry := false
@@ -45,6 +47,7 @@ func deserialize(data: Dictionary) -> void:
 	picked_up = false
 	_registration_time = 0.0
 	_quiet_time = 0.0
+	_awake_time = 0.0
 	var saved_transform: Transform3D = data.get("transform", global_transform)
 	global_transform = saved_transform
 	global_position = data.get("position", saved_transform.origin)
@@ -61,6 +64,7 @@ func deserialize(data: Dictionary) -> void:
 
 
 func configure(block_mesh: Mesh, block_shape: Shape3D) -> void:
+	_awake_time = 0.0
 	# Full voxel collapse keeps its original silhouette and collider; small
 	# collectible resources receive typed visuals in configure_resource().
 	_full_size_geometry = block_shape is BoxShape3D and (block_shape as BoxShape3D).size.length() > 1.0
@@ -122,6 +126,7 @@ func activate_from_pool(task_manager: Node, world: Node3D, resource_material: Ca
 	constant_force = Vector3.ZERO
 	constant_torque = Vector3.ZERO
 	_quiet_time = 0.0
+	_awake_time = 0.0
 	_registration_time = 0.0
 	top_level = true
 	global_transform = Transform3D(world.global_basis, world_position)
@@ -153,6 +158,7 @@ func deactivate_for_pool() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	_quiet_time = 0.0
+	_awake_time = 0.0
 	_registration_time = 0.0
 	process_mode = Node.PROCESS_MODE_DISABLED
 	hide()
@@ -199,6 +205,7 @@ func store_on_stockpile() -> void:
 	angular_velocity = Vector3.ZERO
 	sleeping = true
 	_quiet_time = 0.0
+	_awake_time = 0.0
 	_registration_time = 0.0
 	# Freeze zachowuje kolider, więc stos blokuje ruch fizyczny. Samo sleep
 	# nie wystarcza: uderzenie następnej kłody mogłoby obudzić całą wieżę.
@@ -222,6 +229,7 @@ func release_from_stockpile() -> void:
 	sleeping = false
 	can_sleep = true
 	_quiet_time = 0.0
+	_awake_time = 0.0
 	_registration_time = 0.0
 	collision_layer = 4
 	collision_mask = 1 | 2 | 4
@@ -292,6 +300,11 @@ func _consume() -> Catalog.BlockType:
 
 
 func _physics_process(delta: float) -> void:
+	# Jolt nie wywołuje integratora uśpionego ciała. Nowe przebudzenie
+	# rozpoczyna własny timeout, również po naturalnym uśpieniu silnika.
+	if sleeping:
+		_awake_time = 0.0
+		_quiet_time = 0.0
 	# Nie modyfikujemy kolejki ani drzewa sceny w callbacku solvera.
 	# add_haul_task deduplikuje po instance_id, także po przebudzeniu gruzu.
 	if not pool_active or not is_instance_valid(_task_manager) or stored or picked_up:
@@ -321,14 +334,21 @@ func _exit_tree() -> void:
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if not pool_active or pool_release_pending:
 		return
-	# Jolt również usypia automatycznie. Ten warunek jawnie ustawia sleep,
-	# ale dopiero po stabilnym kontakcie, nigdy w apogeum lotu.
+	_awake_time = 0.0 if state.sleeping else _awake_time + state.step
+	# Wczesne uśpienie wymaga stabilnego kontaktu; osobny timeout stanowi
+	# górny limit aktywności ciała, gdy naturalny sen Jolt nie następuje.
 	var quiet := state.get_contact_count() > 0 \
 		and state.linear_velocity.length_squared() < 0.0025 \
 		and state.angular_velocity.length_squared() < 0.0025
 	_quiet_time = _quiet_time + state.step if quiet else 0.0
-	if _quiet_time >= 0.5:
+	if _quiet_time >= 0.5 or _awake_time > MAX_AWAKE_SECONDS:
+		# Timeout przerywa również mikrodrgania, które nigdy nie spełniają
+		# progu naturalnego snu. Stan fizyki zmieniamy w callbacku solvera.
+		state.linear_velocity = Vector3.ZERO
+		state.angular_velocity = Vector3.ZERO
 		state.sleeping = true # Nie freeze: uderzenie może obudzić gruz.
+		_awake_time = 0.0
+		_quiet_time = 0.0
 	if state.transform.origin.y < -30.0:
 		_request_kill_z.call_deferred(pool_generation) # Poza callbackiem solvera.
 
