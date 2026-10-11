@@ -1,5 +1,7 @@
 # Blockhold: duże latające wyspy, logistyka i obrona
 
+**Audyt i plan pełnej gry (11.10.2026):** [PLAN_CASTLE_STORY.md](PLAN_CASTLE_STORY.md) opisuje bieżący stan, różnice względem Castle Story, kolejność etapów i warunki odbioru. Świeża walidacja obejmuje 68 z 70 zestawów: 64 PASS i 4 FAIL wynikające z założeń fixture'ów/wejścia/pollingu/budżetu kroków; warianty diagnostyczne i pierwszy backlog stabilizacji są opisane w planie. [Raport audytu](output/audit-2026-10-11.json).
+
 Gotowy projekt dla Godot 4.4+ z wbudowanym Jolt. Zweryfikowano w lokalnym Godot 4.7.2. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
 
 **Budowanie liniowe**: przytrzymaj LPM, przeciągnij i puść, aby zlecić linię blueprintów. Prefaby uwzględniają obrys i obrót, niebieskie/czerwone podglądy pokazują wspólną walidację, a konstrukcje przekazują podparcie boczne przez zakorzeniony łańcuch. Pracownicy budują most od gotowego przęsła. Pauza, utrata fokusu i puszczenie nad UI anulują gest. **1868 sprawdzeń PASS, w tym 89 na rzeczywistym GPU oraz autonomiczna budowa czterech przęseł.** Kod i próba w edytorze: [LINE_BUILDING.md](LINE_BUILDING.md). Podglądy: [przeciąganie](output/line-build-preview.png), [most](output/line-build-bridge.png).
