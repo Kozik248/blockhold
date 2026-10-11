@@ -1,5 +1,19 @@
 # Duża wyspa i oświetlenie
 
+Aktualny świat ma **128×64×128** komórek (**1 048 576 bajtów na bufor**), z maksymalnie **256 chunkami 16³**. `StructuralIntegrityManager` pozostaje jedynym źródłem wymiarów; stride Z wynosi 128, a stride Y 16 384.
+
+`VoxelWorldManager.generate_island()` używa Simplex Smooth z trzema oktawami i frequency `2.0 / 128 = 0.015625`. Górna połowa ma wysokość `center.y + SIZE_Y * 0.22 * sqrt(falloff + noise * 0.23)`, następnie `snappedf(height, 4.0)`: falloff i szum są tarasowane razem, więc półki pozostają płaskie, a klify mają po cztery bloki. Dolna połowa zachowuje poprzednią elipsoidę z szumem 3D oraz zwężający się szpic. Wszystkie sześć zewnętrznych warstw pozostaje powietrzem.
+
+Drzewa powstają na 4% pól ziemi; większa powierzchnia zwiększa ich łączną liczbę, pozostawiając miejsce na budowanie. Żyły głębinowe mają 3,5% szansy początku i 3–7 kroków wzrostu. Odkrywki mają 2% szansy początku, jeden wystający blok i do trzech dodatkowych sąsiadujących pól ziemi. Oddzielny RNG odkrywek zachowuje niezależność żył głębinowych. Miejsce HomeCrystal jest nadal wybierane jako płaskie 3×3 bez rudy i drzew najbliżej środka, z cache dachów i zachowanym awaryjnym tarasem. Limit zoomu jest dostosowany do widoku całej większej wyspy.
+
+Pomiar headless sprzed wydzielenia generowania do workera, Godot 4.7.2 dla seeda **12345**: **186 673 pełne voxele**, **28 357 bloków rudy**, **355 drzew**, **114 niepustych chunków**, zasięg **112×45×109**, **9148 punktów nawigacji**. Generowanie sceny trwało około **26,5 s**; zlecenie pojedynczego kopania około **9 ms**, z aktualizacją dwóch chunków. Czas zlecenia nie obejmuje ukończenia pracy asynchronicznej. Testy płaskowyżów sprawdzają duże płaskie pola 7×7, kilkuklockowe klify i naturalne miejsce bazy dla 16 seedów.
+
+Aktualny podgląd: [płaskowyże](output/large-island-overview.png), [baza](output/large-island-detail.png), [zwężający się spód](output/large-island-underside.png). Renderowany zestaw Forward+/D3D12 przeszedł 34 sprawdzenia. [large-world-metrics.json](output/large-world-metrics.json) zawiera ostatni pomiar renderowany (generowanie około 29,2 s).
+
+Walidacja bieżącej mapy: **881 sprawdzeń headless PASS** w zestawach `large_world` (31), `floating_island` (326, w tym 16 seedów i awaryjna baza w gęstym lesie), `large_navigation` (138), `async_chunks` (101), `save_load` (108) i `voxel_poc` (177), oraz **34 sprawdzenia renderowane PASS**. Profil asynchronicznego kopania na wyspie seeda 93177: physics tick około **0,76 ms**, BFS w WorkerThreadPool około **224 ms**. Nowa Gra korzysta teraz z generowania asynchronicznego i ekranu ładowania; zobacz [LOADING_SCREEN.md](LOADING_SCREEN.md).
+
+Poniższy opis zachowuje historyczne dane etapu **64×48×64**; pliki podglądów i metryk są aktualizowane przez testy dla bieżącej mapy.
+
 **F5 → Nowa Gra** uruchamia teraz świat **64×48×64** z proceduralnym niebem, SSAO, ACES, miękkimi cieniami i lokalną mgłą pod wyspą. Ustawienia zapisano w projekcie. Kamera zaczyna ponad bazą i pokazuje większy obszar; rolka przybliża, WASD przesuwa widok, MMB obraca.
 
 ## Wymiary i indeksowanie

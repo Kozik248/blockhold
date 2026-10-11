@@ -74,7 +74,7 @@ func _check_detached(integrity: Node, data: PackedByteArray, expected: Array[Vec
 
 
 func _test_indexing() -> void:
-	_check(Integrity.DIMENSIONS == Vector3i(64, 48, 64) and VOLUME == 196608, "world has independent 64 x 48 x 64 dimensions")
+	_check(Integrity.DIMENSIONS == Vector3i(128, 64, 128) and VOLUME == 1048576, "world has independent 128 x 64 x 128 dimensions")
 	_check(Integrity.index_of(Vector3i(0, 0, 0)) == 0, "first cell index")
 	_check(Integrity.index_of(Vector3i(1, 0, 0)) == 1, "x index stride")
 	_check(Integrity.index_of(Vector3i(0, 0, 1)) == SIZE_X, "z index stride")

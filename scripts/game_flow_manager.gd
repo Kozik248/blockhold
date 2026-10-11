@@ -4,9 +4,10 @@ extends CanvasLayer
 ## globalną pauzą; załadowana w tle druga wyspa nie pauzuje pierwszej.
 
 signal state_changed(new_state: int)
-enum State { RUNNING, PAUSED, GAME_OVER, TRANSITIONING }
+enum State { RUNNING, PAUSED, GAME_OVER, TRANSITIONING, LOADING }
 const MenuTheme = preload("res://scripts/game_menu_theme.gd")
 const SettingsScene = preload("res://scenes/settings_menu.tscn")
+const LoadingScene = preload("res://scenes/loading_screen.tscn")
 @export_file("*.tscn") var game_scene := "res://scenes/main.tscn"
 @export_file("*.tscn") var menu_scene := "res://scenes/main_menu.tscn"
 @export var world_path: NodePath = ^"../VoxelWorldManager"
@@ -15,6 +16,7 @@ var _world: Node3D
 var _crystal: Node3D
 var _pause_menu: Control
 var _game_over: Control
+var _loading_screen: Control
 var _resume: Button
 var _save: Button
 var _load: Button
@@ -48,14 +50,52 @@ func _ready() -> void:
 	add_child(_settings)
 	_settings.back_requested.connect(close_settings)
 	_settings.close()
+	_loading_screen = LoadingScene.instantiate() as Control
+	_loading_screen.name = "LoadingScreen"
+	_loading_screen.theme = MenuTheme.create()
+	add_child(_loading_screen)
+	_loading_screen.get_node("Center/Content/MainMenu").pressed.connect(return_to_menu)
+	_loading_screen.hide()
 	_world = get_node_or_null(world_path) as Node3D
 	if _world == null:
 		push_error("GameFlowManager requires VoxelWorldManager at world_path.")
 		set_process_input(false)
 		return
 	_bind_crystal()
+	_world.world_generation_started.connect(_on_generation_started)
+	_world.world_generation_complete.connect(_on_generation_complete)
+	_world.world_generation_failed.connect(_on_generation_failed)
 	_refresh_save_availability()
 	_check_restored_defeat.call_deferred()
+	_start_initial_generation.call_deferred()
+
+
+func _start_initial_generation() -> void:
+	if owns_game_scene() and _world._initial_generation_pending:
+		start_new_game()
+
+
+func start_new_game() -> bool:
+	if not owns_game_scene() or _world.is_world_generating() or _world.preset != 7:
+		return false
+	return _world.begin_world_generation()
+
+
+func _on_generation_started() -> void:
+	if owns_game_scene():
+		_set_state(State.LOADING)
+		_loading_screen.get_node("Center/Content/Status").text = "Przygotowujemy wyspę i płaskowyże."
+
+
+func _on_generation_complete() -> void:
+	if owns_game_scene() and state == State.LOADING:
+		_bind_crystal()
+		_set_state(State.RUNNING)
+
+
+func _on_generation_failed(message: String) -> void:
+	if owns_game_scene() and state == State.LOADING:
+		_loading_screen.get_node("Center/Content/Status").text = message
 
 
 func _check_restored_defeat() -> void:
@@ -190,7 +230,7 @@ func resume_game() -> bool:
 
 
 func _on_crystal_destroyed() -> void:
-	if not owns_game_scene() or state in [State.GAME_OVER, State.TRANSITIONING]:
+	if not owns_game_scene() or state in [State.GAME_OVER, State.TRANSITIONING, State.LOADING]:
 		return
 	_set_state(State.GAME_OVER) # Porażka ma pierwszeństwo również nad pauzą.
 	_restart.grab_focus()
@@ -204,6 +244,7 @@ func _set_state(next: State) -> void:
 	_cancel_pending_input()
 	_pause_menu.visible = state == State.PAUSED and not _settings_open
 	_game_over.visible = state == State.GAME_OVER
+	_loading_screen.visible = state == State.LOADING
 	_owns_pause = state != State.RUNNING
 	get_tree().paused = _owns_pause
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

@@ -94,7 +94,7 @@ func _test_generation() -> void:
 		world.generate_island(seed_value)
 		var data: PackedByteArray = world.voxels.duplicate()
 		var anchors: Array[Vector3i] = world.island_anchors.duplicate()
-		_check(data.size() == Integrity.VOLUME, "seed %d: complete 64 x 48 x 64 voxel data" % seed_value)
+		_check(data.size() == Integrity.VOLUME, "seed %d: complete 128 x 64 x 128 voxel data" % seed_value)
 		if data.size() != Integrity.VOLUME:
 			continue
 		_check(world.last_island_seed == seed_value, "seed %d: actual seed recorded" % seed_value)
@@ -140,6 +140,7 @@ func _test_generation() -> void:
 					surface_ore += int(_sample(data, top) == Catalog.BlockType.ORE)
 		_check(natural_roofs, "seed %d: surface columns end in soil or visible ore" % seed_value)
 		_check(surface_ore > 0, "seed %d: surface outcroppings supplement the deep ore veins" % seed_value)
+		_test_plateaus(world, seed_value)
 		var upper_width := 0
 		for y in range(floori(float(lowest + highest) / 2.0), highest + 1):
 			upper_width = maxi(upper_width, slices[y])
@@ -156,6 +157,39 @@ func _test_generation() -> void:
 			_check(previous != data, "seed %d: distinct seed changes voxel terrain" % seed_value)
 		previous = data
 	world.free()
+
+
+func _test_plateaus(world: Node, seed_value: int) -> void:
+	var heights := PackedInt32Array()
+	heights.resize(SIZE_X * SIZE_Z)
+	heights.fill(-1)
+	var levels: Dictionary = {}
+	for z in range(1, SIZE_Z - 1):
+		for x in range(1, SIZE_X - 1):
+			var top: Vector3i = world._top_cell(x, z)
+			if top.y >= SIZE_Y / 2 and world.get_voxel_material(top) == Catalog.BlockType.DIRT:
+				heights[x + SIZE_X * z] = top.y
+				levels[top.y] = true
+	var flat_patches := 0
+	var cliffs := 0
+	for z in range(4, SIZE_Z - 4):
+		for x in range(4, SIZE_X - 4):
+			var height := heights[x + SIZE_X * z]
+			if height < 0:
+				continue
+			var flat := true
+			for dz in range(-3, 4):
+				for dx in range(-3, 4):
+					if heights[x + dx + SIZE_X * (z + dz)] != height:
+						flat = false
+			for offset in [1, SIZE_X]:
+				var neighbor := heights[x + SIZE_X * z + offset]
+				cliffs += int(neighbor >= 0 and absi(neighbor - height) >= 3)
+			flat_patches += int(flat)
+	_check(flat_patches >= 20, "seed %d: broad upper plateaus contain many clear 7x7 building patches (%d)" % [seed_value, flat_patches])
+	_check(levels.size() >= 3 and cliffs > 20, "seed %d: several plateau levels meet at multi-block cliffs" % seed_value)
+	var base: Vector3i = world._find_base_site()
+	_check(base.y >= SIZE_Y / 2, "seed %d: natural terraces provide an upper base without sculpting a fallback" % seed_value)
 
 
 func _test_surface_ore_controls() -> void:

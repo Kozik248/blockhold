@@ -44,6 +44,7 @@ func _escape(echo: bool = false) -> void:
 
 
 func _click(button: Button) -> void:
+	var starts_world := button.name in ["Start", "Restart"]
 	# Containers lay out newly shown modals at the next frame.
 	await process_frame
 	var point := button.get_global_rect().get_center()
@@ -61,6 +62,15 @@ func _click(button: Button) -> void:
 	Input.parse_input_event(event)
 	await process_frame
 	await process_frame
+	if starts_world and current_scene != null and current_scene.has_node("VoxelWorldManager"):
+		var world := current_scene.get_node("VoxelWorldManager")
+		var flow := current_scene.get_node("GameFlowManager")
+		_check(flow.state == Flow.State.LOADING and paused and flow.get_node("LoadingScreen").visible,
+			"Start/Restart shows a loading screen and pauses simulation immediately")
+		var deadline := Time.get_ticks_msec() + 120000
+		while world.is_world_generating() and Time.get_ticks_msec() < deadline:
+			await process_frame
+		_check(not world.is_world_generating(), "background generation finishes before gameplay assertions")
 
 
 func _save(name: String) -> void:

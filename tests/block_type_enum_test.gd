@@ -78,7 +78,7 @@ func _compressed_round_trip(encoded: PackedByteArray) -> void:
 	var restored: Dictionary = reader.get_var(false)
 	reader.close()
 	_check(restored.voxels is PackedByteArray and restored.voxels.size() == Integrity.VOLUME,
-		"196608-cell world remains a PackedByteArray after load")
+		"million-cell world remains a PackedByteArray after load")
 	_check(restored.voxels == voxels and restored.pending_voxels == blueprints,
 		"world and blueprint buffers round-trip byte-for-byte")
 	var material: Catalog.BlockType = int(restored.material_id) as Catalog.BlockType

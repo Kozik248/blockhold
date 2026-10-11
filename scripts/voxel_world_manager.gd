@@ -1,9 +1,12 @@
 class_name VoxelWorldManager
 extends Node3D
-## Świat 64×48×64. Voxel = bajt danych, nie osobny Node3D.
+## Świat 128×64×128. Voxel = bajt danych, nie osobny Node3D.
 
 signal blueprints_changed
 signal world_reset
+signal world_generation_started
+signal world_generation_complete
+signal world_generation_failed(message: String)
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Debris = preload("res://scripts/debris_block.gd")
@@ -17,6 +20,7 @@ const DustScene := preload("res://scenes/voxel_dust.tscn")
 const ChunkMesher = preload("res://scripts/voxel_chunk_mesher.gd")
 const ChunkJob = preload("res://scripts/voxel_chunk_job.gd")
 const IntegrityJob = preload("res://scripts/voxel_integrity_job.gd")
+const GenerationJob = preload("res://scripts/voxel_generation_job.gd")
 const SIZE_X := Integrity.SIZE_X
 const SIZE_Y := Integrity.SIZE_Y
 const SIZE_Z := Integrity.SIZE_Z
@@ -25,17 +29,29 @@ const DEMO_SIZE := 16 # Historyczne demonstratory zachowują swój układ.
 const VOLUME := Integrity.VOLUME
 const RENDER_CHUNK_SIZE := 16
 const STARTING_CIVILIANS := 4
+const ISLAND_TERRACE_HEIGHT := GenerationJob.ISLAND_TERRACE_HEIGHT
 const NO_BUILD_HIT := Vector3i(-999, -999, -999)
 
 @export_enum("Tower", "Solid chunk", "Stairs + Worker", "Mine + Haul + Build", "Siege + Crystal", "Knight + Combat", "Builder sandbox", "Floating island") var preset := 0
 @export var island_seed: int = 0 # 0 = nowy losowy seed przy każdym resecie.
-@export_range(0.0, 1.0) var tree_probability := 0.05
-@export_range(0.0, 1.0, 0.01) var surface_ore_probability := 0.03
+@export_range(0.0, 1.0) var tree_probability := 0.04
+@export_range(0.0, 1.0, 0.01) var surface_ore_probability := 0.02
 var last_island_seed: int = 0
 var island_anchors: Array[Vector3i] = []
 var base_cell := Vector3i(-1, -1, -1)
 var _trees: Dictionary = {} # Podpora -> TreeEntity (nigdy nie trafia do voxels).
 var _resetting_environment := false
+var _initial_generation_pending := false
+var _generation_task_id := -1
+var _generation_job: RefCounted
+var _generation_result: Dictionary = {}
+var _generation_chunk_keys: Array = []
+var _generation_tree_cursor := 0
+var _generation_chunk_cursor := 0
+var _generation_active := false
+var _generation_previous_process_mode := Node.PROCESS_MODE_INHERIT
+var _generation_process_modes: Dictionary = {}
+var last_generation_slice_usec := 0
 @export var generate_on_ready := true
 @export var audio_feedback_enabled := true
 @export var enable_controls := true
@@ -197,7 +213,119 @@ func _ready() -> void:
 		if saves.apply_pending_load(self) == OK:
 			return # Nie generuj losowej wyspy ani darmowego startu przed restore.
 	if generate_on_ready:
-		_generate_demo()
+		if preset == 7 and get_tree().current_scene == get_parent():
+			_initial_generation_pending = true # GameFlowManager owns the loading UI.
+		else:
+			_generate_demo() # Isolated tool/test scenes retain the synchronous API.
+
+
+func is_world_generating() -> bool:
+	return _generation_active
+
+
+func begin_world_generation() -> bool:
+	if _generation_active or not is_inside_tree() or preset != 7:
+		return false
+	_initial_generation_pending = false
+	_generation_active = true
+	_generation_previous_process_mode = process_mode
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	world_generation_started.emit()
+	_reset_world_for_generation()
+	_free_render_chunks()
+	_mesh.mesh = null
+	_shape.shape = null
+	_generation_process_modes.clear()
+	for child in get_children():
+		_generation_process_modes[child] = child.process_mode
+		child.process_mode = Node.PROCESS_MODE_DISABLED
+	_generation_job = GenerationJob.new()
+	_generation_job.seed_value = island_seed if island_seed != 0 else int(randi() & 0x7fffffff) + 1
+	_generation_job.tree_probability = tree_probability
+	_generation_job.surface_ore_probability = surface_ore_probability
+	_generation_job.special_arrays = _snapshot_special_arrays()
+	_generation_task_id = WorkerThreadPool.add_task(_generation_job._generate_island_thread, true, "World Generation")
+	return true
+
+
+func _poll_world_generation() -> void:
+	if _generation_task_id >= 0:
+		if not WorkerThreadPool.is_task_completed(_generation_task_id):
+			return
+		WorkerThreadPool.wait_for_task_completion(_generation_task_id) # Completed task only.
+		_generation_task_id = -1
+		_generation_result = _generation_job.take_result()
+		_generation_job = null
+		if _generation_result.is_empty():
+			_cancel_world_generation()
+			world_generation_failed.emit("Nie udało się wygenerować świata.")
+			return
+		voxels = _generation_result.voxels
+		last_island_seed = _generation_result.seed
+		island_anchors = _generation_result.anchors
+		base_cell = _generation_result.base
+		_crystal.cell = base_cell
+		_integrity.set_anchors(island_anchors)
+		_generation_chunk_keys = _generation_result.chunks.keys()
+		_resetting_environment = true
+		_pathfinder.begin_generated_rebuild(voxels, _generation_result.solid_ids,
+			_generation_result.walkable_ids, _generation_result.tree_occupancy)
+	var started := Time.get_ticks_usec()
+	# Nodes and physics uploads stay on the main thread, spread across frames.
+	while _generation_tree_cursor < _generation_result.trees.size():
+		spawn_tree(_generation_result.trees[_generation_tree_cursor])
+		_generation_tree_cursor += 1
+		if Time.get_ticks_usec() - started >= 2000:
+			break
+	if _generation_chunk_cursor < _generation_chunk_keys.size():
+		var key: Vector3i = _generation_chunk_keys[_generation_chunk_cursor]
+		_apply_chunk_geometry(key, _generation_result.chunks[key])
+		_generation_result.chunks.erase(key)
+		_chunk_revisions[key] = 1
+		_chunk_applied[key] = 1
+		_generation_chunk_cursor += 1
+	_pathfinder.advance_generated_rebuild(2000)
+	last_generation_slice_usec = Time.get_ticks_usec() - started
+	if _generation_tree_cursor < _generation_result.trees.size() \
+			or _generation_chunk_cursor < _generation_chunk_keys.size() or _pathfinder.is_update_pending():
+		return
+	_generation_result = {}
+	_generation_chunk_keys.clear()
+	_generation_tree_cursor = 0
+	_generation_chunk_cursor = 0
+	_resetting_environment = false
+	process_mode = _generation_previous_process_mode
+	_restore_generation_process_modes()
+	_tasks.rebuild_workstations()
+	_finish_demo_startup()
+	_generation_active = false
+	world_generation_complete.emit()
+
+
+func _restore_generation_process_modes() -> void:
+	for child: Node in _generation_process_modes:
+		if is_instance_valid(child):
+			child.process_mode = _generation_process_modes[child]
+	_generation_process_modes.clear()
+
+
+func _cancel_world_generation() -> void:
+	var was_generating := _generation_active
+	if _generation_task_id >= 0:
+		_generation_job.cancel()
+		# Cooperative cancellation checks bound shutdown to the current work slice.
+		WorkerThreadPool.wait_for_task_completion(_generation_task_id)
+	_generation_task_id = -1
+	_generation_job = null
+	_generation_result = {}
+	_generation_chunk_keys.clear()
+	_generation_tree_cursor = 0
+	_generation_chunk_cursor = 0
+	_generation_active = false
+	_resetting_environment = false
+	if was_generating:
+		process_mode = _generation_previous_process_mode
+	_restore_generation_process_modes()
 
 
 func serialize() -> Dictionary:
@@ -283,6 +411,7 @@ func deserialize(data: Dictionary) -> Error:
 	var error: Error = validator.validate(data)
 	if error != OK:
 		return error # Bezpieczna granica: obecny świat nadal istnieje w całości.
+	_cancel_world_generation()
 	_resetting_environment = true
 	_stop_world_audio()
 	_cancel_chunk_updates(true)
@@ -458,7 +587,7 @@ func get_weapon_racks() -> Array[WeaponRack]:
 	return racks
 
 
-func _generate_demo() -> void:
+func _reset_world_for_generation() -> void:
 	_stop_world_audio()
 	_resetting_environment = true
 	_cancel_chunk_updates(true)
@@ -526,6 +655,11 @@ func _generate_demo() -> void:
 	_rearm_requested = false
 	_wave_time = 0.0
 	_clear_debris()
+
+
+func _generate_demo() -> void:
+	_cancel_world_generation()
+	_reset_world_for_generation()
 	if preset == 7:
 		generate_island(island_seed)
 		_spawn_island_trees()
@@ -591,6 +725,10 @@ func _generate_demo() -> void:
 	# Wstępny cache oblężenia należy do ładowania mapy, nie pierwszego
 	# physics ticku wroga. Późniejsze korekty dużych fal są time-sliced.
 	_pathfinder.flush_updates(preset in [4, 5, 7])
+	_finish_demo_startup()
+
+
+func _finish_demo_startup() -> void:
 	var spawn_cell := Vector3i(-1, -1, -1)
 	if preset == 2:
 		spawn_cell = Vector3i(2, 0, 8)
@@ -641,119 +779,28 @@ func _generate_demo() -> void:
 			pivot = to_global(Vector3(base_cell) + Vector3(0.5, 0.0, 0.5))
 		# Większa odległość pokazuje całe plateau; rolka pozwala przybliżyć bazę.
 		var overview_zoom := maxf(SIZE_X, SIZE_Z) * 1.28
+		if preset == 7:
+			camera_rig.max_zoom = maxf(camera_rig.max_zoom, overview_zoom)
 		camera_rig.set_view(pivot, 40.0, -40.0 if preset == 7 else (-57.5 if preset >= 4 else -35.0), overview_zoom if preset == 7 else 34.0, preset == 7)
 	world_reset.emit()
 
 
 func generate_island(seed_value: int) -> void:
-	# Dane terenu są deterministyczne dla podanego seeda. Zero wybiera nowy.
-	last_island_seed = seed_value if seed_value != 0 else int(randi() & 0x7fffffff) + 1
-	voxels.resize(VOLUME)
-	voxels.fill(Blocks.BlockType.AIR)
-	var noise := FastNoiseLite.new()
-	noise.seed = last_island_seed
-	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	# Około trzech szerokich pól szumu wzdłuż wyspy, niezależnie od wymiarów.
-	noise.frequency = 3.04 / float(maxi(SIZE_X, SIZE_Z))
-	noise.fractal_octaves = 3
-	var rng := RandomNumberGenerator.new()
-	rng.seed = last_island_seed
-	var center := Vector3(SIZE_X * 0.5, SIZE_Y * 0.5, SIZE_Z * 0.5)
-	# Znormalizowana elipsoida: rozłożyste plateau i wąski dolny szpic.
-	# Szum jest próbkowany w 3D, więc zmienia również ściany i spód bryły.
-	for y in range(1, SIZE_Y - 1):
-		var taper := smoothstep(SIZE_Y * 0.04, center.y, float(y))
-		var radius_x := lerpf(SIZE_X * 0.09, SIZE_X * 0.42, taper)
-		var radius_z := lerpf(SIZE_Z * 0.09, SIZE_Z * 0.42, taper)
-		for z in range(1, SIZE_Z - 1):
-			for x in range(1, SIZE_X - 1):
-				var p := Vector3(x + 0.5, y + 0.5, z + 0.5) - center
-				var vertical_radius := SIZE_Y * (0.22 if p.y >= 0.0 else 0.44)
-				var normalized := Vector3(p.x / radius_x, p.y / vertical_radius, p.z / radius_z)
-				var density := 1.0 - normalized.length_squared() + noise.get_noise_3d(x, y, z) * 0.23
-				if density > 0.0:
-					voxels[Integrity.index_of(Vector3i(x, y, z))] = Blocks.BlockType.STONE
-	# Usuwamy odizolowane piksele szumu jeszcze przed tworzeniem fizyki.
-	island_anchors.clear()
-	for x in [SIZE_X / 2 - 1, SIZE_X / 2]:
-		for z in [SIZE_Z / 2 - 1, SIZE_Z / 2]:
-			var anchor := Vector3i(x, floori(SIZE_Y * 0.375), z)
-			if get_voxel_material(anchor) != Blocks.BlockType.AIR:
-				island_anchors.append(anchor)
-	var check := StructuralIntegrityManager.new()
-	check.set_anchors(island_anchors)
-	for cell in check.find_detached(voxels):
-		voxels[Integrity.index_of(cell)] = Blocks.BlockType.AIR
-	check.free()
-	for z in range(1, SIZE_Z - 1):
-		for x in range(1, SIZE_X - 1):
-			var top := _top_cell(x, z)
-			if top.y < 1:
-				continue
-			var depth := rng.randi_range(1, 2)
-			for offset in range(depth):
-				var cell := top + Vector3i.DOWN * offset
-				if get_voxel_material(cell) == Blocks.BlockType.STONE:
-					voxels[Integrity.index_of(cell)] = Blocks.BlockType.DIRT
-	# Około 10% wnętrza skały w krótkich, sąsiadujących żyłach. Start żyły
-	# jest losowy, wzrost nie przekracza powietrza ani warstwy ziemi.
-	var ore_candidates: Array[Vector3i] = []
-	for y in range(2, SIZE_Y - 2):
-		for z in range(2, SIZE_Z - 2):
-			for x in range(2, SIZE_X - 2):
-				var cell := Vector3i(x, y, z)
-				if _interior_rock(cell):
-					ore_candidates.append(cell)
-	for start in ore_candidates:
-		if rng.randf() > 0.04:
-			continue
-		var cell := start
-		for step in range(rng.randi_range(2, 5)):
-			if _interior_rock(cell):
-				voxels[Integrity.index_of(cell)] = Blocks.BlockType.ORE
-			var options: Array[Vector3i] = []
-			for direction: Vector3i in Integrity.NEIGHBORS:
-				if _interior_rock(cell + direction):
-					options.append(cell + direction)
-			if options.is_empty():
-				break
-			cell = options[rng.randi_range(0, options.size() - 1)]
-	# Ekonomia startowa zawsze ma co najmniej jedną użyteczną żyłę.
-	if not voxels.has(Blocks.BlockType.ORE) and not ore_candidates.is_empty():
-		var first := ore_candidates[rng.randi_range(0, ore_candidates.size() - 1)]
-		voxels[Integrity.index_of(first)] = Blocks.BlockType.ORE
-		for direction: Vector3i in Integrity.NEIGHBORS:
-			if _interior_rock(first + direction):
-				voxels[Integrity.index_of(first + direction)] = Blocks.BlockType.ORE
-				break
-	# Oddzielny przebieg/RNG zachowuje rozkład skały i dawnych żył głębinowych.
-	_generate_surface_ore()
+	var job := GenerationJob.new()
+	job.surface_ore_probability = surface_ore_probability
+	job.generate_island(seed_value)
+	voxels = job.voxels
+	last_island_seed = job.last_island_seed
+	island_anchors = job.island_anchors
 
 
 func _generate_surface_ore() -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = last_island_seed ^ 0x6f7265
-	for z in range(1, SIZE_Z - 1):
-		for x in range(1, SIZE_X - 1):
-			var top := _top_cell(x, z)
-			# Tylko istniejąca warstwa ziemi: nic w pustce ani na obrzeżach.
-			if get_voxel_material(top) != Blocks.BlockType.DIRT or rng.randf() >= surface_ore_probability:
-				continue
-			voxels[Integrity.index_of(top)] = Blocks.BlockType.ORE
-			var raised := top + Vector3i.UP
-			# contains() dopuszcza ostatnią warstwę, lecz margines musi być pusty.
-			if Integrity.contains(raised) and raised.y < SIZE_Y - 1 \
-					and get_voxel_material(raised) == Blocks.BlockType.AIR:
-				voxels[Integrity.index_of(raised)] = Blocks.BlockType.ORE
-
-
-func _interior_rock(cell: Vector3i) -> bool:
-	if get_voxel_material(cell) != Blocks.BlockType.STONE:
-		return false
-	for direction: Vector3i in Integrity.NEIGHBORS:
-		if get_voxel_material(cell + direction) == Blocks.BlockType.AIR:
-			return false
-	return true
+	var job := GenerationJob.new()
+	job.voxels = voxels
+	job.last_island_seed = last_island_seed
+	job.surface_ore_probability = surface_ore_probability
+	job._generate_surface_ore()
+	voxels = job.voxels
 
 
 func _top_cell(x: int, z: int) -> Vector3i:
@@ -764,6 +811,8 @@ func _top_cell(x: int, z: int) -> Vector3i:
 
 
 func _spawn_island_trees() -> void:
+	# Czterokrotna powierzchnia daje znacznie więcej drzew przy 4% pokrycia,
+	# pozostawiając otwarte półki do budowy bazy.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = last_island_seed ^ 0x51f03
 	_resetting_environment = true # Jedna aktualizacja maski po całym generowaniu.
@@ -780,18 +829,27 @@ func _spawn_island_trees() -> void:
 func _find_base_site() -> Vector3i:
 	var best := Vector3i(-1, -1, -1)
 	var score := INF
+	# Cache dachów: przy milionowej mapie nie skanujemy każdej z dziewięciu
+	# kolumn od nowa dla każdego kandydata na bazę.
+	var tops: Array[Vector3i] = []
+	tops.resize(SIZE_X * SIZE_Z)
+	for z in range(SIZE_Z):
+		for x in range(SIZE_X):
+			tops[x + SIZE_X * z] = _top_cell(x, z)
 	# Płaskie 3×3 ziemi bez drzew i rudy: czyste pole Kryształu i cywilów.
 	for z in range(3, SIZE_Z - 3):
 		for x in range(3, SIZE_X - 3):
-			var top := _top_cell(x, z)
+			var top := tops[x + SIZE_X * z]
+			var distance := Vector2(x + 0.5 - SIZE_X * 0.5, z + 0.5 - SIZE_Z * 0.5).length_squared()
+			if distance >= score or get_voxel_material(top) != Blocks.BlockType.DIRT:
+				continue
 			var valid := top.y > 1 and top.y < SIZE_Y - 2
 			for dz in range(-1, 2):
 				for dx in range(-1, 2):
-					var neighbor := _top_cell(x + dx, z + dz)
+					var neighbor := tops[x + dx + SIZE_X * (z + dz)]
 					if neighbor.y != top.y or get_voxel_material(neighbor) != Blocks.BlockType.DIRT \
 							or tree_at(neighbor) != null:
 						valid = false
-			var distance := Vector2(x + 0.5 - SIZE_X * 0.5, z + 0.5 - SIZE_Z * 0.5).length_squared()
 			if valid and distance < score:
 				best = top
 				score = distance
@@ -934,7 +992,7 @@ func clear_pending_player_input() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not enable_controls:
+	if not enable_controls or _generation_active or get_tree().paused:
 		return
 	var has_controller := has_node("../PlayerController")
 	if event is InputEventMouseButton and event.pressed:
@@ -968,11 +1026,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _generation_active or get_tree().paused:
+		return
 	# Stan świata/AI zmieniamy tylko na main thread. Ciężkie obliczenia
 	# WorkerThreadPool wykonuje na niezmiennych kopiach buforów.
 	_feedback_budget = feedback_effects_per_tick
 	if _reset_requested:
 		_reset_requested = false
+		if preset == 7 and get_tree().current_scene == get_parent():
+			begin_world_generation()
+			return
 		_generate_demo()
 	if _clear_enemies_requested:
 		_clear_enemies_requested = false
@@ -2037,6 +2100,8 @@ func _craft_output_positions(cell: Vector3i, count: int = 2, material_id: Blocks
 
 
 func can_issue_orders() -> bool:
+	if _generation_active:
+		return false
 	if is_inside_tree() and get_tree().paused:
 		return false
 	return preset not in [4, 5, 7] or _crystal.is_alive()
@@ -2513,6 +2578,11 @@ func _kick_chunk_jobs() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _generation_active:
+		_poll_world_generation()
+		return
+	if get_tree().paused:
+		return
 	_reap_retired_integrity_jobs()
 	_kick_integrity_job()
 	_poll_integrity_job()
@@ -2704,6 +2774,7 @@ func flush_chunk_updates() -> void:
 
 
 func _exit_tree() -> void:
+	_cancel_world_generation()
 	_stop_world_audio()
 	# Żadnych callbacków do usuniętej sceny. Pozostaje najwyżej mała pula jobów.
 	if not _integrity_job.is_empty():
