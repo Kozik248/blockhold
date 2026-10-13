@@ -1,12 +1,18 @@
 class_name WeaponRack
 extends Node3D
+var faction_id: int = Faction.Id.PLAYER
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const Equipment = preload("res://scripts/equipment_catalog.gd")
 ## Jeden dostarczony miecz = jedno przezbrojenie, bez darmowego ekwipunku.
 
 signal equipment_changed
 @export var cell := Vector3i(4, 0, 8)
-var charges := 0
+var equipment_resource_id := 0
+var charges := 0:
+	set(value):
+		charges = value
+		if charges == 0: equipment_resource_id = 0
 var _world: Node3D
 var _active := false
 var built_block := false
@@ -17,7 +23,14 @@ const INVALID := Vector3i(-1, -1, -1)
 
 
 func serialize() -> Dictionary:
-	return {"cell": cell, "built_block": built_block, "charges": charges, "active": _active}
+	return {"cell": cell, "built_block": built_block, "charges": charges, "active": _active,
+		"equipment_resource_id": get_equipment_resource_id(), "equipment_key": Equipment.KNIGHT_KEY if charges == 1 else ""}
+
+
+func get_equipment_resource_id() -> int:
+	if charges == 0: return 0
+	equipment_resource_id = _world.reserve_resource_id(equipment_resource_id)
+	return equipment_resource_id
 
 
 ## Rezerwacja konkretnego rycerza nie przeżywa odczytu. Ładunek miecza
@@ -26,6 +39,8 @@ func deserialize(data: Dictionary) -> void:
 	cell = data.get("cell", cell)
 	built_block = bool(data.get("built_block", built_block))
 	charges = clampi(int(data.get("charges", 0)), 0, 1)
+	equipment_resource_id = int(data.get("equipment_resource_id", 0)) if charges == 1 else 0
+	if charges == 1: get_equipment_resource_id()
 	_active = bool(data.get("active", true))
 	_equipment_owner = null
 	_supply_poll = 0.0
@@ -42,7 +57,7 @@ func _ready() -> void:
 		_add_box("Post" + str(side), Vector3(0.1, 1.0, 0.12), Vector3(side * 0.37, 0.5, 0.15), wood)
 	var sword := MeshInstance3D.new()
 	sword.name = "Sword"
-	sword.mesh = BlockCatalog.resource_mesh(BlockCatalog.BlockType.SWORD)
+	sword.mesh = BlockCatalog.resource_mesh(Equipment.material_for(Equipment.KNIGHT_KEY) as Catalog.BlockType)
 	sword.position = Vector3(0, 0.65, -0.04)
 	sword.rotation.x = PI * 0.5
 	sword.scale = Vector3.ONE * 1.8
@@ -76,6 +91,8 @@ func _add_box(item_name: String, size: Vector3, offset: Vector3, material: Mater
 
 func configure(world: Node3D) -> void:
 	_world = world
+	if world.has_method("get_entity_id"):
+		world.get_entity_id(self)
 	_update_transform()
 
 
@@ -91,13 +108,14 @@ func set_active(active: bool) -> void:
 	if not active and _active:
 		# Destrukcja zwraca ekwipunek; reset świata zeruje go przed tą funkcją.
 		var count := charges
+		var item_id := get_equipment_resource_id()
 		charges = 0
 		_equipment_owner = null
 		_active = false
 		if is_instance_valid(_world):
 			_world.get_node("TaskManager").cancel_rack(get_instance_id())
 			if count > 0 and not _world.get("_resetting_environment"):
-				_world.spawn_debris(BlockCatalog.BlockType.SWORD, global_position + Vector3.UP * 0.7)
+				_world.spawn_resource_with_id(Equipment.material_for(Equipment.KNIGHT_KEY) as Catalog.BlockType, global_position + Vector3.UP * 0.7, item_id)
 	_active = active
 	_update_transform()
 	_refresh_visuals()
@@ -179,7 +197,7 @@ func can_access_from(stand: Vector3i) -> bool:
 	return true
 
 
-func get_access_cell(from_cell: Vector3i) -> Vector3i:
+func get_access_cell(from_cell: Vector3i, worker: WorkerAI = null) -> Vector3i:
 	if not is_available():
 		return INVALID
 	var nav: VoxelPathfinder = _world.get_node("VoxelPathfinder")
@@ -195,6 +213,7 @@ func get_access_cell(from_cell: Vector3i) -> Vector3i:
 	for stand in candidates:
 		if not can_access_from(stand):
 			continue
+		if worker != null and not _world.worker_traffic.stand_available(worker, stand): continue
 		var route := nav.find_path_from_occupied_start(from_cell, stand)
 		if not route.is_empty() and route.size() < cost:
 			best = stand
@@ -206,17 +225,19 @@ func accept_delivery(worker: Node3D, task_id: int) -> bool:
 	if not needs_supply() or not is_instance_valid(worker) or worker.get("_world") != _world \
 			or not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN \
 			or worker.state != WorkerAI.State.MOVING_TO_TASK or worker.is_moving or not worker._at_anchor \
-			or worker.carried_material != BlockCatalog.BlockType.SWORD or not can_access_from(worker.current_cell):
+			or worker.carried_material != Equipment.material_for(Equipment.KNIGHT_KEY) or not can_access_from(worker.current_cell):
 		return false
 	var manager: TaskManager = _world.get_node("TaskManager")
 	var task: Dictionary = worker.current_task
 	if task.get("id", -1) != task_id or task.get("type", -1) != TaskManager.TaskType.SUPPLY_RACK \
-			or manager.get_supply_rack(task) != self or not manager.owns_task(task_id, worker.get_instance_id()) \
-			or not manager.consume_resources(task_id, worker.get_instance_id(), worker.carried_material):
+			or manager.get_supply_rack(task) != self or not manager.owns_task(task_id, worker.get_instance_id()):
 		return false
+	var item_id: int = worker.get_carried_resource_id()
+	if item_id <= 0 or not manager.consume_resources(task_id, worker.get_instance_id(), worker.carried_material): return false
 	# Po odbiorze miecz istnieje wyłącznie jako jeden ładunek stojaka.
 	worker.carried_material = Catalog.BlockType.AIR
 	charges = 1
+	equipment_resource_id = item_id
 	manager.complete_task(task_id, worker.get_instance_id())
 	_refresh_visuals()
 	return true
@@ -250,6 +271,12 @@ func consume_equipment(worker: Node3D) -> bool:
 			or worker._equip_rack == null or worker._equip_rack.get_ref() != self \
 			or not can_access_from(worker.current_cell):
 		return false
+	# Commit both owners before publishing equipment_changed; save callbacks see one owner.
+	var item_id := get_equipment_resource_id()
+	var definition := Equipment.definition(Equipment.KNIGHT_KEY)
+	if item_id <= 0 or definition.is_empty(): return false
+	worker.equipment_resource_id = item_id
+	worker.role = int(definition.legacy_role) as WorkerAI.Role
 	charges = 0
 	_equipment_owner = null
 	_refresh_visuals()

@@ -2,8 +2,114 @@ extends RefCounted
 ## Walidacja całego dokumentu PRZED skasowaniem choć jednej encji.
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
+const Equipment = preload("res://scripts/equipment_catalog.gd")
 const MAX_ENTITIES := Integrity.VOLUME
 const LEGACY_DIMENSIONS := Vector3i(64, 48, 64)
+
+
+static func _entity_identity(data: Dictionary) -> bool:
+	const MAX_ID := 9007199254740991
+	var header: Variant = data.get("entity_identity")
+	if data.has("entity_identity") and (not header is Dictionary or not _integer(header.get("version"), 1, 5) \
+			or not _integer(header.get("next_id"), 1, MAX_ID)):
+		return false
+	var seen: Dictionary = {}
+	for key in ["workers", "enemies", "task_markers", "trees", "racks", "crystal"]:
+		var records: Variant = [data.get(key)] if key == "crystal" else data.get(key, [] if key == "task_markers" else null)
+		if not records is Array or records.size() > MAX_ENTITIES:
+			return false
+		for record: Variant in records:
+			if not record is Dictionary:
+				return false
+			if header == null or key == "trees" and header.version == 1 or key == "racks" and header.version < 3 \
+					or key == "crystal" and header.version < 4:
+				if record.has("entity_id") or record.has("faction_id"):
+					return false
+				continue # Previous schema: allocate new identities on restore.
+			if not _integer(record.get("entity_id"), 1, header.next_id - 1) \
+					or not Faction.is_valid(record.get("faction_id")) or seen.has(record.entity_id):
+				return false
+			seen[record.entity_id] = true
+	if not _equipment_identity(data, header, seen): return false
+	for worker: Dictionary in data.get("workers", []):
+		if worker.has("carried_resource_id"):
+			var id: Variant = worker.carried_resource_id
+			if header == null or not _integer(id, 1, header.next_id - 1) \
+					or not worker.get("carried_material") is int \
+					or not Catalog.is_resource_material(worker.carried_material) or seen.has(id):
+				return false
+			seen[id] = true
+	var resources: Variant = data.get("debris")
+	if not resources is Array:
+		return false
+	for record: Variant in resources:
+		if not record is Dictionary:
+			return false
+		if record.has("resource_id"):
+			if header == null or not _integer(record.resource_id, 1, header.next_id - 1) or seen.has(record.resource_id):
+				return false
+			seen[record.resource_id] = true
+	if data.has("pending_resource_ids"):
+		var pending: Variant = data.pending_resource_ids
+		var salvage: Variant = data.get("pending_salvage")
+		if not pending is Dictionary or not salvage is Dictionary or pending.size() > MAX_ENTITIES:
+			return false
+		for cell: Variant in pending:
+			var ids: Variant = pending[cell]
+			if not salvage.has(cell) or not salvage[cell] is Array or not ids is Array or ids.size() != salvage[cell].size():
+				return false
+			for id: Variant in ids:
+				if header == null or not _integer(id, 1, header.next_id - 1) or seen.has(id):
+					return false
+				seen[id] = true
+	for key in ["block_states", "blueprint_states"]:
+		var records: Variant = data.get(key)
+		if not records is Array or records.size() > MAX_ENTITIES:
+			return false
+		for record: Variant in records:
+			if not record is Dictionary:
+				return false
+			if record.has("construction_id"):
+				var id: Variant = record.construction_id
+				if header == null or not _integer(id, 1, header.next_id - 1) or seen.has(id):
+					return false
+				seen[id] = true
+	var intents: Variant = data.get("task_intents", [])
+	if not intents is Array or intents.size() > preload("res://scripts/task_intent.gd").MAX_PENDING:
+		return false
+	for record: Variant in intents:
+		if not preload("res://scripts/task_intent.gd").valid(record) or header == null \
+				or not _integer(record.id, 1, header.next_id - 1) or seen.has(record.id):
+			return false
+		seen[record.id] = true
+	return true
+
+
+static func _equipment_identity(data: Dictionary, header: Variant, seen: Dictionary) -> bool:
+	for key: String in ["workers", "racks"]:
+		for record: Dictionary in data.get(key, []):
+			if not record.has("equipment_resource_id"):
+				if header != null and header.version >= 5: return false
+				if record.has("equipment_key") and record.equipment_key != "": return false
+				continue # Earlier schemas owned a sword by role/charge; allocate once on restore.
+			var owns_item := false
+			if key == "workers":
+				if not _integer(record.get("role"), 0, 1) or not _integer(record.get("health"), 0, 10000): return false
+				owns_item = record.role == 1 and record.health > 0
+			else:
+				if not _integer(record.get("charges"), 0, 1): return false
+				owns_item = record.charges == 1
+			var id: Variant = record.equipment_resource_id
+			if record.has("equipment_key"):
+				if not record.equipment_key is String or record.equipment_key != (Equipment.KNIGHT_KEY if owns_item else ""): return false
+			elif header != null and header.version >= 5:
+				return false
+			if not owns_item:
+				if not _integer(id, 0, 0): return false
+				continue
+			if header == null or not _integer(id, 1, header.next_id - 1) or seen.has(id): return false
+			seen[id] = true
+	return true
 
 
 static func validate(data: Dictionary) -> Error:
@@ -44,6 +150,60 @@ static func normalize_world(data: Dictionary) -> Dictionary:
 
 
 static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Error:
+	if not Catalog.Economy.valid_snapshot(data):
+		return ERR_FILE_CORRUPT
+	if data.has("tutorial_progress") and (not data.has("game_session") \
+			or not preload("res://scripts/tutorial_progress.gd").valid(data.tutorial_progress)):
+		return ERR_FILE_CORRUPT
+	if data.has("game_session"):
+		var session: Variant = data.game_session
+		var rules = preload("res://scripts/mode_rules.gd")
+		var session_spawner: Variant = data.get("spawner")
+		var session_crystal: Variant = data.get("crystal")
+		if not preload("res://scripts/game_session.gd").valid(session) \
+				or data.get("preset") != 7 or session.seed != data.get("last_island_seed") \
+				or not session_spawner is Dictionary or not session_crystal is Dictionary:
+			return ERR_FILE_CORRUPT
+		if (session.mode == rules.Mode.SANDBOX or session.status == 1) \
+				and session_spawner.get("spawning_enabled") != false:
+			return ERR_FILE_CORRUPT
+		if session.mode == rules.Mode.SANDBOX and data.get("enemies") != []:
+			return ERR_FILE_CORRUPT
+		if session_crystal.get("active") != true:
+			return ERR_FILE_CORRUPT
+		if not session_crystal.get("health") is int \
+				or (session.status == 1) != (session_crystal.health <= 0):
+			return ERR_FILE_CORRUPT
+		if session.status == 2 and session_spawner.get("spawning_enabled") != false:
+			return ERR_FILE_CORRUPT
+		var uses_waves: bool = session.version == 2 and session.mode == rules.Mode.INVASION
+		if uses_waves != data.has("wave_director"):
+			return ERR_FILE_CORRUPT
+		if uses_waves:
+			var director: Variant = data.wave_director
+			var module = preload("res://scripts/wave_director.gd")
+			if not module.valid(director) or (session.status == 2) != (director.phase == module.Phase.VICTORY) \
+					or (session.status == 1) != (director.phase == module.Phase.DEFEAT):
+				return ERR_FILE_CORRUPT
+			if session_spawner.get("seconds_remaining") != director.remaining \
+					or session_spawner.get("spawning_enabled") != (session.status == 0):
+				return ERR_FILE_CORRUPT
+			var enemies: Variant = data.get("enemies")
+			if not enemies is Array or enemies.size() != director.active_ids.size():
+				return ERR_FILE_CORRUPT
+			var enemy_ids := {}
+			for enemy: Variant in enemies:
+				if not enemy is Dictionary or not enemy.get("entity_id") is int \
+						or enemy.entity_id not in director.active_ids or enemy_ids.has(enemy.entity_id) \
+						or enemy.get("faction_id") != Faction.Id.HOSTILE:
+					return ERR_FILE_CORRUPT
+				enemy_ids[enemy.entity_id] = true
+	elif data.has("wave_director"):
+		return ERR_FILE_CORRUPT
+	if data.has("session_rng") and not preload("res://scripts/session_rng.gd").valid(data.session_rng):
+		return ERR_FILE_CORRUPT
+	if not _entity_identity(data):
+		return ERR_FILE_CORRUPT
 	var volume := dimensions.x * dimensions.y * dimensions.z
 	for key in ["preset", "island_seed", "last_island_seed"]:
 		if not data.get(key) is int:
@@ -97,6 +257,10 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 		var size: Vector3i = marker.volume
 		var anchor: Vector3i = marker.anchor
 		if marker.has("preserve_stairs") and not marker.preserve_stairs is bool:
+			return ERR_FILE_CORRUPT
+		if marker.has("work_enabled") and not marker.work_enabled is bool:
+			return ERR_FILE_CORRUPT
+		if marker.has("worker_limit") and not _integer(marker.worker_limit, 0, 4096):
 			return ERR_FILE_CORRUPT
 		if marker.get("preserve_stairs", false) and (size.x < 3 or size.z < 3 or size.y > 2 * (size.x + size.z) - 4):
 			return ERR_FILE_CORRUPT
@@ -156,7 +320,161 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 			or not _number(camera.get("yaw"), -1000000.0, 1000000.0) \
 			or not _number(camera.get("pitch"), -89.0, 89.0) or not _number(camera.get("distance"), 0.1, 1000.0):
 		return ERR_FILE_CORRUPT
+	if not _task_intents(data, dimensions):
+		return ERR_FILE_CORRUPT
+	if not _unit_orders(data, dimensions):
+		return ERR_FILE_CORRUPT
+	if not _pending_group_orders(data, dimensions): return ERR_FILE_CORRUPT
+	if not _selection_groups(data): return ERR_FILE_CORRUPT
+	if not _production_policies(data, dimensions):
+		return ERR_FILE_CORRUPT
+	if not _stockpile_filters(data, dimensions):
+		return ERR_FILE_CORRUPT
 	return OK
+
+
+static func _selection_groups(data: Dictionary) -> bool:
+	var module = preload("res://scripts/selection_groups.gd")
+	var records: Variant = data.get("selection_groups", [])
+	if not records is Array or records.size() > 9: return false
+	var workers: Dictionary = {}
+	for worker: Dictionary in data.workers: workers[worker.get("entity_id", 0)] = worker
+	var slots: Dictionary = {}
+	for record: Variant in records:
+		if not module.valid(record) or slots.has(record.slot): return false
+		slots[record.slot] = true
+		for id: int in record.actors:
+			var worker: Dictionary = workers.get(id, {})
+			if worker.is_empty() or worker.health <= 0 or worker.get("faction_id", Faction.Id.PLAYER) != Faction.Id.PLAYER: return false
+	return true
+
+
+static func _pending_group_orders(data: Dictionary, dimensions: Vector3i) -> bool:
+	var module = preload("res://scripts/group_movement_orders.gd")
+	var records: Variant = data.get("pending_group_orders", [])
+	if not records is Array or records.size() > module.MAX_REQUESTS: return false
+	var workers: Dictionary = {}
+	for worker: Dictionary in data.workers: workers[worker.get("entity_id", 0)] = worker
+	var assigned: Dictionary = {}
+	for record: Variant in records:
+		if not module.valid(record) or not _cell(record.cell, false, dimensions): return false
+		for id: int in record.actors:
+			var worker: Dictionary = workers.get(id, {})
+			if worker.is_empty() or worker.health <= 0 or worker.get("faction_id", Faction.Id.PLAYER) != Faction.Id.PLAYER \
+					or record.kind != GameCommand.Kind.MOVE and worker.role != 1 or assigned.has(id): return false
+			assigned[id] = true
+	return true
+
+
+static func _production_policies(data: Dictionary, dimensions: Vector3i) -> bool:
+	var records: Variant = data.get("production_policies", [])
+	if not records is Array or records.size() > 4096: return false
+	var blocks: Dictionary = {}
+	for record: Dictionary in data.block_states: blocks[record.anchor] = record
+	var seen: Dictionary = {}
+	for record: Variant in records:
+		if not preload("res://scripts/production_policy.gd").valid(record) or not _cell(record.cell, false, dimensions) \
+				or seen.has(record.cell) or not blocks.has(record.cell): return false
+		var block: Dictionary = blocks[record.cell]
+		if int(block.get("construction_id", 0)) != record.target_id \
+				or Catalog.craft_inputs(int(block.id) as Catalog.BlockType).is_empty() \
+				or record.work_seconds > Catalog.craft_seconds(int(block.id) as Catalog.BlockType): return false
+		seen[record.cell] = true
+	return true
+
+
+static func _stockpile_filters(data: Dictionary, dimensions: Vector3i) -> bool:
+	var records: Variant = data.get("stockpile_filters", [])
+	if not records is Array or records.size() > 4096: return false
+	var blocks: Dictionary = {}
+	for record: Dictionary in data.block_states: blocks[record.anchor] = record
+	var seen: Dictionary = {}
+	for record: Variant in records:
+		if not preload("res://scripts/stockpile_filter.gd").valid(record) or not _cell(record.cell, false, dimensions) \
+				or seen.has(record.cell) or not blocks.has(record.cell): return false
+		var block: Dictionary = blocks[record.cell]
+		if block.id != Catalog.BlockType.STOCKPILE or int(block.get("construction_id", 0)) != record.target_id: return false
+		seen[record.cell] = true
+	return true
+
+
+static func _unit_orders(data: Dictionary, dimensions: Vector3i) -> bool:
+	var module = preload("res://scripts/unit_order.gd")
+	var enemies := {}
+	for record: Dictionary in data.enemies:
+		if record.has("entity_id"):
+			enemies[record.entity_id] = record
+	for worker: Dictionary in data.workers:
+		if not worker.has("unit_order"):
+			continue
+		var order: Variant = worker.unit_order
+		if not module.valid(order) or not _cell(order.cell, true, dimensions):
+			return false
+		if order.kind in [module.Kind.DEFEND, module.Kind.ATTACK, module.Kind.ATTACK_MOVE] and worker.role != 1:
+			return false
+		if order.kind == module.Kind.ATTACK:
+			var target: Dictionary = enemies.get(order.target_id, {})
+			if target.is_empty() or target.health <= 0 or not worker.get("faction_id") in [Faction.Id.PLAYER, Faction.Id.HOSTILE] \
+					or target.faction_id not in [Faction.Id.PLAYER, Faction.Id.HOSTILE] or target.faction_id == worker.faction_id:
+				return false
+	return true
+
+
+static func _task_intents(data: Dictionary, dimensions: Vector3i) -> bool:
+	var blocks := {}
+	var construction_cells := {}
+	var trees := {}
+	for record: Dictionary in data.block_states:
+		for offset: Vector3i in Catalog.footprint(record.id as Catalog.BlockType, record.rotation):
+			construction_cells[record.anchor + offset] = int(record.get("construction_id", -1))
+		if record.has("construction_id"):
+			blocks[record.construction_id] = record
+	for record: Dictionary in data.trees:
+		if record.has("entity_id"):
+			trees[record.entity_id] = record
+	var unique_work := {}
+	for record: Dictionary in data.get("task_intents", []):
+		if not _cell(record.cell, true, dimensions):
+			return false
+		var duration := 1.0
+		var target: Dictionary = blocks.get(record.target_id, {})
+		match int(record.kind):
+			0:
+				var index: int = record.cell.x + dimensions.x * (record.cell.z + dimensions.z * record.cell.y)
+				if int(construction_cells.get(record.cell, 0)) != record.target_id \
+						or record.material == 0 or int(data.voxels[index]) != record.material \
+						or (record.target_id != 0 and (target.is_empty() or target.anchor != record.cell or target.id != record.material)):
+					return false
+			3:
+				var tree: Dictionary = trees.get(record.target_id, {})
+				if tree.is_empty() or tree.cell != record.cell or record.material != 0 \
+						or tree.faction_id not in [Faction.Id.NEUTRAL, Faction.Id.PLAYER]:
+					return false
+			4, 5:
+				if target.is_empty() or target.anchor != record.cell or record.material != 0:
+					return false
+				var output := Catalog.craft_output_material(target.id as Catalog.BlockType)
+				if output == Catalog.BlockType.AIR or (record.kind == 5) != (output == Catalog.BlockType.SWORD):
+					return false
+				duration = Catalog.craft_seconds(target.id as Catalog.BlockType)
+			7:
+				if data.crystal.get("entity_id") != record.target_id or data.crystal.cell != record.cell \
+						or data.crystal.health <= 0 or not data.crystal.active or record.material != 0 \
+						or data.crystal.faction_id != Faction.Id.PLAYER:
+					return false
+				duration = 3.0
+			8:
+				if target.is_empty() or target.anchor != record.cell or record.material != 0:
+					return false
+				duration = 2.0
+		if record.work_seconds > duration:
+			return false
+		if record.kind in [0, 3, 8]:
+			var key := "%d:%d:%s" % [record.kind, record.target_id, str(record.cell)]
+			if unique_work.has(key):
+				return false
+			unique_work[key] = true
+	return true
 
 
 static func _placements(records: Variant, buffer: PackedByteArray, blueprints: bool,

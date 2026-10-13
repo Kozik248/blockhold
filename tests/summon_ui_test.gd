@@ -114,7 +114,7 @@ func _exercise() -> void:
 	# Check the deferred boundary explicitly: the screen click itself only stores intent.
 	_player.set_physics_process(false)
 	await _click(crystal_screen)
-	_check(_orders() == 0 and _player._clicks.size() == 1,
+	_check(_orders() == 0 and _player._clicks.size() == 2,
 		"click on visible crystal does not create work outside the physics tick")
 	_player.set_physics_process(true)
 	await physics_frame

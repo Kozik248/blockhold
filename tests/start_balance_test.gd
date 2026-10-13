@@ -19,6 +19,7 @@ func _check(condition: bool, label: String) -> void:
 
 
 func _fixture(seed_value: int, chance: float = 0.05, preset_value: int = 7) -> Node:
+	print("MAP: seed=%d trees=%.2f preset=%d" % [seed_value, chance, preset_value])
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	_check(world.preset == 7, "the actual main scene selects floating-island gameplay")
@@ -89,6 +90,7 @@ func _run() -> void:
 		worker.role = Worker.Role.KNIGHT
 		worker.health = 1
 	world.spawn_debris(Catalog.BlockType.SWORD, world.to_global(Vector3(world.base_cell) + Vector3.UP * 2.0))
+	print("MAP: reset")
 	world._generate_demo()
 	for worker in world.get_workers():
 		worker.set_physics_process(false)

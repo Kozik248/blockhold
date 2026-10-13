@@ -31,7 +31,7 @@ func _run() -> void:
 	_test_destroy_station()
 	_test_empty_rack_preserves_work()
 	_test_supply_and_equipment_race()
-	_test_equipment_reservation_interrupt()
+	await _test_equipment_reservation_interrupt()
 	_test_built_rack_supply()
 	if _failures == 0:
 		print("PASS: forge worker integration suite (%d checks)." % _checks)
@@ -323,7 +323,7 @@ func _test_supply_and_equipment_race() -> void:
 		"empty rack automatically requests and receives a loose physical sword")
 	_check(_resources(world, Catalog.BlockType.SWORD).is_empty() and worker.carried_material == Catalog.BlockType.AIR,
 		"delivery exchanges exactly one physical sword for one rack charge")
-	var second := Worker.new()
+	var second: Node = load("res://scenes/worker.tscn").instantiate()
 	world.add_child(second)
 	second.configure(world.get_node("VoxelPathfinder"), world)
 	second.configure_tasks(manager, PLATE)
@@ -381,25 +381,33 @@ func _test_equipment_reservation_interrupt() -> void:
 	_check(_until(world, func(): return rack.has_equipment()),
 		"promotion interruption fixture receives a physical sword")
 	worker.reset_to(START)
+	# Route interruption must run on actual physics frames, with scene colliders.
+	world.set_physics_process(true)
+	worker.set_physics_process(true)
+	await physics_frame
+	await physics_frame
 	_check(worker.request_rearm(rack) and worker.is_moving,
 		"civilian starts a real route with the only equipment reserved")
 	if worker.is_moving:
-		world.request_remove_voxel(worker._segment_to)
-		_tick(world)
+		var lost_support: Vector3i = worker._segment_to
+		world.request_remove_voxel(lost_support)
+		for frame in range(120):
+			await physics_frame
+			if world.get_voxel_material(lost_support) == Catalog.BlockType.AIR and not worker.is_moving:
+				break
 		_check(worker.role == Worker.Role.CIVILIAN and not worker.is_moving and rack.has_equipment(),
 			"broken equipment route retains both the civilian role and unconsumed sword")
-		var second := Worker.new()
+		var second: Node = load("res://scenes/worker.tscn").instantiate()
 		world.add_child(second)
 		second.configure(world.get_node("VoxelPathfinder"), world)
 		second.configure_tasks(world.get_node("TaskManager"), PLATE)
 		second.autonomy_enabled = true
-		second.set_physics_process(false)
+		second.move_speed = 8.0
 		second.reset_to(Vector3i(5, 0, 8))
 		_check(second.request_rearm(rack),
 			"another civilian can claim equipment released by a broken route")
 		for frame in range(600):
-			world._physics_process(DT)
-			second._physics_process(DT)
+			await physics_frame
 			if second.role == Worker.Role.KNIGHT:
 				break
 		_check(second.role == Worker.Role.KNIGHT and not rack.has_equipment(),

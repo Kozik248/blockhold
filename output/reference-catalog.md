@@ -1,0 +1,64 @@
+# Katalog parametrów — punkt startowy M0
+
+Odczyt konfiguracji Blockhold; nie jest pomiarem zachowania Castle Story. Cel: 1.1.10a.
+
+Pełne dane, receptury, geometria i odciski źródeł: [JSON](reference-catalog.json).
+
+Obrys jest podany w komórkach siatki 1 m; rozmiary kolizji w metrach. Numery materiałów oznaczają trwałe byte_id rekordów BH-RESOURCE.
+
+| ID | Obiekt | Dane Blockhold (JSON) | Pola referencji do pomiaru |
+|---|---|---|---|
+| BH-BLOCK-2 | Mały Klocek | {"build_cost":[2],"byte_id":2,"dimensions":[1,1,1],"functional":false,"geometry":[{"position":[0.0,0.0,0.0],"size":[1.0,1.0,1.0]}],"hp_model":null,"navigation_obstacle":false,"rotations":4} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| BH-BLOCK-9 | Duży Klocek (Cegła) | {"build_cost":[2],"byte_id":9,"dimensions":[2,1,1],"functional":false,"geometry":[{"position":[0.0,0.0,0.0],"size":[2.0,1.0,1.0]}],"hp_model":null,"navigation_obstacle":false,"rotations":4} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| BH-BLOCK-10 | Magazyn | {"build_cost":[6],"byte_id":10,"dimensions":[1,1,1],"functional":true,"geometry":[{"position":[0.0,0.0,0.0],"size":[1.0,0.150000005960464,1.0]}],"hp_model":null,"navigation_obstacle":false,"rotations":4} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| BH-BLOCK-11 | Schody | {"build_cost":[6],"byte_id":11,"dimensions":[1,1,1],"functional":false,"geometry":[{"position":[0.0,0.0,0.0],"size":[1.0,0.5,1.0]},{"position":[0.0,0.5,0.0],"size":[1.0,0.5,0.5]}],"hp_model":null,"navigation_obstacle":false,"rotations":4} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| BH-BLOCK-12 | Stojak na Broń | {"build_cost":[6],"byte_id":12,"dimensions":[1,1,1],"functional":true,"geometry":[{"position":[0.0,0.0,0.0],"size":[1.0,1.0,1.0]}],"hp_model":null,"navigation_obstacle":false,"rotations":4} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| BH-BLOCK-13 | Pień Cieśli | {"build_cost":[2],"byte_id":13,"dimensions":[1,1,1],"functional":true,"geometry":[{"position":[0.0,0.0,0.0],"size":[1.0,1.0,1.0]}],"hp_model":null,"navigation_obstacle":true,"rotations":4} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| BH-RECIPE-13 | 1 kłoda → 2 deski | {"inputs":[5],"output_byte_id":6,"output_count":2,"recipe_key":"carpentry.planks","seconds":2.0,"station_byte_id":13} | inputs, outputs, seconds, station, cancellation, production_modes |
+| BH-BLOCK-14 | Kuźnia | {"build_cost":[2,2],"byte_id":14,"dimensions":[1,1,1],"functional":true,"geometry":[{"position":[0.0,0.0,0.0],"size":[1.0,1.0,1.0]}],"hp_model":null,"navigation_obstacle":true,"rotations":4} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| BH-RECIPE-14 | 1 ruda + 1 deska → 1 miecz | {"inputs":[3,6],"output_byte_id":7,"output_count":1,"recipe_key":"forge.sword","seconds":2.0,"station_byte_id":14} | inputs, outputs, seconds, station, cancellation, production_modes |
+| BH-RESOURCE-1 | Ziemia — zgodność dawnych zapisów | {"byte_id":1,"normal_economy":false,"resource_key":"stone","shape_size":[0.400000005960464,0.400000005960464,0.400000005960464],"stack_count":4} | source, drop_count, carry_count, stack_count, death_return |
+| BH-RESOURCE-2 | Kamień | {"byte_id":2,"normal_economy":true,"resource_key":"stone","shape_size":[0.400000005960464,0.400000005960464,0.400000005960464],"stack_count":4} | source, drop_count, carry_count, stack_count, death_return |
+| BH-RESOURCE-3 | Ruda | {"byte_id":3,"normal_economy":true,"resource_key":"ore","shape_size":[0.400000005960464,0.400000005960464,0.400000005960464],"stack_count":4} | source, drop_count, carry_count, stack_count, death_return |
+| BH-RESOURCE-4 | Historyczny złoty blok | {"byte_id":4,"normal_economy":false,"resource_key":"ore","shape_size":[0.400000005960464,0.400000005960464,0.400000005960464],"stack_count":4} | source, drop_count, carry_count, stack_count, death_return |
+| BH-RESOURCE-5 | Kłoda | {"byte_id":5,"normal_economy":true,"resource_key":"wood_log","shape_size":[0.379999995231628,0.239999994635582,0.379999995231628],"stack_count":4} | source, drop_count, carry_count, stack_count, death_return |
+| BH-RESOURCE-6 | Deska | {"byte_id":6,"normal_economy":true,"resource_key":"wood_plank","shape_size":[0.379999995231628,0.119999997317791,0.379999995231628],"stack_count":4} | source, drop_count, carry_count, stack_count, death_return |
+| BH-RESOURCE-7 | Miecz | {"byte_id":7,"normal_economy":true,"resource_key":"sword","shape_size":[0.379999995231628,0.119999997317791,0.379999995231628],"stack_count":4} | source, drop_count, carry_count, stack_count, death_return |
+| BH-CIVILIAN | Cywil | {"armor_model":null,"attack_seconds":null,"damage":null,"equipment_item":"","equipment_key":"","equipment_quantity":0,"max_health":100,"move_speed":1.5,"sense_radius":null} | hp, armor, speed, damage, range, cadence, ammo, regeneration |
+| BH-KNIGHT | Rycerz | {"armor_model":null,"attack_seconds":1.5,"damage":25,"equipment_item":"sword","equipment_key":"knight.sword","equipment_quantity":1,"max_health":100,"move_speed":1.5,"sense_radius":8.0} | hp, armor, speed, damage, range, cadence, ammo, regeneration |
+| BH-ENEMY | Przeciwnik prototypu | {"crystal_damage":10,"crystal_seconds":1.0,"max_health":80,"melee_damage":20,"melee_seconds":1.5,"move_speed":1.2,"wall_seconds":2.0} | hp, speed, damage, cadence, building_damage, targeting, loot |
+| BH-CRYSTAL | Kryształ prototypu — domyślne ustawienia skryptu | {"emergency_seconds":15.0,"max_health":100,"summon_seconds":3.0} | hp, summon_cost, summon_seconds, energy, population_limit, capture |
+| CS-KNIGHT | Knight | {} | hp, armor, speed, damage, range, cadence, ammo, regeneration |
+| CS-ARCHER | Archer | {} | hp, armor, speed, damage, range, cadence, ammo, regeneration |
+| CS-HALBERDIER | Halberdier | {} | hp, armor, speed, damage, range, cadence, ammo, regeneration |
+| CS-ARBALIST | Arbalist | {} | hp, armor, speed, damage, range, cadence, ammo, regeneration |
+| CS-ARTIFICER | Artificer | {} | hp, armor, speed, damage, range, cadence, ammo, regeneration |
+| CS-ALCHEMIST | Alchemist | {} | hp, armor, speed, damage, range, cadence, ammo, regeneration |
+| CS-BIFTRON | Biftron | {} | hp, speed, damage, cadence, building_damage, targeting, loot |
+| CS-WARLOCK | Warlock | {} | hp, speed, damage, cadence, building_damage, targeting, loot |
+| CS-RICKETY | Rickety door | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-REINFORCED | Reinforced door | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-FLUTED | Fluted column | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-ROUND | Round column | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-SQUARE | Square column | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-PILLAR | Stone pillar | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-STATUE | Knight Statue | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-WINDOW | Window | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-LONG-WINDOW | Long Window | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-PAINTINGS | Paintings | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-OUTER-STAIR | Outwards corner stair | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-STAIR-FAMILY | Stairs family; individual variants to inventory | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-TOOLRACK | Toolrack | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-CATAPULT | Catapult | {} | dimensions, geometry, build_cost, hp, salvage, support, worker_access |
+| CS-SIGHT | Visibility | {} | behavior, parameters, input, save_load |
+| CS-LIBRARY | Blueprint Library | {} | behavior, parameters, input, save_load |
+
+## Dowody historyczne
+
+Wartości komunikatów pozostają w historical_facts; nie zatwierdzają parametrów wersji docelowej.
+
+- CS-110: [The 1.1 update is out! :D (And 40% SALE!)](https://store.steampowered.com/news/posts/?appids=227860&enddate=1516389381), 2017-12-15; wersja 1.1.
+- CS-117: [The Catapult Update is now live! (Update 1.1.7)](https://store.steampowered.com/news/posts/?appgroupname=Castle+Story&appids=227860&enddate=1537203357), 2018-07-05; wersja 1.1.7.
+- CS-119: [Update 1.1.9 - The Blueprint Library!](https://steamcommunity.com/app/227860/announcements/), 2018-09-17; wersja 1.1.9.
+- CS-1110: [New Update! Decorations, Doors & WINTER BIOME! 1.1.10](https://steamcommunity.com/app/227860/announcements/), 2018-12-13; wersja 1.1.10.
+- CS-1110A: [Hotfix 1.1.10a](https://steamcommunity.com/app/227860/announcements/), 2018-12-21; wersja 1.1.10a.

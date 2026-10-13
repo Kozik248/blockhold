@@ -282,6 +282,9 @@ func _test_integration() -> void:
 	var above_floor: bool = true
 	for body: RigidBody3D in debris.get_children():
 		all_sleeping = all_sleeping and body.sleeping
+		if not body.sleeping:
+			printerr("AWAKE: position=%s linear=%s angular=%s" % [
+				body.global_position, body.linear_velocity, body.angular_velocity])
 		# Mined resources are 0.4 m cubes; collapsed blocks remain full-size.
 		var box: BoxShape3D = body.get_node("CollisionShape3D").shape
 		var minimum_center_height := 0.15 if box.size.y < 0.5 else 0.3

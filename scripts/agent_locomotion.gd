@@ -9,7 +9,7 @@ const SUPPORT_EPSILON := 0.10
 
 
 static func configure(body: CharacterBody3D) -> void:
-	body.collision_layer = 0 # Agents have no physical layer: they pass through each other.
+	body.collision_layer = 0 # Worker traffic coordinates peers; hostile movement has its own rules.
 	body.collision_mask = 3 # Ground + static voxels; loose pooled debris is ignored.
 	body.motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
 	body.up_direction = Vector3.UP

@@ -123,20 +123,39 @@ func _test_threaded_mined_drop() -> void:
 	var worker := world.get_node("WorkerAI") as WorkerAI
 	var manager := world.get_node("TaskManager") as TaskManager
 	world.threaded_chunk_updates = true
+	world.preset = 7
+	var ground_anchors: Array[Vector3i] = []
+	world.get_node("StructuralIntegrityManager").set_anchors(ground_anchors, true)
+	Fixture.sync(world) # Establish the island collision backend before the actor starts.
 	var marker := Fixture.marker(world, TARGET, Vector3i.ONE)
 	worker.autonomy_enabled = true
 	worker.command_assign_marker(marker)
 	var waited_for_activation := false
 	var transported := false
-	for frame in range(1500):
+	var resource_id := 0
+	# Real background BFS/geometry needs wall time as well as simulation ticks.
+	# The suite watchdog still bounds this wait on both headless and GPU.
+	for frame in range(6000):
 		await physics_frame
+		for item: Dictionary in world._deferred_mined:
+			if item.has("marker_batch"):
+				resource_id = item.resource_id
 		if worker.state == WorkerAI.State.MARKER_WAITING:
 			waited_for_activation = true
 		if world.get_warehouse().material_count(C.BlockType.STONE) == 1:
 			transported = true
 			break
 	_check(waited_for_activation, "threaded collision replacement exposes an explicit asynchronous mining/drop wait")
+	if not transported:
+		print("MARKER_DIAGNOSTIC: id=", resource_id, " worker=", worker.state, " reason=", worker.last_interrupt_reason,
+			" pending_geometry=", world.is_chunk_update_pending(false), " deferred=", world._deferred_mined.size(),
+			" pending_pool=", world.get_debris_pool().pending_count(), " resource=", world.resolve_resource(resource_id))
+		for resource: Node3D in world.get_node("Debris").get_children():
+			print("DROP_DIAGNOSTIC: id=", resource.resource_id, " position=", resource.global_position,
+				" stored=", resource.stored, " picked=", resource.picked_up, " sleeping=", resource.sleeping)
 	_check(transported, "a deferred chunk/pool drop is eventually claimed and physically delivered by its own miner")
+	_check(resource_id > 0 and world.resolve_resource(resource_id) is StoredResource,
+		"marker callback and physical haul preserve the ID allocated before collision completion")
 	await _frames(10)
 	_check(manager.get_markers().is_empty() and manager._marker_resource_owners.is_empty()
 		and manager._marker_drops.is_empty(), "asynchronous completion releases the flag and all physical ownership receipts")

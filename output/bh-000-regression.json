@@ -1,0 +1,1610 @@
+{
+  "date": "2026-10-11",
+  "source_commit": "3dc3532aa01726399105edc2fa9e8113651268f0",
+  "engine_version": "4.7.2.stable.steam.ed1daf0bf",
+  "physics": "Jolt Physics",
+  "cpu": "Intel Xeon E5-2696 v3 @ 2.30 GHz",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "Forward+ / D3D12",
+  "gameplay_sources_modified": true,
+  "gameplay_change": "DebrisBlock uses native Jolt sleep instead of individual forced-sleep timers.",
+  "validation_strategy": "Full baseline regression followed by targeted physical integration rechecks after the debris fix.",
+  "repository_suites": 82,
+  "tested_unique_suites": 80,
+  "headless_suites": 71,
+  "gpu_suites": 9,
+  "passed": 80,
+  "failed": 0,
+  "omitted_suites": [
+    "large_world_test.gd",
+    "extreme_performance_test.gd"
+  ],
+  "extra_gpu_rechecks": [
+    {
+      "test": "summon_ui_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.71,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: summon UI (12 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153812\\summon_ui_test\\test.log"
+    },
+    {
+      "test": "rts_camera_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 34.84,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: RTS camera (73 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-160449-371\\rts_camera_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-160449-371\\rts_camera_test\\engine.log",
+      "test_sha256": "1B7B87E43398D0DE5AE13FFDB71C69004A71A69CE93ADC8861D2BCCD9A3323CE"
+    },
+    {
+      "test": "settings_ui_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 63.72,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: settings UI (54 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-160449-371\\settings_ui_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-160449-371\\settings_ui_test\\engine.log",
+      "test_sha256": "9981B856C01FEC1165FC2221FA816173AE0B8480D3BFD88C05A7B6B7EF970ECB"
+    }
+  ],
+  "results": [
+    {
+      "test": "agent_gravity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 46.59,
+      "summary": [
+        "PASS: agent gravity Jolt suite (213 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-162013-555\\agent_gravity_test\\test.log",
+      "test_sha256": "9153C0BD1A41B3A8DEAEB77070CD4698925C07DA27BB241CC6F3F0A6BE2CE5E9",
+      "source_report": "bh-000-physics-final.json",
+      "run_id": "20261011-162013-555"
+    },
+    {
+      "test": "ai_polling_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 6.76,
+      "summary": [
+        "PASS: AI staggered polling (77 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\ai_polling_test\\test.log",
+      "test_sha256": "EAE6BCF6BB8C93A60F6B07D2EBCB7A0277222AF2DA6B8A5AE73720CD59E460D9",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "art_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "seconds": 38.5,
+      "summary": [
+        "PASS: island art render (17 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153812\\art_render_test\\test.log",
+      "test_sha256": "B6E5846AE2EE1094DBF631B23BB98803272F54FB7AB57E93176A16796A6343C4",
+      "source_report": "bh-000-gpu.json",
+      "run_id": "20261011-153812"
+    },
+    {
+      "test": "async_chunks_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 578.38,
+      "summary": [
+        "PASS: async chunks (101 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-154717-762\\async_chunks_test\\test.log",
+      "test_sha256": "E66232712E4C25DFB18DAE266140E3B02AD4CC32ECB155771651584C30AD0FB3",
+      "source_report": "bh-000-async-diagnostic.json",
+      "run_id": "20261011-154717-762"
+    },
+    {
+      "test": "auto_crafting_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 17.15,
+      "summary": [
+        "PASS: auto crafting (89 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\auto_crafting_test\\test.log",
+      "test_sha256": "87CEA5DFE4DC7F21047E2D4262C28567555D550F9AD34219643F12E2B92C66F9",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "block_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 0.88,
+      "summary": [
+        "PASS: block catalog (698 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\block_catalog_test\\test.log",
+      "test_sha256": "004DC81D78E62F03421B0331C80839ED9D9AD93CC15A009C51AC2D9E45D08950",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "block_icon_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "seconds": 10.13,
+      "summary": [
+        "PASS: GPU block icons (189 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153812\\block_icon_render_test\\test.log",
+      "test_sha256": "740B3933538ECB8003867D8B87CA9CD11D10B91D44A6CD9E50268FF4EAB8A984",
+      "source_report": "bh-000-gpu.json",
+      "run_id": "20261011-153812"
+    },
+    {
+      "test": "block_type_enum_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 1.27,
+      "summary": [
+        "PASS: block type enum persistence (36 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\block_type_enum_test\\test.log",
+      "test_sha256": "A77E4716046DD9DBF253D3476DBE4C5A6535DFE5184F262D5F6C1F5594929E35",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "building_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 16.32,
+      "summary": [
+        "PASS: building PoC regression suite (102 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\building_poc_test\\test.log",
+      "test_sha256": "AC9036B15CB8853941DCFAD78991F0388ADBEDDBD419A1D8A65F7C80B2ADBE0A",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "building_tools_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 18.23,
+      "summary": [
+        "PASS: building tools (233 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\building_tools_test\\test.log",
+      "test_sha256": "9BC887DFE076A8848F8904A485E7B5D19257E0222CBC8B1D454ED8A8B7E3F761",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "chunk_performance_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 33.21,
+      "summary": [
+        "PASS: chunk performance benchmark (8 equivalent oriented collision coverage checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\chunk_performance_test\\test.log",
+      "test_sha256": "0573721B390EE0AB2D64F0AEC36520B7D00C8F021BE5E88FC65AAD6511364A58",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "combat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 13.87,
+      "summary": [
+        "PASS: combat PoC regression suite (133 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\combat_poc_test\\test.log",
+      "test_sha256": "32F102DF4C2C182022B39E24F355BBC2F029B18C726A0EB90DDBBFE9053F6AFF",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "craft_inventory_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 8.44,
+      "summary": [
+        "PASS: crafting inventory (77 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\craft_inventory_test\\test.log",
+      "test_sha256": "658C3315DE11D24171809BF0171C71AD42A1EA0D0A488E7BBF704ECB2FC87F94",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "crafting_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 26.65,
+      "summary": [
+        "PASS: crafting PoC regression suite (142 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\crafting_poc_test\\test.log",
+      "test_sha256": "5FE47A3CCD782F3276F912484D13C938B350391C5FAF5DFEA940BEA3C690F281",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "debris_pool_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 5.92,
+      "summary": [
+        "PASS: debris pooling (30 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-162013-555\\debris_pool_test\\test.log",
+      "test_sha256": "0581D6AD68480FA0FDEE616266736A313DA9CCA7EBBA243581D7ADB5EC37D20F",
+      "source_report": "bh-000-physics-final.json",
+      "run_id": "20261011-162013-555"
+    },
+    {
+      "test": "deconstruct_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "seconds": 10.89,
+      "summary": [
+        "PASS: GPU deconstruction input (33 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-154509-899\\deconstruct_input_test\\test.log",
+      "test_sha256": "30BF9805861C7D758D94821F6694ED4D8EF23A06A2B667F94C85F7E99A72B6DB",
+      "source_report": "bh-000-gpu-additional.json",
+      "run_id": "20261011-154509-899"
+    },
+    {
+      "test": "deconstruction_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 20.93,
+      "summary": [
+        "PASS: rotation and deconstruction (134 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\deconstruction_test\\test.log",
+      "test_sha256": "518F63D21DB4D3EDC3D4D29DFDB13E3AA1B00E31498048E4C38B061C7423B745",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "floating_island_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 311.53,
+      "summary": [
+        "PASS: floating island regression suite (326 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-154815-960\\floating_island_test\\test.log",
+      "test_sha256": "1B20C12C3BC57D582B54CEFBB7C17C4E192CCFFAAB6692FF13FB6C7BFE5DA655",
+      "source_report": "bh-000-island-repeat.json",
+      "run_id": "20261011-154815-960"
+    },
+    {
+      "test": "forge_inventory_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 10.66,
+      "summary": [
+        "PASS: forge inventory (88 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\forge_inventory_test\\test.log",
+      "test_sha256": "B1D2C4164F7F1C3F5B7A40C20BDCBB2A24EEFEC7B1A99B2E6C6273C21A5AE440",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "forge_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 14.78,
+      "summary": [
+        "PASS: forge physical economy suite (40 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-162013-555\\forge_physics_test\\test.log",
+      "test_sha256": "D4B91CE110E253E780325D38C815E94CEA07589ADE836EAE0CD7E352BB4E3B58",
+      "source_report": "bh-000-physics-final.json",
+      "run_id": "20261011-162013-555"
+    },
+    {
+      "test": "forge_worker_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 11.21,
+      "summary": [
+        "PASS: forge worker integration suite (75 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\forge_worker_test\\test.log",
+      "test_sha256": "F7EB3AEFF370E17BC31083FEC6E880593FE4BC51E0DECE70AD54CD6BB4BF05E4",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "forge_world_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 5.93,
+      "summary": [
+        "PASS: forge world (31 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\forge_world_test\\test.log",
+      "test_sha256": "59896F61F0FEE64D0D3067C6A5624E3E645CBF86AC2ECAC0BF161AE9837E3F47",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "functional_logistics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 7.97,
+      "summary": [
+        "PASS: functional logistics (41 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\functional_logistics_test\\test.log",
+      "test_sha256": "CB14AA7FBAD9C868BEF0632B1D14627CAF4FD0059D61321F6C8354BE725591F3",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "game_flow_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 98.37,
+      "summary": [
+        "PASS: game flow (48 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\game_flow_test\\test.log",
+      "test_sha256": "B7F4AB61F12F58D4F2D9DF1F17A55BF84AACCE274E0B5ABE41C7B3D46C89E26E",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "large_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 13.42,
+      "summary": [
+        "PASS: large navigation (138 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\large_navigation_test\\test.log",
+      "test_sha256": "5488F48401834D9700025BE4CDE7F691A45665DE5DD68B5442B5FD7546D181B7",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "legacy_world_migration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 8.79,
+      "summary": [
+        "PASS: legacy world migration (52 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\legacy_world_migration_test\\test.log",
+      "test_sha256": "BA0214CA71EEA66B34368BE2F8342DDA86D0D6FB61E3387129782CB087CAECCE",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "line_build_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "seconds": 10.52,
+      "summary": [
+        "PASS: GPU line input (81 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153812\\line_build_input_test\\test.log",
+      "test_sha256": "96491EBC402625D4C4F7ED752E9087E94A81F2875CFA920491215E519972D66D",
+      "source_report": "bh-000-gpu.json",
+      "run_id": "20261011-153812"
+    },
+    {
+      "test": "line_building_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 14.2,
+      "summary": [
+        "PASS: line building (801 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\line_building_test\\test.log",
+      "test_sha256": "BD06B21A9B85AD1FAFFED4E0FEBF5730D74F20AEFF1D1F8D1A4FD9F88F67AF1A",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "logistics_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 12.72,
+      "summary": [
+        "PASS: logistics PoC regression suite (70 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-162013-555\\logistics_poc_test\\test.log",
+      "test_sha256": "40B84C22E568B26EB8B02CF2C60263E1662E17340F5CC25B501DD064978424A1",
+      "source_report": "bh-000-physics-final.json",
+      "run_id": "20261011-162013-555"
+    },
+    {
+      "test": "monumental_island_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 53.62,
+      "summary": [
+        "PASS: monumental island (335 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\monumental_island_test\\test.log",
+      "test_sha256": "5F2DB6C2914B25C2504338822D9DF4701BCC043B97839BC89F3AC1ABCFCF51BC",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "monumental_loading_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 39.16,
+      "summary": [
+        "PASS: monumental loading lifecycle (28 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\monumental_loading_test\\test.log",
+      "test_sha256": "BE0578E0AB474C070A99374D675A9FBDBB28B74E1C4C6C9EF1B69EDE1D522539",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "navigation_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 18.69,
+      "summary": [
+        "PASS: navigation PoC regression suite (253 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\navigation_poc_test\\test.log",
+      "test_sha256": "74A0EFFC735A7ADCEC9068C987614FF00D6858A2E4581E8290EFE2E0CE6848E7",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "navigation_slicing_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 5.92,
+      "summary": [
+        "PASS: navigation time slicing (51 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\navigation_slicing_test\\test.log",
+      "test_sha256": "79CEAF54E7A68F1E35EB24C903F93830BCF8F9BC1827FAF42FECB8F1010C84B9",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "new_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 2.67,
+      "summary": [
+        "PASS: tool UI (79 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\new_ui_test\\test.log",
+      "test_sha256": "33275DF3CBA5653C64FCEBC05BBFD2C1E3C8BE719EB38EA4A856F5DD04B2067C",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "overhang_building_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 20.0,
+      "summary": [
+        "PASS: overhang building (206 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\overhang_building_test\\test.log",
+      "test_sha256": "1211D3EB7A30A58DB25F98D9D650575ADF28BA254C7BD8A71D8D8CF050DC3F7F",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "population_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 16.62,
+      "summary": [
+        "PASS: population physics (27 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-162013-555\\population_physics_test\\test.log",
+      "test_sha256": "E0705B28B64D4A6A2CA25F785406978913A834B1082BA9A26428E6C919967401",
+      "source_report": "bh-000-physics-final.json",
+      "run_id": "20261011-162013-555"
+    },
+    {
+      "test": "prefab_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 0.81,
+      "summary": [
+        "PASS: prefab catalogue (110 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\prefab_catalog_test\\test.log",
+      "test_sha256": "009682CDB04602C208717D99AD01FA7FCAFBA537AFC9F508F6D71D10D7D4AB28",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "prefab_preview_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 3.6,
+      "summary": [
+        "PASS: prefab preview (266 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\prefab_preview_test\\test.log",
+      "test_sha256": "C0CBB7E13151D407A05E23924F5C81C60B352840EF32A6A7D7C89A84D54D9DF5",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "prefab_world_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 17.24,
+      "summary": [
+        "PASS: prefab world (93 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\prefab_world_test\\test.log",
+      "test_sha256": "AB7F8994E2550A7002D6FA346BD1157A209B70E50BBF75A03A81A898E9FA68E8",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "quarry_spiral_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "seconds": 10.17,
+      "summary": [
+        "PASS: quarry spiral GPU (5 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153812\\quarry_spiral_render_test\\test.log",
+      "test_sha256": "5F7212559A1E127A2D75442837897B649982381AA6EB2128890EBE22A1E1814C",
+      "source_report": "bh-000-gpu.json",
+      "run_id": "20261011-153812"
+    },
+    {
+      "test": "quarry_spiral_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 42.36,
+      "summary": [
+        "PASS: quarry spiral (94 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\quarry_spiral_test\\test.log",
+      "test_sha256": "9CD0DB592ECB6381A6CC4C9E69B2C91DD5FAD5E364DF89400ABF424A26F03ECB",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "resource_types_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 6.49,
+      "summary": [
+        "PASS: resource types (38 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\resource_types_test\\test.log",
+      "test_sha256": "5D90D9F155735E0174209500B9FAB6DC66476664FB50750D94265DE4F3F6CE1E",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "rts_camera_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 27.8,
+      "summary": [
+        "PASS: RTS camera (73 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-155516-220\\rts_camera_test\\test.log",
+      "test_sha256": "1B7B87E43398D0DE5AE13FFDB71C69004A71A69CE93ADC8861D2BCCD9A3323CE",
+      "source_report": "bh-000-camera-repeat.json",
+      "run_id": "20261011-155516-220"
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "seconds": 12.08,
+      "summary": [
+        "PASS: GPU RTS selection input (33 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-154509-899\\rts_selection_input_test\\test.log",
+      "test_sha256": "372162116108918958BAF2454642DF197D9BE36E9BEEEBF7A96D32A45F8B5879",
+      "source_report": "bh-000-gpu-additional.json",
+      "run_id": "20261011-154509-899"
+    },
+    {
+      "test": "rts_selection_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 9.66,
+      "summary": [
+        "PASS: RTS selection/direct move (71 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\rts_selection_test\\test.log",
+      "test_sha256": "AB7181976F7B1877B6DBE454D551390C1399970B4FC231951090828E78F98E90",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "save_entities_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 5.56,
+      "summary": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\save_entities_test\\test.log",
+      "test_sha256": "8FFA6DEEEDDB298745105404E40E4D5181C99CC6C3EB5B121220C226F3641C79",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "save_load_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 90.77,
+      "summary": [
+        "PASS: save/load persistence (108 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-162013-555\\save_load_test\\test.log",
+      "test_sha256": "403DEFBC0AC42FC4463A62AFAA93C66CA9A408C1BFDF185D01992BC4BD45482C",
+      "source_report": "bh-000-physics-final.json",
+      "run_id": "20261011-162013-555"
+    },
+    {
+      "test": "save_load_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 138.71,
+      "summary": [
+        "PASS: save/load UI (30 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\save_load_ui_test\\test.log",
+      "test_sha256": "F22AD396A2E15052A3D703914EFE454C32C6589CE714EC82FD12FCA6C6004A67",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "save_recovery_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 35.91,
+      "summary": [
+        "PASS: save recovery (29 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\save_recovery_test\\test.log",
+      "test_sha256": "191DDCAE7851F257D48D02947B813324F454CE6838DAD942424B71847531E218",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "server_chunk_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 85.36,
+      "summary": [
+        "PASS: server chunks (32 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\server_chunk_test\\test.log",
+      "test_sha256": "1C9B7BEFDC781B153BBC162CD5851D4CCBAF6E1695491EF295E4A78D1346182B",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "settings_manager_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 59.37,
+      "summary": [
+        "PASS: settings manager (63 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-160228-045\\settings_manager_test\\test.log",
+      "test_sha256": "01443CD835CEA62708C80D002DBC0D9D7F8243F74736258E29A096101D350326",
+      "source_report": "bh-000-settings-repeat.json",
+      "run_id": "20261011-160228-045"
+    },
+    {
+      "test": "settings_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 58.89,
+      "summary": [
+        "PASS: settings UI (54 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-160343-536\\settings_ui_test\\test.log",
+      "test_sha256": "9981B856C01FEC1165FC2221FA816173AE0B8480D3BFD88C05A7B6B7EF970ECB",
+      "source_report": "bh-000-settings-ui-repeat.json",
+      "run_id": "20261011-160343-536"
+    },
+    {
+      "test": "side_build_menu_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 3.53,
+      "summary": [
+        "PASS: side build menu (212 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\side_build_menu_test\\test.log",
+      "test_sha256": "4FDA334821385996022D670002A2F9D87E65E7162FC1D643A260497D87D50152",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "siege_pathfinder_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 1.47,
+      "summary": [
+        "PASS: siege pathfinder regression suite (64 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\siege_pathfinder_test\\test.log",
+      "test_sha256": "F7B325B94397CC86BAFB5AEF51BC4B9EF9C28282B2F54162C09840D85E9C85BA",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "spatial_audio_mix_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 4.37,
+      "summary": [
+        "PASS: spatial audio DSP (7 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\spatial_audio_mix_test\\test.log",
+      "test_sha256": "C5C3112507317E8A4B4DD699B983C85BCCC422269068A321F193EC096D1DB4E2",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "spatial_audio_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 7.34,
+      "summary": [
+        "PASS: spatial audio (54 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\spatial_audio_test\\test.log",
+      "test_sha256": "72890CB7CC7EB54CC460FE7F807F3E95089B475649620986B6C62CE35766369F",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "stair_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 13.29,
+      "summary": [
+        "PASS: stair navigation (145 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\stair_navigation_test\\test.log",
+      "test_sha256": "B110DF86AD572649BEEA548AB4DD61E396226D42826A17D214325D757F4F8F59",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "start_balance_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 231.99,
+      "summary": [
+        "PASS: start balance (104 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-160659-164\\start_balance_test\\test.log",
+      "test_sha256": "BE5B7E4CB6EEA49504A8B223F97E2CB480A2E18ABF1A5FE7C32B61B873E86419",
+      "source_report": "bh-000-start-repeat.json",
+      "run_id": "20261011-160659-164"
+    },
+    {
+      "test": "stockpile_integration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 11.34,
+      "summary": [
+        "PASS: stockpile integration (55 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\stockpile_integration_test\\test.log",
+      "test_sha256": "E16E549259887940C236FD93695024D99E3F4CC0741797EB782872E5622ED8B6",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "stockpile_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 2.4,
+      "summary": [
+        "PASS: stockpile navigation (43 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\stockpile_navigation_test\\test.log",
+      "test_sha256": "5AEE6DD73E5FA14092DD1B61EEB0BF3DA7F796BE7D58014D626D103F3DDC6EB8",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "stockpile_reroute_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 8.82,
+      "summary": [
+        "PASS: stockpile reroute (39 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\stockpile_reroute_test\\test.log",
+      "test_sha256": "42D31ADC2508C391670DC6FE59292327D1208FDA9890CD35BDE02C48466A6FB7",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "summon_crystal_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 7.6,
+      "summary": [
+        "PASS: summoning crystal (74 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\summon_crystal_test\\test.log",
+      "test_sha256": "5043842D7E76F7D3FA4C1D73DFE79887888E26325B961500AE93E35C81C9D99A",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "summon_jobs_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 6.02,
+      "summary": [
+        "PASS: summoning jobs (49 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\summon_jobs_test\\test.log",
+      "test_sha256": "C58E122CD8C5A34861906D709EEBCA94886AF3EB37AB37BAC6BD598055681075",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "summon_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 3.25,
+      "summary": [
+        "PASS: summon UI (12 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\summon_ui_test\\test.log",
+      "test_sha256": "C5C1E19A61A8AA84B82A04D1E212FD8EDB3AC6A1030FE410C0664793A60BBAB2",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "task_cards_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "seconds": 9.87,
+      "summary": [
+        "PASS: GPU task cards input (19 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-154509-899\\task_cards_input_test\\test.log",
+      "test_sha256": "FB1A51E3986530389693F082A018BEBE376204FE12FBDF6C84E120D2C2936C20",
+      "source_report": "bh-000-gpu-additional.json",
+      "run_id": "20261011-154509-899"
+    },
+    {
+      "test": "task_cards_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 8.07,
+      "summary": [
+        "PASS: task cards (62 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\task_cards_test\\test.log",
+      "test_sha256": "C38B62AACABED250720AD77ADDDC137DE2E2016F84D60AE486375A2F47B6337E",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "task_marker_assignment_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 5.11,
+      "summary": [
+        "PASS: RTS task assignment (36 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\task_marker_assignment_test\\test.log",
+      "test_sha256": "ECE8DE621DC4DCDF66CF22DE9DE3E5954B606FF272EA6E1057E89FBD6D301AC3",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "task_marker_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "seconds": 12.52,
+      "summary": [
+        "PASS: GPU task marker input (46 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153812\\task_marker_input_test\\test.log",
+      "test_sha256": "12D5F8072DB9BB47E604CBED315BE0D4CEE166BA94EA681FFA9617FE97DD57DB",
+      "source_report": "bh-000-gpu.json",
+      "run_id": "20261011-153812"
+    },
+    {
+      "test": "task_marker_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 12.61,
+      "summary": [
+        "PASS: task markers (62 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\task_marker_test\\test.log",
+      "test_sha256": "39E7506A5F7690D9AC5269DF1EE18E9A36E5CB7BCCA11A3C5C46A89CF5701EBD",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "task_marker_worker_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 21.02,
+      "summary": [
+        "PASS: marker worker Jolt (45 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\task_marker_worker_test\\test.log",
+      "test_sha256": "D759DCE1A9A604F30E822EE6F331F7BBB04E42497E722B44DD88B2B7D8FC6763",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "threat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 8.27,
+      "summary": [
+        "PASS: threat PoC regression suite (49 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\threat_poc_test\\test.log",
+      "test_sha256": "9E976571D6C40177E68C958A7D1360FD32A2B68E46FD74703A3E29D864F6D55A",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "tree_logistics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 6.75,
+      "summary": [
+        "PASS: tree logistics (48 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\tree_logistics_test\\test.log",
+      "test_sha256": "012346213DC51198B429028C59EB944C2D9F759CED2E3B9CDCF8DD87ADD17D11",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "visual_feedback_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 8.34,
+      "summary": [
+        "PASS: visual feedback (45 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\visual_feedback_test\\test.log",
+      "test_sha256": "CF8CC866726C25ED155A703AD7FA6E296F94F8FF154BF22CDF1BF62072B09D66",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "voxel_chunk_mesher_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 5.18,
+      "summary": [
+        "PASS: pure voxel chunk mesher (89 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\voxel_chunk_mesher_test\\test.log",
+      "test_sha256": "2A0FCE9C08F6027E919A49A95851D3F2B965D9AE78B7783865F216AA6CA4DC03",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "voxel_integrity_job_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 1.65,
+      "summary": [
+        "PASS: structural integrity background job (19 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\voxel_integrity_job_test\\test.log",
+      "test_sha256": "7AC7090D8F772CA95981471C7E7DD824C50F527A5F09A60A0B952878EC05558A",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "voxel_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 38.18,
+      "summary": [
+        "PASS: voxel PoC regression suite (177 checks)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-162013-555\\voxel_poc_test\\test.log",
+      "test_sha256": "EC350E6C559B47E5726E8011FACB4D25E1F04819C814BE3BEFAADFB61E4E2859",
+      "source_report": "bh-000-physics-final.json",
+      "run_id": "20261011-162013-555"
+    },
+    {
+      "test": "warehouse_stack_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "seconds": 10.04,
+      "summary": [
+        "PASS: warehouse stack render (22 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153812\\warehouse_stack_render_test\\test.log",
+      "test_sha256": "720F3DE21B8647B80E1FDDFD50212BFE3EE7F99995A2D4F491F2574497936A42",
+      "source_report": "bh-000-gpu.json",
+      "run_id": "20261011-153812"
+    },
+    {
+      "test": "warehouse_stack_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 9.55,
+      "summary": [
+        "PASS: warehouse stacks (265 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-162013-555\\warehouse_stack_test\\test.log",
+      "test_sha256": "848A50D2CB40AE77B4CD80ED8E069DEDF3D884B5D3B73FCE104D49F5C43C4B43",
+      "source_report": "bh-000-physics-final.json",
+      "run_id": "20261011-162013-555"
+    },
+    {
+      "test": "worker_fail_safes_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 15.22,
+      "summary": [
+        "PASS: worker fail-safes (32 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\worker_fail_safes_test\\test.log",
+      "test_sha256": "82BE49AF5298734B48946AE12550AC04758022125026AC3113EE9BDDD152CAFA",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    },
+    {
+      "test": "world_generation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "seconds": 34.14,
+      "summary": [
+        "PASS: world generation (20 checks, 0 failures)."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\world_generation_test\\test.log",
+      "test_sha256": "C72F06090BCBD862C25B223CA4C903E20245DE12D1BA9BDD910351B0CD7C3E86",
+      "source_report": "bh-000-headless.json",
+      "run_id": "20261011-153738"
+    }
+  ],
+  "initial_headless_failures": [
+    {
+      "test": "async_chunks_test.gd",
+      "passed": false,
+      "exit_code": -1,
+      "timed_out": true,
+      "seconds": 180.05,
+      "renderer": "headless",
+      "summary": [],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\async_chunks_test\\test.log"
+    },
+    {
+      "test": "deconstruct_input_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 2.22,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: deconstruct_input_test needs a rendered viewport"
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\deconstruct_input_test\\test.log"
+    },
+    {
+      "test": "floating_island_test.gd",
+      "passed": false,
+      "exit_code": -1,
+      "timed_out": true,
+      "seconds": 180.05,
+      "renderer": "headless",
+      "summary": [],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\floating_island_test\\test.log"
+    },
+    {
+      "test": "rts_camera_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 7.79,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: RTS camera (73 checks, 1 failures).",
+        "FAIL: F preserves rearming shortcut"
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\rts_camera_test\\test.log"
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 2.12,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: rts_selection_input_test requires a real rendered viewport"
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\rts_selection_input_test\\test.log"
+    },
+    {
+      "test": "settings_manager_test.gd",
+      "passed": false,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 51.71,
+      "renderer": "headless",
+      "summary": [
+        "PASS: settings manager (63 checks, 0 failures)."
+      ],
+      "script_errors": [
+        "ERROR: ConfigFile parse error at res://.godot/settings-manager-test.cfg:0: Unexpected EOF while parsing simple tag."
+      ],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\settings_manager_test\\test.log"
+    },
+    {
+      "test": "settings_ui_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 56.98,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: settings UI (52 checks, 2 failures).",
+        "FAIL: Restart removes both defeated round and old options",
+        "FAIL: settings UI watchdog: test completed within 45 seconds"
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\settings_ui_test\\test.log"
+    },
+    {
+      "test": "start_balance_test.gd",
+      "passed": false,
+      "exit_code": -1,
+      "timed_out": true,
+      "seconds": 180.09,
+      "renderer": "headless",
+      "summary": [],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\start_balance_test\\test.log"
+    },
+    {
+      "test": "task_cards_input_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 1.94,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: task_cards_input_test needs an actual rendered viewport"
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\task_cards_input_test\\test.log"
+    },
+    {
+      "test": "voxel_poc_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 38.98,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: Jolt settles all rubble into sleeping state",
+        "FAIL: voxel PoC regression suite: 1 failed / 177 checks."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-153738\\voxel_poc_test\\test.log"
+    }
+  ],
+  "runs": [
+    {
+      "report": "bh-000-targeted.json",
+      "run_id": "20261011-153622",
+      "completed": 6,
+      "passed": 6,
+      "failed": 0,
+      "timeout_seconds": 180
+    },
+    {
+      "report": "bh-000-headless.json",
+      "run_id": "20261011-153738",
+      "completed": 74,
+      "passed": 64,
+      "failed": 10,
+      "timeout_seconds": 180
+    },
+    {
+      "report": "bh-000-gpu.json",
+      "run_id": "20261011-153812",
+      "completed": 7,
+      "passed": 7,
+      "failed": 0,
+      "timeout_seconds": 180
+    },
+    {
+      "report": "bh-000-async-repeat.json",
+      "run_id": "20261011-154314",
+      "completed": 1,
+      "passed": 0,
+      "failed": 1,
+      "timeout_seconds": 600
+    },
+    {
+      "report": "bh-000-gpu-additional.json",
+      "run_id": "20261011-154509-899",
+      "completed": 3,
+      "passed": 3,
+      "failed": 0,
+      "timeout_seconds": 180
+    },
+    {
+      "report": "bh-000-async-diagnostic.json",
+      "run_id": "20261011-154717-762",
+      "completed": 1,
+      "passed": 1,
+      "failed": 0,
+      "timeout_seconds": 600
+    },
+    {
+      "report": "bh-000-island-repeat.json",
+      "run_id": "20261011-154815-960",
+      "completed": 1,
+      "passed": 1,
+      "failed": 0,
+      "timeout_seconds": 600
+    },
+    {
+      "report": "bh-000-camera-repeat.json",
+      "run_id": "20261011-155516-220",
+      "completed": 1,
+      "passed": 1,
+      "failed": 0,
+      "timeout_seconds": 600
+    },
+    {
+      "report": "bh-000-settings-repeat.json",
+      "run_id": "20261011-160228-045",
+      "completed": 1,
+      "passed": 1,
+      "failed": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "report": "bh-000-settings-ui-repeat.json",
+      "run_id": "20261011-160343-536",
+      "completed": 1,
+      "passed": 1,
+      "failed": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "report": "bh-000-ui-gpu-repeat.json",
+      "run_id": "20261011-160449-371",
+      "completed": 2,
+      "passed": 2,
+      "failed": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "report": "bh-000-start-repeat.json",
+      "run_id": "20261011-160659-164",
+      "completed": 1,
+      "passed": 1,
+      "failed": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "report": "bh-000-voxel-repeat.json",
+      "run_id": "20261011-161210-615",
+      "completed": 1,
+      "passed": 0,
+      "failed": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "report": "bh-000-voxel-final.json",
+      "run_id": "20261011-161312-043",
+      "completed": 1,
+      "passed": 0,
+      "failed": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "report": "bh-000-physics-final.json",
+      "run_id": "20261011-162013-555",
+      "completed": 8,
+      "passed": 8,
+      "failed": 0,
+      "timeout_seconds": 900
+    }
+  ],
+  "limitations": [
+    "Two long benchmark suites omitted.",
+    "No full-session manual playtest, export or network test.",
+    "CPU/GPU regression runs partially overlapped; durations are not gameplay FPS.",
+    "Initial 180-second timeouts and wrong headless routing are retained as historical attempts.",
+    "One interrupted diagnostic repeat is retained in the raw evidence archive."
+  ]
+}

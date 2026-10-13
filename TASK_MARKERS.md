@@ -200,3 +200,69 @@ w 19 istniejących zestawach (budowanie liniowe, logistyka, pooling, grawitacja,
 prefaby, magazyny, balans startu, Save/Load i game flow).
 Łącznie: **2796 sprawdzeń w 22 zestawach**. Podgląd rzeczywistego silnika:
 [flaga i panel przydziału](output/task-markers.png).
+
+## Pauza i wznowienie kopalni — M3
+
+Każda karta Kopalnia ma przycisk **Pauza/Wznów**. Wstrzymanie nie zwalnia
+przypisanej ekipy, nie zmienia strefy ani rewizji jej geometrii. Pracownik może
+dokończyć dojście do stanowiska oraz dostawę już wydobytego towaru; nie otrzyma
+nowego celu wydobycia. Przy trwającym kopaniu zachowuje rezerwację i osiągnięty
+czas, zatrzymując naliczanie pracy, animację oraz dźwięk uderzeń. Wznowienie
+kontynuuje tę samą pracę. Pauza całej gry blokuje również przyciski flagi.
+
+Jeżeli ukończona praca oczekuje na fizyczne usunięcie bloku przez świat, pauza
+zachowuje potwierdzenie w kolejce. Nie usuwa bloku ani nie przydziela ID dropu.
+Wznowienie wykonuje je raz; zmiana strefy lub usunięcie flagi nadal unieważnia
+stary cel. Wydobyte wcześniej przedmioty pozostają fizycznymi zasobami.
+
+`task_markers[].work_enabled` zapisuje aktywność. Niepoprawny typ odrzuca plik
+przed wymianą świata; brak pola w starszym zapisie oznacza aktywną flagę.
+Dotychczasowa zasada odczytu pozostaje: ekipa wymaga ponownego ręcznego
+przydziału. Rezerwacje i częściowy czas automatycznych podzadań kopalni nie
+są checkpointem. Zachowanie częściowego czasu przy pauzie dotyczy bieżącej
+sesji; po odczycie pozostały blok otrzymuje nowe podzadanie.
+
+GameCommand v11 używa `SET_MARKER_ACTIVE`, ID i rewizji istniejącej własnej
+flagi oraz booleana `active`. Callback przycisku jedynie kolejkuje polecenie;
+zmianę wykonuje krok fizyki. Poradnik i diagnoza pracy rozpoznają pauzę.
+
+Dowody: `marker_activity_test.gd`, `marker_activity_physics_test.gd`,
+`marker_activity_input_test.gd`, [ekran 720p](output/marker-activity.png).
+
+## Limit nowych przydziałów ekipy — M3
+
+Pole **Limit** na karcie Kopalnia ustala liczbę miejsc: **0 = bez limitu**,
+1–4096 = ograniczenie nowych przydziałów. Domyślny brak limitu zachowuje
+wcześniejsze duże ekipy. Rycerze oraz jednostki spadające nie są nowymi
+kandydatami na górników; ponownie wskazany członek tej samej flagi nie
+zużywa następnego miejsca ani nie restartuje bieżącego podzadania.
+
+**Obniżenie zachowuje obecną ekipę.** Jeśli liczba górników przekracza nowy
+limit, nadal pracują, a kolejny cywil zostanie przyjęty dopiero po zwolnieniu
+miejsca. Nie ma teleportowania, przerywania wydobycia ani porzucania ładunku
+wyłącznie w wyniku zmiany limitu. Pauza kopalni jest osobną kontrolką.
+
+PPM z całą grupą wymaga miejsca na wszystkich nowych członków. Brak pojemności
+odrzuca przydział przed przerwaniem poprzednich flag, pracy oraz oczekujących
+rozkazów ruchu. Interfejs prosi o mniejsze zaznaczenie lub większy limit.
+Ten sam warunek obowiązuje bezpośredni przydział przez WorkerAI i TaskManager.
+
+`worker_limit` jest opcjonalnym polem definicji flagi w checkpointcie; musi
+być liczbą całkowitą 0–4096. Brak pola oznacza brak limitu. Dawne `max_workers`
+pozostaje ignorowanym polem starszego formatu. Odczyt zachowuje nowy limit,
+a ekipa jak wcześniej wymaga ponownego ręcznego przypisania.
+GameCommand v12 dodaje `SET_MARKER_LIMIT` z ID i rewizją flagi.
+
+Kontrolki tylko kolejkują polecenia do fizyki. Puszczenie myszy nad HUD usuwa
+niedokończone gesty świata, zachowując jawne polecenia kontrolek, w tym zmianę
+limitu i priorytetu. Pauza gry oraz utrata fokusu nadal anulują całą kolejkę.
+
+Testy `marker_worker_limit_test.gd`, `marker_worker_limit_physics_test.gd`
+i `marker_worker_limit_input_test.gd` sprawdzają przydział grupowy, odmowę
+bez przerwania pracy/ruchu, obniżenie, dwa fizyczne surowce, plik ZSTD,
+stare zapisy oraz szybkie strzałki i rzeczywisty PPM na GPU.
+[Ekran limitu w 720p](output/marker-worker-limit.png).
+
+Anulowane przez pauzę polecenie zmiany limitu nie zostawia pozornej wartości
+w nieaktywnym edytorze: odświeżenie karty pokazuje rzeczywisty limit flagi.
+Odrzucone polecenie również przywraca rzeczywistą wartość.

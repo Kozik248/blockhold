@@ -1,0 +1,88 @@
+{
+  "run_id": "20261011-175936-958",
+  "source_commit": "3dc3532aa01726399105edc2fa9e8113651268f0",
+  "working_changes": [
+    " M PLAN_CASTLE_STORY.md",
+    " M README.md",
+    " M scenes/main.tscn",
+    " M scripts/debris_block.gd",
+    " M scripts/player_controller.gd",
+    " M scripts/voxel_world_manager.gd",
+    " M tests/async_chunks_test.gd",
+    " M tests/floating_island_test.gd",
+    " M tests/forge_worker_test.gd",
+    " M tests/logistics_poc_test.gd",
+    " M tests/new_ui_test.gd",
+    " M tests/rts_camera_test.gd",
+    " M tests/settings_ui_test.gd",
+    " M tests/start_balance_test.gd",
+    " M tests/summon_crystal_test.gd",
+    " M tests/summon_ui_test.gd",
+    " M tests/threat_poc_test.gd",
+    " M tests/voxel_poc_test.gd",
+    "?? REFERENCE_REGISTER.md",
+    "?? REGRESSION.md",
+    "?? output/bh-000-regression-logs.zip",
+    "?? output/bh-000-regression.json",
+    "?? output/m0-developer-gpu.json",
+    "?? output/m0-developer-mode.png",
+    "?? output/m0-developer-regression.json",
+    "?? tests/developer_mode_test.gd",
+    "?? tests/run_regression.ps1"
+  ],
+  "engine_version": "4.7.2.stable.steam.ed1daf0bf",
+  "group": "gpu",
+  "timeout_seconds": 900,
+  "selected": 3,
+  "completed": 3,
+  "passed": 3,
+  "failed": 0,
+  "user_data_isolation": "Separate APPDATA/LOCALAPPDATA per suite",
+  "results": [
+    {
+      "test": "developer_mode_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 38.55,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: developer mode (22 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-175936-958\\developer_mode_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-175936-958\\developer_mode_test\\engine.log",
+      "test_sha256": "574241255C6FB22268B73A75C0BCE1B9BE34CDBBC15CFE0BAB6AA2C87C4DF39F"
+    },
+    {
+      "test": "line_build_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.64,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: GPU line input (81 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-175936-958\\line_build_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-175936-958\\line_build_input_test\\engine.log",
+      "test_sha256": "96491EBC402625D4C4F7ED752E9087E94A81F2875CFA920491215E519972D66D"
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 11.83,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: GPU RTS selection input (33 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-175936-958\\rts_selection_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-175936-958\\rts_selection_input_test\\engine.log",
+      "test_sha256": "372162116108918958BAF2454642DF197D9BE36E9BEEEBF7A96D32A45F8B5879"
+    }
+  ]
+}

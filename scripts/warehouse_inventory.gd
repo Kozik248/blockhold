@@ -8,6 +8,8 @@ signal occupancy_changed(changed_cells: Array[Vector3i])
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
+const Filter = preload("res://scripts/stockpile_filter.gd")
+var stockpile_filters: Dictionary = {}
 const INVALID_CELL := Vector3i(-1, -1, -1)
 const MAX_STACK_SIZE := 4
 const STACK_GAP := 0.01
@@ -266,13 +268,48 @@ func _accepts(cell: Vector3i, material_id: Catalog.BlockType) -> bool:
 	if not stacks.has(cell):
 		return false
 	var stack: Dictionary = stacks[cell]
-	return int(stack.current_count) < MAX_STACK_SIZE \
+	var limit := MAX_STACK_SIZE
+	var filter: Dictionary = stockpile_filters.get(cell, {})
+	if not filter.is_empty() and int(_world.block_states.get(cell, {}).get("construction_id", 0)) == filter.target_id:
+		limit = int(filter.max_count)
+		if material_id != Catalog.BlockType.AIR and not str(filter.material_key).is_empty() \
+				and Catalog.Economy.key_for_material(int(material_id)) != filter.material_key:
+			return false
+	return int(stack.current_count) < limit \
 		and (material_id == Catalog.BlockType.AIR or (Catalog.is_resource_material(material_id) \
 		and (int(stack.current_count) == 0 or int(stack.stored_type) == _resource_type(material_id))))
 
 
+func set_stockpile_filter(cell: Vector3i, material_key: String, max_count: int) -> bool:
+	var record := Filter.create(cell, _world.get_construction_id(cell), material_key, max_count)
+	if not Filter.valid(record) or not has_stockpile(cell): return false
+	if material_key.is_empty() and max_count == MAX_STACK_SIZE:
+		stockpile_filters.erase(cell)
+	else:
+		stockpile_filters[cell] = record
+	# Existing goods stay frozen even if the new rule excludes them or lowers cap.
+	stock_changed.emit()
+	return true
+
+
+func serialize_filters() -> Array[Dictionary]:
+	var records: Array[Dictionary] = []
+	for cell: Vector3i in stockpile_filters:
+		var record: Dictionary = stockpile_filters[cell]
+		if has_stockpile(cell) and _world.get_construction_id(cell) == record.target_id:
+			records.append(record.duplicate(true))
+	return records
+
+
+func restore_filters(records: Array) -> void:
+	stockpile_filters.clear()
+	for record: Dictionary in records:
+		stockpile_filters[record.cell] = record.duplicate(true)
+
+
 func create_stored_resource(material_id: Catalog.BlockType, world_position: Vector3, saved: Dictionary = {}) -> Node3D:
 	var record := StoredResource.new()
+	record.resource_id = int(saved.get("resource_id", 0))
 	record.configure(_world, self, material_id)
 	record.top_level = true
 	_debris_root.add_child(record)
@@ -283,11 +320,11 @@ func create_stored_resource(material_id: Catalog.BlockType, world_position: Vect
 	return record
 
 
-func deposit_resource(material_id: Catalog.BlockType, preferred_cell := INVALID_CELL) -> Node3D:
+func deposit_resource(material_id: Catalog.BlockType, preferred_cell := INVALID_CELL, resource_id: int = 0) -> Node3D:
 	var position := next_drop_position(preferred_cell, material_id)
 	if not position.is_finite():
 		return null
-	var record := create_stored_resource(material_id, position)
+	var record := create_stored_resource(material_id, position, {"resource_id": _world.reserve_resource_id(resource_id)})
 	var destination := preferred_cell if preferred_cell != INVALID_CELL else _stockpile_for(record)
 	if not register_stored(record, destination):
 		# Nie materializujemy drugiej kopii ładunku przy odrzuconej dostawie.
@@ -323,10 +360,11 @@ func register_stored(body: Node3D, cell: Vector3i) -> bool:
 	if body is DebrisBlock:
 		# Stare API dopuszcza dostarczenie żywego gruzu. Zastępujemy ciało
 		# rekordem i natychmiast zwracamy RigidBody do puli.
-		var record := create_stored_resource(material, drop_position)
+		var logical_id: int = body.resource_id
 		body.stored = true
 		body.sleeping = true
 		body.take_stored()
+		var record := create_stored_resource(material, drop_position, {"resource_id": logical_id})
 		body = record
 	body.store_on_stockpile()
 	mark_dirty()
@@ -420,7 +458,8 @@ func get_occupied_cells() -> Array[Vector3i]:
 	return cells
 
 
-func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D = null, material_id: Catalog.BlockType = Catalog.BlockType.AIR) -> Vector3i:
+func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D = null,
+		material_id: Catalog.BlockType = Catalog.BlockType.AIR, worker: WorkerAI = null) -> Vector3i:
 	var navigation := _world.get_node_or_null("VoxelPathfinder") as VoxelPathfinder
 	if navigation == null or not has_stockpile(stockpile):
 		return INVALID_CELL
@@ -432,6 +471,7 @@ func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D 
 			var stand := stockpile + direction + Vector3i.UP * dy
 			if not can_access_from(stockpile, stand, resource, material_id):
 				continue
+			if worker != null and not _world.worker_traffic.stand_available(worker, stand): continue
 			var route := navigation.find_path(from_cell, stand)
 			if not route.is_empty() and route.size() < best_cost:
 				best_cost = route.size()
@@ -590,12 +630,7 @@ func _empty_stack() -> Dictionary:
 
 
 func _resource_type(material_id: Catalog.BlockType) -> int:
-	match material_id:
-		Catalog.BlockType.ORE, Catalog.BlockType.GOLD: return DebrisBlock.ResourceType.ORE_CHUNK
-		Catalog.BlockType.WOOD_LOG: return DebrisBlock.ResourceType.WOOD_LOG
-		Catalog.BlockType.WOOD_PLANK: return DebrisBlock.ResourceType.WOOD_PLANK
-		Catalog.BlockType.SWORD: return DebrisBlock.ResourceType.SWORD
-	return DebrisBlock.ResourceType.STONE_CHUNK
+	return Catalog.Economy.stack_group_for_material(int(material_id))
 
 
 func _material_half_extents(material_id: Catalog.BlockType) -> Vector3:

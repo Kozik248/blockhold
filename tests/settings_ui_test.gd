@@ -123,9 +123,11 @@ func _capture_screen(name: String) -> void:
 
 func _run() -> void:
 	root.size = Vector2i(1280, 800)
-	create_timer(45.0, true, false, true).timeout.connect(func() -> void:
+	# This scenario generates two full 128x64x128 islands. The old 45-second
+	# wall-clock budget predated background loading and the larger world.
+	create_timer(180.0, true, false, true).timeout.connect(func() -> void:
 		if not _finished:
-			_check(false, "settings UI watchdog: test completed within 45 seconds")
+			_check(false, "settings UI watchdog: test completed within 180 seconds")
 			_finish())
 	_manager = root.get_node_or_null("SettingsManager")
 	_check(_manager != null, "settings autoload precedes both menus")
@@ -252,8 +254,14 @@ func _run() -> void:
 		and flow.get_node("GameOverScreen").visible, "crystal defeat takes priority over the options modal")
 	await _escape()
 	_check(paused and flow.state == Flow.State.GAME_OVER, "ESC cannot escape defeat through options")
+	var previous_game_id := game.get_instance_id()
 	await _click(flow.get_node("GameOverScreen/Center/Card/Content/Restart"))
-	_check(current_scene != game and not paused, "Restart removes both defeated round and old options")
+	while current_scene == null or current_scene.get_instance_id() == previous_game_id:
+		await process_frame
+	var restarted_world: Node = current_scene.get_node("VoxelWorldManager")
+	while restarted_world.is_world_loading():
+		await process_frame
+	_check(current_scene.get_instance_id() != previous_game_id and not paused, "Restart removes both defeated round and old options")
 	game = current_scene
 	var restarted_environment: Environment = game.get_node("WorldEnvironment").environment
 	_check(restarted_environment != environment and not restarted_environment.ssao_enabled

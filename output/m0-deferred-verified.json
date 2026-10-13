@@ -1,0 +1,164 @@
+{
+  "kind": "verification-summary",
+  "note": "Zestawienie rzeczywistych wyników PASS. Nie jest pojedynczym przebiegiem harnessu. Nieudaną wcześniejszą próbę pracownika flagi zastąpił dedykowany przebieg CPU po poprawieniu fixture.",
+  "source_reports": [
+    "output/m0-deferred-targeted.json",
+    "output/m0-deferred-regression.json",
+    "output/m0-deferred-marker-cpu.json",
+    "output/m0-deferred-gpu.json"
+  ],
+  "passed_runs": 8,
+  "unique_suites": 7,
+  "assertions": 515,
+  "results": [
+    {
+      "test": "deferred_resource_identity_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 118.4,
+      "renderer": "headless",
+      "summary": [
+        "PASS: deferred resource identity (29 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125709-245\\deferred_resource_identity_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125709-245\\deferred_resource_identity_test\\engine.log",
+      "test_sha256": "6B46D3531FB437251BF3C7E2D8B6F6701B88EB4ADC358FCB490C3877D6C60068",
+      "source_report": "output/m0-deferred-targeted.json"
+    },
+    {
+      "test": "async_chunks_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 525.3,
+      "renderer": "headless",
+      "summary": [
+        "PASS: async chunks (101 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\async_chunks_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\async_chunks_test\\engine.log",
+      "test_sha256": "E66232712E4C25DFB18DAE266140E3B02AD4CC32ECB155771651584C30AD0FB3",
+      "source_report": "output/m0-deferred-regression.json"
+    },
+    {
+      "test": "cargo_identity_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.58,
+      "renderer": "headless",
+      "summary": [
+        "PASS: cargo/escrow identity (33 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\cargo_identity_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\cargo_identity_test\\engine.log",
+      "test_sha256": "1481EE86DE6F10610FDA6FCCB9C22B32A2FF16C7BFB4A2AB716E5488637BFD85",
+      "source_report": "output/m0-deferred-regression.json"
+    },
+    {
+      "test": "deconstruction_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 19.34,
+      "renderer": "headless",
+      "summary": [
+        "PASS: rotation and deconstruction (134 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\deconstruction_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\deconstruction_test\\engine.log",
+      "test_sha256": "518F63D21DB4D3EDC3D4D29DFDB13E3AA1B00E31498048E4C38B061C7423B745",
+      "source_report": "output/m0-deferred-regression.json"
+    },
+    {
+      "test": "resource_identity_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 8.21,
+      "renderer": "headless",
+      "summary": [
+        "PASS: resource identity/pool/storage (18 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\resource_identity_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\resource_identity_test\\engine.log",
+      "test_sha256": "EE1CF7165EFA5F112444E500D8A669CA82387847CC681B8BCC61096F846257B9",
+      "source_report": "output/m0-deferred-regression.json"
+    },
+    {
+      "test": "save_load_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 86.83,
+      "renderer": "headless",
+      "summary": [
+        "PASS: save/load persistence (108 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\save_load_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\save_load_test\\engine.log",
+      "test_sha256": "403DEFBC0AC42FC4463A62AFAA93C66CA9A408C1BFDF185D01992BC4BD45482C",
+      "source_report": "output/m0-deferred-regression.json"
+    },
+    {
+      "test": "task_marker_worker_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 43.94,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker worker Jolt (46 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-131432-279\\task_marker_worker_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-131432-279\\task_marker_worker_test\\engine.log",
+      "test_sha256": "841FD12FB9E0504E4564B2B7615C88E754B4773DB3D1873AA8BED4B46BC5CD6C",
+      "source_report": "output/m0-deferred-marker-cpu.json"
+    },
+    {
+      "test": "task_marker_worker_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 51.6,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: marker worker Jolt (46 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-131442-511\\task_marker_worker_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-131442-511\\task_marker_worker_test\\engine.log",
+      "test_sha256": "841FD12FB9E0504E4564B2B7615C88E754B4773DB3D1873AA8BED4B46BC5CD6C",
+      "source_report": "output/m0-deferred-gpu.json"
+    }
+  ],
+  "superseded_results": [
+    {
+      "test": "task_marker_worker_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 24.65,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: marker worker Jolt (46 checks, 3 failures).",
+        "FAIL: a deferred chunk/pool drop is eventually claimed and physically delivered by its own miner",
+        "FAIL: marker callback and physical haul preserve the ID allocated before collision completion",
+        "FAIL: the threaded mining callback produces one resource without duplicating its activation"
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\task_marker_worker_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-125817-756\\task_marker_worker_test\\engine.log",
+      "test_sha256": "3684B4664BBC7F0AFE320EFB2CAFD6EFDB005FAA92EA18FBD621EEFD965B1986",
+      "source_report": "output/m0-deferred-regression.json"
+    }
+  ]
+}

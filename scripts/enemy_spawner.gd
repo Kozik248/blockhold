@@ -1,6 +1,7 @@
 class_name EnemySpawner
 extends Node
-## Fale PoC: jeden wróg co 15 s; limit chroni scenę pozostawioną bez nadzoru.
+## Zagrożenie PoC: demonstratory co 15 s, sesja ustawia ModeRules.
+## Pełne fale zastąpią ten timer w BH-003.
 
 const EnemyScene := preload("res://scenes/enemy.tscn")
 @export var spawn_cell := Vector3i(15, 0, 15)
@@ -64,7 +65,11 @@ func alive_count() -> int:
 	return count
 
 
-func spawn_enemy() -> EnemyAI:
+func spawn_enemy(for_wave: bool = false) -> EnemyAI:
+	if is_instance_valid(_world) and not _world.game_session.allows_enemies():
+		return null
+	if is_instance_valid(_world) and _world.game_session.uses_waves() and not for_wave:
+		return null
 	if not is_instance_valid(_world) or not is_instance_valid(_pathfinder) \
 			or not is_instance_valid(_crystal) or not _crystal.is_alive() \
 			or not is_instance_valid(_enemies_root) or alive_count() >= max_enemies:
@@ -81,6 +86,11 @@ func spawn_enemy() -> EnemyAI:
 
 
 func _physics_process(delta: float) -> void:
+	if is_instance_valid(_world) and not _world.game_session.allows_enemies():
+		spawning_enabled = false
+		return
+	if is_instance_valid(_world) and _world.game_session.uses_waves():
+		return # WaveDirector jest jedynym właścicielem odliczania/spawnów sesji.
 	if not spawning_enabled or not is_instance_valid(_crystal) or not _crystal.is_alive():
 		return
 	seconds_remaining -= delta

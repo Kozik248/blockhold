@@ -1,0 +1,178 @@
+{
+  "run_id": "20261012-113006-436",
+  "source_commit": "3dc3532aa01726399105edc2fa9e8113651268f0",
+  "working_changes": [
+    " M PLAN_CASTLE_STORY.md",
+    " M README.md",
+    " M scenes/main.tscn",
+    " M scripts/debris_block.gd",
+    " M scripts/enemy_ai.gd",
+    " M scripts/player_controller.gd",
+    " M scripts/save_state_validator.gd",
+    " M scripts/task_marker.gd",
+    " M scripts/voxel_world_manager.gd",
+    " M scripts/worker_ai.gd",
+    " M tests/async_chunks_test.gd",
+    " M tests/floating_island_test.gd",
+    " M tests/forge_worker_test.gd",
+    " M tests/logistics_poc_test.gd",
+    " M tests/new_ui_test.gd",
+    " M tests/rts_camera_test.gd",
+    " M tests/settings_ui_test.gd",
+    " M tests/start_balance_test.gd",
+    " M tests/summon_crystal_test.gd",
+    " M tests/summon_ui_test.gd",
+    " M tests/threat_poc_test.gd",
+    " M tests/voxel_poc_test.gd",
+    "?? GAME_COMMANDS.md",
+    "?? REFERENCE_REGISTER.md",
+    "?? REGRESSION.md",
+    "?? output/bh-000-regression-logs.zip",
+    "?? output/bh-000-regression.json",
+    "?? output/m0-command-gpu.json",
+    "?? output/m0-command-logs.zip",
+    "?? output/m0-command-regression.json",
+    "?? output/m0-command-targeted.json",
+    "?? output/m0-developer-gpu.json",
+    "?? output/m0-developer-logs.zip",
+    "?? output/m0-developer-mode.png",
+    "?? output/m0-developer-mode.png.import",
+    "?? output/m0-developer-regression.json",
+    "?? output/m0-economy-gpu.json",
+    "?? output/m0-economy-logs.zip",
+    "?? output/m0-economy-regression.json",
+    "?? output/m0-economy-targeted.json",
+    "?? output/m0-marker-targeted.json",
+    "?? scripts/entity_registry.gd",
+    "?? scripts/entity_registry.gd.uid",
+    "?? scripts/faction.gd",
+    "?? scripts/faction.gd.uid",
+    "?? scripts/game_command.gd",
+    "?? scripts/game_command.gd.uid",
+    "?? scripts/session_rng.gd",
+    "?? tests/developer_mode_test.gd",
+    "?? tests/developer_mode_test.gd.uid",
+    "?? tests/economy_command_test.gd",
+    "?? tests/game_command_test.gd",
+    "?? tests/game_command_test.gd.uid",
+    "?? tests/marker_command_test.gd",
+    "?? tests/run_regression.ps1",
+    "?? tests/session_rng_test.gd"
+  ],
+  "engine_version": "4.7.2.stable.steam.ed1daf0bf",
+  "group": "headless",
+  "timeout_seconds": 900,
+  "selected": 7,
+  "completed": 7,
+  "passed": 6,
+  "failed": 1,
+  "user_data_isolation": "Separate APPDATA/LOCALAPPDATA per suite",
+  "results": [
+    {
+      "test": "developer_mode_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 35.46,
+      "renderer": "headless",
+      "summary": [
+        "PASS: developer mode (21 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\developer_mode_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\developer_mode_test\\engine.log",
+      "test_sha256": "574241255C6FB22268B73A75C0BCE1B9BE34CDBBC15CFE0BAB6AA2C87C4DF39F"
+    },
+    {
+      "test": "economy_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.94,
+      "renderer": "headless",
+      "summary": [
+        "PASS: economy commands (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\economy_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\economy_command_test\\engine.log",
+      "test_sha256": "C378EA59CD27602323E3823E015EC1807F8EBB7A64EB52343AD5335F8632D8CC"
+    },
+    {
+      "test": "game_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.63,
+      "renderer": "headless",
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\game_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\game_command_test\\engine.log",
+      "test_sha256": "644230832A944C5152C8577DF7A12EFD3FD4390EF184CDC702228E28E7E2BB61"
+    },
+    {
+      "test": "marker_command_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 2.7,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: marker commands (15 checks, 1 failures).",
+        "FAIL: outdated slider command cannot edit a changed flag"
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\marker_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\marker_command_test\\engine.log",
+      "test_sha256": "69337E9332793BC1BCC3CA1AEFD3F0BD6FF6BA281FA7951790595B1C7064E7F5"
+    },
+    {
+      "test": "new_ui_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.77,
+      "renderer": "headless",
+      "summary": [
+        "PASS: tool UI (79 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\new_ui_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\new_ui_test\\engine.log",
+      "test_sha256": "04553FC907F43613A68763B12C60143377A44FB32DF0DD0189D56B72E026602C"
+    },
+    {
+      "test": "task_marker_assignment_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.16,
+      "renderer": "headless",
+      "summary": [
+        "PASS: RTS task assignment (36 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\task_marker_assignment_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\task_marker_assignment_test\\engine.log",
+      "test_sha256": "ECE8DE621DC4DCDF66CF22DE9DE3E5954B606FF272EA6E1057E89FBD6D301AC3"
+    },
+    {
+      "test": "task_marker_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 11.12,
+      "renderer": "headless",
+      "summary": [
+        "PASS: task markers (62 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\task_marker_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-113006-436\\task_marker_test\\engine.log",
+      "test_sha256": "39E7506A5F7690D9AC5269DF1EE18E9A36E5CB7BCCA11A3C5C46A89CF5701EBD"
+    }
+  ]
+}

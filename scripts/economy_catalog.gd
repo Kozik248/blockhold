@@ -1,0 +1,264 @@
+extends RefCounted
+## Independent material/item/recipe definitions. Integer IDs are a legacy bridge.
+const SOURCE := "res://data/economy_catalog.json"
+const VERSION := 1
+const CORE_IDS := {"stone": 2, "ore": 3, "wood_log": 5, "wood_plank": 6, "sword": 7}
+const CORE_KINDS := {"stone": "raw", "ore": "raw", "wood_log": "raw", "wood_plank": "processed", "sword": "equipment"}
+static var _loaded := false
+static var _resources: Dictionary = {}
+static var _aliases: Dictionary = {}
+static var _recipes: Dictionary = {}
+
+static func _whole(value: Variant, low: int, high: int) -> bool:
+	return (value is int or value is float) and is_finite(float(value)) and value >= low and value <= high and float(value) == floorf(float(value))
+
+static func valid(data: Variant) -> bool:
+	if not data is Dictionary or data.size() != 3 or not _whole(data.get("version"), VERSION, VERSION) \
+			or not data.get("resources") is Array or data.resources.size() != 5 \
+			or not data.get("recipes") is Array or data.recipes.size() > 256:
+		return false
+	var keys: Dictionary = {}
+	var aliases: Dictionary = {}
+	var groups: Dictionary = {}
+	for entry: Variant in data.resources:
+		if not entry is Dictionary or entry.size() != 7 or not entry.get("key") is String \
+				or not CORE_IDS.has(entry.key) or keys.has(entry.key) or not _whole(entry.get("legacy_id"), 1, 7) \
+				or int(entry.legacy_id) != int(CORE_IDS[entry.key]) or not entry.get("name") is String \
+				or entry.name.strip_edges().is_empty() or entry.name.length() > 64 \
+				or not entry.get("aliases") is Array or entry.aliases.is_empty() or entry.aliases.size() > 7 \
+				or not _whole(entry.get("stack_group"), 0, 4) or groups.has(int(entry.stack_group)) \
+				or entry.get("kind") != CORE_KINDS[entry.key] \
+				or not entry.get("collider_size") is Array or entry.collider_size.size() != 3:
+			return false
+		keys[entry.key] = true
+		groups[int(entry.stack_group)] = true
+		for size: Variant in entry.collider_size:
+			if not (size is int or size is float) or not is_finite(float(size)) or size <= 0.0 or size > 1.0:
+				return false
+		if entry.legacy_id not in entry.aliases:
+			return false
+		for alias: Variant in entry.aliases:
+			if not _whole(alias, 1, 7) or aliases.has(int(alias)):
+				return false
+			aliases[int(alias)] = entry.key
+	# Dirt/gold PoC aliases retain their old physical groups and saved integers.
+	if aliases != {1: "stone", 2: "stone", 3: "ore", 4: "ore", 5: "wood_log", 6: "wood_plank", 7: "sword"}:
+		return false
+	for entry: Variant in data.resources:
+		if int(entry.stack_group) != [2, 3, 5, 6, 7].find(int(entry.legacy_id)):
+			return false
+	var recipe_keys: Dictionary = {}
+	var stations: Dictionary = {}
+	for recipe: Variant in data.recipes:
+		if not recipe is Dictionary or recipe.size() != 7 or not recipe.get("key") is String \
+				or recipe.key.is_empty() or recipe.key.length() > 64 or recipe_keys.has(recipe.key) \
+				or not _whole(recipe.get("version"), 1, 1) or not _whole(recipe.get("station_block"), 1, 255) \
+				or stations.has(int(recipe.station_block)) or not recipe.get("station_scene") is String \
+				or not recipe.station_scene.begins_with("res://scenes/") or not recipe.station_scene.ends_with(".tscn") \
+				or ".." in recipe.station_scene or not recipe.get("inputs") is Array or recipe.inputs.is_empty() \
+				or recipe.inputs.size() > 16 or not recipe.get("outputs") is Array or recipe.outputs.size() != 1 \
+				or not (recipe.get("work_seconds") is float or recipe.get("work_seconds") is int) \
+				or not is_finite(float(recipe.work_seconds)) or recipe.work_seconds <= 0.0 or recipe.work_seconds > 300.0:
+			return false
+		var total := 0
+		for item: Variant in recipe.inputs + recipe.outputs:
+			if not item is Dictionary or item.size() != 2 or not item.get("resource") is String or not keys.has(item.resource) \
+					or not _whole(item.get("quantity"), 1, 16):
+				return false
+		for item: Dictionary in recipe.inputs:
+			total += int(item.quantity)
+		if total > 16:
+			return false
+		recipe_keys[recipe.key] = true
+		stations[int(recipe.station_block)] = true
+	if not recipe_keys.has("carpentry.planks") or not recipe_keys.has("forge.sword"):
+		return false
+	# This migration keeps the original two recipes exactly; rebalance/new chains
+	# need a subsequent recipe version and an explicit save migration.
+	for recipe: Dictionary in data.recipes:
+		if recipe.key == "carpentry.planks":
+			if int(recipe.station_block) != 13 or recipe.station_scene != "res://scenes/blocks/chopping_block.tscn" \
+					or recipe.inputs.size() != 1 or recipe.inputs[0].resource != "wood_log" or int(recipe.inputs[0].quantity) != 1 \
+					or recipe.outputs[0].resource != "wood_plank" or int(recipe.outputs[0].quantity) != 2 or float(recipe.work_seconds) != 2.0:
+				return false
+		elif recipe.key == "forge.sword":
+			if int(recipe.station_block) != 14 or recipe.station_scene != "res://scenes/blocks/forge.tscn" \
+					or recipe.inputs.size() != 2 or recipe.inputs[0].resource != "ore" or int(recipe.inputs[0].quantity) != 1 \
+					or recipe.inputs[1].resource != "wood_plank" or int(recipe.inputs[1].quantity) != 1 \
+					or recipe.outputs[0].resource != "sword" or int(recipe.outputs[0].quantity) != 1 or float(recipe.work_seconds) != 2.0:
+				return false
+	return true
+
+static func load_data(data: Variant) -> bool:
+	if not valid(data):
+		return false # Preserve the previous, complete catalog on failed reload.
+	var resources: Dictionary = {}
+	var aliases: Dictionary = {}
+	var recipes: Dictionary = {}
+	for raw: Dictionary in data.resources:
+		var entry := raw.duplicate(true)
+		entry.legacy_id = int(raw.legacy_id)
+		entry.stack_group = int(raw.stack_group)
+		entry.collider_size = Vector3(float(raw.collider_size[0]), float(raw.collider_size[1]), float(raw.collider_size[2]))
+		resources[entry.key] = entry
+		for alias in raw.aliases:
+			aliases[int(alias)] = entry.key
+	for raw: Dictionary in data.recipes:
+		var recipe := raw.duplicate(true)
+		recipe.station_block = int(raw.station_block)
+		recipe.version = int(raw.version)
+		for item: Dictionary in recipe.inputs + recipe.outputs:
+			item.quantity = int(item.quantity)
+		recipes[recipe.key] = recipe
+	_resources = resources
+	_aliases = aliases
+	_recipes = recipes
+	_loaded = true
+	return true
+
+static func _ensure() -> void:
+	if not _loaded:
+		if OS.get_thread_caller_id() != OS.get_main_thread_id():
+			push_error("Economy catalog initialization requires the main thread.")
+			return
+		if not load_data(JSON.parse_string(FileAccess.get_file_as_string(SOURCE))):
+			push_error("Invalid economy catalog: " + SOURCE)
+
+static func resource(key: String) -> Dictionary:
+	_ensure()
+	return (_resources.get(key, {}) as Dictionary).duplicate(true)
+
+static func resource_for_material(material: int) -> Dictionary:
+	return resource(key_for_material(material))
+
+static func key_for_material(material: int) -> String:
+	_ensure()
+	return str(_aliases.get(material, ""))
+
+static func material_for_key(key: String) -> int:
+	_ensure()
+	return int(_resources.get(key, {}).get("legacy_id", 0))
+
+static func stack_group_for_material(material: int) -> int:
+	_ensure()
+	return int(_resources.get(_aliases.get(material, ""), {}).get("stack_group", 0))
+
+static func name_for_material(material: int) -> String:
+	_ensure()
+	var definition: Dictionary = _resources.get(_aliases.get(material, ""), {})
+	return str(definition.name) if not definition.is_empty() and int(definition.legacy_id) == material else "surowiec"
+
+static func recipe(key: String) -> Dictionary:
+	_ensure()
+	return (_recipes.get(key, {}) as Dictionary).duplicate(true)
+
+static func recipe_for_station(block: int, scene_path: String) -> Dictionary:
+	_ensure()
+	for definition: Dictionary in _recipes.values():
+		if definition.station_block == block and definition.station_scene == scene_path:
+			return definition.duplicate(true)
+	return {}
+
+static func legacy_inputs(definition: Dictionary) -> Array[int]:
+	var result: Array[int] = []
+	for item: Dictionary in definition.get("inputs", []):
+		for index in range(int(item.quantity)):
+			result.append(material_for_key(item.resource))
+	return result
+
+static func header() -> Dictionary:
+	return {"version": VERSION}
+
+static func valid_header(value: Variant) -> bool:
+	return value is Dictionary and value.size() == 1 and value.get("version") is int and value.version == VERSION
+
+static func valid_material_key(material: Variant, key: Variant) -> bool:
+	return material is int and key is String and not key.is_empty() and key == key_for_material(material)
+
+static func key_for_group(group: int) -> String:
+	if group < 0 or group > 4:
+		return ""
+	return key_for_material([2, 3, 5, 6, 7][group])
+
+static func augment_snapshot(data: Dictionary) -> void:
+	data.economy_catalog = header()
+	for body: Dictionary in data.debris:
+		body.material_key = key_for_material(int(body.material_id))
+	for worker: Dictionary in data.workers:
+		worker.carried_material_key = key_for_material(int(worker.carried_material))
+	for block: Dictionary in data.block_states:
+		var keys: Array[String] = []
+		for material: int in block.get("materials", [block.material]):
+			keys.append(key_for_material(material))
+		block.material_keys = keys
+	for stack: Dictionary in data.warehouses:
+		stack.stored_key = key_for_group(int(stack.stored_type))
+	data.pending_material_keys = {}
+	for cell: Vector3i in data.pending_salvage:
+		var keys: Array[String] = []
+		for material: int in data.pending_salvage[cell]:
+			keys.append(key_for_material(material))
+		data.pending_material_keys[cell] = keys
+
+static func _material_pair(record: Variant, integer_field: String, key_field: String, required: bool, allow_empty: bool = false) -> bool:
+	if not record is Dictionary:
+		return false
+	if not required and not record.has(key_field):
+		return true
+	var material: Variant = record.get(integer_field)
+	var key: Variant = record.get(key_field)
+	if allow_empty and material is int and material == 0:
+		return key is String and key.is_empty()
+	return valid_material_key(material, key)
+
+static func _material_list(materials: Variant, keys: Variant) -> bool:
+	if not materials is Array or not keys is Array or materials.size() != keys.size() or materials.size() > 16:
+		return false
+	for index in range(materials.size()):
+		if not valid_material_key(materials[index], keys[index]):
+			return false
+	return true
+
+static func valid_snapshot(data: Dictionary) -> bool:
+	var required := data.has("economy_catalog")
+	if required and not valid_header(data.economy_catalog):
+		return false
+	for name in ["debris", "workers", "block_states", "warehouses"]:
+		if not data.get(name) is Array:
+			return false
+	for body: Variant in data.debris:
+		if not _material_pair(body, "material_id", "material_key", required):
+			return false
+	for worker: Variant in data.workers:
+		if not _material_pair(worker, "carried_material", "carried_material_key", required, true):
+			return false
+	for block: Variant in data.block_states:
+		if not block is Dictionary:
+			return false
+		if (required or block.has("material_keys")) and not _material_list(block.get("materials", [block.get("material")]), block.get("material_keys")):
+			return false
+	for stack: Variant in data.warehouses:
+		if not stack is Dictionary:
+			return false
+		if required or stack.has("stored_key"):
+			if not stack.get("stored_type") is int or not stack.get("stored_key") is String \
+					or stack.stored_key != key_for_group(stack.stored_type):
+				return false
+	if required or data.has("pending_material_keys"):
+		var originals: Variant = data.get("pending_salvage")
+		var keys: Variant = data.get("pending_material_keys")
+		if not originals is Dictionary or not keys is Dictionary or originals.size() != keys.size():
+			return false
+		for cell: Variant in originals:
+			if not keys.has(cell) or not _material_list(originals[cell], keys[cell]):
+				return false
+	return true
+
+static func strip_snapshot_keys(data: Dictionary) -> void:
+	# Used by historical fixtures/exporters that deliberately represent legacy data.
+	data.erase("economy_catalog")
+	data.erase("pending_material_keys")
+	for body: Dictionary in data.debris: body.erase("material_key")
+	for worker: Dictionary in data.workers: worker.erase("carried_material_key")
+	for block: Dictionary in data.block_states: block.erase("material_keys")
+	for stack: Dictionary in data.warehouses: stack.erase("stored_key")

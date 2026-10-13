@@ -1,0 +1,28 @@
+extends RefCounted
+## Trwała intencja, bez właściciela, rezerwacji, WeakRef i InstanceId.
+## Numery kind odpowiadają istniejącemu TaskManager.TaskType.
+const KINDS := [0, 3, 4, 5, 7, 8]
+const MAX_ID := 9007199254740991
+const MAX_PENDING := 4096
+
+static func valid(record: Variant) -> bool:
+	if not record is Dictionary or record.size() != 10:
+		return false
+	for key: String in ["version", "id", "kind", "target_id", "material", "quantity", "priority"]:
+		if not record.get(key) is int:
+			return false
+	var progress: Variant = record.get("work_seconds")
+	return record.version == 1 and record.id > 0 and record.id < MAX_ID \
+		and record.kind in KINDS and record.target_id >= 0 and record.target_id < MAX_ID \
+		and (record.kind == 0 or record.target_id > 0) \
+		and record.get("cell") is Vector3i and record.material >= 0 and record.material <= 255 \
+		and record.quantity == 1 and record.priority >= -10 and record.priority <= 10 \
+		and record.get("active") is bool and (progress is float or progress is int) \
+		and is_finite(float(progress)) and progress >= 0.0 and progress <= 300.0
+
+static func snapshot(task: Dictionary) -> Dictionary:
+	return {"version": 1, "id": task.intent_id, "kind": int(task.type),
+		"target_id": task.intent_target_id, "cell": task.target_cell,
+		"material": task.intent_material, "quantity": 1,
+		"active": task.get("intent_active", true), "priority": task.get("intent_priority", 0),
+		"work_seconds": float(task.get("work_seconds", 0.0))}

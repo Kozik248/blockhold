@@ -240,6 +240,13 @@ modulate = Color(0.6, 0.73, 0.8, 1)
 layout_mode = 2
 text = "ZAPLANUJ  →  ZBUDUJ  →  ROZWIJAJ"
 
+[node name="DeveloperStatus" type="Label" parent="HUD/Panel/Text"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.73, 0.25, 1)
+text = "TRYB DEWELOPERSKI · F3: wyłącz\n1–8: mapa · Home: reset · P/K: wrogowie\nShift+LPM: usuń blok · Spacja: podstawa"
+
 [node name="WorkerStatus" type="Label" parent="HUD/Panel/Text" unique_id=677979519]
 custom_minimum_size = Vector2(335, 0)
 layout_mode = 2

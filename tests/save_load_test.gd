@@ -205,6 +205,8 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 	tasks.add_craft_task(FORGE)
 	tasks.add_summon_task(world.get_home_crystal())
 	var snapshot: Dictionary = world.serialize()
+	var rack_equipment_id: int = rack.equipment_resource_id
+	var knight_equipment_id: int = knight.equipment_resource_id
 	_check(_value_only(snapshot), "world DTO contains no Node, WeakRef, Resource or live task references")
 	_check(snapshot.voxels is PackedByteArray and snapshot.voxels.size() == I.VOLUME,
 		"all million-cell-world voxels are serialized as 1048576 packed bytes")
@@ -277,7 +279,8 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 		and loaded_civilian.carried_material == C.BlockType.WOOD_LOG and loaded_civilian.state == W.State.IDLE
 		and loaded_civilian.global_position.is_equal_approx(civilian_position), "civilian HP, position and visible cargo survive reset to IDLE")
 	_check(loaded_civilian != null and loaded_civilian._carry_visual.visible, "restored cargo is attached to worker visual")
-	_check(loaded_knight != null and loaded_knight.health == 47 and loaded_knight.role == W.Role.KNIGHT,
+	_check(loaded_knight != null and loaded_knight.health == 47 and loaded_knight.role == W.Role.KNIGHT
+		and loaded_knight.equipment_resource_id == knight_equipment_id and knight_equipment_id > 0,
 		"military class and damage survive load without consuming another rack sword")
 	_check(world.get_enemy_spawner().alive_count() == 1, "snapshot restores exactly one enemy without death loot")
 	var loaded_enemy: Node = world.get_node("Enemies").get_child(0)
@@ -286,7 +289,9 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 	_check(world.get_home_crystal().health == 72 and world.get_home_crystal().is_alive(), "damaged living crystal is restored without a false defeat signal")
 	_check(world.get_enemy_spawner().spawning_enabled and is_equal_approx(world.get_enemy_spawner().seconds_remaining, 6.25),
 		"enabled wave clock resumes at its saved remaining time")
-	_check(world.get_rack_at(RACK).charges == 1 and world.get_rack_at(RACK).get_node("Sword").visible,
+	_check(world.get_rack_at(RACK).charges == 1 and world.get_rack_at(RACK).get_node("Sword").visible
+		and world.get_rack_at(RACK).equipment_resource_id == rack_equipment_id and rack_equipment_id > 0
+		and rack_equipment_id != knight_equipment_id,
 		"rack equipment charge and visual survive load")
 	_check(world.get_node("TaskManager").active_workstations.get(FORGE) == C.BlockType.FORGE
 		and world.get_node("TaskManager").active_workstations.get(CHOPPER) == C.BlockType.CHOPPING_BLOCK,
@@ -306,8 +311,9 @@ func _test_snapshot_and_compressed_roundtrip() -> void:
 	tasks = world.get_node("TaskManager")
 	_check(_task_count(tasks, T.TaskType.BUILD) == 1 and _task_count(tasks, T.TaskType.HAUL) == 1,
 		"one blueprint and one sleeping loose item rebuild automatic BUILD and HAUL tasks")
-	for type: int in [T.TaskType.MINE, T.TaskType.CHOP_TREE, T.TaskType.CRAFT_SWORD, T.TaskType.SUMMON_WORKER, T.TaskType.SUPPLY_RACK]:
-		_check(_task_count(tasks, type) == 0, "old manual/active task does not leak across load: %d" % type)
+	for type: int in [T.TaskType.MINE, T.TaskType.CHOP_TREE, T.TaskType.CRAFT_SWORD, T.TaskType.SUMMON_WORKER]:
+		_check(_task_count(tasks, type) == 1, "manual intention survives while its transient ownership is replaced: %d" % type)
+	_check(_task_count(tasks, T.TaskType.SUPPLY_RACK) == 0, "charged rack does not resurrect an unnecessary delivery")
 	for task: Dictionary in tasks.tasks:
 		_check(task.state == T.TaskState.PENDING and task.owner_id == 0, "rebuilt task has no stale actor owner")
 	var before_corrupt: PackedByteArray = world.voxels.duplicate()
@@ -370,8 +376,8 @@ func _test_partial_multi_input_refunds() -> void:
 	var restored: Node = world.get_workers()[0]
 	_check(_live(world, C.BlockType.ORE).size() == 1 and _live(world, C.BlockType.WOOD_PLANK).is_empty()
 		and restored.carried_material == C.BlockType.WOOD_PLANK, "omitted task queue refunds delivered ore once and preserves carried plank once")
-	_check(restored.current_task.is_empty() and _task_count(world.get_node("TaskManager"), T.TaskType.CRAFT_SWORD) == 0,
-		"unfinished manual craft is cancelled without resurrecting its ownership receipts")
+	_check(restored.current_task.is_empty() and _task_count(world.get_node("TaskManager"), T.TaskType.CRAFT_SWORD) == 1,
+		"unfinished manual craft remains pending without resurrecting its former ownership receipts")
 	_check(_manager.load_game(world) == OK, "partial-recipe save supports a second load")
 	_freeze_simulation(world)
 	_check(_live(world, C.BlockType.ORE).size() == 1 and world.get_workers()[0].carried_material == C.BlockType.WOOD_PLANK,

@@ -52,7 +52,7 @@ func _run() -> void:
 	_test_pan_and_elevation()
 	_test_wheel_and_limits()
 	_test_smoothing_and_orbit()
-	_test_main_integration()
+	await _test_main_integration()
 	print("%s: RTS camera (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)
 
@@ -159,11 +159,16 @@ func _test_smoothing_and_orbit() -> void:
 
 func _test_main_integration() -> void:
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
+	var world: Node = scene.get_node("VoxelWorldManager")
+	world.island_seed = 12345
 	root.add_child(scene)
 	var rig: RTSCameraController = scene.get_node("CameraBase")
 	_check(root.get_camera_3d() == rig._camera, "Main uses the dual-gimbal camera")
 	_check(rig._camera.projection == Camera3D.PROJECTION_PERSPECTIVE, "arm zoom uses perspective")
-	var world: Node = scene.get_node("VoxelWorldManager")
+	# The real main scene now generates its island in the background. Orders
+	# are intentionally disabled until readiness; test F on a playable world.
+	while world.is_world_loading():
+		await process_frame
 	var key := InputEventKey.new()
 	key.pressed = true
 	key.keycode = KEY_E

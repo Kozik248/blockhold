@@ -1,5 +1,6 @@
 class_name BlockCatalog
 extends Node
+const Economy = preload("res://scripts/economy_catalog.gd")
 ## Scene registry initialized once on the main thread. Runtime workers receive
 ## immutable value snapshots; gameplay never scans prefab Nodes for metadata.
 ## Persistent byte IDs: never renumber these when editing scenes or save formats.
@@ -159,6 +160,14 @@ static func _read_scene(scene: PackedScene) -> Dictionary:
 		subcategory = "Inne" if result.is_functional else "Podstawowe"
 	result.build_category = category
 	result.build_subcategory = subcategory
+	var recipe := Economy.recipe_for_station(int(result.id), scene.resource_path)
+	if not recipe.is_empty():
+		result.craft_inputs = Economy.legacy_inputs(recipe)
+		result.craft_output = Economy.material_for_key(recipe.outputs[0].resource)
+		result.craft_output_count = int(recipe.outputs[0].quantity)
+		result.craft_seconds = float(recipe.work_seconds)
+		result.recipe_key = str(recipe.key)
+		result.recipe_version = int(recipe.version)
 	return result
 
 
@@ -354,13 +363,7 @@ static func cost_text(block_type: BlockType) -> String:
 
 
 static func resource_name(material_id: BlockType) -> String:
-	match material_id:
-		BlockType.STONE: return "kamień"
-		BlockType.ORE: return "ruda"
-		BlockType.WOOD_LOG: return "kłoda"
-		BlockType.WOOD_PLANK: return "deska"
-		BlockType.SWORD: return "miecz"
-	return "surowiec"
+	return Economy.name_for_material(int(material_id))
 
 
 static func craft_inputs(block_type: BlockType) -> Array[int]:
@@ -409,7 +412,7 @@ static func resource_material(block_type: BlockType) -> BlockType:
 
 static func is_resource_material(material_id: BlockType) -> bool:
 	# IDs 1/4 remain valid for old PoC fixtures. Natural island drops are 2/3/5.
-	return material_id >= BlockType.DIRT and material_id <= BlockType.SWORD
+	return not Economy.key_for_material(int(material_id)).is_empty()
 
 
 static func terrain_color(material_id: BlockType) -> Color:
@@ -481,9 +484,7 @@ static func resource_shape(material_id: BlockType) -> Shape3D:
 		var shape := BoxShape3D.new()
 		# Conservative boxes prevent rolling logs from endlessly waking stockpiles.
 		# Magazyn wyrównuje orientację i układa stos według wysokości shape.
-		shape.size = Vector3(0.38, 0.24, 0.38) if material_id == BlockType.WOOD_LOG else Vector3.ONE * 0.4
-		if material_id in [BlockType.WOOD_PLANK, BlockType.SWORD]:
-			shape.size = Vector3(0.38, 0.12, 0.38)
+		shape.size = Economy.resource_for_material(int(material_id)).get("collider_size", Vector3.ONE * 0.4)
 		_resource_shapes[material_id] = shape
 	return _resource_shapes[material_id]
 

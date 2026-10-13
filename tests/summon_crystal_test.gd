@@ -361,6 +361,9 @@ func _test_crystal_destruction() -> void:
 	world.request_mine(Vector3i(10, 1, 5))
 	for index in range(spawned.size()):
 		var worker: Node = spawned[index]
+		# This section explicitly steps AI; disable frame-based polling as in
+		# the original-worker fixture. Autonomous coverage lives in population_physics_test.
+		worker.set_physics_process(false)
 		worker.command_assign_marker(world.get_task_markers()[index])
 		worker._physics_process(0.6)
 	_check(not spawned[0].current_task.is_empty() and not spawned[1].current_task.is_empty(),

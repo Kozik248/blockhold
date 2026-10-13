@@ -1,5 +1,6 @@
 class_name TaskMarker3D
 extends Area3D
+var faction_id: int = Faction.Id.PLAYER
 ## Trwała flaga kopalni. anchor jest najwyższą komórką przy minimum X/Z.
 ## Model flagi jest niezależny od kotwicy danych: stoi na środku górnej powierzchni.
 ## Roszczenie nie oznacza wykopania: dolna warstwa czeka na faktyczne usunięcie górnej.
@@ -8,6 +9,8 @@ signal zone_changed(marker: TaskMarker3D, revision: int)
 signal allocation_changed(marker: TaskMarker3D)
 signal marker_removed(marker: TaskMarker3D)
 signal completed(marker: TaskMarker3D)
+signal activity_changed(marker: TaskMarker3D)
+signal worker_limit_changed(marker: TaskMarker3D)
 
 enum TaskType { QUARRY }
 const INVALID_CELL := Vector3i(-1, -1, -1)
@@ -21,6 +24,8 @@ var volume := Vector3i(3, 3, 3)
 var volume_bounds := AABB()
 var assigned_workers: Array[Node3D] = []
 var revision: int = 1
+var work_enabled := true
+var worker_limit := 0 # 0 = bez limitu; dotychczasowa ekipa pozostaje po obniżeniu.
 var _world: Node3D
 var _manager: TaskManager
 var _claims: Dictionary = {} # Worker InstanceID -> unikatowa kotwica prefabrykatowej cegły.
@@ -33,6 +38,8 @@ var _check_time := 0.0
 
 func configure(world: Node3D, manager: TaskManager, cell: Vector3i, size: Vector3i, stairs: bool = true) -> void:
 	_world = world
+	if _world.has_method("get_entity_id"):
+		_world.get_entity_id(self)
 	_manager = manager
 	preserve_stairs = stairs
 	anchor = normalize_anchor(cell, preserve_stairs)
@@ -48,7 +55,30 @@ func configure(world: Node3D, manager: TaskManager, cell: Vector3i, size: Vector
 
 func serialize() -> Dictionary:
 	return {"task_type": int(task_type), "anchor": anchor, "volume": volume,
-		"preserve_stairs": preserve_stairs}
+		"preserve_stairs": preserve_stairs, "work_enabled": work_enabled, "worker_limit": worker_limit}
+
+func set_worker_limit(limit: int) -> bool:
+	if _removed or limit < 0 or limit > 4096: return false
+	if worker_limit == limit: return true
+	worker_limit = limit
+	worker_limit_changed.emit(self)
+	return true
+
+func can_accept_workers(workers: Array) -> bool:
+	_prune_workers()
+	if _removed: return false
+	if worker_limit == 0: return true
+	var additions: Dictionary = {}
+	for worker: Node3D in workers:
+		if worker is WorkerAI and (worker.role != WorkerAI.Role.CIVILIAN or worker.state == WorkerAI.State.FALLING): continue
+		if is_instance_valid(worker) and worker not in assigned_workers:
+			additions[worker.get_instance_id()] = true
+	return additions.is_empty() or assigned_workers.size() + additions.size() <= worker_limit
+
+func set_work_enabled(enabled: bool) -> void:
+	if _removed or work_enabled == enabled: return
+	work_enabled = enabled
+	activity_changed.emit(self)
 
 
 func _ready() -> void:
@@ -219,6 +249,7 @@ func assign_worker(worker: Node3D) -> bool:
 			or not worker.is_alive() or int(worker.role) != 0 \
 			or (worker is WorkerAI and worker.state == WorkerAI.State.FALLING):
 		return false
+	if not can_accept_workers([worker]): return false
 	assigned_workers.append(worker)
 	_update_worker_count()
 	allocation_changed.emit(self)
@@ -248,7 +279,7 @@ func release_claim(worker_id: int) -> void:
 
 
 func get_next_subtask(worker_id: int = 0, excluded_cells: Array[Vector3i] = []) -> Vector3i:
-	if _removed or not is_instance_valid(_world):
+	if _removed or not work_enabled or not is_instance_valid(_world):
 		return INVALID_CELL
 	# Ściana wielopolowa jest jednym zadaniem: używamy kotwicy, nawet jeżeli
 	# tylko inny jej woksel leży w obszarze. Nigdy nie przydzielamy jej dwa razy.

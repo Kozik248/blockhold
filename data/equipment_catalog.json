@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "equipment": [
+    {"key": "knight.sword", "name": "Uzbrojenie rycerza", "item": "sword", "role": "knight", "legacy_role": 1, "quantity": 1}
+  ]
+}

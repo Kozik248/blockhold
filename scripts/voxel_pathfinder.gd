@@ -553,6 +553,30 @@ func _clearance_cells(cell: Vector3i, feet_height: float) -> Array[Vector3i]:
 	return result
 
 
+func find_path_avoiding_cells(from_cell: Vector3i, to_cell: Vector3i, blocked: Array[Vector3i],
+		blocked_first: Vector3i = Vector3i(-1, -1, -1)) -> Array[Vector3i]:
+	var route: Array[Vector3i] = []
+	if _ordinary_pending or not Integrity.contains(from_cell) or not Integrity.contains(to_cell): return route
+	var start := Integrity.index_of(from_cell)
+	var goal := Integrity.index_of(to_cell)
+	if not astar.has_point(start) or not astar.has_point(goal): return route
+	var disabled: Dictionary = {}
+	for cell: Vector3i in blocked:
+		if cell == from_cell or not Integrity.contains(cell): continue
+		var id := Integrity.index_of(cell)
+		if not astar.has_point(id) or disabled.has(id): continue
+		disabled[id] = astar.is_point_disabled(id)
+		astar.set_point_disabled(id, true)
+	var first := Integrity.index_of(blocked_first) if Integrity.contains(blocked_first) else -1
+	var cut := first >= 0 and astar.has_point(first) and astar.are_points_connected(start, first, false)
+	if cut: astar.disconnect_points(start, first, false)
+	# Main-thread query with no yield or user callbacks. Restore before returning.
+	for id: int in astar.get_id_path(start, goal, false): route.append(_cell_from_id(id))
+	if cut: astar.connect_points(start, first, false)
+	for id: int in disabled: astar.set_point_disabled(id, disabled[id])
+	return route
+
+
 func find_path(from_cell: Vector3i, to_cell: Vector3i) -> Array[Vector3i]:
 	var path: Array[Vector3i] = []
 	if _ordinary_pending:

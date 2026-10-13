@@ -1,5 +1,6 @@
 class_name TreeEntity
 extends Node3D
+var faction_id: int = Faction.Id.NEUTRAL
 
 const Catalog = preload("res://scripts/block_catalog.gd")
 ## Osobna encja środowiska: nie zajmuje miejsca w tablicy wokseli.
@@ -32,6 +33,8 @@ func _ready() -> void:
 
 func configure(world: Node3D, support_cell: Vector3i) -> void:
 	voxel_world = world
+	if world.has_method("get_entity_id"):
+		world.get_entity_id(self)
 	cell = support_cell
 	# Proceduralne podłoże używa pełnych kostek o wysokości 1 m.
 	global_position = world.to_global(Vector3(cell) + Vector3(0.5, 1.0, 0.5))

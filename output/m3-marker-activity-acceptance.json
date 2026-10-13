@@ -1,0 +1,227 @@
+{
+  "suites": 14,
+  "passed": 14,
+  "checks": 477,
+  "reports": [
+    "output/m3-marker-activity-final-first.json",
+    "output/m3-marker-activity-regression.json",
+    "output/m3-marker-activity-input-final.json",
+    "output/m3-marker-activity-gpu-native.json",
+    "output/m3-marker-activity-save-worker-final.json",
+    "output/m3-marker-activity-final-diagnostics.json",
+    "output/m3-marker-activity-final-reference-input.json",
+    "output/m3-marker-activity-native-final.json"
+  ],
+  "results": [
+    {
+      "test": "first_game_help_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 3.45,
+      "renderer": "headless",
+      "summary": [
+        "PASS: first game help (24 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-094912-926\\first_game_help_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-094912-926\\first_game_help_test\\engine.log",
+      "test_sha256": "A73AA9C043C0D4D6B7D402C6DA81E8DDFE5C7F948E66AF5374DEC64E9DF7B74A"
+    },
+    {
+      "test": "game_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.57,
+      "renderer": "headless",
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-094912-926\\game_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-094912-926\\game_command_test\\engine.log",
+      "test_sha256": "579E09B4EE156FFA66ADBCBDB8057EC6C6295468B202A39D4043730A922E29E7"
+    },
+    {
+      "test": "marker_activity_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 14.21,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: marker activity input (12 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095337-963\\marker_activity_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095337-963\\marker_activity_input_test\\engine.log",
+      "test_sha256": "D6FFEC0FFB0ED6E5B9ED8119E278C563E68DD4A63863638D7C88E0FDB98749CD"
+    },
+    {
+      "test": "marker_activity_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 17.45,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: marker activity native (13 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095224-583\\marker_activity_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095224-583\\marker_activity_physics_test\\engine.log",
+      "test_sha256": "79B718D96697D6B1085AD5FD2C74C742462821E625B948228BD6C070FE211ABE"
+    },
+    {
+      "test": "marker_activity_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.68,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker activity native (13 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095617-361\\marker_activity_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095617-361\\marker_activity_physics_test\\engine.log",
+      "test_sha256": "79B718D96697D6B1085AD5FD2C74C742462821E625B948228BD6C070FE211ABE"
+    },
+    {
+      "test": "marker_activity_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 8.15,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker activity (21 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095337-963\\marker_activity_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095337-963\\marker_activity_test\\engine.log",
+      "test_sha256": "37F7788921F6934C86AB41154B92606EB79CE884E6963A394FA60F11457EDCFB"
+    },
+    {
+      "test": "marker_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 3.33,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker commands (17 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-094912-926\\marker_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-094912-926\\marker_command_test\\engine.log",
+      "test_sha256": "6D4FD5B75163F71BF5811F194188FEC7845541C666467FA9238FD2794BD17A4B"
+    },
+    {
+      "test": "reference_catalog_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.54,
+      "renderer": "headless",
+      "summary": [
+        "PASS: reference catalogue (29 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095528-485\\reference_catalog_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095528-485\\reference_catalog_test\\engine.log",
+      "test_sha256": "A4E6F42D12B1122CCBBF1EBD6653C89ADC00EF96BD42929C647885F547F65123"
+    },
+    {
+      "test": "save_load_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 90.48,
+      "renderer": "headless",
+      "summary": [
+        "PASS: save/load persistence (112 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095237-231\\save_load_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095237-231\\save_load_test\\engine.log",
+      "test_sha256": "36D10FAC87BC84DB8EC7C94CB6CB92A9C8463BC5EB4360433A3F823F841CFE4D"
+    },
+    {
+      "test": "task_cards_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.59,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: GPU task cards input (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095147-328\\task_cards_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095147-328\\task_cards_input_test\\engine.log",
+      "test_sha256": "FB1A51E3986530389693F082A018BEBE376204FE12FBDF6C84E120D2C2936C20"
+    },
+    {
+      "test": "task_cards_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.09,
+      "renderer": "headless",
+      "summary": [
+        "PASS: task cards (62 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095528-485\\task_cards_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095528-485\\task_cards_test\\engine.log",
+      "test_sha256": "C38B62AACABED250720AD77ADDDC137DE2E2016F84D60AE486375A2F47B6337E"
+    },
+    {
+      "test": "task_marker_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 12.55,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: GPU task marker input (46 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095528-485\\task_marker_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095528-485\\task_marker_input_test\\engine.log",
+      "test_sha256": "12D5F8072DB9BB47E604CBED315BE0D4CEE166BA94EA681FFA9617FE97DD57DB"
+    },
+    {
+      "test": "task_marker_worker_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 42.05,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker worker Jolt (46 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095237-231\\task_marker_worker_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095237-231\\task_marker_worker_test\\engine.log",
+      "test_sha256": "841FD12FB9E0504E4564B2B7615C88E754B4773DB3D1873AA8BED4B46BC5CD6C"
+    },
+    {
+      "test": "work_diagnostics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.64,
+      "renderer": "headless",
+      "summary": [
+        "PASS: work diagnostics (32 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095337-963\\work_diagnostics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-095337-963\\work_diagnostics_test\\engine.log",
+      "test_sha256": "8DDE36C225CC91E1E064EEB8E5B050745469538CDB78E3CE472AF2A9833EBEFE"
+    }
+  ]
+}

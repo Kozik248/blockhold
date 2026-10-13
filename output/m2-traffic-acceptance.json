@@ -1,0 +1,301 @@
+{
+  "suites": 19,
+  "passed": 19,
+  "checks": 401,
+  "reports": [
+    "output/m2-traffic-third-integration.json",
+    "output/m2-traffic-access-regression.json",
+    "output/m2-traffic-stairs-first.json",
+    "output/m2-traffic-economy-regression.json",
+    "output/m2-traffic-haul-first.json",
+    "output/m2-traffic-final-input.json",
+    "output/m2-traffic-gpu-physics.json"
+  ],
+  "results": [
+    {
+      "test": "equipment_identity_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 34.57,
+      "renderer": "headless",
+      "summary": [
+        "PASS: equipment identity physics (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040051-557\\equipment_identity_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040051-557\\equipment_identity_physics_test\\engine.log",
+      "test_sha256": "1696DAF4EF2E4819E539AC028B3E39115EC1C0DECDB4986E6F20452417467A00"
+    },
+    {
+      "test": "first_game_help_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.66,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: first game help input (18 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041038-215\\first_game_help_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041038-215\\first_game_help_input_test\\engine.log",
+      "test_sha256": "1D24FA824AD7E5211813F3089FCD801C3822FE2810E7975F71DED8F3977755E2"
+    },
+    {
+      "test": "first_party_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 161.18,
+      "renderer": "headless",
+      "summary": [
+        "PASS: first party native (46 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040813-370\\first_party_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040813-370\\first_party_physics_test\\engine.log",
+      "test_sha256": "E106910864AC863A5462395CC65566903E1F01F414C0CBB9F5C885945D9F8DB5"
+    },
+    {
+      "test": "forge_worker_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 13.07,
+      "renderer": "headless",
+      "summary": [
+        "PASS: forge worker integration suite (75 checks)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040051-557\\forge_worker_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040051-557\\forge_worker_test\\engine.log",
+      "test_sha256": "F7EB3AEFF370E17BC31083FEC6E880593FE4BC51E0DECE70AD54CD6BB4BF05E4"
+    },
+    {
+      "test": "group_destinations_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 27.06,
+      "renderer": "headless",
+      "summary": [
+        "PASS: group destinations physics (18 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-035744-898\\group_destinations_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-035744-898\\group_destinations_physics_test\\engine.log",
+      "test_sha256": "16A6000830B14627FE90C8F5711BA7A7FDB90D91A31C27DFBFD5FCC36B62E09E"
+    },
+    {
+      "test": "group_destinations_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.08,
+      "renderer": "headless",
+      "summary": [
+        "PASS: group destinations (21 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-035744-898\\group_destinations_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-035744-898\\group_destinations_test\\engine.log",
+      "test_sha256": "1FC211BDDF833B9343E6A28CFAAB2DCCF212E59BEF51FC3D286E58CFE46A74FB"
+    },
+    {
+      "test": "group_navigation_wait_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 17.24,
+      "renderer": "headless",
+      "summary": [
+        "PASS: group navigation wait physics (16 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040530-137\\group_navigation_wait_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040530-137\\group_navigation_wait_physics_test\\engine.log",
+      "test_sha256": "D0E0CEFDB6D30BAFB7066A51F04114AA9BB56B21BA02785C418C358A3F8A2EFB"
+    },
+    {
+      "test": "group_navigation_wait_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 14.17,
+      "renderer": "headless",
+      "summary": [
+        "PASS: group navigation wait (21 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041038-215\\group_navigation_wait_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041038-215\\group_navigation_wait_test\\engine.log",
+      "test_sha256": "D8510895179D8C0A25FAE766A021E01D96FF62DB2594776CDBF341929E23F493"
+    },
+    {
+      "test": "production_policy_pause_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 82.01,
+      "renderer": "headless",
+      "summary": [
+        "PASS: production policy pause physics (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040813-370\\production_policy_pause_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040813-370\\production_policy_pause_physics_test\\engine.log",
+      "test_sha256": "44AB88D0185C2D19EC13085D7DC0AFEADD4B122B83B6A965507663FD79EE8D46"
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 12.52,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: GPU RTS selection input (33 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041038-215\\rts_selection_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041038-215\\rts_selection_input_test\\engine.log",
+      "test_sha256": "D9192AFA0AF7C56BA94448AB039264E9A12922D4EE6A87C64B5239222327E3A9"
+    },
+    {
+      "test": "stockpile_filter_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 20.7,
+      "renderer": "headless",
+      "summary": [
+        "PASS: stockpile filter physics (11 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040813-370\\stockpile_filter_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040813-370\\stockpile_filter_physics_test\\engine.log",
+      "test_sha256": "2ECB1CBD86459B2F4A67C6DAD2B0344A847F903610B01761E7BFBB3B24A46DA1"
+    },
+    {
+      "test": "unit_order_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.65,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: unit order input (14 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041038-215\\unit_order_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041038-215\\unit_order_input_test\\engine.log",
+      "test_sha256": "F0771CE92A7763602D550C8DB563A538B3A7C6CDD9D74E42E34C93FCED5CCCAA"
+    },
+    {
+      "test": "unit_order_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 53.51,
+      "renderer": "headless",
+      "summary": [
+        "PASS: unit order physics (27 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040051-557\\unit_order_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040051-557\\unit_order_physics_test\\engine.log",
+      "test_sha256": "4DA29CC114DB861D2E09DA4739F460B527EE76C771CEE69A5525A50F0A31C3FC"
+    },
+    {
+      "test": "worker_traffic_haul_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.66,
+      "renderer": "headless",
+      "summary": [
+        "PASS: worker traffic haul physics (5 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041010-840\\worker_traffic_haul_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041010-840\\worker_traffic_haul_physics_test\\engine.log",
+      "test_sha256": "CB2995B6933E99E7F516756977A24A8AFCA46C8C7E4AB581B359B731ECAD41E7"
+    },
+    {
+      "test": "worker_traffic_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 14.69,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: worker traffic physics (14 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041050-600\\worker_traffic_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041050-600\\worker_traffic_physics_test\\engine.log",
+      "test_sha256": "7C913D344299BCBC6AB360CD4C1A805D91FDF82C034CA5F3468A29D8A273F7AF"
+    },
+    {
+      "test": "worker_traffic_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 8.35,
+      "renderer": "headless",
+      "summary": [
+        "PASS: worker traffic physics (14 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040530-137\\worker_traffic_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040530-137\\worker_traffic_physics_test\\engine.log",
+      "test_sha256": "7C913D344299BCBC6AB360CD4C1A805D91FDF82C034CA5F3468A29D8A273F7AF"
+    },
+    {
+      "test": "worker_traffic_stairs_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 18.65,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: worker traffic stairs physics (10 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041050-600\\worker_traffic_stairs_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-041050-600\\worker_traffic_stairs_physics_test\\engine.log",
+      "test_sha256": "3E2AC319C211AE602B259239F9985CC612AE716E21E2D4E6EFC201901144A7C5"
+    },
+    {
+      "test": "worker_traffic_stairs_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.83,
+      "renderer": "headless",
+      "summary": [
+        "PASS: worker traffic stairs physics (10 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040530-137\\worker_traffic_stairs_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040530-137\\worker_traffic_stairs_physics_test\\engine.log",
+      "test_sha256": "3E2AC319C211AE602B259239F9985CC612AE716E21E2D4E6EFC201901144A7C5"
+    },
+    {
+      "test": "worker_traffic_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 3.05,
+      "renderer": "headless",
+      "summary": [
+        "PASS: worker traffic (10 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040051-557\\worker_traffic_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-040051-557\\worker_traffic_test\\engine.log",
+      "test_sha256": "D1394A39AA958E5A68CB94B6752ACA138929BA6E60AB56815417936F54730F03"
+    }
+  ]
+}

@@ -13,6 +13,10 @@ enum TaskType { MINE, HAUL, BUILD, CHOP_TREE, CRAFT_PLANKS, CRAFT_SWORD, SUPPLY_
 enum TaskState { PENDING, RESERVED }
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const Intent = preload("res://scripts/task_intent.gd")
+const Policy = preload("res://scripts/production_policy.gd")
+var production_policies: Dictionary = {}
+var _restoring_intent: Dictionary = {}
 
 var tasks: Array[Dictionary] = []
 var _world: Node3D
@@ -20,6 +24,7 @@ var _next_id := 1
 var _loose_build_reservations: Dictionary = {} # Resource instance ID -> BUILD/CRAFT ID.
 var _pruning := false
 var _claiming := false # Sygnały magazynu są synchroniczne, także bez await.
+var _editing_intent := false
 var _markers: Array[TaskMarker3D] = []
 var _marker_worker_counts: Dictionary[int, int] = {} # Last emitted allocation, not a second worker registry.
 var _marker_drops: Dictionary = {} # Worker ID -> weak resources with pooled-generation receipts.
@@ -117,6 +122,7 @@ func assign_marker(worker: Node3D, marker: TaskMarker3D) -> bool:
 		return false
 	if get_marker_for_worker(worker) == marker:
 		return true
+	if not marker.can_accept_workers([worker]): return false
 	# Jeden cywil należy do jednej flagi. WorkerAI przed tym wywołaniem
 	# przerywa własną pracę i bezpiecznie upuszcza fizyczny ładunek.
 	release_marker(worker)
@@ -300,16 +306,31 @@ func serialize() -> Dictionary:
 	# snapshot zwraca je jako dane surowców, bez zmiany bieżącej rozgrywki.
 	var stations: Array[Dictionary] = []
 	var resources: Array[Dictionary] = []
+	var intents: Array[Dictionary] = []
 	for cell: Vector3i in active_workstations:
 		stations.append({"cell": cell, "id": active_workstations[cell]})
 	for task in tasks:
 		if task.get("consumed", false):
 			continue
+		if task.has("intent_id") and _intent_target_matches(task):
+			intents.append(Intent.snapshot(task))
 		var delivered: Array = task.get("delivered", [])
 		var positions: Array = task.get("delivered_positions", [])
+		var ids: Array = task.get("delivered_resource_ids", [])
 		for i in range(mini(delivered.size(), positions.size())):
-			resources.append({"material_id": int(delivered[i]), "position": positions[i] + Vector3.UP * (0.45 + i * 0.45)})
-	return {"active_workstations": stations, "delivered_resources": resources}
+			if i >= ids.size():
+				ids.append(_world.reserve_resource_id())
+			resources.append({"resource_id": ids[i], "material_id": int(delivered[i]), "position": positions[i] + Vector3.UP * (0.45 + i * 0.45)})
+		task.delivered_resource_ids = ids
+	var policies: Array[Dictionary] = []
+	for cell: Vector3i in production_policies:
+		if _policy_target_matches(production_policies[cell]):
+			var policy: Dictionary = production_policies[cell].duplicate(true)
+			for task: Dictionary in tasks:
+				if task.get("policy_cell", INVALID_CELL) == cell:
+					policy.work_seconds = maxf(float(policy.work_seconds), float(task.get("work_seconds", 0.0)))
+			policies.append(policy)
+	return {"active_workstations": stations, "delivered_resources": resources, "task_intents": intents, "production_policies": policies}
 
 
 func deserialize(_data: Dictionary = {}) -> void:
@@ -324,6 +345,209 @@ func deserialize(_data: Dictionary = {}) -> void:
 	for rack: WeaponRack in _world.get_weapon_racks():
 		if rack.needs_supply():
 			add_supply_rack_task(rack)
+	for record: Dictionary in _data.get("task_intents", []):
+		_restoring_intent = record
+		match int(record.kind):
+			TaskType.MINE: add_mine_task(record.cell)
+			TaskType.CHOP_TREE: add_chop_task(_world.resolve_entity(record.target_id))
+			TaskType.CRAFT_PLANKS, TaskType.CRAFT_SWORD: add_craft_task(record.cell)
+			TaskType.SUMMON_WORKER: add_summon_task(_world.resolve_entity(record.target_id))
+			TaskType.DECONSTRUCT: add_deconstruct_task(record.cell)
+	_restoring_intent = {}
+	for policy: Dictionary in _data.get("production_policies", []):
+		production_policies[policy.cell] = policy.duplicate(true)
+
+
+func _attach_intent(task: Dictionary, target_id: int, material: int = 0) -> void:
+	task.intent_id = _world.allocate_intent_id(int(_restoring_intent.get("id", 0)))
+	task.intent_target_id = target_id
+	task.intent_material = material
+	task.intent_active = bool(_restoring_intent.get("active", true))
+	task.intent_priority = int(_restoring_intent.get("priority", 0))
+	task.work_seconds = float(_restoring_intent.get("work_seconds", 0.0))
+
+
+func _intent_slots() -> int:
+	var count := 0
+	for task: Dictionary in tasks:
+		if task.has("intent_id"):
+			count += 1
+	return maxi(0, Intent.MAX_PENDING - count)
+
+
+func find_intent(intent_id: int) -> Dictionary:
+	for task: Dictionary in tasks:
+		if int(task.get("intent_id", 0)) == intent_id and intent_id > 0:
+			return task
+	return {}
+
+
+func _intent_descendants(parent: Dictionary) -> Array[Dictionary]:
+	var ids: Dictionary = {int(parent.id): true}
+	var descendants: Array[Dictionary] = []
+	# Dependency depth is bounded by the crafting planner; no callbacks here.
+	var changed := true
+	while changed:
+		changed = false
+		for task: Dictionary in tasks:
+			if task.get("automatic", false) and ids.has(int(task.get("dependency_of", -1))) and not ids.has(int(task.id)):
+				ids[int(task.id)] = true
+				descendants.append(task)
+				changed = true
+	return descendants
+
+
+func _interrupt_intent_row(task: Dictionary) -> void:
+	for worker: WorkerAI in _world.get_workers(false):
+		if not worker.current_task.is_empty() and int(worker.current_task.id) == int(task.id):
+			worker.abort_task("Produkcja wstrzymana lub anulowana przez gracza — zwracam materiały.")
+	if task in tasks and task.state == TaskState.RESERVED:
+		release_task(task.id, task.owner_id)
+	elif task in tasks:
+		_release_stock(task)
+
+
+func edit_intent(intent_id: int, active: bool, cancel: bool = false) -> bool:
+	if _editing_intent or not is_instance_valid(_world):
+		return false
+	var task := find_intent(intent_id)
+	if task.is_empty() or task.get("consumed", false):
+		return false
+	if not cancel and bool(task.get("intent_active", true)) == active:
+		return true
+	_editing_intent = true
+	var descendants: Array[Dictionary] = []
+	if cancel or not active:
+		descendants = _intent_descendants(task)
+	# Remove demand and every old promise BEFORE refund/stock callbacks can plan.
+	task.intent_active = active and not cancel
+	for child: Dictionary in descendants: child.intent_active = false
+	if cancel or not active:
+		_interrupt_intent_row(task)
+		for child: Dictionary in descendants:
+			_interrupt_intent_row(child)
+			tasks.erase(child)
+	if cancel:
+		tasks.erase(task)
+	_editing_intent = false
+	tasks_changed.emit()
+	return true
+
+
+func _policy_target_matches(policy: Dictionary) -> bool:
+	return is_instance_valid(_world) and _world.is_crafting_station(policy.cell) \
+		and _world.get_construction_id(policy.cell) == policy.target_id
+
+
+func set_intent_priority(intent_id: int, priority: int) -> bool:
+	if _editing_intent or priority < -10 or priority > 10: return false
+	var task := find_intent(intent_id)
+	if task.is_empty() or task.get("consumed", false): return false
+	task.intent_priority = priority
+	for child: Dictionary in _intent_descendants(task): child.intent_priority = priority
+	tasks_changed.emit()
+	return true
+
+
+func set_production_policy(cell: Vector3i, mode: int, limit: int, active: bool) -> bool:
+	if _editing_intent or mode not in [Policy.Mode.MANUAL, Policy.Mode.CONTINUOUS, Policy.Mode.TARGET] \
+			or limit < 1 or limit > Policy.MAX_TARGET or not is_instance_valid(_world):
+		return false
+	cell = _world.get_block_state(cell).anchor
+	if not _world.is_crafting_station(cell): return false
+	var previous: Dictionary = production_policies.get(cell, {})
+	var progress := float(previous.get("work_seconds", 0.0))
+	var affected: Array[Dictionary] = []
+	for task: Dictionary in tasks:
+		if task.get("policy_cell", INVALID_CELL) == cell:
+			affected.append(task)
+			progress = maxf(progress, float(task.get("work_seconds", 0.0)))
+			affected.append_array(_intent_descendants(task))
+	_editing_intent = true
+	# Freeze demand before returning any physical ingredient.
+	if production_policies.has(cell): production_policies[cell].active = false
+	for task: Dictionary in affected: task.intent_active = false
+	for task: Dictionary in affected:
+		_interrupt_intent_row(task)
+		tasks.erase(task)
+	production_policies.erase(cell)
+	if mode != Policy.Mode.MANUAL:
+		var policy := Policy.create(cell, _world.get_construction_id(cell), mode, limit, active)
+		policy.work_seconds = progress
+		production_policies[cell] = policy
+	_editing_intent = false
+	tasks_changed.emit()
+	return true
+
+
+func _production_total(material: int) -> int:
+	var total := 0
+	for body: Node3D in _world.get_node("Debris").get_children():
+		if not body.is_queued_for_deletion() and not body.get("picked_up") and int(body.get("material_id")) == material:
+			total += 1
+	for worker: WorkerAI in _world.get_workers():
+		if int(worker.carried_material) == material: total += 1
+	for task: Dictionary in tasks:
+		if not task.get("consumed", false):
+			for delivered: int in task.get("delivered", []):
+				if delivered == material: total += 1
+		if _is_crafting(task) and task.get("intent_active", true) and not task.get("consumed", false) and _work_target_exists(task) \
+				and int(Catalog.craft_output_material(task.station_id)) == material:
+			total += Catalog.craft_output_count(task.station_id)
+	total += int(_world.get_debris_pool().pending_material_counts().get(material, 0))
+	for record: Dictionary in _world._deferred_mined:
+		if int(record.material) == material: total += 1
+	for materials: Array in _world._pending_salvage.values():
+		for value: int in materials:
+			if value == material: total += 1
+	return total
+
+
+func _resolve_production_policies() -> bool:
+	var changed := false
+	for cell: Vector3i in production_policies.keys():
+		var policy: Dictionary = production_policies[cell]
+		if not _policy_target_matches(policy):
+			production_policies.erase(cell)
+			changed = true
+			continue
+		if not policy.active: continue
+		var exists := false
+		for task: Dictionary in tasks:
+			if task.get("policy_cell", INVALID_CELL) == cell:
+				exists = true
+				break
+		if exists: continue # One actual policy batch, including reserved/working.
+		var station := int(_world.get_voxel_material(cell)) as Catalog.BlockType
+		if policy.mode == Policy.Mode.TARGET and _production_total(Catalog.craft_output_material(station)) >= int(policy.limit): continue
+		var id := _append_craft_task(cell, true)
+		if id < 0: continue
+		for task: Dictionary in tasks:
+			if task.id == id:
+				task.policy_cell = cell
+				task.work_seconds = float(policy.work_seconds)
+				policy.work_seconds = 0.0
+				break
+		changed = true
+	return changed
+
+
+func _intent_target_matches(task: Dictionary) -> bool:
+	match int(task.type):
+		TaskType.MINE:
+			return _world.get_voxel_material(task.target_cell) == task.intent_material \
+				and _world.get_construction_id(task.target_cell) == task.intent_target_id
+		TaskType.CHOP_TREE:
+			var tree := get_tree_target(task)
+			return tree != null and _world.get_entity_id(tree) == task.intent_target_id
+		TaskType.SUMMON_WORKER:
+			var crystal := get_summon_crystal(task)
+			return crystal != null and _world.get_entity_id(crystal) == task.intent_target_id
+		TaskType.CRAFT_PLANKS, TaskType.CRAFT_SWORD:
+			return _work_target_exists(task) and _world.get_construction_id(task.target_cell) == task.intent_target_id
+		TaskType.DECONSTRUCT:
+			return deconstruction_target_matches(task) and _world.get_construction_id(task.target_cell) == task.intent_target_id
+	return false
 
 
 func register_workstation(cell: Vector3i) -> void:
@@ -343,6 +567,7 @@ func unregister_workstation(cell: Vector3i) -> void:
 
 func rebuild_workstations() -> void:
 	active_workstations.clear()
+	production_policies.clear()
 	if not is_instance_valid(_world):
 		return
 	for cell: Vector3i in _world.block_states:
@@ -358,7 +583,10 @@ func add_mine_task(cell: Vector3i) -> int:
 	for task in tasks:
 		if task.type == TaskType.MINE and task.target_cell == cell:
 			return task.id
+	if _intent_slots() == 0:
+		return -1
 	var task := _make_task(TaskType.MINE, cell)
+	_attach_intent(task, _world.get_construction_id(cell), int(_world.get_voxel_material(cell)))
 	tasks.append(task)
 	tasks_changed.emit()
 	return task.id
@@ -372,7 +600,10 @@ func add_mine_tasks(cells: Array[Vector3i]) -> int:
 		if task.type == TaskType.MINE:
 			existing[task.target_cell] = true
 	var count := 0
+	var slots := _intent_slots()
 	for cell in cells:
+		if count >= slots:
+			break
 		if _world.get_voxel_material(cell) <= Catalog.BlockType.AIR:
 			continue
 		if _world.has_method("is_marker_mine_protected") and _world.is_marker_mine_protected(cell):
@@ -381,7 +612,9 @@ func add_mine_tasks(cells: Array[Vector3i]) -> int:
 		if existing.has(anchor):
 			continue
 		existing[anchor] = true
-		tasks.append(_make_task(TaskType.MINE, anchor))
+		var task := _make_task(TaskType.MINE, anchor)
+		_attach_intent(task, _world.get_construction_id(anchor), int(_world.get_voxel_material(anchor)))
+		tasks.append(task)
 		count += 1
 	if count > 0:
 		tasks_changed.emit()
@@ -402,6 +635,8 @@ func add_deconstruct_task(cell: Vector3i) -> int:
 	for task in tasks:
 		if task.type == TaskType.DECONSTRUCT and task.target_cell == anchor:
 			return task.id
+	if _intent_slots() == 0:
+		return -1
 	var task := _make_task(TaskType.DECONSTRUCT, anchor)
 	# The generation distinguishes a replacement at the same anchor, even
 	# when its material and rotation match the old structure exactly.
@@ -409,6 +644,7 @@ func add_deconstruct_task(cell: Vector3i) -> int:
 	task.block_id = int(structure.id)
 	task.rotation = int(structure.rotation)
 	task.refund_materials = structure.get("materials", []).duplicate()
+	_attach_intent(task, _world.get_construction_id(anchor))
 	tasks.append(task)
 	tasks_changed.emit()
 	return task.id
@@ -447,8 +683,40 @@ func add_craft_task(cell: Vector3i) -> int:
 	return id
 
 
+func craft_batch_rejection(cell: Vector3i, batches: Variant) -> String:
+	if not batches is int or batches < 1 or batches > preload("res://scripts/game_command.gd").MAX_CRAFT_BATCHES:
+		return "batch_amount"
+	if not is_instance_valid(_world) or not _restoring_intent.is_empty():
+		return "unavailable"
+	if batches > _intent_slots():
+		return "queue_capacity"
+	if _world._entity_registry.next_id + batches > Intent.MAX_ID:
+		return "identity_capacity"
+	cell = _world.get_block_state(cell).anchor
+	if not _world.is_crafting_station(cell):
+		return "station"
+	var station_id := int(_world.get_block_state(cell).id) as Catalog.BlockType
+	if not Catalog.is_functional(station_id) or Catalog.craft_output_material(station_id) == Catalog.BlockType.AIR \
+			or Catalog.craft_output_count(station_id) <= 0 or Catalog.craft_inputs(station_id).is_empty():
+		return "station"
+	return ""
+
+
+func add_craft_batches(cell: Vector3i, batches: Variant) -> int:
+	if not craft_batch_rejection(cell, batches).is_empty():
+		return 0
+	cell = _world.get_block_state(cell).anchor
+	# No callbacks until all rows exist; a capacity failure leaves no partial order.
+	for index in range(int(batches)):
+		_append_craft_task(cell)
+	tasks_changed.emit()
+	return int(batches)
+
+
 func _append_craft_task(cell: Vector3i, automatic: bool = false, parent_id: int = -1) -> int:
 	if not is_instance_valid(_world):
+		return -1
+	if not automatic and _intent_slots() == 0:
 		return -1
 	cell = _world.get_block_state(cell).anchor
 	if not _world.is_crafting_station(cell):
@@ -468,6 +736,13 @@ func _append_craft_task(cell: Vector3i, automatic: bool = false, parent_id: int 
 	task.station_id = station_id
 	task.automatic = automatic
 	task.dependency_of = parent_id
+	if automatic and parent_id >= 0:
+		for parent: Dictionary in tasks:
+			if parent.id == parent_id:
+				task.intent_priority = int(parent.get("intent_priority", 0))
+				break
+	if not automatic:
+		_attach_intent(task, _world.get_construction_id(cell))
 	tasks.append(task)
 	return task.id
 
@@ -475,13 +750,16 @@ func _append_craft_task(cell: Vector3i, automatic: bool = false, parent_id: int 
 func add_summon_task(crystal: Node3D) -> int:
 	if not is_instance_valid(_world) or not is_instance_valid(crystal) \
 			or crystal.get("_world") != _world or not crystal.is_alive() \
-			or crystal != _world.get_home_crystal():
+			or crystal != _world.get_home_crystal() or crystal.faction_id != Faction.Id.PLAYER:
+		return -1
+	if _intent_slots() == 0:
 		return -1
 	# Jak produkcja: jedno celowe kliknięcie oznacza jedną opłaconą jednostkę.
 	var task := _make_task(TaskType.SUMMON_WORKER, crystal.cell)
 	_init_requirements(task, [Catalog.BlockType.ORE]) # ORE_CHUNK: material_id, nie indeks enuma Debris.
 	task.crystal = weakref(crystal)
 	task.crystal_lifecycle = crystal.lifecycle_id
+	_attach_intent(task, _world.get_entity_id(crystal))
 	tasks.append(task)
 	tasks_changed.emit()
 	return task.id
@@ -493,6 +771,7 @@ func get_summon_crystal(task: Dictionary) -> Node3D:
 	if not is_instance_valid(_world) or not is_instance_valid(crystal) \
 			or not crystal.is_inside_tree() or crystal.is_queued_for_deletion() \
 			or crystal.get("_world") != _world or not crystal.is_alive() \
+			or crystal.faction_id != Faction.Id.PLAYER \
 			or crystal.lifecycle_id != task.get("crystal_lifecycle", -1) \
 			or crystal.cell != task.target_cell:
 		return null
@@ -545,12 +824,37 @@ func _init_requirements(task: Dictionary, materials: Array[int]) -> void:
 	task.input_index = 0
 	task.delivered = []
 	task.delivered_positions = []
+	task.delivered_resource_ids = []
 	task.resource_withdrawn = false
 	task.consumed = false
 	task.required_material = materials[0] if not materials.is_empty() else Catalog.BlockType.AIR
 
 
 func add_chop_task(tree: Node3D) -> int:
+	var id := _append_chop_task(tree)
+	if id >= 0: tasks_changed.emit()
+	return id
+
+
+func add_chop_batch(trees: Array[TreeEntity]) -> Dictionary:
+	var eligible: Array[TreeEntity] = []
+	for tree: TreeEntity in trees:
+		if not _tree_available(tree) or tree in eligible: continue
+		var queued := false
+		for task: Dictionary in tasks:
+			if task.type == TaskType.CHOP_TREE and task.tree_id == tree.get_instance_id(): queued = true; break
+		if not queued: eligible.append(tree)
+	if eligible.is_empty(): return {"accepted": 0, "reason": "empty"}
+	if eligible.size() > 256: return {"accepted": 0, "reason": "area_limit"}
+	if eligible.size() > _intent_slots(): return {"accepted": 0, "reason": "queue_capacity"}
+	if _world._entity_registry.next_id + eligible.size() > _world._entity_registry.MAX_ID:
+		return {"accepted": 0, "reason": "identity_capacity"}
+	for tree: TreeEntity in eligible: _append_chop_task(tree)
+	tasks_changed.emit() # Publish the completed batch, never partially appended rows.
+	return {"accepted": eligible.size(), "reason": "executed"}
+
+
+func _append_chop_task(tree: Node3D) -> int:
 	# Drzewo jest encją, więc ID zadania wiążemy z instancją, a nie wokselem.
 	if not _tree_available(tree):
 		return -1
@@ -558,11 +862,13 @@ func add_chop_task(tree: Node3D) -> int:
 	for task in tasks:
 		if task.type == TaskType.CHOP_TREE and task.tree_id == tree_id:
 			return task.id
+	if _intent_slots() == 0 or _restoring_intent.is_empty() and _world._entity_registry.next_id >= _world._entity_registry.MAX_ID:
+		return -1
 	var task := _make_task(TaskType.CHOP_TREE, tree.cell)
 	task.tree = weakref(tree)
 	task.tree_id = tree_id
+	_attach_intent(task, _world.get_entity_id(tree))
 	tasks.append(task)
-	tasks_changed.emit()
 	return task.id
 
 
@@ -586,7 +892,7 @@ func _tree_available(tree: Node3D) -> bool:
 	return is_instance_valid(_world) and is_instance_valid(tree) \
 		and tree.is_inside_tree() and not tree.is_queued_for_deletion() \
 		and tree.get("voxel_world") == _world and tree.has_method("is_available") \
-		and tree.is_available()
+		and tree.faction_id in [Faction.Id.NEUTRAL, Faction.Id.PLAYER] and tree.is_available()
 
 
 func add_haul_task(resource: Node3D) -> int:
@@ -628,12 +934,14 @@ func get_next_task(
 	var nearest: Dictionary = {}
 	var candidates: Array[Dictionary] = []
 	for task in tasks:
-		if task.has("marker") or task.state != TaskState.PENDING or task.id in excluded_ids:
+		if task.has("marker") or task.state != TaskState.PENDING or task.id in excluded_ids or not task.get("intent_active", true):
 			continue
 		if _needs_resource(task) and (not _work_target_ready(task) or _station_busy(task)):
 			continue
 		candidates.append(task)
 	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a.get("intent_priority", 0) != b.get("intent_priority", 0):
+			return a.get("intent_priority", 0) > b.get("intent_priority", 0)
 		var da := Vector3(worker_pos).distance_squared_to(Vector3(a.target_cell))
 		var db := Vector3(worker_pos).distance_squared_to(Vector3(b.target_cell))
 		return a.id < b.id if is_equal_approx(da, db) else da < db)
@@ -685,6 +993,7 @@ func take_build_resource(task_id: int, owner_id: int) -> Catalog.BlockType:
 		# magazynu nie może anulować już pobranego składnika.
 		task.resource_withdrawn = true
 		entry.withdrawn = true
+		entry.logical_id = _world.get_resource_id(resource)
 		var material: Catalog.BlockType = Catalog.BlockType.AIR
 		if entry.loose:
 			material = resource.take()
@@ -807,7 +1116,7 @@ func get_build_resource_cell(task_id: int) -> Vector3i:
 	return Vector3i(-1, -1, -1)
 
 
-func deliver_task_resource(task_id: int, owner_id: int, material: Catalog.BlockType, drop_position: Vector3) -> bool:
+func deliver_task_resource(task_id: int, owner_id: int, material: Catalog.BlockType, drop_position: Vector3, resource_id: int = 0) -> bool:
 	if not drop_position.is_finite() or not owns_task(task_id, owner_id):
 		return false
 	for task in tasks:
@@ -817,8 +1126,11 @@ func deliver_task_resource(task_id: int, owner_id: int, material: Catalog.BlockT
 		if entry.is_empty() or not task.resource_withdrawn or not entry.withdrawn \
 				or entry.material != material or not _work_target_ready(task) or task.consumed:
 			return false
+		if resource_id != 0 and resource_id != int(entry.get("logical_id", 0)):
+			return false
 		task.delivered.append(material)
 		task.delivered_positions.append(drop_position)
+		task.delivered_resource_ids.append(int(entry.logical_id))
 		task.input_index += 1
 		_sync_current_input(task)
 		return true
@@ -856,6 +1168,7 @@ func consume_resources(task_id: int, owner_id: int, carried_material: Catalog.Bl
 			task.consumed = true
 			task.delivered.clear()
 			task.delivered_positions.clear()
+			task.delivered_resource_ids.clear()
 			return true
 	return false
 
@@ -937,7 +1250,7 @@ func owns_task(task_id: int, owner_id: int) -> bool:
 		tasks_changed.emit()
 	for task in tasks:
 		if task.id == task_id:
-			return task.state == TaskState.RESERVED and task.owner_id == owner_id
+			return task.state == TaskState.RESERVED and task.owner_id == owner_id and task.get("intent_active", true)
 	return false
 
 
@@ -1153,13 +1466,16 @@ func _release_stock(task: Dictionary) -> void:
 			tokens.append(entry.token)
 	var refund: Array = []
 	var positions: Array = []
+	var resource_ids: Array = []
 	if not task.get("consumed", false):
 		refund = task.get("delivered", []).duplicate()
 		positions = task.get("delivered_positions", []).duplicate()
+		resource_ids = task.get("delivered_resource_ids", []).duplicate()
 	# Kasujemy pokwitowanie PRZED jakimkolwiek sygnałem / spawnem.
 	task.inputs = []
 	task.delivered = []
 	task.delivered_positions = []
+	task.delivered_resource_ids = []
 	task.input_index = 0
 	task.resource_withdrawn = false
 	task.consumed = false
@@ -1181,7 +1497,7 @@ func _release_stock(task: Dictionary) -> void:
 				if position.distance_to(previous) < 0.45:
 					position.y = maxf(position.y, previous.y + 0.45)
 			used.append(position)
-			_world.spawn_debris(refund[index], position)
+			_world.spawn_resource_with_id(refund[index], position, int(resource_ids[index]) if index < resource_ids.size() else 0)
 
 
 func _needs_resource(task: Dictionary) -> bool:
@@ -1228,6 +1544,7 @@ func _station_busy(task: Dictionary) -> bool:
 func _resolve_crafting_dependencies() -> bool:
 	if not is_instance_valid(_world):
 		return false
+	var policy_changed := _resolve_production_policies()
 	# Rejestr jest także weryfikowany przy odczycie: stara pozycja nie może
 	# zamienić ducha ani odtworzonej stacji w działające stare zlecenie.
 	for cell: Vector3i in active_workstations.keys():
@@ -1243,7 +1560,7 @@ func _resolve_crafting_dependencies() -> bool:
 		return a.id < b.id)
 	var created := 0
 	for task: Dictionary in snapshot:
-		if task.state != TaskState.PENDING or not _needs_resource(task) or not _work_target_ready(task):
+		if task.state != TaskState.PENDING or not task.get("intent_active", true) or not _needs_resource(task) or not _work_target_ready(task):
 			continue
 		# Cała receptura planowana atomowo. Brak rudy nie uruchomi produkcji
 		# niepotrzebnej deski dla miecza; nie rezerwujemy części składników.
@@ -1264,7 +1581,7 @@ func _resolve_crafting_dependencies() -> bool:
 				dependencies.append(id)
 				created += 1
 		task.dependencies = dependencies
-	return created > 0
+	return created > 0 or policy_changed
 
 
 func _dependency_supply() -> Dictionary:
@@ -1311,7 +1628,7 @@ func _dependency_supply() -> Dictionary:
 			var material := worker.carried_material
 			supply[material] = int(supply.get(material, 0)) + 1
 	for task: Dictionary in tasks:
-		if _is_crafting(task) and not task.get("consumed", false) and _work_target_exists(task):
+		if _is_crafting(task) and task.get("intent_active", true) and not task.get("consumed", false) and _work_target_exists(task):
 			# Ręczne i automatyczne partie mają taki sam produkt. Rezerwacja
 			# lub przerwanie pracy nie usuwa obietnicy wyniku tego samego ID.
 			var material := Catalog.craft_output_material(task.station_id)

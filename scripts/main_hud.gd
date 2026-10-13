@@ -8,6 +8,39 @@ signal quarry_size_changed(size: Vector3i)
 signal quarry_confirmed
 signal quarry_cancelled
 signal quarry_deleted
+signal unit_order_requested(kind: int)
+signal selection_class_requested(role: int)
+signal selection_group_requested(slot: int, store_group: bool)
+var selection_tools_row: HBoxContainer
+var selection_class_buttons: Dictionary = {}
+var selection_slot_option: OptionButton
+var selection_store_button: Button
+var selection_recall_button: Button
+signal intent_edit_requested(intent_id: int, active: bool, cancel: bool)
+signal intent_priority_requested(intent_id: int, priority: int)
+signal marker_activity_requested(marker_id: int, revision: int, active: bool)
+signal marker_worker_limit_requested(marker_id: int, revision: int, limit: int)
+signal production_policy_edit_requested(cell: Vector3i, target_id: int, mode: int, limit: int, active: bool)
+signal stockpile_filter_requested(cell: Vector3i, target_id: int, material_key: String, max_count: int)
+const StockpileFilterPanel = preload("res://scripts/stockpile_filter_panel.gd")
+var stockpile_filter_panel: PanelContainer
+const ProductionQueuePanel = preload("res://scripts/production_queue_panel.gd")
+var production_queue_panel: PanelContainer
+const UnitOrdersPanel = preload("res://scripts/unit_orders_panel.gd")
+var unit_orders_panel: PanelContainer
+const FirstGamePanel = preload("res://scripts/first_game_panel.gd")
+const FirstGameHelp = preload("res://scripts/first_game_help.gd")
+const WorkDiagnostics = preload("res://scripts/work_diagnostics.gd")
+var first_game_panel: PanelContainer
+var craft_batches := 1
+var craft_batch_spin: SpinBox
+var production_mode_option: OptionButton
+var production_mode := 0 # UI: batches, continuous, target, disable.
+var _craft_batch_row: HBoxContainer
+var production_queue_button: Button
+var forestry_queue_button: Button
+var _forestry_row: HBoxContainer
+var _production_queue_open := false
 
 const SELECT := 0
 const QUARRY := 1
@@ -16,6 +49,7 @@ const CRAFT := 3
 const SUMMON := 4
 const MINE := 5 # Osobne, jawnie wybrane narzędzie wydobycia i drzew.
 const DECONSTRUCT := 6 # Appended: earlier tool IDs stay stable.
+const STORAGE := 7
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const IconStudioScene = preload("res://scenes/block_icon_studio.tscn")
@@ -60,7 +94,7 @@ var _icon_catalog_revision: int = -1
 var _quarry_panel: PanelContainer
 var _status: Label
 # Tool IDs remain stable for PlayerController; BUILD has no bottom-bar button.
-var _tool_buttons: Array[Button] = [null, null, null, null, null, null, null]
+var _tool_buttons: Array[Button] = [null, null, null, null, null, null, null, null]
 var _block_buttons: Dictionary[Catalog.BlockType, Button] = {}
 var _sliders: Array[HSlider] = []
 var _values: Array[Label] = []
@@ -92,6 +126,24 @@ func _ready() -> void:
 	theme.set_stylebox("pressed", "Button", _box(Color("3f4036"), GOLD, 8))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	_root.theme = theme
+	unit_orders_panel = UnitOrdersPanel.new()
+	_root.add_child(unit_orders_panel)
+	unit_orders_panel.order_requested.connect(func(kind: int): unit_order_requested.emit(kind))
+	first_game_panel = FirstGamePanel.new()
+	first_game_panel.add_theme_stylebox_override("panel", _box(Color("111b24"), Color("405362"), 10))
+	_root.add_child(first_game_panel)
+	production_queue_panel = ProductionQueuePanel.new()
+	production_queue_panel.priority_requested.connect(func(id: int, priority: int): intent_priority_requested.emit(id, priority))
+	production_queue_panel.add_theme_stylebox_override("panel", _box(Color("111b24"), Color("405362"), 10))
+	_root.add_child(production_queue_panel)
+	production_queue_panel.edit_requested.connect(func(id: int, active: bool, cancel: bool): intent_edit_requested.emit(id, active, cancel))
+	production_queue_panel.policy_edit_requested.connect(func(cell: Vector3i, id: int, mode: int, limit: int, active: bool):
+		production_policy_edit_requested.emit(cell, id, mode, limit, active))
+	stockpile_filter_panel = StockpileFilterPanel.new()
+	stockpile_filter_panel.add_theme_stylebox_override("panel", _box(Color("111b24"), Color("405362"), 10))
+	_root.add_child(stockpile_filter_panel)
+	stockpile_filter_panel.filter_requested.connect(func(cell: Vector3i, id: int, key: String, count: int):
+		stockpile_filter_requested.emit(cell, id, key, count))
 	# An offscreen SubViewport has no visible rectangle and receives no HUD input.
 	_icon_studio = IconStudioScene.instantiate() as BlockIconStudio
 	_icon_studio.name = "BlockIconStudio"
@@ -222,6 +274,23 @@ func _on_task_marker_created(marker: TaskMarker3D) -> void:
 		var card := _new_task_card("MarkerCard_%d" % marker_id, "Kopalnia")
 		card.tooltip_text = "Górnicy ręcznie przypisani do tej flagi"
 		_marker_cards[marker_id] = card
+		var reference: WeakRef = weakref(marker)
+		card.enable_activity_control(marker.work_enabled)
+		card.set_worker_limit_control(marker.worker_limit)
+		card.worker_limit_requested.connect(func(limit: int):
+			var current := reference.get_ref() as TaskMarker3D
+			if is_instance_valid(current) and not current.is_queued_for_deletion():
+				marker_worker_limit_requested.emit(_task_world.get_entity_id(current), current.revision, limit))
+		marker.worker_limit_changed.connect(func(current: TaskMarker3D):
+			var current_card := get_marker_card(current.get_instance_id())
+			if current_card != null: current_card.set_worker_limit_control(current.worker_limit))
+		card.activity_requested.connect(func():
+			var current := reference.get_ref() as TaskMarker3D
+			if is_instance_valid(current) and not current.is_queued_for_deletion():
+				marker_activity_requested.emit(_task_world.get_entity_id(current), current.revision, not current.work_enabled))
+		marker.activity_changed.connect(func(current: TaskMarker3D):
+			var current_card := get_marker_card(current.get_instance_id())
+			if current_card != null: current_card.enable_activity_control(current.work_enabled))
 	# Pruning może synchronicznie wywołać inne callbacki przydziału.
 	_on_task_workers_assigned_changed(marker_id, marker.get_assigned_worker_count())
 
@@ -274,6 +343,33 @@ func refresh_general_cards() -> void:
 		general_task_card.update_dots(active_count)
 	if is_instance_valid(idle_task_card):
 		idle_task_card.update_dots(idle_count)
+	if is_instance_valid(_task_world):
+		var work_snapshot := WorkDiagnostics.capture(_task_manager)
+		for marker: TaskMarker3D in _task_manager.get_markers():
+			var card := get_marker_card(marker.get_instance_id())
+			if card != null and card.worker_limit_spin != null and not card.worker_limit_spin.get_line_edit().has_focus():
+				card.set_worker_limit_control(marker.worker_limit)
+		var explanations: Array[String] = []
+		for worker: WorkerAI in _task_world.get_workers():
+			if worker.is_selected:
+				var reason := FirstGameHelp.worker_reason(worker, work_snapshot)
+				if reason not in explanations:
+					explanations.append(reason)
+		unit_orders_panel.explanation.tooltip_text = "\n".join(explanations)
+		var summary := explanations[0] if not explanations.is_empty() else ""
+		if explanations.size() > 1:
+			summary += "\nRóżne stany grupy — najedź na opis, aby poznać pozostałe."
+		unit_orders_panel.update_explanation(summary)
+		var queue_reasons: Array = work_snapshot.get("pending_reasons", [])
+		var queue_lines: Array[String] = []
+		for reason: Dictionary in queue_reasons:
+			queue_lines.append(str(reason.text))
+		general_task_card.tooltip_text = "%s · Pracownicy: %d" % [general_task_card.task_name, active_count]
+		if not queue_lines.is_empty():
+			general_task_card.tooltip_text += "\n" + "\n".join(queue_lines)
+		first_game_panel.refresh(_task_world)
+		production_queue_panel.refresh(_task_manager, work_snapshot)
+		stockpile_filter_panel.refresh_stock(_task_world)
 
 
 func _box(fill: Color, border: Color, padding: int = 16) -> StyleBoxFlat:
@@ -336,11 +432,66 @@ func _button(parent: Node, node_name: String, caption: String, minimum: Vector2)
 func _create_bottom_bar() -> void:
 	var panel := _panel("BottomBar", -420, -146, 420, -20)
 	var column := _column(panel)
-	_status = _label(column, "", 14, MUTED)
+	var status_row := HBoxContainer.new()
+	column.add_child(status_row)
+	_status = _label(status_row, "", 14, MUTED)
+	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status.name = "Status"
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.custom_minimum_size.y = 34
+	selection_tools_row = HBoxContainer.new()
+	status_row.add_child(selection_tools_row)
+	for entry: Array in [[WorkerAI.Role.CIVILIAN, "Cywile"], [WorkerAI.Role.KNIGHT, "Rycerze"]]:
+		var button := _button(selection_tools_row, "SelectRole_%d" % int(entry[0]), entry[1], Vector2(66, 34))
+		button.tooltip_text = "Zaznacz własne żywe jednostki tej klasy. Shift dodaje do zaznaczenia."
+		button.pressed.connect(func(): selection_class_requested.emit(int(entry[0])))
+		selection_class_buttons[int(entry[0])] = button
+	selection_slot_option = OptionButton.new()
+	selection_slot_option.custom_minimum_size = Vector2(64, 34)
+	for slot in range(1, 10): selection_slot_option.add_item("Gr. %d" % slot)
+	selection_tools_row.add_child(selection_slot_option)
+	selection_store_button = _button(selection_tools_row, "StoreSelectionGroup", "Zapisz", Vector2(64, 34))
+	selection_store_button.tooltip_text = "Zapisz obecne zaznaczenie w tej grupie. Skrót: Ctrl + 1–9."
+	selection_store_button.pressed.connect(func(): selection_group_requested.emit(selection_slot_option.selected + 1, true))
+	selection_recall_button = _button(selection_tools_row, "RecallSelectionGroup", "Wybierz", Vector2(72, 34))
+	selection_recall_button.tooltip_text = "Wywołaj zapisaną grupę. Skrót: 1–9; Shift dodaje do zaznaczenia."
+	selection_recall_button.pressed.connect(func(): selection_group_requested.emit(selection_slot_option.selected + 1, false))
+	_forestry_row = HBoxContainer.new()
+	status_row.add_child(_forestry_row)
+	forestry_queue_button = _button(_forestry_row, "ForestryQueue", "Zlecenia drzew", Vector2(142, 34))
+	forestry_queue_button.pressed.connect(func():
+		_production_queue_open = not _production_queue_open
+		production_queue_panel.visible = _mode in [MINE, SUMMON, DECONSTRUCT] and _production_queue_open
+		var view := 2 if _mode == MINE else 3
+		production_queue_panel.view_option.select(view)
+		production_queue_panel.view_option.item_selected.emit(view))
+	_craft_batch_row = HBoxContainer.new()
+	status_row.add_child(_craft_batch_row)
+	production_mode_option = OptionButton.new()
+	production_mode_option.name = "ProductionMode"
+	for label: String in ["Partie", "Ciągle", "Do zapasu", "Wyłącz"]:
+		production_mode_option.add_item(label)
+	production_mode_option.item_selected.connect(func(index: int):
+		production_mode = index
+		craft_batch_spin.max_value = 100 if index == 2 else 20
+		craft_batch_spin.visible = index in [0, 2])
+	_craft_batch_row.add_child(production_mode_option)
+	craft_batch_spin = SpinBox.new()
+	craft_batch_spin.name = "CraftBatches"
+	craft_batch_spin.min_value = 1
+	craft_batch_spin.max_value = preload("res://scripts/game_command.gd").MAX_CRAFT_BATCHES
+	craft_batch_spin.step = 1
+	craft_batch_spin.value = 1
+	craft_batch_spin.custom_minimum_size.x = 86
+	craft_batch_spin.tooltip_text = "Liczba partii na jedno kliknięcie stacji. Pień: 2 deski na partię; Kuźnia: 1 miecz."
+	craft_batch_spin.value_changed.connect(func(value: float): craft_batches = int(value))
+	_craft_batch_row.add_child(craft_batch_spin)
+	production_queue_button = _button(_craft_batch_row, "OpenProductionQueue", "Kolejka", Vector2(92, 34))
+	production_queue_button.pressed.connect(func():
+		_production_queue_open = not _production_queue_open
+		production_queue_panel.visible = _mode == CRAFT and _production_queue_open
+		production_queue_panel.refresh(_task_manager))
 	var row := HBoxContainer.new()
 	row.name = "Tools"
 	row.add_theme_constant_override("separation", 10)
@@ -388,6 +539,11 @@ func _create_build_panel() -> void:
 	deconstruct.tooltip_text = "Deconstruct · LPM na ukończony mur, schody lub budynek gracza. Praca: 2 s, zwrot kosztu budowy. Teren i projekty pozostają bez zmian."
 	deconstruct.pressed.connect(_select_tool.bind(DECONSTRUCT))
 	_tool_buttons[DECONSTRUCT] = deconstruct
+	var storage := _button(rail, "Storage", "Magazyny", Vector2(68, 42))
+	storage.add_theme_font_size_override("font_size", 11)
+	storage.toggle_mode = true
+	storage.pressed.connect(_select_tool.bind(STORAGE))
+	_tool_buttons[STORAGE] = storage
 	var spacer := Control.new()
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -697,7 +853,22 @@ func set_selected_block(block_type: Catalog.BlockType) -> void:
 
 
 func set_mode(mode: int) -> void:
+	var previous_mode := _mode
 	_mode = mode
+	if is_instance_valid(_craft_batch_row):
+		_craft_batch_row.visible = mode == CRAFT
+	if is_instance_valid(selection_tools_row): selection_tools_row.visible = mode == SELECT
+	if is_instance_valid(_forestry_row):
+		_forestry_row.visible = mode in [MINE, SUMMON, DECONSTRUCT]
+		forestry_queue_button.text = "Zlecenia drzew" if mode == MINE else "Zlecenia pracy"
+	if is_instance_valid(production_queue_panel):
+		if previous_mode != mode and mode in [CRAFT, MINE, SUMMON, DECONSTRUCT]:
+			var view := 0 if mode == CRAFT else (2 if mode == MINE else 3)
+			production_queue_panel.view_option.select(view)
+			production_queue_panel.view_option.item_selected.emit(view)
+		production_queue_panel.visible = mode in [CRAFT, MINE, SUMMON, DECONSTRUCT] and _production_queue_open
+		production_queue_panel.refresh(_task_manager)
+	if mode != STORAGE and is_instance_valid(stockpile_filter_panel): stockpile_filter_panel.hide()
 	for i in range(_tool_buttons.size()):
 		if is_instance_valid(_tool_buttons[i]):
 			_tool_buttons[i].set_pressed_no_signal(i == mode)
@@ -793,10 +964,15 @@ func _on_size_changed(value: float, axis: int) -> void:
 
 
 ## Used before GUI dispatch solely for reserving Build's wheel input.
+func update_unit_selection(count: int, knights: int, selecting: bool) -> void:
+	if is_instance_valid(unit_orders_panel):
+		unit_orders_panel.update_selection(count, knights, selecting)
+
+
 func is_pointer_over_ui(screen_position: Vector2) -> bool:
 	if not visible:
 		return false
-	for panel: Control in [_sidebar, _root.get_node("BottomBar"), _quarry_panel, task_list_panel]:
+	for panel: Control in [_sidebar, _root.get_node("BottomBar"), _quarry_panel, task_list_panel, unit_orders_panel, first_game_panel, production_queue_panel, stockpile_filter_panel]:
 		if panel.is_visible_in_tree() and panel.get_global_rect().has_point(screen_position):
 			return true
 	return false

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "target_version": "1.1.10a",
+  "checked_on": "2026-10-12",
+  "sources": [
+    {"id":"CS-110","url":"https://store.steampowered.com/news/posts/?appids=227860&enddate=1516389381","article":"The 1.1 update is out! :D (And 40% SALE!)","published_on":"2017-12-15","version":"1.1","origin":"official_announcement"},
+    {"id":"CS-117","url":"https://store.steampowered.com/news/posts/?appgroupname=Castle+Story&appids=227860&enddate=1537203357","article":"The Catapult Update is now live! (Update 1.1.7)","published_on":"2018-07-05","version":"1.1.7","origin":"official_announcement"},
+    {"id":"CS-119","url":"https://steamcommunity.com/app/227860/announcements/","article":"Update 1.1.9 - The Blueprint Library!","published_on":"2018-09-17","version":"1.1.9","origin":"official_announcement"},
+    {"id":"CS-1110","url":"https://steamcommunity.com/app/227860/announcements/","article":"New Update! Decorations, Doors & WINTER BIOME! 1.1.10","published_on":"2018-12-13","version":"1.1.10","origin":"official_announcement"},
+    {"id":"CS-1110A","url":"https://steamcommunity.com/app/227860/announcements/","article":"Hotfix 1.1.10a","published_on":"2018-12-21","version":"1.1.10a","origin":"official_announcement"}
+  ],
+  "historical_facts": [
+    {"id":"H-STOCKPILE","source_id":"CS-110","locator":"IMPROVEMENTS / Stockpile costs","subject":"stockpile","values":{"build_cost":{"plank":1}}},
+    {"id":"H-TOOLRACK","source_id":"CS-110","locator":"IMPROVEMENTS / Toolrack costs","subject":"toolrack","values":{"build_cost":{"plank":3}}},
+    {"id":"H-SIGHT","source_id":"CS-110","locator":"IMPROVEMENTS / Line of sight","subject":"visibility","values":{"distance_voxels":50}},
+    {"id":"H-STAIRS","source_id":"CS-110","locator":"NEW STUFF / stairs type bricks","subject":"stairs_family","values":{"new_variants":6}},
+    {"id":"H-CLASSES","source_id":"CS-110","locator":"IMPROVEMENTS / Bricktron class list","subject":"military_classes","values":{"names":["Knight","Archer","Halberdier","Arbalist","Artificer","Alchemist"]}},
+    {"id":"H-RICKETY","source_id":"CS-1110","locator":"FULL CHANGELOGS / Rickety door","subject":"rickety_door","values":{"build_cost":{"plank":3},"hp_relative_to_regular":0.5}},
+    {"id":"H-REINFORCED","source_id":"CS-1110","locator":"FULL CHANGELOGS / Reinforced door","subject":"reinforced_door","values":{"build_cost":{"plank":3,"iron_ingot":3},"hp_relative_to_regular":2}},
+    {"id":"H-CATAPULT","source_id":"CS-117","locator":"Automatic loading, firing and aiming paragraphs","subject":"catapult","values":{"automatic_stockpiled_barrel_loading":true,"worker_required_to_fire":false,"worker_required_to_aim":false}},
+    {"id":"H-LIBRARY","source_id":"CS-119","locator":"FULL CHANGELOGS / Blueprint Library","subject":"blueprint_library","values":{"save_share_subscribe":true}},
+    {"id":"H-DECOR-MENU","source_id":"CS-1110A","locator":"Added decorative blocks to the pie menu","subject":"decorations","values":{"in_pie_menu":true}}
+  ],
+  "planned_records": [
+    {"id":"CS-KNIGHT","name":"Knight","kind":"unit","source_id":"CS-110","facts":["H-CLASSES"]},
+    {"id":"CS-ARCHER","name":"Archer","kind":"unit","source_id":"CS-110","facts":["H-CLASSES"]},
+    {"id":"CS-HALBERDIER","name":"Halberdier","kind":"unit","source_id":"CS-110","facts":["H-CLASSES"]},
+    {"id":"CS-ARBALIST","name":"Arbalist","kind":"unit","source_id":"CS-110","facts":["H-CLASSES"]},
+    {"id":"CS-ARTIFICER","name":"Artificer","kind":"unit","source_id":"CS-110","facts":["H-CLASSES"]},
+    {"id":"CS-ALCHEMIST","name":"Alchemist","kind":"unit","source_id":"CS-110","facts":["H-CLASSES"]},
+    {"id":"CS-BIFTRON","name":"Biftron","kind":"enemy","source_id":"CS-110","facts":[]},
+    {"id":"CS-WARLOCK","name":"Warlock","kind":"enemy","source_id":"CS-110","facts":[]},
+    {"id":"CS-RICKETY","name":"Rickety door","kind":"block","source_id":"CS-1110","facts":["H-RICKETY"]},
+    {"id":"CS-REINFORCED","name":"Reinforced door","kind":"block","source_id":"CS-1110","facts":["H-REINFORCED"]},
+    {"id":"CS-FLUTED","name":"Fluted column","kind":"block","source_id":"CS-1110","facts":[]},
+    {"id":"CS-ROUND","name":"Round column","kind":"block","source_id":"CS-1110","facts":[]},
+    {"id":"CS-SQUARE","name":"Square column","kind":"block","source_id":"CS-1110","facts":[]},
+    {"id":"CS-PILLAR","name":"Stone pillar","kind":"block","source_id":"CS-1110","facts":[]},
+    {"id":"CS-STATUE","name":"Knight Statue","kind":"block","source_id":"CS-1110","facts":["H-DECOR-MENU"]},
+    {"id":"CS-WINDOW","name":"Window","kind":"block","source_id":"CS-1110","facts":["H-DECOR-MENU"]},
+    {"id":"CS-LONG-WINDOW","name":"Long Window","kind":"block","source_id":"CS-1110","facts":["H-DECOR-MENU"]},
+    {"id":"CS-PAINTINGS","name":"Paintings","kind":"block","source_id":"CS-1110","facts":["H-DECOR-MENU"]},
+    {"id":"CS-OUTER-STAIR","name":"Outwards corner stair","kind":"block","source_id":"CS-1110","facts":[]},
+    {"id":"CS-STAIR-FAMILY","name":"Stairs family; individual variants to inventory","kind":"block","source_id":"CS-110","facts":["H-STAIRS"]},
+    {"id":"CS-TOOLRACK","name":"Toolrack","kind":"block","source_id":"CS-110","facts":["H-TOOLRACK"]},
+    {"id":"CS-CATAPULT","name":"Catapult","kind":"block","source_id":"CS-117","facts":["H-CATAPULT"]},
+    {"id":"CS-SIGHT","name":"Visibility","kind":"system","source_id":"CS-110","facts":["H-SIGHT"]},
+    {"id":"CS-LIBRARY","name":"Blueprint Library","kind":"system","source_id":"CS-119","facts":["H-LIBRARY"]}
+  ]
+}

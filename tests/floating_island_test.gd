@@ -94,6 +94,7 @@ func _test_generation() -> void:
 	world.preset = 7
 	var previous := PackedByteArray()
 	for seed_value: int in SEEDS:
+		print("SEED: %d" % seed_value)
 		world.generate_island(seed_value)
 		var data: PackedByteArray = world.voxels.duplicate()
 		var anchors: Array[Vector3i] = world.island_anchors.duplicate()

@@ -221,8 +221,10 @@ func _test_controller() -> void:
 		"actual structure click selects Build without leaking a world click")
 	var debug_click := _click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10))
 	debug_click.shift_pressed = true
+	world.developer_mode = true
 	player._unhandled_input(debug_click)
 	_check(player._clicks.is_empty(), "Shift+LMB remains owned by debug removal")
+	world.developer_mode = false
 	player._unhandled_input(_click(MOUSE_BUTTON_RIGHT, true, Vector2(10, 10)))
 	_check(player.mode == Controller.Mode.SELECT and not player._preview.visible, "RMB exits Build into Select and hides ghost")
 	hud.open_category(Catalog.build_category(Catalog.BlockType.CHOPPING_BLOCK))

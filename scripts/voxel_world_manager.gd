@@ -1,9 +1,36 @@
 class_name VoxelWorldManager
 extends Node3D
+
+const EntityRegistry = preload("res://scripts/entity_registry.gd")
+const Commands = preload("res://scripts/game_command.gd")
+const GroupDestinations = preload("res://scripts/group_destinations.gd")
+const GroupMovementOrders = preload("res://scripts/group_movement_orders.gd")
+var group_orders := GroupMovementOrders.new()
+const WorkerTraffic = preload("res://scripts/worker_traffic.gd")
+var worker_traffic := WorkerTraffic.new()
+const SelectionGroups = preload("res://scripts/selection_groups.gd")
+var selection_groups := SelectionGroups.new()
+const SessionRng = preload("res://scripts/session_rng.gd")
+const GameSession = preload("res://scripts/game_session.gd")
+const TutorialProgress = preload("res://scripts/tutorial_progress.gd")
+var tutorial_progress := TutorialProgress.new()
+const WaveDirector = preload("res://scripts/wave_director.gd")
+var wave_director: RefCounted
+const ModeRules = preload("res://scripts/mode_rules.gd")
+var game_session := GameSession.new()
+var new_game_mode: int = ModeRules.Mode.SANDBOX
+var _session_rng := SessionRng.new()
+var _entity_registry := EntityRegistry.new()
+var _command_epoch: int = 1
+var _command_context := Crypto.new().generate_random_bytes(16).hex_encode()
+var _next_command_id: int = 1
+var _last_command_id: int = 0
+var _marker_drag_states: Dictionary = {} # EntityId -> authoritative gesture snapshot.
 ## Świat 128×64×128. Voxel = bajt danych, nie osobny Node3D.
 
 signal blueprints_changed
 signal world_reset
+signal session_finished
 signal world_ready # All initial colliders have reached the physics server.
 signal world_generation_started
 signal world_generation_complete
@@ -68,6 +95,26 @@ var last_generation_slice_usec := 0
 @export var generate_on_ready := true
 @export var audio_feedback_enabled := true
 @export var enable_controls := true
+## Opt-in demo tools; never persisted as part of a game save.
+@export var developer_mode := false:
+	set(value):
+		if developer_mode == value:
+			return
+		developer_mode = value
+		_clicks.clear()
+		_mine_clicks.clear()
+		_build_clicks.clear()
+		_move_clicks.clear()
+		_reset_requested = false
+		_developer_preset_requested = -1
+		_developer_base_removal_requested = false
+		_toggle_spawner_requested = false
+		_clear_enemies_requested = false
+		if is_node_ready():
+			var controller := get_node_or_null("../PlayerController")
+			if controller != null:
+				controller.suspend_player_input()
+			_update_developer_badge()
 @export_range(1, 64) var debris_per_wave := 24
 @export_range(0.05, 1.0) var wave_interval := 0.05
 @export_group("Visual feedback")
@@ -144,6 +191,7 @@ var _block_owners: Dictionary = {} # Occupied cell -> anchor (including large br
 var _blueprint_owners: Dictionary = {}
 var _pending_rotations: Dictionary = {}
 var _pending_salvage: Dictionary = {}
+var _pending_resource_ids: Dictionary = {}
 var _ghost_material: StandardMaterial3D
 var _additional_racks: Array[WeaponRack] = []
 var _picked_rack: WeaponRack
@@ -157,6 +205,8 @@ var _mine_clicks: Array[Vector2] = []
 var _build_clicks: Array[Vector2] = []
 var _wave_time := 0.0
 var _reset_requested := false
+var _developer_preset_requested := -1
+var _developer_base_removal_requested := false
 var _clear_enemies_requested := false
 var _toggle_spawner_requested := false
 var _rearm_requested := false
@@ -183,6 +233,9 @@ const WAREHOUSE := Vector3i(2, 0, 2)
 
 
 func _ready() -> void:
+	if island_seed != 0:
+		_session_rng = SessionRng.new(island_seed)
+	_update_developer_badge()
 	# Jednostka = metr. Skalowanie fizycznego świata nie jest obsługiwane.
 	assert(global_basis.is_equal_approx(global_basis.orthonormalized()))
 	_effects_root = Node3D.new()
@@ -227,6 +280,9 @@ func _ready() -> void:
 	_debris_pool.configure(self, _debris_root, _tasks, debris_pool_capacity, _block_meshes, _block_shape)
 	_warehouse.configure(self, _debris_root, WAREHOUSE)
 	_tasks.configure(self)
+	group_orders.configure(self)
+	worker_traffic.configure(self)
+	selection_groups.configure(self)
 	_tasks.tasks_changed.connect(_show_task_counts)
 	_tasks.tasks_changed.connect(_queue_deconstruction_highlights)
 	_warehouse.stock_changed.connect(_show_task_counts)
@@ -271,7 +327,7 @@ func begin_world_generation() -> bool:
 		_generation_process_modes[child] = child.process_mode
 		child.process_mode = Node.PROCESS_MODE_DISABLED
 	_generation_job = GenerationJob.new()
-	_generation_job.seed_value = island_seed if island_seed != 0 else int(randi() & 0x7fffffff) + 1
+	_generation_job.seed_value = _session_rng.choose_map_seed(island_seed)
 	_generation_job.tree_probability = tree_probability
 	_generation_job.surface_ore_probability = surface_ore_probability
 	_generation_job.terrace_height = terrace_height
@@ -373,39 +429,41 @@ func serialize() -> Dictionary:
 	var racks: Array[Dictionary] = []
 	var debris_indices: Dictionary = {}
 	for anchor: Vector3i in block_states:
+		_ensure_construction_id(block_states[anchor])
 		var state: Dictionary = block_states[anchor].duplicate(true)
 		state.anchor = anchor
 		state.footprint_dimensions = Blocks.dimensions(state.id as Blocks.BlockType)
 		blocks.append(state)
 	for anchor: Vector3i in blueprint_states:
 		var state: Dictionary = blueprint_states[anchor]
-		plans.append({"anchor": anchor, "id": state.id, "rotation": state.rotation,
+		plans.append({"anchor": anchor, "id": state.id, "rotation": state.rotation, "construction_id": _ensure_construction_id(state),
 			"footprint_dimensions": Blocks.dimensions(state.id as Blocks.BlockType)})
 	for worker: WorkerAI in get_workers():
-		workers.append(worker.serialize())
+		workers.append(_identity_record(worker, worker.serialize()))
 	for enemy: EnemyAI in _enemies.get_children():
 		if enemy.is_alive():
-			enemies.append(enemy.serialize())
+			enemies.append(_identity_record(enemy, enemy.serialize()))
 	for tree: TreeEntity in _environment.get_children():
 		if tree.is_available():
-			trees.append(tree.serialize())
+			trees.append(_identity_record(tree, tree.serialize()))
 	for body: Node3D in _debris_root.get_children():
 		if not body.picked_up and not body.is_queued_for_deletion():
+			get_resource_id(body)
 			debris_indices[body.get_instance_id()] = debris.size()
 			debris.append(body.serialize())
 	# Pełna pula nie kasuje dropów: zapisujemy także żądania czekające na slot.
 	debris.append_array(_debris_pool.serialize_pending())
 	for rack: WeaponRack in get_weapon_racks():
 		if rack.built_block or rack.get("_active"):
-			racks.append(rack.serialize())
+			racks.append(_identity_record(rack, rack.serialize()))
 	var logistics := _tasks.serialize()
 	var markers: Array[Dictionary] = []
 	for marker in get_task_markers():
-		markers.append(marker.serialize())
+		markers.append(_identity_record(marker, marker.serialize()))
 	# Escrow nie jest aktywną kolejką: zmieniamy już dostarczone, lecz
 	# jeszcze niezużyte składniki w dane fizycznych zwrotów po odczycie.
 	for input: Dictionary in logistics.delivered_resources:
-		debris.append({"position": input.position, "transform": Transform3D(global_basis, input.position),
+		debris.append({"resource_id": input.resource_id, "position": input.position, "transform": Transform3D(global_basis, input.position),
 			"rotation": global_rotation, "material_id": input.material_id,
 			"resource_type": _warehouse._resource_type(input.material_id), "stored": false,
 			"full_size": false, "sleeping": false,
@@ -414,7 +472,7 @@ func serialize() -> Dictionary:
 	# jest już usunięty: snapshot musi zachować również ten przyszły fizyczny drop.
 	for item: Dictionary in _deferred_mined:
 		var position := to_global(Vector3(item.cell) + Vector3.ONE * 0.5 + item.get("offset", Vector3.ZERO))
-		debris.append({"position": position, "transform": Transform3D(global_basis, position),
+		debris.append({"resource_id": item.resource_id, "position": position, "transform": Transform3D(global_basis, position),
 			"rotation": global_rotation, "material_id": item.material,
 			"resource_type": _warehouse._resource_type(item.material), "stored": false,
 			"full_size": false, "sleeping": false,
@@ -433,19 +491,37 @@ func serialize() -> Dictionary:
 		if not target.is_empty() and int(target.token) == int(order.token) \
 				and order.anchor not in queued_removals:
 			queued_removals.append(order.anchor)
-	return {
+	var crystal_record := _identity_record(_crystal, _crystal.serialize())
+	for index in range(_pending_head, _pending.size()):
+		_ensure_pending_resource_ids(_pending[index])
+	var snapshot := {
 		"dimensions": DIMENSIONS, "transform": global_transform, "preset": preset,
+		"entity_identity": {"version": 5, "next_id": _entity_registry.next_id},
+		"pending_group_orders": group_orders.serialize(),
+		"selection_groups": selection_groups.serialize(),
+		"session_rng": _session_rng.serialize(),
 		"island_seed": island_seed, "last_island_seed": last_island_seed, "base_cell": base_cell,
 		"voxels": voxels.duplicate(), "pending_voxels": pending_voxels.duplicate(),
 		"blueprints_voxels": blueprints_voxels.duplicate(), "block_states": blocks, "blueprint_states": plans,
 		"integrity": {"anchors": _integrity.anchors.duplicate(), "use_ground": _integrity.use_ground},
 		"pending_rotations": _pending_rotations.duplicate(true), "pending_salvage": _pending_salvage.duplicate(true),
+		"pending_resource_ids": _pending_resource_ids.duplicate(true),
 		"queued_removals": queued_removals, "collapse_remaining": _wave_time,
 		"workers": workers, "enemies": enemies, "trees": trees, "debris": debris, "racks": racks,
 		"warehouses": _warehouse.serialize(debris_indices), "active_workstations": logistics.active_workstations,
-		"crystal": _crystal.serialize(), "spawner": _spawner.serialize(), "camera": camera,
+		"crystal": crystal_record, "spawner": _spawner.serialize(), "camera": camera,
 		"task_markers": markers,
+		"task_intents": logistics.task_intents,
+		"production_policies": logistics.production_policies,
+		"stockpile_filters": _warehouse.serialize_filters(),
 	}
+	if game_session.active:
+		snapshot.game_session = game_session.serialize()
+		snapshot.tutorial_progress = tutorial_progress.serialize()
+	if wave_director != null:
+		snapshot.wave_director = wave_director.serialize()
+	Blocks.Economy.augment_snapshot(snapshot)
+	return snapshot
 
 
 func deserialize(data: Dictionary) -> Error:
@@ -455,6 +531,23 @@ func deserialize(data: Dictionary) -> Error:
 	if error != OK:
 		return error # Bezpieczna granica: obecny świat nadal istnieje w całości.
 	data = normalized.data
+	game_session = GameSession.new()
+	tutorial_progress = TutorialProgress.new()
+	wave_director = null
+	new_game_mode = ModeRules.Mode.SANDBOX
+	if data.has("game_session"):
+		game_session.restore(data.game_session)
+		new_game_mode = game_session.mode
+	if data.has("tutorial_progress"):
+		tutorial_progress.restore(data.tutorial_progress)
+	if data.has("wave_director"):
+		wave_director = WaveDirector.new()
+		wave_director.restore(data.wave_director)
+	if data.has("session_rng"):
+		_session_rng.restore(data.session_rng)
+	else:
+		_session_rng = SessionRng.new(int(data.last_island_seed) if data.last_island_seed != 0 else 1)
+	_reset_command_context(int(data.get("entity_identity", {}).get("next_id", 1)))
 	_cancel_world_loading() # Restore old actor modes before a synchronous restore.
 	_cancel_world_generation()
 	_resetting_environment = true
@@ -483,8 +576,10 @@ func deserialize(data: Dictionary) -> Error:
 		rack.free()
 	_additional_racks.clear()
 	_rack.reset_inventory()
+	_rack.faction_id = Faction.Id.PLAYER
 	_rack.set_active(false)
 	_crystal.reset_crystal(false)
+	_crystal.faction_id = Faction.Id.PLAYER
 	_trees.clear()
 	_picked_rack = null
 	_warehouse.set_stockpile_cells([])
@@ -512,18 +607,22 @@ func deserialize(data: Dictionary) -> Error:
 	for record: Dictionary in data.block_states:
 		var materials: Array[int] = []
 		materials.assign(record.materials)
-		_register_block(record.anchor, record.id as Blocks.BlockType, record.rotation, record.material as Blocks.BlockType, materials)
+		_register_block(record.anchor, record.id as Blocks.BlockType, record.rotation, record.material as Blocks.BlockType, materials, int(record.get("construction_id", 0)))
 	for record: Dictionary in data.blueprint_states:
 		blueprint_states[record.anchor] = {"id": record.id, "rotation": record.rotation}
+		blueprint_states[record.anchor].construction_id = _allocate_construction_id(int(record.get("construction_id", 0)))
 		for cell in _footprint(record.anchor, record.id as Blocks.BlockType, record.rotation):
 			_blueprint_owners[cell] = record.anchor
 	_pending_rotations = data.pending_rotations.duplicate(true)
 	_pending_salvage = data.pending_salvage.duplicate(true)
+	_pending_resource_ids = data.get("pending_resource_ids", {}).duplicate(true)
 	_pending.clear()
 	_pending_head = 0
 	for i in range(pending_voxels.size()):
 		if pending_voxels[i] != Blocks.BlockType.AIR:
 			_pending.append(Integrity.cell_of(i))
+	for cell: Vector3i in _pending:
+		_ensure_pending_resource_ids(cell)
 	_removals.assign(data.queued_removals)
 	_wave_time = float(data.collapse_remaining)
 	island_anchors.assign(data.integrity.anchors)
@@ -540,14 +639,17 @@ func deserialize(data: Dictionary) -> Error:
 		var tree := spawn_tree(record.cell)
 		if tree != null:
 			tree.deserialize(record)
+			_restore_identity(tree, record)
 	_sync_tree_navigation()
 	_pathfinder.flush_updates() # Bariera odczytu: drzewa przed jednostkami.
 	_crystal.deserialize(data.crystal)
+	_restore_identity(_crystal, data.crystal)
 	# Przywracamy wyposażenie dopiero po odtworzeniu fizycznych stojaków.
 	for record: Dictionary in data.racks:
 		var rack: WeaponRack = _rack if not record.built_block else get_rack_at(record.cell)
 		if rack != null:
 			rack.deserialize(record)
+			_restore_identity(rack, record)
 	# 4. Ciała oraz stosy. Rezerwacje nie są przenoszone między instancjami.
 	var bodies: Array[Node3D] = []
 	for record: Dictionary in data.debris:
@@ -560,6 +662,7 @@ func deserialize(data: Dictionary) -> Error:
 		# wskazują utworzone lekkie wpisy magazynowe, nigdy odroczony drop.
 		bodies.append(body)
 	_warehouse.deserialize(data.warehouses, bodies)
+	_warehouse.restore_filters(data.get("stockpile_filters", []))
 	_pathfinder.flush_updates(preset in [4, 5]) # Monumental siege graph stays lazy/time-sliced.
 	# 5. Wszystkie jednostki otrzymują aktualny świat/graf/kolejkę/kryształ.
 	var worker_scene := load("res://scenes/worker.tscn") as PackedScene
@@ -578,6 +681,7 @@ func deserialize(data: Dictionary) -> Error:
 			workers_root.add_child(worker)
 		_configure_worker(worker)
 		worker.deserialize(data.workers[i])
+		_restore_identity(worker, data.workers[i])
 	if data.workers.is_empty():
 		# Nie jest żywą jednostką; utrzymuje referencję wymaganą przez stare
 		# demonstratory/reset. Ratunek kryształu nadal widzi ZERO cywilów.
@@ -592,14 +696,21 @@ func deserialize(data: Dictionary) -> Error:
 		_enemies.add_child(enemy)
 		enemy.configure(_pathfinder, self, _crystal, record.cell, true)
 		enemy.deserialize(record)
+		_restore_identity(enemy, record)
+		_bind_wave_enemy(enemy)
 	_spawner.deserialize(data.spawner)
 	# 6. Brak dawnej kolejki. BUILD z ghostów, HAUL z leżących surowców,
 	# SUPPLY_RACK z pustych stojaków; auto-craft rozwiązuje dalsze zależności.
-	_tasks.deserialize()
+	_tasks.deserialize(data)
 	# Flagi są trwałą intencją gracza, nie zapisem aktywnych roszczeń AI.
 	# Po odczycie czekają na ręczny przydział; cywile wracają do logistyki.
 	for record: Dictionary in data.get("task_markers", []):
-		_spawn_quarry_marker(record.anchor, record.volume, record.get("preserve_stairs", false))
+		var marker := _spawn_quarry_marker(record.anchor, record.volume, record.get("preserve_stairs", false))
+		marker.set_work_enabled(record.get("work_enabled", true))
+		marker.set_worker_limit(record.get("worker_limit", 0))
+		_restore_identity(marker, record)
+	group_orders.deserialize(data.get("pending_group_orders", []))
+	selection_groups.deserialize(data.get("selection_groups", []))
 	_resetting_environment = false
 	var rig := get_node_or_null("../CameraBase") as RTSCameraController
 	if rig != null:
@@ -610,6 +721,8 @@ func deserialize(data: Dictionary) -> Error:
 	_show_threat_status()
 	if data.crystal.active and _crystal.health <= 0:
 		_crystal.crystal_destroyed.emit()
+	elif game_session.active and game_session.status == GameSession.Status.VICTORY:
+		session_finished.emit()
 	return OK
 
 
@@ -636,6 +749,7 @@ func get_weapon_racks() -> Array[WeaponRack]:
 
 
 func _reset_world_for_generation() -> void:
+	_reset_command_context()
 	_stop_world_audio()
 	_resetting_environment = true
 	_cancel_chunk_updates(true)
@@ -646,6 +760,7 @@ func _reset_world_for_generation() -> void:
 		effect.queue_free()
 	_feedback_budget = feedback_effects_per_tick
 	_crystal.reset_crystal(false)
+	_crystal.faction_id = Faction.Id.PLAYER
 	_tasks.clear_tasks()
 	_clear_task_markers()
 	_clear_functional_entities()
@@ -658,6 +773,7 @@ func _reset_world_for_generation() -> void:
 			worker.free()
 	_spawner.reset_spawner(false)
 	_rack.reset_inventory()
+	_rack.faction_id = Faction.Id.PLAYER
 	_rack.set_active(false)
 	for rack in _additional_racks:
 		rack.reset_inventory()
@@ -693,6 +809,7 @@ func _reset_world_for_generation() -> void:
 	_blueprint_owners.clear()
 	_pending_rotations.clear()
 	_pending_salvage.clear()
+	_pending_resource_ids.clear()
 	_rebuild_blueprints()
 	_pending.clear()
 	_pending_head = 0
@@ -709,6 +826,11 @@ func _reset_world_for_generation() -> void:
 
 
 func _generate_demo(async_startup: bool = false) -> void:
+	game_session = GameSession.new()
+	tutorial_progress = TutorialProgress.new()
+	wave_director = null
+	_spawner.spawn_interval = 15.0
+	_spawner.max_enemies = 8
 	_cancel_world_generation()
 	_cancel_world_loading()
 	if async_startup and preset == 7 and threaded_chunk_updates and is_inside_tree():
@@ -847,7 +969,7 @@ func generate_island(seed_value: int) -> void:
 	job.terrace_height = terrace_height
 	job.terrace_noise_scale = terrace_noise_scale
 	job.island_radius_fraction = island_radius_fraction
-	job.generate_island(seed_value)
+	job.generate_island(_session_rng.choose_map_seed(seed_value))
 	voxels = job.voxels
 	last_island_seed = job.last_island_seed
 	island_anchors = job.island_anchors
@@ -1110,11 +1232,23 @@ func clear_pending_player_input() -> void:
 	# niewykonanym raycastem. Nie gubimy np. zakończonego kopania AI.
 
 
+func _update_developer_badge() -> void:
+	var badge := get_node_or_null("../HUD/Panel/Text/DeveloperStatus") as Label
+	if badge != null:
+		badge.visible = developer_mode
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not enable_controls or _world_loading or _generation_active or get_tree().paused:
 		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F3:
+		developer_mode = not developer_mode
+		get_viewport().set_input_as_handled()
+		return
 	var has_controller := has_node("../PlayerController")
 	if event is InputEventMouseButton and event.pressed:
+		if not developer_mode:
+			return # Normal mouse orders belong to PlayerController.
 		if preset in [4, 5, 7] and not _crystal.is_alive():
 			return # Po porażce dostępny jest reset i przełączenie demonstratora.
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -1132,28 +1266,41 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				_move_clicks.append(event.position)
 	if event is InputEventKey and event.pressed and not event.echo:
+		if has_controller and event.ctrl_pressed and event.keycode >= KEY_1 and event.keycode <= KEY_9: return
+		if event.keycode == KEY_F:
+			_rearm_requested = true # Paid gameplay order, independent of demo tools.
+			return
+		if not developer_mode:
+			return
 		match event.keycode:
-			KEY_SPACE: request_remove_voxel(Vector3i(8, 0, 8))
+			KEY_SPACE: _developer_base_removal_requested = true
 			KEY_HOME: _reset_requested = true
 			KEY_R:
 				if not has_controller:
 					_reset_requested = true
 			KEY_P: _toggle_spawner_requested = true
 			KEY_K: _clear_enemies_requested = true
-			KEY_F: _rearm_requested = true
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8:
-				preset = event.keycode - KEY_1
+				_developer_preset_requested = event.keycode - KEY_1
 				_reset_requested = true
 
 
 func _physics_process(delta: float) -> void:
 	if _world_loading or _generation_active or get_tree().paused:
 		return
+	game_session.advance(delta)
+	group_orders.advance(delta)
 	# Stan świata/AI zmieniamy tylko na main thread. Ciężkie obliczenia
 	# WorkerThreadPool wykonuje na niezmiennych kopiach buforów.
 	_feedback_budget = feedback_effects_per_tick
+	if _developer_base_removal_requested:
+		_developer_base_removal_requested = false
+		request_remove_voxel(Vector3i(8, 0, 8))
 	if _reset_requested:
 		_reset_requested = false
+		if _developer_preset_requested >= 0:
+			preset = _developer_preset_requested
+			_developer_preset_requested = -1
 		if preset == 7 and get_tree().current_scene == get_parent():
 			begin_world_generation()
 			return
@@ -1165,7 +1312,7 @@ func _physics_process(delta: float) -> void:
 		_spawner.clear_enemies()
 	if _toggle_spawner_requested:
 		_toggle_spawner_requested = false
-		if preset >= 4 and _crystal.is_alive():
+		if preset >= 4 and _crystal.is_alive() and game_session.allows_enemies() and not game_session.uses_waves():
 			_spawner.spawning_enabled = not _spawner.spawning_enabled
 	if _rearm_requested:
 		_rearm_requested = false
@@ -1218,14 +1365,15 @@ func _physics_process(delta: float) -> void:
 		_worker.move_to(_pick_voxel(screen_position))
 	_move_clicks.clear()
 	if not is_chunk_update_pending(false):
-		for item: Dictionary in _deferred_mined:
+		var ready_drops := _deferred_mined.duplicate()
+		_deferred_mined.clear()
+		for item: Dictionary in ready_drops:
 			var position := to_global(Vector3(item.cell) + Vector3.ONE * 0.5 + item.get("offset", Vector3.ZERO))
 			if item.has("marker_batch"):
-				_debris_pool.request_spawn(item.material as Blocks.BlockType, position, false, {},
+				_debris_pool.request_spawn(item.material as Blocks.BlockType, position, false, {"resource_id": item.resource_id},
 					_on_marker_drop_spawned.bind(item.marker_batch))
 			else:
-				spawn_debris(item.material as Blocks.BlockType, position)
-		_deferred_mined.clear()
+				spawn_resource_with_id(item.material as Blocks.BlockType, position, item.resource_id)
 	_wave_time = maxf(0.0, _wave_time - delta)
 	var spawned := false
 	if _pending_head < _pending.size() and _wave_time <= 0.0 and not is_chunk_update_pending(false):
@@ -1234,6 +1382,7 @@ func _physics_process(delta: float) -> void:
 		spawned = true
 	if not changed_cells.is_empty() or spawned:
 		_rebuild_pending_mesh()
+	advance_session_waves(delta)
 	_threat_hud_time -= delta
 	if _threat_hud_time <= 0.0:
 		_threat_hud_time = 0.25
@@ -1292,6 +1441,7 @@ func _transfer_detached(detached: Array[Vector3i], changed_cells: Array[Vector3i
 		_pending_rotations[cell] = int(state.get("rotation", 0))
 		_pending_salvage[cell] = _salvage_materials(state if not state.is_empty() else {"id": voxels[i], "material": _mined_material(voxels[i] as Blocks.BlockType)}) if cell == anchor else []
 		pending_voxels[i] = voxels[i]
+		_ensure_pending_resource_ids(cell)
 		voxels[i] = Blocks.BlockType.AIR
 		_pending.append(cell)
 		changed_cells.append(cell)
@@ -1320,6 +1470,10 @@ func _poll_integrity_job() -> void:
 	if _integrity_job.is_empty() or not WorkerThreadPool.is_task_completed(_integrity_job.id):
 		return
 	WorkerThreadPool.wait_for_task_completion(_integrity_job.id)
+	_collect_integrity_result()
+
+
+func _collect_integrity_result() -> void:
 	_integrity_upload = _integrity_job
 	_integrity_job = {}
 	_integrity_upload.result = _integrity_upload.job.take_result()
@@ -1372,6 +1526,18 @@ func _reap_retired_integrity_jobs() -> void:
 			_retired_integrity_jobs.remove_at(index)
 
 
+func _ensure_pending_resource_ids(cell: Vector3i) -> Array:
+	if not _pending_salvage.has(cell):
+		_pending_salvage[cell] = _salvage_materials({"id": pending_voxels[Integrity.index_of(cell)],
+			"material": _mined_material(pending_voxels[Integrity.index_of(cell)] as Blocks.BlockType)})
+	if not _pending_resource_ids.has(cell):
+		var ids: Array[int] = []
+		for material in _pending_salvage[cell]:
+			ids.append(reserve_resource_id())
+		_pending_resource_ids[cell] = ids
+	return _pending_resource_ids[cell]
+
+
 func _spawn_wave() -> void:
 	var end := mini(_pending_head + debris_per_wave, _pending.size())
 	while _pending_head < end:
@@ -1380,18 +1546,22 @@ func _spawn_wave() -> void:
 		var i := Integrity.index_of(cell)
 		# Zawalenie zachowuje pełnowymiarowe bryły; każda też może być zabrana.
 		var salvage: Array = _pending_salvage.get(cell, _salvage_materials({"id": pending_voxels[i], "material": _mined_material(pending_voxels[i] as Blocks.BlockType)}))
-		for slot in range(salvage.size()):
-			var offset := Vector3((slot - (salvage.size() - 1) * 0.5) * 0.44, 0, 0)
-			spawn_debris(salvage[slot] as Blocks.BlockType, to_global(Vector3(cell) + Vector3.ONE * 0.5 + offset), false, salvage.size() == 1)
-		# Pył w chwili zamiany oczekującego mesha w spadający gruz,
-		# nie wszystkie efekty w jednym przebiegu BFS.
-		spawn_voxel_feedback(cell, pending_voxels[i] as Blocks.BlockType)
-		# Jedno trzaśnięcie na uwolniony voxel, niezależne od limitu cząsteczek
-		# oraz aktywacji z puli. Po odczycie nie odgrywamy historycznej katastrofy.
-		play_world_sound(SpatialAudio.COLLAPSE_DEBRIS, to_global(Vector3(cell) + Vector3.ONE * 0.5))
+		var logical_ids := _ensure_pending_resource_ids(cell)
+		var block_id := pending_voxels[i] as Blocks.BlockType
 		pending_voxels[i] = Blocks.BlockType.AIR
 		_pending_rotations.erase(cell)
 		_pending_salvage.erase(cell)
+		_pending_resource_ids.erase(cell)
+		for slot in range(salvage.size()):
+			var offset := Vector3((slot - (salvage.size() - 1) * 0.5) * 0.44, 0, 0)
+			_debris_pool.request_spawn(salvage[slot] as Blocks.BlockType,
+				to_global(Vector3(cell) + Vector3.ONE * 0.5 + offset), salvage.size() == 1, {"resource_id": logical_ids[slot]})
+		# Pył w chwili zamiany oczekującego mesha w spadający gruz,
+		# nie wszystkie efekty w jednym przebiegu BFS.
+		spawn_voxel_feedback(cell, block_id)
+		# Jedno trzaśnięcie na uwolniony voxel, niezależne od limitu cząsteczek
+		# oraz aktywacji z puli. Po odczycie nie odgrywamy historycznej katastrofy.
+		play_world_sound(SpatialAudio.COLLAPSE_DEBRIS, to_global(Vector3(cell) + Vector3.ONE * 0.5))
 	if _pending_head == _pending.size():
 		_pending.clear()
 		_pending_head = 0
@@ -1464,6 +1634,364 @@ func get_home_crystal() -> HomeCrystal:
 	return _crystal
 
 
+func reserve_resource_id(id: int = 0) -> int:
+	if id <= 0:
+		return _entity_registry.allocate_id()
+	_entity_registry.reserve_id(id)
+	return id
+
+
+func get_resource_id(resource: Node3D) -> int:
+	if not is_instance_valid(resource) or not (resource is DebrisBlock or resource is StoredResource) \
+			or resource.voxel_world != self or resource.picked_up or resource.is_queued_for_deletion():
+		return 0
+	if resource.resource_id == 0:
+		resource.resource_id = reserve_resource_id()
+	else:
+		_entity_registry.reserve_id(resource.resource_id)
+	return resource.resource_id
+
+
+func resolve_resource(id: int) -> Node3D:
+	if id <= 0:
+		return null
+	for resource: Node3D in _debris_root.get_children():
+		if (resource is DebrisBlock or resource is StoredResource) and resource.resource_id == id \
+				and not resource.picked_up and not resource.is_queued_for_deletion() and resource.voxel_world == self:
+			return resource
+	return null # Queued drops have an ID but no physical representation yet.
+
+
+func spawn_resource_with_id(material: Blocks.BlockType, point: Vector3, id: int) -> DebrisBlock:
+	return _debris_pool.request_spawn(material, point, false, {"resource_id": id})
+
+
+func get_entity_id(entity: Node) -> int:
+	if not is_instance_valid(entity):
+		return 0
+	if entity is TreeEntity:
+		if entity.voxel_world != self:
+			return 0
+	elif not (entity is WorkerAI or entity is EnemyAI or entity is TaskMarker3D or entity is WeaponRack or entity is HomeCrystal) or entity.get("_world") != self:
+		return 0
+	return _entity_registry.register(entity)
+
+
+func resolve_entity(id: int) -> Node:
+	return _entity_registry.resolve(id)
+
+
+func _identity_record(entity: Node, record: Dictionary) -> Dictionary:
+	record.entity_id = get_entity_id(entity)
+	record.faction_id = entity.faction_id
+	return record
+
+
+func _restore_identity(entity: Node, record: Dictionary) -> void:
+	if record.has("entity_id"):
+		_entity_registry.register(entity, record.entity_id)
+		entity.faction_id = record.faction_id
+
+
+func _reset_command_context(minimum_next_id: int = 1) -> void:
+	group_orders.clear()
+	selection_groups.clear()
+	_marker_drag_states.clear()
+	_entity_registry.reset(minimum_next_id)
+	_command_epoch += 1
+	_last_command_id = 0
+	_next_command_id = 1
+
+
+func make_game_command(kind: Commands.Kind, actors: Array[int], cell: Vector3i = Vector3i.ZERO,
+		target_id: int = 0, target_revision: int = 0, payload: Dictionary = {}) -> Dictionary:
+	var command := Commands.create(_next_command_id, _command_epoch, Faction.Id.PLAYER,
+		kind, actors, cell, target_id, target_revision, _command_context, payload)
+	_next_command_id += 1
+	return command
+
+
+## Execute on the simulation thread after picking, never inside _input.
+## Sender is trusted by the local adapter, not inferred from the envelope.
+## Structural/ownership failures reject the entire group before any abort_task.
+## Valid groups retain the existing per-unit path success/partial success rules.
+func execute_game_command(command: Dictionary, trusted_sender: int = Faction.Id.PLAYER) -> Dictionary:
+	if not Commands.valid(command):
+		return {"accepted": 0, "reason": "format"}
+	if command.sender != trusted_sender or trusted_sender != Faction.Id.PLAYER:
+		return {"accepted": 0, "reason": "sender"}
+	if command.context != _command_context or command.epoch != _command_epoch:
+		return {"accepted": 0, "reason": "epoch"}
+	if command.id <= _last_command_id:
+		return {"accepted": 0, "reason": "duplicate"}
+	var rollback: bool = command.kind == Commands.Kind.MARKER_FINISH and command.payload.restore
+	if not can_issue_orders() and not rollback:
+		return {"accepted": 0, "reason": "unavailable"}
+	if command.kind == Commands.Kind.SUMMON:
+		var crystal := resolve_entity(command.target_id) as HomeCrystal
+		if crystal == null or crystal != _crystal or crystal._world != self or not crystal.is_alive() \
+				or crystal.faction_id != trusted_sender or command.target_revision != crystal.lifecycle_id:
+			return {"accepted": 0, "reason": "target"}
+		_last_command_id = command.id
+		_next_command_id = maxi(_next_command_id, command.id + 1)
+		return {"accepted": int(request_summon()), "reason": "executed"}
+	if command.kind == Commands.Kind.REARM:
+		var worker := resolve_entity(command.actors[0]) as WorkerAI
+		if worker == null or worker._world != self or not worker.is_alive() or worker.faction_id != trusted_sender:
+			return {"accepted": 0, "reason": "ownership"}
+		var rack := resolve_entity(command.target_id) as WeaponRack
+		if rack == null or rack._world != self or rack.faction_id != trusted_sender or not rack.is_available() \
+				or rack.built_block and command.target_revision != get_command_target_revision(rack.cell):
+			return {"accepted": 0, "reason": "target"}
+		_last_command_id = command.id
+		_next_command_id = maxi(_next_command_id, command.id + 1)
+		var accepted := rack.request_equip(worker)
+		if accepted: group_orders.cancel(command.actors)
+		return {"accepted": int(accepted), "reason": "executed"}
+	if command.kind == Commands.Kind.CHOP:
+		var tree := resolve_entity(command.target_id) as TreeEntity
+		if tree == null or tree.voxel_world != self or not tree.is_available() \
+				or tree.faction_id not in [Faction.Id.NEUTRAL, trusted_sender]:
+			return {"accepted": 0, "reason": "target"}
+		_last_command_id = command.id
+		_next_command_id = maxi(_next_command_id, command.id + 1)
+		return {"accepted": int(request_chop(tree)), "reason": "executed"}
+	if command.kind == Commands.Kind.CHOP_AREA:
+		if not Integrity.contains(command.cell) or not Integrity.contains(command.payload.end):
+			return {"accepted": 0, "reason": "target"}
+		var low: Vector3i = command.cell.min(command.payload.end)
+		var high: Vector3i = command.cell.max(command.payload.end)
+		var trees: Array[TreeEntity] = []
+		for child: Node3D in _environment.get_children():
+			if child is TreeEntity and child.is_available() and child.faction_id in [Faction.Id.NEUTRAL, trusted_sender] \
+					and child.cell.x >= low.x and child.cell.x <= high.x and child.cell.z >= low.z and child.cell.z <= high.z:
+				trees.append(child)
+		trees.sort_custom(func(a: TreeEntity, b: TreeEntity): return get_entity_id(a) < get_entity_id(b))
+		_last_command_id = command.id
+		_next_command_id = maxi(_next_command_id, command.id + 1)
+		return _tasks.add_chop_batch(trees)
+	if command.kind in range(Commands.Kind.MARKER_BEGIN, Commands.Kind.MARKER_FINISH + 1) or command.kind in [Commands.Kind.SET_MARKER_ACTIVE, Commands.Kind.SET_MARKER_LIMIT]:
+		return _execute_marker_command(command)
+	if command.kind in [Commands.Kind.SET_INTENT_ACTIVE, Commands.Kind.CANCEL_INTENT, Commands.Kind.SET_INTENT_PRIORITY]:
+		if _tasks.find_intent(command.target_id).is_empty():
+			return {"accepted": 0, "reason": "target"}
+		_last_command_id = command.id
+		_next_command_id = maxi(_next_command_id, command.id + 1)
+		if command.kind == Commands.Kind.SET_INTENT_PRIORITY:
+			return {"accepted": int(_tasks.set_intent_priority(command.target_id, command.payload.priority)), "reason": "executed"}
+		var canceled: bool = command.kind == Commands.Kind.CANCEL_INTENT
+		var active: bool = bool(command.payload.get("active", false))
+		return {"accepted": int(_tasks.edit_intent(command.target_id, active, canceled)), "reason": "executed"}
+	if command.kind in range(Commands.Kind.STOP, Commands.Kind.RETURN_WORK + 1):
+		return _execute_unit_order(command, trusted_sender)
+	if command.kind > Commands.Kind.ASSIGN_MARKER:
+		return _execute_world_command(command)
+	var actors: Array[WorkerAI] = []
+	for id: int in command.actors:
+		var worker := resolve_entity(id) as WorkerAI
+		if worker == null or not worker.is_alive() or worker._world != self or worker.faction_id != trusted_sender:
+			return {"accepted": 0, "reason": "ownership"}
+		actors.append(worker)
+	var marker: TaskMarker3D
+	if command.kind == Commands.Kind.MOVE:
+		if command.version >= 8 and _pathfinder._ordinary_pending:
+			return _defer_group_order(command, actors)
+		if not Integrity.contains(command.cell) or not _pathfinder.is_walkable(command.cell):
+			return {"accepted": 0, "reason": "target"}
+	else:
+		marker = resolve_entity(command.target_id) as TaskMarker3D
+		if marker == null or marker._world != self or marker.faction_id != trusted_sender \
+				or marker.revision != command.target_revision or marker not in get_task_markers():
+			return {"accepted": 0, "reason": "target"}
+	var destinations: Dictionary = {}
+	if marker != null and not marker.can_accept_workers(actors):
+		return {"accepted": 0, "reason": "marker_capacity"}
+	if command.kind == Commands.Kind.MOVE and command.version >= 8:
+		var planned := GroupDestinations.plan(self, actors, command.cell, _uses_group_destinations(command))
+		if planned.reason != "": return {"accepted": 0, "reason": planned.reason}
+		destinations = planned.cells
+	group_orders.cancel(command.actors)
+	_last_command_id = command.id
+	_next_command_id = maxi(_next_command_id, command.id + 1)
+	var accepted := 0
+	for worker: WorkerAI in actors:
+		var destination: Vector3i = destinations.get(get_entity_id(worker), command.cell)
+		var result := worker.command_direct_move(destination) if command.kind == Commands.Kind.MOVE \
+			else worker.command_assign_marker(marker)
+		if result:
+			accepted += 1
+	return {"accepted": accepted, "reason": "executed"}
+
+
+func _uses_group_destinations(command: Dictionary) -> bool:
+	return command.version >= 8 and command.actors.size() > 1 and command.payload.get("spread", true)
+
+
+func _defer_group_order(command: Dictionary, actors: Array[WorkerAI]) -> Dictionary:
+	if not Integrity.contains(command.cell): return {"accepted": 0, "reason": "target"}
+	for worker: WorkerAI in actors:
+		if worker.state == WorkerAI.State.FALLING: return {"accepted": 0, "reason": "state"}
+	if not group_orders.enqueue(command, actors): return {"accepted": 0, "reason": "formation_capacity"}
+	_last_command_id = command.id
+	_next_command_id = maxi(_next_command_id, command.id + 1)
+	return {"accepted": actors.size(), "reason": "navigation_pending"}
+
+
+func _execute_unit_order(command: Dictionary, sender: int) -> Dictionary:
+	var actors: Array[WorkerAI] = []
+	for id: int in command.actors:
+		var worker := resolve_entity(id) as WorkerAI
+		if worker == null or worker._world != self or not worker.is_alive() or worker.faction_id != sender:
+			return {"accepted": 0, "reason": "ownership"}
+		actors.append(worker)
+	if command.kind in [Commands.Kind.DEFEND, Commands.Kind.ATTACK, Commands.Kind.ATTACK_MOVE]:
+		for worker: WorkerAI in actors:
+			if worker.role != WorkerAI.Role.KNIGHT:
+				return {"accepted": 0, "reason": "role"}
+	var enemy: EnemyAI
+	if command.kind == Commands.Kind.ATTACK:
+		enemy = resolve_entity(command.target_id) as EnemyAI
+		if enemy == null or enemy._world != self or not enemy.is_alive() or enemy.faction_id != Faction.Id.HOSTILE:
+			return {"accepted": 0, "reason": "target"}
+	elif command.kind in [Commands.Kind.DEFEND, Commands.Kind.ATTACK_MOVE]:
+		if command.version >= 8 and _pathfinder._ordinary_pending:
+			return _defer_group_order(command, actors)
+		if not Integrity.contains(command.cell) or not _pathfinder.is_walkable(command.cell):
+			return {"accepted": 0, "reason": "target"}
+	var destinations: Dictionary = {}
+	if command.kind in [Commands.Kind.DEFEND, Commands.Kind.ATTACK_MOVE] and command.version >= 8:
+		var planned := GroupDestinations.plan(self, actors, command.cell, _uses_group_destinations(command))
+		if planned.reason != "": return {"accepted": 0, "reason": planned.reason}
+		destinations = planned.cells
+	group_orders.cancel(command.actors)
+	_last_command_id = command.id
+	_next_command_id = maxi(_next_command_id, command.id + 1)
+	var accepted := 0
+	for worker: WorkerAI in actors:
+		var result := false
+		var destination: Vector3i = destinations.get(get_entity_id(worker), command.cell)
+		match int(command.kind):
+			Commands.Kind.STOP: result = worker.command_stop()
+			Commands.Kind.DEFEND: result = worker.command_defend(destination)
+			Commands.Kind.ATTACK: result = worker.command_attack(enemy)
+			Commands.Kind.ATTACK_MOVE: result = worker.command_attack_move(destination)
+			Commands.Kind.RETURN_WORK: result = worker.command_return_work()
+		accepted += int(result)
+	return {"accepted": accepted, "reason": "executed"}
+
+
+func _execute_marker_command(command: Dictionary) -> Dictionary:
+	var marker := resolve_entity(command.target_id) as TaskMarker3D
+	if marker == null or marker._world != self or marker.faction_id != command.sender \
+			or marker.revision != command.target_revision or marker not in get_task_markers():
+		return {"accepted": 0, "reason": "target"}
+	var id: int = command.target_id
+	if command.kind == Commands.Kind.MARKER_BEGIN and _marker_drag_states.has(id) \
+			or command.kind == Commands.Kind.MARKER_FINISH and not _marker_drag_states.has(id):
+		return {"accepted": 0, "reason": "gesture"}
+	if command.kind == Commands.Kind.MARKER_MOVE and not Integrity.contains(command.cell):
+		return {"accepted": 0, "reason": "target"}
+	_last_command_id = command.id
+	_next_command_id = maxi(_next_command_id, command.id + 1)
+	var accepted := 1
+	var reason := "executed"
+	match command.kind:
+		Commands.Kind.SET_MARKER_LIMIT:
+			accepted = int(marker.set_worker_limit(command.payload.limit))
+		Commands.Kind.SET_MARKER_ACTIVE:
+			marker.set_work_enabled(command.payload.active)
+		Commands.Kind.MARKER_BEGIN:
+			_marker_drag_states[id] = {"anchor": marker.anchor, "size": marker.volume, "revision": marker.revision}
+			var removed_callback := _on_command_marker_removed.bind(id)
+			if not marker.marker_removed.is_connected(removed_callback):
+				marker.marker_removed.connect(removed_callback, CONNECT_ONE_SHOT)
+			marker.begin_relocation()
+		Commands.Kind.MARKER_MOVE:
+			accepted = int(marker.relocate(command.cell, command.payload.size))
+		Commands.Kind.MARKER_RESIZE:
+			accepted = int(marker.set_volume(command.payload.size))
+		Commands.Kind.MARKER_DELETE:
+			_marker_drag_states.erase(id)
+			marker.end_relocation()
+			marker.remove_marker()
+		Commands.Kind.MARKER_FINISH:
+			var state: Dictionary = _marker_drag_states[id]
+			_marker_drag_states.erase(id)
+			if command.payload.restore:
+				if marker.revision == state.revision:
+					marker.relocate(state.anchor, state.size)
+				else:
+					reason = "conflict" # Preserve a newer edit from outside this gesture.
+			marker.end_relocation()
+	if _marker_drag_states.has(id):
+		_marker_drag_states[id].revision = marker.revision
+	return {"accepted": accepted, "reason": reason}
+
+
+func _on_command_marker_removed(_marker: TaskMarker3D, id: int) -> void:
+	_marker_drag_states.erase(id)
+
+
+func make_world_command(kind: Commands.Kind, cell: Vector3i = Vector3i.ZERO, payload: Dictionary = {}) -> Dictionary:
+	if kind == Commands.Kind.CHOP_AREA: return make_game_command(kind, [], cell, 0, 0, payload)
+	if kind == Commands.Kind.SUMMON:
+		return make_game_command(kind, [], cell, get_entity_id(_crystal), _crystal.lifecycle_id, payload)
+	if kind in [Commands.Kind.MINE, Commands.Kind.CRAFT, Commands.Kind.DECONSTRUCT, Commands.Kind.SET_PRODUCTION_POLICY, Commands.Kind.SET_STOCKPILE_FILTER]:
+		return make_game_command(kind, [], cell, get_construction_id(cell), get_command_target_revision(cell), payload)
+	return make_game_command(kind, [], cell, 0, get_command_target_revision(cell), payload)
+
+
+func get_command_target_revision(cell: Vector3i) -> int:
+	var anchor: Vector3i = _block_owners.get(cell, cell)
+	return int(_block_generations.get(anchor, 0))
+
+
+func _execute_world_command(command: Dictionary) -> Dictionary:
+	if command.kind != Commands.Kind.SUMMON and not Integrity.contains(command.cell):
+		return {"accepted": 0, "reason": "target"}
+	if command.kind in [Commands.Kind.MINE, Commands.Kind.CRAFT, Commands.Kind.DECONSTRUCT, Commands.Kind.SET_PRODUCTION_POLICY, Commands.Kind.SET_STOCKPILE_FILTER] \
+			and (command.target_id != get_construction_id(command.cell) \
+			or command.target_revision != get_command_target_revision(command.cell)):
+		return {"accepted": 0, "reason": "target"}
+	if command.kind in [Commands.Kind.CRAFT, Commands.Kind.SET_PRODUCTION_POLICY] and not is_crafting_station(command.cell) \
+			or command.kind == Commands.Kind.DECONSTRUCT and not can_deconstruct(command.cell) \
+			or command.kind == Commands.Kind.MINE and get_voxel_material(command.cell) == Blocks.BlockType.AIR:
+		return {"accepted": 0, "reason": "target"}
+	_last_command_id = command.id
+	_next_command_id = maxi(_next_command_id, command.id + 1)
+	var accepted := 0
+	var entity_id := 0
+	match command.kind:
+		Commands.Kind.MINE: accepted = int(request_mine(command.cell))
+		Commands.Kind.BLUEPRINT:
+			accepted = int(request_blueprint(command.cell, command.payload.block as Blocks.BlockType, command.payload.rotation))
+		Commands.Kind.BUILD_LINE:
+			var cells: Array[Vector3i] = []
+			cells.assign(command.payload.cells)
+			accepted = place_bulk_blueprints(cells, command.payload.block as Blocks.BlockType, command.payload.rotation)
+		Commands.Kind.CRAFT:
+			var batches: Variant = command.get("payload", {}).get("batches", 1)
+			var rejection := _tasks.craft_batch_rejection(command.cell, batches)
+			if not rejection.is_empty():
+				return {"accepted": 0, "reason": rejection}
+			accepted = request_craft_batches(command.cell, batches)
+		Commands.Kind.SET_PRODUCTION_POLICY:
+			accepted = int(_tasks.set_production_policy(command.cell, command.payload.mode, command.payload.limit, command.payload.active))
+		Commands.Kind.SET_STOCKPILE_FILTER:
+			accepted = int(_warehouse.set_stockpile_filter(command.cell, command.payload.material_key, command.payload.max_count))
+		Commands.Kind.DECONSTRUCT: accepted = int(_tasks.add_deconstruct_task(command.cell) >= 0)
+		Commands.Kind.QUARRY:
+			var marker := create_quarry_marker(command.cell, command.payload.size, command.payload.preserve_stairs)
+			if marker != null:
+				accepted = 1
+				entity_id = get_entity_id(marker)
+	return {"accepted": accepted, "reason": "executed", "entity_id": entity_id}
+
+
+func simulation_random_int(minimum: int, maximum: int) -> int:
+	return _session_rng.simulation_int(minimum, maximum)
+
+
 func get_workers(alive_only: bool = true) -> Array[WorkerAI]:
 	var workers: Array[WorkerAI] = []
 	if not is_inside_tree():
@@ -1525,6 +2053,60 @@ func request_summon() -> bool:
 	return can_issue_orders() and _crystal.is_alive() and _tasks.add_summon_task(_crystal) > 0
 
 
+func start_game_session() -> void:
+	game_session.start(new_game_mode, last_island_seed)
+	tutorial_progress = TutorialProgress.new()
+	wave_director = WaveDirector.new() if game_session.uses_waves() else null
+	if wave_director != null:
+		wave_director.start()
+	_spawner.spawn_interval = ModeRules.INVASION_PREPARATION
+	_spawner.max_enemies = ModeRules.INVASION_LIMIT
+	_spawner.reset_spawner(game_session.allows_enemies())
+	_show_threat_status()
+
+
+func record_tutorial_goal(worker: WorkerAI, goal: int) -> void:
+	if game_session.active and game_session.status == GameSession.Status.RUNNING \
+			and is_instance_valid(worker) and worker._world == self and worker.is_alive() \
+			and worker.faction_id == Faction.Id.PLAYER:
+		tutorial_progress.mark(goal)
+
+
+func _bind_wave_enemy(enemy: EnemyAI) -> void:
+	if wave_director == null:
+		return
+	var id := get_entity_id(enemy)
+	var callback := _on_wave_enemy_removed.bind(id)
+	if not enemy.removed_from_battle.is_connected(callback):
+		enemy.removed_from_battle.connect(callback)
+
+
+func _on_wave_enemy_removed(defeated: bool, id: int) -> void:
+	if wave_director != null and not _resetting_environment:
+		wave_director.enemy_removed(id, defeated)
+
+
+func _spawn_wave_enemy() -> int:
+	var enemy := _spawner.spawn_enemy(true)
+	if enemy == null:
+		return 0
+	_bind_wave_enemy(enemy)
+	return get_entity_id(enemy)
+
+
+func advance_session_waves(delta: float) -> void:
+	if wave_director == null or game_session.status != GameSession.Status.RUNNING \
+			or _generation_active or _world_loading or get_tree().paused:
+		return
+	wave_director.advance(delta, _spawn_wave_enemy)
+	_spawner.seconds_remaining = wave_director.remaining
+	if wave_director.phase == WaveDirector.Phase.VICTORY:
+		game_session.victory()
+		_spawner.spawning_enabled = false
+		_show_threat_status()
+		session_finished.emit()
+
+
 func get_enemy_spawner() -> EnemySpawner:
 	return _spawner
 
@@ -1534,11 +2116,19 @@ func get_weapon_rack() -> WeaponRack:
 
 
 func _request_rearm() -> void:
+	var controller := get_node_or_null("../PlayerController")
+	if controller != null and not controller.selected_workers.is_empty():
+		controller.issue_selected_rearm(_picked_rack if is_instance_valid(_picked_rack) else null)
+		_picked_rack = null
+		return
+	if game_session.active and not developer_mode:
+		_show_worker_status("Zaznacz cywilów, których chcesz uzbroić.")
+		return
 	# Bez systemu zaznaczania F obsługuje pierwszego żywego cywila świata.
 	# Po śmierci/przezbrojeniu początkowej jednostki obejmuje też przywołanych.
 	var civilian: WorkerAI
 	for worker in get_workers():
-		if worker.role == WorkerAI.Role.CIVILIAN and worker.autonomy_enabled:
+		if worker.role == WorkerAI.Role.CIVILIAN and worker.autonomy_enabled and worker.faction_id == Faction.Id.PLAYER:
 			civilian = worker
 			break
 	var chosen: WeaponRack = _picked_rack if is_instance_valid(_picked_rack) else null
@@ -1550,13 +2140,18 @@ func _request_rearm() -> void:
 		var candidates: Array[WeaponRack] = [_rack]
 		candidates.append_array(_additional_racks)
 		for rack in candidates:
-			if rack.is_available() and rack.get_access_cell(civilian._planning_start()).x >= 0:
+			if rack.faction_id == Faction.Id.PLAYER and rack.is_available() and rack.get_access_cell(civilian._planning_start()).x >= 0:
 				if chosen == null or (rack.has_equipment() and not chosen.has_equipment()):
 					chosen = rack
 	if chosen == null:
 		_show_worker_status("Przezbrojenie wymaga żywego cywila i dostępnego stojaka na broń.")
 	else:
-		chosen.request_equip(civilian) # Zachowaj dokładny komunikat pustego stojaka.
+		execute_game_command(make_rearm_command(civilian, chosen))
+
+
+func make_rearm_command(worker: WorkerAI, rack: WeaponRack) -> Dictionary:
+	return make_game_command(Commands.Kind.REARM, [get_entity_id(worker)], Vector3i.ZERO,
+		get_entity_id(rack), get_command_target_revision(rack.cell) if rack.built_block else 0)
 
 
 func get_rack_at(cell: Vector3i) -> WeaponRack:
@@ -1617,10 +2212,21 @@ func _show_threat_status(_health: int = 0, _maximum: int = 0) -> void:
 	else:
 		label.text = "Kryształ: %d/%d | Wrogowie: %d\n%s" % [_crystal.health,
 			_crystal.max_health, _spawner.alive_count(),
-			"Następny wróg: %d s" % ceili(_spawner.seconds_remaining) if _spawner.spawning_enabled else "Spawner wstrzymany (P)"]
+			"Następny wróg: %d s" % ceili(_spawner.seconds_remaining) if _spawner.spawning_enabled else
+			("Spokojna budowa" if game_session.active and game_session.mode == ModeRules.Mode.SANDBOX else "Zagrożenie wstrzymane")]
+	if game_session.active:
+		var seconds := int(game_session.elapsed_seconds)
+		label.text = "%s · %02d:%02d\n%s" % [ModeRules.title(game_session.mode), seconds / 60, seconds % 60, label.text]
+		if wave_director != null:
+			label.text = "%s · %02d:%02d\nKryształ: %d/%d | Wrogowie: %d\n%s" % [
+				ModeRules.title(game_session.mode), seconds / 60, seconds % 60,
+				_crystal.health, _crystal.max_health, _spawner.alive_count(), wave_director.caption()]
 
 
 func _on_crystal_destroyed() -> void:
+	game_session.defeat()
+	if wave_director != null:
+		wave_director.defeat()
 	_spawner.spawning_enabled = false
 	for worker in get_workers(false):
 		if worker.is_alive():
@@ -1653,6 +2259,7 @@ func get_debris_pool() -> Node:
 func _clear_debris() -> void:
 	# Aktywne RigidBody wracają do puli; tylko lekkie wizualne wpisy są usuwane.
 	_debris_pool.reset()
+	_warehouse.stockpile_filters.clear()
 	for child in _debris_root.get_children():
 		if not child is DebrisBlock:
 			child.free()
@@ -1674,11 +2281,11 @@ func is_stockpile_clear(cell: Vector3i) -> bool:
 	return true
 
 
-func deposit_resource(material_id: Blocks.BlockType, stockpile_cell := Vector3i(-1, -1, -1)) -> Node3D:
+func deposit_resource(material_id: Blocks.BlockType, stockpile_cell := Vector3i(-1, -1, -1), resource_id: int = 0) -> Node3D:
 	# Pojemność i typ sprawdzamy ponownie w tej samej transakcji co dostawa.
 	# Slot nie jest rezerwowany podczas marszu: inny cywil mógł zająć go wcześniej.
 	material_id = Blocks.resource_material(material_id)
-	var body: Node3D = _warehouse.deposit_resource(material_id, stockpile_cell)
+	var body: Node3D = _warehouse.deposit_resource(material_id, stockpile_cell, resource_id)
 	if body == null:
 		return null # Worker zachowuje ładunek, gdy brak miejsca na stosie.
 	# Lekki rekord otrzymuje wysokość stosu przed aktualizacją wspólnego kolidera/A*.
@@ -1725,6 +2332,47 @@ func get_task_manager() -> TaskManager:
 
 func has_blueprint(cell: Vector3i) -> bool:
 	return blueprints_voxels.size() == VOLUME and _sample(blueprints_voxels, cell) != Blocks.BlockType.AIR
+
+
+func allocate_intent_id(restored_id: int = 0) -> int:
+	if restored_id > 0:
+		_entity_registry.reserve_id(restored_id)
+		return restored_id
+	return _entity_registry.allocate_id()
+
+
+func _allocate_construction_id(restored_id: int = 0) -> int:
+	if restored_id > 0:
+		_entity_registry.reserve_id(restored_id)
+		return restored_id
+	return _entity_registry.allocate_id()
+
+
+func _ensure_construction_id(state: Dictionary) -> int:
+	if int(state.get("construction_id", 0)) == 0:
+		state.construction_id = _allocate_construction_id()
+	return int(state.construction_id)
+
+
+func get_construction_id(cell: Vector3i, blueprint: bool = false) -> int:
+	var owners: Dictionary = _blueprint_owners if blueprint else _block_owners
+	var states: Dictionary = blueprint_states if blueprint else block_states
+	var anchor: Vector3i = owners.get(cell, cell)
+	return _ensure_construction_id(states[anchor]) if states.has(anchor) else 0
+
+
+func resolve_construction(id: int) -> Dictionary:
+	if id <= 0:
+		return {}
+	for blueprint: bool in [false, true]:
+		var states: Dictionary = blueprint_states if blueprint else block_states
+		for anchor: Vector3i in states:
+			if int(states[anchor].get("construction_id", 0)) == id:
+				var record: Dictionary = states[anchor].duplicate(true)
+				record.anchor = anchor
+				record.is_blueprint = blueprint
+				return record
+	return {}
 
 
 func get_block_state(cell: Vector3i) -> Dictionary:
@@ -1912,7 +2560,7 @@ func place_bulk_blueprints(cells: Array[Vector3i], block_type: Blocks.BlockType,
 		if not accepted[i]:
 			continue
 		var anchor := cells[i]
-		blueprint_states[anchor] = {"id": selected_id, "rotation": rotation}
+		blueprint_states[anchor] = {"id": selected_id, "rotation": rotation, "construction_id": _allocate_construction_id()}
 		for occupied in _footprint(anchor, selected_id, rotation):
 			blueprints_voxels[Integrity.index_of(occupied)] = selected_id
 			_blueprint_owners[occupied] = anchor
@@ -2007,7 +2655,15 @@ func commit_build(cell: Vector3i, payment: Variant = Blocks.BlockType.STONE, wor
 			return false
 		worker.carried_material = Blocks.BlockType.AIR
 	_erase_blueprint(cell)
-	_register_block(cell, state.id as Blocks.BlockType, state.rotation, materials[0] as Blocks.BlockType, materials)
+	_register_block(cell, state.id as Blocks.BlockType, state.rotation, materials[0] as Blocks.BlockType, materials, _ensure_construction_id(state))
+	if worker != null:
+		var goal := 0
+		match int(state.id):
+			Blocks.BlockType.STOCKPILE: goal = TutorialProgress.Goal.STOCKPILE
+			Blocks.BlockType.CHOPPING_BLOCK: goal = TutorialProgress.Goal.CHOPPING
+			Blocks.BlockType.FORGE: goal = TutorialProgress.Goal.FORGE
+			Blocks.BlockType.WEAPON_RACK: goal = TutorialProgress.Goal.RACK
+		record_tutorial_goal(worker, goal)
 	_rebuild_blueprints()
 	_rebuild_static(changed)
 	_tasks.invalidate_build_cells(changed)
@@ -2020,14 +2676,15 @@ func commit_build(cell: Vector3i, payment: Variant = Blocks.BlockType.STONE, wor
 	return true
 
 
-func _register_block(anchor: Vector3i, block_type: Blocks.BlockType, rotation: int, material_id: Blocks.BlockType, paid: Array[int] = []) -> void:
+func _register_block(anchor: Vector3i, block_type: Blocks.BlockType, rotation: int, material_id: Blocks.BlockType, paid: Array[int] = [], construction_id: int = 0) -> void:
 	var materials: Array[int] = paid.duplicate()
 	if materials.is_empty():
 		if Blocks.build_materials(block_type).size() > 1:
 			materials.assign(Blocks.build_materials(block_type))
 		else:
 			materials.append(material_id)
-	block_states[anchor] = {"id": block_type, "rotation": posmod(rotation, 4), "material": material_id, "materials": materials}
+	block_states[anchor] = {"id": block_type, "rotation": posmod(rotation, 4), "material": material_id, "materials": materials,
+		"construction_id": _allocate_construction_id(construction_id)}
 	_next_block_generation += 1
 	_block_generations[anchor] = _next_block_generation
 	for occupied in _footprint(anchor, block_type, rotation):
@@ -2054,7 +2711,7 @@ func _remove_block(cell: Vector3i, changed: Array[Vector3i], mined: Array[Dictio
 	var state := get_block_state(cell)
 	var salvage := _salvage_materials(state)
 	for slot in range(salvage.size()):
-		mined.append({"cell": anchor, "material": salvage[slot],
+		mined.append({"resource_id": reserve_resource_id(), "cell": anchor, "material": salvage[slot],
 			"offset": Vector3((slot - (salvage.size() - 1) * 0.5) * 0.44, 0, 0)})
 	for occupied in get_block_cells(cell):
 		spawn_voxel_feedback(occupied, state.id as Blocks.BlockType)
@@ -2230,6 +2887,10 @@ func request_craft(cell: Vector3i) -> bool:
 	return can_issue_orders() and _tasks.add_craft_task(cell) >= 0
 
 
+func request_craft_batches(cell: Vector3i, batches: Variant = 1) -> int:
+	return _tasks.add_craft_batches(cell, batches) if can_issue_orders() else 0
+
+
 func complete_craft(cell: Vector3i, worker: Node3D, task_id: int) -> bool:
 	# Jedna transakcja bez await: sprawdzenie, zużycie składników i fizyczne
 	# utworzenie wyników. Ponowne wywołanie nic nie tworzy.
@@ -2255,6 +2916,9 @@ func complete_craft(cell: Vector3i, worker: Node3D, task_id: int) -> bool:
 	worker.carried_material = Blocks.BlockType.AIR
 	for point: Vector3 in positions:
 		spawn_debris(Blocks.craft_output_material(station_id), point)
+	var output := Blocks.craft_output_material(station_id)
+	if output in [Blocks.BlockType.SWORD, Blocks.BlockType.WOOD_PLANK]:
+		record_tutorial_goal(worker, TutorialProgress.Goal.SWORD if output == Blocks.BlockType.SWORD else TutorialProgress.Goal.PLANK)
 	# tasks_changed może synchronicznie wywołać auto-crafting. Wyniki muszą
 	# już istnieć, zanim kolejka przestanie liczyć tę recepturę jako obietnicę.
 	_tasks.complete_task(task_id, worker.get_instance_id())
@@ -2305,6 +2969,8 @@ func _craft_output_positions(cell: Vector3i, count: int = 2, material_id: Blocks
 
 func can_issue_orders() -> bool:
 	if _world_loading or _generation_active:
+		return false
+	if game_session.active and game_session.status != GameSession.Status.RUNNING:
 		return false
 	if is_inside_tree() and get_tree().paused:
 		return false
@@ -2515,7 +3181,7 @@ func pick_marker_ground_cell(screen: Vector2) -> Vector3i:
 
 func request_marker_mine(cell: Vector3i, worker: WorkerAI, marker: TaskMarker3D, task_id: int) -> bool:
 	if not can_issue_orders() or not is_instance_valid(worker) or not is_instance_valid(marker) \
-			or marker not in get_task_markers() or not _tasks.owns_task(task_id, worker.get_instance_id()) \
+			or not marker.work_enabled or marker not in get_task_markers() or not _tasks.owns_task(task_id, worker.get_instance_id()) \
 			or not worker.is_waiting_marker_drop(marker, marker.revision, task_id):
 		return false
 	var matched := false
@@ -2549,6 +3215,10 @@ func _apply_marker_mine_orders(changed: Array[Vector3i], mined: Array[Dictionary
 	for order: Dictionary in orders:
 		if not _marker_order_valid(order):
 			continue # Przesunięta flaga nigdy nie wykopie starego celu.
+		var order_marker := (order.marker as WeakRef).get_ref() as TaskMarker3D
+		if not order_marker.work_enabled:
+			_marker_mine_orders.append(order)
+			continue # Potwierdzony cel czeka na wznowienie, bez nowego dropu.
 		var batch: Dictionary = order.duplicate()
 		batch.remaining = 0
 		var worker := (order.worker as WeakRef).get_ref() as WorkerAI
@@ -3081,7 +3751,7 @@ func flush_chunk_updates() -> void:
 		_kick_integrity_job()
 		if not _integrity_job.is_empty():
 			WorkerThreadPool.wait_for_task_completion(_integrity_job.id)
-			_poll_integrity_job()
+			_collect_integrity_result()
 		if not _integrity_upload.is_empty():
 			_apply_integrity_result(_integrity_upload.epoch, _integrity_upload.revision)
 		_kick_chunk_jobs()

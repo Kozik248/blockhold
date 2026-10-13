@@ -2,6 +2,10 @@
 
 Data: **11 października 2026**. Audyt źródeł: commit **412e63f**, czysty katalog roboczy przed rozpoczęciem. Silnik uruchomiony podczas audytu: **Godot 4.7.2 / Jolt**; renderowanie: **Forward+ / D3D12, GeForce GTX 1650**.
 
+**Realizacja planu:** BH-000 ukończony; BH-001 rozpoczęty; BH-002–007 wdrożone w opisanym zakresie. Aktualny raport i dalsze
+zadania znajdują się w [sekcji 12](#12-realizacja-planu). Poniższy audyt pozostaje
+historycznym punktem startowym, nie opisem zmian wykonanych po commicie 412e63f.
+
 ## 1. Ocena aktualnego stanu
 
 **Blockhold jest zaawansowanym prototypem technicznym z działającą gospodarką i podstawami walki. Nie ma jeszcze kompletnej rozgrywki odpowiadającej Castle Story.** Największy brak to połączenie istniejących systemów w scenariusze z celami, przeciwnikami, rozwojem i zakończeniem. Kolejne duże obszary to sterowanie armią, zawartość, podbój, oprawa oraz multiplayer.
@@ -333,3 +337,1171 @@ Potwierdzony start GPU: menu → nowa gra → wyspa → katalog prefabów; czter
 Godot w środowisku audytu zgłaszał błąd odczytu systemowego magazynu certyfikatów. Testy negatywne celowo wywołały odrzucenie duplikatu ID 42 i błędnego pliku ustawień. Nie zarejestrowano błędów `SCRIPT ERROR` ani kompilacji GDScript. Raport oddziela te komunikaty od nieudanych asercji. Profile APPDATA/LOCALAPPDATA na czas audytu skierowano do katalogu tymczasowego projektu.
 
 Zmiany wykonane w tym zadaniu dotyczą dokumentacji i materiałów audytu. Nie zmieniono mechanik gry.
+
+## 12. Realizacja planu
+
+Aktualizacja: **12 października 2026**, praca na źródłach `3dc3532`.
+
+**BH-000 — ukończony.** Naprawiono cztery czerwone fixture'y z audytu:
+kolider przy przezbrojeniu, polling przywołanych jednostek, pełny gest Summon
+oraz fizyczne dojście do schronienia. Przy przerwaniu drogi przezbrojenia i ucieczce
+pracownika testy czekają na rzeczywiste kroki Jolt. Nie usunięto dotychczasowych asercji.
+
+Szersza regresja ujawniła również nieaktualne oczekiwania gotowości świata
+w testach kamery i restartu ustawień, zbyt krótkie limity większych map oraz błąd
+klasyfikacji celowo uszkodzonej konfiguracji w uruchamiaczu. Wszystkie poprawiono.
+Dodano wspólne uruchamianie z izolowanymi profilami, grupami CPU/GPU/benchmark,
+limitem czasu, logami postępu i raportem JSON. Przyczyny zmian:
+[REGRESSION.md](REGRESSION.md).
+
+Test stosu 35 brył ujawnił faktyczny problem produkcyjny: własne wymuszanie snu
+elementów przez DebrisBlock przeszkadzało w stabilizacji kontaktów Jolt. Usunięto
+ten mechanizm oraz jego timery; naturalny sen, przebudzenie, Kill-Z i logistyczne
+zgłaszanie zasobów są zachowane. Pierwotny test nadal sprawdza uśpienie po
+**10 sekundach** i przechodzi wszystkie **177 asercji**. Wydłużanie tej próby
+do 30 sekund było wyłącznie diagnostyką i nie stanowi finalnej poprawki.
+
+**Walidacja: 80 unikalnych zestawów PASS, 0 nierozstrzygniętych FAIL** —
+71 headless i 9 GPU, z dodatkową próbą Summon, kamery i ustawień na GPU.
+Pełny przebieg bazowy uzupełniono poprawionymi próbami oraz **8/8 fizycznych
+zestawów** powtórzonych po zmianie gruzu: zawalenia/ruch, pula, logistyka,
+produkcja miecza, populacja, zapis, stos 35 brył i magazyny.
+Nie uruchamiano dwóch długich benchmarków `large_world_test.gd` i
+`extreme_performance_test.gd`. Nie jest to odbiór całej partii ani pomiar FPS.
+
+Dowody: [zbiorczy raport](output/bh-000-regression.json),
+[źródłowe raporty i logi wszystkich prób](output/bh-000-regression-logs.zip).
+Raport zachowuje historię pierwszych porażek, timeoutów i przerwanej diagnostyki;
+nie zastępuje ich pozornym PASS. Aktualny profil to Xeon E5-2696 v3 / RTX 3060,
+Godot 4.7.2 / Jolt / Forward+ / D3D12; nie jest to GTX 1650 z pierwotnego audytu.
+
+**BH-001 — rozpoczęty.** [REFERENCE_REGISTER.md](REFERENCE_REGISTER.md)
+zawiera 42 wymagania funkcjonalne, właścicieli modułów, warunki odbioru,
+źródła referencji, parametry do pomiaru oraz trzy powtarzalne mapy kontrolne.
+Uwzględnia istniejącą już selekcję RTS, karty/przydziały zadań, rozbiórkę
+i świat 128×64×128. Pełne katalogi elementów oraz pomiary szczegółów 1.1.10a
+pozostają otwarte; nie należy oznaczać BH-001 ani całego M0 jako ukończonych.
+
+**M0 — oddzielenie demonstratorów wdrożone.** Nowa gra ma domyślnie wyłączony
+tryb deweloperski. F3 przełącza go i pokazuje pomarańczowe oznaczenie w HUD.
+Klawisze 1–8, Home, P/K, Spacja oraz natychmiastowe usuwanie Shift+LPM
+działają wyłącznie po jego włączeniu. Zmiana demonstratora jest wykonywana
+w kroku fizyki, a wyłączenie F3 anuluje oczekujące akcje testowe i gesty gracza,
+zachowując zaakceptowaną pracę symulacji. F nadal przezbraja za miecz;
+Shift+LPM w normalnej grze trafia do bieżącego narzędzia gracza.
+Tryb narzędzi nie jest składnikiem zapisu partii.
+
+Walidacja tego przyrostu: **6 przebiegów PASS, 306 asercji, 0 FAIL** (5 unikalnych
+zestawów). Dedykowany test akceptacyjny, logistyka i UI headless
+oraz narzędzia deweloperskie, selekcja RTS i budowanie liniowe na GPU.
+Dowody: [CPU](output/m0-developer-regression.json),
+[GPU](output/m0-developer-gpu.json), [trwałe logi](output/m0-developer-logs.zip),
+[oznaczenie w grze](output/m0-developer-mode.png).
+Nie powtarzano pełnej regresji 80 zestawów ani benchmarków.
+
+**M0 — pierwsza granica poleceń i trwałe ID wdrożone.** Ruch zaznaczonej ekipy
+oraz przydział do flagi przechodzą przez GameCommand. Walidacja sprawdza całą
+grupę, fakcję nadawcy, dostępność celu, rewizję flagi i powtórzony numer przed
+przerwaniem pracy. Kontekst świata i epoka odczytu/resetu chronią przed starymi
+poleceniami. Dotychczasowy fizyczny motor ruchu i cykl kopania/transportu są
+zachowane; powodzenie wyznaczenia trasy pozostaje indywidualne dla jednostek.
+
+EntityRegistry nadaje trwałe ID pracownikom, przeciwnikom i flagom. Zapis
+zachowuje ID, fakcje i historię licznika; odczyt waliduje ich unikalność przed
+skasowaniem obecnego świata. Starsze checkpointy otrzymują nowe ID i domyślnych
+właścicieli. Selekcja pomija jednostki obcej fakcji. Kontrakt i jawny pozostały
+zakres: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+Walidacja: **11 unikalnych zestawów PASS, 14 przebiegów i 598 asercji**.
+Osiem zestawów CPU, trzy GPU oraz powtórzenie poleceń/migracji/odzyskiwania
+po zaostrzeniu kontroli formatu. Dedykowany test ma finalnie 31 asercji,
+obejmujących też ID przeciwników, duplikat między typami encji oraz błędny
+nagłówek zapisu. Dowody: [CPU](output/m0-command-regression.json),
+[GPU](output/m0-command-gpu.json), [końcowa próba formatu](output/m0-command-targeted.json),
+[trwałe raporty i logi](output/m0-command-logs.zip).
+Nie powtarzano pełnej regresji ani benchmarków.
+Nie jest to pełny odbiór M0: inne rozkazy
+gospodarki, ID pozostałych rodzajów encji, RNG sesji oraz pomiary referencji
+pozostają otwarte.
+
+**M0 — rozkazy gospodarki i RNG sesji wdrożone.** GameCommand v2 obsługuje
+kopanie, projekty pojedyncze i liniowe, produkcję, przywoływanie, rozbiórkę
+oraz tworzenie kamieniołomu. V1 pozostaje zgodna dla dwóch rozkazów RTS.
+Payload jest kopiowany i walidowany; generacja docelowej konstrukcji chroni
+przed zleceniem rozbiórki/produkcji obiektu postawionego ponownie w tym samym
+miejscu. Istniejące receptury, rezerwacje i częściowe powodzenie budowy linii
+są zachowane. Powtórzenie numeru nie dubluje zleceń.
+
+SessionRng wydziela wybór losowego seeda mapy i osobny strumień rozgrywki.
+Generowanie synchroniczne i w tle otrzymuje seed rozwiązany na głównym wątku.
+Stały seed zachowuje wartość i nie zużywa losowania; globalne losowania nie
+zmieniają strumieni sesji. Snapshot zapisuje oba stany i seed, odczyt kontynuuje
+sekwencję, a starsze zapisy inicjalizują RNG z zapisanego seeda mapy.
+Strumień rozgrywki jest przygotowany dla nowych systemów; dotychczasowe AI
+nie zostało wzbogacone o losowe decyzje.
+
+Walidacja: **15 unikalnych zestawów PASS, 17 przebiegów, 1734 asercje** —
+12 CPU, 3 GPU i końcowe powtórzenie poleceń gospodarki/RNG po inicjalizacji
+strumieni także dla świata poza drzewem sceny. Pokryto generowanie wyspy w tle,
+migrację, zapis/odczyt, produkcję, przywoływanie, rozbiórkę, UI i linie budowy.
+Finalny test RNG ma 28 asercji; szeroki raport zachowuje wcześniejsze 27.
+Dowody: [CPU](output/m0-economy-regression.json), [GPU](output/m0-economy-gpu.json),
+[końcowa próba](output/m0-economy-targeted.json), [logi](output/m0-economy-logs.zip).
+Nie powtarzano pełnej regresji ani benchmarków. Szczegóły: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — edycja i usuwanie flag wdrożone (12 października).** PlayerController
+przekazuje rozpoczęcie gestu, przesuwanie, zmianę rozmiaru, usunięcie i zakończenie
+do GameCommand. Granica waliduje ID, fakcję i rewizję; obce flagi nie otwierają
+edytowalnego panelu. Snapshot gestu jest własnością świata. Pauza/utrata fokusu
+pozwala wyłącznie anulować istniejący gest; nie dopuszcza nowego ruchu lub pracy.
+Anulowanie przywraca kotwicę i rozmiar, chyba że inny system wprowadził nowszą
+zmianę — wtedy zachowuje ją i zwalnia blokadę kończenia kopalni. Usunięcie flagi
+sprząta także aktywny snapshot gestu i przydziały. Dotychczasowe normalizowanie
+obszaru oraz chwytanie i przeciąganie przy krawędzi mapy są zachowane.
+
+**Końcowa walidacja: 9 unikalnych zestawów PASS, 344 asercje** — 7 CPU i 2 GPU.
+Dedykowany zestaw ma 17 asercji; próby GPU potwierdzają rzeczywiste kliknięcia,
+suwaki, przeciąganie, anulowanie i selekcję RTS na finalnym kodzie.
+Pierwsza próba ujawniła brak jawnego typu boolean, co przerwało kompilację
+i zakończyło test timeoutem. Pierwszy fixture rewizji wysyłał starszy numer
+polecenia, więc prawidłowo otrzymywał `duplicate`, a oczekiwał `target`.
+Poprawiony fixture używa świeżego numeru ze starą rewizją, zachowując asercję
+odrzucenia przed zmianą flagi. Obie przyczyny są usunięte; wcześniejsze wyniki
+pozostają w archiwum. Nie powtarzano pełnej regresji ani benchmarków.
+Dowody: [CPU](output/m0-marker-regression.json), [GPU](output/m0-marker-gpu.json),
+[wszystkie próby i logi](output/m0-marker-logs.zip). Kontrakt: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — ścinanie i trwałe ID drzew wdrożone (12 października).** Narzędzie
+ścinania wysyła CHOP z ID drzewa przez GameCommand. Cel musi nadal istnieć,
+mieć podporę, należeć do bieżącego świata i mieć fakcję NEUTRAL lub PLAYER.
+Usunięcie drzewa i utworzenie kolejnego w tej samej komórce nie przekierowuje
+starego rozkazu. Powtórzenie numeru nie dubluje zadań. Istniejący cykl CHOP
+nadal daje dokładnie trzy fizyczne kłody po ukończeniu pracy; utrata podpory
+usuwa drzewo bez łupu.
+
+Wersja 2 rozszerzenia tożsamości zapisuje również ID/fakcje drzew i sprawdza
+unikalność między wszystkimi czterema rodzajami encji przed odczytem.
+Wcześniejsza wersja 1 zachowuje ID aktorów/flag i nadaje drzewom nowe neutralne
+tożsamości; zapisy sprzed rozszerzenia również pozostają obsługiwane.
+Rejestr nie skanuje całego lasu przy każdym wyszukaniu ID; sprzątanie słabych
+uchwytów wykonuje porcjami co 64 nowe rejestracje. Nie zmieniono generatora
+terenu/drzew ani kosztów gospodarki.
+
+Walidacja: **10 unikalnych zestawów PASS, 14 przebiegów, 608 asercji** —
+3 próby akceptacyjne, 9 CPU i 2 GPU. Dedykowany zestaw ma 18 asercji, obejmuje
+nowy format i oba starsze warianty zapisu, duplikat ID drzewa/pracownika,
+powtórzenia i wymianę drzewa w tej samej komórce. Potwierdzono pełny cykl
+logistyki, produkcję, zapis/odczyt i generowanie wyspy w tle. Nie powtarzano
+pełnej regresji ani benchmarków.
+Dowody: [akceptacja](output/m0-chop-targeted.json), [CPU](output/m0-chop-regression.json),
+[GPU](output/m0-chop-gpu.json), [raporty i logi](output/m0-chop-logs.zip).
+Kontrakt: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — przezbrojenie i ID stojaków wdrożone (12 października).** F i starszy
+adapter kliknięcia stojaka wybierają własnego cywila/stojak i wysyłają REARM
+przez GameCommand. Polecenie ma jedno ID wykonawcy i ID stojaka; sprawdza
+własność, dostępność oraz generację budowanej konstrukcji. Powtórzenie numeru
+nie restartuje rezerwacji. Zachowano istniejące reguły: jeden dostarczony miecz
+może być zarezerwowany przez jednego cywila, przerwanie dojścia zwalnia miecz,
+a dopiero rzeczywiste dojście i zmiana roli zużywają wyposażenie. Komunikat
+pustego stojaka i dotychczasowy wybór pierwszego własnego cywila przez F są
+zachowane; nie dodano darmowej promocji ani przezbrojenia zdalnego.
+
+Rozszerzenie tożsamości v3 zapisuje ID/fakcje stojaków, z unikalnością także
+względem pracowników, przeciwników, flag i drzew. Zapisy v1/v2 otrzymują nowe
+ID stojaków i własność PLAYER. Jawna fakcja zapisu v3 jest odtwarzana; starszy
+zapis i reset nie dziedziczą obcej fakcji ponownie używanego węzła sceny.
+
+Walidacja: **10 unikalnych zestawów PASS, 15 przebiegów, 900 asercji** —
+pierwsza akceptacja, 9 CPU, 2 GPU i końcowa rozszerzona akceptacja.
+Finalny dedykowany zestaw ma 24 asercje; raporty zachowują wcześniejsze warianty
+z 20 i 22 asercjami. Sprawdzono produkcję/dostawę/przezbrojenie pod Jolt,
+przerwanie rezerwacji, pojedyncze zużycie miecza, walkę, F i kamerę na GPU,
+zapis/odczyt oraz wcześniejsze wersje tożsamości i siatki.
+Nie powtarzano pełnej regresji ani benchmarków.
+Dowody: [CPU](output/m0-rearm-regression.json), [GPU](output/m0-rearm-gpu.json),
+[końcowa akceptacja](output/m0-rearm-targeted.json), [raporty i logi](output/m0-rearm-logs.zip).
+Kontrakt: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — ID Kryształu i adresowane przywołanie wdrożone (12 października).**
+SUMMON wskazuje ID aktualnego Kryształu oraz jego cykl życia. Przed zleceniem
+rytuału granica sprawdza żywy cel, fakcję, bieżący świat i lifecycle_id.
+Ponowne uruchomienie Kryształu unieważnia stary rozkaz mimo zachowania węzła/ID;
+odczyt dodatkowo zmienia epokę poleceń. Koszt 1 rudy, czas 3 sekund i awaryjne
+odtworzenie cywila pozostają w dotychczasowych systemach.
+
+Rozszerzenie tożsamości v4 zapisuje ID/fakcję w pojedynczym rekordzie Kryształu,
+z globalną kontrolą unikalności względem pozostałych pięciu rodzajów encji.
+Snapshot rejestruje Kryształ przed zapisaniem górnej granicy licznika.
+Wersje 1–3 i zapisy bez rozszerzenia otrzymują nowe ID Kryształu i własność
+PLAYER; nie dziedziczą obcej fakcji ponownie użytego węzła. V4 zachowuje jawne
+ID/fakcję. Fixture'y wcześniejszych wersji usuwają teraz odpowiednie nowe pola,
+aby nadal przedstawiały rzeczywisty dawny format.
+
+Walidacja: **14 unikalnych zestawów PASS, 16 przebiegów, 557 asercji** —
+5 prób akceptacyjnych, 9 CPU i 2 GPU. Dedykowany zestaw ma 22 asercje.
+Sprawdzono rytuały, populację w fizyce Jolt, błędne ID/fakcje, wszystkie
+wcześniejsze warianty tożsamości, migrację siatki, zapis/odczyt i odzyskiwanie
+zapisu oraz menu Save/Load i Summon na GPU. Nie powtarzano pełnej regresji
+ani benchmarków.
+Dowody: [akceptacja](output/m0-crystal-targeted.json), [CPU](output/m0-crystal-regression.json),
+[GPU](output/m0-crystal-gpu.json), [raporty i logi](output/m0-crystal-logs.zip).
+Kontrakt: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — ID dropów, zapasów i kolejki puli wdrożone (12 października).**
+DebrisPool przydziela logiczny numer ze wspólnego licznika już przy zamówieniu
+dropu, także bez wolnego ciała lub budżetu aktywacji. ID przetrwa aktywację,
+zamianę DebrisBlock → StoredResource i wypuszczenie zapasu z powrotem do puli.
+Ponowne użycie tego samego RigidBody dla innego dropu dostaje nowy numer.
+Poprzednia reprezentacja jest wycofywana przed utworzeniem następnej.
+
+Opcjonalne resource_id w rekordach debris zapisuje aktywne, magazynowane i
+oczekujące sztuki. Kontrola zakresu/unikalności obejmuje też ID pozostałych
+encji i odrzuca uszkodzenie przed skasowaniem świata. Nagłówek pozostaje v4;
+wcześniejsze rekordy bez pola dostają nowe ID. Lookup zasobu zwraca tylko żywą
+reprezentację, a dla kolejki null do czasu aktywacji; nie jest częścią ticku AI.
+
+Walidacja końcowa: **9 unikalnych zestawów PASS, 10 przebiegów, 657 asercji** —
+2 akceptacyjne CPU, 6 regresyjnych CPU i 2 GPU. Dedykowany test ma 18 asercji:
+ponowne użycie ciała, magazyn/wypuszczenie, zapis zapasu i kolejki, kolizje ID
+z aktorem i innym zasobem oraz migracja bez resource_id. Regresja sprawdza
+fizyczną produkcję, logistykę, stosy, zapis/odczyt i migrację starszej siatki.
+Pierwsza próba ujawniła błąd fixture: użyto ziemi zamiast płyty magazynu;
+naprawiono scenę i dodano bezpieczne zakończenie po nieudanym przyjęciu.
+Archiwum zachowuje także logi tej próby i wcześniejszego wariantu akceptacji.
+Nie powtarzano pełnej regresji ani benchmarków.
+Dowody: [akceptacja](output/m0-resource-targeted.json), [CPU](output/m0-resource-regression.json),
+[GPU](output/m0-resource-gpu.json), [raporty i logi](output/m0-resource-logs.zip).
+Kontrakt i granice zakresu: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — ID cargo i dostarczonych składników wdrożone (12 października).**
+WorkerAI przejmuje resource_id przed podniesieniem gruzu lub pobraniem składnika
+z rezerwacji. Magazyn dostaje ten sam numer; odrzucona dostawa zachowuje cargo
+wraz z ID. Abort, śmierć i upadek przekazują je do żądania puli, również przy
+wyczerpanym budżecie aktywacji. Wyzerowanie materiału zeruje tożsamość cargo;
+powtórny abort nie tworzy kolejnej sztuki. Przekazanie do magazynu wycofuje
+ładunek przed utworzeniem nowej reprezentacji i przywraca go przy odmowie.
+
+Opcjonalne carried_resource_id w rekordzie pracownika zachowuje tożsamość po
+odczycie; zapis bez tego pola otrzymuje nowy numer. Walidacja sprawdza obecność
+materiału, typ, zakres i unikalność względem cargo, dropów i innych encji przed
+skasowaniem bieżącego świata. Format nagłówka tożsamości pozostaje v4.
+
+Pokwitowanie pobrania w TaskManager przechowuje logiczne ID. Dostawa jawnego ID
+innej sztuki jest odrzucana; starsze API bez argumentu korzysta z pokwitowania.
+Składniki odłożone do zadania mają delivered_resource_ids. Anulowanie zwraca
+te same sztuki, checkpoint zapisuje je jako dropy z zachowanym ID, a zatwierdzona
+receptura kończy tożsamość składników i przydziela nowe ID produktom.
+Lookup nadal wskazuje tylko drop lub wpis magazynu; cargo/escrow przechowują
+tożsamość u swoich właścicieli.
+
+Walidacja końcowa: **12 unikalnych zestawów PASS, 13 przebiegów, 912 asercji** —
+2 akceptacyjne CPU, 8 regresyjnych CPU, zgodność pokwitowań i 2 GPU.
+Dedykowany test ma 33 asercje, w tym rzeczywisty transport odczytanego cargo
+pod Jolt, przerwanie, kolejkę zwrotów, odmowę magazynu, migrację, błędne ID
+i escrow. Regresja obejmuje receptury, budowę, transport, magazyn, przywołanie,
+zapis i migrację siatki. Pierwsze próby testu miały błąd deklaracji typu oraz
+położenia surowca: fixture przesuwa świat, więc punkt wymaga to_global.
+Naprawiono scenę testową i zabezpieczono zakończenie po nieudanym pobraniu.
+Archiwum zachowuje także logi wcześniejszych prób. Pełnej regresji ani
+benchmarków nie powtarzano.
+Dowody: [akceptacja](output/m0-cargo-targeted.json), [CPU](output/m0-cargo-regression.json),
+[pokwitowania](output/m0-cargo-receipts.json), [GPU](output/m0-cargo-gpu.json),
+[raporty i logi](output/m0-cargo-logs.zip). Kontrakt: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — ID wydobycia czekającego na kolider wdrożone (12 października).**
+Usunięcie bloku przydziela resource_id każdej należnej sztuce materiału.
+Dotyczy to naturalnego wydobycia, odzysku kosztów konstrukcji i kopania przy
+fladze. _deferred_mined zachowuje numery podczas przebudowy geometrii, a
+checkpoint zapisuje je w rekordach debris. Po gotowości koliderów te same ID
+trafiają do żądań puli, także bez budżetu aktywacji, i następnie do fizycznych
+ciał. Reguły unikalności rozszerzenia v4 obejmują te rekordy bez nowej migracji.
+
+Próba aktywnego BFS ujawniła błąd flush_chunk_updates: blokujący wait odbierał
+zadanie WorkerThreadPool, a następnie polling pytał o już usunięte ID i bariera
+nie kończyła pracy. Wspólny _collect_integrity_result odbiera wynik bez drugiego
+pytania; polling normalnej klatki zachowuje nieblokującą kontrolę gotowości.
+
+Nowa akceptacja sprawdza rzeczywisty tryb przebudowy wyspy, naturalną rudę i
+dwie sztuki odzysku Kuźni, zapis przed koliderem, powtórny snapshot, błędne ID,
+kolejkę puli, aktywację i odczyt. Test pracownika flagi używa teraz preset=7
+i kotwic gruntu zamiast demonstratora z synchronicznym BFS; śledzi numer od
+_deferred_mined do magazynu po rzeczywistym transporcie pod Jolt.
+Wcześniejsze próby zachowano w logach: błędna konfiguracja preset/kotwic,
+niepoprawny typ pustej tablicy oraz timeout ujawniający błąd bariery.
+
+Końcowa weryfikacja: **7 unikalnych zestawów PASS, 8 udanych przebiegów,
+515 asercji** — akceptacja 29, regresja CPU i pracownik flagi na GPU.
+Test przebudowy w tle przeszedł wszystkie 101 sprawdzeń, także zmiany kotwic,
+wyścigi rewizji, reset/odczyt i duży teren. Pozostałe próby obejmują rozbiórkę,
+cargo, ID puli/magazynu i zapis/odczyt. Pełnej regresji i benchmarków nie powtarzano.
+
+Pierwszy przebieg CPU pracownika flagi nie zakończył transportu. Diagnostyka
+wykazała utratę podłoża podczas przełączania fixture na kolidery wyspy;
+przebudowa całej geometrii przed uruchomieniem aktora naprawiła próbę.
+Sam większy limit klatek nie rozwiązywał tego błędu. Wariant asynchroniczny
+ma teraz zapas klatek dla pracy w tle i nadal ogranicza go watchdog 55 s.
+Końcowe 46 asercji przeszły na CPU i GPU. Zestawienie wskazuje każdy źródłowy
+raport i oddzielnie zachowuje zastąpiony wynik FAIL, zamiast zmieniać surowy raport.
+Dowody: [końcowa weryfikacja](output/m0-deferred-verified.json),
+[akceptacja](output/m0-deferred-targeted.json), [pierwsza regresja CPU](output/m0-deferred-regression.json),
+[końcowy pracownik CPU](output/m0-deferred-marker-cpu.json), [GPU](output/m0-deferred-gpu.json),
+[raporty i logi](output/m0-deferred-logs.zip). Kontrakt: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — ID odzysku oczekującego na fale zawalenia wdrożone (12 października).**
+_transfer_detached przydziela numery każdej należnej sztuce, zanim powstanie
+żądanie puli. _pending_resource_ids zawiera listy powiązane z pokwitowaniami
+_pending_salvage. Kuźnia zachowuje dwa numery dla dwóch kamieni, a dodatkowe
+komórki obrysu dużego klocka mają puste listy i nie tworzą dodatkowego odzysku.
+Fala wycofuje przekazaną komórkę i przekazuje te same ID do puli, również przy
+braku budżetu aktywacji. Położenie i pełny/standardowy rozmiar brył są zachowane.
+
+Snapshot dodaje opcjonalny słownik pending_resource_ids przy rozszerzeniu v4.
+Przed skasowaniem świata walidacja sprawdza związek z odzyskiem, liczność list,
+typ i zakres ID oraz unikalność względem innych zasobów i encji. Starsze
+pokwitowania bez numerów dostają świeże ID podczas odczytu; kolejne snapshoty
+zachowują numery. Zapis pomiędzy falami zachowuje jednocześnie ID już
+przekazane do puli i nadal oczekujące. Reset czyści metadane kolejki.
+
+Końcowa walidacja: **8 unikalnych zestawów PASS, 10 przebiegów, 691 asercji** —
+akceptacja CPU, 7 regresyjnych CPU i 2 GPU. Dedykowany test ma 32 sprawdzenia:
+odłączenie Kuźni/dużego klocka, zapis między falami, błędne ID/kolizje/liczność,
+kolejkę puli, aktywację, zachowanie rozmiaru i starszy format. Regresja obejmuje
+zapis/odczyt, migrację siatki, cargo, magazyn/pulę, serwerowe kolidery i wszystkie
+177 sprawdzeń topologii/fizyki gruzu, także sen oraz przebudzenie w Jolt.
+Archiwum zachowuje dodatkową wcześniejszą próbę puli/migracji; powyższe liczby
+dotyczzą trzech końcowych raportów. Pełnej regresji ani benchmarków nie powtarzano.
+Dowody: [akceptacja](output/m0-collapse-targeted.json), [CPU](output/m0-collapse-regression.json),
+[GPU](output/m0-collapse-gpu.json), [raporty i logi](output/m0-collapse-logs.zip).
+Kontrakt: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — trwałe ID projektów i budowli wdrożone (12 października).**
+Projekt otrzymuje construction_id przy tworzeniu, a ukończenie przekazuje ten
+sam numer konstrukcji. Wszystkie komórki obrysu wskazują jedną kotwicę/ID.
+Nieudana płatność zachowuje projekt; anulowanie, usunięcie albo zawalenie kończy
+tożsamość obiektu. Odbudowa w tym samym miejscu otrzymuje nowy numer. Teren
+naturalny zwraca ID 0, a materiały odzysku mają odrębne resource_id.
+
+Snapshot zapisuje opcjonalne construction_id w block_states/blueprint_states
+przy nagłówku v4. Walidacja zakresu/typu/unikalności obejmuje także pozostałe
+encje, dropy, cargo i odzysk oczekujący na fale, przed usunięciem świata.
+Odczyt zachowuje ID; wcześniejsze rekordy dostają świeże numery. Fixture'y
+zapisów bez nagłówka usuwają nowe pole, aby nadal reprezentowały dawny format.
+
+get_construction_id korzysta z właściciela obrysu; resolve_construction zwraca
+niezależny rekord wartości z kotwicą i etapem albo pusty słownik. Budowla nie
+wymaga osobnego Node. Funkcjonalny stojak zachowuje swoje odrębne entity_id.
+MINE/CRAFT/DECONSTRUCT adresują trwały numer i lokalną generację celu; kontekst
+i epoka nadal unieważniają polecenia po resecie/odczycie. Reguły przejęcia
+i własności budowli pozostają częścią przyszłych trybów gry.
+
+Końcowa walidacja: **14 unikalnych zestawów PASS, 15 przebiegów,
+1571 asercji** — 2 akceptacyjne CPU, 10 regresyjnych CPU i 3 GPU.
+Dedykowany test ma 36 sprawdzeń: obrys obróconego klocka, przejście projektu
+do budowli, nieudana płatność, niezależny lookup, zapis obu etapów, błędne ID
+i kolizje, adresowanie rozbiórki, usunięcie/odbudowa, anulowanie oraz migracja.
+Regresja obejmuje produkcję/budowę, prefabrykaty, linie/mosty, koszt odzysku,
+migrację siatki, polecenia oraz zapis/odczyt. GPU sprawdza tożsamość i rzeczywiste
+gesty budowy liniowej oraz rozbiórki. Archiwum zachowuje także 3 wcześniejsze
+próby przygotowania; powyższe liczby dotyczą trzech końcowych raportów.
+Pełnej regresji i benchmarków nie powtarzano.
+Dowody: [akceptacja](output/m0-construction-targeted.json),
+[CPU](output/m0-construction-regression.json), [GPU](output/m0-construction-gpu.json),
+[raporty i logi](output/m0-construction-logs.zip). Kontrakt: [GAME_COMMANDS.md](GAME_COMMANDS.md).
+
+**M0 — szczegółowy rejestr parametrów i eksporter wdrożone (12 października).**
+Katalog zawiera 44 rekordy: 20 aktualnego prototypu oraz 24 wybrane nazwy/
+funkcje wskazane w oficjalnych komunikatach. Każdy wpis ma trwałe ID, rodzaj,
+pochodzenie danych, źródła, pola pomiarowe i scenariusz akceptacyjny. Dane
+Blockhold są odczytem aktywnego katalogu prefabów, scen jednostek i stałych,
+z SHA-256 plików źródłowych. Odczyt nie zmienia kosztów ani parametrów gry.
+
+Potwierdzono konkretne komunikaty 1.1, 1.1.7, 1.1.9, 1.1.10 i 1.1.10a;
+10 faktów historycznych ma wersję, datę, tytuł i punkt źródła. Nie przeniesiono
+ich automatycznie do statystyk wersji docelowej. Wszystkie 293 pola pomiaru
+1.1.10a pozostają do_pomiaru/null, bez dowodów OBS. Katalog pełnych wariantów
+i obserwacje działającej referencji nadal są otwarte; liczba rekordów nie jest
+procentem zgodności ani deklaracją ukończenia całego BH-001.
+
+reference_catalog.gd tworzy i waliduje dane; tools/export_reference_catalog.gd
+zapisuje czytelny Markdown i JSON. Walidator odrzuca brakujące/nieznane pola,
+powtórzone ID, zerwane odwołania i nieudokumentowane wartości docelowe.
+REFERENCE_CATALOG.md opisuje próby, rozdzielenie czasu pracy/marszu oraz trzy
+powtórzenia z wersją, mapą i dowodami. Do zatwierdzonych obserwacji będzie
+potrzebny kolejny przyrost schematu. Rycerz ma powiązanie z prototypem bez
+przypisywania jego parametrów referencji.
+
+Próba starego katalogu wykryła błąd wcześniejszego nadawania resource_id:
+configure_resource(null, null, SWORD) wywoływało metodę nieistniejącego świata,
+przerywając konfigurację geometrii. Dodano is_instance_valid(world); istniejący
+kontrakt pracy bez świata zachowuje wszystkie 698 asercji, na CPU i GPU.
+
+Końcowa walidacja: **6 unikalnych zestawów PASS, 8 przebiegów, 1761 asercji** —
+akceptacja CPU, 6 regresyjnych CPU i katalog geometrii na GPU. Finalna akceptacja
+rejestru ma 29 asercji; raport regresji zachowuje wcześniejszy wariant z 27.
+Sprawdzono schemat, odczyt prefabów/receptur, JSON round trip, powtarzalność,
+odciski plików i odrzucanie nieudokumentowanych danych. Samodzielny eksporter
+również zakończył się PASS. Pierwszy FAIL katalogu i jego log są zachowane.
+Pełnej regresji i benchmarków nie powtarzano.
+
+Dowody danych: [protokół](REFERENCE_CATALOG.md), [katalog](output/reference-catalog.md),
+[JSON](output/reference-catalog.json), [źródła historyczne](data/castle_story_reference.json).
+Dowody testów: [akceptacja](output/m0-reference-targeted.json),
+[CPU](output/m0-reference-regression.json), [GPU](output/m0-reference-gpu.json),
+[raporty, dane i logi](output/m0-reference-logs.zip).
+
+**Następna kolejność:** BH-002 — GameSession i wybór Sandbox/Invasion, na jawnych
+autorskich parametrach Blockhold. Uzupełnianie obserwacji i pełnych wariantów
+referencji prowadzić dalej przed wdrażaniem odpowiednich funkcji M3–M5.
+ID wyposażenia w stojakach/na jednostkach pozostają częścią przyszłego systemu przedmiotów.
+Dalej BH-003: fale i wynik.
+
+### M1 — BH-002: GameSession i Sandbox / Invasion (12.10.2026)
+
+Menu uruchamia oba tryby na proceduralnej wyspie, z czterema cywilami i bez
+darmowego wyposażenia. Wybrany tryb trafia do sceny przed jej uruchomieniem.
+Lokalny `GameSession` przechowuje tryb, rzeczywisty seed, zegar aktywnej symulacji
+i stan running/defeat. Zegar startuje po generowaniu i gotowości kolizji,
+zatrzymuje się w pauzie i po porażce. HUD pokazuje tryb oraz oba odliczania.
+
+Sandbox blokuje tworzenie przeciwników, także po ręcznym włączeniu spawnera.
+Invasion uruchamia obecny spawner bez klawisza P: pierwszy i kolejni wrogowie
+co 60 sekund, limit 8 żywych. Są to **autorskie parametry Blockhold** wersji 1,
+bez potwierdzonego balansu. Zniszczenie kryształu kończy sesję. Restart zachowuje
+tryb i zeruje zegary; menu pozwala wybrać nowy tryb, domyślnie Sandbox.
+
+Opcjonalny rekord `game_session` wersji 1 zapisuje tryb, seed, czas, wynik i wersję
+reguł. Istniejący rekord spawnera zachowuje odliczanie i wejście. Walidacja przed
+teardown odrzuca błędne typy/czas/seed, niespójną porażkę, nieaktywny kryształ
+oraz wrogów/aktywny spawner w Sandbox. Starsze zapisy odtwarzają dawny spawner,
+bez wymyślania historii sesji; ich restart przyjmuje Sandbox. Demonstratory
+pozostają bez sesji i zachowują dotychczasowe parametry. README wskazuje używany
+Godot 4.7.2, ponieważ przygotowanie sceny korzysta z API tej wersji.
+
+**Walidacja: 9 unikalnych zestawów PASS, 12 przebiegów, 553 asercje.**
+Finalna akceptacja CPU ma 50 sprawdzeń, GPU 53 wraz z eksportem trzech obrazów;
+raporty zachowują też wcześniejszą akceptację 42 CPU i drugi przebieg 50 CPU.
+Regresje obejmują sterowanie grą, zapis, RNG, demonstratory, zagrożenie,
+wczytywanie przez menu, ustawienia i generację świata. Test używa prawdziwych
+scen, kroków fizyki, wroga i pliku zapisu. GPU potwierdza czytelne menu oraz HUD
+obu trybów. Pierwszy błąd kompilacji testu (wnioskowanie typu) zachowano w raporcie;
+finalne przebiegi nie mają błędów skryptu. Pełnej regresji ani benchmarków nie powtarzano.
+
+Dowody: [reguły i format zapisu](GAME_SESSION.md),
+[finalna akceptacja](output/m1-session-final.json),
+[regresja CPU](output/m1-session-regression.json),
+[menu/ustawienia/generacja](output/m1-session-ui-regression.json),
+[GPU](output/m1-session-gpu.json), [raporty i logi](output/m1-session-logs.zip),
+[menu](output/session-menu.png), [Sandbox](output/session-sandbox.png),
+[Invasion](output/session-invasion.png).
+
+**Następne: BH-003 — WaveDirector, skończone fale, finał i wynik partii.**
+BH-002 nie zamyka całego M1: pozostają zwycięstwo, statystyki, zapis faz fal
+i dostrojenie czasu przygotowania do rzeczywistej gospodarki.
+
+### M1 — BH-003: skończone fale, zapis faz i wynik (12.10.2026)
+
+Nowa Invasion używa `WaveDirector`: przygotowanie 300 s, trzy grupy po 2/4/6
+przeciwników, odstęp 5 s i przerwy po 60 s. To autorskie reguły Blockhold wersji 2,
+bez potwierdzonego balansu. Spawner tworzy encje, a kierownik prowadzi skład,
+odliczanie i zakończenie. Nieudane wejście nie zużywa członka fali; długi krok
+nie nadrabia kilku spawnów. Żywi członkowie blokują postęp, a deweloperskie
+usunięcie wymaga zastąpienia wroga. Powtórzony sygnał śmierci nie daje podwójnego wyniku.
+
+Odparcie finału daje zwycięstwo. Oba wyniki zamrażają grę, pokazują czas, fale,
+przybyłych/pokonanych wrogów i końcową populację/HP. Restart zachowuje tryb.
+Zapis sesji wersji 2 zawiera wynik, a kierownik wersji 1 — fazę, odliczanie,
+postęp i żywe ID. Walidacja przed teardown sprawdza powiązania z encjami,
+zgodne zegary i wynik. Odczyt wyniku pozostaje zamrożony. Sesje BH-002 wersji 1
+zachowują oryginalny timer, bez wymyślania historii fal.
+
+**Walidacja: 9 unikalnych zestawów PASS, 11 przebiegów, 484 asercje.**
+Kierownik: 33; integracja prawdziwych EnemyAI: 28 CPU / 30 GPU. Pozostałe próby
+obejmują RNG, zapis, stare zagrożenie, generację, ustawienia oraz start/restart
+na GPU. Podglądy zwycięstwa i porażki sprawdzono. Integracja przyspiesza zegary
+i używa kontrolowanych obrażeń: nie zastępuje przejścia gospodarki i walki
+bez narzędzi testowych. Pełnej regresji ani benchmarków nie powtarzano.
+Pierwsze timeouty 180/120 s zachowano; finalna integracja trwała 234 s CPU
+i 217 s GPU. Pierwszy test podpisu menu wystartował przed jego aktualizacją;
+finalny wariant przeszedł 53 asercje na GPU.
+
+Dowody: [reguły, zapis i ograniczenia](WAVE_DIRECTOR.md),
+[CPU](output/m1-waves-regression.json), [integracja CPU](output/m1-waves-integration-second.json),
+[GPU](output/m1-waves-gpu.json), [start/restart GPU](output/m1-waves-session-gpu.json),
+[raporty i logi](output/m1-waves-logs.zip), [zwycięstwo](output/invasion-victory.png),
+[porażka](output/invasion-defeat.png).
+
+**Następne: BH-004 — trwałe intencje ścinania, produkcji i przyzwania.**
+M1 nadal wymaga dostrojenia przygotowania i pełnego scenariusza gospodarka →
+obrona → finał na kontrolnych mapach. Obserwacje parametrów referencji pozostają otwarte.
+
+### M2 — BH-004: trwała kolejka intencji pracy (12.10.2026)
+
+`task_intents` wersji 1 utrwala ręczne ścinanie, partie produkcji, przyzwanie,
+rozbiórkę i bezpośrednie zadania kopania. ID używa wspólnego alokatora świata;
+cel drzewa/kryształu/konstrukcji ma trwały ID. Każda produkcja/przyzwanie pozostają
+oddzielną płatną operacją. Kopanie przez pasek narzędzi nadal zapisuje istniejącą
+flagę. Automatyczne BUILD/HAUL/SUPPLY_RACK i zależności produkcji odtwarzają się
+z bieżących danych, bez starych rezerwacji i właścicieli.
+
+Zapis zachowuje aktywność, priorytet i częściowy czas pracy. Nieaktywne zlecenie
+nie jest przydzielane ani nie zamawia zależności; wyższy priorytet wyprzedza
+bliższy cel. Pola są w modelu, bez nowego edytora w UI. Limit 4096 odpowiada
+formatowi danych; odmowa nie wydaje nowego ID. Walidacja przed teardown sprawdza
+globalną unikalność ID, typy, ilość, postęp, granice, tożsamość i własność celu.
+Przestarzały cel nie wznawia pracy na zastępczej encji. Starsze zapisy bez pola
+intencji zachowują dawną rekonstrukcję kolejki.
+
+Dostarczone składniki wracają po odczycie jako fizyczne zasoby z tymi samymi ID,
+niesiony składnik pozostaje tym samym ładunkiem. Pracownik odzyskuje logistykę,
+odkłada ładunek i rezerwuje recepturę na nowo. Kontynuuje pozostały czas pracy;
+stare pokwitowanie nie wykonuje ponownie produkcji ani przyzwania.
+
+**Walidacja: 15 unikalnych zestawów PASS, 23 zaliczone przebiegi, 916 asercji.**
+Finalna kolejka: 44; produkcja: 18 CPU / 18 GPU; ścinanie/przyzwanie: 15.
+Prawdziwy ruch i fizyka potwierdzają odczyt podczas dostawy i pracy, pojedynczy
+miecz z dwóch pierwotnych składników, trzy kłody oraz jeden płatny nowy cywil.
+Zachowano testy bilansu, rezerwacji i ID. Regresja zapisu zmienia dawną asercję
+„skasuj ręczne zlecenie” na „zachowaj intencję bez dawnego właściciela”.
+Historyczne fixture'y pomijają pole, którego wówczas nie było. Pierwsze FAIL
+kosztu Kuźni, flagi zamiast zadania, typu testu i dawnego kontraktu są zachowane.
+Pełnej regresji ani benchmarków nie powtarzano.
+
+Dowody: [format i zachowanie](TASK_INTENTS.md), [finalna kolejka](output/m2-intents-final.json),
+[CPU produkcji](output/m2-intents-physics.json), [GPU produkcji](output/m2-intents-physics-gpu.json),
+[ścinanie/przyzwanie](output/m2-intents-actions.json), [własność](output/m2-intents-ownership.json),
+[migracje/zapis](output/m2-intents-migration-regression.json),
+[pracownicy](output/m2-intents-workers-regression.json), [raporty i logi](output/m2-intents-logs.zip).
+
+**Następne: BH-005 — zatrzymanie, obrona, atak, przezbrojenie wybranych cywilów
+i powrót do pracy.** Selekcja i ruch grupowy już istnieją; należy je rozszerzyć.
+
+### M2 — BH-005: rozkazy wybranej ekipy i powrót do pracy (12.10.2026)
+
+`GameCommand` wersji 3 dodaje STOP, DEFEND, ATTACK, ATTACK_MOVE i RETURN_WORK;
+wersje 1/2 zachowują dawny zakres. Cała własność i wymagane role są sprawdzane
+przed przerwaniem zadania pierwszego wykonawcy. Rozkazy idą przez krok fizyki.
+Panel wybranej ekipy obejmuje Stop, obronę punktu, atakowanie w drodze,
+uzbrojenie oraz Do pracy; PPM na wroga wskazuje konkretny ID. Wojskowe przyciski
+filtrują rycerzy, pozostawiając wybranych cywilów przy poprzednim rozkazie.
+
+Stop kończy bezpieczny rozpoczęty krok bez teleportowania. Obrona pilnuje
+stałej kotwicy w promieniu 6 m i wraca po utracie celu. Attack-move przechwytuje
+dostępnego przeciwnika, wraca do celu i po dotarciu broni punktu. Ręczny atak
+śledzi konkretny wrogi ID. Odczyt opcjonalnego `unit_order` wersji 1 zachowuje
+pełny cel ruchu, obronę i atak; dawne rekordy domyślnie używają AUTO.
+Zwykły ruch nadal anuluje się przy utracie trasy; reset usuwa stare polecenie.
+
+Uzbrój/F/PPM na stojak operują na wybranych cywilach. Jeden miecz ma tylko
+jednego rezerwującego; cywile szukają własnych dostępnych stojaków. Normalna
+partia nie wybiera pierwszego pracownika przy F bez zaznaczenia. Do pracy
+odkłada dokładnie jeden fizyczny miecz na wolnym sąsiednim polu i zmienia klasę
+bez leczenia. Odmowa przy braku miejsca zachowuje klasę/wyposażenie. Ponowienie
+nie tworzy miecza. Ilość jest zachowana; ID wyposażenia stojaka/jednostki nadal
+pozostają zagadnieniem M3. Formacji i lokalnego omijania nie dodano.
+
+**Walidacja: 11 unikalnych zestawów PASS, 15 przebiegów, 553 asercje.**
+Finalna granica: 26; fizyka: 27 CPU / 27 GPU; przyciski/PPM: 14 GPU.
+Rzeczywisty dostarczony miecz został zużyty przy promocji, odłożony i ponownie
+użyty do uzbrojenia. Przeszły obrona/atak/attack-move, Stop w połowie kroku,
+odczyt całej trasy, rezerwacja tylko jednego wybranego cywila i anulowanie
+gestu przy pauzie. Regresje obejmują dawną selekcję, ruch, polecenia, przezbrojenie,
+zapis, zagrożenie oraz intencje gospodarki. Panel i obraz GPU sprawdzono.
+
+Pierwsze FAIL wykryły wznowienie anulowanej trasy i celu sprzed resetu;
+poprawiono kod, zachowując stare asercje. Panel przeniesiono nad dolne karty,
+aby nie przesłaniał jednostek. Test zaopatrzenia ma limit 60 s dla prawdziwego
+HAUL łupu oraz powtórnej dostawy miecza; attack-move czeka na zmianę postawy
+w następnym ticku. Pierwsze błędy diagnostyki/typu testu i raporty są zachowane.
+Pełnej regresji ani benchmarków nie powtarzano.
+
+Dowody: [sterowanie, zapis i ograniczenia](UNIT_ORDERS.md),
+[finalna granica](output/m2-orders-final-core.json), [regresja](output/m2-orders-regression.json),
+[fizyka CPU](output/m2-orders-physics-final.json), [GPU](output/m2-orders-gpu-final.json),
+[selekcja GPU](output/m2-orders-input-second.json), [raporty i logi](output/m2-orders-logs.zip).
+
+**Następne: BH-006 — samouczek pierwszej partii i czytelne powody blokad.**
+Dalej pozostają M2 formacje/omijanie, M3 ogólna gospodarka i pomiary referencji.
+
+### M2 — BH-006: poradnik i przyczyny oczekiwania, pierwszy przyrost (12.10.2026)
+
+Normalna partia otwiera zwijany poradnik: surowce → magazyn → produkcja →
+uzbrojenie → obrona. Kroki można przeglądać przyciskami Wstecz/Dalej.
+Obserwacje gotowych budowli, wyposażenia i obrońcy wynikają z bieżącej wyspy;
+nie utożsamiają planu lub rezerwacji z ukończeniem. Demonstratory nie pokazują
+poradnika. Zamknięcie przez gracza jest respektowane przy odświeżaniu.
+
+Panel wybranej jednostki wyjaśnia Stop, panikę, spadanie, klasę rycerza,
+wyposażanie, ruch/pracę, wyłączoną autonomię, flagę, nieudaną próbę dojścia
+oraz pustą/zajętą/nieaktywną kolejkę. Dla mieszanej grupy pełne różne powody
+są dostępne po najechaniu. Znikają po usunięciu zaznaczenia. Odczyt informacji
+nie przydziela zadań, nie rezerwuje materiałów i nie planuje produkcji/tras.
+Niepotwierdzony brak składnika lub drogi nie jest podawany jako fakt.
+
+**Walidacja: 7 unikalnych zestawów PASS, 199 asercji końcowej akceptacji.**
+Podpowiedzi/grupy: 24; prawdziwe kliknięcia i układ GPU: 18; selekcja: 33;
+rozkazy: 14; katalog referencji: 29; karty: 62 CPU / 19 GPU.
+Układ poradnika i selekcji sprawdzono dla wszystkich pięciu kroków w 720p.
+Pierwszy podgląd ujawnił nakładanie poradnika na stan wyspy; przeniesiono go
+obok katalogu. Regresja selekcji wykryła przechwytywanie kliknięć w demonstratorze;
+poradnik jest teraz widoczny wyłącznie w normalnej sesji. Pierwsze błędy fixture'a
+RNG i typu zmiennej testu oraz raporty FAIL zachowano. Nie wykonano pełnej regresji.
+
+Dowody: [opis i ograniczenia](FIRST_GAME_HELP.md),
+[zebrana akceptacja](output/m2-help-acceptance.json),
+[GPU i selekcja](output/m2-help-final.json),
+[grupy i karty](output/m2-help-summary-final.json),
+[regresje](output/m2-help-regression-final.json),
+[podgląd](output/first-game-help.png), [raporty i logi](output/m2-help-logs.zip).
+
+**Następne w BH-006:** szczegółowe braki składników/stacji/pojemności i ich
+wznowienie, cele ćwiczeń potwierdzane faktyczną dostawą/produkcją oraz pełna
+pierwsza partia bez README. Ten przyrost nie zamyka odbioru BH-006.
+
+### M2 — BH-006: konkretne blokady, trwałe cele i pełny start (12.10.2026)
+
+Wspólny odczyt `work_diagnostics.gd` rozróżnia konkretny brak materiałów i ich
+ilości, brak ukończonego producenta/magazynu, zajęte stanowisko, niegotową
+podporę oraz stos pełny lub zawierający inny rodzaj urobku. Obce rezerwacje,
+HAUL oraz własny urobek flagi są wykluczone z wolnych składników. Cała partia
+musi pochodzić z jednego źródła; Kuźnia używa wyłącznie magazynu. Wyświetlane
+przyczyny znikają po dostawie, zwolnieniu rezerwacji lub dodaniu palety. Jeden
+odczyt na cykl HUD jest współdzielony przez wybraną grupę; nie planuje pracy.
+
+Poradnik koryguje kolejność startu: kamień → Pień Cieśli → kłody/deski → magazyny
+→ Kuźnia/miecz → stojak/rycerz → obrona. Kopnięcie bloku wymaga przypisania
+cywila do flagi. Zaliczają się faktyczne ścinanie/urobek, ukończone budowle,
+transport, produkcja, płatne wyposażenie oraz osiągalny rozkaz obrony. Cele,
+krok i zwinięcie panelu utrwala opcjonalny DTO `tutorial_progress` wersji 1;
+starszy zapis bez niego nie wymyśla historycznych osiągnięć. Błędny rekord
+odrzuca się przed zmianą świata, a odczyt/restart nie nalicza pustych celów.
+
+**Walidacja: 15 unikalnych zestawów PASS, 16 końcowych przebiegów, 629 asercji.**
+Blokady: 32; wznowienie z Jolt: 23; opis GPU: 12; zapis celów: 27;
+pełny start: 46 CPU / 47 GPU. Dochodzą podpowiedzi/selekcja/rozkazy, magazynowe
+receptury, karty, zapis, sesja i katalog referencji. Próba pełnego startu nie
+wstrzykuje budowli, przedmiotów ani postępu: jeden cywil zbiera jedno drzewo,
+3 kamienie i 1 rudę, buduje Pień, trzy palety, Kuźnię oraz stojak, odczytuje
+checkpoint i dochodzi jako płatny rycerz do obrony. Wszystkie pięć ćwiczeń
+jest zaliczonych, a zdrowie cywila i Kryształu zachowane.
+
+Jest to kontrolna płaska arena, bez roszczenia o pomiarach Castle Story,
+20 proceduralnych seedach lub badaniu użyteczności z nowym ludzkim graczem.
+Takie badanie i odbiór całej proceduralnej partii pozostają otwarte. Pierwsze
+błędy fixture'a niepodpartej budowy, innego pozostałego braku, mylenia ID
+zasobu z ID encji oraz tablicy selekcji są zachowane w raportach. Nie zmieniano
+kosztów, testów bilansu ani fizyki w celu obejścia FAIL. Pełnej regresji i
+benchmarków nie powtarzano.
+
+Dowody: [format, zachowanie i zakres](FIRST_GAME_HELP.md),
+[zebrana akceptacja](output/m2-tutorial-acceptance.json),
+[cała partia CPU](output/m2-first-party-cpu-final.json),
+[cała partia GPU](output/m2-first-party-gpu-first.json),
+[obraz końca ćwiczeń](output/first-party-complete.png),
+[blokady i fizyka](output/m2-blockers-physics-second.json),
+[cele i migracja](output/m2-tutorial-progress-first.json),
+[regresja sesji](output/m2-tutorial-session-regression.json),
+[raporty i logi](output/m2-tutorial-logs.zip).
+
+**Następne: BH-007 — przeniesienie pięciu zasobów i dwóch receptur do osobnego
+katalogu, przy zachowaniu dawnych ID, ilości, kosztów, fizyki i odczytu.**
+
+### M3 — BH-007: pięć zasobów, dwie receptury i migracja (12.10.2026)
+
+Osobny `data/economy_catalog.json` oraz walidowany loader definiują kamień,
+rudę, kłodę, deskę i miecz jako rodzaje raw/processed/equipment. Klucze są
+niezależne od bajtowego terenu i unikatowego ID sztuki. Katalog dostarcza
+nazwy, niezmienione grupy stosów/rozmiary kolizji oraz dwie dotychczasowe
+receptury. Domyślne stacje przyjmują ich dane; własne prefabrykaty zachowują
+import eksportowanych receptur. Wersja 1 nie pozwala po cichu zmienić bilansu
+ani czasu istniejących dwóch przepisów.
+
+Snapshot ma osobny nagłówek katalogu i zgodne klucze dla gruzu, stosów, cargo,
+zwrotów escrow, dropów oczekujących na kolider/pulę, kosztów budowli i przyszłego
+odzysku zawalenia. Numery materiałów, ID sztuk, rachunki i siatki pozostają
+identyczne. Dawne PoC ziemia/złoty blok zachowują dokładne inty i reguły.
+Odczyt bez nowych pól jest zgodny, a ponowny zapis dopisuje metadane. Nieznana
+wersja/klucz, brak wymaganego pola i rozbieżność odrzucają cały odczyt atomowo.
+Kontener zapisu oraz rejestr ID nie zmieniają wersji. Rejestr referencji
+obejmuje klucze i hashe nowego pliku oraz loadera.
+
+**Walidacja: 16 unikalnych zestawów PASS, 1678 asercji.** Zestawy obejmują
+definicje/kopie, pięć fizycznych palet i dwa oczekujące aliasy, odczyt starego
+świata, niepoprawną metadaną, zachowanie ID, ilości i rachunków, zwykły oraz
+własny prefab, zależności produkcji, cargo/escrow, fizykę po odczycie i obraz
+stosu. Pełny start z jednym cywilem i zebranymi surowcami ponownie przeszedł
+na GPU z nowym katalogiem. Kosztów, czasów, bilansu ani fizyki nie zmieniono.
+Pełnej regresji i benchmarków nie powtarzano.
+
+Dowody: [definicje i migracja](ECONOMY_CATALOG.md),
+[akceptacja](output/m3-economy-acceptance.json),
+[definicje/prefaby](output/m3-economy-final-core.json),
+[stare zapisy i ID](output/m3-economy-save-first.json),
+[migracja/zależności](output/m3-economy-migration-first.json),
+[fizyka i stosy](output/m3-economy-physics-first.json),
+[cała partia i render GPU](output/m3-economy-final-gpu.json),
+[raporty/logi](output/m3-economy-logs.zip).
+
+**Następne M3:** liczba partii i zarządzanie kolejką istniejącej produkcji,
+następnie pauza/anulowanie, produkcja ciągła/limit, filtry i model wyposażenia.
+Nowe łańcuchy i ich koszty/czasy pozostają uzależnione od pomiarów referencji.
+
+### M3 — partie, pauza, wznowienie i anulowanie produkcji (12.10.2026)
+
+Narzędzie produkcji zamawia 1–20 partii na kliknięcie. Wartość jest pobierana
+podczas gestu; każda partia pozostaje osobną trwałą intencją `quantity=1`, z
+pełną recepturą, ID i postępem. Przy braku miejsca w kolejce/ID cały pakiet
+jest odrzucany bez częściowych partii. GameCommand v4 wprowadza liczebność,
+v5 — adresowane ID `SET_INTENT_ACTIVE` oraz `CANCEL_INTENT`; v1–4 zachowują
+swój zakres. Powtórzenie, obcy nadawca, stary kontekst i podmieniona stacja
+nie tworzą/zmieniają zlecenia.
+
+Przycisk Kolejka otwiera 20 wierszy na stronę, zachowując istniejące elementy.
+Pauza zwalnia wykonawcę, rezerwacje i fizyczne składniki, zachowując czas;
+wznowienie zbiera komplet i kontynuuje. Usuń kasuje tylko wskazaną partię.
+Zależności przerwanego rodzica są odwoływane, a pozostałe aktywne zamówienia
+planują je ponownie. Nie ma obietnicy produktu ze wstrzymanej partii. Stary
+format intencji zachowuje pauzę i wyklucza usunięte zamówienie. Panel nie
+zasłania stacji przed otwarciem, respektuje menu pauzy i nie przepuszcza klików.
+
+Native Jolt udowadnia 3 pierwotne kłody → 6 desek po częściowym checkpointcie.
+Druga próba przerywa pracę Kuźni, odnosi oba pierwotne składniki, odczytuje
+dwie wstrzymane partie, wznawia czas, anuluje pierwszą i wytwarza drugą jako
+jeden miecz z tych samych dwóch sztuk. Własne ID składników i bilans są
+zachowane w obu zwrotach. Regresja obejmuje stare polecenia, intencje,
+zależności, selekcję, rozkazy oraz karty; GPU sprawdza prawdziwe przyciski
+i paginację 25 partii. Kosztów/czasów nie zmieniano. Pełnej regresji nie powtarzano.
+
+Dowody: [sterowanie i format](PRODUCTION_QUEUE.md),
+[zebrana akceptacja](output/m3-queue-acceptance.json),
+[3 kłody/6 desek](output/m3-batches-physics-first.json),
+[dwa zwroty i końcowy miecz](output/m3-queue-physics-first.json),
+[zależności](output/m3-queue-dependency-first.json),
+[przyciski i paginacja](output/m3-queue-input-second.json),
+[regresja](output/m3-queue-final-regression.json),
+[raporty/logi](output/m3-queue-logs.zip).
+
+**Następne M3:** produkcja ciągła i do docelowego zapasu, następnie filtry
+magazynów oraz ogólny model wyposażenia. Pomiary nowych łańcuchów nadal otwarte.
+
+### M3 — produkcja ciągła/do zapasu i filtrowane palety (12.10.2026)
+
+Selektor produkcji ma Partie, Ciągle, Do zapasu i Wyłącz. Polityka gotowego
+stanowiska utrzymuje jedną własną partię; docelowy zapas 1–100 uwzględnia
+istniejące rzeczy, transport, escrow, dropy oczekujące, odzysk i aktywne
+produkty innych zamówień. Cel 3 przy partii 2 desek daje 4 sztuki, a zużycie
+dwóch na rzeczywiste budowle wznawia uzupełnienie. Zakładka Automatyzacja
+pozwala wstrzymywać/wznawiać/usuwać politykę. Opcjonalny DTO zachowuje cel,
+aktywność, ID stanowiska i zarobiony czas; Native checkpoint wychwycił brak
+aktualizacji czasu w partii automatycznej, co poprawiono w WorkerAI.
+
+**Polityki: 11 unikalnych zestawów PASS, 319 asercji.** Próba Jolt obejmuje
+checkpoint podczas pracy, osiągnięcie celu, odczyt, dwa rzeczywiste koszty
+budowy, uzupełnienie, brak rosnącej kolejki bez surowca, pauzę i wznowienie
+po dostawie. GPU potwierdza ustawienie i kontrolę polityki. GameCommand v6
+sprawdza ID/revizję konstrukcji; starsza koperta nie deklaruje nowego typu.
+
+Magazyny mają osobne narzędzie boczne: wybór rodzaju i limitu dostaw 1–4.
+Zmiana rodzaju/limitu zachowuje zamrożony dotychczasowy towar, nawet ponad
+nowy limit. Kurier ponownie sprawdza przyjęcie podczas niesienia, wybiera
+inną paletę lub bezpiecznie odkłada ładunek. Wersjonowany filtr jest związany
+z konkretnym ID palety; odczyt nie używa limitu jako kasowania istniejących
+sztuk. Starsze zapisy/reset mają reguły domyślne. GameCommand v7 dodaje zmianę
+filtra z ochroną celu i zaufanego nadawcy.
+
+**Filtry: 11 unikalnych zestawów PASS, 539 asercji.** Objęto przyjęcie dwóch
+sztuk i odmowę trzeciej, zmianę zajętego stosu na inny rodzaj/limit, zachowanie
+ID, odczyt, opróżnienie i późniejszą nową dostawę, błędne dane i podmienioną
+paletę. Native zmienia filtr w trakcie rzeczywistego HAUL i dostarcza ten sam
+ID rudy do alternatywnego magazynu. GPU potwierdza wybór palety/Zastosuj,
+pauzę oraz regresje polityk, selekcji i kart. Pierwszy fixture UI umieszczał
+paletę poniżej otaczającego terenu; poprawiono scenariusz na normalny plan
+nad podłożem, zachowując prawdziwy raycast i asercje. Pełnej regresji nie powtarzano.
+
+Dowody: [polityki i zapis](PRODUCTION_QUEUE.md),
+[akceptacja polityk](output/m3-policy-acceptance.json),
+[częściowy checkpoint/Jolt](output/m3-policy-physics-third.json),
+[polityki GPU](output/m3-policy-input-first.json),
+[filtry i zapis](STOCKPILE_FILTERS.md),
+[akceptacja filtrów](output/m3-filters-acceptance.json),
+[przekierowanie Jolt](output/m3-filters-physics-second.json),
+[ustawienia GPU](output/m3-filters-input-second.json),
+[regresja wejścia](output/m3-filters-final-input.json),
+[raporty polityk](output/m3-policy-logs.zip), [raporty filtrów](output/m3-filters-logs.zip).
+
+**Następne:** ogólny model wyposażenia i ID sprzętu, więcej rodzajów zadań
+obszarowych, formacje/omijanie oraz pomiary nowych łańcuchów. Te elementy
+nie zostały zaliczone przez wykonane przyrosty gospodarki.
+
+### M3 — końcowa integracja gospodarki i czytelność kolejek
+
+**13 zestawów PASS, 373 asercje** w dobranej regresji, bez powtarzania całej
+grupy 130 testów. Native Kuźnia przerywa automatyczną częściową pracę,
+odnosi oba składniki z pierwotnym ID, zapisuje pauzę i czas, wznawia,
+wyłącza w trakcie pracy, zwraca je ponownie i wykonuje ręcznie jeden fizyczny
+miecz. Pierwsza asercja końcowa używała bilansu zawierającego obietnicę,
+więc została poprawiona na rzeczywisty produkt; wcześniejsze FAIL są zachowane.
+
+SaveManager zapisuje równocześnie wstrzymaną ręczną partię, osobny cel
+automatyzacji i filtr zajętej palety. Rzeczywisty plik zachowuje oba czasy,
+ID, menu pauzy i towary ponad nowy limit/innego rodzaju; wadliwa transakcja
+nie zastępuje wcześniejszego poprawnego pliku. Stare polecenie sprzed odczytu
+nie może nadpisać przywróconego filtra. Końcowe próby pełnej pierwszej partii
+i odczytu potwierdzają wspólną regresję mechanik.
+
+Wiersze kolejki otrzymały podpowiedzi rzeczywistych braków i pauzy; opis celu
+odróżnia gotowy towar od zamówienia. Korzystają ze wspólnej migawki HUD,
+bez nowego planowania, rezerwacji czy ID. Zmiana zakładki wraca na pierwszą
+stronę. Panel magazynu pokazuje zawartość stosu i osobno obowiązującą regułę,
+odświeża status bez resetowania edycji i zamyka stare ustawienia zastąpionej
+palety. Nowa paleta ignoruje poprzedni filtr także w kontrolkach i opisie.
+GPU potwierdza zmianę dwóch sztuk rudy na filtr desek/limit 1 z zachowaniem
+obu ID oraz render przy wysokości 720 pikseli.
+
+Dowody: [końcowa akceptacja](output/m3-economy-final-acceptance.json),
+[pauza rzeczywistej automatyzacji](output/m3-policy-pause-physics-third.json),
+[plik wspólnych reguł](output/m3-economy-rules-file-first.json),
+[diagnostyka](output/m3-economy-final-diagnostics.json),
+[GPU 720](output/m3-economy-final-ui-720.json),
+[zastąpiona paleta](output/m3-economy-final-replacement.json),
+[podgląd 720](output/stockpile-filter-720.png),
+[archiwum raportów i logów](output/m3-economy-final-logs.zip).
+
+### M3 — definicja wyposażenia i trwałe ID mieczy
+
+**18 zestawów PASS, 547 asercji** w dobranej regresji. Wyposażenie ma osobny
+katalog definicji i klucz `knight.sword` wskazujący istniejący przedmiot oraz rolę.
+Koszt nadal wynosi jeden miecz; model tarczy jest częścią wizualizacji rycerza.
+Pozostałe klasy, zestawy wielu przedmiotów i amunicja pozostają otwarte.
+
+Ta sama sztuka zachowuje ID przez magazyn/cargo/stojak/pracownika/odłożenie.
+Zniszczenie stojaka i śmierć wyposażonego pracownika publikują drop z tym samym
+ID. Przekazanie aktualizuje obu właścicieli przed sygnałem: Native sprawdza
+poprawność snapshotu także w synchronicznym obserwatorze wyposażenia.
+Obieg obejmuje dwa rzeczywiste uzbrojenia, powrót do stojaka, śmierć oraz
+odczyt dropu czekającego na budżet puli; potwierdzony na CPU i GPU.
+
+`entity_identity` v5 wymaga ID i klucza wyposażenia w zapisanych pracownikach
+i stojakach. Unikalność obejmuje również pozostałe encje, cargo, zasoby,
+budowy i intencje. Błędne dane odrzucane są przed teardown. Stare wersje
+migrują dawną sztukę na jedno świeże ID; resave/odczyt nie przydziela go drugi raz.
+Rzeczywisty SaveManager potwierdza odczyt różnych ID w stojaku i na rycerzu.
+
+Pierwszy test po śmierci indeksował listę żywych pracowników, choć jej brak
+jest prawidłowy; poprawiono fixture, zachowując kontrolę dropu i braku
+fantomowego wyposażenia. Wcześniejszy FAIL/timeout i logi są zachowane.
+Katalog referencji odczytuje teraz definicję sprzętu z odciskiem źródła,
+bez nadawania parametrom Blockhold statusu pomiarów Castle Story.
+
+Dowody: [reguły i migracja](EQUIPMENT_IDENTITY.md),
+[akceptacja](output/m3-equipment-acceptance.json),
+[plik i katalog](output/m3-equipment-final-save.json),
+[rzeczywisty obieg](output/m3-equipment-final-physics.json),
+[obieg GPU](output/m3-equipment-gpu-physics.json),
+[regresja selekcji/panelu](output/m3-equipment-reference-gpu.json),
+[archiwum](output/m3-equipment-logs.zip).
+
+**Następne:** miejsca docelowe grup i oczekiwanie na graf, później lokalne
+omijanie, rodzaje stref i kolejne zmierzone produkty. Nie zaliczono tych
+obszarów przez testy samego wyposażenia.
+
+### M2 — różne miejsca grup i trwałe oczekiwanie na graf
+
+**14 zestawów PASS, 449 asercji** w dobranej akceptacji (CPU/GPU), z odczytem
+pliku i dotychczasowym obiegiem wojskowym. GameCommand v8 przydziela różne
+połączone miejsca dla MOVE/DEFEND/ATTACK_MOVE, omijając cele innych pracowników.
+Preflight sprawdza całą grupę przed przerwaniem pracy. Stare koperty zachowują
+wspólny cel; v8 przyjmuje opcjonalny boolean `spread`. Pojedyncza jednostka
+zachowuje dokładny punkt. Przydział jest niezależny od kolejności listy aktorów.
+
+Native przeprowadza trzech pracowników przez jednokomórkową bramę, zapisuje
+marsz, odtwarza pełne indywidualne cele i kończy na trzech różnych pozycjach.
+Potem potwierdza różne kotwice obrony oraz zakończenie ataku w drodze.
+GPU powtarza rzeczywisty obieg i PPM dwóch zaznaczonych jednostek.
+
+Niepełny graf tworzy trwały zamiar oczekiwania; po spójnej aktualizacji
+koordynator rozpoczyna ruch sam. Snapshot przechowuje tylko kind/aktorów/cel
+i tryb rozdziału, bez ścieżek/rezerwacji/Node. Stop lub nowy rozkaz usuwa
+wybranych członków z oczekiwania, pozostali zachowują zamiar. Pauza i wynik
+blokują wykonanie. Walidacja odrzuca cudzych/nieznanych/martwych aktorów,
+zduplikowane przydziały, złe rodzaje/typy i rozkazy wojskowe dla cywilów.
+
+Druga próba Native wykonuje rzeczywiste porcjowane zmiany terenu/grafu,
+zapis w oczekiwaniu i wznowienie po odczycie oraz po aktualizacji na żywo.
+Przebudowa w połowie fizycznego kroku zachowuje także już przypisane MOVE,
+bez teleportacji i utraty celu. Diagnostyka/HUD nazywa oczekiwanie na graf,
+a brak drogi w stabilnym preflight zachowuje wcześniejsze rozkazy.
+Wspólny plik SaveManager zachowuje zamiar wraz z polityką, partią i filtrem.
+
+Nie zaliczono jeszcze lokalnego omijania pracowników w marszu: kapsuły mają
+dotychczasową warstwę i mogą chwilowo dzielić punkt bramy. Potwierdzono
+osobne miejsca końcowe i ciągłość zamiaru, nie cały warunek ukończenia M2.
+Limity planera są opisane w [regułach ruchu grup](GROUP_MOVEMENT.md).
+
+Dowody: [akceptacja](output/m2-group-acceptance.json),
+[preflight i DTO](output/m2-group-final-core.json),
+[rzeczywista przebudowa podczas marszu](output/m2-group-navigation-midmarch-first.json),
+[brama i oczekiwanie GPU](output/m2-group-gpu-physics.json),
+[PPM/panel](output/m2-group-navigation-final-input.json),
+[wspólny plik i regresja rozkazów](output/m2-group-file-physics-regression.json),
+[archiwum](output/m2-group-logs.zip).
+
+**Następne:** lokalne omijanie, reguły ruchu w ciasnych przejściach i próby
+naprzeciwległych grup; dalsze rodzaje stref i zmierzone receptury nadal otwarte.
+
+### M2 — kooperacja kroków i lokalne omijanie pracowników
+
+**19 zestawów PASS, 401 asercji** w dobranej akceptacji. Aktualne pole i koniec
+rozpoczętego kroku wyznaczają zajętość; kolejny pracownik czeka na odstęp.
+Przy ruchu naprzeciwległym ID rozstrzyga próbę obejścia. AStar omija zajęte
+punkty i zablokowaną pierwszą krawędź w zapytaniu bez yield/callbacków,
+odtwarzając całą strukturę przed zwrotem. Cel i rezerwacje materiałów nie znikają.
+
+Bezczynny autonomiczny cywil może ustąpić na podparte pole, gdy trzeba zająć
+jego miejsce albo obejście jest niemożliwe. Stop, flaga i aktywna praca nie są
+samowolnie przesuwane. Miejsca obsługi palet, warsztatów, stojaków i rytuału
+pomijają zajęte stanowiska i cele kolegów. Watchdog nadal wykrywa utknięcie
+na koliderze, lecz nie traktuje prawidłowego oczekiwania na odstęp jako awarii.
+
+Native i GPU potwierdzają zamianę sąsiednich celów po checkpointcie,
+odległości kapsuł w całym mijaniu, ustąpienie i niezmieniony Stop. Trzech
+pracowników przechodzi po orientowanych schodach w korytarzu szerokości
+jednego pola; zapis w podejściu/wspinaniu odtwarza cele i nie powoduje upadku.
+Przydział wysyła wcześniejsze osoby na dalsze miejsca, żeby nie zamknęły
+dojścia do pozostałych celów. Regresja bramy wykryła potrzebę preferowania
+obejścia przed przesuwaniem już przybyłego kolegi; poprawiono tę kolejność.
+
+Kurier omija zatrzymanego pracownika przy palecie i dostarcza jedną oryginalną
+sztukę rudy z tym samym ID; odczyt zachowuje wynik. Pełny start poradnika,
+pauza automatycznej Kuźni, zmiana filtru podczas transportu, płatny obieg
+uzbrojenia oraz wejście RTS przeszły dobraną regresję. Pierwszy błąd typu
+zmiennej/timeout i wcześniejszy FAIL bramy są zachowane w raportach.
+
+Odstępy wynikają z żywych pozycji i odcinków; nie ma trwałej tabeli roszczeń
+komórek do zapisu. Przeciwnicy mają dotychczasowy motor, a benchmark
+50 pracowników/100 wrogów i pełna matryca ciasnych przejść są nadal otwarte.
+Nie zaliczono jeszcze grup selekcji i zaznaczania po klasie z całego zakresu M2.
+
+Dowody: [reguły i ograniczenia](WORKER_TRAFFIC.md),
+[akceptacja](output/m2-traffic-acceptance.json),
+[mijanie i brama](output/m2-traffic-third-integration.json),
+[schody/odczyt](output/m2-traffic-stairs-first.json),
+[transport](output/m2-traffic-haul-first.json),
+[gospodarka](output/m2-traffic-economy-regression.json),
+[GPU](output/m2-traffic-gpu-physics.json),
+[wejście](output/m2-traffic-final-input.json), [archiwum](output/m2-traffic-logs.zip).
+
+Dodatkowa regresja sesji potwierdza odczyt fal i odrzucenie świeżego rozkazu
+po wyniku także przy chwilowo odblokowanej pauzie UI. Pierwszy limit 180 s
+przerwał końcową migrację bez błędu skryptu; pełny ponowny przebieg zakończył
+się PASS po 186 s: [raport](output/m2-group-session-waves-final.json).
+
+### M2 — grupy zaznaczenia i własne klasy
+
+**8 zestawów PASS, 134 asercje.** Narzędzie Zaznacz ma wybór własnych żywych
+cywilów/rycerzy, selektor grupy i przyciski Zapisz/Wybierz. Ctrl + 1–9 zapisuje,
+1–9 wywołuje, Shift dodaje. Fokus tekstu i pauza nie tworzą przypadkowej grupy;
+zwykłe cyfry w jawnej konsoli deweloperskiej zachowują wybór demonstratora.
+Nie ma zmiany rozkazów ani darmowego wyposażenia przy samym zaznaczaniu.
+
+Opcjonalny DTO `selection_groups` zapisuje sloty i stabilne ID. Odczyt
+wiąże je z nowymi obiektami, nie dawnymi referencjami. Błędny/cudzy/martwy
+członek, slot, typ lub duplikat odrzuca plik przed teardown. Śmierć nie powoduje
+dziedziczenia członkostwa przez nowy aktor. Starszy zapis/reset ma puste grupy.
+Rzeczywisty SaveManager przechowuje je obok oczekującego ruchu, produkcji i filtrów.
+
+GPU potwierdza przyciski, Ctrl/Shift, odczyt, pauzę i fokus LineEdit oraz 720p.
+Pierwszy test klawiszy wysyłał press/release w jednej klatce; helper zachowuje
+rzeczywisty odstęp między zdarzeniami. Początkowe FAIL/timeout są zachowane.
+Regresja zachowuje selekcję RTS, rozkazy, poradnik, kolejki i filtry. Pełnej
+regresji ani benchmarków dużej armii nie wykonano.
+
+Dowody: [reguły](SELECTION_GROUPS.md),
+[akceptacja](output/m2-selection-groups-acceptance.json),
+[klawisze/plik](output/m2-selection-groups-final-file.json),
+[regresja wejścia](output/m2-selection-groups-final-regression.json),
+[720p](output/selection-groups.png), [archiwum](output/m2-selection-groups-logs.zip).
+
+**Następne:** zadania obszarowe M3, dalsze zmierzone produkty i matryca
+dużych/naprzeciwległych grup. M2 ma teraz główne narzędzia kontroli, lecz
+nie zaliczono skali ani wszystkich przypadków ciasnych przejść.
+
+### M3 — ścinanie obecnych drzew z prostokąta
+
+**14 zestawów PASS, 199 asercji** w dobranej regresji. Kop / Ścinaj przyjmuje
+Alt + przeciągnięcie LPM pomiędzy punktami terenu; release wybiera obecne
+własne/neutralne drzewa w kolumnach X/Z. Podgląd nie daje zasobów i nie tworzy
+flagi kopania. Release nad HUD, utrata wejścia, zmiana narzędzia i pauza anulują gest.
+
+GameCommand v9 dodaje CHOP_AREA. Kolejka pomija już przyjęte cele, sprawdza
+limit 256 nowych drzew, dostępne intencje i ID przed pierwszym append oraz
+publikuje całość jednym sygnałem. Niepełna pojemność odrzuca całą partię.
+Intencje używają rzeczywistych ID drzew; odczyt, pauza i wznowienie nie ścinają
+ponownie ukończonych celów. Panel Zlecenia drzew daje współrzędne, stan,
+pauzę/wznowienie/usunięcie jednego celu.
+
+Native na CPU/GPU ścina jeden z dwóch celów, zapisuje drugi w pauzie, odczytuje,
+wznawia i uzyskuje dokładnie sześć kłód. Drzewo spoza obszaru pozostaje.
+GPU potwierdza prawdziwy gest, przyciski, brak przypadkowej flagi i anulowanie.
+Pierwszy assert begin wykonywał się przed przetworzeniem fizycznej kolejki;
+helper czeka teraz również na następną klatkę, zachowując prawdziwe wejście.
+Pojedyncze CHOP, intencje, produkcja, zaznaczanie, karty i kolejki przeszły regresje.
+
+To lista obecnych drzew, nie trwała ogólna flaga z automatycznym przyjęciem
+przyszłych drzew. Limity pracowników, zbieranie/sprzątanie/tunele oraz pełny
+model stref M3 są otwarte; nie dodano niezmierzonych materiałów/czasów.
+
+Dowody: [reguły](CHOP_AREA.md), [akceptacja](output/m3-chop-area-acceptance.json),
+[preflight/wejście](output/m3-chop-area-final-core-input.json),
+[rzeczywiste ścinanie](output/m3-chop-area-physics-first.json),
+[fizyka GPU](output/m3-chop-area-gpu-physics.json),
+[panel](output/m3-chop-area-queue-second.json),
+[intencje](output/m3-chop-area-intents-regression.json),
+[archiwum](output/m3-chop-area-logs.zip).
+
+### M3 — edycja priorytetów intencji
+
+**8 zestawów PASS, 83 asercje.** GameCommand v10 dodaje zmianę priorytetu
+−10…10 istniejącej własnej intencji. Panel produkcji i ścinania udostępnia
+pole liczbowe. Wyższy priorytet decyduje o następnej pracy; nie przerywa
+rozpoczętej, nie zeruje czasu ani nie zwraca zarezerwowanych materiałów.
+Automatyczne zależności dziedziczą priorytet i reagują na kolejną zmianę.
+Save/load zachowuje wybór. Błędny typ/zakres, nieaktualny ID, stara wersja
+rozkazu, ponowne wykonanie oraz pauza nie wywołują nieprawidłowej zmiany.
+Native CPU/GPU sprawdza wybór dalszego drzewa o wyższym priorytecie po odczycie.
+
+Dowody: [reguły](PRODUCTION_QUEUE.md),
+[akceptacja](output/m3-priority-acceptance.json),
+[archiwum](output/m3-priority-logs.zip).
+
+### M11 — trzy sloty ręczne i oddzielny autozapis
+
+Menu główne i pauza oferują trzy niezależne zapisy oraz odczyt autozapisu.
+Slot 1 zachowuje dotychczasowy plik. Domyślny autozapis co pięć minut aktywnej
+partii pomija pauzę, generowanie, demonstratory, zajętą transakcję i wynik gry.
+Nowa sesja zeruje timer; wybór slotu i przełącznik są pamiętane po restarcie.
+Każdy plik korzysta z istniejącej zweryfikowanej transakcji i własnej kopii.
+Przy autozapisie wybrany ręczny slot nie zmienia się. Uszkodzenie jednego
+slotu nie wpływa na pozostałe ani na bieżący świat.
+
+Sprawdzono niezależne odczyty, błąd tymczasowego pliku, uszkodzony slot,
+interwał i preferencje. GPU wykonuje kliknięcia zapisu, odczytu i przełącznika
+oraz sprawdza 720p. Pierwsze próby używały nieprzeskalowanych współrzędnych
+myszy; test uwzględnia teraz transformację viewportu. Zachowano raporty błędów.
+Dotychczasowe testy menu pauzy, pełnego save/load i katalogu przeszły regresję.
+Pełna matryca zabicia procesu, eksport, CI i końcowy odbiór M11 są otwarte.
+
+Dowody: [obsługa](SAVE_SLOTS.md), [720p](output/save-slots.png),
+[akceptacja](output/m11-save-slots-acceptance.json),
+[archiwum](output/m11-save-slots-logs.zip).
+
+M11: **5 zestawów PASS, 224 asercje**, obejmujące nowy zapis i interfejs,
+dotychczasowy save/load, przepływ menu oraz rejestr referencji.
+
+### M3 — panel pozostałych ręcznych intencji
+
+Kopanie pojedynczego celu, rozbiórka i przywołanie mają wspólny widok z nazwą,
+współrzędnymi, pauzą/wznowieniem, usunięciem i priorytetem. Narzędzia Przywołaj
+i Rozbierz udostępniają „Zlecenia pracy”; w narzędziu Kop selektor istniejącego
+panelu pozwala przejść ze ścinania do innych intencji. Lista zawiera wyłącznie
+ręczne zadania z trwałym ID, bez automatycznego transportu lub blueprintów.
+Do dwudziestu wierszy na stronę; sortowanie według priorytetu i ID dotyczy
+widoku, bez przestawiania listy menedżera ani przerywania rozpoczętej pracy.
+
+GPU sprawdza rodzaje celów, rzeczywiste przyciski, strzałkę priorytetu, zmianę
+widoku, kolejne strony, odczyt, blokadę w pauzie i 720p. Wielokrotne odświeżenie
+nie zmienia zadań ani licznika ID. Pierwszy test klikał ukryty panel po odczycie,
+który zgodnie z regułami wraca do Zaznacz; test wybiera ponownie narzędzie.
+Zachowano raport. Regresje obejmują intencje, produkcję, ścinanie i automatyzację.
+
+Dowody: [reguły](PRODUCTION_QUEUE.md), [ekran](output/manual-queue.png),
+[akceptacja](output/m3-manual-queue-acceptance.json),
+[archiwum](output/m3-manual-queue-logs.zip).
+Dalsze M3: trwałe ogólne strefy, zbieranie/sprzątanie/tunele, limity ekipy
+oraz kolejne zmierzone łańcuchy. Nie zaliczono pełnej regresji 151 zestawów.
+Panel pozostałych intencji: **8 zestawów PASS, 109 asercji** w dobranej regresji,
+z uwzględnieniem odczytu, rzeczywistego wejścia oraz zachowanej automatyzacji.
+
+Końcowy odbiór slotów po zerowaniu timera odczytu i regresji odzyskiwania: **7 zestawów PASS, 274 asercji**. Szczegóły i wcześniejsze próby zachowano w raporcie oraz archiwum M11. Sesję wdrażania zakończono przy 2% pozostałego limitu pięciogodzinnego; dalsze otwarte zadania pozostają w planie.
+
+### M3 — pauza i wznowienie kamieniołomów (13.10.2026)
+
+Karta każdej Kopalni ma Pauza/Wznów. Flaga zachowuje ekipę, geometrię i rewizję;
+wstrzymuje nowe podzadania oraz naliczanie czasu już rozpoczętego wydobycia.
+Pracownik może dokończyć dojście i dostawę wcześniej wydobytego surowca.
+Animacja oraz dźwięk kopania ustają. Wznowienie bieżącej sesji kontynuuje tę samą
+rezerwację i osiągnięty czas. Oczekujące potwierdzenie wydobycia pozostaje
+w kolejce świata; pauza nie usuwa bloku ani nie tworzy ID dropu. Wznowienie
+wykonuje je raz, a zmiana strefy/usunięcie flagi unieważniają stary cel.
+
+GameCommand v11 dodaje SET_MARKER_ACTIVE z ID, rewizją i booleanem. Odmowa
+błędnego payloadu, starej wersji, cudzej/nieaktualnej flagi, powtórzenia i pauzy
+gry następuje przed zmianą. Stan work_enabled ma opcjonalne pole checkpointu;
+niepoprawny typ odrzuca odczyt przed teardown, brak pola oznacza dawną aktywną
+flagę. Ekipy i częściowy czas automatycznych podzadań nadal nie są checkpointem:
+po odczycie potrzebny jest ręczny przydział, a pozostały blok ma nowe podzadanie.
+
+Native CPU/GPU bada rzeczywiste dojście, pauzę dłuższą od czasu kopania,
+zachowanie właściciela i czasu, zatrzymanie animacji oraz pojedynczy surowiec.
+Osobny przebieg bada ukończone kopanie oczekujące na aplikację świata.
+GPU sprawdza przyciski, kropki przydziału, plik ZSTD, odtworzoną kartę,
+pauzę gry i realne kliknięcie w 720p. Przycisk leży obok tytułu, zachowując
+odstęp od paska narzędzi. Diagnoza i poradnik wskazują pauzę kopalni.
+
+Pierwsze próby wykryły inferencję WeakRef, zbyt wczesny odczyt odroczonej karty,
+brak pola screen w kolejce kliknięcia i zwiększenie wysokości karty.
+Poprawiono kod i oczekiwanie fixture; zachowano raporty błędów oraz timeoutu.
+Regresje flag, górników, kart, GameCommand, zapisu, poradnika i katalogu przeszły.
+Pełnych 154 zestawów i benchmarków dużej armii nie uruchamiano.
+
+Dowody: [reguły](TASK_MARKERS.md), [ekran](output/marker-activity.png),
+[akceptacja](output/m3-marker-activity-acceptance.json),
+[archiwum](output/m3-marker-activity-logs.zip).
+Dalsze M3: trwałe ogólne strefy ścinania/zbierania/sprzątania, tunele,
+limity ekipy i kolejne zmierzone łańcuchy. Samo wstrzymanie kopalni nie
+zamyka pozostałego zakresu M3.
+
+Bieżący odbiór: **14 zestawów PASS, 477 asercji**; zestaw fizyki liczony osobno dla CPU i GPU.
+
+### M3 — limit nowych przydziałów ekipy kopalni (13.10.2026)
+
+**18 zestawów PASS, 442 asercje** w dobranej regresji. Karta Kopalnia ma pole
+Limit: 0 = bez limitu, 1–4096 = limit nowych przydziałów. Domyślne ustawienie
+zachowuje duże dotychczasowe ekipy. Obniżenie nie zwalnia członków, nie przerywa
+ich zadań ani nie upuszcza ładunku. Ponowne wskazanie tego samego członka nie
+restartuje pracy i nie zajmuje kolejnego miejsca. Rycerze nie zajmują miejsc
+przeznaczonych dla nowych górników.
+
+Grupowy ASSIGN_MARKER sprawdza miejsce na wszystkich nowych członków przed
+pierwszym abort lub anulowaniem oczekujących ruchów. Odmowa marker_capacity
+zachowuje poprzednie flagi, zadania i ruch; HUD wskazuje mniejsze zaznaczenie
+albo zwiększenie limitu. WorkerAI, TaskManager i sama flaga stosują ten sam
+warunek. Zwolnienie członka otwiera miejsce dopiero poniżej nowego limitu.
+
+GameCommand v12 dodaje SET_MARKER_LIMIT z ID, rewizją i całkowitym limitem.
+Stara wersja, payload poza zakresem/z błędnym typem, cudza/nieaktualna flaga
+oraz pauza gry nie zmieniają ustawienia. Opcjonalny worker_limit zachowuje
+limit w pliku; brak pola i dawne max_workers nadal oznaczają brak ograniczeń.
+Odczyt zachowuje dotychczasową zasadę ręcznego ponownego przydziału ekipy.
+
+Native CPU/GPU sprawdza dwóch fizycznie pracujących górników, obniżenie limitu,
+pauzę, niezmienione rezerwacje/czas, odmowę trzeciemu i dokładnie dwa dropy.
+GPU sprawdza szybkie strzałki, prawdziwy PPM, kropki, plik ZSTD i 720p.
+Regresja zachowuje m.in. 70-osobową domyślną ekipę, stare przydziały, rozkazy,
+pauzę kopalni, produkcję, filtry, odczyt i rejestr referencji.
+
+Wykryto rzeczywisty błąd kolejki wejścia: release nad HUD usuwał także polecenie
+SpinBox wysłane na press przed krokiem fizyki. Anulowanie gestów świata
+zachowuje teraz jawne polecenia kontrolek; pauza i utrata fokusu nadal czyszczą
+całość. Karta odświeża anulowane/odrzucone ustawienie do rzeczywistej wartości.
+Pierwsze próby wejścia miały też niespójne współrzędne/maski myszy i flagę pod
+panelem zaznaczonych jednostek. Fixture używa lokalnego wejścia viewportu,
+poprawnych masek i widocznej flagi. Błędne diagnostyczne zapytanie ray poza
+krokiem fizyki usunięto z testu; raporty wcześniejszych FAIL zachowano.
+
+Dowody: [reguły](TASK_MARKERS.md), [karta 720p](output/marker-worker-limit.png),
+[akceptacja](output/m3-marker-worker-limit-acceptance.json),
+[archiwum](output/m3-marker-worker-limit-logs.zip).
+Nie wykonano pełnej regresji 157 zestawów ani benchmarków armii. Dalej pozostają
+trwałe ogólne strefy ścinania/zbierania/sprzątania, tunele i kolejne zmierzone
+łańcuchy; limit kopalni nie domyka całego M3.

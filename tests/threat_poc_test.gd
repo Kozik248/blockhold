@@ -60,7 +60,7 @@ func _run() -> void:
 	_test_spawner()
 	_test_breach_and_crystal()
 	_test_interrupted_step()
-	_test_worker_cargo_panic()
+	await _test_worker_cargo_panic()
 	_test_worker_stock_panic()
 	_test_sensor_and_unreachable_refuge()
 	_test_reset_and_objective_support()
@@ -199,10 +199,23 @@ func _test_worker_cargo_panic() -> void:
 	_check(not drop.stored and not drop.freeze and drop.material_id == Catalog.BlockType.STONE, "panic drop preserves material and restores physics")
 	_check(not tasks.owns_task(task_id, worker.get_instance_id()) and tasks.tasks[0].state == TaskManager.TaskState.PENDING,
 		"abandoned construction releases its reservation into the queue")
-	for frame in range(120):
-		worker._physics_process(DT) # Enemy stays alive at its initial position.
+	# Let Jolt advance at its real timestep instead of mixing 0.05 s AI
+	# steps with move_and_slide's engine timestep. Enemy stays at the sighting.
+	world.set_physics_process(true)
+	worker.set_physics_process(true)
+	var start_position: Vector3 = worker.global_position
+	var physics_start := Engine.get_physics_frames()
+	for frame in range(600): # Ten simulated seconds at the default 60 Hz.
+		await physics_frame
+		if worker.current_cell == world.get_home_crystal().cell and not worker.is_moving:
+			break
 	_check(worker.state == WorkerAI.State.FLEEING and worker.current_cell == world.get_home_crystal().cell,
 		"worker reaches refuge and remains in panic even after moving away from the seen enemy")
+	var elapsed := float(Engine.get_physics_frames() - physics_start) / Engine.physics_ticks_per_second
+	_check(worker.global_position.distance_to(start_position) <= worker.move_speed * elapsed + 0.05,
+		"refuge movement respects configured speed across actual physics frames")
+	worker.set_physics_process(false)
+	world.set_physics_process(false)
 	_check(worker.current_task.is_empty() and _live_resources(world).size() == 1, "panic never reclaims work or duplicates cargo")
 	enemy.take_damage(enemy.max_health)
 	worker._physics_process(0.01)

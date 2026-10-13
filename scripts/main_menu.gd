@@ -2,8 +2,13 @@ class_name MainMenu
 extends Control
 
 const MenuTheme = preload("res://scripts/game_menu_theme.gd")
+const ModeRules = preload("res://scripts/mode_rules.gd")
+const SaveOptionsRow = preload("res://scripts/save_options_row.gd")
+var save_options: HBoxContainer
 @export_file("*.tscn") var game_scene := "res://scenes/main.tscn"
 var _switching := false
+var _mode: OptionButton
+var _mode_description: Label
 @onready var _start: Button = $Center/Card/Content/Start
 @onready var _load: Button = $Center/Card/Content/Load
 @onready var _options: Button = $Center/Card/Content/Options
@@ -18,6 +23,11 @@ func _ready() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	theme = MenuTheme.create()
+	_create_mode_selector()
+	save_options = SaveOptionsRow.new()
+	$Center/Card/Content.add_child(save_options)
+	$Center/Card/Content.move_child(save_options, _load.get_index())
+	save_options.selection_changed.connect(_refresh_load_button)
 	_start.pressed.connect(start_game)
 	_load.pressed.connect(load_game)
 	_options.pressed.connect(open_settings)
@@ -25,6 +35,29 @@ func _ready() -> void:
 	_settings.back_requested.connect(close_settings)
 	_refresh_load_button()
 	_start.grab_focus.call_deferred()
+
+
+func _create_mode_selector() -> void:
+	var content := $Center/Card/Content
+	_mode = OptionButton.new()
+	_mode.name = "Mode"
+	_mode.custom_minimum_size.y = 44
+	_mode.add_item("Sandbox — spokojna budowa", ModeRules.Mode.SANDBOX)
+	_mode.add_item("Invasion — obrona kryształu", ModeRules.Mode.INVASION)
+	content.add_child(_mode)
+	content.move_child(_mode, _start.get_index())
+	_mode_description = Label.new()
+	_mode_description.name = "ModeDescription"
+	_mode_description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_mode_description.add_theme_font_size_override("font_size", 16)
+	content.add_child(_mode_description)
+	content.move_child(_mode_description, _start.get_index())
+	_mode.item_selected.connect(_update_mode_description)
+	_update_mode_description(0)
+
+
+func _update_mode_description(index: int) -> void:
+	_mode_description.text = "Buduj i rozwijaj osadę bez najazdów." if index == 0 else "5 minut przygotowania. Odeprzyj 3 fale."
 
 
 func _input(event: InputEvent) -> void:
@@ -62,6 +95,7 @@ func _refresh_load_button() -> void:
 func _set_switching(value: bool) -> void:
 	_switching = value
 	_start.disabled = value
+	_mode.disabled = value
 	_options.disabled = value
 	_quit.disabled = value
 	if value:
@@ -79,7 +113,14 @@ func start_game() -> void:
 	var tree := get_tree()
 	tree.paused = false
 	# Wywołanie usuwa starą scenę i dodaje nową bez ręcznego free().
-	var error := tree.change_scene_to_file(game_scene)
+	var packed := load(game_scene) as PackedScene
+	var next := packed.instantiate() if packed != null else null
+	var error: Error = ERR_CANT_CREATE
+	if next != null and next.has_node("VoxelWorldManager"):
+		next.get_node("VoxelWorldManager").new_game_mode = _mode.get_selected_id()
+		error = tree.change_scene_to_node(next)
+	if error != OK and next != null:
+		next.free()
 	if error != OK:
 		_set_switching(false)
 		_status.text = "Nie udało się rozpocząć gry. Spróbuj ponownie."

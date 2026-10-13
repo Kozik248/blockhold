@@ -1,8 +1,66 @@
 # Blockhold: duże latające wyspy, logistyka i obrona
 
-**Audyt i plan pełnej gry (11.10.2026):** [PLAN_CASTLE_STORY.md](PLAN_CASTLE_STORY.md) opisuje bieżący stan, różnice względem Castle Story, kolejność etapów i warunki odbioru. Świeża walidacja obejmuje 68 z 70 zestawów: 64 PASS i 4 FAIL wynikające z założeń fixture'ów/wejścia/pollingu/budżetu kroków; warianty diagnostyczne i pierwszy backlog stabilizacji są opisane w planie. [Raport audytu](output/audit-2026-10-11.json).
+**Plan pełnej gry:** [PLAN_CASTLE_STORY.md](PLAN_CASTLE_STORY.md) opisuje różnice względem Castle Story, kolejność etapów i warunki odbioru. Audyt historyczny z 11.10.2026 obejmował 68 z 70 zestawów: 64 PASS i 4 FAIL; [raport audytu](output/audit-2026-10-11.json). Aktualna realizacja BH-000 i walidacja większego świata są opisane w sekcji 12 planu. [Uruchamianie regresji](REGRESSION.md), [rejestr zgodności BH-001](REFERENCE_REGISTER.md).
 
-Gotowy projekt dla Godot 4.4+ z wbudowanym Jolt. Zweryfikowano w lokalnym Godot 4.7.2. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
+Projekt zweryfikowano w lokalnym Godot 4.7.2 z Jolt. Konfiguracja nowej sceny używa API tej wersji. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
+
+**Sandbox / Invasion:** menu pozwala wybrać spokojną budowę albo obronę kryształu.
+Sandbox blokuje przeciwników; Invasion daje 5 minut przygotowania i trzy fale
+po 2, 4 i 6 wrogów, z przerwami po 60 sekund. Wszystkie fale trzeba rozstrzygnąć,
+aby zobaczyć zwycięstwo i statystyki. HUD pokazuje fazę i czas partii; zapis
+zachowuje wrogów, postęp fal i wynik, a restart zachowuje tryb.
+[Reguły i zapis sesji](GAME_SESSION.md), [fale i wynik](WAVE_DIRECTOR.md).
+
+**Trwałe zlecenia:** odczyt zachowuje ręczne ścinanie, produkcję, przyzwanie
+i rozbiórkę, wraz z celem i częściowym czasem pracy. Składniki i ładunki zachowują
+swoje ID; intencja rezerwuje je na nowo bez dawnego właściciela.
+[Format i próby z fizyką](TASK_INTENTS.md).
+
+**Sterowanie wybraną ekipą:** Stop, obrona punktu, atak PPM na wroga,
+atakowanie w drodze, uzbrojenie wybranych cywilów i Do pracy z odłożeniem
+mieczy. Rozkazy i pełny cel ruchu przetrwają zapis.
+[Panel, reguły i akceptacja](UNIT_ORDERS.md).
+Grupa zajmuje różne dostępne miejsca przy celu; ruch i rozkazy punktowe
+czekają na przebudowę nawigacji i samodzielnie się wznawiają. Oczekiwanie
+oraz indywidualne cele przechodzą zapis. [Przejścia i zakres](GROUP_MOVEMENT.md).
+Pracownicy zachowują odstępy, szukają obejścia i omijają zajęte miejsca pracy.
+Bezczynny cywil może ustąpić, a rozkaz Stop pozostaje wiążący.
+[Próby mijania, schodów i transportu](WORKER_TRAFFIC.md).
+Cywile/Rycerze zaznaczają własną klasę; Ctrl + 1–9 zapisuje grupy,
+1–9 je wywołuje, Shift dodaje. Grupy przechodzą zapis po ID.
+[Przyciski i skróty](SELECTION_GROUPS.md).
+
+**Ścinanie obszaru:** Kop / Ścinaj → Alt + przeciągnij LPM zleca obecne drzewa
+z prostokąta. Zlecenia drzew dają pauzę, wznowienie i usunięcie; cele przechodzą
+zapis. [Gest, bilans i zakres M3](CHOP_AREA.md).
+
+**Pomoc pierwszej partii:** poradnik obok katalogu prowadzi od surowców do
+obrony. Jego tytuł zwija podpowiedzi. Zaznaczenie jednostki pokazuje powód
+oczekiwania i sposób powrotu do pracy; różne stany grupy są też w podpowiedzi
+po najechaniu. Cele zalicza rzeczywista praca; zapis zachowuje cele, krok i
+zamknięcie poradnika. Magazyn wymaga deski z Pnia Cieśli; flaga kopania wymaga
+przydzielenia cywila. [Zakres i walidacja BH-006](FIRST_GAME_HELP.md).
+
+**Katalog gospodarki:** pięć zasobów i dwa istniejące przepisy są zdefiniowane
+osobno od wokseli. Zapis zachowuje zarówno rodzaj przedmiotu, jak i ID konkretnej
+sztuki; starsze zapisy przyjmują metadane bez zmiany kosztów i zasobów.
+[Format i migracja BH-007](ECONOMY_CATALOG.md).
+
+**Wyposażenie:** osobna definicja rycerza oraz ID miecza zachowywane w dostawie,
+stojaku, uzbrojeniu, powrocie do pracy i po śmierci. Stare zapisy otrzymują ID
+sprzętu przy odczycie. [Reguły i migracja](EQUIPMENT_IDENTITY.md).
+
+**Kolejka produkcji:** wybierz 1–20 partii i kliknij stanowisko. Przycisk Kolejka
+pozwala wstrzymać, wznowić lub usunąć konkretną partię z zachowaniem/zwrotem
+materiałów. [Sterowanie i zapis](PRODUCTION_QUEUE.md).
+Ten sam selektor uruchamia produkcję ciągłą lub do zapasu 1–100. Zakładka
+Automatyzacja pozwala zarządzać polityką; zapis zachowuje tryb, cel i postęp.
+Podpowiedzi wierszy wyjaśniają braki, pauzę i zapas pokryty zamówieniem.
+
+**Magazyny:** boczny przycisk otwiera wybór palety, rodzaju surowca i limitu
+dostaw 1–4. Zmiana reguły zachowuje obecne towary i przekierowuje kuriera.
+Panel pokazuje zawartość stosu osobno od obowiązujących zasad nowych dostaw.
+[Zasady i odczyt](STOCKPILE_FILTERS.md).
 
 **Monumentalne płaskowyże**: świat ma teraz **128×64×128**, czyli **1 048 576 komórek**, i 256 regionów chunków 16³. Powierzchnia szumu jest zaokrąglana do poziomów co 4 bloki, tworząc szerokie tarasy i strome klify; spód wyspy nadal zwęża się ku dołowi. Początkowe chunki są przygotowywane w tle z paskiem postępu i bezpiecznym wstrzymaniem agentów do gotowości kolizji. Zwiększono liczebność drzew i złóż, zakres kamery oraz cieni. Stare zapisy 64×48×64 są migrowane bez przesuwania encji. **415 nowych sprawdzeń PASS**, regresje oraz render GPU. Matematyka, parametry i pomiary: [MONUMENTAL_ISLANDS.md](MONUMENTAL_ISLANDS.md). [Podgląd](output/monumental-island-overview.png).
 
@@ -82,10 +140,23 @@ Kamera RTS: **WASD/strzałki**, **Q/E** (dół/góra), **MMB + ruch** (obrót), 
 2. Sprawdź **Project Settings > Physics > 3D > Physics Engine = Jolt Physics**. Projekt już zawiera to ustawienie. Po zmianie silnika zapisz i zrestartuj edytor.
 3. Naciśnij **F5 → Nowa Gra**. Scena startowa to teraz `scenes/main_menu.tscn`. Otwórz `scenes/main.tscn` i użyj **F6**, jeżeli chcesz uruchomić bezpośrednio samą grę. **ESC** pauzuje, a **Wznów** lub drugie ESC wznawia. Pauza zawiera **Zapisz Grę / Wczytaj Grę**; odczyt pozostaje zatrzymany do wybrania Wznów. **Ustawienia** są dostępne w obu menu; ESC z opcji wraca do pauzy, a dopiero kolejne ESC wznawia grę. Menu główne udostępnia Load po utworzeniu zapisu. Zniszczenie Kryształu otwiera ekran porażki z restartem.
 4. Wykonaj cykl opisany w [BALANCE_AND_AUTO_CRAFTING.md](BALANCE_AND_AUTO_CRAFTING.md): wydobądź kamień, zetnij drzewo, zbuduj Pień i zaplanuj magazyn/schody. Produkcja desek uruchomi się automatycznie. Ruda służy do mieczy i przywoływania cywilów, ale nie zastępuje kamienia do budowy. **Buduj → Mały klocek → LPM** stawia projekt przy wskazanej powierzchni. LPM na górze ducha planuje kolejne piętro. HUD pokazuje zadania, materiały, zapas i populację. Dodatkowego cywila zamawia **Summon → LPM na Kryształ**; utrata wszystkich cywilów uruchamia ratunek po 15 sekundach.
-5. **Shift+LPM** natychmiast niszczy wskazany blok (narzędzie testowania przerwań). **Home** resetuje mapę, zadania i ładunek. **1** wybiera wieżę, **2** pełny chunk, **3** wcześniejsze schody z ręcznym PPM, **4** autonomię. Bezpośrednie niszczenie jest dostępne przez Shift+LPM. Zwykłe LPM obsługuje wybrane narzędzie.
-6. W trybie wieży **Spacja** usuwa podstawę: teraz powstaje także surowiec z wykopanej podstawy, więc łącznie jest **35 ciał** (1 surowiec + 34 odłączone bloki). Gruz ze wszystkich rodzajów zniszczenia zachowuje ID materiału i może zgłosić HAUL.
+5. **F3** włącza i wyłącza tryb deweloperski, domyślnie wyłączony. Pomarańczowy opis w HUD pokazuje aktywne narzędzia. Dopiero w tym trybie **Shift+LPM** natychmiast niszczy blok, **Home** resetuje mapę, **1–8** wybierają demonstratory, **P** przełącza spawner, a **K** usuwa wrogów. Wyłączenie trybu anuluje oczekujące gesty i działania testowe. **F** nadal przezbraja za dostarczony miecz w normalnej grze. Opisy demonstratorów poniżej wymagają wcześniejszego F3.
+6. W trybie deweloperskim na mapie wieży **Spacja** usuwa podstawę: powstaje także surowiec z wykopanej podstawy, więc łącznie jest **35 ciał** (1 surowiec + 34 odłączone bloki). Gruz ze wszystkich rodzajów zniszczenia zachowuje ID materiału i może zgłosić HAUL.
 
 ## Architektura
+
+[Polecenia, trwałe ID i RNG sesji](GAME_COMMANDS.md): GameCommand waliduje 16 typów
+rozkazów RTS/gospodarki. Zapis zachowuje ID i fakcje pracowników, przeciwników,
+flag, drzew, stojaków i Kryształu oraz stan dwóch strumieni RNG. Dropy i zapasy
+mają ID zachowywane przy zamianie DebrisBlock ↔ StoredResource i w kolejce puli.
+Cargo i składniki dostarczone do zadania zachowują ID przy transporcie, zwrocie
+i odczycie. Wydobycie i rozbiórka przydzielają ID przed wymianą kolidera.
+Odzysk oczekujący na fale zawalenia ma ID zachowywane po odczycie i aktywacji
+gruzu. Projekty i ukończone budowle zachowują construction_id po budowie
+i odczycie; kopanie, produkcja i rozbiórka adresują ten numer wraz z generacją.
+[Rejestr parametrów](REFERENCE_CATALOG.md) ma powtarzalny eksport konfiguracji
+i 44 rekordy z pochodzeniem danych oraz polami pomiaru. Parametry Castle Story
+bez obserwacji wersji docelowej pozostają oznaczone jako do pomiaru.
 
 ```text
 Main (Node3D)
@@ -145,7 +216,7 @@ Statyczny voxel nie ma własnego węzła. Jest bajtem w `PackedByteArray` (1 048
 
 **Transakcja zawalenia:** wejście gracza trafia do kolejki, realizowanej w `_physics_process`. Najpierw usuwamy bloki w danych, uruchamiamy jeden BFS, przenosimy odłączone voxele do bufora oczekującego i jednokrotnie zastępujemy statyczny mesh oraz jego kolider. Potem tworzymy fizyczne klocki, maksymalnie 24 co 0,05 s, od dołu. Kolejne kliknięcie podczas zawalenia jest poprawnie obsługiwane. `PendingMesh` utrzymuje widoczność jeszcze nieaktywowanych bloków; nie ma kolizji ani roli podpory. To świadome uproszczenie kaskady w PoC.
 
-**Fizyka:** dokładny środek i orientacja voxela są przeliczane przez `global_transform`; `top_level=true` uniezależnia gruz od późniejszych transformacji rodzica. Gruz zawalonej konstrukcji ma rozmiar 1 m; surowiec z kopania, z upuszczenia i po dostawie ma rozmiar 0,4 m. Jeden blok reprezentuje jedną jednostkę materiału, niezależnie od wielkości modelu. Masa wynosi 2 kg. Jolt może automatycznie uśpić ciało; dodatkowo kod ustawia `state.sleeping=true` po 0,5 s kontaktu i małej prędkości liniowej oraz kątowej. Dopóki ciało leży w świecie, może zostać obudzone. Dopiero atomowe podniesienie wyłącza jego kolizje i usuwa węzeł. Gruz pod globalnym y=-30 jest usuwany (Kill-Z).
+**Fizyka:** dokładny środek i orientacja voxela są przeliczane przez `global_transform`; `top_level=true` uniezależnia gruz od późniejszych transformacji rodzica. Gruz zawalonej konstrukcji ma rozmiar 1 m; surowiec z kopania, z upuszczenia i po dostawie ma rozmiar 0,4 m. Jeden blok reprezentuje jedną jednostkę materiału, niezależnie od wielkości modelu. Masa wynosi 2 kg. Sen kontaktujących się brył wyznacza Jolt; kod nie wymusza uśpienia pojedynczych elementów stosu. Dopóki ciało leży w świecie, może zostać obudzone. Dopiero atomowe podniesienie wyłącza jego kolizje i zwraca ciało do puli. Gruz pod globalnym y=-30 jest usuwany (Kill-Z).
 
 ## Połączenie ręczne w edytorze
 
@@ -268,3 +339,22 @@ Projekt obejmuje **świat 128×64×128 z chunkami geometrii 16³**, proceduralne
 Dalsza architektura: `WorldManager` zarządza słownikiem chunków, a obecny bufor/mesher przenosimy do `VoxelChunk`. Próbkowanie ścian musi odczytywać sąsiadujące chunki; po edycji na granicy oznaczamy oba jako brudne. Spójność musi przechodzić przez granice chunków. `y=0` lokalnego chunka **nie jest** uniwersalnym fundamentem: dla latających wysp należy zdefiniować jawne kotwice lub stabilny rdzeń wyspy. Tylko tablice robocze i wyniki meshingu/BFS mogą trafić na wątki robocze; zmiany sceny i fizyki wracają na wątek główny z kontrolą wersji danych.
 
 Dokumentacja API: [ArrayMesh](https://docs.godotengine.org/en/stable/classes/class_arraymesh.html), [RigidBody3D](https://docs.godotengine.org/en/stable/classes/class_rigidbody3d.html), [Jolt Physics](https://docs.godotengine.org/en/stable/tutorials/physics/using_jolt_physics.html), [AStar3D](https://docs.godotengine.org/en/stable/classes/class_astar3d.html).
+
+W pauzie i menu głównym dostępne są trzy [sloty zapisu](SAVE_SLOTS.md)
+oraz oddzielny autozapis co pięć minut aktywnej partii. Slot pierwszy zachowuje
+stary plik. Autozapis można wyłączyć; jego odczyt nie pozwala na ręczne
+nadpisanie. Kolejki produkcji i ścinania umożliwiają zmianę priorytetu −10…10
+bez przerywania rozpoczętej pracy: [opis](PRODUCTION_QUEUE.md).
+
+W widoku „Pozostałe zlecenia” panelu [kolejki](PRODUCTION_QUEUE.md) można
+wstrzymać, wznowić, usunąć lub zmienić priorytet pojedynczego kopania,
+rozbiórki i przywołania. Każde zlecenie pokazuje rodzaj oraz współrzędne celu.
+
+Karty kopalni mają **Pauza/Wznów**: wstrzymują wydobycie i zachowują ekipę.
+Stan pauzy przetrwa zapis; po odczycie pracowników przypisuje się ponownie.
+[Szczegóły i granice odczytu](TASK_MARKERS.md).
+
+Na karcie Kopalnia można ustawić **limit nowych przydziałów ekipy**.
+0 oznacza brak limitu. Obniżenie nie usuwa obecnych górników; PPM z grupą,
+która nie mieści się w dostępnych miejscach, zachowuje jej wcześniejsze
+rozkazy. Limit przetrwa zapis: [reguły](TASK_MARKERS.md).

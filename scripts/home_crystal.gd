@@ -1,5 +1,6 @@
 class_name HomeCrystal
 extends Node3D
+var faction_id: int = Faction.Id.PLAYER
 
 const Catalog = preload("res://scripts/block_catalog.gd")
 ## Cel oblężenia. cell wskazuje solidny blok POD kryształem.
@@ -120,6 +121,8 @@ func _ready() -> void:
 
 func configure(world: Node3D) -> void:
 	_world = world
+	if world.has_method("get_entity_id"):
+		world.get_entity_id(self)
 	global_position = _world.to_global(Vector3(cell) + Vector3(0.5, 1.0, 0.5))
 
 
@@ -143,6 +146,8 @@ func is_alive() -> bool:
 func take_damage(amount: int) -> void:
 	if amount <= 0 or not is_alive():
 		return
+	if is_instance_valid(_world) and _world.game_session.active and _world.game_session.status == 2:
+		return # Rozstrzygnięte zwycięstwo nie przyjmuje spóźnionego ciosu.
 	health = maxi(0, health - amount)
 	health_changed.emit(health, max_health)
 	if health == 0:
@@ -199,7 +204,7 @@ func _adjacent_cells() -> Array[Vector3i]:
 	return candidates
 
 
-func get_access_cell(from_cell: Vector3i) -> Vector3i:
+func get_access_cell(from_cell: Vector3i, worker: WorkerAI = null) -> Vector3i:
 	if not _usable():
 		return INVALID
 	var nav: VoxelPathfinder = _world.get_node("VoxelPathfinder")
@@ -208,6 +213,7 @@ func get_access_cell(from_cell: Vector3i) -> Vector3i:
 	for stand in _adjacent_cells():
 		if not can_access_from(stand):
 			continue
+		if worker != null and not _world.worker_traffic.stand_available(worker, stand): continue
 		var route := nav.find_path_from_occupied_start(from_cell, stand)
 		if not route.is_empty() and route.size() < distance:
 			best = stand

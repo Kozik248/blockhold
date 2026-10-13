@@ -2,7 +2,7 @@ class_name PlayerController
 extends Node
 ## Intencje kliknięć są kolejkowane, a raycasty wykonywane wyłącznie w fizyce.
 
-enum Mode { SELECT, QUARRY, BUILD, CRAFT, SUMMON, MINE, DECONSTRUCT }
+enum Mode { SELECT, QUARRY, BUILD, CRAFT, SUMMON, MINE, DECONSTRUCT, STORAGE }
 
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
@@ -17,11 +17,18 @@ const SELECTION_DRAG_THRESHOLD := 6.0
 
 var mode := Mode.SELECT
 var selected_workers: Array[WorkerAI] = []
+var _unit_point_order := -1
+var _unit_panel_time := 0.0
 var is_dragging_selection := false
 var _selection_button_down := false
 var _selection_start := Vector2.ZERO
 var _selection_pointer := Vector2.ZERO
 var _selection_box: SelectionMarquee
+var _chop_area_down := false
+var _chop_area_dragging := false
+var _chop_area_start := Vector2.ZERO
+var _chop_area_pointer := Vector2.ZERO
+var _chop_area_cell := Vector3i(-1, -1, -1)
 var selected_block: Catalog.BlockType = Catalog.BlockType.STONE
 var block_rotation := 0 # Ćwierćobroty wokół Y, 0..3.
 var _world: VoxelWorldManager
@@ -71,6 +78,19 @@ func _ready() -> void:
 	_hud = get_node(hud_path) as MainHUD
 	_marker = get_node(quarry_marker_path) as QuarryMarker
 	_hud.tool_selected.connect(set_mode)
+	_hud.unit_order_requested.connect(_queue_unit_order)
+	_hud.selection_class_requested.connect(func(role: int): select_role(role, Input.is_key_pressed(KEY_SHIFT)))
+	_hud.selection_group_requested.connect(func(slot: int, storing: bool):
+		if storing: store_selection_group(slot)
+		else: recall_selection_group(slot, Input.is_key_pressed(KEY_SHIFT)))
+	_hud.intent_edit_requested.connect(_queue_intent_edit)
+	_hud.intent_priority_requested.connect(_queue_intent_priority)
+	_hud.marker_activity_requested.connect(func(id: int, revision: int, active: bool):
+		if _world.can_issue_orders(): _clicks.append({"action": "marker_activity", "screen": Vector2.ZERO, "target_id": id, "revision": revision, "active": active}))
+	_hud.marker_worker_limit_requested.connect(func(id: int, revision: int, limit: int):
+		if _world.can_issue_orders(): _clicks.append({"action": "marker_limit", "screen": Vector2.ZERO, "target_id": id, "revision": revision, "limit": limit}))
+	_hud.production_policy_edit_requested.connect(_queue_production_policy_edit)
+	_hud.stockpile_filter_requested.connect(_queue_stockpile_filter)
 	_hud.block_selected.connect(select_block)
 	_hud.quarry_size_changed.connect(_on_quarry_size_changed)
 	_hud.quarry_confirmed.connect(_confirm_quarry)
@@ -105,17 +125,20 @@ func _ghost_material(color: Color) -> StandardMaterial3D:
 
 
 func set_mode(next_mode: int) -> void:
+	_unit_point_order = -1
 	_clicks.clear()
 	_cancel_selection_drag()
+	_cancel_chop_area()
 	_cancel_build_drag()
 	_cancel_quarry()
 	mode = next_mode as Mode
+	_refresh_unit_panel()
 	_hud.set_mode(mode)
 	_hide_preview()
 	if mode == Mode.SELECT:
 		_hud.set_status("LPM: wybierz / zaznacz grupę · PPM: ruch lub przydział do flagi (%d zaznaczonych)" % selected_workers.size())
 	elif mode == Mode.MINE:
-		_hud.set_status("LPM: flaga kopania lub ścinanie drzewa · kliknij flagę: przydział i przesuwanie")
+		_hud.set_status("LPM: flaga lub pojedyncze drzewo · Alt + przeciągnij LPM: ścinanie obszaru · PPM: zakończ")
 	elif mode == Mode.QUARRY:
 		_hud.set_status("LPM: ustaw początek kamieniołomu")
 	elif mode == Mode.CRAFT:
@@ -124,6 +147,8 @@ func set_mode(next_mode: int) -> void:
 		_hud.set_status("LPM na Kryształ: przyzwij cywila · koszt: 1 ruda · praca: 3 s · PPM: zakończ · Esc: pauza")
 	elif mode == Mode.DECONSTRUCT:
 		_hud.set_status("LPM na ukończoną konstrukcję: rozbiórka · praca: 2 s · zwrot kosztu budowy · PPM: zakończ")
+	elif mode == Mode.STORAGE:
+		_hud.set_status("LPM na Magazyn: filtr surowca i limit kolejnych dostaw · obecne przedmioty są zachowane")
 	else:
 		_update_build_status()
 
@@ -205,13 +230,17 @@ func _update_build_status() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _chop_area_down and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		if _hud.is_pointer_over_ui(event.position) or not get_viewport().get_visible_rect().has_point(event.position):
+			_cancel_world_clicks()
+			_cancel_chop_area()
 	if _world.is_world_loading():
 		return
 	# GUI can consume a release before _unhandled_input. Observe only an
 	# already active gesture here; releasing over a panel cancels the plan.
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed \
 			and (_hud.is_pointer_over_ui(event.position) or not get_viewport().get_visible_rect().has_point(event.position)):
-		_clicks.clear()
+		_cancel_world_clicks()
 		_cancel_selection_drag()
 		_cancel_build_drag()
 		_cancel_marker_drag(true)
@@ -226,7 +255,7 @@ func _input(event: InputEvent) -> void:
 			_drag_pointer = event.position
 		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			if _hud.is_pointer_over_ui(event.position) or not get_viewport().get_visible_rect().has_point(event.position):
-				_clicks.clear()
+				_cancel_world_clicks()
 				_cancel_build_drag()
 	# Camera handles scroll in _unhandled_input. Reserve only unmodified
 	# world-space Build scroll here; sliders and other GUI keep their input.
@@ -244,6 +273,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _world.enable_controls or _world.is_world_loading() or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
+		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		if key >= KEY_1 and key <= KEY_9 and not event.alt_pressed and not event.meta_pressed \
+				and (not _world.developer_mode or event.ctrl_pressed) and _world.can_issue_orders():
+			var focused := get_viewport().gui_get_focus_owner()
+			if focused is LineEdit or focused is TextEdit: return
+			var slot: int = key - KEY_1 + 1
+			if event.ctrl_pressed: store_selection_group(slot)
+			else: recall_selection_group(slot, event.shift_pressed)
+			get_viewport().set_input_as_handled()
+			return
 		if event.keycode == KEY_ESCAPE:
 			var flow := get_node_or_null("../GameFlowManager")
 			if flow != null and flow.owns_game_scene():
@@ -253,7 +292,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif mode == Mode.BUILD and (event.physical_keycode == KEY_R or event.keycode == KEY_R):
 			_rotate_block(1)
 			get_viewport().set_input_as_handled()
-	elif event is InputEventMouseMotion and (is_dragging_build or is_dragging_marker or _selection_button_down):
+	elif event is InputEventMouseMotion and (is_dragging_build or is_dragging_marker or _selection_button_down or _chop_area_down):
+		if _chop_area_down:
+			_chop_area_pointer = event.position
+			_selection_box.show_drag(_chop_area_start, _chop_area_pointer)
 		if _selection_button_down:
 			_selection_pointer = event.position
 			_refresh_selection_box()
@@ -279,10 +321,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not _world.can_issue_orders():
 			return
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.shift_pressed:
-				return # Existing world debug removal owns Shift+LMB.
+			if _unit_point_order >= 0:
+				_clicks.append({"screen": event.position, "action": "unit_point", "kind": _unit_point_order})
+				_unit_point_order = -1
+				get_viewport().set_input_as_handled()
+				return
+			if event.shift_pressed and _world.developer_mode:
+				return # Opt-in world debug removal owns Shift+LMB.
 			var click := {"screen": event.position, "mode": mode,
-				"block": selected_block, "rotation": block_rotation}
+				"block": selected_block, "rotation": block_rotation, "batches": _hud.craft_batches,
+				"production_mode": _hud.production_mode}
 			if mode == Mode.BUILD:
 				is_dragging_build = true
 				_build_button_down = true
@@ -294,13 +342,18 @@ func _unhandled_input(event: InputEvent) -> void:
 				_selection_start = event.position
 				_selection_pointer = event.position
 				click.action = "select_begin"
+			elif mode == Mode.MINE and event.alt_pressed:
+				_chop_area_down = true
+				_chop_area_start = event.position
+				_chop_area_pointer = event.position
+				click.action = "chop_area_begin"
 			_clicks.append(click)
 			get_viewport().set_input_as_handled()
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			var allow_move := mode == Mode.SELECT
 			if allow_move:
 				_cancel_selection_drag()
-				_clicks.clear()
+				_cancel_world_clicks()
 			else:
 				set_mode(Mode.SELECT)
 			# Sprawdzenie flagi jest odroczone do fizyki. Przydział ma priorytet
@@ -324,6 +377,10 @@ func _rotate_block(direction: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	_prune_selection()
+	_unit_panel_time -= delta
+	if _unit_panel_time <= 0.0:
+		_unit_panel_time = 0.25
+		_refresh_unit_panel()
 	if not _world.enable_controls or not _world.can_issue_orders() or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_clear_pending_input()
 		_hide_preview()
@@ -331,7 +388,9 @@ func _physics_process(delta: float) -> void:
 	if _quarry_commit:
 		_quarry_commit = false
 		if _quarry_active:
-			var marker := _world.create_quarry_marker(_confirmed_anchor, _confirmed_size)
+			var result := _issue_world_command(GameCommand.Kind.QUARRY, _confirmed_anchor,
+				{"size": _confirmed_size, "preserve_stairs": true})
+			var marker := _world.resolve_entity(int(result.get("entity_id", 0))) as TaskMarker3D
 			_cancel_quarry()
 			if marker != null:
 				_select_task_marker(marker)
@@ -353,11 +412,69 @@ func _physics_process(delta: float) -> void:
 
 func _handle_world_click(click: Dictionary) -> void:
 	var screen: Vector2 = click["screen"]
+	if click.get("action", "") == "stockpile_filter":
+		var cell: Vector3i = click.cell
+		var command := _world.make_game_command(GameCommand.Kind.SET_STOCKPILE_FILTER, [], cell,
+			int(click.target_id), _world.get_command_target_revision(cell),
+			{"material_key": str(click.material_key), "max_count": int(click.max_count)})
+		var result := _world.execute_game_command(command)
+		_hud.set_status("Filtr magazynu zastosowany; obecne przedmioty zachowane" if result.accepted > 0 else "Magazyn jest już niedostępny")
+		return
+	if click.get("action", "") == "policy_edit":
+		var cell: Vector3i = click.cell
+		var command := _world.make_game_command(GameCommand.Kind.SET_PRODUCTION_POLICY, [], cell,
+			int(click.target_id), _world.get_command_target_revision(cell),
+			{"mode": int(click.mode), "limit": int(click.limit), "active": bool(click.active)})
+		_world.execute_game_command(command)
+		_hud.production_queue_panel.refresh(_world.get_node("TaskManager"))
+		return
+	if click.get("action", "") == "intent_priority":
+		var command := _world.make_game_command(GameCommand.Kind.SET_INTENT_PRIORITY, [], Vector3i.ZERO,
+			int(click.intent_id), 0, {"priority": int(click.priority)})
+		_world.execute_game_command(command)
+		_hud.production_queue_panel.refresh(_world.get_node("TaskManager"))
+		return
+	if click.get("action", "") == "marker_activity":
+		var command := _world.make_game_command(GameCommand.Kind.SET_MARKER_ACTIVE, [], Vector3i.ZERO,
+			int(click.target_id), int(click.revision), {"active": bool(click.active)})
+		var result := _world.execute_game_command(command)
+		_hud.set_status(("Kopalnia wznowiona." if click.active else "Kopalnia wstrzymana; ekipa pozostaje przypisana.") if result.accepted > 0 else "Flaga jest już niedostępna.")
+		return
+	if click.get("action", "") == "marker_limit":
+		var command := _world.make_game_command(GameCommand.Kind.SET_MARKER_LIMIT, [], Vector3i.ZERO,
+			int(click.target_id), int(click.revision), {"limit": int(click.limit)})
+		var result := _world.execute_game_command(command)
+		if result.accepted == 0:
+			var marker := _world.resolve_entity(int(click.target_id)) as TaskMarker3D
+			if marker != null:
+				var card := _hud.get_marker_card(marker.get_instance_id())
+				if card != null: card.set_worker_limit_control(marker.worker_limit)
+		_hud.set_status("Limit nowych przydziałów: %s. Obecna ekipa pozostaje." % ("bez limitu" if click.limit == 0 else str(click.limit)) if result.accepted > 0 else "Flaga jest już niedostępna.")
+		return
+	if click.get("action", "") == "intent_edit":
+		var kind := GameCommand.Kind.CANCEL_INTENT if bool(click.cancel) else GameCommand.Kind.SET_INTENT_ACTIVE
+		var payload := {} if bool(click.cancel) else {"active": bool(click.active)}
+		var command := _world.make_game_command(kind, [], Vector3i.ZERO, int(click.intent_id), 0, payload)
+		var result := _world.execute_game_command(command)
+		_hud.set_status("Zlecenie usunięte; niewykorzystane materiały wracają do gospodarki" if bool(click.cancel) and result.accepted > 0
+			else ("Zlecenie wznowione" if bool(click.active) else "Zlecenie wstrzymane; materiały są zwalniane") if result.accepted > 0 else "Zlecenie jest już niedostępne")
+		_hud.production_queue_panel.refresh(_world.get_node("TaskManager"))
+		return
+	if click.get("action", "") == "unit_order":
+		_issue_selected_unit_order(int(click.kind))
+		return
+	if click.get("action", "") == "unit_point":
+		var cell := _world.pick_mine_cell(screen)
+		if cell != VoxelWorldManager.NO_BUILD_HIT:
+			_issue_selected_unit_order(int(click.kind), cell)
+		return
 	if click.get("action", "") == "context_order":
 		_issue_context_order(screen, click.get("allow_move", true))
 		return
 	if click.get("action", "") == "release":
-		if is_dragging_marker:
+		if _chop_area_dragging:
+			_finish_chop_area(screen)
+		elif is_dragging_marker:
 			_update_marker_drag(screen)
 			_cancel_marker_drag(false)
 		elif is_dragging_build:
@@ -365,8 +482,15 @@ func _handle_world_click(click: Dictionary) -> void:
 		elif is_dragging_selection:
 			_finish_selection_drag(screen)
 		return
+	if click.get("action", "") == "chop_area_begin":
+		_chop_area_cell = _world.pick_mine_cell(screen)
+		if _chop_area_cell == VoxelWorldManager.NO_BUILD_HIT: _cancel_chop_area()
+		else: _chop_area_dragging = true
+		return
 	var picked_marker := _world.pick_task_marker(screen)
 	if picked_marker != null:
+		if picked_marker._world != _world or picked_marker.faction_id != Faction.Id.PLAYER:
+			return
 		_select_task_marker(picked_marker)
 		_begin_marker_drag(screen)
 		return
@@ -376,12 +500,13 @@ func _handle_world_click(click: Dictionary) -> void:
 		Mode.MINE:
 			var tree := _world.pick_tree(screen)
 			if tree != null:
-				var accepted := _world.request_chop(tree)
+				var command := _world.make_game_command(GameCommand.Kind.CHOP, [], Vector3i.ZERO, _world.get_entity_id(tree))
+				var accepted: bool = _world.execute_game_command(command).accepted > 0
 				_hud.set_status("Zlecono ścięcie drzewa · 3 kłody" if accepted else "Drzewo jest niedostępne")
 				return
 			var cell := _world.pick_mine_cell(screen)
 			if cell != VoxelWorldManager.NO_BUILD_HIT:
-				var accepted := _world.request_mine(cell)
+				var accepted: bool = _issue_world_command(GameCommand.Kind.MINE, cell).accepted > 0
 				_hud.set_status("Ustawiono flagę kopania · zaznacz ekipę i PPM na flagę" if accepted else "Ten blok nie może otrzymać zlecenia")
 		Mode.BUILD:
 			if click.get("action", "single") == "begin":
@@ -392,19 +517,38 @@ func _handle_world_click(click: Dictionary) -> void:
 				return
 			var cell := _world.pick_build_cell(screen)
 			if cell != VoxelWorldManager.NO_BUILD_HIT:
-				var accepted := _world.request_blueprint(cell, int(click["block"]) as Catalog.BlockType, int(click["rotation"]))
+				var accepted: bool = _issue_world_command(GameCommand.Kind.BLUEPRINT, cell,
+					{"block": int(click["block"]), "rotation": int(click["rotation"])}).accepted > 0
 				_hud.set_status("Projekt postawiony · koszt: %s · R / rolka: obrót" % Catalog.cost_text(int(click["block"]) as Catalog.BlockType) if accepted else "Brak miejsca lub podparcia dla tego projektu")
 		Mode.CRAFT:
 			var cell := _world.pick_mine_cell(screen)
 			if cell == VoxelWorldManager.NO_BUILD_HIT:
 				_hud.set_status("Wybierz ukończony Pień Cieśli lub Kuźnię")
 				return
-			var accepted: bool = _world.request_craft(cell)
-			if accepted:
+			var batches := int(click.get("batches", 1))
+			var production_mode := int(click.get("production_mode", 0))
+			if production_mode != 0:
+				var payload := {"mode": 0 if production_mode == 3 else production_mode,
+					"limit": batches, "active": production_mode != 3}
+				var policy_result := _issue_world_command(GameCommand.Kind.SET_PRODUCTION_POLICY, cell, payload)
+				_hud.set_status(("Produkcja ciągła włączona" if production_mode == 1 else
+					"Produkcja do zapasu %d włączona" % batches if production_mode == 2 else "Automatyczna produkcja wyłączona")
+					if policy_result.accepted > 0 else "Wybierz ukończone stanowisko produkcji")
+				return
+			var result := _issue_world_command(GameCommand.Kind.CRAFT, cell, {"batches": batches})
+			var accepted := int(result.accepted)
+			if accepted > 0:
 				var station_id := int(_world.get_voxel_material(cell)) as Catalog.BlockType
-				_hud.set_status("Zlecono: %s · czeka na składniki i pracownika" % Catalog.craft_text(station_id))
+				_hud.set_status("Zlecono %d partii: %s · czeka na składniki i pracownika" % [accepted, Catalog.craft_text(station_id)])
 			else:
-				_hud.set_status("Wybierz ukończony Pień Cieśli lub Kuźnię · projekt nie produkuje")
+				_hud.set_status("Kolejka jest pełna — zmniejsz liczbę partii lub poczekaj na ukończenie zleceń" if result.reason == "queue_capacity"
+					else "Nie można przyjąć partii · sprawdź ukończenie stanowiska i dostępność świata")
+		Mode.STORAGE:
+			var cell := _world.pick_mine_cell(screen)
+			if cell != VoxelWorldManager.NO_BUILD_HIT and _world.get_warehouse().has_stockpile(cell):
+				_hud.stockpile_filter_panel.open_for(_world, cell)
+			else:
+				_hud.set_status("Wybierz ukończoną płytkę Magazynu")
 		Mode.DECONSTRUCT:
 			# The same physics-only picking supports greedy structures and
 			# functional prefabs. Ownership, not a shared terrain ID, decides.
@@ -412,8 +556,8 @@ func _handle_world_click(click: Dictionary) -> void:
 			if cell == VoxelWorldManager.NO_BUILD_HIT or not _world.can_deconstruct(cell):
 				_hud.set_status("Wybierz ukończoną konstrukcję gracza · teren i projekty nie podlegają rozbiórce")
 				return
-			var task_id: int = _world.get_task_manager().add_deconstruct_task(cell)
-			_hud.set_status("Zlecono rozbiórkę · cywil odzyska materiały po 2 s pracy" if task_id >= 0
+			var accepted: bool = _issue_world_command(GameCommand.Kind.DECONSTRUCT, cell).accepted > 0
+			_hud.set_status("Zlecono rozbiórkę · cywil odzyska materiały po 2 s pracy" if accepted
 				else "Nie można zlecić rozbiórki tej konstrukcji")
 		Mode.QUARRY:
 			var anchor := _world.pick_mine_cell(screen)
@@ -425,7 +569,7 @@ func _handle_world_click(click: Dictionary) -> void:
 			if not _pick_home_crystal(screen):
 				_hud.set_status("Wybierz bezpośrednio żywy Kryształ")
 				return
-			var accepted := _world.request_summon()
+			var accepted: bool = _issue_world_command(GameCommand.Kind.SUMMON).accepted > 0
 			_hud.set_status("Zlecono przyzwanie · czeka na 1 rudę i cywila" if accepted
 				else "Kryształ jest niedostępny — przyzwanie nie zostało zlecone")
 
@@ -453,6 +597,7 @@ func _pick_home_crystal(screen: Vector2) -> bool:
 func _is_selectable(worker: WorkerAI) -> bool:
 	return is_instance_valid(worker) and worker.is_inside_tree() and not worker.is_queued_for_deletion() \
 		and worker.is_alive() and worker.is_visible_in_tree() and worker._world == _world \
+		and worker.faction_id == Faction.Id.PLAYER \
 		and worker.is_in_group("voxel_workers")
 
 
@@ -467,6 +612,7 @@ func set_selected_workers(workers: Array[WorkerAI]) -> void:
 			if worker.died.is_connected(_on_selected_worker_died):
 				worker.died.disconnect(_on_selected_worker_died)
 	selected_workers = accepted
+	_refresh_unit_panel()
 	for worker: WorkerAI in selected_workers:
 		worker.set_selected(true)
 		worker.died.connect(_on_selected_worker_died)
@@ -547,6 +693,22 @@ func _cancel_selection_drag() -> void:
 
 
 func _pick_worker(screen: Vector2) -> WorkerAI:
+	var candidates: Array = []
+	for worker: WorkerAI in _world.get_workers():
+		if _is_selectable(worker):
+			candidates.append(worker)
+	return _pick_capsule_actor(screen, candidates) as WorkerAI
+
+
+func _pick_enemy(screen: Vector2) -> EnemyAI:
+	var candidates: Array = []
+	for enemy: EnemyAI in _world.get_node("Enemies").get_children():
+		if enemy.is_alive() and enemy.faction_id == Faction.Id.HOSTILE:
+			candidates.append(enemy)
+	return _pick_capsule_actor(screen, candidates) as EnemyAI
+
+
+func _pick_capsule_actor(screen: Vector2, candidates: Array) -> Node3D:
 	# Kapsułki mają collision_layer=0 (nie blokują siebie). Ray/capsule jest
 	# analityczny, więc zaznaczanie nie wymaga nowych Area3D w broadphase Jolt.
 	var camera := get_viewport().get_camera_3d()
@@ -555,10 +717,8 @@ func _pick_worker(screen: Vector2) -> WorkerAI:
 	var origin := camera.project_ray_origin(screen)
 	var direction := camera.project_ray_normal(screen)
 	var nearest := camera.far
-	var picked: WorkerAI
-	for worker: WorkerAI in _world.get_workers():
-		if not _is_selectable(worker):
-			continue
+	var picked: Node3D
+	for worker: Node3D in candidates:
 		var collider := worker.get_node_or_null("CollisionShape3D") as CollisionShape3D
 		if collider == null or not collider.shape is CapsuleShape3D:
 			continue
@@ -614,16 +774,147 @@ func _issue_context_order(screen: Vector2, allow_move: bool = true) -> void:
 		if allow_move:
 			_hud.set_status("Najpierw zaznacz pracownika lub grupę jednostek")
 		return
+	if allow_move:
+		var enemy := _pick_enemy(screen)
+		if enemy != null:
+			_issue_selected_unit_order(GameCommand.Kind.ATTACK, Vector3i.ZERO, _world.get_entity_id(enemy))
+			return
+		if _world._pick_weapon_rack(screen):
+			issue_selected_rearm(_world._picked_rack)
+			_world._picked_rack = null
+			return
 	var marker := _world.pick_task_marker(screen)
 	if marker != null:
-		var accepted := 0
-		for worker: WorkerAI in selected_workers:
-			if worker.command_assign_marker(marker):
-				accepted += 1
-		_hud.set_status("Przydział do flagi: %d/%d jednostek · górnikami mogą być cywile" % [accepted, selected_workers.size()])
+		var command := _world.make_game_command(GameCommand.Kind.ASSIGN_MARKER,
+			_selected_entity_ids(), Vector3i.ZERO, _world.get_entity_id(marker), marker.revision)
+		var result := _world.execute_game_command(command)
+		_show_order_result(result, selected_workers.size(), "Przydział do flagi (cywile)")
 		return
 	if allow_move:
 		_issue_direct_move(screen)
+
+
+func _refresh_unit_panel() -> void:
+	if not is_instance_valid(_hud):
+		return
+	var knights := 0
+	for worker: WorkerAI in selected_workers:
+		if is_instance_valid(worker) and worker.role == WorkerAI.Role.KNIGHT:
+			knights += 1
+	_hud.update_unit_selection(selected_workers.size(), knights, mode == Mode.SELECT)
+
+
+func select_role(role: int, additive: bool = false) -> void:
+	if not _world.can_issue_orders() or role not in [WorkerAI.Role.CIVILIAN, WorkerAI.Role.KNIGHT]: return
+	var chosen: Array[WorkerAI] = []
+	if additive: chosen.assign(selected_workers)
+	for worker: WorkerAI in _world.get_workers():
+		if _is_selectable(worker) and worker.role == role and worker not in chosen: chosen.append(worker)
+	set_mode(Mode.SELECT)
+	set_selected_workers(chosen)
+	_hud.set_status("Zaznaczono %d jednostek · Ctrl + 1–9 zapisuje grupę" % selected_workers.size())
+
+
+func store_selection_group(slot: int) -> void:
+	if not _world.can_issue_orders(): return
+	_prune_selection()
+	var count: int = _world.selection_groups.store(slot, selected_workers)
+	_hud.set_status("Grupa %d: zapisano %d jednostek · %d wywołuje, Shift + %d dodaje" % [slot, count, slot, slot])
+
+
+func recall_selection_group(slot: int, additive: bool = false) -> void:
+	if not _world.can_issue_orders(): return
+	var chosen: Array[WorkerAI] = []
+	if additive: chosen.assign(selected_workers)
+	for worker: WorkerAI in _world.selection_groups.members(slot):
+		if _is_selectable(worker) and worker not in chosen: chosen.append(worker)
+	set_mode(Mode.SELECT)
+	set_selected_workers(chosen)
+	_hud.set_status("Grupa %d: wybrano %d jednostek" % [slot, selected_workers.size()])
+
+
+func _queue_unit_order(kind: int) -> void:
+	if not _world.can_issue_orders():
+		return
+	if kind in [GameCommand.Kind.DEFEND, GameCommand.Kind.ATTACK_MOVE]:
+		set_mode(Mode.SELECT)
+		_unit_point_order = kind
+		_hud.set_status("Wskaż punkt na terenie dla wybranych rycerzy")
+	else:
+		_clicks.append({"screen": Vector2.ZERO, "action": "unit_order", "kind": kind})
+
+
+func _queue_intent_priority(intent_id: int, priority: int) -> void:
+	if not _world.can_issue_orders() or get_tree().paused: return
+	_clicks.append({"screen": Vector2.ZERO, "action": "intent_priority", "intent_id": intent_id, "priority": priority})
+
+
+func _queue_intent_edit(intent_id: int, active: bool, cancel: bool) -> void:
+	if not _world.can_issue_orders() or get_tree().paused:
+		return
+	_clicks.append({"screen": Vector2.ZERO, "action": "intent_edit", "intent_id": intent_id, "active": active, "cancel": cancel})
+
+
+func _queue_production_policy_edit(cell: Vector3i, target_id: int, mode: int, limit: int, active: bool) -> void:
+	if not _world.can_issue_orders() or get_tree().paused: return
+	_clicks.append({"screen": Vector2.ZERO, "action": "policy_edit", "cell": cell,
+		"target_id": target_id, "mode": mode, "limit": limit, "active": active})
+
+
+func _queue_stockpile_filter(cell: Vector3i, target_id: int, material_key: String, max_count: int) -> void:
+	if not _world.can_issue_orders() or get_tree().paused: return
+	_clicks.append({"screen": Vector2.ZERO, "action": "stockpile_filter", "cell": cell,
+		"target_id": target_id, "material_key": material_key, "max_count": max_count})
+
+
+func _issue_selected_unit_order(kind: int, cell := Vector3i.ZERO, target_id: int = 0) -> void:
+	_prune_selection()
+	if kind == GameCommand.Kind.REARM:
+		issue_selected_rearm()
+		return
+	var ids: Array[int] = []
+	for worker: WorkerAI in selected_workers:
+		if kind in [GameCommand.Kind.DEFEND, GameCommand.Kind.ATTACK, GameCommand.Kind.ATTACK_MOVE] and worker.role != WorkerAI.Role.KNIGHT:
+			continue
+		ids.append(_world.get_entity_id(worker))
+	if ids.is_empty():
+		_hud.set_status("Zaznacz odpowiednie jednostki; rozkazy walki wymagają rycerzy")
+		return
+	var command := _world.make_game_command(kind as GameCommand.Kind, ids, cell, target_id)
+	var result := _world.execute_game_command(command)
+	_show_order_result(result, ids.size(), "Rozkaz przyjęty")
+
+
+func _show_order_result(result: Dictionary, count: int, title: String) -> void:
+	if result.reason == "navigation_pending":
+		_hud.set_status("Przyjęto %d jednostek · czekam na nawigację; ruch wznowi się automatycznie" % result.accepted)
+	elif result.reason == "path":
+		_hud.set_status("Brak bezpiecznej drogi dla całej grupy · dotychczasowe rozkazy zachowane")
+	elif result.reason == "formation_capacity":
+		_hud.set_status("Brak dostępnych miejsc wokół celu · wybierz bardziej otwarty punkt")
+	elif result.reason == "marker_capacity":
+		_hud.set_status("Limit ekipy kopalni nie mieści całej grupy. Zmniejsz zaznaczenie lub zwiększ limit; dotychczasowe rozkazy zachowane.")
+	else:
+		_hud.set_status("%s: %d/%d jednostek" % [title, result.accepted, count])
+
+
+func issue_selected_rearm(explicit_rack: WeaponRack = null) -> void:
+	_prune_selection()
+	var count := 0
+	for worker: WorkerAI in selected_workers:
+		if worker.role != WorkerAI.Role.CIVILIAN:
+			continue
+		var racks: Array[WeaponRack] = [explicit_rack] if explicit_rack != null else _world.get_weapon_racks()
+		racks.sort_custom(func(a: WeaponRack, b: WeaponRack) -> bool:
+			return worker.global_position.distance_squared_to(a.global_position) < worker.global_position.distance_squared_to(b.global_position))
+		for rack: WeaponRack in racks:
+			if rack.faction_id != Faction.Id.PLAYER or not rack.has_equipment():
+				continue
+			var result := _world.execute_game_command(_world.make_rearm_command(worker, rack))
+			if int(result.accepted) > 0:
+				count += 1
+				break
+	_hud.set_status("Idzie po wyposażenie: %d · każdy rycerz wymaga osobnego miecza" % count)
 
 
 func _issue_direct_move(screen: Vector2) -> void:
@@ -635,11 +926,20 @@ func _issue_direct_move(screen: Vector2) -> void:
 	if target == VoxelWorldManager.NO_BUILD_HIT:
 		_hud.set_status("Wskaż teren, po którym jednostki mogą przejść")
 		return
-	var accepted := 0
+	var command := _world.make_game_command(GameCommand.Kind.MOVE, _selected_entity_ids(), target)
+	var result := _world.execute_game_command(command)
+	_show_order_result(result, selected_workers.size(), "Rozkaz ruchu")
+
+
+func _issue_world_command(kind: GameCommand.Kind, cell: Vector3i = Vector3i.ZERO, payload: Dictionary = {}) -> Dictionary:
+	return _world.execute_game_command(_world.make_world_command(kind, cell, payload))
+
+
+func _selected_entity_ids() -> Array[int]:
+	var ids: Array[int] = []
 	for worker: WorkerAI in selected_workers:
-		if worker.command_direct_move(target):
-			accepted += 1
-	_hud.set_status("Rozkaz ruchu: %d/%d jednostek · cel %s" % [accepted, selected_workers.size(), target])
+		ids.append(_world.get_entity_id(worker))
+	return ids
 
 
 func _place_quarry(anchor: Vector3i) -> void:
@@ -692,10 +992,16 @@ func _apply_marker_edits() -> void:
 		return
 	if edits.get("delete", false):
 		_cancel_marker_drag(false)
-		marker.remove_marker()
+		_issue_marker_command(marker, GameCommand.Kind.MARKER_DELETE)
 		return
 	if edits.has("size"):
-		marker.set_volume(edits.size)
+		_issue_marker_command(marker, GameCommand.Kind.MARKER_RESIZE, Vector3i.ZERO, {"size": edits.size})
+
+
+func _issue_marker_command(marker: TaskMarker3D, kind: GameCommand.Kind,
+		cell: Vector3i = Vector3i.ZERO, payload: Dictionary = {}) -> Dictionary:
+	return _world.execute_game_command(_world.make_game_command(kind, [], cell,
+		_world.get_entity_id(marker), marker.revision, payload))
 
 
 func get_selected_task_marker() -> TaskMarker3D:
@@ -704,6 +1010,8 @@ func get_selected_task_marker() -> TaskMarker3D:
 
 
 func _select_task_marker(marker: TaskMarker3D) -> void:
+	if marker._world != _world or marker.faction_id != Faction.Id.PLAYER:
+		return
 	set_mode(Mode.QUARRY)
 	_selected_task_marker = weakref(marker)
 	marker.zone_changed.connect(_on_selected_marker_zone_changed)
@@ -757,7 +1065,9 @@ func _begin_marker_drag(screen: Vector2) -> void:
 	if marker == null:
 		return
 	is_dragging_marker = true
-	marker.begin_relocation()
+	if _issue_marker_command(marker, GameCommand.Kind.MARKER_BEGIN).accepted == 0:
+		is_dragging_marker = false
+		return
 	_marker_drag_origin = marker.anchor
 	_marker_drag_volume = marker.volume
 	_marker_drag_start = screen
@@ -780,17 +1090,15 @@ func _update_marker_drag(screen: Vector2) -> void:
 		_marker_drag_started = true
 	var picked := _world.pick_marker_ground_cell(screen)
 	if picked != VoxelWorldManager.NO_BUILD_HIT:
-		marker.relocate(_fit_quarry_anchor(picked + _marker_grab_offset, marker.preserve_stairs), _marker_drag_volume)
+		_issue_marker_command(marker, GameCommand.Kind.MARKER_MOVE,
+			_fit_quarry_anchor(picked + _marker_grab_offset, marker.preserve_stairs), {"size": _marker_drag_volume})
 
 
 func _cancel_marker_drag(restore: bool) -> void:
 	if is_dragging_marker:
 		var marker := get_selected_task_marker()
 		if marker != null:
-			if restore:
-				marker.relocate(_marker_drag_origin)
-				marker.set_volume(_marker_drag_volume)
-			marker.end_relocation()
+			_issue_marker_command(marker, GameCommand.Kind.MARKER_FINISH, Vector3i.ZERO, {"restore": restore})
 	is_dragging_marker = false
 	_marker_motion_dirty = false
 	_marker_drag_started = false
@@ -844,9 +1152,36 @@ func _on_world_reset() -> void:
 	set_mode(Mode.SELECT)
 
 
+func _cancel_chop_area() -> void:
+	_chop_area_down = false
+	_chop_area_dragging = false
+	_chop_area_cell = Vector3i(-1, -1, -1)
+	if is_instance_valid(_selection_box): _selection_box.cancel()
+
+
+func _finish_chop_area(screen: Vector2) -> void:
+	var start := _chop_area_cell
+	_cancel_chop_area()
+	if _hud.is_pointer_over_ui(screen) or not get_viewport().get_visible_rect().has_point(screen): return
+	var finish := _world.pick_mine_cell(screen)
+	if finish == VoxelWorldManager.NO_BUILD_HIT: return
+	var result := _issue_world_command(GameCommand.Kind.CHOP_AREA, start, {"end": finish})
+	_hud.set_status("Zlecono ścinanie %d drzew z obszaru · cele zachowują się po zapisie" % result.accepted if result.accepted > 0
+		else "Brak nowych drzew lub miejsca w kolejce · ścinanie obszaru nie zostało dodane")
+
+
+func _cancel_world_clicks() -> void:
+	# Release nad HUD anuluje gest terenu, ale SpinBox emituje wartość na press.
+	# Zachowaj jawne polecenia kontrolek aż do kroku fizyki.
+	for index in range(_clicks.size() - 1, -1, -1):
+		if _clicks[index].get("action", "") not in ["unit_order", "intent_priority", "intent_edit", "policy_edit", "stockpile_filter", "marker_activity", "marker_limit"]:
+			_clicks.remove_at(index)
+
 func _clear_pending_input() -> void:
+	_unit_point_order = -1
 	_clicks.clear()
 	_cancel_selection_drag()
+	_cancel_chop_area()
 	_quarry_commit = false
 	_marker_edits.clear()
 	_cancel_marker_drag(true)
@@ -969,7 +1304,8 @@ func _finish_build_drag(screen: Vector2) -> void:
 	_update_build_drag(screen)
 	var planned := _drag_cells.size()
 	# Revalidate current world state, regardless of the cached preview colors.
-	var accepted := _world.place_bulk_blueprints(_drag_cells, _drag_block, _drag_rotation)
+	var accepted: int = _issue_world_command(GameCommand.Kind.BUILD_LINE, Vector3i.ZERO,
+		{"cells": _drag_cells, "block": int(_drag_block), "rotation": _drag_rotation}).accepted
 	_cancel_build_drag()
 	_hud.set_status("Postawiono %d / %d projektów · czerwone pola pominięto · przeciągnij LPM: następna linia" % [accepted, planned])
 

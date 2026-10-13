@@ -1,0 +1,178 @@
+{
+  "suites": 11,
+  "passed": 11,
+  "checks": 319,
+  "reports": [
+    "output/m3-policy-first-regression.json",
+    "output/m3-policy-final-regression.json",
+    "output/m3-policy-physics-third.json",
+    "output/m3-policy-panel-first.json"
+  ],
+  "results": [
+    {
+      "test": "auto_crafting_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 19.76,
+      "renderer": "headless",
+      "summary": [
+        "PASS: auto crafting (89 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-230251-110\\auto_crafting_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-230251-110\\auto_crafting_test\\engine.log",
+      "test_sha256": "87CEA5DFE4DC7F21047E2D4262C28567555D550F9AD34219643F12E2B92C66F9"
+    },
+    {
+      "test": "craft_batches_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.68,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: craft batches input (9 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-230642-764\\craft_batches_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-230642-764\\craft_batches_input_test\\engine.log",
+      "test_sha256": "4962B141D3F7152D08B9772B0291AE1264491B852ACE2F3C7B2BFC5483D32959"
+    },
+    {
+      "test": "economy_migration_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 7.23,
+      "renderer": "headless",
+      "summary": [
+        "PASS: economy migration (52 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\economy_migration_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\economy_migration_test\\engine.log",
+      "test_sha256": "0B7F4AFAFDCEAC9729BD6AC3C13A25C7B59A67E353451B00008A6ED084B1D099"
+    },
+    {
+      "test": "game_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 7.23,
+      "renderer": "headless",
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-230251-110\\game_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-230251-110\\game_command_test\\engine.log",
+      "test_sha256": "579E09B4EE156FFA66ADBCBDB8057EC6C6295468B202A39D4043730A922E29E7"
+    },
+    {
+      "test": "production_dependency_pause_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 3.68,
+      "renderer": "headless",
+      "summary": [
+        "PASS: production dependency pause (10 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\production_dependency_pause_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\production_dependency_pause_test\\engine.log",
+      "test_sha256": "00E328D4E24A3E6EE0D6290A902331B36227FAD7FDF2E033BEDC09BC9761385B"
+    },
+    {
+      "test": "production_policy_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.36,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: production policy input (9 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\production_policy_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\production_policy_input_test\\engine.log",
+      "test_sha256": "8C1440A06D2566D2B5981E32169DAC10BC4E5F95B3D3A1EDFF11FC0B0F86646D"
+    },
+    {
+      "test": "production_policy_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 112.73,
+      "renderer": "headless",
+      "summary": [
+        "PASS: production policy physics (23 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231945-734\\production_policy_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231945-734\\production_policy_physics_test\\engine.log",
+      "test_sha256": "200CD452660A22C8A6E34B285FCE81380ED18861FC71AF3D059303CE284B1387"
+    },
+    {
+      "test": "production_policy_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.0,
+      "renderer": "headless",
+      "summary": [
+        "PASS: production policy (22 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\production_policy_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\production_policy_test\\engine.log",
+      "test_sha256": "6951E9EF1A7B9A48DDD821BBC95A88772A4FEF7869EC0CEFD4CADF917AB17B3E"
+    },
+    {
+      "test": "production_queue_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.82,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: production queue input (11 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-230642-764\\production_queue_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-230642-764\\production_queue_input_test\\engine.log",
+      "test_sha256": "7EDB9177A09FF51196C7B98673291BABB0AA075E6DC587BADF5129288D51F2F9"
+    },
+    {
+      "test": "production_queue_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.08,
+      "renderer": "headless",
+      "summary": [
+        "PASS: production queue (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\production_queue_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\production_queue_test\\engine.log",
+      "test_sha256": "598AE4A9866E6DB2876429F9BFF504A565A98EB03309C07AC690190EECF4F1B2"
+    },
+    {
+      "test": "task_intent_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 18.65,
+      "renderer": "headless",
+      "summary": [
+        "PASS: task intents (44 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\task_intent_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261012-231526-362\\task_intent_test\\engine.log",
+      "test_sha256": "40B913D22F555D092EA7370B47E93EBC1DC46F011ABCD2D786AF114A1B317CA4"
+    }
+  ]
+}

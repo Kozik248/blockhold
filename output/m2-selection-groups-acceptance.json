@@ -1,0 +1,131 @@
+{
+  "suites": 8,
+  "passed": 8,
+  "checks": 134,
+  "reports": [
+    "output/m2-selection-groups-final-regression.json",
+    "output/m2-selection-groups-final-file.json"
+  ],
+  "results": [
+    {
+      "test": "economy_rules_file_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 11.63,
+      "renderer": "headless",
+      "summary": [
+        "PASS: economy rules file (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042729-456\\economy_rules_file_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042729-456\\economy_rules_file_test\\engine.log",
+      "test_sha256": "AF821ACDD45C55C841FEAF5A1CA11B52287148AA1655168A822013491B095F12"
+    },
+    {
+      "test": "first_game_help_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.59,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: first game help input (18 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\first_game_help_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\first_game_help_input_test\\engine.log",
+      "test_sha256": "1D24FA824AD7E5211813F3089FCD801C3822FE2810E7975F71DED8F3977755E2"
+    },
+    {
+      "test": "production_queue_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.06,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: production queue input (11 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\production_queue_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\production_queue_input_test\\engine.log",
+      "test_sha256": "7EDB9177A09FF51196C7B98673291BABB0AA075E6DC587BADF5129288D51F2F9"
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 11.66,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: GPU RTS selection input (33 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\rts_selection_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\rts_selection_input_test\\engine.log",
+      "test_sha256": "D9192AFA0AF7C56BA94448AB039264E9A12922D4EE6A87C64B5239222327E3A9"
+    },
+    {
+      "test": "selection_groups_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.99,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: selection groups input (13 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042729-456\\selection_groups_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042729-456\\selection_groups_input_test\\engine.log",
+      "test_sha256": "E69A3F12578C2C0F5C5B95921F7F4F8A55C03B3D59CFD21B6968BF580A91C50A"
+    },
+    {
+      "test": "selection_groups_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.04,
+      "renderer": "headless",
+      "summary": [
+        "PASS: selection groups (11 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042729-456\\selection_groups_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042729-456\\selection_groups_test\\engine.log",
+      "test_sha256": "0F493E0E8BE3102EF5656EBAEAA9E8B1AC4ECE6A09B4000213C41949754AD191"
+    },
+    {
+      "test": "stockpile_filter_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.11,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: stockpile filter input (15 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\stockpile_filter_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\stockpile_filter_input_test\\engine.log",
+      "test_sha256": "48DCC000B908757F0781880A7793DC1E4987030E26B297B7BAE7AB570A18B236"
+    },
+    {
+      "test": "unit_order_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.32,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: unit order input (14 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\unit_order_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-042600-551\\unit_order_input_test\\engine.log",
+      "test_sha256": "F0771CE92A7763602D550C8DB563A538B3A7C6CDD9D74E42E34C93FCED5CCCAA"
+    }
+  ]
+}

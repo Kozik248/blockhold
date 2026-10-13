@@ -1,0 +1,120 @@
+{
+  "suites": 7,
+  "passed": 7,
+  "checks": 274,
+  "reports": [
+    "output/m11-save-slots-controller-first.json",
+    "output/m11-save-slots-regression.json",
+    "output/m11-save-slots-input-final.json",
+    "output/m11-save-slots-final-storage-second.json",
+    "output/m11-save-slots-final-load-timer.json",
+    "output/m11-save-slots-recovery-final.json"
+  ],
+  "results": [
+    {
+      "test": "economy_rules_file_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.84,
+      "renderer": "headless",
+      "summary": [
+        "PASS: economy rules file (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-054455-865\\economy_rules_file_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-054455-865\\economy_rules_file_test\\engine.log",
+      "test_sha256": "AF821ACDD45C55C841FEAF5A1CA11B52287148AA1655168A822013491B095F12"
+    },
+    {
+      "test": "game_flow_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 84.33,
+      "renderer": "headless",
+      "summary": [
+        "PASS: game flow (48 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-052510-867\\game_flow_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-052510-867\\game_flow_test\\engine.log",
+      "test_sha256": "B7F4AB61F12F58D4F2D9DF1F17A55BF84AACCE274E0B5ABE41C7B3D46C89E26E"
+    },
+    {
+      "test": "reference_catalog_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.38,
+      "renderer": "headless",
+      "summary": [
+        "PASS: reference catalogue (29 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-053027-212\\reference_catalog_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-053027-212\\reference_catalog_test\\engine.log",
+      "test_sha256": "A4E6F42D12B1122CCBBF1EBD6653C89ADC00EF96BD42929C647885F547F65123"
+    },
+    {
+      "test": "save_load_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 92.85,
+      "renderer": "headless",
+      "summary": [
+        "PASS: save/load persistence (112 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-053027-212\\save_load_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-053027-212\\save_load_test\\engine.log",
+      "test_sha256": "36D10FAC87BC84DB8EC7C94CB6CB92A9C8463BC5EB4360433A3F823F841CFE4D"
+    },
+    {
+      "test": "save_recovery_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 32.28,
+      "renderer": "headless",
+      "summary": [
+        "PASS: save recovery (29 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-054455-865\\save_recovery_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-054455-865\\save_recovery_test\\engine.log",
+      "test_sha256": "191DDCAE7851F257D48D02947B813324F454CE6838DAD942424B71847531E218"
+    },
+    {
+      "test": "save_slots_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 13.41,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: save slots input (14 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-054412-720\\save_slots_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-054412-720\\save_slots_input_test\\engine.log",
+      "test_sha256": "31AC4093CE9AE9C6FCF0692197D717754824CBBB4D258E7EA9C6C47C3CA654E7"
+    },
+    {
+      "test": "save_slots_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 23.0,
+      "renderer": "headless",
+      "summary": [
+        "PASS: save slots (23 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-054412-720\\save_slots_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-054412-720\\save_slots_test\\engine.log",
+      "test_sha256": "3CB8B02E00880AE3718D1178B676A3AB05CA1FF6E97B3FCD8C965A6B271CE6A2"
+    }
+  ]
+}

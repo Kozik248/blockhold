@@ -160,6 +160,9 @@ func _test_click_and_marquee() -> void:
 		"clicking a knight replaces the civilian selection")
 	var rect := _group_rect()
 	await _begin_drag(rect)
+	if not _player.is_dragging_selection:
+		printerr("Selection diagnostic: rect=%s ui=%s mode=%d point_order=%d" % [str(rect),
+			str(_hud.is_pointer_over_ui(rect.position)), _player.mode, _player._unit_point_order])
 	_check(_player.is_dragging_selection and _player._selection_box.visible,
 		"dragging empty terrain renders the marquee")
 	_check(_player._selection_box.mouse_filter == Control.MOUSE_FILTER_IGNORE,
@@ -207,8 +210,9 @@ func _test_direct_orders() -> void:
 	await _click(_point(target), MOUSE_BUTTON_RIGHT)
 	_check(_first.state == WorkerAI.State.DIRECT_MOVE and _second.state == WorkerAI.State.DIRECT_MOVE,
 		"real PPM terrain click dispatches direct movement to every selected worker")
-	_check(_first._path.back() == target and _second._path.back() == target,
-		"both selected units receive the same exact support cell")
+	_check(_first._path.back() != _second._path.back() and (_first._path.back() == target or _second._path.back() == target)
+		and Vector3(_first._path.back()).distance_to(Vector3(target)) <= 1.0 and Vector3(_second._path.back()).distance_to(Vector3(target)) <= 1.0,
+		"both selected units receive separate close support cells around clicked target")
 	_check(not _knight.is_moving, "unselected population receives no direct order")
 	await _frames(12)
 	_check(_first.global_position.distance_to(a) > 0.05 and _second.global_position.distance_to(b) > 0.05,

@@ -1,0 +1,247 @@
+{
+  "run_id": "20261011-182640-669",
+  "source_commit": "3dc3532aa01726399105edc2fa9e8113651268f0",
+  "working_changes": [
+    " M PLAN_CASTLE_STORY.md",
+    " M README.md",
+    " M scenes/main.tscn",
+    " M scripts/debris_block.gd",
+    " M scripts/enemy_ai.gd",
+    " M scripts/player_controller.gd",
+    " M scripts/save_state_validator.gd",
+    " M scripts/task_marker.gd",
+    " M scripts/voxel_world_manager.gd",
+    " M scripts/worker_ai.gd",
+    " M tests/async_chunks_test.gd",
+    " M tests/floating_island_test.gd",
+    " M tests/forge_worker_test.gd",
+    " M tests/logistics_poc_test.gd",
+    " M tests/new_ui_test.gd",
+    " M tests/rts_camera_test.gd",
+    " M tests/settings_ui_test.gd",
+    " M tests/start_balance_test.gd",
+    " M tests/summon_crystal_test.gd",
+    " M tests/summon_ui_test.gd",
+    " M tests/threat_poc_test.gd",
+    " M tests/voxel_poc_test.gd",
+    "?? GAME_COMMANDS.md",
+    "?? REFERENCE_REGISTER.md",
+    "?? REGRESSION.md",
+    "?? output/bh-000-regression-logs.zip",
+    "?? output/bh-000-regression.json",
+    "?? output/m0-command-gpu.json",
+    "?? output/m0-command-logs.zip",
+    "?? output/m0-command-regression.json",
+    "?? output/m0-command-targeted.json",
+    "?? output/m0-developer-gpu.json",
+    "?? output/m0-developer-logs.zip",
+    "?? output/m0-developer-mode.png",
+    "?? output/m0-developer-mode.png.import",
+    "?? output/m0-developer-regression.json",
+    "?? output/m0-economy-targeted.json",
+    "?? scripts/entity_registry.gd",
+    "?? scripts/entity_registry.gd.uid",
+    "?? scripts/faction.gd",
+    "?? scripts/faction.gd.uid",
+    "?? scripts/game_command.gd",
+    "?? scripts/game_command.gd.uid",
+    "?? scripts/session_rng.gd",
+    "?? tests/developer_mode_test.gd",
+    "?? tests/developer_mode_test.gd.uid",
+    "?? tests/economy_command_test.gd",
+    "?? tests/game_command_test.gd",
+    "?? tests/game_command_test.gd.uid",
+    "?? tests/run_regression.ps1",
+    "?? tests/session_rng_test.gd"
+  ],
+  "engine_version": "4.7.2.stable.steam.ed1daf0bf",
+  "group": "headless",
+  "timeout_seconds": 900,
+  "selected": 12,
+  "completed": 12,
+  "passed": 12,
+  "failed": 0,
+  "user_data_isolation": "Separate APPDATA/LOCALAPPDATA per suite",
+  "results": [
+    {
+      "test": "building_poc_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 16.41,
+      "renderer": "headless",
+      "summary": [
+        "PASS: building PoC regression suite (102 checks)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\building_poc_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\building_poc_test\\engine.log",
+      "test_sha256": "AC9036B15CB8853941DCFAD78991F0388ADBEDDBD419A1D8A65F7C80B2ADBE0A"
+    },
+    {
+      "test": "crafting_poc_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 26.59,
+      "renderer": "headless",
+      "summary": [
+        "PASS: crafting PoC regression suite (142 checks)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\crafting_poc_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\crafting_poc_test\\engine.log",
+      "test_sha256": "5FE47A3CCD782F3276F912484D13C938B350391C5FAF5DFEA940BEA3C690F281"
+    },
+    {
+      "test": "deconstruction_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 19.67,
+      "renderer": "headless",
+      "summary": [
+        "PASS: rotation and deconstruction (134 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\deconstruction_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\deconstruction_test\\engine.log",
+      "test_sha256": "518F63D21DB4D3EDC3D4D29DFDB13E3AA1B00E31498048E4C38B061C7423B745"
+    },
+    {
+      "test": "economy_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.78,
+      "renderer": "headless",
+      "summary": [
+        "PASS: economy commands (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\economy_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\economy_command_test\\engine.log",
+      "test_sha256": "C378EA59CD27602323E3823E015EC1807F8EBB7A64EB52343AD5335F8632D8CC"
+    },
+    {
+      "test": "game_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.74,
+      "renderer": "headless",
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\game_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\game_command_test\\engine.log",
+      "test_sha256": "644230832A944C5152C8577DF7A12EFD3FD4390EF184CDC702228E28E7E2BB61"
+    },
+    {
+      "test": "legacy_world_migration_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 7.31,
+      "renderer": "headless",
+      "summary": [
+        "PASS: legacy world migration (52 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\legacy_world_migration_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\legacy_world_migration_test\\engine.log",
+      "test_sha256": "BA0214CA71EEA66B34368BE2F8342DDA86D0D6FB61E3387129782CB087CAECCE"
+    },
+    {
+      "test": "line_building_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 13.84,
+      "renderer": "headless",
+      "summary": [
+        "PASS: line building (801 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\line_building_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\line_building_test\\engine.log",
+      "test_sha256": "BD06B21A9B85AD1FAFFED4E0FEBF5730D74F20AEFF1D1F8D1A4FD9F88F67AF1A"
+    },
+    {
+      "test": "new_ui_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.96,
+      "renderer": "headless",
+      "summary": [
+        "PASS: tool UI (79 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\new_ui_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\new_ui_test\\engine.log",
+      "test_sha256": "04553FC907F43613A68763B12C60143377A44FB32DF0DD0189D56B72E026602C"
+    },
+    {
+      "test": "save_load_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 87.51,
+      "renderer": "headless",
+      "summary": [
+        "PASS: save/load persistence (108 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\save_load_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\save_load_test\\engine.log",
+      "test_sha256": "403DEFBC0AC42FC4463A62AFAA93C66CA9A408C1BFDF185D01992BC4BD45482C"
+    },
+    {
+      "test": "session_rng_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.16,
+      "renderer": "headless",
+      "summary": [
+        "PASS: session RNG (27 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\session_rng_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\session_rng_test\\engine.log",
+      "test_sha256": "0C2F4626DA674E37CD338EC085572FC6C78F19D3C3E32E1D0D38C58B1E366E77"
+    },
+    {
+      "test": "summon_ui_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 3.22,
+      "renderer": "headless",
+      "summary": [
+        "PASS: summon UI (12 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\summon_ui_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\summon_ui_test\\engine.log",
+      "test_sha256": "C5C1E19A61A8AA84B82A04D1E212FD8EDB3AC6A1030FE410C0664793A60BBAB2"
+    },
+    {
+      "test": "world_generation_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 30.91,
+      "renderer": "headless",
+      "summary": [
+        "PASS: world generation (20 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\world_generation_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261011-182640-669\\world_generation_test\\engine.log",
+      "test_sha256": "C72F06090BCBD862C25B223CA4C903E20245DE12D1BA9BDD910351B0CD7C3E86"
+    }
+  ]
+}

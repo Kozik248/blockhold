@@ -1,9 +1,11 @@
 class_name EnemyAI
 extends CharacterBody3D
+var faction_id: int = Faction.Id.HOSTILE
 ## Ruch po podporach jak u pracownika. Kosztowna krawędź oblężenia jest
 ## tylko planem: przed ruchem wróg musi fizycznie usunąć wszystkie przeszkody.
 
 signal died
+signal removed_from_battle(counts_as_defeat: bool)
 signal state_changed(new_state: int)
 
 const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
@@ -128,6 +130,8 @@ func configure(pathfinder: VoxelPathfinder, world: Node3D, crystal: Node3D, star
 		_pathfinder.graph_changed.disconnect(_on_graph_changed)
 	_pathfinder = pathfinder
 	_world = world
+	if _world.has_method("get_entity_id"):
+		_world.get_entity_id(self)
 	_crystal = crystal
 	_pathfinder.graph_changed.connect(_on_graph_changed)
 	current_cell = start_cell
@@ -176,10 +180,10 @@ func take_damage(amount: int, attacker: Node3D = null) -> void:
 
 func despawn() -> void:
 	# Reset i klawisz czyszczenia sceny nie są zwycięstwem: nie generują łupu.
-	_die(false)
+	_die(false, false)
 
 
-func _die(drop_loot: bool) -> void:
+func _die(drop_loot: bool, counts_as_defeat: bool = true) -> void:
 	if _dead:
 		return
 	_dead = true
@@ -192,6 +196,7 @@ func _die(drop_loot: bool) -> void:
 	if drop_loot and is_inside_tree() and is_instance_valid(_world) \
 			and _world.is_inside_tree() and not _world.is_queued_for_deletion():
 		_world.spawn_debris(Catalog.BlockType.STONE, global_position + Vector3.UP * 0.4)
+	removed_from_battle.emit(counts_as_defeat)
 	died.emit()
 	queue_free()
 

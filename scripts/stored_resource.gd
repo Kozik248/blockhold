@@ -38,12 +38,15 @@ var collision_mask := 0
 var linear_velocity := Vector3.ZERO
 var angular_velocity := Vector3.ZERO
 var voxel_world: Node3D
+var resource_id: int = 0
 var _inventory: Node
 var _visual: MeshInstance3D
 
 
 func configure(world: Node3D, inventory: Node, resource_material: Catalog.BlockType) -> void:
 	voxel_world = world
+	if world.has_method("get_resource_id"):
+		world.get_resource_id(self)
 	_inventory = inventory
 	material_id = resource_material
 	resource_type = inventory._resource_type(material_id)
@@ -56,7 +59,7 @@ func configure(world: Node3D, inventory: Node, resource_material: Catalog.BlockT
 
 
 func serialize() -> Dictionary:
-	return {"position": global_position, "transform": global_transform,
+	return {"resource_id": resource_id, "position": global_position, "transform": global_transform,
 		"rotation": global_rotation, "material_id": material_id,
 		"resource_type": resource_type, "stored": true, "full_size": false,
 		"sleeping": true, "linear_velocity": Vector3.ZERO,
@@ -64,6 +67,7 @@ func serialize() -> Dictionary:
 
 
 func deserialize(data: Dictionary) -> void:
+	resource_id = int(data.get("resource_id", resource_id))
 	global_transform = data.get("transform", global_transform)
 	global_position = data.get("position", global_position)
 	store_on_stockpile()
@@ -85,10 +89,11 @@ func release_from_stockpile() -> void:
 		return
 	var material := material_id
 	var point := global_position
+	var logical_id := resource_id
 	_discard()
 	# Pula zachowuje żądanie jako dane nawet gdy wszystkie 300 ciał zajęte.
 	if is_instance_valid(voxel_world):
-		voxel_world.spawn_debris(material, point)
+		voxel_world.spawn_resource_with_id(material, point, logical_id)
 
 
 func take_stored() -> Catalog.BlockType:

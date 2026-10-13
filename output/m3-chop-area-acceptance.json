@@ -1,0 +1,226 @@
+{
+  "suites": 14,
+  "passed": 14,
+  "checks": 199,
+  "reports": [
+    "output/m3-chop-area-final-core-input.json",
+    "output/m3-chop-area-physics-first.json",
+    "output/m3-chop-area-gpu-physics.json",
+    "output/m3-chop-area-queue-first.json",
+    "output/m3-chop-area-queue-second.json",
+    "output/m3-chop-area-intents-regression.json",
+    "output/m3-chop-area-final-shared.json"
+  ],
+  "results": [
+    {
+      "test": "chop_area_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.86,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: chop area input (11 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045308-142\\chop_area_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045308-142\\chop_area_input_test\\engine.log",
+      "test_sha256": "178E7BFEF94E2635553D6E40BDE2867B041607A0C987C52A9BF377AEDB140D5E"
+    },
+    {
+      "test": "chop_area_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 22.16,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: chop area physics (8 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045413-685\\chop_area_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045413-685\\chop_area_physics_test\\engine.log",
+      "test_sha256": "DAC6B9FBD89D0E207F76056349DF85E91DA028232746704E2A3DEE5F69ECE1BD"
+    },
+    {
+      "test": "chop_area_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 16.07,
+      "renderer": "headless",
+      "summary": [
+        "PASS: chop area physics (8 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-044503-249\\chop_area_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-044503-249\\chop_area_physics_test\\engine.log",
+      "test_sha256": "DAC6B9FBD89D0E207F76056349DF85E91DA028232746704E2A3DEE5F69ECE1BD"
+    },
+    {
+      "test": "chop_area_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 4.97,
+      "renderer": "headless",
+      "summary": [
+        "PASS: chop area (9 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045702-912\\chop_area_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045702-912\\chop_area_test\\engine.log",
+      "test_sha256": "4378E857F01A195C848AB7155F42054F6E863B99C5C9E61A57A5BDA7599E4434"
+    },
+    {
+      "test": "chop_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 7.2,
+      "renderer": "headless",
+      "summary": [
+        "PASS: chop commands/tree identity (18 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\chop_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\chop_command_test\\engine.log",
+      "test_sha256": "6931F892F7AA0C62C2F3F0E81AA3F430948E79713907766F9551D886EA5D42A9"
+    },
+    {
+      "test": "game_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.55,
+      "renderer": "headless",
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\game_command_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\game_command_test\\engine.log",
+      "test_sha256": "579E09B4EE156FFA66ADBCBDB8057EC6C6295468B202A39D4043730A922E29E7"
+    },
+    {
+      "test": "production_dependency_pause_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 3.48,
+      "renderer": "headless",
+      "summary": [
+        "PASS: production dependency pause (10 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\production_dependency_pause_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\production_dependency_pause_test\\engine.log",
+      "test_sha256": "00E328D4E24A3E6EE0D6290A902331B36227FAD7FDF2E033BEDC09BC9761385B"
+    },
+    {
+      "test": "production_policy_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.67,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: production policy input (9 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045121-918\\production_policy_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045121-918\\production_policy_input_test\\engine.log",
+      "test_sha256": "8C1440A06D2566D2B5981E32169DAC10BC4E5F95B3D3A1EDFF11FC0B0F86646D"
+    },
+    {
+      "test": "production_queue_hints_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 3.4,
+      "renderer": "headless",
+      "summary": [
+        "PASS: production queue hints (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045308-142\\production_queue_hints_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045308-142\\production_queue_hints_test\\engine.log",
+      "test_sha256": "54820303AEE6837F58F07C51338BA4350DA010968AC292FB5FE0007459074982"
+    },
+    {
+      "test": "production_queue_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.84,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: production queue input (11 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045121-918\\production_queue_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045121-918\\production_queue_input_test\\engine.log",
+      "test_sha256": "7EDB9177A09FF51196C7B98673291BABB0AA075E6DC587BADF5129288D51F2F9"
+    },
+    {
+      "test": "selection_groups_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 11.01,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: selection groups input (13 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045702-912\\selection_groups_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045702-912\\selection_groups_input_test\\engine.log",
+      "test_sha256": "E69A3F12578C2C0F5C5B95921F7F4F8A55C03B3D59CFD21B6968BF580A91C50A"
+    },
+    {
+      "test": "task_cards_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.65,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: GPU task cards input (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045702-912\\task_cards_input_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045702-912\\task_cards_input_test\\engine.log",
+      "test_sha256": "FB1A51E3986530389693F082A018BEBE376204FE12FBDF6C84E120D2C2936C20"
+    },
+    {
+      "test": "task_intent_actions_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 45.25,
+      "renderer": "headless",
+      "summary": [
+        "PASS: durable chop/summon (15 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\task_intent_actions_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\task_intent_actions_test\\engine.log",
+      "test_sha256": "9BD499F770B88CAC4DB96D9D893CF68FEA621D093B2D1BBCFAEBE1DC10DDD1A6"
+    },
+    {
+      "test": "task_intent_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 66.51,
+      "renderer": "headless",
+      "summary": [
+        "PASS: task intent physics (18 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\task_intent_physics_test\\test.log",
+      "engine_log": "C:\\Users\\Kozik-PC\\Documents\\Godot\\blockhold\\.godot\\regression\\20261013-045425-958\\task_intent_physics_test\\engine.log",
+      "test_sha256": "D4EB87CC4B43F999283085F392283144549E9C75431FAF25E60FD280F21DB326"
+    }
+  ]
+}

@@ -8,6 +8,8 @@ enum State { RUNNING, PAUSED, GAME_OVER, TRANSITIONING, LOADING }
 const MenuTheme = preload("res://scripts/game_menu_theme.gd")
 const SettingsScene = preload("res://scenes/settings_menu.tscn")
 const LoadingScene = preload("res://scenes/loading_screen.tscn")
+const SaveOptionsRow = preload("res://scripts/save_options_row.gd")
+var save_options: HBoxContainer
 @export_file("*.tscn") var game_scene := "res://scenes/main.tscn"
 @export_file("*.tscn") var menu_scene := "res://scenes/main_menu.tscn"
 @export var world_path: NodePath = ^"../VoxelWorldManager"
@@ -36,6 +38,9 @@ func _ready() -> void:
 	_pause_menu = _create_modal("PauseMenu", "PAUZA", "Gra została wstrzymana.", false)
 	var pause_actions := _pause_menu.get_node("Center/Card/Content")
 	_resume = _button(pause_actions, "Resume", "Wznów (Resume)", resume_game)
+	save_options = SaveOptionsRow.new()
+	pause_actions.add_child(save_options)
+	save_options.selection_changed.connect(_refresh_save_availability)
 	_save = _button(pause_actions, "Save", "Zapisz Grę (Save)", save_game)
 	_load = _button(pause_actions, "Load", "Wczytaj Grę (Load)", load_game)
 	_options = _button(pause_actions, "Options", "Ustawienia (Options)", open_settings)
@@ -65,6 +70,7 @@ func _ready() -> void:
 	_world.world_generation_started.connect(_on_generation_started)
 	_world.world_generation_complete.connect(_on_generation_complete)
 	_world.world_generation_failed.connect(_on_generation_failed)
+	_world.session_finished.connect(_on_session_finished)
 	_refresh_save_availability()
 	_check_restored_defeat.call_deferred()
 	_start_initial_generation.call_deferred()
@@ -90,6 +96,7 @@ func _on_generation_started() -> void:
 func _on_generation_complete() -> void:
 	if owns_game_scene() and state == State.LOADING:
 		_bind_crystal()
+		_world.start_game_session()
 		_set_state(State.RUNNING)
 
 
@@ -101,7 +108,9 @@ func _on_generation_failed(message: String) -> void:
 func _check_restored_defeat() -> void:
 	# Wczytany martwy kryształ nie emituje śmierci podczas odbudowy świata.
 	# Oczekujemy, aż scena będzie już current_scene i HUD zakończy _ready().
-	if owns_game_scene() and is_instance_valid(_crystal) \
+	if owns_game_scene() and _world.game_session.active and _world.game_session.status == 2:
+		_on_session_finished()
+	elif owns_game_scene() and is_instance_valid(_crystal) \
 			and _crystal.get("_active") == true and _crystal.health <= 0:
 		_on_crystal_destroyed()
 
@@ -121,7 +130,7 @@ func _save_manager() -> Node:
 
 func _refresh_save_availability() -> void:
 	var manager := _save_manager()
-	_save.disabled = _save_busy or manager == null
+	_save.disabled = _save_busy or manager == null or manager.active_slot == 0
 	_load.disabled = _save_busy or manager == null or not manager.has_save()
 
 
@@ -163,7 +172,9 @@ func load_game() -> void:
 	# Po odczycie pozostajemy w pauzie, aby gracz spokojnie obejrzał świat.
 	if error == OK:
 		_bind_crystal()
-		if _crystal.get("_active") == true and _crystal.health <= 0:
+		if _world.game_session.active and _world.game_session.status == 2:
+			_on_session_finished()
+		elif _crystal.get("_active") == true and _crystal.health <= 0:
 			_on_crystal_destroyed()
 		else:
 			_set_state(State.PAUSED)
@@ -235,8 +246,39 @@ func resume_game() -> bool:
 func _on_crystal_destroyed() -> void:
 	if not owns_game_scene() or state in [State.GAME_OVER, State.TRANSITIONING, State.LOADING]:
 		return
-	_set_state(State.GAME_OVER) # Porażka ma pierwszeństwo również nad pauzą.
+	_show_result(false)
 	_restart.grab_focus()
+
+
+func _on_session_finished() -> void:
+	if owns_game_scene() and state not in [State.TRANSITIONING, State.LOADING]:
+		_show_result(_world.game_session.status == 2)
+		_restart.grab_focus()
+
+
+func _show_result(victory: bool) -> void:
+	var content := _game_over.get_node("Center/Card/Content")
+	var title := content.get_node("Title") as Label
+	title.text = "ZWYCIĘSTWO" if victory else "PORAŻKA"
+	title.add_theme_color_override("font_color", MenuTheme.GOLD if victory else MenuTheme.RED)
+	var caption := content.get_node("Caption") as Label
+	caption.text = "Wszystkie fale odparte. Kryształ przetrwał." if victory else "Twój rdzeń został zniszczony"
+	caption.add_theme_color_override("font_color", MenuTheme.GOLD if victory else MenuTheme.RED)
+	var stats := content.get_node_or_null("Results") as Label
+	if stats == null:
+		stats = _label(content, "Results", "", 18, MenuTheme.MUTED)
+		content.move_child(stats, caption.get_index() + 1)
+	stats.visible = _world.game_session.active
+	if stats.visible:
+		var seconds := int(_world.game_session.elapsed_seconds)
+		stats.text = "%s · Czas: %02d:%02d\nCywile: %d · Rycerze: %d · Kryształ: %d/%d" % [
+			preload("res://scripts/mode_rules.gd").title(_world.game_session.mode), seconds / 60, seconds % 60,
+			_crystal.civilian_count(), _world.get_workers().size() - _crystal.civilian_count(), _crystal.health, _crystal.max_health]
+		if _world.wave_director != null:
+			stats.text += "\nFale odparte: %d/%d · Pokonani: %d · Przybyli: %d" % [
+				_world.wave_director.completed_waves, preload("res://scripts/mode_rules.gd").WAVE_COUNTS.size(),
+				_world.wave_director.total_defeated, _world.wave_director.total_spawned]
+	_set_state(State.GAME_OVER)
 
 
 func _set_state(next: State) -> void:
@@ -274,10 +316,10 @@ func return_to_menu() -> void:
 
 func restart_game() -> void:
 	if state == State.GAME_OVER:
-		_change_scene(game_scene)
+		_change_scene(game_scene, true)
 
 
-func _change_scene(path: String) -> void:
+func _change_scene(path: String, preserve_mode: bool = false) -> void:
 	if not owns_game_scene() or state == State.TRANSITIONING:
 		return
 	var previous := state
@@ -291,7 +333,21 @@ func _change_scene(path: String) -> void:
 	_owns_pause = false
 	tree.paused = false # NOWA scena zawsze otrzymuje działającą symulację.
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var error := tree.change_scene_to_file(path)
+	var error: Error
+	if preserve_mode:
+		var packed := load(path) as PackedScene
+		var next := packed.instantiate() if packed != null else null
+		if next != null and next.has_node("VoxelWorldManager"):
+			next.get_node("VoxelWorldManager").new_game_mode = _world.new_game_mode
+			error = tree.change_scene_to_node(next)
+			if error != OK:
+				next.free()
+		else:
+			if next != null:
+				next.free()
+			error = ERR_CANT_CREATE
+	else:
+		error = tree.change_scene_to_file(path)
 	if error != OK:
 		for button in _buttons:
 			button.disabled = false

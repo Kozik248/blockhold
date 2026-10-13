@@ -349,6 +349,7 @@ func _test_click_dispatch() -> void:
 	_check(world.get_voxel_material(ORE) == Catalog.BlockType.ORE and _live_resources(world).is_empty(),
 		"LPM marks work without directly deleting the voxel")
 	click.shift_pressed = true
+	world.developer_mode = true
 	world._unhandled_input(click)
 	world._physics_process(0.0)
 	_check(world.get_voxel_material(ORE) == Catalog.BlockType.AIR and manager.tasks.is_empty(),

@@ -63,6 +63,7 @@ func request_spawn(material_id: Catalog.BlockType, world_position: Vector3, full
 	# Snapshot nie zawiera Node ani współdzielonych, modyfikowalnych tablic.
 	var request := {"material_id": Catalog.resource_material(material_id),
 		"position": world_position, "full_size": full_size, "saved": saved.duplicate(true), "activated": activated}
+	request.resource_id = _world.reserve_resource_id(int(saved.get("resource_id", 0)))
 	_update_budget()
 	# FIFO: starsze dropy nie mogą głodować przy ciągłym dopływie nowych.
 	if _pending_head < _pending.size() or _free.is_empty() or _activations >= activations_per_frame:
@@ -137,7 +138,7 @@ func _activate(request: Dictionary) -> DebrisBlock:
 	var use_full: bool = request.full_size and _full_shape != null and material < _meshes.size()
 	var block_mesh: Mesh = _meshes[material] if use_full else Catalog.resource_mesh(material)
 	var block_shape: Shape3D = _full_shape if use_full else Catalog.resource_shape(material)
-	body.activate_from_pool(_tasks, _world, material, request.position, block_mesh, block_shape)
+	body.activate_from_pool(_tasks, _world, material, request.position, block_mesh, block_shape, request.resource_id)
 	if not request.saved.is_empty():
 		body.deserialize(request.saved)
 	_active[body.get_instance_id()] = body
@@ -159,14 +160,14 @@ func serialize_pending() -> Array[Dictionary]:
 	var records: Array[Dictionary] = []
 	for index in range(_pending_head, _pending.size()):
 		var request: Dictionary = _pending[index]
-		var record: Dictionary = request.saved.duplicate(true)
-		if record.is_empty():
-			record = {"position": request.position,
+		var record: Dictionary = {"position": request.position,
 				"transform": Transform3D(_world.global_basis, request.position),
 				"rotation": _world.global_rotation, "material_id": request.material_id,
 				"resource_type": _resource_type(int(request.material_id) as Catalog.BlockType),
 				"stored": false, "full_size": request.full_size, "sleeping": false,
 				"linear_velocity": Vector3.ZERO, "angular_velocity": Vector3.ZERO}
+		record.merge(request.saved, true)
+		record.resource_id = request.resource_id
 		records.append(record)
 	return records
 

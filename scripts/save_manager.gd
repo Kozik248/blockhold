@@ -8,6 +8,14 @@ const MAGIC := 0x42485356 # BHSV, wewnątrz kontenera FileAccess ZSTD.
 const MAX_BYTES := 64 * 1024 * 1024
 const Validator = preload("res://scripts/save_state_validator.gd")
 @export var save_path := "user://savegame.sav"
+var active_slot := 1
+var autosave_enabled := true
+var _autosave_elapsed := 0.0
+var _autosave_world_id := 0
+var _autosave_session_time := 0.0
+const AUTOSAVE_SECONDS := 300.0
+const PREFERENCES := "user://save-preferences.cfg"
+var _autosaving := false
 var last_error := OK
 var last_message := ""
 var last_raw_bytes := 0
@@ -18,6 +26,71 @@ var _pending_data: Dictionary = {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	var config := ConfigFile.new()
+	if config.load(PREFERENCES) == OK:
+		var slot: Variant = config.get_value("save", "slot", 1)
+		var enabled: Variant = config.get_value("save", "autosave", true)
+		if slot is int and slot >= 0 and slot <= 3: active_slot = slot
+		if enabled is bool: autosave_enabled = enabled
+		save_path = slot_path(active_slot)
+
+
+static func slot_path(slot: int) -> String:
+	match slot:
+		0: return "user://autosave.sav"
+		1: return "user://savegame.sav"
+		2: return "user://savegame-2.sav"
+		3: return "user://savegame-3.sav"
+	return ""
+
+
+func select_slot(slot: int) -> bool:
+	if _busy or slot_path(slot).is_empty(): return false
+	active_slot = slot
+	save_path = slot_path(slot)
+	_save_preferences()
+	return true
+
+
+func set_autosave(enabled: bool) -> void:
+	autosave_enabled = enabled
+	_autosave_elapsed = 0.0
+	_save_preferences()
+
+
+func _save_preferences() -> void:
+	var config := ConfigFile.new()
+	config.set_value("save", "slot", active_slot)
+	config.set_value("save", "autosave", autosave_enabled)
+	config.save(PREFERENCES)
+
+
+func _process(delta: float) -> void:
+	var scene := get_tree().current_scene
+	var world := scene.get_node_or_null("VoxelWorldManager") as VoxelWorldManager if scene != null else null
+	if world != null: tick_autosave(delta, world)
+
+
+func tick_autosave(delta: float, world: VoxelWorldManager) -> void:
+	if not is_instance_valid(world): return
+	var session_time := world.game_session.elapsed_seconds
+	if _autosave_world_id != world.get_instance_id() or session_time < _autosave_session_time:
+		_autosave_elapsed = 0.0
+	_autosave_world_id = world.get_instance_id()
+	_autosave_session_time = session_time
+	if not autosave_enabled:
+		_autosave_elapsed = 0.0
+		return
+	if _busy or not is_finite(delta) or delta <= 0.0 or not is_instance_valid(world) \
+			or not world.game_session.active or world.game_session.status != world.GameSession.Status.RUNNING \
+			or not world.can_issue_orders() or world.is_world_loading(): return
+	_autosave_elapsed += delta
+	if _autosave_elapsed < AUTOSAVE_SECONDS: return
+	_autosave_elapsed = 0.0
+	_autosaving = true
+	var error := save_game(world)
+	_autosaving = false
+	_report(error, "Autozapis wykonany." if error == OK else "Autozapis nie powiódł się; poprzedni plik jest zachowany.")
 
 
 func has_save() -> bool:
@@ -33,6 +106,7 @@ func clear_pending_load() -> void:
 
 
 func save_game(world: Node) -> Error:
+	if active_slot == 0 and not _autosaving: return _report(ERR_UNAVAILABLE, "Wybierz slot ręczny, aby zapisać grę.")
 	if _busy or not is_instance_valid(world) or not world.has_method("serialize"):
 		return _report(ERR_BUSY, "Nie można teraz zapisać gry.")
 	_busy = true
@@ -41,7 +115,7 @@ func save_game(world: Node) -> Error:
 	var state: Dictionary = world.serialize()
 	var error: Error = Validator.validate(state)
 	if error == OK:
-		error = _write_snapshot({"version": FORMAT_VERSION, "world": state})
+		error = _write_snapshot({"version": FORMAT_VERSION, "world": state}, slot_path(0) if _autosaving else save_path)
 	get_tree().paused = was_paused
 	_busy = false
 	return _report(error, "Gra zapisana." if error == OK else "Nie udało się zapisać gry (%d)." % error)
@@ -61,6 +135,10 @@ func _apply(world: Node, data: Dictionary, deferred_status: bool = false) -> Err
 	var was_paused := get_tree().paused
 	get_tree().paused = true
 	var error: Error = world.deserialize(data)
+	if error == OK:
+		_autosave_elapsed = 0.0
+		_autosave_world_id = world.get_instance_id()
+		_autosave_session_time = world.game_session.elapsed_seconds
 	var flow := world.get_node_or_null("../GameFlowManager")
 	# Porażka odtworzona przez świat ma pierwszeństwo przed poprzednią pauzą.
 	get_tree().paused = was_paused or (flow != null and flow.get("state") == GameFlowManager.State.GAME_OVER)
@@ -142,12 +220,13 @@ func _read_file(path: String) -> Dictionary:
 	return {"error": error, "data": decoded if error == OK else {}}
 
 
-func _write_snapshot(data: Dictionary) -> Error:
+func _write_snapshot(data: Dictionary, target_path: String = "") -> Error:
+	var path := save_path if target_path.is_empty() else target_path
 	var payload := var_to_bytes(data)
 	if payload.size() > MAX_BYTES:
 		return ERR_OUT_OF_MEMORY
-	var temporary := save_path + ".tmp"
-	var backup := save_path + ".bak"
+	var temporary := path + ".tmp"
+	var backup := path + ".bak"
 	var file := FileAccess.open_compressed(temporary, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if file == null:
 		return FileAccess.get_open_error()
@@ -163,20 +242,20 @@ func _write_snapshot(data: Dictionary) -> Error:
 	var verified := _read_file(temporary)
 	if verified.error != OK:
 		return verified.error # Poprzedni zapis pozostaje nietknięty.
-	if FileAccess.file_exists(save_path):
+	if FileAccess.file_exists(path):
 		if FileAccess.file_exists(backup):
 			error = DirAccess.remove_absolute(backup)
 			if error != OK:
 				return error
-		error = DirAccess.rename_absolute(save_path, backup)
+		error = DirAccess.rename_absolute(path, backup)
 		if error != OK:
 			return error
-	error = DirAccess.rename_absolute(temporary, save_path)
+	error = DirAccess.rename_absolute(temporary, path)
 	if error != OK and FileAccess.file_exists(backup):
-		DirAccess.rename_absolute(backup, save_path)
+		DirAccess.rename_absolute(backup, path)
 	if error == OK:
 		last_raw_bytes = payload.size()
-		var physical_file := FileAccess.open(save_path, FileAccess.READ)
+		var physical_file := FileAccess.open(path, FileAccess.READ)
 		last_file_bytes = physical_file.get_length() if physical_file != null else 0
 		if physical_file != null:
 			physical_file.close()

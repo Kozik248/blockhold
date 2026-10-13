@@ -6,7 +6,6 @@ extends RigidBody3D
 
 enum ResourceType { STONE_CHUNK, ORE_CHUNK, WOOD_LOG, WOOD_PLANK, SWORD }
 const Catalog = preload("res://scripts/block_catalog.gd")
-const MAX_AWAKE_SECONDS := 3.0
 
 var material_id: Catalog.BlockType = Catalog.BlockType.STONE
 var resource_type: ResourceType = ResourceType.STONE_CHUNK
@@ -15,13 +14,12 @@ var picked_up: bool = false
 var voxel_world: Node3D
 var pool_active := true
 var pool_generation := 0
+var resource_id: int = 0 # Logical drop identity, independent of pooled body.
 var pool_release_pending := false
 var _pool: Node
 var _visual: MeshInstance3D
 var _collision: CollisionShape3D
 
-var _quiet_time := 0.0
-var _awake_time := 0.0
 var _task_manager: Node
 var _registration_time := 0.0
 var _full_size_geometry := false
@@ -31,6 +29,7 @@ var _full_size_geometry := false
 ## materiałów ani zasobów fizyki. Geometria zostanie odtworzona z katalogu.
 func serialize() -> Dictionary:
 	return {
+		"resource_id": resource_id,
 		"position": global_position, "transform": global_transform,
 		"rotation": global_rotation, "material_id": material_id,
 		"resource_type": int(resource_type), "stored": stored,
@@ -42,12 +41,11 @@ func serialize() -> Dictionary:
 ## Wywołaj po configure/configure_resource. Magazyn następnie przypisuje
 ## tę konkretną instancję do stosu i przywraca kanoniczną wysokość warstwy.
 func deserialize(data: Dictionary) -> void:
+	resource_id = int(data.get("resource_id", resource_id))
 	material_id = int(data.get("material_id", material_id)) as Catalog.BlockType
 	_sync_resource_type()
 	picked_up = false
 	_registration_time = 0.0
-	_quiet_time = 0.0
-	_awake_time = 0.0
 	var saved_transform: Transform3D = data.get("transform", global_transform)
 	global_transform = saved_transform
 	global_position = data.get("position", saved_transform.origin)
@@ -64,7 +62,6 @@ func deserialize(data: Dictionary) -> void:
 
 
 func configure(block_mesh: Mesh, block_shape: Shape3D) -> void:
-	_awake_time = 0.0
 	# Full voxel collapse keeps its original silhouette and collider; small
 	# collectible resources receive typed visuals in configure_resource().
 	_full_size_geometry = block_shape is BoxShape3D and (block_shape as BoxShape3D).size.length() > 1.0
@@ -114,7 +111,8 @@ func set_pool(pool: Node) -> void:
 
 
 func activate_from_pool(task_manager: Node, world: Node3D, resource_material: Catalog.BlockType,
-		world_position: Vector3, block_mesh: Mesh, block_shape: Shape3D) -> void:
+		world_position: Vector3, block_mesh: Mesh, block_shape: Shape3D, logical_id: int = 0) -> void:
+	resource_id = logical_id
 	pool_generation += 1
 	pool_active = true
 	pool_release_pending = false
@@ -125,8 +123,6 @@ func activate_from_pool(task_manager: Node, world: Node3D, resource_material: Ca
 	angular_velocity = Vector3.ZERO
 	constant_force = Vector3.ZERO
 	constant_torque = Vector3.ZERO
-	_quiet_time = 0.0
-	_awake_time = 0.0
 	_registration_time = 0.0
 	top_level = true
 	global_transform = Transform3D(world.global_basis, world_position)
@@ -142,6 +138,7 @@ func activate_from_pool(task_manager: Node, world: Node3D, resource_material: Ca
 
 
 func deactivate_for_pool() -> void:
+	resource_id = 0
 	_cancel_haul_task()
 	pool_generation += 1
 	pool_active = false
@@ -157,8 +154,6 @@ func deactivate_for_pool() -> void:
 	constant_torque = Vector3.ZERO
 	collision_layer = 0
 	collision_mask = 0
-	_quiet_time = 0.0
-	_awake_time = 0.0
 	_registration_time = 0.0
 	process_mode = Node.PROCESS_MODE_DISABLED
 	hide()
@@ -178,6 +173,8 @@ func configure_resource(
 	# Osobna konfiguracja zachowuje API zwykłego gruzu z wcześniejszego PoC.
 	_task_manager = task_manager
 	voxel_world = world
+	if is_instance_valid(world) and world.has_method("get_resource_id"):
+		world.get_resource_id(self)
 	material_id = resource_material
 	_sync_resource_type()
 	_registration_time = 0.0
@@ -204,8 +201,6 @@ func store_on_stockpile() -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	sleeping = true
-	_quiet_time = 0.0
-	_awake_time = 0.0
 	_registration_time = 0.0
 	# Freeze zachowuje kolider, więc stos blokuje ruch fizyczny. Samo sleep
 	# nie wystarcza: uderzenie następnej kłody mogłoby obudzić całą wieżę.
@@ -228,8 +223,6 @@ func release_from_stockpile() -> void:
 	angular_velocity = Vector3.ZERO
 	sleeping = false
 	can_sleep = true
-	_quiet_time = 0.0
-	_awake_time = 0.0
 	_registration_time = 0.0
 	collision_layer = 4
 	collision_mask = 1 | 2 | 4
@@ -300,11 +293,6 @@ func _consume() -> Catalog.BlockType:
 
 
 func _physics_process(delta: float) -> void:
-	# Jolt nie wywołuje integratora uśpionego ciała. Nowe przebudzenie
-	# rozpoczyna własny timeout, również po naturalnym uśpieniu silnika.
-	if sleeping:
-		_awake_time = 0.0
-		_quiet_time = 0.0
 	# Nie modyfikujemy kolejki ani drzewa sceny w callbacku solvera.
 	# add_haul_task deduplikuje po instance_id, także po przebudzeniu gruzu.
 	if not pool_active or not is_instance_valid(_task_manager) or stored or picked_up:
@@ -334,21 +322,8 @@ func _exit_tree() -> void:
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if not pool_active or pool_release_pending:
 		return
-	_awake_time = 0.0 if state.sleeping else _awake_time + state.step
-	# Wczesne uśpienie wymaga stabilnego kontaktu; osobny timeout stanowi
-	# górny limit aktywności ciała, gdy naturalny sen Jolt nie następuje.
-	var quiet := state.get_contact_count() > 0 \
-		and state.linear_velocity.length_squared() < 0.0025 \
-		and state.angular_velocity.length_squared() < 0.0025
-	_quiet_time = _quiet_time + state.step if quiet else 0.0
-	if _quiet_time >= 0.5 or _awake_time > MAX_AWAKE_SECONDS:
-		# Timeout przerywa również mikrodrgania, które nigdy nie spełniają
-		# progu naturalnego snu. Stan fizyki zmieniamy w callbacku solvera.
-		state.linear_velocity = Vector3.ZERO
-		state.angular_velocity = Vector3.ZERO
-		state.sleeping = true # Nie freeze: uderzenie może obudzić gruz.
-		_awake_time = 0.0
-		_quiet_time = 0.0
+	# Sen całej wyspy kontaktów wyznacza Jolt. Wymuszanie snu pojedynczych
+	# brył może ponownie budzić ich sąsiadów i restartować stabilizację stosu.
 	if state.transform.origin.y < -30.0:
 		_request_kill_z.call_deferred(pool_generation) # Poza callbackiem solvera.
 
