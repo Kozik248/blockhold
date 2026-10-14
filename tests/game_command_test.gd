@@ -119,6 +119,9 @@ func _run() -> void:
 		for record: Dictionary in legacy[key]:
 			record.erase("entity_id")
 			record.erase("faction_id")
+	for record: Dictionary in legacy.task_markers:
+		# Pre-identity saves also predate crew references to those identities.
+		record.erase("manual_workers")
 	corrupt = legacy.duplicate(true)
 	corrupt.entity_identity = null
 	_check(world.deserialize(corrupt) == ERR_FILE_CORRUPT, "explicit null identity header is corrupt, not a legacy schema")

@@ -470,9 +470,32 @@ func _is_walkable_support(cell: Vector3i) -> bool:
 		return false
 	if Catalog.navigation_obstacle(_voxels[Integrity.index_of(cell)] as Catalog.BlockType):
 		return false # Scene metadata reserves workstation surfaces for work.
+	if _open_gate_bottom(cell): return false # A reserved doorway void is not a floor.
 	for overhead in _clearance_cells(cell, surface_position(cell).y):
-		if _solid(overhead) or _tree_occupancy.has(overhead):
+		if _headroom_blocked(overhead, cell, surface_position(cell).y) or _tree_occupancy.has(overhead):
 			return false
+	return true
+
+func _open_gate_bottom(cell: Vector3i) -> bool:
+	return _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.BlockType.GATE_OPEN \
+		and _solid(cell + Vector3i.UP) and _voxels[Integrity.index_of(cell + Vector3i.UP)] == Catalog.BlockType.GATE_OPEN
+
+func _headroom_blocked(overhead: Vector3i, stand: Vector3i, feet: float) -> bool:
+	if not _solid(overhead): return false
+	if _voxels[Integrity.index_of(overhead)] != Catalog.BlockType.GATE_OPEN: return true
+	var body := AABB(Vector3(stand.x + 0.22, feet + 0.001, stand.z + 0.22), Vector3(0.56, ACTOR_HEIGHT - 0.002, 0.56))
+	var world := get_parent()
+	for box: AABB in world.get_cell_collision_boxes(overhead):
+		if body.intersects(box): return true
+	return false
+
+func _gate_connection_allowed(a: Vector3i, b: Vector3i) -> bool:
+	for stand: Vector3i in [a, b]:
+		var gate := stand + Vector3i.UP
+		if not _solid(gate) or _voxels[Integrity.index_of(gate)] != Catalog.BlockType.GATE_OPEN: continue
+		var state: Dictionary = get_parent().get_block_state(gate)
+		var direction := b - a
+		if (int(state.rotation) % 2 == 0 and direction.x != 0) or (int(state.rotation) % 2 == 1 and direction.z != 0): return false
 	return true
 
 
@@ -534,13 +557,14 @@ func _can_step_snapshot(a: Vector3i, b: Vector3i, ignore_occupied_start: bool = 
 		return false
 	if not _stair_connection_allowed(a, b):
 		return false
+	if not _gate_connection_allowed(a, b): return false
 	var a_height := surface_position(a).y
 	var b_height := surface_position(b).y
 	if not is_equal_approx(a_height, b_height):
 		# Real surface heights matter: a 15 cm plate is not a full-cube step.
 		var lower := a if a_height < b_height else b
 		for overhead in _clearance_cells(lower, maxf(a_height, b_height)):
-			if _solid(overhead) or _tree_occupancy.has(overhead):
+			if _headroom_blocked(overhead, lower, maxf(a_height, b_height)) or _tree_occupancy.has(overhead):
 				return false
 	return true
 
@@ -681,16 +705,19 @@ func can_siege_step(a: Vector3i, b: Vector3i) -> bool:
 	if absi(difference.x) + absi(difference.z) != 1 or absi(difference.y) > 1 \
 			or not _stair_connection_allowed(a, b):
 		return false
+	if not _gate_connection_allowed(a, b): return false
 	var a_height := surface_position(a).y
 	var b_height := surface_position(b).y
 	var lower := a if a_height < b_height else b
 	for overhead in _clearance_cells(lower, maxf(a_height, b_height)):
+		if _solid(overhead) and _voxels[Integrity.index_of(overhead)] == Catalog.BlockType.GATE_OPEN and _headroom_blocked(overhead, lower, maxf(a_height, b_height)): return false
 		if is_stockpile_blocked(overhead) or _tree_occupancy.has(overhead):
 			return false
 	return true
 
 
 func _siege_support_available(cell: Vector3i) -> bool:
+	if _open_gate_bottom(cell): return false
 	if not _solid(cell) or is_stockpile_blocked(cell):
 		return false
 	if Catalog.navigation_obstacle(_voxels[Integrity.index_of(cell)] as Catalog.BlockType):
@@ -770,7 +797,7 @@ func siege_blockers(a: Vector3i, b: Vector3i) -> Array[Vector3i]:
 		var lower := a if a_height < b_height else b
 		candidates.append_array(_clearance_cells(lower, maxf(a_height, b_height)))
 	for cell in candidates:
-		if _solid(cell) and not result.has(cell):
+		if _solid(cell) and _voxels[Integrity.index_of(cell)] != Catalog.BlockType.GATE_OPEN and not result.has(cell):
 			result.append(cell)
 	return result
 
@@ -801,9 +828,9 @@ func _cube_headroom_block_count(cell: Vector3i, point_id: int) -> int:
 	var layer := Integrity.SIZE_X * Integrity.SIZE_Z
 	var count := 0
 	if cell.y + 1 < Integrity.SIZE_Y:
-		count += int(_voxels[point_id + layer] != Catalog.BlockType.AIR)
+		count += int(_voxels[point_id + layer] not in [Catalog.BlockType.AIR, Catalog.BlockType.GATE_OPEN])
 	if cell.y + 2 < Integrity.SIZE_Y:
-		count += int(_voxels[point_id + 2 * layer] != Catalog.BlockType.AIR)
+		count += int(_voxels[point_id + 2 * layer] not in [Catalog.BlockType.AIR, Catalog.BlockType.GATE_OPEN])
 	return count
 
 
@@ -971,6 +998,8 @@ func _connect_siege_neighbors(cell: Vector3i, unique_edges: bool = false) -> voi
 
 
 func _cube_clearance_free(cell: Vector3i, point_id: int) -> bool:
+	if _voxels[point_id] == Catalog.BlockType.GATE_OPEN or cell.y + 1 < Integrity.SIZE_Y and _voxels[point_id + Integrity.SIZE_X * Integrity.SIZE_Z] == Catalog.BlockType.GATE_OPEN:
+		return _is_walkable_snapshot(cell)
 	var layer := Integrity.SIZE_X * Integrity.SIZE_Z
 	if cell.y + 1 < Integrity.SIZE_Y and _voxels[point_id + layer] != Catalog.BlockType.AIR:
 		return false
@@ -981,6 +1010,7 @@ func _cube_clearance_free(cell: Vector3i, point_id: int) -> bool:
 
 
 func _cube_siege_clearance_available(cell: Vector3i) -> bool:
+	if _open_gate_bottom(cell): return false
 	var body := cell + Vector3i.UP
 	var head := cell + Vector3i.UP * 2
 	return not _tree_occupancy.has(body) and not _tree_occupancy.has(head) \

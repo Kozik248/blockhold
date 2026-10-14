@@ -7,6 +7,7 @@ enum Mode { SELECT, QUARRY, BUILD, CRAFT, SUMMON, MINE, DECONSTRUCT, STORAGE }
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const BuildLine = preload("res://scripts/voxel_build_line.gd")
+const BuildShape = preload("res://scripts/voxel_build_shape.gd")
 const Marquee = preload("res://scripts/selection_marquee.gd")
 const PREVIEW_VALIDATION_INTERVAL := 0.1
 const SELECTION_DRAG_THRESHOLD := 6.0
@@ -63,6 +64,8 @@ var _build_button_down := false
 var _drag_has_anchor := false
 var _drag_block: Catalog.BlockType = Catalog.BlockType.STONE
 var _drag_rotation := 0
+var _drag_shape := 0
+var _drag_layers := 1
 var _drag_pointer := Vector2.ZERO
 var _drag_plane_offset := Vector3.ZERO
 var _drag_cells: Array[Vector3i] = []
@@ -89,6 +92,12 @@ func _ready() -> void:
 		if _world.can_issue_orders(): _clicks.append({"action": "marker_activity", "screen": Vector2.ZERO, "target_id": id, "revision": revision, "active": active}))
 	_hud.marker_worker_limit_requested.connect(func(id: int, revision: int, limit: int):
 		if _world.can_issue_orders(): _clicks.append({"action": "marker_limit", "screen": Vector2.ZERO, "target_id": id, "revision": revision, "limit": limit}))
+	_hud.marker_filter_requested.connect(func(id: int, revision: int, mask: int):
+		if _world.can_issue_orders(): _clicks.append({"action": "marker_filter", "screen": Vector2.ZERO, "target_id": id, "revision": revision, "mask": mask}))
+	_hud.marker_staffing_requested.connect(func(id: int, revision: int, count: int, priority: int):
+		if _world.can_issue_orders(): _clicks.append({"action": "marker_staffing", "screen": Vector2.ZERO, "target_id": id, "revision": revision, "count": count, "priority": priority}))
+	_hud.marker_inspect_requested.connect(func(id: int):
+		if _world.can_issue_orders(): _clicks.append({"action": "marker_inspect", "screen": Vector2.ZERO, "target_id": id}))
 	_hud.production_policy_edit_requested.connect(_queue_production_policy_edit)
 	_hud.stockpile_filter_requested.connect(_queue_stockpile_filter)
 	_hud.block_selected.connect(select_block)
@@ -113,6 +122,12 @@ func _ready() -> void:
 	selection_layer.add_child(_selection_box)
 	_refresh_preview_mesh()
 	set_mode(Mode.SELECT)
+	var library_tool := preload("res://scripts/blueprint_library_tool.gd").new()
+	library_tool.name = "BlueprintLibraryTool"
+	add_child(library_tool)
+	var gate_tool := preload("res://scripts/gate_tool.gd").new()
+	gate_tool.name = "GateTool"
+	add_child(gate_tool)
 
 
 func _ghost_material(color: Color) -> StandardMaterial3D:
@@ -225,6 +240,9 @@ func _show_build_preview(cell: Vector3i) -> void:
 
 
 func _update_build_status() -> void:
+	if _hud.build_shape > 0:
+		_hud.set_status("%s · %s, %d warstw · LPM / przeciągnij: cała grupa · R: obrót · PPM: anuluj" % [Catalog.display_name(selected_block), ["Linia", "Warstwa", "Ściana", "Obwód"][_hud.build_shape], int(_hud.build_layers_spin.value)])
+		return
 	_hud.set_status("%s: %s · LPM / przeciągnij: projekty · R / rolka: obrót %d° · PPM: anuluj" % [
 		Catalog.display_name(selected_block), Catalog.cost_text(selected_block), block_rotation * 90])
 
@@ -332,6 +350,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				"block": selected_block, "rotation": block_rotation, "batches": _hud.craft_batches,
 				"production_mode": _hud.production_mode}
 			if mode == Mode.BUILD:
+				click.shape = _hud.build_shape
+				click.layers = int(_hud.build_layers_spin.value)
 				is_dragging_build = true
 				_build_button_down = true
 				_drag_has_anchor = false
@@ -412,6 +432,20 @@ func _physics_process(delta: float) -> void:
 
 func _handle_world_click(click: Dictionary) -> void:
 	var screen: Vector2 = click["screen"]
+	if click.get("action", "") == "marker_inspect":
+		var marker := _world.resolve_entity(int(click.target_id)) as TaskMarker3D
+		if marker != null: _select_task_marker(marker)
+		return
+	if click.get("action", "") == "marker_filter":
+		var command := _world.make_game_command(GameCommand.Kind.SET_MARKER_FILTER, [], Vector3i.ZERO,
+			int(click.target_id), int(click.revision), {"mask": int(click.mask)})
+		var result := _world.execute_game_command(command)
+		var marker := _world.resolve_entity(int(click.target_id)) as TaskMarker3D
+		if marker != null:
+			var card := _hud.get_marker_card(marker.get_instance_id())
+			if card != null: card.set_filter_control(marker.material_filter, marker.task_type == TaskMarker3D.TaskType.CLEANUP)
+		_hud.set_status("Filtr nowych celów zastosowany; rozpoczęta praca kończy się." if result.accepted > 0 else "Flaga jest już niedostępna.")
+		return
 	if click.get("action", "") == "stockpile_filter":
 		var cell: Vector3i = click.cell
 		var command := _world.make_game_command(GameCommand.Kind.SET_STOCKPILE_FILTER, [], cell,
@@ -438,7 +472,7 @@ func _handle_world_click(click: Dictionary) -> void:
 		var command := _world.make_game_command(GameCommand.Kind.SET_MARKER_ACTIVE, [], Vector3i.ZERO,
 			int(click.target_id), int(click.revision), {"active": bool(click.active)})
 		var result := _world.execute_game_command(command)
-		_hud.set_status(("Kopalnia wznowiona." if click.active else "Kopalnia wstrzymana; ekipa pozostaje przypisana.") if result.accepted > 0 else "Flaga jest już niedostępna.")
+		_hud.set_status(("Praca wznowiona." if click.active else "Praca wstrzymana; ekipa pozostaje przypisana.") if result.accepted > 0 else "Flaga jest już niedostępna.")
 		return
 	if click.get("action", "") == "marker_limit":
 		var command := _world.make_game_command(GameCommand.Kind.SET_MARKER_LIMIT, [], Vector3i.ZERO,
@@ -450,6 +484,13 @@ func _handle_world_click(click: Dictionary) -> void:
 				var card := _hud.get_marker_card(marker.get_instance_id())
 				if card != null: card.set_worker_limit_control(marker.worker_limit)
 		_hud.set_status("Limit nowych przydziałów: %s. Obecna ekipa pozostaje." % ("bez limitu" if click.limit == 0 else str(click.limit)) if result.accepted > 0 else "Flaga jest już niedostępna.")
+		return
+	if click.get("action", "") == "marker_staffing":
+		var command := _world.make_game_command(GameCommand.Kind.SET_MARKER_STAFFING, [], Vector3i.ZERO,
+			int(click.target_id), int(click.revision), {"count": int(click.count), "priority": int(click.priority)})
+		var result := _world.execute_game_command(command)
+		_hud.set_status("Automatyczna ekipa: %d. Priorytet: %d." % [click.count, click.priority] if result.accepted > 0 else "Flaga jest już niedostępna.")
+		_hud.refresh_general_cards()
 		return
 	if click.get("action", "") == "intent_edit":
 		var kind := GameCommand.Kind.CANCEL_INTENT if bool(click.cancel) else GameCommand.Kind.SET_INTENT_ACTIVE
@@ -496,6 +537,7 @@ func _handle_world_click(click: Dictionary) -> void:
 		return
 	match int(click["mode"]):
 		Mode.SELECT:
+			if get_node("GateTool").inspect_at(screen): return
 			_begin_selection_drag(screen)
 		Mode.MINE:
 			var tree := _world.pick_tree(screen)
@@ -510,7 +552,7 @@ func _handle_world_click(click: Dictionary) -> void:
 				_hud.set_status("Ustawiono flagę kopania · zaznacz ekipę i PPM na flagę" if accepted else "Ten blok nie może otrzymać zlecenia")
 		Mode.BUILD:
 			if click.get("action", "single") == "begin":
-				_begin_build_drag(screen, int(click["block"]) as Catalog.BlockType, int(click["rotation"]))
+				_begin_build_drag(screen, int(click["block"]) as Catalog.BlockType, int(click["rotation"]), int(click.get("shape", 0)), int(click.get("layers", 1)))
 				return
 			if click.get("action", "single") == "end":
 				_finish_build_drag(screen)
@@ -952,6 +994,7 @@ func _place_quarry(anchor: Vector3i) -> void:
 	_deselect_task_marker()
 	_hud.set_quarry_editing(false)
 	_hud.set_quarry_allocation(0)
+	_hud.set_quarry_task_type(TaskMarker3D.TaskType.QUARRY)
 	_hud.set_quarry_stairs(true)
 	_quarry_anchor = anchor
 	_quarry_active = true
@@ -976,7 +1019,7 @@ func _on_quarry_size_changed(size: Vector3i) -> void:
 	else:
 		var marker := get_selected_task_marker()
 		if marker != null:
-			_marker_edits.size = TaskMarker3D.normalize_volume(marker.anchor, size, marker.preserve_stairs)
+			_marker_edits.size = marker.normalize_size(size)
 
 
 func _delete_selected_marker() -> void:
@@ -1019,7 +1062,7 @@ func _select_task_marker(marker: TaskMarker3D) -> void:
 	marker.marker_removed.connect(_on_selected_marker_removed)
 	_refresh_marker_panel()
 	_hud.show_quarry_panel(true)
-	_hud.set_status("Flaga kopalni · przeciągnij LPM: przenieś · suwaki: rozmiar · PPM z ekipą: przydziel")
+	_hud.set_status(marker.task_label() + " · przeciągnij LPM: przenieś · suwaki: rozmiar · PPM z ekipą: przydziel")
 
 
 func _deselect_task_marker() -> void:
@@ -1036,9 +1079,10 @@ func _refresh_marker_panel() -> void:
 	var marker := get_selected_task_marker()
 	if marker == null:
 		return
+	_hud.set_quarry_task_type(marker.task_type)
 	_hud.set_quarry_stairs(marker.preserve_stairs)
 	_hud.set_quarry_bounds(Vector3i(Integrity.SIZE_X - marker.anchor.x,
-		marker.anchor.y + 1, Integrity.SIZE_Z - marker.anchor.z), false)
+		(marker.anchor.y if marker.task_type == TaskMarker3D.TaskType.TUNNEL else (marker.anchor.y + 1 if marker.task_type == TaskMarker3D.TaskType.QUARRY else 1)), Integrity.SIZE_Z - marker.anchor.z), false)
 	_hud.set_quarry_size(marker.volume)
 	_hud.set_quarry_allocation(marker.assigned_workers.size())
 	_hud.set_quarry_editing(true)
@@ -1143,6 +1187,23 @@ func _update_build_preview() -> void:
 	var cell := _world.pick_build_cell(screen)
 	if cell == VoxelWorldManager.NO_BUILD_HIT:
 		return
+	if _hud.build_shape > 0:
+		_drag_block = selected_block
+		_drag_rotation = block_rotation
+		_drag_shape = _hud.build_shape
+		_drag_layers = int(_hud.build_layers_spin.value)
+		var cells := BuildShape.generate(cell, cell, _drag_dimensions(), _drag_shape, _drag_layers)
+		if cells != _drag_cells:
+			_drag_cells = cells
+			_mark_drag_preview_dirty()
+		if _drag_preview_dirty or _drag_preview_elapsed >= PREVIEW_VALIDATION_INTERVAL:
+			_validate_shape()
+			_drag_preview_dirty = false
+			_drag_preview_elapsed = 0.0
+			_render_build_line()
+		else:
+			for index in range(_drag_previews.size()): _drag_previews[index].visible = index < _drag_cells.size()
+		return
 	_show_build_preview(cell)
 
 
@@ -1165,6 +1226,19 @@ func _finish_chop_area(screen: Vector2) -> void:
 	if _hud.is_pointer_over_ui(screen) or not get_viewport().get_visible_rect().has_point(screen): return
 	var finish := _world.pick_mine_cell(screen)
 	if finish == VoxelWorldManager.NO_BUILD_HIT: return
+	if _hud.forestry_zone_toggle.button_pressed:
+		if _hud.area_task_option.selected == 2:
+			var height := mini(int(_hud.area_height_spin.value), Integrity.SIZE_Y - start.y)
+			if height < 2 or start.y < 1:
+				_hud.set_status("Wskaż dolny blok ściany nad podłogą; tunel potrzebuje co najmniej dwóch warstw.")
+				return
+			var result := _issue_world_command(GameCommand.Kind.TUNNEL_AREA, start, {"end": finish, "height": height})
+			_hud.set_status("Tunel utworzony · zaznacz ekipę i PPM na flagę przy wejściu." if result.accepted > 0 else "Nie można utworzyć tunelu.")
+			return
+		var cleanup: bool = _hud.area_task_option.selected == 1
+		var result := _issue_world_command(GameCommand.Kind.CLEANUP_AREA if cleanup else GameCommand.Kind.FORESTRY_AREA, start, {"end": finish})
+		_hud.set_status(("Strefa zbierania" if cleanup else "Strefa ścinania") + (" utworzona · zaznacz cywilów i PPM na flagę." if result.accepted > 0 else " nie została utworzona."))
+		return
 	var result := _issue_world_command(GameCommand.Kind.CHOP_AREA, start, {"end": finish})
 	_hud.set_status("Zlecono ścinanie %d drzew z obszaru · cele zachowują się po zapisie" % result.accepted if result.accepted > 0
 		else "Brak nowych drzew lub miejsca w kolejce · ścinanie obszaru nie zostało dodane")
@@ -1174,7 +1248,7 @@ func _cancel_world_clicks() -> void:
 	# Release nad HUD anuluje gest terenu, ale SpinBox emituje wartość na press.
 	# Zachowaj jawne polecenia kontrolek aż do kroku fizyki.
 	for index in range(_clicks.size() - 1, -1, -1):
-		if _clicks[index].get("action", "") not in ["unit_order", "intent_priority", "intent_edit", "policy_edit", "stockpile_filter", "marker_activity", "marker_limit"]:
+		if _clicks[index].get("action", "") not in ["unit_order", "intent_priority", "intent_edit", "policy_edit", "stockpile_filter", "marker_activity", "marker_limit", "marker_filter", "marker_staffing", "marker_inspect"]:
 			_clicks.remove_at(index)
 
 func _clear_pending_input() -> void:
@@ -1192,9 +1266,11 @@ func _clear_pending_input() -> void:
 func suspend_player_input() -> void:
 	_clear_pending_input()
 	_hide_preview()
+	var library_tool := get_node_or_null("BlueprintLibraryTool")
+	if library_tool != null: library_tool._cancel()
 
 
-func _begin_build_drag(screen: Vector2, block_type: Catalog.BlockType, rotation: int) -> void:
+func _begin_build_drag(screen: Vector2, block_type: Catalog.BlockType, rotation: int, shape: int = 0, layers: int = 1) -> void:
 	# Input may already contain motion received between press and this tick.
 	var latest_pointer := _drag_pointer if is_dragging_build else screen
 	var anchor := _world.pick_build_cell(screen)
@@ -1206,6 +1282,8 @@ func _begin_build_drag(screen: Vector2, block_type: Catalog.BlockType, rotation:
 	_drag_has_anchor = true
 	_drag_block = block_type
 	_drag_rotation = Catalog.normalize_rotation(rotation)
+	_drag_shape = shape
+	_drag_layers = layers
 	start_cell = anchor
 	end_cell = anchor
 	_drag_pointer = latest_pointer
@@ -1260,15 +1338,26 @@ func _update_build_drag(screen: Vector2) -> void:
 		_mark_drag_preview_dirty()
 		return
 	end_cell = picked
-	var cells := BuildLine.get_block_line(start_cell, end_cell, _drag_dimensions())
+	var cells := BuildLine.get_block_line(start_cell, end_cell, _drag_dimensions()) if _drag_shape == 0 else BuildShape.generate(start_cell, end_cell, _drag_dimensions(), _drag_shape, _drag_layers)
 	if cells != _drag_cells:
 		_drag_cells = cells
 		_mark_drag_preview_dirty()
 	if _drag_preview_dirty or _drag_preview_elapsed >= PREVIEW_VALIDATION_INTERVAL:
-		_drag_validity = _world.preview_bulk_blueprints(_drag_cells, _drag_block, _drag_rotation)
+		if _drag_shape == 0: _drag_validity = _world.preview_bulk_blueprints(_drag_cells, _drag_block, _drag_rotation)
+		else: _validate_shape()
 		_drag_preview_dirty = false
 		_drag_preview_elapsed = 0.0
 		_render_build_line()
+
+func _validate_shape() -> void:
+	var valid := not _drag_cells.is_empty() and _world.preview_blueprint_design(BuildShape.origin(_drag_cells), BuildShape.entries(_drag_cells, _drag_block, _drag_rotation))
+	_drag_validity.clear()
+	for cell: Vector3i in _drag_cells: _drag_validity.append(valid)
+	if is_dragging_build:
+		_hud.set_status("%d prefabów · %d warstw · całość %s · koszt: %s" % [_drag_cells.size(), _drag_layers, "dostępna" if valid else "odrzucona (kolizja / podpora / limit)", _shape_cost_text()])
+
+func _shape_cost_text() -> String:
+	return preload("res://scripts/blueprint_library.gd").cost_text(BuildShape.entries(_drag_cells, _drag_block, _drag_rotation)) if not _drag_cells.is_empty() else "—"
 
 
 func _render_build_line() -> void:
@@ -1304,10 +1393,14 @@ func _finish_build_drag(screen: Vector2) -> void:
 	_update_build_drag(screen)
 	var planned := _drag_cells.size()
 	# Revalidate current world state, regardless of the cached preview colors.
-	var accepted: int = _issue_world_command(GameCommand.Kind.BUILD_LINE, Vector3i.ZERO,
-		{"cells": _drag_cells, "block": int(_drag_block), "rotation": _drag_rotation}).accepted
+	var atomic := _drag_shape > 0
+	var accepted := 0
+	if atomic:
+		if not _drag_cells.is_empty(): accepted = _issue_world_command(GameCommand.Kind.BUILD_DESIGN, BuildShape.origin(_drag_cells), {"entries": BuildShape.entries(_drag_cells, _drag_block, _drag_rotation)}).accepted
+	else:
+		accepted = _issue_world_command(GameCommand.Kind.BUILD_LINE, Vector3i.ZERO, {"cells": _drag_cells, "block": int(_drag_block), "rotation": _drag_rotation}).accepted
 	_cancel_build_drag()
-	_hud.set_status("Postawiono %d / %d projektów · czerwone pola pominięto · przeciągnij LPM: następna linia" % [accepted, planned])
+	_hud.set_status("Ustawiono całą grupę: %d prefabów." % accepted if atomic and accepted > 0 else "Cała grupa odrzucona: kolizja, podpora lub limit 512 prefabów / 4096 komórek." if atomic else "Postawiono %d / %d projektów · czerwone pola pominięto · przeciągnij LPM: następna linia" % [accepted, planned])
 
 
 func _mark_drag_preview_dirty() -> void:

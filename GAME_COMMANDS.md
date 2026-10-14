@@ -368,3 +368,44 @@ ID odzysku oczekującego na fale: `tests/collapse_resource_identity_test.gd`,
 ID projektów i budowli: `tests/construction_identity_test.gd`,
 [akceptacja](output/m0-construction-targeted.json), [CPU](output/m0-construction-regression.json),
 [GPU](output/m0-construction-gpu.json), [raporty i logi](output/m0-construction-logs.zip).
+
+## Rozszerzenia stref pracy — wersje 13–15
+
+SET_MARKER_FILTER (v13) adresuje własną flagę przez ID i rewizję oraz maskę
+0–15 dla ziemi/kamienia/rudy/innych bloków. Rozpoczęta praca kończy się;
+filtr wybiera nowe cele. FORESTRY_AREA (v14) tworzy trwałą poziomą strefę drzew
+z dwoma końcami prostokąta. CLEANUP_AREA (v15) tworzy taki obszar dla luźnych
+zasobów, z pięcioma bitami filtru 0–31. Starsze koperty nie obsługują nowych
+operacji ani rozszerzonej maski. Kopalnia nadal odrzuca bity poza 0–15.
+
+Tworzenie ogólnej strefy sprawdza granice świata, pojemność flag i możliwość
+nadania ID przed zmianą. Polecenia flag zachowują kontrolę pauzy, własności,
+rewizji i powtórzeń. Pauza/limit zachowują przypisane ekipy; puste strefy
+ścinania i zbierania pozostają. Filtr nie usuwa ani nie tworzy zasobów.
+Przydział pracownika i rezerwacja konkretnego pnia/ciała nadal należą do
+symulacji. Otwieranie Edytuj jest lokalną zmianą inspektora.
+
+[Reguły i odbiór](TASK_MARKERS.md),
+[filtry](output/m3-marker-filter-acceptance.json),
+[ścinanie](output/m3-forestry-acceptance.json),
+[zbieranie](output/m3-cleanup-acceptance.json).
+
+TUNNEL_AREA (v16) przyjmuje end i height >= 2. Dolny początek wyznacza podłogę, a wysokość górną kotwicę. Preflight sprawdza cały obszar; stare koperty nie przyjmują tej operacji. [Reguły tuneli](TUNNELS.md).
+
+BUILD_DESIGN (v17) przyjmuje entries: cell (względne Vector3i), block (ID
+definicji), rotation (0–3). Do 512 prefabów / 4096 komórek. Cel i rewizja
+koperty są zerowe, a cell koperty jest miejscem ustawienia. Preflight sprawdza
+całe obrysy i zakorzenienie podpór przed atomowym utworzeniem grupy. Stare
+wersje nie przyjmują operacji; replay nie duplikuje planów. Koszt jest
+rezerwowany przez zwykłe zadania BUILD, nie przez samą kopertę.
+[Biblioteka i odbiór](BLUEPRINT_LIBRARY.md).
+
+CANCEL_BLUEPRINTS / UNDO_PLANNING / REDO_PLANNING (v18) zmieniają sesyjne planowanie. Anulowanie adresuje listę dokładnych ID konstrukcji; cofanie/ponawianie mają puste payload. Preflight chroni zastępcze i ukończone prefaby oraz zależne podpory. [Reguły i odbiór](BLUEPRINT_HISTORY.md).
+
+MOVE_BLUEPRINTS (v19) ma cell miejsca docelowego, targets z dokładnymi ID planów i rotation 0–3. Typy i obrysy pochodzą ze źródeł świata. Walidacja usuwa źródła tylko w wirtualnym podglądzie, a commit wymienia cały układ i odtwarza zadania z nowymi ID. [Przenoszenie i odbiór](BLUEPRINT_MOVE.md).
+
+SET_MARKER_STAFFING (v20, 38) ustawia docelową automatyczną ekipę count 0–4096 oraz priority −10–10. Adresuje własną flagę przez target_id i target_revision; cell=ZERO, actors=[] i dokładnie dwa pola payload. Wyższy priorytet dotyczy nowych wolnych cywilów; nie przerywa bieżącej pracy. [Reguły i odbiór](MARKER_STAFFING.md).
+
+SET_GATE_OPEN (v21, 39) adresuje ukończoną bramę przez cell, konstrukcyjne target_id i target_revision. Payload ma dokładnie open: bool, actors=[]. Odtwarzanie rozkazu podlega deduplikacji i epoch; occupied odrzuca kolizję przy zamykaniu. [Profile i odbiór](GATES.md).
+
+Warstwy, ściany i obwody korzystają z istniejącego BUILD_DESIGN: wyznaczają ograniczoną siatkę całych prefabów i zatwierdzają pełną grupę. Nie dodano nowej koperty. [Reguły kształtów](BUILD_SHAPES.md).

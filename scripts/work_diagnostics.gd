@@ -125,8 +125,15 @@ static func _missing_count(missing: Dictionary) -> int:
 
 static func marker_reason(worker: WorkerAI, snapshot: Dictionary) -> String:
 	var marker := worker.assigned_marker()
+	if marker != null and worker._pathfinder._ordinary_pending:
+		return "Przejścia są przeliczane. Ekipa, cel i towar pozostają; praca wznowi się automatycznie."
+	if marker != null and worker._marker_navigation_waiting and worker.carried_material > C.BlockType.AIR \
+		and snapshot.get("warehouse", false) and not snapshot.get("capacity", {}).get(worker.carried_material, false):
+		return "Magazyny są pełne. Pracownik zachowuje niesiony towar i przydział; zwolnij miejsce lub zbuduj zgodny magazyn."
 	if marker != null and not marker.work_enabled and worker.state != WorkerAI.State.HAULING:
-		return "Kopalnia jest wstrzymana. Wybierz Wznów na karcie flagi; ekipa pozostaje przypisana."
+		if marker.task_type == TaskMarker3D.TaskType.TUNNEL:
+			return "Tunel jest wstrzymany. Wybierz Wznów na karcie flagi; ekipa pozostaje przypisana."
+		return ("Strefa zbierania" if marker.task_type == TaskMarker3D.TaskType.CLEANUP else ("Strefa ścinania" if marker.task_type == TaskMarker3D.TaskType.FORESTRY else "Kopalnia")) + " jest wstrzymana. Wybierz Wznów na karcie flagi; ekipa pozostaje przypisana."
 	if worker._marker_spawn_pending:
 		return "Urobek czeka na gotową fizykę terenu i wolne ciało zasobu. Cywil wznowi odbiór automatycznie."
 	var manager := worker._tasks
@@ -146,6 +153,14 @@ static func marker_reason(worker: WorkerAI, snapshot: Dictionary) -> String:
 		if not snapshot.capacity.get(material, false):
 			return "Brak miejsca na urobek: %s. Zbuduj kolejny Magazyn lub opróżnij pasujący stos; cywil wznowi dostawę." % C.resource_name(material as C.BlockType)
 		return "Urobek jest gotowy do odbioru. Cywil odniesie go do magazynu."
+	if marker != null and marker.filter_blocks_upper_layer():
+		return "Filtr kopalni pomija bloki górnej warstwy. Włącz ich materiał na karcie flagi, aby odsłonić niższe cele."
+	if marker != null and marker.task_type == TaskMarker3D.TaskType.FORESTRY:
+		return "Cywil należy do strefy ścinania: czeka na dostępne drzewo lub transport kłód. Pusta strefa pozostaje; Do pracy zwalnia przydział."
+	if marker != null and marker.task_type == TaskMarker3D.TaskType.CLEANUP:
+		return "Cywil należy do strefy zbierania: czeka na luźny towar zgodny z filtrem i wolny magazyn. Inne rezerwacje mają pierwszeństwo. Do pracy zwalnia przydział."
+	if marker != null and marker.task_type == TaskMarker3D.TaskType.TUNNEL:
+		return "Górnik szuka dostępnego frontu tunelu. Odsłoń wejście na wysokości podłogi, sprawdź filtry i obejmij cały obrys dużych bloków; ekipa pozostaje przypisana."
 	return "Cywil należy do flagi: czeka na wolny blok górnej warstwy lub dojście. Do pracy zwalnia przydział."
 
 static func pending_reasons(manager: TaskManager, snapshot: Dictionary, limit: int = 3) -> Array[Dictionary]:

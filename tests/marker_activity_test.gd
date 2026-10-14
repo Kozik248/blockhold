@@ -49,7 +49,7 @@ func _run() -> void:
 	var id: int = world.get_entity_id(marker)
 	_check(world.deserialize(snapshot) == OK, "actual checkpoint restores paused flag")
 	marker = world.resolve_entity(id) as TaskMarker3D
-	_check(not marker.work_enabled and marker.get_assigned_worker_count() == 0, "load preserves pause while retaining existing manual-reassignment rule")
+	_check(not marker.work_enabled and marker.get_assigned_worker_count() == 1, "load preserves pause and explicit crew intent")
 	_check(world.execute_game_command(_command(world, marker, true)).accepted == 1 and marker.work_enabled, "restored flag resumes through new command context")
 	var legacy := world.serialize()
 	legacy.task_markers[0].erase("work_enabled")

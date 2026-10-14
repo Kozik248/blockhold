@@ -469,19 +469,23 @@ func _test_abort_and_retry_timer() -> void:
 	var id: int = manager.add_craft_task(STATION)
 	_check(_run_to_work(world), "retry fixture begins production")
 	_tick(world, 1.1)
+	var earned: float = worker._work_time
 	worker.abort_task("Test interrupted production")
 	_check(_resources(world, LOG).size() == 1 and _resources(world, PLANK).is_empty()
 		and _job(manager, id).get("state", -1) == Tasks.TaskState.PENDING,
 		"explicit interrupt releases station and log with no partial planks")
+	_check(is_equal_approx(float(_job(manager, id).get("work_seconds", -1.0)), earned),
+		"persistent production intent retains actually earned work after interrupt")
 	for log_body in _resources(world, LOG):
 		log_body.freeze = true
 		log_body.sleeping = true
 		log_body.set_physics_process(false)
 	_check(_run_to_work(world), "interrupted production can fetch its dropped log and retry")
-	_tick(world, 1.1)
+	_check(is_equal_approx(float(worker._work_time), earned), "retry restores the same intent's partial work after fetching conserved input")
+	_tick(world, maxf(0.0, 2.0 - earned - 0.01))
 	_check(_resources(world, PLANK).is_empty() and worker.carried_material == LOG,
-		"retry must work a fresh two seconds instead of retaining the discarded timer")
-	_tick(world, 0.91)
+		"retry produces nothing before the remaining earned-work deadline")
+	_tick(world, 0.02)
 	_check(_resources(world, PLANK).size() == 2 and _resources(world, LOG).is_empty(),
 		"retried production completes once with the same conserved input")
 	scene.free()

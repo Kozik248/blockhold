@@ -1,0 +1,98 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/block_definition.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.48, 0.29, 0.14, 1)
+roughness = 0.85
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="PanelWood"]
+albedo_color = Color(0.64, 0.48, 0.29, 1)
+roughness = 0.85
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxShape3D" id="Footprint"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="ShapeLeft"]
+size = Vector3(0.15, 2, 1)
+
+[sub_resource type="BoxMesh" id="MeshLeft"]
+size = Vector3(0.15, 2, 1)
+material = SubResource("Wood")
+
+[sub_resource type="BoxShape3D" id="ShapeRight"]
+size = Vector3(0.15, 2, 1)
+
+[sub_resource type="BoxMesh" id="MeshRight"]
+size = Vector3(0.15, 2, 1)
+material = SubResource("Wood")
+
+[sub_resource type="BoxShape3D" id="ShapeBeam"]
+size = Vector3(1, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="MeshBeam"]
+size = Vector3(1, 0.2, 1)
+material = SubResource("Wood")
+
+[sub_resource type="BoxShape3D" id="ShapePanel"]
+size = Vector3(0.7, 1.8, 0.16)
+
+[sub_resource type="BoxMesh" id="MeshPanel"]
+size = Vector3(0.7, 1.8, 0.16)
+material = SubResource("PanelWood")
+
+[node name="Gate" type="Node3D"]
+script = ExtResource("1")
+block_name = "Brama drewniana"
+block_id = 240
+is_functional_entity = true
+nav_obstacle = false
+build_visible = true
+build_category = "Funkcjonalne"
+build_subcategory = "Przejścia"
+build_cost = {3: 3}
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.5, 1, 0.5)
+shape = SubResource("Footprint")
+disabled = true
+metadata/footprint = true
+
+[node name="CollisionLeft" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.075, 1, 0.5)
+shape = SubResource("ShapeLeft")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0.075, 1, 0.5)
+mesh = SubResource("MeshLeft")
+
+[node name="CollisionRight" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.925, 1, 0.5)
+shape = SubResource("ShapeRight")
+
+[node name="MeshRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.925, 1, 0.5)
+mesh = SubResource("MeshRight")
+
+[node name="CollisionBeam" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.5, 1.9, 0.5)
+shape = SubResource("ShapeBeam")
+
+[node name="MeshBeam" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 1.9, 0.5)
+mesh = SubResource("MeshBeam")
+
+[node name="CollisionPanel" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.5, 0.9, 0.5)
+shape = SubResource("ShapePanel")
+
+[node name="MeshPanel" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.9, 0.5)
+mesh = SubResource("MeshPanel")
+

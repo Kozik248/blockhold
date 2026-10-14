@@ -280,6 +280,11 @@ func _test_rapid_gestures() -> void:
 
 func _test_rotation_and_capture() -> void:
 	var cell := START + Vector3i.BACK * 12
+	# The extra shape row raises the HUD. Keep this world-space drag above it;
+	# UI cancellation remains covered separately below.
+	_camera.global_position += Vector3.BACK * 4.0
+	_check(not _hud.is_pointer_over_ui(_point(cell)) and not _hud.is_pointer_over_ui(_point(cell + Vector3i.RIGHT * 6)),
+		"rotation gesture endpoints remain outside responsive build controls")
 	var before := _world.blueprint_states.size()
 	_player.select_block(Catalog.BlockType.LARGE_BLOCK)
 	await _start(cell)

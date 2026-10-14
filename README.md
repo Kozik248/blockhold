@@ -34,6 +34,14 @@ Cywile/Rycerze zaznaczają własną klasę; Ctrl + 1–9 zapisuje grupy,
 z prostokąta. Zlecenia drzew dają pauzę, wznowienie i usunięcie; cele przechodzą
 zapis. [Gest, bilans i zakres M3](CHOP_AREA.md).
 
+**Trwałe strefy pracy:** Kop/Ścinaj → Trwała strefa → Drzewa lub Luźne surowce,
+następnie Alt+przeciągnij LPM. Przydziel ekipę PPM na flagę. Karty mają pauzę,
+limit i Edytuj; kopalnie filtrują bloki, zbieranie filtruje pięć rodzajów towarów.
+Ścinanie i zbieranie pozostają także po wyczerpaniu obecnych celów. Zapis
+zachowuje obszary i ustawienia; po odczycie przydziel ekipę ponownie.
+Przeliczanie przejść zachowuje żywy przydział, rezerwację i niesiony materiał,
+a praca wznawia się automatycznie. [Reguły i dowody](TASK_MARKERS.md).
+
 **Pomoc pierwszej partii:** poradnik obok katalogu prowadzi od surowców do
 obrony. Jego tytuł zwija podpowiedzi. Zaznaczenie jednostki pokazuje powód
 oczekiwania i sposób powrotu do pracy; różne stany grupy są też w podpowiedzi
@@ -74,7 +82,7 @@ Panel pokazuje zawartość stosu osobno od obowiązujących zasad nowych dostaw.
 
 **Karty zadań i żółte kropki**: nad narzędziami jest przewijany poziomo pasek. Każda kopalnia ma kartę z aktualizowaną przez sygnały liczbą przypisanych cywilów. Stałe karty Budowanie / Logistyka i Bezczynni odświeżają się co 0,5 s. Karty usuniętych/wyczerpanych flag znikają, a Save/Load odtwarza pasek ze świata. Rolka przewija karty bez poruszania kamerą. **82 nowe sprawdzenia + 534 sprawdzenia regresji PASS**. Instrukcja: [TASK_CARDS.md](TASK_CARDS.md). [Podgląd](output/task-cards.png).
 
-**Flagi zadań**: Quarry tworzy trwałą, przesuwaną kopalnię z flagą na środku górnej powierzchni i napisem „Górnicy: N”. Zaznacz ekipę i kliknij PPM na flagę, aby ją przydzielić — liczba górników jest nieograniczona. LPM otwiera panel rozmiaru lub przeciąga flagę. Górnicy kopią od góry, odnoszą własny urobek i wracają po następny cel; pozostali cywile realizują logistykę i rzemiosło. Save/Load zachowuje strefy bez aktywnych przydziałów. Instrukcja i wyjątek startu bez magazynu: [TASK_MARKERS.md](TASK_MARKERS.md).
+**Flagi zadań**: Quarry tworzy trwałą, przesuwaną kopalnię z flagą na środku górnej powierzchni i napisem „Górnicy: N”. Zaznacz ekipę i kliknij PPM na flagę, aby ją przydzielić — liczba górników jest nieograniczona. LPM otwiera panel rozmiaru lub przeciąga flagę. Górnicy kopią od góry, odnoszą własny urobek i wracają po następny cel; pozostali cywile realizują logistykę i rzemiosło. Nowy Save/Load zachowuje strefy oraz ręczne ekipy; bieżące ścieżki i rezerwacje odtwarzają się. Instrukcja i wyjątek startu bez magazynu: [TASK_MARKERS.md](TASK_MARKERS.md).
 
 **Naturalne schody kamieniołomu**: nowe Quarry zachowuje spiralę stopni i pełne kolumny pod nimi. Minimum wynosi 3×3, a głębokość jest ograniczona do obwodu `2*(X+Z)-4` (8 warstw dla 3×3). Chronione bloki nie blokują iteratora ani zakończenia zadania; Mine nadal obsługuje pojedynczy klocek. **100 nowych sprawdzeń PASS + 2070 regresji PASS**, w tym autonomiczny wykop i fizyczne wyjście pracownika na powierzchnię. Matematyka i przykład: [TASK_MARKERS.md](TASK_MARKERS.md). [Podgląd](output/quarry-spiral.png).
 
@@ -358,3 +366,21 @@ Na karcie Kopalnia można ustawić **limit nowych przydziałów ekipy**.
 0 oznacza brak limitu. Obniżenie nie usuwa obecnych górników; PPM z grupą,
 która nie mieści się w dostępnych miejscach, zachowuje jej wcześniejsze
 rozkazy. Limit przetrwa zapis: [reguły](TASK_MARKERS.md).
+
+**Tunele**: trwała strefa Tunel w Kop / Ścinaj drąży z boku, zachowuje podłogę i strop oraz obsługuje wysokość, filtry, pauzę i ręczny przydział. [Instrukcja i odbiór](TUNNELS.md).
+
+**Automatyczne ekipy**: Auto na karcie strefy uzupełnia zadany cel wolnymi cywilami; Priorytet wybiera między strefami. Domyślne 0 zachowuje ręczny przydział. Bieżąca dostawa kończy się przed zwolnieniem automatycznego członka. Polityka przechodzi Save/Load. [Reguły i odbiór](MARKER_STAFFING.md).
+
+**Równoległa gospodarka**: scenariusz 24 cywilów, czterech Pni Cieśli i czterech Kuźni sprawdza wydobycie, produkcję ośmiu mieczy, fizyczny transport i checkpoint w trakcie pracy na CPU/GPU. [Zakres, metryki i odbiór](PARALLEL_ECONOMY.md).
+
+**Ruch w tłumie**: pracownicy mogą obejść zajęty cel, oddać pierwszeństwo stronie z dostępną drogą i wyjść z zamkniętej pętli oczekiwania. Save/Load zachowuje cele, a Stop pozostaje nadrzędny. [Reguły i odbiór](WORKER_TRAFFIC_CYCLES.md).
+
+**Brama drewniana**: Funkcjonalne → Przejścia, koszt trzy deski. LPM w Zaznacz otwiera inspektor; otwarcie daje rzeczywiste przejście pod belką. Zamknięcie respektuje jednostki i towary, stan przechodzi Save/Load, a rozbiórka zwraca koszt. [Reguły i odbiór](GATES.md).
+
+**Biblioteka projektów**: Projekty → Zaznacz konstrukcje zapisuje całe układy ukończonych prefabów i planów. Wybierz wpis, ustaw pełny podgląd, obróć R i zatwierdź LPM. Koszt pochodzi z katalogu; niepoprawne miejsce odrzuca całą grupę. [Instrukcja i format](BLUEPRINT_LIBRARY.md).
+
+**Cofanie planowania**: Ctrl+Z cofa pojedynczy plan, linię lub wklejoną grupę; Ctrl+Y / Ctrl+Shift+Z ponawia. Projekty → Zaznacz konstrukcje → Anuluj zaznaczone plany usuwa całą wybraną grupę z ochroną podpór i zwrotem niewykorzystanych składników. Historia nie rozbiera gotowych budynków. [Reguły](BLUEPRINT_HISTORY.md).
+
+**Przenoszenie planów**: Projekty → Zaznacz konstrukcje → Przenieś zaznaczone plany pokazuje pełny podgląd grupy. R obraca, LPM przenosi wszystko, PPM anuluje. Ruch zachowuje bilans składników i można go cofać/ponawiać. [Reguły](BLUEPRINT_MOVE.md).
+
+**Warstwy i ściany**: narzędzie budowania ma Linia / Warstwa / Ściana / Obwód oraz 1–16 warstw całych prefabów. Nowe kształty tworzą jedną atomową grupę z kosztem i undo. Cywil wybiera stanowisko z zachowaną drogą powrotną. [Reguły i odbiór](BUILD_SHAPES.md).

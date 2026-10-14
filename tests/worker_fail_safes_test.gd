@@ -1,5 +1,5 @@
 extends SceneTree
-## Real Jolt regressions: perpetual rotation, physical obstruction and body overlap.
+## Real Jolt regressions: natural settling, physical obstruction and body overlap.
 
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
@@ -68,7 +68,7 @@ func _fixture() -> Node:
 
 func _test_sleep_timeout(world: Node) -> void:
 	var body: DebrisBlock = world.spawn_debris(Catalog.BlockType.STONE, world.to_global(Vector3(7.5, 3.0, 8.5)))
-	# Persistent rotation stays above both Jolt's sleep threshold and quiet_time.
+	# A deliberately driven body must never become collectible merely with age.
 	body.gravity_scale = 0.0
 	body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
 	body.angular_damp = 0.0
@@ -76,22 +76,32 @@ func _test_sleep_timeout(world: Node) -> void:
 	await _frames(150)
 	_check(not body.sleeping and body.angular_velocity.length() > 1.0,
 		"a continuously rotating resource cannot settle naturally before the deadline")
-	_check(await _until(func(): return body.sleeping, 40), "timeout puts a persistently awake Jolt body to sleep after 3 seconds")
-	_check(body.linear_velocity == Vector3.ZERO and body.angular_velocity == Vector3.ZERO,
-		"forced sleeping clears both physical velocities")
-	_check(body.is_available() and not body.freeze, "timeout makes loose cargo collectible without freezing its physics")
+	await _frames(60)
+	_check(not body.sleeping and body.angular_velocity.length() > 1.0 and not body.is_available(),
+		"persistent rotation remains awake and uncollectible beyond the old three-second timeout")
+	var manager: TaskManager = world.get_node("TaskManager")
+	_check(manager.tasks.all(func(task: Dictionary) -> bool: return task.get("resource_id", -1) != body.get_instance_id()),
+		"an actively moving resource advertises no HAUL job")
+	body.gravity_scale = 1.0
+	body.angular_damp = 3.0
+	_check(await _until(func(): return body.sleeping, 480), "released resource falls onto actual ground and settles naturally under Jolt")
+	_check(body.is_available() and not body.freeze and world.to_local(body.global_position).y < 2.0,
+		"naturally settled physical cargo becomes collectible on the ground")
 	await _frames(18)
 	var haul_found := false
 	for task: Dictionary in world.get_node("TaskManager").tasks:
 		haul_found = haul_found or task.get("resource_id", -1) == body.get_instance_id()
 	_check(haul_found, "the stabilized resource advertises a real HAUL task")
-	body.sleeping = false
-	body.angular_velocity = Vector3(0, 2, 0)
-	await _frames(30)
-	_check(not body.sleeping, "a later wake receives a fresh timeout")
+	var old_generation: int = body.pool_generation
+	var old_resource_id: int = body.resource_id
+	var stale_task: Dictionary = {}
+	for task: Dictionary in manager.tasks:
+		if task.get("resource_id", -1) == body.get_instance_id(): stale_task = task.duplicate()
 	world.get_debris_pool().release(body)
 	var reused: DebrisBlock = world.spawn_debris(Catalog.BlockType.WOOD_LOG, world.to_global(Vector3(7.5, 4.0, 8.5)))
-	_check(reused == body and is_zero_approx(reused._awake_time), "pool reuse resets the awake timer")
+	_check(reused == body and reused.pool_generation > old_generation and reused.resource_id != old_resource_id
+		and not reused.sleeping and not reused.freeze, "pool reuse starts new physical motion and a fresh resource identity")
+	_check(not stale_task.is_empty() and manager.get_resource(stale_task) == null, "old settled-resource receipt cannot target a reused pooled body")
 	world.get_debris_pool().release(reused)
 
 
@@ -146,7 +156,7 @@ func _test_watchdog(world: Node) -> void:
 	worker.autonomy_enabled = false
 	worker.abort_task("Test cleanup")
 	worker.reset_to(START)
-	# A stationary second agent on this exact route must not obstruct movement.
+	# Peers have no physical capsule collision, but RTS traffic must route around them.
 	var other: Node = load("res://scenes/worker.tscn").instantiate()
 	world.add_child(other)
 	other.configure(world.get_node("VoxelPathfinder"), world)
@@ -154,9 +164,15 @@ func _test_watchdog(world: Node) -> void:
 	_check(worker.collision_layer == 0 and other.collision_layer == 0 and worker.collision_mask == 3,
 		"worker collision configuration excludes all other agents")
 	worker.state = Worker.State.MOVING_TO_TASK
-	_check(worker.move_to(DESTINATION), "worker can plan a route through a second agent")
-	_check(await _until(func(): return not worker.is_moving, 260) and worker.current_cell == DESTINATION,
-		"normal progress passes the watchdog and the second capsule without interruption")
+	_check(worker.move_to(DESTINATION), "worker can plan a route toward a goal beyond a stationary peer")
+	var nearest := INF
+	for frame in range(600):
+		nearest = minf(nearest, worker.global_position.distance_to(other.global_position))
+		if not worker.is_moving: break
+		await physics_frame
+	_check(not worker.is_moving and worker.current_cell == DESTINATION,
+		"normal progress completes a traffic detour without a watchdog cancellation")
+	_check(nearest >= 0.8, "traffic detour keeps physical separation from the stationary peer")
 	other.queue_free()
 	await _frames(2)
 	worker.reset_to(START)
@@ -217,7 +233,7 @@ func _test_anti_entombment(world: Node) -> void:
 func _run() -> void:
 	var scene := _fixture()
 	var world: Node = scene.get_node("VoxelWorldManager")
-	print("Testing debris timeout in Jolt...")
+	print("Testing natural debris settling in Jolt...")
 	await _test_sleep_timeout(world)
 	print("Testing movement watchdog in Jolt...")
 	await _test_watchdog(world)

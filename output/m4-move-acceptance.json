@@ -1,0 +1,138 @@
+{
+  "stage": "M4 blueprint relocation",
+  "passed": 11,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m4-move-initial.json",
+    "m4-move-native.json",
+    "m4-move-input.json",
+    "m4-move-final-cpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "blueprint_move_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint move (32 checks, 0 failures)."
+      ],
+      "report": "m4-move-final-cpu.json",
+      "run_id": "20261013-222113-663",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_history_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint history input (16 checks, 0 failures)."
+      ],
+      "report": "m4-move-input.json",
+      "run_id": "20261013-222004-495",
+      "source_changed": false
+    },
+    {
+      "test": "construction_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: construction identity (36 checks, 0 failures)."
+      ],
+      "report": "m4-move-final-cpu.json",
+      "run_id": "20261013-222113-663",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_history_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint history (25 checks, 0 failures)."
+      ],
+      "report": "m4-move-final-cpu.json",
+      "run_id": "20261013-222113-663",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_move_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint move input (10 checks, 0 failures)."
+      ],
+      "report": "m4-move-input.json",
+      "run_id": "20261013-222004-495",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_library_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint library input (18 checks, 0 failures)."
+      ],
+      "report": "m4-move-input.json",
+      "run_id": "20261013-222004-495",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_move_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint move native (14 checks, 0 failures)."
+      ],
+      "report": "m4-move-final-cpu.json",
+      "run_id": "20261013-222113-663",
+      "source_changed": false
+    },
+    {
+      "test": "overhang_building_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: overhang building (206 checks, 0 failures)."
+      ],
+      "report": "m4-move-final-cpu.json",
+      "run_id": "20261013-222113-663",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_history_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint history native (13 checks, 0 failures)."
+      ],
+      "report": "m4-move-final-cpu.json",
+      "run_id": "20261013-222113-663",
+      "source_changed": false
+    },
+    {
+      "test": "line_building_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: line building (801 checks, 0 failures)."
+      ],
+      "report": "m4-move-final-cpu.json",
+      "run_id": "20261013-222113-663",
+      "source_changed": false
+    },
+    {
+      "test": "building_tools_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: building tools (233 checks, 0 failures)."
+      ],
+      "report": "m4-move-final-cpu.json",
+      "run_id": "20261013-222113-663",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Final broad CPU and real-input GPU runs have unchanged source; all quarter-turn inverse geometry and paid-material custody tested."
+  ]
+}

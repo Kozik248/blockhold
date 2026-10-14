@@ -9,6 +9,71 @@ signal activity_requested
 var activity_button: Button
 signal worker_limit_requested(limit: int)
 var worker_limit_spin: SpinBox
+signal filter_requested(mask: int)
+var filter_buttons: Array[CheckBox] = []
+signal inspect_requested
+var inspect_button: Button
+signal staffing_requested(count: int, priority: int)
+var auto_workers_spin: SpinBox
+var staffing_priority_spin: SpinBox
+
+func set_staffing_control(count: int, priority: int) -> void:
+	if auto_workers_spin == null:
+		var row := HBoxContainer.new()
+		row.name = "Staffing"
+		get_node("Content").add_child(row)
+		auto_workers_spin = SpinBox.new()
+		staffing_priority_spin = SpinBox.new()
+		for spin: SpinBox in [auto_workers_spin, staffing_priority_spin]:
+			spin.step = 1
+			spin.custom_minimum_size.x = 130
+			spin.get_line_edit().add_theme_font_size_override("font_size", 13)
+			row.add_child(spin)
+		auto_workers_spin.name = "AutoWorkers"
+		auto_workers_spin.max_value = 4096
+		auto_workers_spin.prefix = "Auto "
+		auto_workers_spin.tooltip_text = "Docelowa ekipa z wolnych cywilów. 0 = tylko ręczny przydział. Limit nadal obowiązuje. Zmniejszenie kończy bieżącą dostawę."
+		staffing_priority_spin.name = "StaffingPriority"
+		staffing_priority_spin.min_value = -10
+		staffing_priority_spin.max_value = 10
+		staffing_priority_spin.prefix = "Priorytet "
+		staffing_priority_spin.tooltip_text = "Wyższy priorytet wybiera strefę dla nowych wolnych cywilów. Nie przerywa trwającej pracy."
+		auto_workers_spin.value_changed.connect(func(value: float): staffing_requested.emit(int(value), int(staffing_priority_spin.value)))
+		staffing_priority_spin.value_changed.connect(func(value: float): staffing_requested.emit(int(auto_workers_spin.value), int(value)))
+	auto_workers_spin.set_value_no_signal(count)
+	staffing_priority_spin.set_value_no_signal(priority)
+
+func enable_inspect_control() -> void:
+	if inspect_button != null: return
+	inspect_button = Button.new()
+	inspect_button.name = "Inspect"
+	inspect_button.text = "Edytuj"
+	inspect_button.add_theme_font_size_override("font_size", 13)
+	inspect_button.tooltip_text = "Otwórz rozmiar i położenie strefy także wtedy, gdy flagę zasłaniają drzewa."
+	inspect_button.pressed.connect(func(): inspect_requested.emit())
+	get_node("Content/TitleActions").add_child(inspect_button)
+
+func set_filter_control(mask: int, resources: bool = false) -> void:
+	if filter_buttons.is_empty():
+		var row := HBoxContainer.new()
+		row.name = "MaterialFilter"
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		get_node("Content").add_child(row)
+		var names := ["Kamień", "Ruda", "Kłody", "Deski", "Miecze"] if resources else ["Ziemia", "Kamień", "Ruda", "Inne"]
+		for index in range(names.size()):
+			var button := CheckBox.new()
+			button.text = names[index]
+			button.add_theme_font_size_override("font_size", 13)
+			button.tooltip_text = "Wybiera nowe towary do zebrania. Niesiony materiał zostanie dostarczony." if resources else "Wybiera nowe cele. Rozpoczęta praca kończy się; pominięty blok zatrzymuje niższą warstwę."
+			button.toggled.connect(func(_enabled: bool):
+				var selected := 0
+				for bit in range(filter_buttons.size()):
+					if filter_buttons[bit].button_pressed: selected |= 1 << bit
+				filter_requested.emit(selected))
+			filter_buttons.append(button)
+			row.add_child(button)
+	for index in range(filter_buttons.size()):
+		filter_buttons[index].set_pressed_no_signal((mask & (1 << index)) != 0)
 
 func set_worker_limit_control(limit: int) -> void:
 	if worker_limit_spin == null:
@@ -20,7 +85,7 @@ func set_worker_limit_control(limit: int) -> void:
 		worker_limit_spin.prefix = "Limit "
 		worker_limit_spin.custom_minimum_size.x = 110
 		worker_limit_spin.get_line_edit().add_theme_font_size_override("font_size", 13)
-		worker_limit_spin.tooltip_text = "Limit nowych przydziałów ekipy. 0 = bez limitu. Obniżenie zachowuje obecnych górników."
+		worker_limit_spin.tooltip_text = "Limit nowych przydziałów ekipy. 0 = bez limitu. Obniżenie zachowuje obecnych pracowników."
 		worker_limit_spin.value_changed.connect(func(value: float): worker_limit_requested.emit(int(value)))
 		var header := get_node("Content/TitleActions")
 		header.add_child(worker_limit_spin)
@@ -46,7 +111,7 @@ func enable_activity_control(active: bool) -> void:
 		activity_button.pressed.connect(func(): activity_requested.emit())
 		header.add_child(activity_button)
 	activity_button.text = "Pauza" if active else "Wznów"
-	activity_button.tooltip_text = "Wstrzymuje wydobycie; przypisana ekipa i wydobyty towar pozostają."
+	activity_button.tooltip_text = "Wstrzymuje pracę w strefie; przypisana ekipa i pozyskany towar pozostają."
 
 @export var task_name: String = "Zadanie":
 	set(value):

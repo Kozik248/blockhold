@@ -1,0 +1,336 @@
+{
+  "feature": "M3 persistent cleanup zones",
+  "suites": 21,
+  "checks": 623,
+  "passed": 21,
+  "results": [
+    {
+      "test": "cargo_identity_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 7.82,
+      "renderer": "headless",
+      "summary": [
+        "PASS: cargo/escrow identity (33 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\cargo_identity_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\cargo_identity_test\\engine.log",
+      "test_sha256": "1481EE86DE6F10610FDA6FCCB9C22B32A2FF16C7BFB4A2AB716E5488637BFD85"
+    },
+    {
+      "test": "cleanup_zone_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 14.59,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: cleanup zones input (26 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171624-220\\cleanup_zone_input_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171624-220\\cleanup_zone_input_test\\engine.log",
+      "test_sha256": "3063D4D329A422EA726041F1634D4D1CB961F9B948A37213FE91FCDCA1ECAE06"
+    },
+    {
+      "test": "cleanup_zone_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 17.08,
+      "renderer": "headless",
+      "summary": [
+        "PASS: cleanup zones native (15 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170817-384\\cleanup_zone_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170817-384\\cleanup_zone_physics_test\\engine.log",
+      "test_sha256": "9533F9159ED2DE4245D44A8B5CD37DF879EFD0DD96CC18759B7722790CA97C57"
+    },
+    {
+      "test": "cleanup_zone_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 7.83,
+      "renderer": "headless",
+      "summary": [
+        "PASS: cleanup zones (24 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171624-220\\cleanup_zone_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171624-220\\cleanup_zone_test\\engine.log",
+      "test_sha256": "3AFBCA56178B3CACADB06A186D55AF5F2A45277DBCBDC7BC820C1535913BA347"
+    },
+    {
+      "test": "forestry_zone_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 13.79,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: forestry zones input (18 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171624-220\\forestry_zone_input_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171624-220\\forestry_zone_input_test\\engine.log",
+      "test_sha256": "445C5550246397CCCE617EF7495CD4FEA02EC114B021C3386962C77EC10EFDD3"
+    },
+    {
+      "test": "forestry_zone_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 20.7,
+      "renderer": "headless",
+      "summary": [
+        "PASS: forestry zones native (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170817-384\\forestry_zone_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170817-384\\forestry_zone_physics_test\\engine.log",
+      "test_sha256": "E44B76901C8EE5095B08523CB7CE5284F60FC4ED9834AE32AEFCE6D1D58373F3"
+    },
+    {
+      "test": "forestry_zone_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.82,
+      "renderer": "headless",
+      "summary": [
+        "PASS: forestry zones (25 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170817-384\\forestry_zone_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170817-384\\forestry_zone_test\\engine.log",
+      "test_sha256": "994FE295285CE6216B18E23AAEE37333E96240D2A736F9164C25BB99C0C0A3F6"
+    },
+    {
+      "test": "game_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 4.93,
+      "renderer": "headless",
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170149-648\\game_command_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170149-648\\game_command_test\\engine.log",
+      "test_sha256": "579E09B4EE156FFA66ADBCBDB8057EC6C6295468B202A39D4043730A922E29E7"
+    },
+    {
+      "test": "marker_activity_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.73,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker activity (21 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\marker_activity_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\marker_activity_test\\engine.log",
+      "test_sha256": "37F7788921F6934C86AB41154B92606EB79CE884E6963A394FA60F11457EDCFB"
+    },
+    {
+      "test": "marker_command_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.36,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker commands (17 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\marker_command_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\marker_command_test\\engine.log",
+      "test_sha256": "6D4FD5B75163F71BF5811F194188FEC7845541C666467FA9238FD2794BD17A4B"
+    },
+    {
+      "test": "marker_filter_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 13.74,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: marker filters input (15 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171624-220\\marker_filter_input_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171624-220\\marker_filter_input_test\\engine.log",
+      "test_sha256": "C07E092A1BF507C7E566C939131B81102FDC7A1BC65FF11726002DC6B594ACCD"
+    },
+    {
+      "test": "marker_filter_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.46,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker filters (34 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170817-384\\marker_filter_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-170817-384\\marker_filter_test\\engine.log",
+      "test_sha256": "4FCB58CBD5BEAED2431F07DE5D12094F712E99D0A3506B24E996F8FCBE444DF6"
+    },
+    {
+      "test": "marker_worker_limit_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.09,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker worker limit (29 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\marker_worker_limit_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\marker_worker_limit_test\\engine.log",
+      "test_sha256": "3D07DCAEB5D61A937106690A1F8BBDCC324575E88F00E299353957A6E90E0616"
+    },
+    {
+      "test": "resource_identity_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.35,
+      "renderer": "headless",
+      "summary": [
+        "PASS: resource identity/pool/storage (18 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\resource_identity_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\resource_identity_test\\engine.log",
+      "test_sha256": "EE1CF7165EFA5F112444E500D8A669CA82387847CC681B8BCC61096F846257B9"
+    },
+    {
+      "test": "save_load_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 60.9,
+      "renderer": "headless",
+      "summary": [
+        "PASS: save/load persistence (112 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\save_load_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\save_load_test\\engine.log",
+      "test_sha256": "36D10FAC87BC84DB8EC7C94CB6CB92A9C8463BC5EB4360433A3F823F841CFE4D"
+    },
+    {
+      "test": "stockpile_filter_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 11.8,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: stockpile filter input (15 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171418-449\\stockpile_filter_input_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171418-449\\stockpile_filter_input_test\\engine.log",
+      "test_sha256": "48DCC000B908757F0781880A7793DC1E4987030E26B297B7BAE7AB570A18B236"
+    },
+    {
+      "test": "stockpile_filter_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.69,
+      "renderer": "headless",
+      "summary": [
+        "PASS: stockpile filters (22 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\stockpile_filter_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\stockpile_filter_test\\engine.log",
+      "test_sha256": "55A377BE0D4263FC6509278F1A09FE28E36521E574507BD29504DE8C8AE732AE"
+    },
+    {
+      "test": "task_cards_input_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 11.92,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: GPU task cards input (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171418-449\\task_cards_input_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171418-449\\task_cards_input_test\\engine.log",
+      "test_sha256": "FB1A51E3986530389693F082A018BEBE376204FE12FBDF6C84E120D2C2936C20"
+    },
+    {
+      "test": "task_marker_assignment_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 4.97,
+      "renderer": "headless",
+      "summary": [
+        "PASS: RTS task assignment (36 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\task_marker_assignment_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\task_marker_assignment_test\\engine.log",
+      "test_sha256": "ECE8DE621DC4DCDF66CF22DE9DE3E5954B606FF272EA6E1057E89FBD6D301AC3"
+    },
+    {
+      "test": "task_marker_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 11.89,
+      "renderer": "headless",
+      "summary": [
+        "PASS: task markers (62 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\task_marker_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\task_marker_test\\engine.log",
+      "test_sha256": "39E7506A5F7690D9AC5269DF1EE18E9A36E5CB7BCCA11A3C5C46A89CF5701EBD"
+    },
+    {
+      "test": "work_diagnostics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.55,
+      "renderer": "headless",
+      "summary": [
+        "PASS: work diagnostics (32 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\work_diagnostics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-171251-880\\work_diagnostics_test\\engine.log",
+      "test_sha256": "8DDE36C225CC91E1E064EEB8E5B050745469538CDB78E3CE472AF2A9833EBEFE"
+    }
+  ],
+  "attempts": [
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-initial.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-native.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-native-retry.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-capacity-fixture.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-regression.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-input-key-retry.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-input.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-input-second-key.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-cross-regression.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-layout-regression.json",
+    "D:\\GoDot\\blockhold\\output\\m3-cleanup-720-final.json"
+  ]
+}

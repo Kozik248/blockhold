@@ -7,6 +7,11 @@ nadal ścina wskazane drzewo albo tworzy flagę kopania. Podgląd gestu niczego
 nie wycina; zwolnienie nad HUD, zmiana narzędzia, utrata fokusu i pauza anulują
 niedokończony gest.
 
+Opis poniżej dotyczy domyślnego, jednorazowego gestu. Zaznaczenie **Trwała
+strefa** udostępnia Drzewa lub Luźne surowce i tworzy flagę z ręcznie przypisaną
+ekipą, pauzą i limitem. Te flagi pozostają także po wyczerpaniu bieżących celów.
+[Aktualne reguły stref, filtrów i nawigacji](TASK_MARKERS.md).
+
 GameCommand v9 dodaje CHOP_AREA z dwoma wartościowymi końcami obszaru.
 Starsza koperta nie może deklarować tego rodzaju. Po sprawdzeniu granic i
 własności obszar wybiera istniejące ID drzew, pomija już zlecone i tworzy
@@ -20,9 +25,9 @@ drzewo nie jest ścinane ponownie. Narzędzie Zlecenia drzew pokazuje współrz�
 stan, pauzę, wznowienie i usunięcie. Skasowanie wiersza zachowuje niewycięte
 drzewo. Można ponownie objąć je obszarem, aby zlecić pracę na nowo.
 
-To pierwszy przyrost zadań obszarowych M3: lista aktualnych drzew, bez
-samodzielnego dodawania przyszłych drzew do trwałej strefy. Limity pracowników,
-rodzaje zbierania/sprzątania/tuneli i pełny model flag ogólnych pozostają otwarte.
+Jednorazowy wariant M3 pozostaje listą aktualnych drzew. Trwałe flagi ścinania
+oraz zbierania są opisane osobno; tunele i pełny katalog pracy obszarowej
+pozostają otwarte.
 Wartości są dotychczasowymi regułami Blockhold: jedno drzewo daje trzy kłody
 po rzeczywistej pracy, a samo zaznaczenie nie daje surowców.
 

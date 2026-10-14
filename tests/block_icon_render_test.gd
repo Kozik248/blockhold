@@ -54,8 +54,8 @@ func _run() -> void:
 		return
 	_watchdog()
 	root.size = Vector2i(1280, 800)
-	_check(Catalog.reload_defaults(), "seven authored prefabs load before icon tests")
-	_check(Catalog.buildable_ids().size() == 7, "GPU regression covers all seven existing buildable prefabs")
+	_check(Catalog.reload_defaults(), "authored prefabs load before icon tests")
+	_check(Catalog.buildable_ids().size() == 8, "GPU regression covers eight exposed buildable prefabs")
 	var packed := load(STUDIO_SCENE) as PackedScene
 	_check(packed != null, "the reusable icon studio scene loads")
 	if packed == null:

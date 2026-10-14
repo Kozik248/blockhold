@@ -312,20 +312,28 @@ func _test_save_restore() -> void:
 	var manager := world.get_node("TaskManager") as TaskManager
 	_check(_build(world, ANCHOR, C.BlockType.FORGE, 2), "save fixture builds a rotated workstation")
 	_check(manager.add_deconstruct_task(ANCHOR) >= 0, "save fixture has pending demolition work")
+	var original_tasks := manager.tasks.filter(func(task: Dictionary) -> bool: return task.type == T.TaskType.DECONSTRUCT)
+	var intent_id: int = original_tasks[0].intent_id
+	var target_id: int = world.get_construction_id(ANCHOR)
 	var data := world.serialize()
 	_check(preload("res://scripts/save_state_validator.gd").validate(data) == OK, "a pending deconstruction does not corrupt the world save")
-	_check(world.deserialize(data) == OK, "save restores structure without serializing an active global task queue")
+	_check(world.deserialize(data) == OK, "save restores structure and persistent demolition intent without runtime reservations")
 	for worker: WorkerAI in world.get_workers(false):
 		worker.set_physics_process(false)
 	world.get_enemy_spawner().set_physics_process(false)
 	world.get_home_crystal().set_physics_process(false)
 	_check(world.can_deconstruct(ANCHOR) and world.get_deconstruction_state(ANCHOR).rotation == 2,
 		"restored player-built identity and heading remain eligible for a new demolition order")
-	_check(manager.tasks.all(func(task: Dictionary) -> bool: return task.type != T.TaskType.DECONSTRUCT),
-		"global demolition orders are transient like the existing global queue")
-	_check(world.request_deconstruct_voxel(ANCHOR), "fresh demolition targets the recreated object after load")
+	var restored := manager.find_intent(intent_id)
+	_check(not restored.is_empty() and restored.type == T.TaskType.DECONSTRUCT and restored.state == T.TaskState.PENDING
+		and restored.target_cell == ANCHOR and restored.intent_target_id == target_id,
+		"demolition intent retains stable ID and original structure target with a fresh reservation after load")
+	_check(manager.tasks.filter(func(task: Dictionary) -> bool: return task.type == T.TaskType.DECONSTRUCT).size() == 1,
+		"load creates exactly one demolition intent")
+	_check(world.request_deconstruct_voxel(ANCHOR), "world accepts completion against the restored demolition target")
 	world._physics_process(0.0)
 	_check(_materials(world) == [C.BlockType.STONE, C.BlockType.STONE], "load preserves the paid multi-input refund without duplicate drops")
+	_check(manager.find_intent(intent_id).is_empty(), "completed demolition retires restored intent without repeating salvage")
 	scene.free()
 
 

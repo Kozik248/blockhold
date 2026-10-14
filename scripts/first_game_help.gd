@@ -25,6 +25,8 @@ static func worker_reason(worker: WorkerAI, snapshot: Dictionary = {}) -> String
 	if worker.state == WorkerAI.State.EQUIPPING:
 		return "Cywil idzie po zarezerwowany miecz na stojaku."
 	var marker := worker.assigned_marker()
+	if marker != null and worker._pathfinder._ordinary_pending:
+		return Diagnostics.marker_reason(worker, snapshot)
 	if marker != null and not marker.work_enabled and worker.state != WorkerAI.State.HAULING:
 		return Diagnostics.marker_reason(worker, snapshot)
 	if worker.is_moving:

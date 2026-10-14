@@ -1,0 +1,115 @@
+{
+  "stage": "Zamknięte pętle ruchu i checkpoint jednostek",
+  "passed": 9,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m2-traffic-cycle-initial.json",
+    "m2-traffic-cycle-final-cpu.json",
+    "m2-traffic-cycle-final-gpu.json",
+    "m2-traffic-cycle-economy-cpu.json",
+    "m2-traffic-cycle-economy-gpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "parallel_economy_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: parallel economy native (31 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-cycle-economy-cpu.json",
+      "run_id": "20261014-022534-187",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_haul_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic haul physics (5 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-cycle-final-cpu.json",
+      "run_id": "20261014-022412-092",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_cycle_physics_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic cycle native (8 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-cycle-final-gpu.json",
+      "run_id": "20261014-022424-776",
+      "source_changed": false
+    },
+    {
+      "test": "parallel_economy_physics_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: parallel economy native (31 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-cycle-economy-gpu.json",
+      "run_id": "20261014-022546-883",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_stairs_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic stairs physics (10 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-cycle-final-cpu.json",
+      "run_id": "20261014-022412-092",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_cycle_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic cycle native (8 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-cycle-final-cpu.json",
+      "run_id": "20261014-022412-092",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_goal_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: traffic occupied destination (5 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-cycle-final-cpu.json",
+      "run_id": "20261014-022412-092",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic physics (14 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-cycle-final-cpu.json",
+      "run_id": "20261014-022412-092",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_physics_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic physics (14 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-cycle-final-gpu.json",
+      "run_id": "20261014-022424-776",
+      "source_changed": false
+    }
+  ],
+  "notes": []
+}

@@ -85,7 +85,7 @@ func _run() -> void:
 	_check(world.deserialize(invalid) != OK and third.assigned_marker() == marker, "invalid checkpoint cap rejects before teardown")
 	_check(world.deserialize(snapshot) == OK, "limited marker checkpoint restores")
 	marker = world.resolve_entity(marker_id) as TaskMarker3D
-	_check(marker.worker_limit == 1 and marker.get_assigned_worker_count() == 0, "load preserves limit with manual-reassignment rule")
+	_check(marker.worker_limit == 1 and marker.get_assigned_worker_count() == 1, "load preserves cap and explicit crew intent")
 	var legacy := world.serialize()
 	for record: Dictionary in legacy.task_markers:
 		record.erase("worker_limit")

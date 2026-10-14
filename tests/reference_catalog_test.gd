@@ -16,7 +16,7 @@ func _check(ok: bool, message: String) -> void:
 func _run() -> void:
 	var data := Catalog.build()
 	_check(Catalog.validate(data), "extracted catalogue satisfies provenance schema")
-	_check(data.records.size() == 44, "current prototype and named reference inventory covered")
+	_check(data.records.size() == 45, "current prototype including gate and named reference inventory covered")
 	var records := {}
 	for record: Dictionary in data.records:
 		records[record.id] = record
@@ -43,6 +43,9 @@ func _run() -> void:
 	_check(records["CS-KNIGHT"].blockhold.related_prototype == "BH-KNIGHT"
 		and records["CS-KNIGHT"].reference.measurements.hp.value == null,
 		"prototype counterpart is linked without promoting its stats to reference measurements")
+	_check(records["BH-BLOCK-240"].blockhold.values.build_cost == [6, 6, 6]
+		and records["CS-RICKETY"].blockhold.related_prototype == "BH-BLOCK-240"
+		and records["CS-RICKETY"].reference.measurements.hp.value == null, "wooden gate has three-plank receipt without inventing reference HP")
 	var bad := data.duplicate(true)
 	bad.records.append(bad.records[0].duplicate(true))
 	_check(not Catalog.validate(bad), "duplicate record identity rejects")

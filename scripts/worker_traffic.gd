@@ -49,10 +49,20 @@ func detour(actor: WorkerAI, goal: Vector3i, blocked_first: Vector3i) -> Array[V
 	var other := blocker(actor, blocked_first)
 	if other == null: return none
 	if other.is_moving:
-		# Following a leader needs spacing, not repeated A* detours.
-		if not other._at_anchor or other._path.is_empty() or other._path_index >= other._path.size() \
-				or other._path[other._path_index] != actor.current_cell: return none
-		if _world.get_entity_id(actor) > _world.get_entity_id(other): return none
+		# Follow a leader that is physically progressing. A stopped chain can
+		# contain a directed cycle of more than two workers; allow an escape.
+		if not other._at_anchor or other._path.is_empty() or other._path_index >= other._path.size(): return none
+		if other._path[other._path_index] != actor.current_cell and not other._traffic_waiting: return none
+		# Stable ID resolves ordinary head-on traffic. If the winning actor's
+		# destination is exactly this actor's cell, it cannot detour around its
+		# occupied goal. Let this actor clear that goal while keeping its task.
+		if _world.get_entity_id(actor) > _world.get_entity_id(other) and other._path.back() != actor.current_cell:
+			# The preferred side may be enclosed by other waiting civilians.
+			# Give the opposite mover a turn if the preferred detour has no route.
+			if _detour_route(other, other._path.back(), actor.current_cell).size() > 1: return none
+	return _detour_route(actor, goal, blocked_first)
+
+func _detour_route(actor: WorkerAI, goal: Vector3i, blocked_first: Vector3i) -> Array[Vector3i]:
 	var blocked: Array[Vector3i] = []
 	for peer: WorkerAI in _world.get_workers():
 		if peer == actor or peer.state == WorkerAI.State.FALLING: continue

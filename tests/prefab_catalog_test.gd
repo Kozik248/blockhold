@@ -43,7 +43,7 @@ func _run() -> void:
 
 
 func _defaults() -> void:
-	_check(Catalog.buildable_ids().size() == 7, "autoload reads seven PackedScene entries")
+	_check(Catalog.buildable_ids().size() == 8, "autoload exposes eight authored types and hides open gate state")
 	for id: Catalog.BlockType in Catalog.buildable_ids():
 		_check(Catalog.get_scene(id) != null, "every buildable ID retains its PackedScene")
 		var instance := Catalog.get_scene(id).instantiate()

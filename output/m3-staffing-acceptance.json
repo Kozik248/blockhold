@@ -1,0 +1,230 @@
+{
+  "stage": "Automatyczne ekipy i priorytety stref",
+  "passed": 19,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-staffing-parse.json",
+    "m3-staffing-initial.json",
+    "m3-staffing-native.json",
+    "m3-staffing-retry.json",
+    "m3-staffing-input-layout.json",
+    "m3-staffing-release-fix.json",
+    "m3-staffing-final-cpu.json",
+    "m3-staffing-final-gpu.json",
+    "m3-staffing-reentrancy.json",
+    "m3-staffing-atomic-cpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "marker_staffing_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic staffing native (13 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-atomic-cpu.json",
+      "run_id": "20261014-020328-194",
+      "source_changed": false
+    },
+    {
+      "test": "marker_worker_limit_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker worker limit (29 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-cpu.json",
+      "run_id": "20261014-015453-974",
+      "source_changed": false
+    },
+    {
+      "test": "marker_staffing_physics_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: automatic staffing native (13 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-gpu.json",
+      "run_id": "20261014-015536-802",
+      "source_changed": false
+    },
+    {
+      "test": "task_cards_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU task cards input (19 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-gpu.json",
+      "run_id": "20261014-015536-802",
+      "source_changed": false
+    },
+    {
+      "test": "task_marker_assignment_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: RTS task assignment (36 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-cpu.json",
+      "run_id": "20261014-015453-974",
+      "source_changed": false
+    },
+    {
+      "test": "marker_worker_limit_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: marker worker limit input (15 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-gpu.json",
+      "run_id": "20261014-015536-802",
+      "source_changed": false
+    },
+    {
+      "test": "intent_priority_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: intent priority (11 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-cpu.json",
+      "run_id": "20261014-015453-974",
+      "source_changed": false
+    },
+    {
+      "test": "marker_filter_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: marker filters input (15 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-gpu.json",
+      "run_id": "20261014-015536-802",
+      "source_changed": false
+    },
+    {
+      "test": "marker_staffing_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic marker staffing (45 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-atomic-cpu.json",
+      "run_id": "20261014-020328-194",
+      "source_changed": false
+    },
+    {
+      "test": "marker_activity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker activity (21 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-cpu.json",
+      "run_id": "20261014-015453-974",
+      "source_changed": false
+    },
+    {
+      "test": "task_intent_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task intent physics (18 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-atomic-cpu.json",
+      "run_id": "20261014-020328-194",
+      "source_changed": false
+    },
+    {
+      "test": "marker_navigation_wait_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker navigation wait (32 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-cpu.json",
+      "run_id": "20261014-015453-974",
+      "source_changed": false
+    },
+    {
+      "test": "tunnel_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: tunnel frontiers (30 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-cpu.json",
+      "run_id": "20261014-015453-974",
+      "source_changed": false
+    },
+    {
+      "test": "marker_activity_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: marker activity input (12 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-gpu.json",
+      "run_id": "20261014-015536-802",
+      "source_changed": false
+    },
+    {
+      "test": "production_queue_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production queue physics (17 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-atomic-cpu.json",
+      "run_id": "20261014-020328-194",
+      "source_changed": false
+    },
+    {
+      "test": "cleanup_zone_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: cleanup zones (24 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-cpu.json",
+      "run_id": "20261014-015453-974",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_haul_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic haul physics (5 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-atomic-cpu.json",
+      "run_id": "20261014-020328-194",
+      "source_changed": false
+    },
+    {
+      "test": "forestry_zone_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: forestry zones (25 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-cpu.json",
+      "run_id": "20261014-015453-974",
+      "source_changed": false
+    },
+    {
+      "test": "marker_staffing_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: automatic staffing input (12 checks, 0 failures)."
+      ],
+      "report": "m3-staffing-final-gpu.json",
+      "run_id": "20261014-015536-802",
+      "source_changed": false
+    }
+  ],
+  "notes": []
+}

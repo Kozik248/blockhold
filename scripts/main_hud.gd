@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Interfejs narzędzi. Panel nie przechwytuje kliknięć poza swoim obszarem.
 
 signal tool_selected(mode: int)
+signal catalog_opened
 signal block_selected(block_type: Catalog.BlockType)
 signal quarry_size_changed(size: Vector3i)
 signal quarry_confirmed
@@ -12,6 +13,12 @@ signal unit_order_requested(kind: int)
 signal selection_class_requested(role: int)
 signal selection_group_requested(slot: int, store_group: bool)
 var selection_tools_row: HBoxContainer
+var build_shape_row: HBoxContainer
+var build_shape := 0
+var build_shape_buttons: Array[Button] = []
+var build_layers_spin: SpinBox
+var blueprint_library_panel: Control
+var blueprint_library_button: Control
 var selection_class_buttons: Dictionary = {}
 var selection_slot_option: OptionButton
 var selection_store_button: Button
@@ -20,6 +27,9 @@ signal intent_edit_requested(intent_id: int, active: bool, cancel: bool)
 signal intent_priority_requested(intent_id: int, priority: int)
 signal marker_activity_requested(marker_id: int, revision: int, active: bool)
 signal marker_worker_limit_requested(marker_id: int, revision: int, limit: int)
+signal marker_filter_requested(marker_id: int, revision: int, mask: int)
+signal marker_staffing_requested(marker_id: int, revision: int, count: int, priority: int)
+signal marker_inspect_requested(marker_id: int)
 signal production_policy_edit_requested(cell: Vector3i, target_id: int, mode: int, limit: int, active: bool)
 signal stockpile_filter_requested(cell: Vector3i, target_id: int, material_key: String, max_count: int)
 const StockpileFilterPanel = preload("res://scripts/stockpile_filter_panel.gd")
@@ -39,6 +49,14 @@ var production_mode := 0 # UI: batches, continuous, target, disable.
 var _craft_batch_row: HBoxContainer
 var production_queue_button: Button
 var forestry_queue_button: Button
+var forestry_zone_toggle: CheckBox
+var area_task_option: OptionButton
+var area_height_spin: SpinBox
+var _quarry_title: Label
+var _quarry_forestry := false
+var _quarry_cleanup := false
+var _quarry_tunnel := false
+var _quarry_depth_label: Label
 var _forestry_row: HBoxContainer
 var _production_queue_open := false
 
@@ -65,6 +83,7 @@ const MUTED := Color("9aafbc")
 var task_list_container: HBoxContainer
 var task_list_scroll: ScrollContainer
 var task_list_panel: PanelContainer
+var gate_panel: Control
 var general_task_card: TaskCard
 var idle_task_card: TaskCard
 var _marker_cards: Dictionary[int, TaskCard] = {}
@@ -178,6 +197,7 @@ func _create_task_list() -> void:
 	task_list_scroll.mouse_force_pass_scroll_events = false
 	task_list_scroll.gui_input.connect(_on_task_list_input)
 	task_list_panel.add_child(task_list_scroll)
+	task_list_panel.minimum_size_changed.connect(func(): _layout_panels.call_deferred())
 	task_list_container = HBoxContainer.new()
 	task_list_container.name = "TaskListContainer"
 	task_list_container.add_theme_constant_override("separation", 10)
@@ -271,12 +291,34 @@ func _on_task_marker_created(marker: TaskMarker3D) -> void:
 		return
 	var marker_id := marker.get_instance_id()
 	if get_marker_card(marker_id) == null:
-		var card := _new_task_card("MarkerCard_%d" % marker_id, "Kopalnia")
+		var card := _new_task_card("MarkerCard_%d" % marker_id, marker.task_label())
 		card.tooltip_text = "Górnicy ręcznie przypisani do tej flagi"
 		_marker_cards[marker_id] = card
 		var reference: WeakRef = weakref(marker)
 		card.enable_activity_control(marker.work_enabled)
+		if marker.task_type != TaskMarker3D.TaskType.QUARRY:
+			card.enable_inspect_control()
+			card.inspect_requested.connect(func():
+				var current := reference.get_ref() as TaskMarker3D
+				if is_instance_valid(current) and not current.is_queued_for_deletion():
+					marker_inspect_requested.emit(_task_world.get_entity_id(current)))
 		card.set_worker_limit_control(marker.worker_limit)
+		card.set_staffing_control(marker.auto_workers, marker.staffing_priority)
+		card.staffing_requested.connect(func(count: int, priority: int):
+			var current := reference.get_ref() as TaskMarker3D
+			if is_instance_valid(current) and not current.is_queued_for_deletion():
+				marker_staffing_requested.emit(_task_world.get_entity_id(current), current.revision, count, priority))
+		marker.staffing_changed.connect(func(current: TaskMarker3D):
+			var current_card := get_marker_card(current.get_instance_id())
+			if current_card != null: current_card.set_staffing_control(current.auto_workers, current.staffing_priority))
+		if marker.task_type != TaskMarker3D.TaskType.FORESTRY: card.set_filter_control(marker.material_filter, marker.task_type == TaskMarker3D.TaskType.CLEANUP)
+		card.filter_requested.connect(func(mask: int):
+			var current := reference.get_ref() as TaskMarker3D
+			if is_instance_valid(current) and not current.is_queued_for_deletion():
+				marker_filter_requested.emit(_task_world.get_entity_id(current), current.revision, mask))
+		marker.filter_changed.connect(func(current: TaskMarker3D):
+			var current_card := get_marker_card(current.get_instance_id())
+			if current_card != null: current_card.set_filter_control(current.material_filter, current.task_type == TaskMarker3D.TaskType.CLEANUP))
 		card.worker_limit_requested.connect(func(limit: int):
 			var current := reference.get_ref() as TaskMarker3D
 			if is_instance_valid(current) and not current.is_queued_for_deletion():
@@ -347,8 +389,11 @@ func refresh_general_cards() -> void:
 		var work_snapshot := WorkDiagnostics.capture(_task_manager)
 		for marker: TaskMarker3D in _task_manager.get_markers():
 			var card := get_marker_card(marker.get_instance_id())
+			if card != null and marker.task_type != TaskMarker3D.TaskType.FORESTRY: card.set_filter_control(marker.material_filter, marker.task_type == TaskMarker3D.TaskType.CLEANUP)
 			if card != null and card.worker_limit_spin != null and not card.worker_limit_spin.get_line_edit().has_focus():
 				card.set_worker_limit_control(marker.worker_limit)
+			if card != null and card.auto_workers_spin != null and not card.auto_workers_spin.get_line_edit().has_focus() and not card.staffing_priority_spin.get_line_edit().has_focus():
+				card.set_staffing_control(marker.auto_workers, marker.staffing_priority)
 		var explanations: Array[String] = []
 		for worker: WorkerAI in _task_world.get_workers():
 			if worker.is_selected:
@@ -432,6 +477,7 @@ func _button(parent: Node, node_name: String, caption: String, minimum: Vector2)
 func _create_bottom_bar() -> void:
 	var panel := _panel("BottomBar", -420, -146, 420, -20)
 	var column := _column(panel)
+	panel.minimum_size_changed.connect(func(): _layout_panels.call_deferred())
 	var status_row := HBoxContainer.new()
 	column.add_child(status_row)
 	_status = _label(status_row, "", 14, MUTED)
@@ -442,6 +488,31 @@ func _create_bottom_bar() -> void:
 	_status.custom_minimum_size.y = 34
 	selection_tools_row = HBoxContainer.new()
 	status_row.add_child(selection_tools_row)
+	build_shape_row = HBoxContainer.new()
+	build_shape_row.name = "BuildShapeTools"
+	column.add_child(build_shape_row)
+	build_shape_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var group := ButtonGroup.new()
+	for index in range(4):
+		var label: String = ["Linia", "Warstwa", "Ściana", "Obwód"][index]
+		var button := _button(build_shape_row, "BuildShape_%d" % index, label, Vector2(84, 34))
+		button.toggle_mode = true
+		button.button_group = group
+		button.button_pressed = index == 0
+		button.pressed.connect(func():
+			build_shape = index
+			build_layers_spin.visible = index > 0)
+		build_shape_buttons.append(button)
+	build_layers_spin = SpinBox.new()
+	build_layers_spin.name = "BuildLayers"
+	build_layers_spin.min_value = 1
+	build_layers_spin.max_value = 16
+	build_layers_spin.value = 1
+	build_layers_spin.prefix = "Warstwy "
+	build_layers_spin.custom_minimum_size.x = 126
+	build_layers_spin.tooltip_text = "Liczba warstw całych prefabów nad początkową wysokością. Wysokie plany nadal wymagają dojścia pracowników."
+	build_shape_row.add_child(build_layers_spin)
+	build_layers_spin.hide()
 	for entry: Array in [[WorkerAI.Role.CIVILIAN, "Cywile"], [WorkerAI.Role.KNIGHT, "Rycerze"]]:
 		var button := _button(selection_tools_row, "SelectRole_%d" % int(entry[0]), entry[1], Vector2(66, 34))
 		button.tooltip_text = "Zaznacz własne żywe jednostki tej klasy. Shift dodaje do zaznaczenia."
@@ -459,6 +530,37 @@ func _create_bottom_bar() -> void:
 	selection_recall_button.pressed.connect(func(): selection_group_requested.emit(selection_slot_option.selected + 1, false))
 	_forestry_row = HBoxContainer.new()
 	status_row.add_child(_forestry_row)
+	forestry_zone_toggle = CheckBox.new()
+	forestry_zone_toggle.name = "ForestryZone"
+	forestry_zone_toggle.text = "Trwała strefa"
+	forestry_zone_toggle.tooltip_text = "Alt + przeciągnij LPM: utwórz flagę wybranej pracy. Przypisz cywilów PPM; pusta strefa pozostaje."
+	_forestry_row.add_child(forestry_zone_toggle)
+	area_task_option = OptionButton.new()
+	area_task_option.name = "AreaTask"
+	area_task_option.add_item("Drzewa")
+	area_task_option.add_item("Luźne surowce")
+	area_task_option.add_item("Tunel")
+	area_task_option.tooltip_text = "Drzewa: ścinanie i transport kłód. Luźne surowce: zbieranie do magazynu z wybranego obszaru."
+	area_task_option.hide()
+	_forestry_row.add_child(area_task_option)
+	area_height_spin = SpinBox.new()
+	area_height_spin.name = "AreaHeight"
+	area_height_spin.min_value = 2
+	area_height_spin.max_value = Integrity.SIZE_Y - 1
+	area_height_spin.step = 1
+	area_height_spin.value = 2
+	area_height_spin.prefix = "Wys. "
+	area_height_spin.custom_minimum_size.x = 96
+	area_height_spin.tooltip_text = "Wysokość tunelu. Zaznaczenie zaczyna się od dolnego bloku ściany; podłoga i strop poza obszarem pozostają."
+	area_height_spin.hide()
+	_forestry_row.add_child(area_height_spin)
+	area_task_option.item_selected.connect(func(index: int):
+		area_height_spin.visible = index == 2 and forestry_zone_toggle.button_pressed and _mode == MINE
+		_layout_panels.call_deferred())
+	forestry_zone_toggle.toggled.connect(func(enabled: bool):
+		area_task_option.visible = enabled and _mode == MINE
+		area_height_spin.visible = enabled and _mode == MINE and area_task_option.selected == 2
+		_layout_panels.call_deferred())
 	forestry_queue_button = _button(_forestry_row, "ForestryQueue", "Zlecenia drzew", Vector2(142, 34))
 	forestry_queue_button.pressed.connect(func():
 		_production_queue_open = not _production_queue_open
@@ -624,6 +726,7 @@ func open_category(category_name: String) -> void:
 	_refresh_categories()
 	if not _category_buttons.has(category_name):
 		return
+	catalog_opened.emit()
 	_icon_generation += 1
 	_icon_requests.clear()
 	# A registry reload can replace a prefab while retaining its persistent ID.
@@ -708,9 +811,19 @@ func _layout_panels() -> void:
 	var bottom_width := maxf(bottom.get_combined_minimum_size().x, minf(840, maxf(760, size.x - 32)))
 	bottom.offset_left = -bottom_width * 0.5
 	bottom.offset_right = bottom_width * 0.5
+	bottom.offset_top = -20.0 - maxf(126.0, bottom.get_combined_minimum_size().y)
 	if is_instance_valid(task_list_panel):
 		task_list_panel.offset_left = bottom.offset_left
 		task_list_panel.offset_right = bottom.offset_right
+		# Karty rosną po dodaniu kontrolek; ich minimum nie może rozpychać
+		# paska w dół na narzędzia. Zachowaj odstęp przy każdej zmianie kart.
+		var height := maxf(104.0, task_list_panel.get_combined_minimum_size().y)
+		task_list_panel.offset_bottom = bottom.position.y - size.y - 10.0
+		task_list_panel.offset_top = task_list_panel.offset_bottom - height
+		if is_instance_valid(unit_orders_panel):
+			var orders_height := maxf(134.0, unit_orders_panel.get_combined_minimum_size().y)
+			unit_orders_panel.offset_bottom = task_list_panel.offset_top - 10.0
+			unit_orders_panel.offset_top = unit_orders_panel.offset_bottom - orders_height
 
 
 func _add_block(parent: Node, node_name: String, caption: String, block_type: Catalog.BlockType) -> void:
@@ -774,6 +887,7 @@ func _exit_tree() -> void:
 
 func _create_quarry_panel() -> void:
 	_quarry_panel = _panel("QuarryPanel", 0, 0, 0, 0)
+	_quarry_panel.add_theme_stylebox_override("panel", _box(Color("111b24"), Color("405362"), 10))
 	# Keep the middle of the world visible while editing the yellow volume.
 	_quarry_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_quarry_panel.offset_left = -454
@@ -781,7 +895,7 @@ func _create_quarry_panel() -> void:
 	_quarry_panel.offset_right = -24
 	_quarry_panel.offset_bottom = 414
 	var column := _column(_quarry_panel)
-	_label(column, "KAMIENIOŁOM", 18, GOLD)
+	_quarry_title = _label(column, "KAMIENIOŁOM", 18, GOLD)
 	_label(column, "Flaga zadania · objętość i przydział", 14, MUTED)
 	var names := ["Szerokość", "Głębokość", "Długość"]
 	var node_names := ["Width", "Depth", "Length"]
@@ -791,6 +905,7 @@ func _create_quarry_panel() -> void:
 		row.add_theme_constant_override("separation", 12)
 		column.add_child(row)
 		var title := _label(row, names[axis], 15)
+		if axis == 1: _quarry_depth_label = title
 		title.custom_minimum_size.x = 105
 		var slider := HSlider.new()
 		slider.name = "Slider"
@@ -858,8 +973,12 @@ func set_mode(mode: int) -> void:
 	if is_instance_valid(_craft_batch_row):
 		_craft_batch_row.visible = mode == CRAFT
 	if is_instance_valid(selection_tools_row): selection_tools_row.visible = mode == SELECT
+	if is_instance_valid(build_shape_row): build_shape_row.visible = mode == BUILD
 	if is_instance_valid(_forestry_row):
 		_forestry_row.visible = mode in [MINE, SUMMON, DECONSTRUCT]
+		forestry_zone_toggle.visible = mode == MINE
+		area_task_option.visible = mode == MINE and forestry_zone_toggle.button_pressed
+		area_height_spin.visible = mode == MINE and forestry_zone_toggle.button_pressed and area_task_option.selected == 2
 		forestry_queue_button.text = "Zlecenia drzew" if mode == MINE else "Zlecenia pracy"
 	if is_instance_valid(production_queue_panel):
 		if previous_mode != mode and mode in [CRAFT, MINE, SUMMON, DECONSTRUCT]:
@@ -912,6 +1031,16 @@ func set_quarry_stairs(enabled: bool) -> void:
 	_sync_quarry_size()
 	_update_quarry_hint()
 
+func set_quarry_task_type(kind: int) -> void:
+	_quarry_forestry = kind == TaskMarker3D.TaskType.FORESTRY
+	_quarry_cleanup = kind == TaskMarker3D.TaskType.CLEANUP
+	_quarry_tunnel = kind == TaskMarker3D.TaskType.TUNNEL
+	_quarry_title.text = "TUNEL" if _quarry_tunnel else ("STREFA ZBIERANIA" if _quarry_cleanup else ("STREFA ŚCINANIA" if _quarry_forestry else "KAMIENIOŁOM"))
+	_quarry_depth_label.text = "Wysokość" if _quarry_tunnel else "Głębokość"
+	_sliders[1].editable = kind in [TaskMarker3D.TaskType.QUARRY, TaskMarker3D.TaskType.TUNNEL]
+	set_quarry_allocation(_quarry_assigned)
+	_update_quarry_hint()
+
 
 func _sync_quarry_size() -> void:
 	var side_minimum := 3 if _quarry_preserve_stairs else 1
@@ -921,7 +1050,7 @@ func _sync_quarry_size() -> void:
 	var depth_maximum := _quarry_bounds.y
 	if _quarry_preserve_stairs:
 		depth_maximum = mini(depth_maximum, TaskMarker3D.max_stair_depth(_quarry_size))
-	_set_quarry_slider(1, 1, depth_maximum)
+	_set_quarry_slider(1, 2 if _quarry_tunnel else 1, maxi(2, depth_maximum) if _quarry_tunnel else depth_maximum)
 
 
 func _set_quarry_slider(axis: int, minimum: int, maximum: int) -> void:
@@ -937,6 +1066,15 @@ func _set_quarry_slider(axis: int, minimum: int, maximum: int) -> void:
 
 func _update_quarry_hint() -> void:
 	if not is_instance_valid(_quarry_hint):
+		return
+	if _quarry_tunnel:
+		_quarry_hint.text = "Drążenie od dostępnego frontu · podłoga i strop poza strefą pozostają.\nWskaż ekipę PPM · brak dojścia wstrzymuje pracę · filtry na karcie."
+		return
+	if _quarry_cleanup:
+		_quarry_hint.text = "Luźne towary w obszarze · wymagany wolny magazyn.\nFiltry na karcie · PPM z ekipą: przydziel · pusta flaga pozostaje."
+		return
+	if _quarry_forestry:
+		_quarry_hint.text = "Szerokość i długość · drzewa na każdej wysokości · pusta flaga pozostaje.\nZaznacz ekipę i PPM na flagę · LPM: przesuń flagę."
 		return
 	_quarry_hint.text = "Schody pozostają · min. 3×3 · głębokość ≤ obwód.\nZaznacz ekipę i PPM na flagę · LPM: przesuń flagę." if _quarry_preserve_stairs else "Pojedyncze bloki · bez schodów.\nZaznacz ekipę i PPM na flagę · LPM: przesuń flagę."
 
@@ -954,7 +1092,7 @@ func set_quarry_editing(editing: bool) -> void:
 
 func set_quarry_allocation(assigned: int) -> void:
 	_quarry_assigned = assigned
-	_allocation_label.text = "Górnicy: %d" % assigned
+	_allocation_label.text = ("Zbieracze: %d" if _quarry_cleanup else ("Drwale: %d" if _quarry_forestry else "Górnicy: %d")) % assigned
 
 
 func _on_size_changed(value: float, axis: int) -> void:
@@ -975,4 +1113,6 @@ func is_pointer_over_ui(screen_position: Vector2) -> bool:
 	for panel: Control in [_sidebar, _root.get_node("BottomBar"), _quarry_panel, task_list_panel, unit_orders_panel, first_game_panel, production_queue_panel, stockpile_filter_panel]:
 		if panel.is_visible_in_tree() and panel.get_global_rect().has_point(screen_position):
 			return true
+	for panel: Control in [blueprint_library_panel, blueprint_library_button, gate_panel]:
+		if is_instance_valid(panel) and panel.is_visible_in_tree() and panel.get_global_rect().has_point(screen_position): return true
 	return false

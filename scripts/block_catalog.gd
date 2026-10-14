@@ -21,6 +21,8 @@ enum BlockType {
 	WEAPON_RACK = 12,
 	CHOPPING_BLOCK = 13,
 	FORGE = 14,
+	GATE = 240,
+	GATE_OPEN = 241,
 	CUSTOM = 15, # First extension ID; authored prefabs can still use 15..255.
 }
 const SMALL: BlockType = BlockType.STONE # Compatibility aliases for old scripts.
@@ -109,7 +111,9 @@ static func rebuild_registry(scenes: Array[PackedScene]) -> bool:
 			push_error("BlockCatalog: no valid definitions.")
 		return false
 	_definitions = collected
-	BUILDABLE_IDS.assign(_definitions.keys())
+	BUILDABLE_IDS.clear()
+	for id: BlockType in _definitions:
+		if _definitions[id].get("build_visible", true): BUILDABLE_IDS.append(id)
 	_rebuild_build_groups()
 	_initialized = true
 	registry_revision += 1
@@ -129,7 +133,7 @@ static func register_scene(scene: PackedScene) -> bool:
 		return false
 	var block_type := int(record.id) as BlockType
 	_definitions[block_type] = record
-	BUILDABLE_IDS.append(block_type)
+	if record.get("build_visible", true): BUILDABLE_IDS.append(block_type)
 	_rebuild_build_groups()
 	registry_revision += 1
 	return true

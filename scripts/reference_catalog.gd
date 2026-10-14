@@ -98,6 +98,7 @@ static func build() -> Dictionary:
 		record.blockhold.origin = "reference_inventory"
 		if planned.id == "CS-KNIGHT":
 			record.blockhold.related_prototype = "BH-KNIGHT"
+		if planned.id == "CS-RICKETY": record.blockhold.related_prototype = "BH-BLOCK-240"
 		records.append(record)
 	var fingerprints := {}
 	for record: Dictionary in records:

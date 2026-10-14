@@ -251,16 +251,26 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 		# Dawne max_workers jest zbędnym polem starszego formatu i nie
 		# ogranicza nowych flag. Nie odtwarzamy rezerwacji ani limitów AI.
 		if not marker is Dictionary or not _cell(marker.get("anchor"), false, dimensions) \
-				or not _integer(marker.get("task_type"), 0, 0) \
+				or not _integer(marker.get("task_type"), 0, 3) \
 				or not marker.get("volume") is Vector3i:
 			return ERR_FILE_CORRUPT
 		var size: Vector3i = marker.volume
 		var anchor: Vector3i = marker.anchor
+		if marker.task_type in [1, 2] and (size.y != 1 or marker.get("preserve_stairs", false)):
+			return ERR_FILE_CORRUPT
+		if marker.task_type == 3 and (size.y < 2 or size.y > anchor.y or marker.get("preserve_stairs", false)):
+			return ERR_FILE_CORRUPT
 		if marker.has("preserve_stairs") and not marker.preserve_stairs is bool:
 			return ERR_FILE_CORRUPT
 		if marker.has("work_enabled") and not marker.work_enabled is bool:
 			return ERR_FILE_CORRUPT
 		if marker.has("worker_limit") and not _integer(marker.worker_limit, 0, 4096):
+			return ERR_FILE_CORRUPT
+		if marker.has("auto_workers") and not _integer(marker.auto_workers, 0, 4096): return ERR_FILE_CORRUPT
+		if marker.has("staffing_priority") and not _integer(marker.staffing_priority, -10, 10): return ERR_FILE_CORRUPT
+		if marker.has("material_filter") and not _integer(marker.material_filter, 0, 31 if marker.task_type == 2 else 15):
+			return ERR_FILE_CORRUPT
+		if marker.task_type == 1 and marker.get("material_filter", 15) != 15:
 			return ERR_FILE_CORRUPT
 		if marker.get("preserve_stairs", false) and (size.x < 3 or size.z < 3 or size.y > 2 * (size.x + size.z) - 4):
 			return ERR_FILE_CORRUPT
@@ -324,6 +334,7 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 		return ERR_FILE_CORRUPT
 	if not _unit_orders(data, dimensions):
 		return ERR_FILE_CORRUPT
+	if not _marker_crews(data): return ERR_FILE_CORRUPT
 	if not _pending_group_orders(data, dimensions): return ERR_FILE_CORRUPT
 	if not _selection_groups(data): return ERR_FILE_CORRUPT
 	if not _production_policies(data, dimensions):
@@ -331,6 +342,22 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 	if not _stockpile_filters(data, dimensions):
 		return ERR_FILE_CORRUPT
 	return OK
+
+static func _marker_crews(data: Dictionary) -> bool:
+	var workers: Dictionary = {}
+	for worker: Dictionary in data.workers: workers[worker.get("entity_id", 0)] = worker
+	var assigned: Dictionary = {}
+	for marker: Dictionary in data.get("task_markers", []):
+		var ids: Variant = marker.get("manual_workers", [])
+		if not ids is Array or ids.size() > MAX_ENTITIES: return false
+		for id: Variant in ids:
+			if not id is int or id <= 0 or assigned.has(id): return false
+			var worker: Dictionary = workers.get(id, {})
+			if worker.is_empty() or worker.role != 0 or worker.health <= 0 or worker.get("falling", false) \
+				or worker.get("faction_id", Faction.Id.PLAYER) != marker.get("faction_id", Faction.Id.PLAYER) \
+				or worker.get("unit_order", preload("res://scripts/unit_order.gd").create()).kind != 0: return false
+			assigned[id] = true
+	return true
 
 
 static func _selection_groups(data: Dictionary) -> bool:
@@ -487,6 +514,7 @@ static func _placements(records: Variant, buffer: PackedByteArray, blueprints: b
 				or not record.get("id") is int or not Catalog.is_buildable(int(record.id) as Catalog.BlockType) or not _rotation(record.get("rotation")):
 			return false
 		# New saves pin the authored footprint to its ID. Legacy records without
+		if blueprints and not Catalog.definition(record.id as Catalog.BlockType).get("build_visible", true): return false
 		# this optional field keep loading, provided their voxel coverage is valid.
 		if record.has("footprint_dimensions") and (not record.footprint_dimensions is Vector3i \
 				or record.footprint_dimensions != Catalog.dimensions(int(record.id) as Catalog.BlockType)):

@@ -29,6 +29,8 @@ var _marker_drag_states: Dictionary = {} # EntityId -> authoritative gesture sna
 ## Świat 128×64×128. Voxel = bajt danych, nie osobny Node3D.
 
 signal blueprints_changed
+signal planning_history_changed
+var planning_history = preload("res://scripts/blueprint_history.gd").new()
 signal world_reset
 signal session_finished
 signal world_ready # All initial colliders have reached the physics server.
@@ -703,12 +705,25 @@ func deserialize(data: Dictionary) -> Error:
 	# SUPPLY_RACK z pustych stojaków; auto-craft rozwiązuje dalsze zależności.
 	_tasks.deserialize(data)
 	# Flagi są trwałą intencją gracza, nie zapisem aktywnych roszczeń AI.
-	# Po odczycie czekają na ręczny przydział; cywile wracają do logistyki.
+	# Ręczne ekipy są intencją; Auto rekrutuje po logistyce. Brak starych roszczeń.
 	for record: Dictionary in data.get("task_markers", []):
-		var marker := _spawn_quarry_marker(record.anchor, record.volume, record.get("preserve_stairs", false))
+		var marker := _spawn_quarry_marker(record.anchor, record.volume, record.get("preserve_stairs", false), record.task_type as TaskMarker3D.TaskType)
 		marker.set_work_enabled(record.get("work_enabled", true))
 		marker.set_worker_limit(record.get("worker_limit", 0))
+		marker.set_staffing(record.get("auto_workers", 0), record.get("staffing_priority", 0))
+		marker.set_material_filter(record.get("material_filter", 31 if marker.task_type == TaskMarker3D.TaskType.CLEANUP else TaskMarker3D.FILTER_ALL))
 		_restore_identity(marker, record)
+	for record: Dictionary in data.get("task_markers", []):
+		var marker := resolve_entity(record.get("entity_id", 0)) as TaskMarker3D
+		if marker == null: continue
+		# Obniżony limit nie usuwa istniejącej ekipy. Podczas odczytu świat jest
+		# zatrzymany; odtwórz zatwierdzone członkostwo przed przywróceniem limitu.
+		var saved_limit := marker.worker_limit
+		marker.worker_limit = 0
+		for id: int in record.get("manual_workers", []):
+			var worker := resolve_entity(id) as WorkerAI
+			if _tasks.assign_marker(worker, marker): worker._attach_marker(marker)
+		marker.worker_limit = saved_limit
 	group_orders.deserialize(data.get("pending_group_orders", []))
 	selection_groups.deserialize(data.get("selection_groups", []))
 	_resetting_environment = false
@@ -1124,6 +1139,13 @@ func spawn_tree(cell: Vector3i) -> TreeEntity:
 func tree_at(cell: Vector3i) -> TreeEntity:
 	var tree: TreeEntity = _trees.get(cell)
 	return tree if is_instance_valid(tree) and not tree.is_queued_for_deletion() else null
+
+func get_trees() -> Array[TreeEntity]:
+	var result: Array[TreeEntity] = []
+	for tree: TreeEntity in _trees.values():
+		if is_instance_valid(tree) and not tree.is_queued_for_deletion(): result.append(tree)
+	result.sort_custom(func(a: TreeEntity, b: TreeEntity): return get_entity_id(a) < get_entity_id(b))
+	return result
 
 
 func on_tree_removed(tree: TreeEntity) -> void:
@@ -1694,6 +1716,8 @@ func _restore_identity(entity: Node, record: Dictionary) -> void:
 
 
 func _reset_command_context(minimum_next_id: int = 1) -> void:
+	planning_history.clear()
+	planning_history_changed.emit()
 	group_orders.clear()
 	selection_groups.clear()
 	_marker_drag_states.clear()
@@ -1756,6 +1780,25 @@ func execute_game_command(command: Dictionary, trusted_sender: int = Faction.Id.
 		_last_command_id = command.id
 		_next_command_id = maxi(_next_command_id, command.id + 1)
 		return {"accepted": int(request_chop(tree)), "reason": "executed"}
+	if command.kind in [Commands.Kind.FORESTRY_AREA, Commands.Kind.CLEANUP_AREA, Commands.Kind.TUNNEL_AREA]:
+		if not Integrity.contains(command.cell) or not Integrity.contains(command.payload.end):
+			return {"accepted": 0, "reason": "target"}
+		if get_task_markers().size() >= 4096: return {"accepted": 0, "reason": "queue_capacity"}
+		if _entity_registry.next_id >= _entity_registry.MAX_ID: return {"accepted": 0, "reason": "identity_capacity"}
+		if command.kind == Commands.Kind.TUNNEL_AREA and (command.cell.y < 1 or command.cell.y + command.payload.height > SIZE_Y):
+			return {"accepted": 0, "reason": "target"}
+		var low: Vector3i = command.cell.min(command.payload.end)
+		var high: Vector3i = command.cell.max(command.payload.end)
+		var origin := Vector3i(low.x, command.cell.y, low.z)
+		var height: int = command.payload.height if command.kind == Commands.Kind.TUNNEL_AREA else 1
+		origin.y += height - 1
+		_last_command_id = command.id
+		_next_command_id = maxi(_next_command_id, command.id + 1)
+		var kind: TaskMarker3D.TaskType = TaskMarker3D.TaskType.FORESTRY
+		if command.kind == Commands.Kind.CLEANUP_AREA: kind = TaskMarker3D.TaskType.CLEANUP
+		elif command.kind == Commands.Kind.TUNNEL_AREA: kind = TaskMarker3D.TaskType.TUNNEL
+		var marker := _spawn_quarry_marker(origin, Vector3i(high.x - low.x + 1, height, high.z - low.z + 1), false, kind)
+		return {"accepted": 1, "reason": "executed", "entity_id": get_entity_id(marker)}
 	if command.kind == Commands.Kind.CHOP_AREA:
 		if not Integrity.contains(command.cell) or not Integrity.contains(command.payload.end):
 			return {"accepted": 0, "reason": "target"}
@@ -1770,7 +1813,7 @@ func execute_game_command(command: Dictionary, trusted_sender: int = Faction.Id.
 		_last_command_id = command.id
 		_next_command_id = maxi(_next_command_id, command.id + 1)
 		return _tasks.add_chop_batch(trees)
-	if command.kind in range(Commands.Kind.MARKER_BEGIN, Commands.Kind.MARKER_FINISH + 1) or command.kind in [Commands.Kind.SET_MARKER_ACTIVE, Commands.Kind.SET_MARKER_LIMIT]:
+	if command.kind in range(Commands.Kind.MARKER_BEGIN, Commands.Kind.MARKER_FINISH + 1) or command.kind in [Commands.Kind.SET_MARKER_ACTIVE, Commands.Kind.SET_MARKER_LIMIT, Commands.Kind.SET_MARKER_FILTER, Commands.Kind.SET_MARKER_STAFFING]:
 		return _execute_marker_command(command)
 	if command.kind in [Commands.Kind.SET_INTENT_ACTIVE, Commands.Kind.CANCEL_INTENT, Commands.Kind.SET_INTENT_PRIORITY]:
 		if _tasks.find_intent(command.target_id).is_empty():
@@ -1896,6 +1939,10 @@ func _execute_marker_command(command: Dictionary) -> Dictionary:
 	var accepted := 1
 	var reason := "executed"
 	match command.kind:
+		Commands.Kind.SET_MARKER_STAFFING:
+			accepted = int(marker.set_staffing(command.payload.count, command.payload.priority))
+		Commands.Kind.SET_MARKER_FILTER:
+			accepted = int(marker.set_material_filter(command.payload.mask))
 		Commands.Kind.SET_MARKER_LIMIT:
 			accepted = int(marker.set_worker_limit(command.payload.limit))
 		Commands.Kind.SET_MARKER_ACTIVE:
@@ -1933,10 +1980,12 @@ func _on_command_marker_removed(_marker: TaskMarker3D, id: int) -> void:
 
 
 func make_world_command(kind: Commands.Kind, cell: Vector3i = Vector3i.ZERO, payload: Dictionary = {}) -> Dictionary:
-	if kind == Commands.Kind.CHOP_AREA: return make_game_command(kind, [], cell, 0, 0, payload)
+	if kind in [Commands.Kind.CANCEL_BLUEPRINTS, Commands.Kind.UNDO_PLANNING, Commands.Kind.REDO_PLANNING]: return make_game_command(kind, [], Vector3i.ZERO, 0, 0, payload)
+	if kind == Commands.Kind.MOVE_BLUEPRINTS: return make_game_command(kind, [], cell, 0, 0, payload)
+	if kind in [Commands.Kind.CHOP_AREA, Commands.Kind.FORESTRY_AREA, Commands.Kind.CLEANUP_AREA, Commands.Kind.TUNNEL_AREA, Commands.Kind.BUILD_DESIGN]: return make_game_command(kind, [], cell, 0, 0, payload)
 	if kind == Commands.Kind.SUMMON:
 		return make_game_command(kind, [], cell, get_entity_id(_crystal), _crystal.lifecycle_id, payload)
-	if kind in [Commands.Kind.MINE, Commands.Kind.CRAFT, Commands.Kind.DECONSTRUCT, Commands.Kind.SET_PRODUCTION_POLICY, Commands.Kind.SET_STOCKPILE_FILTER]:
+	if kind in [Commands.Kind.MINE, Commands.Kind.CRAFT, Commands.Kind.DECONSTRUCT, Commands.Kind.SET_PRODUCTION_POLICY, Commands.Kind.SET_STOCKPILE_FILTER, Commands.Kind.SET_GATE_OPEN]:
 		return make_game_command(kind, [], cell, get_construction_id(cell), get_command_target_revision(cell), payload)
 	return make_game_command(kind, [], cell, 0, get_command_target_revision(cell), payload)
 
@@ -1949,7 +1998,7 @@ func get_command_target_revision(cell: Vector3i) -> int:
 func _execute_world_command(command: Dictionary) -> Dictionary:
 	if command.kind != Commands.Kind.SUMMON and not Integrity.contains(command.cell):
 		return {"accepted": 0, "reason": "target"}
-	if command.kind in [Commands.Kind.MINE, Commands.Kind.CRAFT, Commands.Kind.DECONSTRUCT, Commands.Kind.SET_PRODUCTION_POLICY, Commands.Kind.SET_STOCKPILE_FILTER] \
+	if command.kind in [Commands.Kind.MINE, Commands.Kind.CRAFT, Commands.Kind.DECONSTRUCT, Commands.Kind.SET_PRODUCTION_POLICY, Commands.Kind.SET_STOCKPILE_FILTER, Commands.Kind.SET_GATE_OPEN] \
 			and (command.target_id != get_construction_id(command.cell) \
 			or command.target_revision != get_command_target_revision(command.cell)):
 		return {"accepted": 0, "reason": "target"}
@@ -1962,9 +2011,23 @@ func _execute_world_command(command: Dictionary) -> Dictionary:
 	var accepted := 0
 	var entity_id := 0
 	match command.kind:
+		Commands.Kind.SET_GATE_OPEN:
+			return preload("res://scripts/gate_state.gd").set_open(self, command.cell, command.payload.open)
 		Commands.Kind.MINE: accepted = int(request_mine(command.cell))
 		Commands.Kind.BLUEPRINT:
 			accepted = int(request_blueprint(command.cell, command.payload.block as Blocks.BlockType, command.payload.rotation))
+		Commands.Kind.BUILD_DESIGN:
+			accepted = place_blueprint_design(command.cell, command.payload.entries)
+		Commands.Kind.CANCEL_BLUEPRINTS:
+			accepted = cancel_blueprint_targets(command.payload.targets)
+		Commands.Kind.UNDO_PLANNING:
+			accepted = planning_history.undo(self)
+			planning_history_changed.emit()
+		Commands.Kind.REDO_PLANNING:
+			accepted = planning_history.redo(self)
+			planning_history_changed.emit()
+		Commands.Kind.MOVE_BLUEPRINTS:
+			accepted = move_blueprint_targets(command.cell, command.payload.targets, command.payload.rotation)
 		Commands.Kind.BUILD_LINE:
 			var cells: Array[Vector3i] = []
 			cells.assign(command.payload.cells)
@@ -2255,6 +2318,15 @@ func spawn_debris(
 func get_debris_pool() -> Node:
 	return _debris_pool
 
+func get_loose_resources() -> Array[DebrisBlock]:
+	var result: Array[DebrisBlock] = []
+	for node: Node in _debris_root.get_children():
+		if node is DebrisBlock and node.pool_active and not node.pool_release_pending \
+			and not node.picked_up and not node.stored and not node.is_queued_for_deletion():
+			result.append(node)
+	result.sort_custom(func(a: DebrisBlock, b: DebrisBlock): return a.resource_id < b.resource_id)
+	return result
+
 
 func _clear_debris() -> void:
 	# Aktywne RigidBody wracają do puli; tylko lekkie wizualne wpisy są usuwane.
@@ -2411,13 +2483,14 @@ func _footprint(anchor: Vector3i, block_type: Blocks.BlockType, rotation: int) -
 
 
 func can_place_blueprint(cell: Vector3i, block_type: Blocks.BlockType = Blocks.BlockType.STONE, rotation: int = 0) -> bool:
-	if not can_issue_orders() or not Blocks.is_buildable(block_type):
+	if not can_issue_orders() or not Blocks.is_buildable(block_type) or not Blocks.definition(block_type).get("build_visible", true):
 		return false
 	return _can_place_with_support(cell, block_type, posmod(rotation, 4), {}, _rooted_blueprint_cells())
 
 
 func _can_place_with_support(cell: Vector3i, block_type: Blocks.BlockType, rotation: int,
 		accepted_cells: Dictionary, rooted_blueprints: Dictionary) -> bool:
+	if not Blocks.definition(block_type).get("build_visible", true): return false
 	var cells := _footprint(cell, block_type, rotation)
 	# Cały obrys nadal musi być wolny i mieścić się w mapie (ALL).
 	for occupied in cells:
@@ -2462,7 +2535,7 @@ func _supported_cells(cells: Array[Vector3i], block_type: Blocks.BlockType,
 	return supported
 
 
-func _rooted_blueprint_cells() -> Dictionary:
+func _rooted_blueprint_cells(excluded: Dictionary = {}) -> Dictionary:
 	# BFS po WŁAŚCICIELACH projektów. Wzajemnie dotykające się duchy nie są
 	# korzeniami: wsparcie zawsze zaczyna się od rzeczywistego świata/podłoża.
 	# Jedno podparte pole zatwierdza cały prefab (także obrócony Duży Klocek).
@@ -2472,6 +2545,7 @@ func _rooted_blueprint_cells() -> Dictionary:
 	var footprints: Dictionary = {}
 	var queue: Array[Vector3i] = []
 	for anchor: Vector3i in blueprint_states:
+		if excluded.has(anchor): continue
 		var state: Dictionary = blueprint_states[anchor]
 		var block_type := state.id as Blocks.BlockType
 		var cells := _footprint(anchor, block_type, int(state.rotation))
@@ -2491,7 +2565,7 @@ func _rooted_blueprint_cells() -> Dictionary:
 					has_real_support = true
 				elif _blueprint_owners.has(neighbor):
 					var source: Vector3i = _blueprint_owners[neighbor]
-					if source != anchor and blueprint_states.has(source):
+					if source != anchor and blueprint_states.has(source) and not excluded.has(source):
 						dependencies[source] = true
 		for source: Vector3i in dependencies:
 			if not dependents.has(source):
@@ -2571,8 +2645,145 @@ func place_bulk_blueprints(cells: Array[Vector3i], block_type: Blocks.BlockType,
 	for anchor in anchors:
 		_tasks.add_build_task(anchor)
 	blueprints_changed.emit()
+	planning_history.record("place", planning_history.snapshot(self, anchors))
+	planning_history_changed.emit()
 	return anchors.size()
 
+
+func preview_blueprint_design(origin: Vector3i, entries: Array, excluded: Dictionary = {}) -> bool:
+	if not can_issue_orders() or not preload("res://scripts/blueprint_library.gd").valid_entries(entries): return false
+	if _entity_registry.next_id + entries.size() > _entity_registry.MAX_ID: return false
+	var occupied: Dictionary = {}
+	var owners: Dictionary = {}
+	var footprints: Array = []
+	for index in range(entries.size()):
+		var entry: Dictionary = entries[index]
+		var cells := _footprint(origin + entry.cell, entry.block as Blocks.BlockType, entry.rotation)
+		footprints.append(cells)
+		for cell: Vector3i in cells:
+			if not Integrity.contains(cell) or occupied.has(cell) or get_voxel_material(cell) != Blocks.BlockType.AIR \
+					or (has_blueprint(cell) and not excluded.has(_blueprint_owners.get(cell, NO_BUILD_HIT))) or _sample(pending_voxels, cell) != Blocks.BlockType.AIR \
+					or _crystal_occupies(cell) or _rack_occupies(cell) or _tree_occupies(cell) or _cell_contains_worker(cell) \
+					or (preset == 7 and cell.y == 0): return false
+			occupied[cell] = true
+			owners[cell] = index
+	# Resolve supports over prefab owners in O(cells + contacts), independent of
+	# serialization order. A floating cycle cannot become its own support.
+	var rooted_existing := _rooted_blueprint_cells(excluded)
+	var rooted: Dictionary = {}
+	var dependents: Dictionary = {}
+	var queue: Array[int] = []
+	for index in range(entries.size()):
+		var supported := false
+		for cell: Vector3i in footprints[index]:
+			supported = supported or (cell.y == 0 and preset != 7)
+			for direction: Vector3i in _support_directions(entries[index].block as Blocks.BlockType):
+				var neighbor := cell + direction
+				if owners.get(neighbor, -1) == index: continue
+				if _solid(neighbor) or rooted_existing.has(neighbor): supported = true
+				elif owners.has(neighbor):
+					var source: int = owners[neighbor]
+					if not dependents.has(source): dependents[source] = {}
+					dependents[source][index] = true
+		if supported:
+			rooted[index] = true
+			queue.append(index)
+	var head := 0
+	while head < queue.size():
+		var source := queue[head]
+		head += 1
+		for target: int in dependents.get(source, {}):
+			if not rooted.has(target):
+				rooted[target] = true
+				queue.append(target)
+	return rooted.size() == entries.size()
+
+func place_blueprint_design(origin: Vector3i, entries: Array, record_history: bool = true) -> int:
+	# Revalidate once before all mutation; either the whole mixed group is planned
+	# or no IDs, voxel owners, tasks or resources change.
+	if not preview_blueprint_design(origin, entries): return 0
+	var anchors: Array[Vector3i] = []
+	for entry: Dictionary in entries:
+		var anchor: Vector3i = origin + entry.cell
+		blueprint_states[anchor] = {"id": entry.block, "rotation": entry.rotation, "construction_id": _allocate_construction_id()}
+		for cell: Vector3i in _footprint(anchor, entry.block as Blocks.BlockType, entry.rotation):
+			blueprints_voxels[Integrity.index_of(cell)] = entry.block
+			_blueprint_owners[cell] = anchor
+		anchors.append(anchor)
+	_rebuild_blueprints()
+	for anchor: Vector3i in anchors: _tasks.add_build_task(anchor)
+	blueprints_changed.emit()
+	if record_history:
+		planning_history.record("place", planning_history.snapshot(self, anchors))
+		planning_history_changed.emit()
+	return anchors.size()
+
+func can_remove_blueprint_targets(targets: Array) -> bool:
+	if not can_issue_orders() or not preload("res://scripts/blueprint_history.gd").valid_targets(targets): return false
+	var excluded: Dictionary = {}
+	for target: Dictionary in targets:
+		var state: Dictionary = blueprint_states.get(target.cell, {})
+		if state.is_empty() or state.get("construction_id", 0) != target.construction_id: return false
+		excluded[target.cell] = true
+	var before := _rooted_blueprint_cells()
+	var after := _rooted_blueprint_cells(excluded)
+	for anchor: Vector3i in blueprint_states:
+		if not excluded.has(anchor) and before.has(anchor) and not after.has(anchor): return false
+	return true
+
+func cancel_blueprint_targets(targets: Array, record_history: bool = true) -> int:
+	if not can_remove_blueprint_targets(targets): return 0
+	var anchors: Array[Vector3i] = []
+	for target: Dictionary in targets: anchors.append(target.cell)
+	var records: Array = planning_history.snapshot(self, anchors)
+	for anchor: Vector3i in anchors: _erase_blueprint(anchor)
+	# Existing transaction cleanup refunds escrow and releases untouched stock;
+	# the worker's ordinary invalid-task abort returns any carried input itself.
+	_tasks.invalidate_build_cells(anchors)
+	_rebuild_blueprints()
+	blueprints_changed.emit()
+	if record_history:
+		planning_history.record("remove", records)
+		planning_history_changed.emit()
+	return anchors.size()
+
+func preview_move_blueprints(origin: Vector3i, targets: Array, rotation: int) -> bool:
+	if rotation < 0 or rotation > 3 or not can_remove_blueprint_targets(targets): return false
+	var anchors: Array[Vector3i] = []
+	var excluded: Dictionary = {}
+	for target: Dictionary in targets:
+		anchors.append(target.cell)
+		excluded[target.cell] = true
+	var entries: Array = preload("res://scripts/blueprint_library.gd").rotated(preload("res://scripts/blueprint_library.gd").capture(self, anchors), rotation)
+	return preview_blueprint_design(origin, entries, excluded)
+
+func move_blueprint_targets(origin: Vector3i, targets: Array, rotation: int, record_history: bool = true) -> int:
+	if not preview_move_blueprints(origin, targets, rotation): return 0
+	var anchors: Array[Vector3i] = []
+	for target: Dictionary in targets: anchors.append(target.cell)
+	var original: Array = planning_history.snapshot(self, anchors)
+	var entries: Array = preload("res://scripts/blueprint_library.gd").rotated(preload("res://scripts/blueprint_library.gd").capture(self, anchors), rotation)
+	var changed := false
+	for index in range(entries.size()):
+		changed = changed or origin + entries[index].cell != original[index].cell or entries[index].rotation != original[index].rotation
+	if not changed: return 0
+	for anchor: Vector3i in anchors: _erase_blueprint(anchor)
+	var placed: Array[Vector3i] = []
+	for entry: Dictionary in entries:
+		var anchor: Vector3i = origin + entry.cell
+		blueprint_states[anchor] = {"id": entry.block, "rotation": entry.rotation, "construction_id": _allocate_construction_id()}
+		for cell: Vector3i in _footprint(anchor, entry.block as Blocks.BlockType, entry.rotation):
+			blueprints_voxels[Integrity.index_of(cell)] = entry.block
+			_blueprint_owners[cell] = anchor
+		placed.append(anchor)
+	_tasks.invalidate_build_cells(anchors)
+	_rebuild_blueprints()
+	for anchor: Vector3i in placed: _tasks.add_build_task(anchor)
+	if record_history:
+		planning_history.record_move(original, planning_history.snapshot(self, placed))
+		planning_history_changed.emit()
+	blueprints_changed.emit()
+	return placed.size()
 
 func place_blueprint(cell: Vector3i, block_type: Blocks.BlockType = Blocks.BlockType.AIR, rotation: int = 0) -> bool:
 	# Brak typu oznacza mały klocek; również to API przestrzega jego receptury.
@@ -3121,10 +3332,10 @@ func create_quarry_marker(anchor: Vector3i, size: Vector3i, preserve_stairs: boo
 	return _spawn_quarry_marker(anchor, size, preserve_stairs)
 
 
-func _spawn_quarry_marker(anchor: Vector3i, size: Vector3i, preserve_stairs: bool = true) -> TaskMarker3D:
+func _spawn_quarry_marker(anchor: Vector3i, size: Vector3i, preserve_stairs: bool = true, kind: TaskMarker3D.TaskType = TaskMarker3D.TaskType.QUARRY) -> TaskMarker3D:
 	var marker := TaskMarkerScene.instantiate() as TaskMarker3D
 	_markers_root.add_child(marker)
-	marker.configure(self, _tasks, anchor, size, preserve_stairs)
+	marker.configure(self, _tasks, anchor, size, preserve_stairs, kind)
 	return marker
 
 
@@ -3253,6 +3464,24 @@ func _finish_marker_batch(batch: Dictionary) -> void:
 		var worker := (batch.worker as WeakRef).get_ref() as WorkerAI
 		var marker := (batch.marker as WeakRef).get_ref() as TaskMarker3D
 		worker.on_marker_mining_finished(marker, batch.revision, batch.task_id)
+
+func complete_marker_chop(worker: WorkerAI, marker: TaskMarker3D, task: Dictionary) -> bool:
+	var tree := _tasks.get_tree_target(task) as TreeEntity
+	if not can_issue_orders() or tree == null or marker == null or marker.task_type != TaskMarker3D.TaskType.FORESTRY \
+		or not marker.work_enabled or not marker.is_assigned(worker) or task.marker_revision != marker.revision \
+		or tree not in marker.zone_trees() or not _tasks.owns_task(task.id, worker.get_instance_id()) \
+		or _entity_registry.next_id + TreeEntity.LOG_COUNT > _entity_registry.MAX_ID:
+		return false
+	# Rejestracja odbywa się w callbacku aktywacji także przy pełnej puli.
+	var batch := {"worker": weakref(worker), "marker": weakref(marker), "revision": marker.revision,
+		"task_id": task.id, "remaining": TreeEntity.LOG_COUNT}
+	_tasks.begin_marker_drop_wait(worker, marker)
+	worker._marker_revision = marker.revision
+	worker._marker_mine_task_id = task.id
+	worker._marker_spawn_pending = true
+	worker.state = WorkerAI.State.MARKER_WAITING
+	worker.current_task = {}
+	return tree.chop(func(body: DebrisBlock): _on_marker_drop_spawned(body, batch))
 
 
 func _cell_contains_worker(cell: Vector3i) -> bool:

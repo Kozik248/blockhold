@@ -1,0 +1,248 @@
+{
+  "stage": "Brama, profile przejścia, kontrolki i trwałość",
+  "passed": 20,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m4-gate-initial.json",
+    "m4-gate-core.json",
+    "m4-gate-core-retry.json",
+    "m4-gate-ui-parse.json",
+    "m4-gate-native.json",
+    "m4-gate-gpu.json",
+    "m4-gate-regression-cpu.json",
+    "m4-gate-recipe.json",
+    "m4-gate-occupancy.json",
+    "m4-gate-final-gpu.json",
+    "m4-gate-final-cpu.json",
+    "m4-gate-final-source-gpu.json",
+    "m4-gate-material-retry.json",
+    "m4-gate-demolition-cpu.json",
+    "m4-gate-demolition-gpu.json",
+    "m4-gate-committed-step-cpu.json",
+    "m4-gate-committed-step-gpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "gate_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: gate logic (32 checks, 0 failures)."
+      ],
+      "report": "m4-gate-committed-step-cpu.json",
+      "run_id": "20261014-040131-274",
+      "source_changed": false
+    },
+    {
+      "test": "building_tools_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: building tools (269 checks, 0 failures)."
+      ],
+      "report": "m4-gate-final-cpu.json",
+      "run_id": "20261014-034647-515",
+      "source_changed": true
+    },
+    {
+      "test": "overhang_building_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: overhang building (206 checks, 0 failures)."
+      ],
+      "report": "m4-gate-final-cpu.json",
+      "run_id": "20261014-034647-515",
+      "source_changed": true
+    },
+    {
+      "test": "save_load_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save/load persistence (112 checks, 0 failures)."
+      ],
+      "report": "m4-gate-final-cpu.json",
+      "run_id": "20261014-034647-515",
+      "source_changed": true
+    },
+    {
+      "test": "stockpile_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile navigation (43 checks)."
+      ],
+      "report": "m4-gate-regression-cpu.json",
+      "run_id": "20261014-033438-267",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_library_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint library (38 checks, 0 failures)."
+      ],
+      "report": "m4-gate-final-cpu.json",
+      "run_id": "20261014-034647-515",
+      "source_changed": true
+    },
+    {
+      "test": "blueprint_library_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint library input (18 checks, 0 failures)."
+      ],
+      "report": "m4-gate-final-source-gpu.json",
+      "run_id": "20261014-034700-450",
+      "source_changed": true
+    },
+    {
+      "test": "prefab_preview_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab preview (304 checks, 0 failures)."
+      ],
+      "report": "m4-gate-regression-cpu.json",
+      "run_id": "20261014-033438-267",
+      "source_changed": false
+    },
+    {
+      "test": "block_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: block catalog (804 checks)."
+      ],
+      "report": "m4-gate-demolition-cpu.json",
+      "run_id": "20261014-035401-697",
+      "source_changed": false
+    },
+    {
+      "test": "stair_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stair navigation (145 checks)."
+      ],
+      "report": "m4-gate-final-cpu.json",
+      "run_id": "20261014-034647-515",
+      "source_changed": true
+    },
+    {
+      "test": "gate_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: gate input (11 checks, 0 failures)."
+      ],
+      "report": "m4-gate-committed-step-gpu.json",
+      "run_id": "20261014-040143-903",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_move_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint move (32 checks, 0 failures)."
+      ],
+      "report": "m4-gate-final-cpu.json",
+      "run_id": "20261014-034647-515",
+      "source_changed": true
+    },
+    {
+      "test": "prefab_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab catalogue (115 checks)."
+      ],
+      "report": "m4-gate-regression-cpu.json",
+      "run_id": "20261014-033438-267",
+      "source_changed": false
+    },
+    {
+      "test": "siege_pathfinder_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: siege pathfinder regression suite (64 checks)."
+      ],
+      "report": "m4-gate-final-cpu.json",
+      "run_id": "20261014-034647-515",
+      "source_changed": true
+    },
+    {
+      "test": "prefab_world_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab world (93 checks, 0 failures)."
+      ],
+      "report": "m4-gate-regression-cpu.json",
+      "run_id": "20261014-033438-267",
+      "source_changed": false
+    },
+    {
+      "test": "build_shapes_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: build shapes input (13 checks, 0 failures)."
+      ],
+      "report": "m4-gate-final-source-gpu.json",
+      "run_id": "20261014-034700-450",
+      "source_changed": true
+    },
+    {
+      "test": "block_icon_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU block icons (210 checks, 0 failures)."
+      ],
+      "report": "m4-gate-final-source-gpu.json",
+      "run_id": "20261014-034700-450",
+      "source_changed": true
+    },
+    {
+      "test": "reference_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: reference catalogue (31 checks, 0 failures)."
+      ],
+      "report": "m4-gate-demolition-cpu.json",
+      "run_id": "20261014-035401-697",
+      "source_changed": false
+    },
+    {
+      "test": "gate_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: gate native (22 checks, 0 failures)."
+      ],
+      "report": "m4-gate-committed-step-cpu.json",
+      "run_id": "20261014-040131-274",
+      "source_changed": false
+    },
+    {
+      "test": "gate_physics_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: gate native (22 checks, 0 failures)."
+      ],
+      "report": "m4-gate-committed-step-gpu.json",
+      "run_id": "20261014-040143-903",
+      "source_changed": false
+    }
+  ],
+  "notes": []
+}

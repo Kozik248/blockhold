@@ -19,7 +19,29 @@ Próba wybranych zestawów:
 pliki niezależnie od grupy. Zestawy wymagające GPU zawsze uruchamiają renderowanie;
 `-Group gpu -Test summon_ui_test.gd` wymusza dodatkową próbę UI na GPU.
 
-Aktualnie jest 157 zestawów: 133 headless, 22 GPU i 2 długie benchmarki.
+Aktualnie jest 194 zestawów: 160 headless, 32 GPU i 2 długie benchmarki.
+M4 dodaje `build_shapes_*`: całe warstwy/ściany/obwody, limit generowania,
+grupowe undo, rzeczywistą budowę, bezpieczny powrót oraz przyciski i 720p.
+M4 dodaje `blueprint_move_*`: nakładanie z własnym źródłem, cztery kierunki,
+undo/redo relokacji, refund podczas budowy, ponowna budowa i realne gesty.
+M4 dodaje także `blueprint_history_*`: grupowe cofanie/ponawianie, zależne
+podpory, ochronę ID, rzeczywiste refundy escrow/ładunku, checkpoint i skróty.
+M4 dodaje `blueprint_library_test.gd`, `blueprint_library_physics_test.gd`
+i `blueprint_library_input_test.gd`: wersjonowana biblioteka, całe obroty,
+atomowe planowanie grupy, rzeczywista budowa i materiały, gesty oraz 720p.
+M3 dodaje trzy zestawy `marker_filter_*` (filtry bloków, fizyczne wydobycie,
+checkboxy i zapis), trzy `forestry_zone_*` (trwały obszar drzew, transport,
+pooling, checkpoint i realny Alt/PPM/LPM) oraz trzy `cleanup_zone_*`
+(filtry towarów, wspólne rezerwacje, fizyczna dostawa, pełny magazyn,
+popup, zapis i 720p). M2 dodaje `marker_navigation_wait_test.gd`
+i `marker_navigation_wait_physics_test.gd`: trzy typy flag, ten sam podrozkaz,
+przeliczany graf, rzeczywisty stopień, czas pracy, niesiony materiał, pełne stosy
+oraz usunięcie flagi podczas oczekiwania. Próbę fizyki można wykonać także na GPU.
+
+Raport zapisuje SHA256 plików projektu, skryptów, scen, danych i testów z początku
+przebiegu. Końcowe `source_changed` i `source_changed_files` wskazują edycje
+w trakcie testów; w raporcie nieukończonego przebiegu stan jest `null`.
+Nie łącz porównań wydajności z równoległych procesów w jeden benchmark FPS.
 M3 dodaje `marker_worker_limit_test.gd`, `marker_worker_limit_physics_test.gd`
 i GPU `marker_worker_limit_input_test.gd`: przydziały grupowe, zachowanie
 rozpoczętej pracy/ruchów, legacy, plik ZSTD, dwa fizyczne dropy oraz szybkie
@@ -148,3 +170,9 @@ Poza poprawkami fixture'ów BH-000 usuwa faktyczny problem usypiania gruzu.
 Powtórna walidacja obejmuje fizyczną logistykę, produkcję, populację, zapis,
 pule, magazyny i odzyskanie ruchu po zawaleniu. Katalog i koszty pozostają bez zmian.
 Status pełnej regresji jest odnotowywany w PLAN_CASTLE_STORY.md wraz z raportem.
+
+Raport etapu i jego logi można zebrać przez:
+
+./tests/consolidate_stage.ps1 -Prefix m4-shapes -Stage 'M4 kształty budowania'
+
+Konsolidator wybiera najnowszy zakończony przebieg dla zestawu i renderera według run_id, zachowując pierwotne błędy. Nie sortuje prób według daty zapisu pliku: starszy timeout może skończyć się po udanej ponownej próbie. Pomija niezakończone przebiegi; archiwum zawiera pełne zamknięte logi.

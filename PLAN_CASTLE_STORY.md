@@ -1505,3 +1505,384 @@ Dowody: [reguły](TASK_MARKERS.md), [karta 720p](output/marker-worker-limit.png)
 Nie wykonano pełnej regresji 157 zestawów ani benchmarków armii. Dalej pozostają
 trwałe ogólne strefy ścinania/zbierania/sprzątania, tunele i kolejne zmierzone
 łańcuchy; limit kopalni nie domyka całego M3.
+
+### M3 — filtry materiałów kopalni (13.10.2026)
+
+Karty kopalni mają Ziemia/Kamień/Ruda/Inne. Filtr dotyczy nowych celów;
+rozpoczęte roszczenie i transport kończą się. Pominięta bryła blokuje niższą
+warstwę i nie powoduje fałszywego ukończenia flagi. Diagnoza wskazuje filtr.
+Domyślna maska 15 zachowuje dawną pracę, maska 0 zachowuje pustą kolejkę
+nowych celów oraz przydział ekipy. GameCommand v13 i opcjonalne pole
+material_filter checkpointu mają walidację typu/zakresu, własności i rewizji.
+
+Native Jolt potwierdza dokończenie rozpoczętego kamienia po zmianie filtru,
+wydobycie nowej rudy, pozostawienie drugiego kamienia oraz dokładnie dwa
+fizyczne zasoby. GPU bada realne checkboxy, szybki press/release, ZSTD,
+odczyt, pauzę i układ 720p. Pierwsza próba wykryła nachodzenie powiększonej
+karty na pasek narzędzi; układ uwzględnia teraz minimalną wysokość kart.
+Ponowny odbiór filtrów, limitu, pauzy i kart przeszedł. Dobraną regresję
+kopalni, spirali, rozkazów, zapisu i diagnoz wykonano bez błędów skryptów.
+
+Dowody: [reguły](TASK_MARKERS.md), [karta 720p](output/marker-filter.png),
+[odbiór](output/m3-marker-filter-acceptance.json),
+[archiwum prób](output/m3-marker-filter-logs.zip).
+Pełnej regresji wszystkich zestawów nie wykonano. Dalej pozostają trwałe
+strefy ścinania/zbierania/sprzątania, tunele oraz kolejne zmierzone łańcuchy.
+
+### M3 — trwałe strefy ścinania i transport kłód (13.10.2026)
+
+Kop/Ścinaj ma opcjonalną Trwałą strefę dla gestu Alt+LPM. Jedna flaga
+Ścinanie zachowuje obszar także po wyczerpaniu obecnych drzew; nie odradza
+drzew. Ręczny przydział PPM, pauza, limit, przesuwanie, resize i Edytuj
+na karcie działają z typowanym CHOP_TREE oraz stabilnymi ID pni.
+Nakładające się strefy i jednorazowe zlecenia współdzielą rezerwacje.
+Przydzielony drwal obsługuje własne trzy kłody przed kolejnym drzewem.
+Pełny magazyn nie gubi materiału, a brak magazynu pozostawia go dla budowy.
+
+GameCommand v14 dodaje FORESTRY_AREA. Save/Load zachowuje typ, obszar,
+pauzę i limit; ekipa po odczycie nadal wymaga ponownego ręcznego przydziału.
+Walidacja odrzuca niepoprawną wysokość, schody i filtr terenu dla ścinania.
+Pula rejestruje własność kłód przy aktywacji również po opóźnionym spawnie;
+stary callback nie odtwarza przydziału po usunięciu flagi/odczycie.
+
+Native Jolt bada rzeczywiste dojście, pauzę ścinania, transport do magazynu,
+nowy pień we wcześniej pustej strefie, cztery magazynowane i dwie luźne kłody,
+opóźniony spawn oraz checkpoint dokładnie trzech unikatowych ID zasobów.
+GPU bada realną kontrolkę, gest obszaru, PPM, LPM, pauzę, Edytuj, ZSTD i 720p.
+Pierwsze próby ujawniły błędne nazwy metod/licznika ID w fixture oraz inferencję
+typu i enum w nowych skryptach. Test kliknięć ujawnił zasłonięcie centralnej
+flagi przez koronę; wolna pozycja i Edytuj zapewniają dostęp do strefy.
+Tło edytora zasłania konkurujący tekst informacji świata.
+
+Dowody: [reguły](TASK_MARKERS.md), [ekran](output/forestry-zone.png),
+[odbiór](output/m3-forestry-acceptance.json),
+[wszystkie próby](output/m3-forestry-logs.zip).
+Wybrana regresja zachowuje kopalnie, spiralę, filtry, limit, pauzę, karty,
+jednorazowe ścinanie, logistykę drzew, zapis, diagnozę i katalog referencji.
+Nie wykonano pełnej regresji wszystkich zestawów. Dalsze M3: zbieranie/
+sprzątanie, tunele oraz kolejne zmierzone łańcuchy produkcji.
+
+### M3 — trwałe zbieranie luźnych surowców (13.10.2026)
+
+Wybór rodzaju przy Trwałej strefie rozróżnia drzewa i luźne surowce. Zbieranie
+tworzy poziomą flagę z ekipą, pauzą, limitem, edycją i pięcioma filtrami towarów.
+Rezerwuje istniejące ciała, a nie komórki: współpracuje z globalnym HAUL,
+budową oraz nakładającymi się flagami bez podwójnego pobrania. Nie wydobywa
+terenu. Pełny/brakujący magazyn wstrzymuje nowe pobrania, nowa pojemność
+wznawia je; rozpoczęta dostawa kończy się po zmianie filtru i pauzie.
+
+GameCommand v15 dodaje CLEANUP_AREA i rozszerza maskę tylko dla zbierania.
+Walidator rozróżnia zapis kopalni, ścinania i zbierania przed teardown.
+Checkpoint zachowuje obszar, typ, filtr i aktywność; ponowny przydział ekipy
+pozostaje ręczny. Pusta strefa nie znika i może objąć późniejsze dropy.
+
+Native Jolt sprawdza dwa rodzaje surowców, zachowanie ID aż do magazynu,
+pełny stos, wznowienie po budowie palety i już niesioną rudę po pauzie.
+Test logiki bada również dwa ciała w jednej komórce, rezerwację globalnego
+HAUL, filtry, zapis i ponowne żądanie bez dodatkowego roszczenia.
+GPU bada rzeczywistą kontrolkę, popup i klawiaturę, Alt+LPM, checkboxy,
+edytor, pauzę, ZSTD i jawne przywrócenie okna 720p po odczycie.
+
+Pierwsze fixture'y myliły format serializacji magazynu i zakładały stałą
+paletę wybraną przez AI. Poprawiono odczyt rzeczywistych StoredResource
+i znalezienie faktycznego stosu kamienia; asercje pojemności zachowano.
+Popup zaczynał bez zaznaczonego wiersza, dlatego test wybiera drugi element
+dwoma krokami klawiatury. Próby FAIL i timeout są w archiwum.
+
+Dowody: [reguły](TASK_MARKERS.md), [ekran](output/cleanup-zone.png),
+[odbiór](output/m3-cleanup-acceptance.json),
+[próby](output/m3-cleanup-logs.zip).
+Dobraną regresję kopalni, ścinania, magazynów, tożsamości zasobów i zapisu
+wykonano. Pełnego M3 nie zamknięto: pozostają tunele, priorytety ogólnych stref,
+szersze zmierzone łańcuchy oraz większe scenariusze równoległej produkcji.
+
+### M2 — zachowanie ekip flag przy przebudowie nawigacji (13.10.2026)
+
+Niekompletny graf oznacza oczekiwanie dla kopalni, ścinania i zbierania.
+Nowy przydział nie tworzy podzadania skazanego na pusty wynik A*. Rozpoczęty
+marsz zachowuje konkretne roszczenie i ekipę; półkrok po stopniu najpierw
+kończy bezpieczny odcinek. Fizyczny ładunek zachowuje typ i logiczne ID.
+W trakcie trwającego kopania/ścinania czas, animacje oraz dźwięki są wstrzymane.
+Spójny graf wznawia dojście przez rozłożony polling AI; nie wykonuje grupy
+synchronicznych A* z callbacku grafu. Pełny magazyn po przebudowie zachowuje
+niesiony materiał aż do zwolnienia miejsca lub zbudowania nowej palety.
+
+Test logiki sprawdza trzy typy flag, brak nowych roszczeń w niegotowym grafie,
+zachowanie tego samego zadania w marszu oraz Stop bez późniejszego wskrzeszenia.
+Native Jolt bada rzeczywiste edycje wokseli i czasowo niekompletny graf,
+dojście, trwające wydobycie, dokładnie jeden drop, niesiony materiał z ID,
+zapełnienie magazynu podczas oczekiwania i wznowienie do nowej palety.
+Osobny przebieg przerywa faktyczny kontrolowany krok drwala w górę i sprawdza
+bezpieczne dokończenie, zachowany pień i dokładnie trzy kłody po wznowieniu.
+
+Checkpoint ekip nie został rozszerzony: po odczycie flagi nadal wymagają
+ponownego ręcznego przydziału, a rezerwacje odtwarzają się automatycznie.
+Dowody: [reguły](TASK_MARKERS.md),
+[odbiór](output/m2-marker-navigation-acceptance.json),
+[archiwum prób](output/m2-marker-navigation-logs.zip).
+
+Dodatkowa próba wykryła osierocenie zatrzymanego ładunku po usunięciu flagi.
+Dostawa korzysta teraz z odzyskiwania tego samego ID, czeka na spójne
+przejścia i kończy się bez przywrócenia usuniętej ekipy. Konkurujące globalne
+zlecenie nie zastępuje oczekującego ładunku. Native CPU/GPU sprawdza ten przypadek.
+
+### M0 — porządkowanie pełnej regresji (13.10.2026)
+
+Uruchomiono 141 zestawów headless i wszystkie 25 GPU. GPU zakończyło się
+25/25 PASS. Pierwsza próba CPU używała zbyt krótkiego limitu 240 sekund dla
+async_chunks_test; standardowe 900 sekund pozwoliło ukończyć 101 asercji.
+Test trwał ok. 342 s, a niezmieniony commit w odizolowanym eksporcie HEAD
+ok. 325 s. To limit próby, nie potwierdzony błąd chunków ani pomiar FPS.
+
+crafting_poc_test i deconstruction_test miały stare oczekiwania resetowania
+czasu rzemiosła oraz utraty zlecenia rozbiórki. Oba błędy odtworzono na HEAD.
+Fixture'y sprawdzają teraz obowiązujące trwałe intencje M2: zachowany czas,
+brak przedwczesnego produktu, jednokrotny wynik, ten sam cel/ID rozbiórki,
+świeżą rezerwację i jednokrotny odzysk. Ponowne próby wraz z testami intencji
+przeszły; nie usunięto kontroli bilansu materiałów.
+
+Runner zapisuje odciski SHA256 źródeł oraz informację o zmianie plików w trakcie
+przebiegu. Końcowa próba grawitacji, ładunku i nawigacji flag ma 4/4 PASS
+oraz source_changed=false. W trakcie pierwszego pełnego przebiegu dopracowano
+odzyskiwanie ładunku; jego krytyczne przypadki powtórzono na końcowym źródle.
+
+Dowody: [GPU](output/implementation-2026-10-13-gpu.json),
+[pełny przebieg CPU](output/implementation-2026-10-13-headless.json),
+[ponowiona próba chunków](output/implementation-2026-10-13-async-retry.json),
+[bazowe chunki](output/implementation-2026-10-13-async-baseline.json),
+[bazowe fixture'y](output/implementation-2026-10-13-legacy-baseline.json),
+[poprawione fixture'y](output/implementation-2026-10-13-legacy-fixtures.json),
+[końcowe źródło](output/implementation-2026-10-13-final-source.json).
+Raport pełnego CPU jest zapisywany stopniowo; status końcowy odbioru podano
+poniżej po zamknięciu wszystkich prób. Dwa długie benchmarki nie należą
+do tych przebiegów.
+
+Końcowy odbiór: **166 różnych zestawów PASS** — 141 headless i 25 GPU —
+oraz dodatkowa próba nawigacji flag na GPU, razem **167 profili PASS**.
+Wynik zbiorczy zastępuje początkowe FAIL wyłącznie udokumentowanymi udanymi
+ponownymi próbami; pierwszy raport i wszystkie jego błędy zachowano.
+worker_fail_safes_test także odtworzył stare oczekiwania na bazowym commicie:
+wymuszony sen po 3 sekundach, usunięte _awake_time i przechodzenie przez cywila.
+Fixture bada obecne reguły: ruchomy gruz nie jest zbieralny, naturalny kontakt
+z podłożem prowadzi do snu, pokwitowanie starej generacji puli nie przejmuje
+nowego towaru, a omijanie zachowuje odstęp i watchdog. Zestaw i regresje puli,
+magazynów oraz ruchu przeszły. Kod gry nie przywraca wymuszonego snu.
+
+[Zbiorczy odbiór](output/implementation-2026-10-13-acceptance.json),
+[logi odbioru](output/implementation-2026-10-13-logs.zip),
+[bazowe zabezpieczenia](output/implementation-2026-10-13-fail-safes-baseline.json),
+[aktualne zabezpieczenia](output/implementation-2026-10-13-fail-safes-fixture.json).
+
+### M3 — drążenie tuneli (13.10.2026)
+
+Wdrożono czwarty typ flagi: prostokątny tunel o wysokości minimum 2. Cywil otwiera kolejne kolumny od dołu z poziomu podłogi i wchodzi do korytarza; nie kopie z dachu. Budżetowany skan wznawia front, respektuje filtry, całe prefaby, inne roszczenia i schody kopalni. Pauza, limit, edycja, zapis i walidacja korzystają z istniejących kontraktów flag. GameCommand v16 dodaje TUNNEL_AREA.
+
+Native CPU/GPU potwierdza osiem różnych zasobów z ośmiu bloków, przejście kapsuły pod stropem, zapis podczas pauzy i po wydobyciu przed aktywacją puli. Test wykrył utratę przydziału po zapełnieniu magazynu już po podniesieniu kamienia: dostawa teraz zachowuje ekipę i ID, czeka na pojemność i wznawia się po dodaniu stosu. Rzeczywiste gesty, wybór wysokości, PPM, inspektor i zapis sprawdzono w 720p. Końcowe 8 CPU oraz 5 GPU przeszły przy source_changed=false.
+
+[Reguły](TUNNELS.md), [odbiór](output/m3-tunnel-acceptance.json), [logi](output/m3-tunnel-logs.zip). Pozostały automatyczne przydziały, priorytety stref i duże scenariusze produkcyjne; cały M3 pozostaje otwarty.
+
+### M4 — lokalna biblioteka projektów (13.10.2026)
+
+Dodano wybór całych prefabów prostokątem ekranowym, nazwy projektów, lokalny JSON v1, koszt z bieżących receptur, obrót układu/kierunków i pełny podgląd grupy. Biblioteka kopiuje ukończone konstrukcje oraz plany bez towarów, ID świata, postępu ani ustawień stacji. Każde wklejenie dostaje nowe ID. GameCommand v17 BUILD_DESIGN sprawdza wszystkie kolizje, granice i zakorzeniony graf podpór przed utworzeniem kompletnej grupy; wiszący cykl nie wspiera sam siebie.
+
+Próby CPU obejmują dokładne obrysy wielopolowych cegieł w czterech kierunkach, niewystarczające ID, zły format i nienadpisanie uszkodzonego pliku, odtworzenie na nowej mapie. Native Jolt cywil buduje układ dwupoziomowy z kamienia i drewna, zużywa dokładny koszt, zachowuje ID planów, a kopia ukończonego układu pozostaje nieopłacona. GPU sprawdza realny prostokąt, pisanie nazwy z R, zapis, obrót, hover, LPM/PPM, anulowanie nad UI i przez pauzę oraz 720p.
+
+[Instrukcja](BLUEPRINT_LIBRARY.md), [odbiór](output/m4-library-acceptance.json), [logi](output/m4-library-logs.zip). Edycja/przenoszenie grup, undo/redo, warstwy, bramy i mosty pozostają otwarte; nie zaliczono całego M4.
+
+### M4 — historia planowania i anulowanie grup (13.10.2026)
+
+Dodano Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z oraz przyciski w panelu Projekty. Historia traktuje pojedynczy plan, linię i wklejoną grupę jako osobne kroki; limit 32 kroków, do 512 prefabów / 4096 komórek każdy. Anulowanie zaznaczonych blueprintów też można cofnąć. Dokładne ID chronią zastępcze i ukończone konstrukcje. Operacja odrzuca usunięcie podpory nieobjętych nią planów. Ponawianie sprawdza aktualne miejsce i przydziela świeże ID, a nowe planowanie czyści gałąź ponawiania. GameCommand v18 adresuje te operacje.
+
+Próby obejmują wiszące zależności, kolizję ponowienia i późniejszą udaną próbę, limit historii, szybkie dwa skróty w jednym ticku, fokus tekstu i 720p. Native kuźnia ma pierwszy składnik w escrow i drugi niesiony: anulowanie zwraca dokładnie oba pierwotne ID. Zapis przed aktywacją refundów w puli odtwarza dokładnie dwa towary bez przywrócenia planu. Historia sesji czyści się przy Load; blueprinty nadal zachowuje zwykły checkpoint.
+
+[Reguły](BLUEPRINT_HISTORY.md), [odbiór](output/m4-history-acceptance.json), [logi](output/m4-history-logs.zip). Przenoszenie/edycja grup, warstwy/ściany oraz bramy i mosty pozostają otwarte.
+
+### M4 — przenoszenie i obrót grup planów (13.10.2026)
+
+Zaznaczenie w panelu Projekty rozróżnia ukończone konstrukcje i plany. Nowy przycisk przenosi tylko całe blueprinty, z podglądem, obrotem i atomowym zatwierdzeniem. Wirtualna walidacja ignoruje własne stare obrysy, umożliwiając częściowe nakładanie; nie traktuje źródeł jako podpory celu. Dokładne ID chronią ukończone/zastąpione cele, a zależne podpory wymagają wspólnego zaznaczenia. Niepoprawny cel pozostawia wszystko. Identyczny układ jest no-op bez przerwania budowy. Udany ruch i undo/redo mają świeże ID oraz bezpieczny zwrot niewykorzystanych materiałów. GameCommand v19 dodaje MOVE_BLUEPRINTS.
+
+CPU sprawdza wszystkie kierunki i dokładny powrót geometrii. Native kuźnia w trakcie dostawy zwraca oba pierwotne ID, cofa/ponawia ruch, przechodzi checkpoint z refundami w puli i kończy budowę w nowym miejscu za dokładnie oryginalny koszt. GPU wykonuje rzeczywistą selekcję także z ukończonym budynkiem, przycisk, R, hover, LPM, Ctrl+Z/Y oraz Load. Panel przewija się nad kartami, bez nakładania w 720p.
+
+[Instrukcja](BLUEPRINT_MOVE.md), [odbiór](output/m4-move-acceptance.json), [logi](output/m4-move-logs.zip). Pozostały obszary/warstwy/ściany, bramy, mosty i scenariusze dużych zamków; całe M4 pozostaje otwarte.
+
+### M4 — warstwy, ściany, obwody i bezpieczne stanowisko (13.10.2026)
+
+Dodano cztery przyciski kształtów oraz 1–16 warstw całych prefabów. Prostokąt, pozioma ściana DDA i obwód zachowują siatkę po obrocie, pusty środek obwodu i unikatowe narożniki. Początkowa wysokość jest stała. Limit 512 prefabów / 4096 komórek jest sprawdzany przed alokacją podglądu. Pełny kolor i koszt pochodzą z walidacji grupy, a BUILD_DESIGN zatwierdza wszystko albo nic. Jedna grupa daje jeden krok historii. Dolny pasek i panel Projektów reagują na wysokość kontrolek.
+
+Native test wykrył cywila pozostającego na szczycie ściany bez zejścia. BUILD wybiera teraz fizycznie osiągalne stanowisko także z podłoża do drugiej warstwy i sprawdza powrót po zajęciu przyszłego obrysu. Zapytanie A* przywraca tymczasowo wyłączone punkty; cache unieważniają ID zadania/konstrukcji oraz rewizje grafu i zajętości. Kontrola podczas pracy zapobiega wydaniu składników po utracie wyjścia. Cywil zbudował sześć bloków za sześć pierwotnych kamieni i fizycznie odszedł z placu. Próba logiki osobno odrzuca pozornie dostępny dach, który straci jedyną drogę powrotną.
+
+GPU sprawdza katalog, przyciski, strzałkę warstw, dwuwarstwowy obwód, pełne odrzucenie przy jednej kolizji, prostokąt, undo, Load i 720p. Dotychczasowa próba linii zachowuje obrót i anulowanie nad UI; kamerę fixture'u dopasowano do wyższego paska i jawnie sprawdzono końce gestu poza HUD. Regresje budowania, nawisów, tożsamości i fail-safe pozostają w odbiorze.
+
+[Instrukcja](BUILD_SHAPES.md), [odbiór](output/m4-shapes-acceptance.json), [logi](output/m4-shapes-logs.zip). Wysokie zamki, zamknięte dziedzińce, bramy i mosty wymagają kolejnych prób i wdrożeń; nie zamknięto całego M4.
+
+### Zamknięcie tej sesji według limitu użycia
+
+Aktualny cel użytkownika miał próg poniżej 10% pozostałego limitu pięciogodzinnego. Po osiągnięciu 9% domknięto bieżące sprawdzenia i dokumentację; ostatni odczyt pokazał 6% (94% wykorzystane). Nie rozpoczęto kolejnej funkcji. Plan nie jest w całości ukończony — otwarte zakresy pozostają opisane w etapach.
+
+Końcowy odbiór kształtów i bezpiecznej budowy ma 15 profili PASS, 0 FAIL. Ponowna próba zgodności budowy ściany, czystej logiki, nawisów i realnej linii ma 4/4 PASS i source_changed=false. Odbiory wcześniejszych etapów oraz pierwszy pełny CPU/GPU zachowano osobno; nie przedstawiono ich jako jednego przebiegu na identycznym końcowym źródle. Pierwotne błędy, ponowne próby i logi pozostają dostępne. Konsolidator wybiera nowsze rozpoczęte i zakończone próby według run_id, a nie kolejności ukończenia timeoutów.
+
+[Końcowy odbiór](output/m4-shapes-acceptance.json), [zgodność źródła](output/m4-shapes-compatibility.json), [logi](output/m4-shapes-logs.zip).
+
+### M3 — automatyczne ekipy i priorytety stref (14.10.2026)
+
+Po potwierdzonym resecie pięciogodzinnego limitu (0% wykorzystane) wznowiono
+wdrażanie z progiem użytkownika poniżej 10% pozostałego limitu.
+Każdy typ flagi ma jawny docelowy rozmiar automatycznej ekipy i priorytet.
+Wolni cywile po sprawdzeniu ogólnej kolejki wypełniają aktywne strefy zgodnie
+z priorytetem i stabilnym ID. Ręczne ekipy, Stop, wojsko, ładunek i limit
+przydziałów są respektowane. Zmniejszenie Auto kończy rozpoczętą dostawę
+przed zwolnieniem członka; puste strefy oddają ekipę z cooldownem, a tunel
+zachowuje budżetowany iterator skanu. Polityka przechodzi odczyt, stare
+zapisy pozostają ręczne. GameCommand v20 dodaje SET_MARKER_STAFFING.
+
+Próby CPU sprawdzają konkurencję stref, globalny crafting przed rekrutacją,
+pojemność, ręczne przejęcie członka, ochronę Stop/klas/nawigacji, payload,
+rewizję, pauzę i odrzucenie uszkodzonego zapisu przed teardown.
+Native CPU/GPU potwierdza rzeczywiste wydobycie i dokładne ID dostarczanego
+kamienia po wyłączeniu Auto w marszu; po Load cywil sam dokańcza drugi blok.
+GPU sprawdza prawdziwe strzałki SpinBox, szybki press/release, ZSTD i 720p.
+Pierwsza próba odkryła usuwanie nowej akcji UI na puszczeniu przycisku:
+lista trwałych zdarzeń obejmuje teraz marker_staffing. Fixture przewożonego
+urobku nie zakłada obecności current_task.id po zakończonym pickup.
+
+Pierwsze 10 CPU i 6 GPU przeszły przy source_changed=false. Wcześniejsze
+nieudane próby i timeouty zachowano. Nie zamknięto całego M3: brak nowych
+zmierzonych łańcuchów i odbioru większej równoległej gospodarki.
+[Reguły](MARKER_STAFFING.md), [odbiór](output/m3-staffing-acceptance.json),
+[logi](output/m3-staffing-logs.zip).
+
+### M3/M2 — równoległa gospodarka i omijanie zajętego celu (14.10.2026)
+
+Dodano kontrolowany scenariusz 24 natywnych cywilów, czterech Pni Cieśli,
+czterech Kuźni i automatycznej kopalni rudy. Checkpoint w trakcie pracy
+zachowuje kolejkę i składniki. Cztery kłody oraz osiem sztuk rudy (połowa
+z wydobycia) kończą jako dokładnie osiem nowych, różnych mieczy w magazynie.
+Zmierzono maksymalnie 12 aktywnych/ruchomych cywilów i dwa równocześnie
+pracujące warsztaty. To kontrolowany obszar 34×34 z dotychczasowymi recepturami,
+nie benchmark FPS pełnej mapy ani odbiór nowych łańcuchów.
+
+Próba wykryła dwa rzeczywiste zakleszczenia aktywnych pracowników:
+cel marszu zajęty przez drugiego uczestnika i pierwszeństwo ID strony
+pozbawionej obejścia przez otaczającą ekipę. WorkerTraffic dopuszcza obejście
+przez drugiego uczestnika, zachowując jego zadanie i ładunek. Zapytania
+przywracają graf. Regresja zachowuje odstęp kapsuł, Stop, transport i schody.
+Automatyczna rekrutacja ma także ochronę przed synchronicznym ponownym
+wejściem z sygnału przydziału lub atomowej rezerwacji globalnego zadania.
+
+Pierwsze raporty zachowują FAIL. Bilans uwzględnia faktyczne towary, a nie
+produkty dopiero zaplanowane przez _production_total. Pierwotny limit 90 s
+na GPU zakończył próbę przy siedmiu produktach i trwającym ruchu; zwiększenie
+do 180 s nie zmieniło asercji. Następna blokada CPU doprowadziła do poprawki
+obejścia w tłumie. Końcowe scenariusze CPU/GPU mają po 31 asercji PASS.
+Ostatnie 4 CPU i 3 GPU przeszły przy source_changed=false; wcześniejsze
+udane profile zgodności pozostają odrębnymi dowodami etapu.
+
+[Scenariusz i metryki](PARALLEL_ECONOMY.md),
+[odbiór](output/m3-parallel-acceptance.json),
+[archiwum wszystkich prób](output/m3-parallel-logs.zip).
+M3 pozostaje otwarte: kolejne zmierzone łańcuchy materiałowe i większe
+scenariusze na docelowych mapach wymagają dalszego wdrażania.
+
+### M2 — zamknięte pętle ruchu jednostek (14.10.2026)
+
+Przed poprawką nowa fizyczna próba odtworzyła cykl czterech cywilów:
+każdy otrzymał rozkaz do komórki zajmowanej przez kolejnego. Po checkpoint
+wszyscy nadal czekali. Reguła dla idącego lidera traktowała tę stojącą
+pętlę jako normalne podążanie, więc żaden aktor nie szukał wyjścia.
+
+WorkerTraffic dopuszcza teraz obejście, gdy lider sam czeka na ruch,
+zachowując odstęp przy rzeczywiście postępującym marszu. Bez przeniesienia
+lub przerwania rozkazów cztery natywne kapsuły po Load dochodzą do swoich
+pierwotnych celów. Próba CPU/GPU zachowuje co najmniej 0,55 m odstępu.
+Regresja sprawdza pary, zatłoczone cele, Stop, transport i schody.
+Powtórzony scenariusz 24 cywilów na CPU/GPU nadal kończy się dokładnie
+ośmioma mieczami, bez pozostałych składników i powielonych ID.
+
+Odbiór obejmuje 9 profili PASS (6 CPU i 3 GPU), wszystkie przy
+source_changed=false; scenariusz gospodarki uruchomiono w obu profilach,
+a pierwotny FAIL zachowano. Nie jest to gwarancja minięcia w korytarzu
+bez fizycznego miejsca na obejście ani zakończenie całego M2.
+[Reguły](WORKER_TRAFFIC_CYCLES.md),
+[odbiór](output/m2-traffic-cycle-acceptance.json),
+[logi](output/m2-traffic-cycle-logs.zip).
+
+### M2 — trwałość ręcznych ekip po Save/Load (14.10.2026)
+
+Nowe checkpointy zapisują manual_workers jako stabilne ID ręcznie
+przydzielonych cywilów. Wszystkie cztery typy flag odtwarzają intencję ekipy
+bez starych roszczeń i ścieżek. Pauza pozostaje, a obniżony limit nowych
+przydziałów nie usuwa poprawnie zapisanych dotychczasowych członków.
+Automatycznych członków nie kopiuje się jako ręcznych; polityka Auto
+odtwarza ich później. Starsze pliki bez pola pozostają zgodne i wymagają
+ponownego ręcznego przydziału. Walidator przed teardown odrzuca obce,
+nieistniejące, powtórzone i sprzeczne referencje aktorów.
+
+Native CPU/GPU potwierdza zapis w trakcie rzeczywistej dostawy z pełną
+paletą: ten sam ID pozostaje niesiony, nowa paleta wznawia transport,
+pauza chroni kolejny blok, a wznowienie daje dokładnie sześć unikatowych
+zasobów (cztery wejściowe i dwa wydobyte). Osobny przypadek usuwa ostatnią
+paletę przed kolejnym tickiem AI: odczyt oddaje ten sam ładunek do fizyki,
+zachowując manualną ekipę. Nie powtarza wykopu.
+
+Pierwsza próba odbioru odtworzyła poprzednią utratę ekipy po odczycie.
+Starsze fixture'y oczekiwały zerowych kropek/przydziałów; zmieniono wyłącznie
+te oczekiwania na właściwą liczbę członków oraz brak podwójnego liczenia
+na karcie bezczynnych. Kontrole braku zarezerwowanego podzadania, tożsamości,
+pełnego magazynu, pending pool, geometrii i pauzy pozostały. Odbiór ma
+25 profili PASS (16 CPU i 9 GPU). Ostatnie
+5 CPU i 3 GPU przeszły przy source_changed=false, wraz z szerszą dobraną
+regresją flag, odzyskiwania zapisu, ZSTD i UI w 720p.
+
+Częściowy czas bieżącego podzadania flagi nie jest nowym rekordem postępu;
+teren zachowuje ukończone wydobycie/ścinanie. Nie zamknięto całego M2.
+[Reguły](MARKER_CREW_CHECKPOINT.md),
+[odbiór](output/m2-crew-acceptance.json),
+[wszystkie próby](output/m2-crew-logs.zip).
+
+### M4 — brama z rzeczywistym stanem i przejściem (14.10.2026)
+
+Dodano prefab 1×2×1 z zamkniętym/otwartym profilem (ID240/241, bez zmiany
+CUSTOM15). Brama jest w Funkcjonalne → Przejścia. Jej koszt to trzy deski,
+zgodnie z H-RICKETY w dotychczasowym rejestrze. Geometria jest lokalnym
+prototypem dla kapsuł Blockhold; wymiary/HP referencji pozostają do pomiaru.
+Katalog wiąże CS-RICKETY z BH-BLOCK-240, bez przypisywania potwierdzonego HP.
+
+Otwarcie aktualizuje rzeczywiste kolizje oraz zwykły i oblężniczy profil
+nawigacji. Wejście respektuje słupki i obrót. Pusty portal nie jest podłogą,
+belka pozostaje podporą. Zamknięcie chroni cywilów, wojsko, wroga, luźne
+zasoby i rozpoczęty odcinek wejścia/wyjścia; nie anuluje przyznanego kroku.
+Stan zachowuje konstrukcyjne ID, faktycznie opłacone materiały i Save/Load.
+Biblioteka kopiuje nową zamkniętą bramę. Wewnętrzny otwarty wariant jest
+ukryty i odrzucany przez planowanie/import. GameCommand v21 dodaje
+SET_GATE_OPEN z konstrukcyjnym ID i rewizją.
+
+Inspektor działa przez rzeczywisty raycast i przyciski; pauza/Load usuwają
+oczekujące kliknięcia. Native CPU/GPU potwierdza budowę za trzy fizyczne
+deski, przejście w korytarzu pod belką, checkpoint w trakcie marszu, ochronę
+jednostek i towaru. Przełączenie stanu w trakcie rozbiórki zachowuje to samo
+zlecenie i czas, a fizyczny odzysk/dostawa zwraca dokładnie trzy materiały.
+Logika sprawdza wszystkie obroty, belkę, brak fałszywej podłogi, oblężenie,
+wroga, stare komendy i bibliotekę. GPU sprawdza ZSTD, kliknięcia, ikony,
+projekty, kształty i 720p. Obrazy oglądnięto; panel bramy ma odrębny materiał.
+
+Odbiór ma 20 profili PASS (15 CPU i 5 GPU). Pierwotne FAIL zachowano:
+brak definicji, zła nazwa kolekcji wrogów i stare fixture'y siedmiu prefabów,
+jednej warstwy/surface. Fixture obejmuje teraz dodatkowy wymiar Y i oba
+materiały, zachowując kontrolę footprintów, tintów, normalnych i windingu.
+Ostatnie 2 CPU i 2 GPU przeszły przy source_changed=false; szersze odbiory
+są odrębnymi etapami, nie pełną regresją 194 zestawów na końcowym źródle.
+[Reguły](GATES.md), [odbiór](output/m4-gate-acceptance.json),
+[wszystkie próby](output/m4-gate-logs.zip).
+Mosty linowe, większe zamki, warianty bram i obrażenia nadal pozostają otwarte.
+
+### Końcowa weryfikacja wznowionej sesji — 14.10.2026
+
+Zakończono sesję po osiągnięciu progu poniżej 10% pozostałego limitu pięciogodzinnego. Na końcowym odczycie zostało 1% (99% wykorzystania). Nie zamknięto całego planu Castle Story; otwarte etapy pozostają opisane wyżej.
+
+Pełny CPU: 160 zakończonych zestawów, pierwotnie 159 PASS i 1 FAIL. Pełny GPU: 32 zestawy, pierwotnie 31 PASS i 1 FAIL. Poprawiono układ panelu rozkazów względem rzeczywistej wysokości kart zadań w 720p; powtórka pięciu powiązanych testów GPU przeszła 5/5, a obraz work-blockers.png obejrzano. W teście migracji game_command_test usunięto z fixture legacy nową listę manual_workers, odwołującą się do identyfikatorów usuniętych na potrzeby symulacji starego formatu. Dawne zapisy nie zawierały takiej listy. Powtórka migracji i walidacji ekip przeszła 2/2; kontrola rzeczywistego zapisu ekip pozostaje.
+
+Skonsolidowany odbiór: **192 profile PASS, 0 FAIL** (160 CPU i 32 GPU), według najnowszej zakończonej próby każdego testu/renderera. Pierwotne błędy i wszystkie zamknięte logi zachowano. Pełny CPU obejmuje zmianę main_hud.gd i fixture game_command_test.gd w trakcie; source_changed=true, więc nie jest pojedynczym niezmiennym snapshotem. Osobne powtórki 5 GPU i 2 CPU mają source_changed=false. Dwóch długich benchmarków nie uruchomiono w tym przebiegu; katalog liczy 194 zestawy. git diff --check nie wykazał błędów whitespace.
+
+[Końcowy odbiór](output/implementation-2026-10-14-acceptance.json),
+[pełne logi wraz z pierwotnymi błędami](output/implementation-2026-10-14-logs.zip).
+Zmiany źródeł i wyniki wcześniejszych etapów zachowano. Historyczne śledzone obrazy przywrócono z HEAD; nowe obrazy funkcji i raporty pozostają.

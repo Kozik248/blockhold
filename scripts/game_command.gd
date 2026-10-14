@@ -1,14 +1,14 @@
 class_name GameCommand
 extends RefCounted
 ## Value-only command envelope. Caller supplies trusted sender separately.
-const VERSION := 12
+const VERSION := 21
 const MAX_CRAFT_BATCHES := 20
 const MAX_ID := 9007199254740991
 enum Kind { MOVE = 0, ASSIGN_MARKER = 1, MINE = 2, BLUEPRINT = 3,
 	BUILD_LINE = 4, CRAFT = 5, SUMMON = 6, DECONSTRUCT = 7, QUARRY = 8,
 	MARKER_BEGIN = 9, MARKER_MOVE = 10, MARKER_RESIZE = 11, MARKER_DELETE = 12, MARKER_FINISH = 13,
 	CHOP = 14, REARM = 15, STOP = 16, DEFEND = 17, ATTACK = 18, ATTACK_MOVE = 19, RETURN_WORK = 20,
-	SET_INTENT_ACTIVE = 21, CANCEL_INTENT = 22, SET_PRODUCTION_POLICY = 23, SET_STOCKPILE_FILTER = 24, CHOP_AREA = 25, SET_INTENT_PRIORITY = 26, SET_MARKER_ACTIVE = 27, SET_MARKER_LIMIT = 28 }
+	SET_INTENT_ACTIVE = 21, CANCEL_INTENT = 22, SET_PRODUCTION_POLICY = 23, SET_STOCKPILE_FILTER = 24, CHOP_AREA = 25, SET_INTENT_PRIORITY = 26, SET_MARKER_ACTIVE = 27, SET_MARKER_LIMIT = 28, SET_MARKER_FILTER = 29, FORESTRY_AREA = 30, CLEANUP_AREA = 31, TUNNEL_AREA = 32, BUILD_DESIGN = 33, CANCEL_BLUEPRINTS = 34, UNDO_PLANNING = 35, REDO_PLANNING = 36, MOVE_BLUEPRINTS = 37, SET_MARKER_STAFFING = 38, SET_GATE_OPEN = 39 }
 
 static func create(id: int, epoch: int, sender: int, kind: Kind, actors: Array[int],
 		cell: Vector3i = Vector3i.ZERO, target_id: int = 0, target_revision: int = 0,
@@ -20,7 +20,7 @@ static func create(id: int, epoch: int, sender: int, kind: Kind, actors: Array[i
 
 static func valid(command: Dictionary) -> bool:
 	var version: Variant = command.get("version")
-	if not version is int or version not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, VERSION] or command.size() != (10 if version == 1 else 11):
+	if not version is int or version not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, VERSION] or command.size() != (10 if version == 1 else 11):
 		return false # No extra object handles or unversioned fields in the DTO.
 	for key in ["version", "id", "epoch", "sender", "kind", "target_id", "target_revision"]:
 		if not command.get(key) is int:
@@ -44,8 +44,10 @@ static func valid(command: Dictionary) -> bool:
 		return false
 	if command.kind in [Kind.SET_INTENT_ACTIVE, Kind.CANCEL_INTENT, Kind.SET_INTENT_PRIORITY] and (command.target_id <= 0 or command.target_revision != 0 or command.cell != Vector3i.ZERO):
 		return false
-	if command.kind == Kind.CHOP_AREA and (command.target_id != 0 or command.target_revision != 0): return false
-	if command.kind in [Kind.SET_MARKER_ACTIVE, Kind.SET_MARKER_LIMIT] and (command.target_id <= 0 or command.target_revision <= 0 or command.cell != Vector3i.ZERO): return false
+	if command.kind in [Kind.CHOP_AREA, Kind.FORESTRY_AREA, Kind.CLEANUP_AREA, Kind.TUNNEL_AREA, Kind.BUILD_DESIGN] and (command.target_id != 0 or command.target_revision != 0): return false
+	if command.kind in [Kind.SET_MARKER_ACTIVE, Kind.SET_MARKER_LIMIT, Kind.SET_MARKER_FILTER, Kind.SET_MARKER_STAFFING] and (command.target_id <= 0 or command.target_revision <= 0 or command.cell != Vector3i.ZERO): return false
+	if command.kind in [Kind.CANCEL_BLUEPRINTS, Kind.UNDO_PLANNING, Kind.REDO_PLANNING] and (command.cell != Vector3i.ZERO or command.target_id != 0 or command.target_revision != 0): return false
+	if command.kind == Kind.MOVE_BLUEPRINTS and (command.target_id != 0 or command.target_revision != 0): return false
 	var seen: Dictionary = {}
 	for actor: Variant in command.actors:
 		if not actor is int or actor < 1 or actor >= MAX_ID or seen.has(actor):
@@ -64,11 +66,34 @@ static func _max_kind(version: int) -> int:
 		9: return Kind.CHOP_AREA
 		10: return Kind.SET_INTENT_PRIORITY
 		11: return Kind.SET_MARKER_ACTIVE
-	return Kind.SET_MARKER_LIMIT
+		12: return Kind.SET_MARKER_LIMIT
+		13: return Kind.SET_MARKER_FILTER
+		14: return Kind.FORESTRY_AREA
+		15: return Kind.CLEANUP_AREA
+		16: return Kind.TUNNEL_AREA
+		17: return Kind.BUILD_DESIGN
+		18: return Kind.REDO_PLANNING
+		19: return Kind.MOVE_BLUEPRINTS
+		20: return Kind.SET_MARKER_STAFFING
+	return Kind.SET_GATE_OPEN
 
 static func _valid_payload(kind: int, payload: Variant, version: int = VERSION) -> bool:
 	if not payload is Dictionary:
 		return false
+	if kind == Kind.SET_GATE_OPEN: return version >= 21 and payload.size() == 1 and payload.get("open") is bool
+	if kind == Kind.SET_MARKER_STAFFING: return version >= 20 and payload.size() == 2 \
+		and payload.get("count") is int and payload.count >= 0 and payload.count <= 4096 \
+		and payload.get("priority") is int and payload.priority >= -10 and payload.priority <= 10
+	if kind == Kind.MOVE_BLUEPRINTS: return version >= 19 and payload.size() == 2 and preload("res://scripts/blueprint_history.gd").valid_targets(payload.get("targets")) \
+		and payload.get("rotation") is int and payload.rotation >= 0 and payload.rotation <= 3
+	if kind == Kind.CANCEL_BLUEPRINTS: return version >= 18 and payload.size() == 1 and preload("res://scripts/blueprint_history.gd").valid_targets(payload.get("targets"))
+	if kind in [Kind.UNDO_PLANNING, Kind.REDO_PLANNING]: return version >= 18 and payload.is_empty()
+	if kind == Kind.BUILD_DESIGN: return version >= 17 and payload.size() == 1 and preload("res://scripts/blueprint_library.gd").valid_entries(payload.get("entries"))
+	if kind == Kind.TUNNEL_AREA: return version >= 16 and payload.size() == 2 and payload.get("end") is Vector3i \
+		and payload.get("height") is int and payload.height >= 2 and payload.height < preload("res://scripts/structural_integrity_manager.gd").SIZE_Y
+	if kind == Kind.CLEANUP_AREA: return version >= 15 and payload.size() == 1 and payload.get("end") is Vector3i
+	if kind == Kind.FORESTRY_AREA: return version >= 14 and payload.size() == 1 and payload.get("end") is Vector3i
+	if kind == Kind.SET_MARKER_FILTER: return version >= 13 and payload.size() == 1 and payload.get("mask") is int and payload.mask >= 0 and payload.mask <= (31 if version >= 15 else 15)
 	if kind == Kind.SET_MARKER_LIMIT: return version >= 12 and payload.size() == 1 and payload.get("limit") is int and payload.limit >= 0 and payload.limit <= 4096
 	if kind == Kind.SET_MARKER_ACTIVE: return version >= 11 and payload.size() == 1 and payload.get("active") is bool
 	if kind == Kind.SET_INTENT_PRIORITY: return version >= 10 and payload.size() == 1 and payload.get("priority") is int and payload.priority >= -10 and payload.priority <= 10

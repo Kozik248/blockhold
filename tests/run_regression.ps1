@@ -18,7 +18,13 @@ $gpuTests = @('block_icon_render_test.gd', 'line_build_input_test.gd',
     'first_game_help_input_test.gd', 'work_diagnostics_input_test.gd', 'craft_batches_input_test.gd',
     'production_queue_input_test.gd', 'production_policy_input_test.gd', 'stockpile_filter_input_test.gd',
     'selection_groups_input_test.gd', 'chop_area_input_test.gd', 'save_slots_input_test.gd',
-    'manual_queue_input_test.gd', 'marker_activity_input_test.gd', 'marker_worker_limit_input_test.gd')
+    'manual_queue_input_test.gd', 'marker_activity_input_test.gd', 'marker_worker_limit_input_test.gd', 'marker_filter_input_test.gd', 'forestry_zone_input_test.gd', 'cleanup_zone_input_test.gd', 'tunnel_input_test.gd')
+$gpuTests += 'blueprint_library_input_test.gd'
+$gpuTests += 'blueprint_history_input_test.gd'
+$gpuTests += 'blueprint_move_input_test.gd'
+$gpuTests += 'build_shapes_input_test.gd'
+$gpuTests += 'marker_staffing_input_test.gd'
+$gpuTests += 'gate_input_test.gd'
 $longTests = @('large_world_test.gd', 'extreme_performance_test.gd')
 $allTests = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*_test.gd' | Sort-Object Name)
 $selected = @($allTests | Where-Object {
@@ -42,6 +48,19 @@ $results = [System.Collections.Generic.List[object]]::new()
 $version = (& $enginePath --version | Out-String).Trim()
 $revision = (& git -C $projectRoot rev-parse HEAD | Out-String).Trim()
 $workingChanges = @(& git -C $projectRoot status --short)
+function Get-RegressionSourceHashes {
+    $sourceDirs = @('scripts', 'scenes', 'data', 'tests') | ForEach-Object { Join-Path $projectRoot $_ }
+    $sourceFiles = @(Get-ChildItem -LiteralPath $sourceDirs -File -Recurse |
+        Where-Object { $_.Extension -in @('.gd', '.tscn', '.json', '.ps1') })
+    $sourceFiles += Get-Item -LiteralPath (Join-Path $projectRoot 'project.godot')
+    $hashes = [ordered]@{}
+    foreach ($sourceFile in $sourceFiles | Sort-Object FullName) {
+        $relative = $sourceFile.FullName.Substring($projectRoot.Length + 1).Replace('\', '/')
+        $hashes[$relative] = (Get-FileHash -LiteralPath $sourceFile.FullName -Algorithm SHA256).Hash
+    }
+    return $hashes
+}
+$sourceHashes = Get-RegressionSourceHashes
 $reportPath = if ([IO.Path]::IsPathRooted($Report)) { $Report } else { Join-Path $projectRoot $Report }
 New-Item -ItemType Directory -Path (Split-Path -Parent $reportPath) -Force | Out-Null
 
@@ -94,12 +113,21 @@ foreach ($suite in $selected) {
         summary = $summaries; script_errors = $scriptErrors; log = $logPath
         engine_log = $engineLog; test_sha256 = $suiteHash
     })
+    $sourceChangedFiles = @()
+    $sourceChanged = $null # Only the final report confirms run-wide source coherence.
+    if ($results.Count -eq $selected.Count) {
+        $endingHashes = Get-RegressionSourceHashes
+        $sourceKeys = @(@($sourceHashes.Keys) + @($endingHashes.Keys) | Sort-Object -Unique)
+        $sourceChangedFiles = @($sourceKeys | Where-Object { $sourceHashes[$_] -ne $endingHashes[$_] })
+        $sourceChanged = $sourceChangedFiles.Count -gt 0
+    }
     $reportData = [ordered]@{
         run_id = $runId; source_commit = $revision; working_changes = $workingChanges; engine_version = $version
         group = $Group; timeout_seconds = $TimeoutSeconds; selected = $selected.Count
         completed = $results.Count; passed = @($results | Where-Object passed).Count
         failed = @($results | Where-Object { -not $_.passed }).Count
         user_data_isolation = 'Separate APPDATA/LOCALAPPDATA per suite'
+        source_sha256 = $sourceHashes; source_changed = $sourceChanged; source_changed_files = $sourceChangedFiles
         results = @($results.ToArray())
     }
     $reportData | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $reportPath -Encoding UTF8

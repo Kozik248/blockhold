@@ -266,3 +266,133 @@ stare zapisy oraz szybkie strzałki i rzeczywisty PPM na GPU.
 Anulowane przez pauzę polecenie zmiany limitu nie zostawia pozornej wartości
 w nieaktywnym edytorze: odświeżenie karty pokazuje rzeczywisty limit flagi.
 Odrzucone polecenie również przywraca rzeczywistą wartość.
+
+## Filtry nowych celów kopalni — M3
+
+Karta flagi ma pola **Ziemia / Kamień / Ruda / Inne**. Domyślnie wszystkie
+są włączone. Inne obejmuje konstrukcje i pozostałe ID bloków. Filtr wybiera
+nowe cele: rozpoczęte wydobycie oraz transport kończą się bez anulowania.
+Pominięta bryła pozostaje barierą górnej warstwy; filtr nie pozwala kopać
+pod nienaruszoną podporą. Diagnoza cywila wyjaśnia taką blokadę.
+
+Wyłączenie wszystkich pól zatrzymuje nowe wydobycie, zachowując flagę i ekipę.
+Nie oznacza ukończenia strefy. Pauza kopalni nadal zatrzymuje czas pracy,
+a pauza gry odrzuca edycję. Przeniesienie/resize nadal anulują stare cele.
+
+GameCommand v13 dodaje SET_MARKER_FILTER z maską 0–15, ID i rewizją własnej
+flagi. Opcjonalne `material_filter` w zapisie jest walidowane przed teardown;
+starsze pliki domyślnie włączają wszystkie materiały. Przydziały po odczycie
+pozostają ręczne. Kontrolki wysyłają polecenia do kroku fizyki.
+
+Testy `marker_filter_test.gd`, `marker_filter_physics_test.gd` oraz
+`marker_filter_input_test.gd` sprawdzają wybór warstw, rozpoczętą pracę,
+dokładne fizyczne dropy, plik ZSTD i rzeczywiste kliknięcia w 720p.
+[Karta filtrów](output/marker-filter.png),
+[raport](output/m3-marker-filter-acceptance.json).
+
+## Trwała strefa ścinania — M3
+
+Wybierz Kop/Ścinaj i zaznacz **Trwała strefa**, następnie przeciągnij LPM
+z Alt po podłożu. Powstaje jedna flaga **Ścinanie**. Zaznacz cywilów i kliknij
+PPM na jej model, aby przydzielić drwali. Bez tej kontrolki Alt nadal zleca
+jednorazową partię aktualnych drzew. Strefa obejmuje szerokość i długość,
+niezależnie od wysokości pni. Wybiera dostępne neutralne/własne drzewa według
+stabilnego ID i współdzieli rezerwacje z ręcznym ścinaniem oraz innymi flagami.
+
+Drwal wykonuje CHOP_TREE, a następnie transportuje wszystkie trzy fizyczne
+kłody przed następnym drzewem. Pełny magazyn zachowuje pozostawiony towar
+i ekipę. Przy braku magazynu kłody zostają dostępne zwykłej gospodarce.
+Pauza flagi zatrzymuje czas, animację i dźwięk ścinania, zachowując cel.
+Limit nowych przydziałów działa tak samo jak dla kopalni.
+
+Pusta strefa **pozostaje**, aby objąć drzewo, które pojawi się w niej później.
+Nie dodaje ani nie odradza drzew. Przeniesienie/resize anulują stare CHOP_TREE,
+a usunięcie, śmierć lub Do pracy zwalniają rezerwacje. Przy pełnej puli fizyki
+kłody czekają na aktywację; późny callback nie przywraca usuniętej flagi.
+Checkpoint zachowuje obszar, rodzaj, pauzę i limit. Ponowny przydział ekipy
+po odczycie pozostaje ręczny; częściowy czas ścinania nie jest checkpointem.
+
+Przycisk **Edytuj** na karcie otwiera obszar również przy zasłoniętej fladze.
+Model wybiera wolne podłoże blisko środka; gęsty las może nadal zasłaniać model.
+Głębokość edytora jest stała i wyłączona, etykiety rozpoznają drwali.
+Filtry ziemi/kamienia/rudy dotyczą wyłącznie kopalni.
+GameCommand v14 dodaje FORESTRY_AREA; typ flagi 1 ma obszar o wysokości 1
+i wyłączoną ochronę schodów. Błędna definicja jest odrzucana przed teardown.
+
+Dowody: `forestry_zone_test.gd`, `forestry_zone_physics_test.gd`,
+`forestry_zone_input_test.gd`, [ekran 720p](output/forestry-zone.png),
+[odbiór](output/m3-forestry-acceptance.json).
+
+## Trwała strefa zbierania luźnych surowców — M3
+
+Kop/Ścinaj → Trwała strefa → **Luźne surowce**, następnie Alt+przeciągnięcie
+LPM po terenie. Flaga **Zbieranie** rezerwuje fizyczne towary w poziomym obszarze,
+nie kopie bloków ani nie ścina pni. Zaznacz cywilów i przydziel PPM na flagę.
+Jej karta ma Pauza, Limit, Edytuj oraz Kamień/Ruda/Kłody/Deski/Miecze.
+Domyślnie pięć typów jest włączonych; wyłączenie wszystkich zachowuje strefę.
+
+Zbieracz przenosi jeden dostępny, ustabilizowany zasób do ukończonego magazynu.
+Nie zabiera przedmiotów już niesionych, zapisanych w stosie, zarezerwowanych
+przez budowę, zwykły HAUL ani inną flagę. Dwa ciała w tej samej komórce mają
+osobne ID i mogą trafić do dwóch zbieraczy. Powtórzone żądanie nie rezerwuje
+kolejnego ciała przed dostawą. Filtr obejmuje nowe cele; rozpoczęta dostawa
+kończy się także po pauzie lub zmianie filtru.
+
+Brak magazynu lub miejsca na zgodny materiał zatrzymuje nowe pobrania.
+Nowa paleta wznawia pracę automatycznie. Zasoby zachowują ID w przejściach
+ciało → ładunek → StoredResource. Pusta flaga pozostaje dla przyszłych dropów.
+Usunięcie/zmiana obszaru zwalniają niezabrane towary; standardowy cykl
+przerwań nadal zachowuje rzeczywisty niesiony materiał.
+
+GameCommand v15 dodaje CLEANUP_AREA oraz maskę zasobów 0–31 dla typu flagi 2.
+Starsze kopalnie nadal mają maskę 0–15, a ścinanie nie używa filtrów terenu.
+Starsze wersje poleceń nie akceptują rozszerzonej maski. Save/Load zapisuje
+obszar, typ, filtr, pauzę i limit. Brak maski typu 2 oznacza wszystkie towary.
+Bieżące rezerwacje HAUL nie są checkpointem; po odczycie przydziel ekipę
+ponownie ręcznie, a nowe rezerwacje powstaną automatycznie.
+
+Dowody: `cleanup_zone_test.gd`, `cleanup_zone_physics_test.gd`,
+`cleanup_zone_input_test.gd`, [ekran 720p](output/cleanup-zone.png),
+[odbiór](output/m3-cleanup-acceptance.json).
+
+## Oczekiwanie na przeliczenie przejść — M2
+
+Niekompletny graf nawigacji zatrzymuje planowanie nowych podzadań flagi,
+zachowując przydział. Rozpoczęty marsz do kopania, drzewa lub towaru zachowuje
+konkretną rezerwację. Ruch zatrzymuje się na fizycznym podłożu bez teleportu;
+kontrolowany półkrok na stopniu najpierw kończy bezpieczny odcinek.
+Następny segment czeka na spójne przejścia. Bieżące wydobycie/ścinanie
+zachowują czas pracy, a animacja i dźwięki ustają.
+
+Po zakończeniu przebudowy najbliższy rozłożony tick AI planuje dojście do tego
+samego celu. Niesiony ładunek zachowuje ID i typ. Jeśli stosy zapełniły się
+w czasie oczekiwania, cywil nadal trzyma materiał; zwolnienie miejsca lub nowy
+magazyn wznawia dostawę. Diagnoza rozróżnia przeliczanie przejść i pełne stosy.
+Rzeczywista utrata podpory, usunięcie celu, Stop, śmierć i zmiana strefy nadal
+stosują zwykłe przerwania i nie są wznawiane przez późny sygnał grafu.
+
+Dotyczy bieżącej sesji i czterech typów flag. Save/Load nadal wymaga ręcznego
+przydziału ich ekip; bufor oczekiwania nie rozszerza checkpointu rezerwacji.
+Dowody: `marker_navigation_wait_test.gd`, `marker_navigation_wait_physics_test.gd`
+oraz [odbiór](output/m2-marker-navigation-acceptance.json).
+
+## Tunele — M3
+
+Czwarty typ flagi drąży od dostępnego frontu na poziomie podłogi. Podłoga i strop poza objętością pozostają. Wysokość minimum 2; filtry jak kopalnia. [Sterowanie, zapis i odbiór](TUNNELS.md).
+
+## Automatyczne uzupełnianie ekip (14.10.2026)
+
+Karty wszystkich czterech typów mają Auto i Priorytet. Domyślnie Auto=0
+zachowuje ręczne ekipy. Jawny dodatni cel rekrutuje wolnych cywilów po
+przejrzeniu globalnej kolejki. Polityka przechodzi Save/Load i może odtworzyć
+automatyczną ekipę; wcześniejsze opisy ręcznego ponownego przydziału dotyczą
+flagi z Auto=0. Ręczne członkostwo nadal nie jest checkpointem.
+[Pełne reguły, bezpieczeństwo dostaw i odbiór](MARKER_STAFFING.md).
+
+## Ręczne ekipy w checkpointach (14.10.2026)
+
+Nowszy checkpoint zachowuje intencję ręcznego przydziału przez stabilne
+ID pracowników. Dotychczasowe opisy konieczności ponownego PPM po Load
+dotyczą starszych plików bez manual_workers. Nowy zapis zachowuje także
+ekipę ponad obniżony limit; roszczenia, ścieżki i podzadania są odtwarzane.
+[Reguły zapisu, dostaw i odbiór](MARKER_CREW_CHECKPOINT.md).

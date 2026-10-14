@@ -34,7 +34,7 @@ func _check(condition: bool, description: String) -> void:
 
 
 func _test_catalog() -> void:
-	_check(Catalog.BUILDABLE_IDS.size() == 7, "seven supported menu block types")
+	_check(Catalog.BUILDABLE_IDS.size() == 8, "eight supported menu types include gate and exclude internal open variant")
 	for block_id: Catalog.BlockType in Catalog.BUILDABLE_IDS:
 		_check(Catalog.is_buildable(block_id), "menu ID is buildable")
 		_check(not Catalog.display_name(block_id).is_empty(), "menu ID has a display name")
@@ -56,16 +56,16 @@ func _test_rotation_and_footprints() -> void:
 		for rotation in range(-4, 8):
 			var cells: Array[Vector3i] = Catalog.footprint(block_id, rotation)
 			var placement: Transform3D = Catalog.placement_transform(block_id, rotation, anchor)
-			var expected_count := 2 if block_id == Catalog.BlockType.LARGE_BLOCK else 1
+			var expected_count := 2 if block_id in [Catalog.BlockType.LARGE_BLOCK, Catalog.BlockType.GATE] else 1
 			_check(cells.size() == expected_count, "rotation preserves occupied cell count")
 			_check(placement.basis.is_equal_approx(placement.basis.orthonormalized())
 				and is_equal_approx(placement.basis.determinant(), 1.0), "rotation has no reflection or scale")
 			var transformed_centers: Array[Vector3i] = []
 			for x in range(expected_count):
-				var center := placement * Vector3(x + 0.5, 0.5, 0.5)
+				var center := placement * (Vector3(0.5, x + 0.5, 0.5) if block_id == Catalog.BlockType.GATE else Vector3(x + 0.5, 0.5, 0.5))
 				transformed_centers.append(Vector3i(center.floor()) - anchor)
 			for cell: Vector3i in cells:
-				_check(cell.x >= 0 and cell.y == 0 and cell.z >= 0, "footprint stays positive and anchored")
+				_check(cell.x >= 0 and cell.y >= 0 and cell.y <= (1 if block_id == Catalog.BlockType.GATE else 0) and cell.z >= 0, "footprint stays positive and anchored")
 				_check(cell in transformed_centers, "rendered voxel center agrees with logical footprint")
 			var rotated_bounds := placement * Catalog.create_mesh(block_id).get_aabb()
 			_check(rotated_bounds.position.is_equal_approx(Vector3(anchor)), "rotated mesh minimum equals anchor")
@@ -78,7 +78,7 @@ func _test_rotation_and_footprints() -> void:
 func _test_mesh_geometry() -> void:
 	for block_id: Catalog.BlockType in Catalog.BUILDABLE_IDS:
 		var mesh: ArrayMesh = Catalog.create_mesh(block_id)
-		_check(mesh.get_surface_count() == 1, "catalog mesh uses one colored surface")
+		_check(mesh.get_surface_count() == (2 if block_id == Catalog.BlockType.GATE else 1), "gate distinguishes panel material while legacy meshes retain one surface")
 		var arrays: Array = mesh.surface_get_arrays(0)
 		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
@@ -91,12 +91,23 @@ func _test_mesh_geometry() -> void:
 			correct_winding = correct_winding and normal.dot(normals[index]) < -0.000001
 		_check(correct_winding, "all triangles wind clockwise around outward normals")
 		var expected_size := Vector3(2.0, 1.0, 1.0) if block_id == Catalog.BlockType.LARGE_BLOCK else Vector3.ONE
+		if block_id == Catalog.BlockType.GATE: expected_size = Vector3(1, 2, 1)
 		if block_id == Catalog.BlockType.STOCKPILE:
 			expected_size.y = Catalog.STOCKPILE_HEIGHT
 		_check(mesh.get_aabb().position.is_equal_approx(Vector3.ZERO)
 			and mesh.get_aabb().size.is_equal_approx(expected_size), "mesh bounds match the block's physical shape")
 		var material := mesh.surface_get_material(0) as StandardMaterial3D
 		_check(material != null and material.vertex_color_use_as_albedo, "standalone previews display block tints")
+		for surface in range(1, mesh.get_surface_count()):
+			var extra: Array = mesh.surface_get_arrays(surface)
+			var extra_vertices: PackedVector3Array = extra[Mesh.ARRAY_VERTEX]
+			var extra_normals: PackedVector3Array = extra[Mesh.ARRAY_NORMAL]
+			var extra_colors: PackedColorArray = extra[Mesh.ARRAY_COLOR]
+			_check(extra_vertices.size() == extra_normals.size() and extra_vertices.size() == extra_colors.size(), "additional panel surface has normals and tints for every vertex")
+			var extra_winding := true
+			for index in range(0, extra_vertices.size(), 3):
+				extra_winding = extra_winding and (extra_vertices[index + 1] - extra_vertices[index]).cross(extra_vertices[index + 2] - extra_vertices[index]).dot(extra_normals[index]) < -0.000001
+			_check(extra_winding, "additional panel triangles have outward winding")
 
 
 func _test_stair_collision() -> void:

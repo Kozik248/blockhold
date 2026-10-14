@@ -330,9 +330,9 @@ func _test_save_restore() -> void:
 	if restored != null:
 		_check(restored.anchor == TOP and restored.volume == Vector3i(2, 3, 1) and not restored.serialize().has("max_workers"),
 			"restored marker retains edited position and volume without a capacity field")
-		_check(restored.assigned_workers.is_empty() and worker.assigned_marker() == null
+		_check(restored.assigned_workers == [worker] and worker.assigned_marker() == restored
 			and worker.current_task.is_empty() and worker.state == WorkerAI.State.IDLE,
-			"loaded civilians begin IDLE without stale marker ownership")
+			"loaded civilians retain explicit crew intent without resurrecting a mine reservation")
 		_check(manager.assign_marker(worker, restored) and not manager.get_marker_task(worker).is_empty(),
 			"reconstructed marker immediately provides valid new mining work")
 	var legacy := snapshot.duplicate(true)

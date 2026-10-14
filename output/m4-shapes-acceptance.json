@@ -1,0 +1,193 @@
+{
+  "stage": "M4 build shapes and safe construction access",
+  "passed": 15,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m4-shapes-initial.json",
+    "m4-shapes-parse.json",
+    "m4-shapes-input.json",
+    "m4-shapes-input-popup.json",
+    "m4-shapes-native.json",
+    "m4-shapes-input-diagnostic.json",
+    "m4-shapes-guards.json",
+    "m4-shapes-buttons.json",
+    "m4-shapes-safe-approach.json",
+    "m4-shapes-return-route.json",
+    "m4-shapes-safe-retry.json",
+    "m4-shapes-final-gpu.json",
+    "m4-shapes-final-cpu.json",
+    "m4-shapes-layout-retry.json",
+    "m4-shapes-compatibility.json"
+  ],
+  "profiles": [
+    {
+      "test": "blueprint_history_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint history input (16 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-final-gpu.json",
+      "run_id": "20261013-225629-953",
+      "source_changed": false
+    },
+    {
+      "test": "overhang_building_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: overhang building (206 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-compatibility.json",
+      "run_id": "20261013-230103-404",
+      "source_changed": false
+    },
+    {
+      "test": "build_shapes_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: build shapes input (13 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-layout-retry.json",
+      "run_id": "20261013-225923-174",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_library_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint library input (18 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-final-gpu.json",
+      "run_id": "20261013-225629-953",
+      "source_changed": false
+    },
+    {
+      "test": "task_cards_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU task cards input (19 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-final-gpu.json",
+      "run_id": "20261013-225629-953",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_library_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint library native (16 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-final-cpu.json",
+      "run_id": "20261013-225723-852",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_move_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint move input (10 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-layout-retry.json",
+      "run_id": "20261013-225923-174",
+      "source_changed": false
+    },
+    {
+      "test": "worker_fail_safes_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker fail-safes (34 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-final-cpu.json",
+      "run_id": "20261013-225723-852",
+      "source_changed": false
+    },
+    {
+      "test": "line_build_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU line input (82 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-compatibility.json",
+      "run_id": "20261013-230103-404",
+      "source_changed": false
+    },
+    {
+      "test": "building_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: building PoC regression suite (102 checks)."
+      ],
+      "report": "m4-shapes-final-cpu.json",
+      "run_id": "20261013-225723-852",
+      "source_changed": false
+    },
+    {
+      "test": "build_shapes_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: build shapes (17 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-compatibility.json",
+      "run_id": "20261013-230103-404",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_move_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint move native (14 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-final-cpu.json",
+      "run_id": "20261013-225723-852",
+      "source_changed": false
+    },
+    {
+      "test": "build_shapes_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: build shapes native (12 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-compatibility.json",
+      "run_id": "20261013-230103-404",
+      "source_changed": false
+    },
+    {
+      "test": "tunnel_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: tunnel input (14 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-final-gpu.json",
+      "run_id": "20261013-225629-953",
+      "source_changed": false
+    },
+    {
+      "test": "building_tools_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: building tools (233 checks, 0 failures)."
+      ],
+      "report": "m4-shapes-final-cpu.json",
+      "run_id": "20261013-225723-852",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Newest complete invocation selects each profile. Initial popup, parse and roof-exit failures are retained. Final compatibility rerun confirms safe access, wall completion, overhang and line input on unchanged source."
+  ]
+}

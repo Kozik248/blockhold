@@ -54,7 +54,7 @@ func _run() -> void:
 	_check(manager.save_game(world) == OK and manager.load_game(world) == OK, "paused quarry survives compressed file round trip")
 	marker = world.resolve_entity(id) as TaskMarker3D
 	card = hud.get_marker_card(marker.get_instance_id())
-	_check(not marker.work_enabled and card.activity_button.text == "Wznów" and card.get_dot_count() == 0, "restored card reads pause and keeps manual-reassignment rule")
+	_check(not marker.work_enabled and card.activity_button.text == "Wznów" and card.get_dot_count() == 1, "restored card reads pause and original explicit crew")
 	await _click(card.activity_button)
 	_check(marker.work_enabled, "restored card resumes current marker rather than destroyed node")
 	scene.get_node("GameFlowManager").pause_game()

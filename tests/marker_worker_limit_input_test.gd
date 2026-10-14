@@ -91,7 +91,7 @@ func _run() -> void:
 	_check(manager.save_game(world) == OK and manager.load_game(world) == OK, "limit survives real compressed-file round trip")
 	marker = world.resolve_entity(id) as TaskMarker3D
 	card = hud.get_marker_card(marker.get_instance_id())
-	_check(marker.worker_limit == 1 and card.worker_limit_spin.value == 1 and card.get_dot_count() == 0, "restored card displays cap and empty assignment")
+	_check(marker.worker_limit == 1 and card.worker_limit_spin.value == 1 and card.get_dot_count() == 2, "restored card displays lowered cap and original two-member crew")
 	scene.get_node("GameFlowManager").pause_game()
 	hud.marker_worker_limit_requested.emit(id, marker.revision, 0)
 	await process_frame

@@ -16,6 +16,7 @@ extends Node3D
 ## the legacy recipe/classification fallback, so older prefabs remain visible.
 @export var build_category: String = ""
 @export var build_subcategory: String = ""
+@export var build_visible := true # Internal state variants remain valid physical definitions.
 @export_group("")
 ## Enable only for a full rectangular cuboid. Catalogue validates this hint.
 ## Structural cubes enter greedy meshing; other structural meshes are baked.
@@ -149,6 +150,7 @@ static func _read_root(root: BlockDefinition, scene: PackedScene) -> Dictionary:
 		"is_functional": root.is_functional_entity, "nav_obstacle": root.nav_obstacle,
 		"greedy_cube": root.greedy_cube, "scene": scene, "cost": cost,
 		"build_category": root.build_category.strip_edges(),
+		"build_visible": root.build_visible,
 		"build_subcategory": root.build_subcategory.strip_edges(),
 		"dimensions": dimensions, "footprint_bounds": bounds, "anchor_offset": offset,
 		"geometry_boxes": boxes, "mesh": mesh, "surfaces": baked.surfaces,

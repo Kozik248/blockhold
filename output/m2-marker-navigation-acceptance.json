@@ -1,0 +1,123 @@
+{
+  "feature": "M2 preserve marker tasks and cargo while navigation rebuilds",
+  "suites": 7,
+  "checks": 169,
+  "passed": 7,
+  "results": [
+    {
+      "test": "cargo_identity_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 7.4,
+      "renderer": "headless",
+      "summary": [
+        "PASS: cargo/escrow identity (33 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-173724-701\\cargo_identity_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-173724-701\\cargo_identity_test\\engine.log",
+      "test_sha256": "1481EE86DE6F10610FDA6FCCB9C22B32A2FF16C7BFB4A2AB716E5488637BFD85"
+    },
+    {
+      "test": "cleanup_zone_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 17.2,
+      "renderer": "headless",
+      "summary": [
+        "PASS: cleanup zones native (15 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-172323-894\\cleanup_zone_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-172323-894\\cleanup_zone_physics_test\\engine.log",
+      "test_sha256": "9533F9159ED2DE4245D44A8B5CD37DF879EFD0DD96CC18759B7722790CA97C57"
+    },
+    {
+      "test": "forestry_zone_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 21.02,
+      "renderer": "headless",
+      "summary": [
+        "PASS: forestry zones native (19 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-172323-894\\forestry_zone_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-172323-894\\forestry_zone_physics_test\\engine.log",
+      "test_sha256": "E44B76901C8EE5095B08523CB7CE5284F60FC4ED9834AE32AEFCE6D1D58373F3"
+    },
+    {
+      "test": "marker_activity_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 8.03,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker activity native (13 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-172323-894\\marker_activity_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-172323-894\\marker_activity_physics_test\\engine.log",
+      "test_sha256": "79B718D96697D6B1085AD5FD2C74C742462821E625B948228BD6C070FE211ABE"
+    },
+    {
+      "test": "marker_navigation_wait_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 31.36,
+      "renderer": "gpu",
+      "summary": [
+        "PASS: marker navigation native (33 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-174120-686\\marker_navigation_wait_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-174120-686\\marker_navigation_wait_physics_test\\engine.log",
+      "test_sha256": "E1939B78CC2CD52E59054DD1964AA6A4FE53DAB2DE6BED525B0C4F549256B997"
+    },
+    {
+      "test": "marker_navigation_wait_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 15.57,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker navigation native (32 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-173724-701\\marker_navigation_wait_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-173724-701\\marker_navigation_wait_physics_test\\engine.log",
+      "test_sha256": "FB15B616CC683821EC9298361BAFA6B8D42FED6A80BDE7CC3B88A1F5AE8C167F"
+    },
+    {
+      "test": "marker_navigation_wait_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 3.58,
+      "renderer": "headless",
+      "summary": [
+        "PASS: marker navigation wait (24 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-173724-701\\marker_navigation_wait_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261013-173724-701\\marker_navigation_wait_test\\engine.log",
+      "test_sha256": "0F61020977C759915B79B3E3541E53677424FD82618DACDF407ADE5E5782FCBA"
+    }
+  ],
+  "attempts": [
+    "D:\\GoDot\\blockhold\\output\\m2-marker-navigation-first.json",
+    "D:\\GoDot\\blockhold\\output\\m2-marker-navigation-native.json",
+    "D:\\GoDot\\blockhold\\output\\m2-marker-navigation-riser.json",
+    "D:\\GoDot\\blockhold\\output\\m2-marker-navigation-riser-retry.json",
+    "D:\\GoDot\\blockhold\\output\\m2-marker-navigation-removal.json",
+    "D:\\GoDot\\blockhold\\output\\m2-marker-navigation-cargo-priority.json",
+    "D:\\GoDot\\blockhold\\output\\m2-marker-navigation-gpu.json",
+    "D:\\GoDot\\blockhold\\output\\m2-marker-navigation-gpu-retry.json"
+  ]
+}

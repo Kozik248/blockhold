@@ -47,7 +47,7 @@ func is_available() -> bool:
 		and voxel_world.get_voxel_material(cell) > Catalog.BlockType.AIR
 
 
-func chop() -> bool:
+func chop(activated: Callable = Callable()) -> bool:
 	if not is_available():
 		return false
 	var drop_origin := global_position
@@ -56,7 +56,10 @@ func chop() -> bool:
 	_remove_tree()
 	for i in range(LOG_COUNT):
 		var offset := Vector3((i - 1) * 0.28, 0.65 + i * 0.58, 0.0)
-		voxel_world.spawn_debris(WOOD_MATERIAL, drop_origin + offset)
+		if activated.is_valid():
+			voxel_world.get_debris_pool().request_spawn(WOOD_MATERIAL, drop_origin + offset, false, {}, activated)
+		else:
+			voxel_world.spawn_debris(WOOD_MATERIAL, drop_origin + offset)
 	return true
 
 
