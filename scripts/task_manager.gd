@@ -1008,6 +1008,25 @@ func get_next_task(
 		var da := Vector3(worker_pos).distance_squared_to(Vector3(a.target_cell))
 		var db := Vector3(worker_pos).distance_squared_to(Vector3(b.target_cell))
 		return a.id < b.id if is_equal_approx(da, db) else da < db)
+	# Preserve other task positions and explicit priorities. Within construction
+	# slots, finish the lower stage and its access/corners before upper walls
+	# erase the temporary stands needed by the rest of the same design.
+	var build_slots: Array[int] = []
+	var builds: Array[Dictionary] = []
+	for index in range(candidates.size()):
+		if candidates[index].type == TaskType.BUILD:
+			build_slots.append(index)
+			builds.append(candidates[index])
+	builds.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a.get("intent_priority", 0) != b.get("intent_priority", 0): return a.get("intent_priority", 0) > b.get("intent_priority", 0)
+		if a.target_cell.y != b.target_cell.y: return a.target_cell.y < b.target_cell.y
+		var ar := _construction_access_rank(a.target_cell)
+		var br := _construction_access_rank(b.target_cell)
+		if ar != br: return ar < br
+		var da := Vector3(worker_pos).distance_squared_to(Vector3(a.target_cell))
+		var db := Vector3(worker_pos).distance_squared_to(Vector3(b.target_cell))
+		return a.id < b.id if is_equal_approx(da, db) else da < db)
+	for index in range(build_slots.size()): candidates[build_slots[index]] = builds[index]
 	for candidate in candidates:
 		if candidate not in tasks or candidate.state != TaskState.PENDING:
 			continue
@@ -1035,6 +1054,16 @@ func get_next_task(
 			or nearest.state != TaskState.RESERVED or nearest.owner_id != worker_id:
 		return {}
 	return nearest
+
+func _construction_access_rank(cell: Vector3i) -> int:
+	var state: Dictionary = _world.get_blueprint_state(cell)
+	if state.get("id", 0) == Catalog.BlockType.STAIRS: return 0
+	var sides: Array[bool] = []
+	for direction: Vector3i in [Vector3i.LEFT, Vector3i.RIGHT, Vector3i.FORWARD, Vector3i.BACK]:
+		var neighbor := cell + direction
+		sides.append(_world.has_blueprint(neighbor) or Catalog.is_buildable(_world.get_voxel_material(neighbor)))
+	if (sides[0] or sides[1]) and (sides[2] or sides[3]) and not (sides[0] and sides[1]) and not (sides[2] and sides[3]): return 1
+	return 2
 
 
 func take_build_resource(task_id: int, owner_id: int) -> Catalog.BlockType:

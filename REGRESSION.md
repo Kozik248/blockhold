@@ -19,7 +19,10 @@ Próba wybranych zestawów:
 pliki niezależnie od grupy. Zestawy wymagające GPU zawsze uruchamiają renderowanie;
 `-Group gpu -Test summon_ui_test.gd` wymusza dodatkową próbę UI na GPU.
 
-Aktualnie jest 194 zestawów: 160 headless, 32 GPU i 2 długie benchmarki.
+Aktualnie jest 204 zestawów: 168 headless, 34 GPU i 2 długie benchmarki.
+M4 dodaje `multistorey_build_*`: budowę schodów i pięciopoziomowej wieży,
+Save/Load w trakcie, zachowanie tożsamości i płatności, rzeczywiste wejście
+na górny poziom oraz zejście po zakończeniu, także na GPU.
 M4 dodaje `build_shapes_*`: całe warstwy/ściany/obwody, limit generowania,
 grupowe undo, rzeczywistą budowę, bezpieczny powrót oraz przyciski i 720p.
 M4 dodaje `blueprint_move_*`: nakładanie z własnym źródłem, cztery kierunki,

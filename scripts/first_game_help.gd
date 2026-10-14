@@ -41,6 +41,8 @@ static func worker_reason(worker: WorkerAI, snapshot: Dictionary = {}) -> String
 		return "Samodzielna praca jest wyłączona. Wybierz Do pracy."
 	if worker.assigned_marker() != null:
 		return "Cywil należy do flagi: czeka na wydobycie lub odbiór urobku. Do pracy zwalnia przydział."
+	var build_reason := worker.build_access_reason()
+	if not build_reason.is_empty(): return build_reason
 	if not worker._skipped_tasks.is_empty():
 		return "Ostatnia próba dojścia do zlecenia nie powiodła się. Sprawdź schody i wolne dojście; cywil ponowi próbę."
 	var manager := worker._tasks

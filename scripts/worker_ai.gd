@@ -11,6 +11,10 @@ var _preserve_move_on_graph := false
 var _traffic_retry := 0.0
 var _traffic_waited := 0.0
 var _traffic_waiting := false
+var _traffic_resume_goal := Vector3i(-1,-1,-1)
+var _traffic_yield_for := 0
+var _traffic_yield_cell := Vector3i(-1,-1,-1)
+var _traffic_yield_seen := false
 var _order_retry := 0.0
 ## PoC ruchu po grafie. Origin = stopy; kapsułka zajmuje < 2 m wysokości.
 ## Ruch przez CharacterBody3D; wspólny motor schodów i swobodnego spadania.
@@ -120,6 +124,7 @@ var _marker_navigation_waiting := false
 var _marker_navigation_state: State = State.IDLE
 var _marker_retry_time := 0.0
 var _build_exit_cache: Dictionary = {}
+var _build_access_failure: Dictionary = {} # Transient evidence from actual planning, never saved.
 var _marker_excluded_cells: Array[Vector3i] = []
 ## Liczniki diagnostyczne; nie są częścią zapisu stanu gry.
 var polling_metrics := {"task_polls": 0, "threat_scans": 0, "knight_scans": 0,
@@ -147,6 +152,8 @@ func serialize() -> Dictionary:
 	record.equipment_resource_id = get_equipment_resource_id()
 	record.equipment_key = Equipment.key_for_role(role) if role == Role.KNIGHT and health > 0 else ""
 	var order := unit_order.duplicate(true)
+	if _traffic_resume_goal.x >= 0 and state == State.IDLE and order.kind == Orders.Kind.AUTO:
+		order = Orders.create(Orders.Kind.MOVE,_traffic_resume_goal)
 	if order.kind == Orders.Kind.ATTACK and not _valid_enemy(_world.resolve_entity(order.target_id)):
 		order = Orders.create()
 	record.unit_order = order
@@ -663,6 +670,48 @@ func move_to(target_cell: Vector3i) -> bool:
 	return true
 
 
+func traffic_yield_to(route: Array[Vector3i], requester: WorkerAI, lease_cell := Vector3i(-1,-1,-1)) -> bool:
+	if not _at_anchor or route.size() < 2 or route[0] != current_cell or _traffic_resume_goal.x >= 0: return false
+	if _path.is_empty() and (state != State.IDLE or is_moving): return false
+	_traffic_resume_goal = _path.back() if not _path.is_empty() else current_cell
+	_traffic_yield_for = _world.get_entity_id(requester)
+	_traffic_yield_cell = lease_cell if lease_cell.x >= 0 else current_cell
+	_traffic_yield_seen = false
+	_traffic_retry = 0.0
+	_traffic_waited = 0.0
+	_traffic_waiting = false
+	return _follow_traffic_route(route)
+
+func _follow_traffic_route(route: Array[Vector3i]) -> bool:
+	if route.is_empty() or route[0] != current_cell: return false
+	_path = route.duplicate()
+	_path_index = 1
+	_reset_movement_watchdog()
+	if route.size() == 1:
+		_finish()
+	else:
+		is_moving = true
+		_begin_segment(_path[1])
+	return true
+
+func _clear_traffic_yield() -> void:
+	_traffic_resume_goal = Vector3i(-1,-1,-1)
+	_traffic_yield_for = 0
+	_traffic_yield_cell = Vector3i(-1,-1,-1)
+	_traffic_yield_seen = false
+
+func _traffic_yield_released() -> bool:
+	var requester := _world.resolve_entity(_traffic_yield_for) as WorkerAI
+	if requester == null or not requester.is_alive(): return true
+	if requester.current_cell == _traffic_yield_cell or not requester._at_anchor and requester._segment_to == _traffic_yield_cell:
+		_traffic_yield_seen = true
+		if not requester.is_moving and requester.unit_order.kind != Orders.Kind.STOP:
+			return not _pathfinder.find_path_avoiding_cells(current_cell,_traffic_resume_goal,[requester.current_cell]).is_empty()
+		return false
+	if _traffic_yield_seen or not requester.is_moving: return true
+	var index := requester._path.find(_traffic_yield_cell)
+	return index < 0 or index < requester._path_index
+
 func _begin_segment(next_cell: Vector3i) -> bool:
 	if _marker_navigation_waiting:
 		_hold_marker_navigation()
@@ -675,6 +724,7 @@ func _begin_segment(next_cell: Vector3i) -> bool:
 		return false
 	if _traffic_retry > 0.0: return false
 	if not _world.worker_traffic.request_step(self, next_cell):
+		if _traffic_resume_goal.x >= 0 and not _at_anchor: return true
 		_traffic_waiting = true
 		_traffic_retry = 0.2
 		if _traffic_waited >= 0.5 and not _path.is_empty():
@@ -686,6 +736,7 @@ func _begin_segment(next_cell: Vector3i) -> bool:
 				_traffic_retry = 0.0
 				return _begin_segment(_path[1])
 			_world.worker_traffic.request_step(self, next_cell, true)
+			if _traffic_resume_goal.x >= 0 and not _at_anchor: return true
 		return false
 	_traffic_waiting = false
 	_traffic_waited = 0.0
@@ -738,8 +789,35 @@ func _physics_process(delta: float) -> void:
 		Locomotion.tick_idle(self, delta)
 		_update_visual_feedback(delta, false)
 		return
+	if _traffic_resume_goal.x >= 0 and not is_moving:
+		if autonomy_enabled and role == Role.CIVILIAN and unit_order.kind == Orders.Kind.AUTO:
+			_scan_threats(delta)
+		if _traffic_resume_goal.x >= 0:
+			if _traffic_retry <= 0.0 and not current_task.is_empty() and not _tasks.owns_task(current_task.id,get_instance_id()):
+				abort_task("Zlecenie anulowano podczas ustępowania — odkładam ładunek.")
+				return
+			if _traffic_retry <= 0.0 and _traffic_yield_released():
+				var goal := _traffic_resume_goal
+				var recipient := _world.resolve_entity(_traffic_yield_for) as WorkerAI
+				var route: Array[Vector3i] = []
+				if recipient != null:
+					var terminal: Vector3i = recipient._path.back() if not recipient._path.is_empty() else recipient.current_cell
+					route = _pathfinder.find_path_avoiding_cells(current_cell,goal,[terminal])
+				_clear_traffic_yield()
+				_traffic_waiting = false
+				_traffic_waited = 0.0
+				_traffic_retry = 0.0
+				var resumed := _follow_traffic_route(route) if not route.is_empty() else move_to(goal)
+				if not resumed:
+					_traffic_resume_goal = goal
+					_traffic_waiting = true
+					_traffic_retry = 0.2
+			if not is_moving:
+				Locomotion.tick_idle(self,delta)
+				_update_visual_feedback(delta,false)
+				return
 	var manual_order := false
-	if not _restored_step_pending and (not controlled_step or is_on_floor()):
+	if _traffic_resume_goal.x < 0 and not _restored_step_pending and (not controlled_step or is_on_floor()):
 		manual_order = _tick_unit_order(delta)
 	if autonomy_enabled and not manual_order and not _restored_step_pending and state != State.DIRECT_MOVE:
 		if _restored_cargo_pending and not is_moving:
@@ -750,7 +828,7 @@ func _physics_process(delta: float) -> void:
 				_tick_knight(delta)
 		elif is_instance_valid(_tasks):
 			_scan_threats(delta)
-			_tick_brain(delta)
+			if _traffic_resume_goal.x < 0: _tick_brain(delta)
 	if not is_moving:
 		Locomotion.tick_idle(self, delta)
 		_contact_initialized = true
@@ -977,6 +1055,10 @@ func _finish() -> void:
 	velocity = Vector3.ZERO
 	_feedback.update_motion(false, 0.0)
 	_path.clear()
+	if _traffic_resume_goal.x >= 0:
+		_traffic_waiting = true
+		_traffic_retry = 0.2
+		return # A siding is never the completion of the original work/order.
 	if state == State.DIRECT_MOVE:
 		# Na końcu ramki obie role są IDLE. AI może wrócić do kolejki lub
 		# patrolowania dopiero przy kolejnym ticku, nigdy w trakcie rozkazu.
@@ -1008,6 +1090,7 @@ func configure_tasks(manager: TaskManager, _legacy_warehouse: Vector3i) -> void:
 
 
 func clear_assignment() -> void:
+	_clear_traffic_yield()
 	set_selected(false)
 	_reset_movement_watchdog()
 	_restored_cargo_pending = false
@@ -1042,6 +1125,7 @@ func clear_assignment() -> void:
 
 
 func abort_task(reason: String) -> void:
+	_clear_traffic_yield()
 	_traffic_retry = 0.0
 	_traffic_waited = 0.0
 	_traffic_waiting = false
@@ -1665,7 +1749,7 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 		var seen: Dictionary = {}
 		for supported: Vector3i in _world.get_blueprint_support_cells(task.target_cell):
 			for direction: Vector3i in VoxelPathfinder.CARDINAL:
-				for offset_y in range(-2, 1):
+				for offset_y in range(-3, 1):
 					var candidate := supported + direction + Vector3i.UP * offset_y
 					if not seen.has(candidate):
 						seen[candidate] = true
@@ -1695,6 +1779,9 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 	var best := Vector3i(-1, -1, -1)
 	var best_warehouse := Vector3i(-1, -1, -1)
 	var best_cost := INF
+	var work_stand_found := false
+	var free_stand_found := false
+	var route_found := false
 	var start := _planning_start()
 	if from_cell.x >= 0:
 		start = from_cell
@@ -1704,11 +1791,14 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 			if marker != null and marker.task_type == TaskMarker3D.TaskType.TUNNEL and cell.y != marker.tunnel_floor(): continue
 		if not _pathfinder.is_walkable(cell) or not _in_reach(task, cell):
 			continue
+		work_stand_found = true
 		if not _world.worker_traffic.stand_available(self, cell): continue
+		free_stand_found = true
 		polling_metrics.path_queries += 1
 		var route := _pathfinder.find_path(start, cell)
 		if route.is_empty():
 			continue
+		route_found = true
 		var warehouse := Vector3i(-1, -1, -1)
 		if task.type == TaskManager.TaskType.HAUL and not task.get("build_pickup", false):
 			var hauling_resource := _tasks.get_resource(task)
@@ -1725,13 +1815,47 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1)) -> Vect
 			best_warehouse = warehouse
 	if best_warehouse.x >= 0:
 		_warehouse = best_warehouse
+	if task.type == TaskManager.TaskType.BUILD and task.has("id"):
+		if best.x >= 0:
+			_build_access_failure.clear()
+		else:
+			_build_access_failure = {"task": task.id, "target": task.target_cell,
+				"construction": _world.get_construction_id(task.target_cell, true),
+				"graph": _pathfinder.graph_revision, "occupancy": _pathfinder.occupancy_revision,
+				"actor_cell": current_cell, "at": Time.get_ticks_msec(),
+				"code": "STAND" if not work_stand_found else ("TRAFFIC" if not free_stand_found else ("ROUTE" if not route_found else "EXIT"))}
 	return best
+
+## Read only: HUD reports a recent failed attempt, without running another A*.
+func build_access_reason() -> String:
+	var evidence := _build_access_failure
+	if evidence.is_empty() or _pathfinder._ordinary_pending or evidence.actor_cell != current_cell \
+			or evidence.graph != _pathfinder.graph_revision or evidence.occupancy != _pathfinder.occupancy_revision \
+			or Time.get_ticks_msec() - int(evidence.at) > 5000 \
+			or _world.get_construction_id(evidence.target, true) != int(evidence.construction): return ""
+	var pending := false
+	for task: Dictionary in _tasks.tasks:
+		if task.id == evidence.task and task.state == TaskManager.TaskState.PENDING:
+			pending = true
+			break
+	if not pending: return ""
+	var target := str(evidence.target)
+	match evidence.code:
+		"STAND": return "Brak stanowiska pracy na wysokości projektu %s. Zbuduj schody lub pomost; sprawdź prześwit i zasięg." % target
+		"TRAFFIC": return "Stanowiska przy projekcie %s zajmują inne jednostki. Cywil ponowi próbę po zwolnieniu miejsca." % target
+		"ROUTE": return "Brak drogi od materiałów do stanowiska przy projekcie %s. Sprawdź schody, bramy i ciągłość pomostu." % target
+		"EXIT": return "Budowa projektu %s odcięłaby drogę powrotną. Pozostaw wyjście lub zaplanuj inne dojście przed zamknięciem konstrukcji." % target
+	return ""
 
 func _build_exit_available(task: Dictionary, stand: Vector3i, return_cell: Vector3i) -> bool:
 	var blueprint: Dictionary = _world.get_blueprint_state(task.target_cell)
 	if blueprint.is_empty(): return false
+	var peers: Array = []
+	for actor: WorkerAI in _world.get_workers():
+		if actor != self and actor.state != State.FALLING:
+			peers.append({"id": _world.get_entity_id(actor), "start": actor._planning_start()})
 	var key := {"task": task.get("id", 0), "construction": blueprint.get("construction_id", 0), "block": blueprint.id, "rotation": blueprint.rotation, "stand": stand, "return_cell": return_cell,
-		"graph": _pathfinder.graph_revision, "occupancy": _pathfinder.occupancy_revision}
+		"graph": _pathfinder.graph_revision, "occupancy": _pathfinder.occupancy_revision, "peers": peers}
 	if _build_exit_cache.get("key", {}) == key: return _build_exit_cache.available
 	var blocked: Array[Vector3i] = []
 	for occupied: Vector3i in _world._footprint(task.target_cell, blueprint.id as Catalog.BlockType, blueprint.rotation):
@@ -1739,6 +1863,15 @@ func _build_exit_available(task: Dictionary, stand: Vector3i, return_cell: Vecto
 			var cell := occupied - Vector3i.UP * below
 			if cell not in blocked: blocked.append(cell)
 	var available := not _pathfinder.find_path_avoiding_cells(stand, return_cell, blocked).is_empty()
+	if available:
+		for peer: Dictionary in peers:
+			var start: Vector3i = peer.start
+			# Do not freeze unrelated work because somebody was already stranded.
+			# A committed step is represented by its destination, not its source.
+			if _pathfinder.find_path(start, return_cell).is_empty(): continue
+			if start in blocked or _pathfinder.find_path_avoiding_cells(start, return_cell, blocked).is_empty():
+				available = false
+				break
 	_build_exit_cache = {"key": key, "available": available}
 	return available
 
@@ -1813,9 +1946,15 @@ func _build_work_cell(task: Dictionary, stand: Vector3i) -> Vector3i:
 			return Vector3i(-1, -1, -1)
 	for supported: Vector3i in _world.get_blueprint_support_cells(task.target_cell):
 		var offset := stand - supported
-		if absi(offset.x) + absi(offset.z) != 1 or offset.y < -2 or offset.y > 0:
+		if absi(offset.x) + absi(offset.z) != 1 or offset.y < -3 or offset.y > 0:
 			continue
-		if _can_reach_position(stand, Vector3(supported) + Vector3.ONE * 0.5, supported):
+		# Reach the visible surface, not an artificial point inside the ghost.
+		# The centre ray can pass through its supporting lower column even
+		# when the front/bottom corner is visibly within the existing 2 m reach.
+		var hand := feet + Vector3.UP * 0.85
+		var face := hand.clamp(Vector3(supported), Vector3(supported) + Vector3.ONE)
+		face += (hand - face).normalized() * 0.005
+		if _can_reach_position(stand, face, supported):
 			return supported
 	return Vector3i(-1, -1, -1)
 

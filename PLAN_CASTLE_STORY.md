@@ -1886,3 +1886,120 @@ Skonsolidowany odbiór: **192 profile PASS, 0 FAIL** (160 CPU i 32 GPU), według
 [Końcowy odbiór](output/implementation-2026-10-14-acceptance.json),
 [pełne logi wraz z pierwotnymi błędami](output/implementation-2026-10-14-logs.zip).
 Zmiany źródeł i wyniki wcześniejszych etapów zachowano. Historyczne śledzone obrazy przywrócono z HEAD; nowe obrazy funkcji i raporty pozostają.
+
+### M4 — rzeczywista budowa na wysokości po checkpointcie (14.10.2026, kolejna sesja)
+
+Potwierdzono reset limitu (0% wykorzystania) i wznowiono otwarte etapy.
+Dodano scenariusz pięciopoziomowej wieży oraz schodów: 14 prefabów opłaconych
+11 fizycznymi kamieniami i 3 deskami. Pracownik sam buduje dostęp, wznawia
+pracę po Save/Load w trakcie fundamentów, rzeczywiście wchodzi na górny
+poziom i wraca na ziemię przez normalny rozkaz MOVE. Wszystkie zaplanowane
+ID konstrukcji zachowano, każde pierwotne ID zasobu zużyto dokładnie raz,
+nie pozostał niezapłacony materiał ani niesiony ładunek.
+
+Końcowe próby: CPU 49 asercji PASS, GPU 50 asercji PASS,
+source_changed=false. Obraz GPU obejrzano. Pierwsza dodatkowa asercja
+wysokości miała błędne przesunięcie 0,85 m (origin WorkerAI oznacza stopy);
+poprawiono pomiar oraz odłączenie obserwatora przed zwolnieniem sceny.
+Pierwotne logi zachowano w odbiorze. Nie zmieniano reguł symulacji, ponieważ
+ten scenariusz przeszedł na istniejącym budowaniu. Nie zamyka całego M4:
+wielopiętrowy zamek z pomieszczeniami, mosty linowe i pełny katalog nadal
+wymagają dalszej implementacji i własnych prób.
+
+[Odbiór](output/m4-multistorey-acceptance.json),
+[wszystkie próby](output/m4-multistorey-logs.zip),
+[obraz](output/multistorey-built.png). Katalog ma teraz 196 zestawów:
+161 CPU, 33 GPU i 2 długie benchmarki.
+
+### M4 — szczegółowa diagnoza odrzuconej budowy (14.10.2026)
+
+WorkerAI zapisuje przejściowy wynik rzeczywistej próby dostępu do budowy.
+HUD wskazuje konkretny projekt i rozróżnia brak stanowiska na wysokości,
+zajęte stanowiska, brak trasy oraz odcięcie wyjścia przez przyszły blok.
+Nie wykonuje dodatkowego A* ani rezerwacji podczas odświeżania opisu.
+Wynik jest związany z ID zadania i konstrukcji, pozycją cywila, rewizjami
+grafu/zajętości i krótkim czasem ważności. Znikający projekt nie pozostawia
+ostrzeżenia. Udana próba usuwa starą diagnozę.
+
+Test przed implementacją wykazał brak szczegółowego opisu wysokiego celu.
+Końcowa dobrana regresja: 7/7 PASS (5 CPU, 2 GPU), source_changed=false.
+Potwierdza brak wysokiego stanowiska, lokalizację, brak mutacji przez HUD,
+wygaszanie po ruchu/grafie/anulowaniu oraz dotychczasowe budowanie i UI.
+Dedykowane próby TRAFFIC/ROUTE/EXIT pozostają następnym zadaniem; nie zamknięto
+całego M4. Katalog ma 197 zestawów: 162 CPU, 33 GPU i 2 długie benchmarki.
+[Reguły](BUILD_ACCESS_DIAGNOSTICS.md), [odbiór](output/m4-access-acceptance.json),
+[logi z pierwotnymi próbami](output/m4-access-logs.zip).
+
+Uzupełnienie: wszystkie cztery przyczyny sprawdzono przez rzeczywiste
+próby planowania na danych świata. Zatrzymani cywile blokują stanowiska;
+wyrwa w podłożu oddziela zapas od dostępnego celu; budowa ostatniego stopnia
+odcięłaby wyjście z dachu. Odsunięcie jednostek i odbudowa przejścia
+przywracają pracę. Ostatnia para: 21 asercji CPU i 33 GPU PASS,
+source_changed=false. GPU sprawdza tekst czterech opisów, odstęp paneli
+w 720p i obrazy, które obejrzano. Odbiór ma teraz 8 profili PASS (5 CPU,
+3 GPU). Pierwotne błędy fixture zachowano w logach.
+
+Rozpoczęto następny scenariusz: czterech budowniczych i dwukondygnacyjny
+zamek z bramą, wewnętrznymi schodami i checkpointem. Jego wynik nie jest
+jeszcze potwierdzony. Katalog ma 199 zestawów (163 CPU, 34 GPU, 2 długie).
+
+Próby większego zamku: pierwotne CPU zakończyło się nieukończoną budową
+po 237 s. Powtórka z pomiarem postępu zakończyła się po 232 s;
+ślad pokazuje dalsze ukończone prefaby, marsz i pracę, więc sam wynik
+nie dowodzi pełnego zastoju. Scenariusz ma 91 prefabów i czterech budowniczych,
+co wymaga dłuższego budżetu niż test 14-prefabowej wieży. Następna próba
+ma limit etapu 600 s i dodatkowe odrzucenie po 60 s bez ukończonego prefabu.
+Nie zwiększa czasu pracy ani prędkości jednostek; oryginalne błędy pozostają
+w output/m4-castle-initial-cpu.json oraz output/m4-castle-trace-cpu.json.
+Bieżący przebieg: output/m4-castle-budget-cpu.json. Odbiór zamku nadal otwarty.
+
+### M4/M2 — kolejność budowy, zasięg i wejście w tłumie (14.10.2026)
+
+Dłuższa próba potwierdziła minutę bez postępu przy 47 pozostałych projektach,
+więc sam dłuższy timeout nie rozwiązywał problemu. Test izolowany wykazał,
+że dotychczasowy wybór stanowiska chronił własne wyjście, lecz mógł zamknąć
+jedyne wyjście innemu cywilowi. Kontrola obejmuje teraz pozostałych żywych
+pracowników z istniejącą trasą; bierze ich rozpoczęte kroki i uwzględnia
+zmianę pozycji w cache. Konstrukcyjne miejsca w kolejce są porządkowane
+od niższych poziomów, najpierw schody i narożniki. Jawne priorytety oraz
+pozycje innych rodzajów zadań pozostają wiążące. Pierwsze trzy dobrane testy
+(ochrona drugiego cywila, kolejność i trwałe intencje) przeszły.
+
+Poprawiono fixture zamku: poprzednie podesty były za krótkie za belką bramy
+i na końcu schodów. Wariant 5×7 ma 116 prefabów, 112 fizycznych kamieni
+i 6 desek, z podestami i schodami do drugiej kondygnacji. Nie zmniejsza
+zakresu próby. Kolejna próba utknęła przy 71 projektach. Test zasięgu przed
+poprawką wykazał, że promień do środka projektu przechodził przez niższą
+kolumnę. Budowa korzysta teraz z punktu na obrysie komórki zwróconego ku
+ręce, zachowując limit 2 m i test widoczności. Trzeci poziom jest dostępny
+z ziemi; czwarty nadal wymaga wyższego rzeczywistego stanowiska. Cztery
+dobrane zestawy przeszły. Osobny test fizyczny schodów przechodzi wszystkie
+cztery obroty, wejście/zejście i brak gotowego górnego podestu (24 asercje);
+nie zmieniano motoru tylko na podstawie podejrzenia.
+
+Budowa doszła do 48 pozostałych projektów, gdzie cztery jednostki blokowały
+jedno wejście. Izolowany test przed poprawką odtworzył ten układ po Load.
+Ruch cywilów dopuszcza teraz chwilowy postój poza pozostałą trasą jednostki
+z pierwszeństwem, do dwóch kroków od miejsca ustąpienia. Zachowuje zadanie,
+ładunek i pierwotny cel; czeka aż jednostka z pierwszeństwem minie zwolnione
+pole, zamiast od razu wracać i blokować je ponownie. Stop i utrata życia
+nie są nadpisywane. Stan ustępowania jest przejściowy; zapis zachowuje
+oryginalne rozkazy i rozpoczęty fizyczny krok. Pierwsza dobrana regresja:
+3 profile PASS, w tym 8 asercji nowej próby wejścia po Load i odstęp kapsuł.
+
+Pełna próba zamku z ustępowaniem nadal trwa:
+output/m4-castle-siding-cpu.json. Odbiór zamku pozostaje otwarty.
+Katalog ma 204 zestawy: 168 CPU, 34 GPU i 2 długie benchmarki.
+
+Rozszerzenie ustępowania wykryło regresje zachowania celów; nie pominięto
+starych asercji. Kontrola obejmuje teraz łańcuch oczekujących, powrót
+bez przechodzenia przez końcowy cel odbiorcy i głębsze cele w ciasnym
+korytarzu, również gdy ich jednostka chwilowo stoi w zatoczce.
+Szukanie zatoczki jest ograniczone do czterech kroków i omija zarezerwowane
+cele innych przemieszczających się jednostek. Bezczynny cywil bez aktywnej
+intencji zachowuje dawną możliwość ustąpienia i zwykłą autonomię; jednostka
+z ruchem/zadaniem zachowuje swój pierwotny cel. Ostatnia dobrana regresja:
+3/3 PASS (cykl 8 asercji, dotychczasowy ruch 14, zatoczka 8), bez zmiany
+asercji celów i odstępu. Ślady diagnostyczne usunięto z produkcyjnego kodu.
+Pełną budowę wznowiono w output/m4-castle-queued-siding-cpu.json;
+wynik nadal nie jest potwierdzony. Na ostatnim odczycie pozostało 31% limitu.

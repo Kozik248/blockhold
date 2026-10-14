@@ -1,0 +1,112 @@
+{
+  "stage": "M4 diagnoza dostepu do budowy",
+  "passed": 8,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m4-access-baseline.json",
+    "m4-access-baseline-ready.json",
+    "m4-access-baseline-round.json",
+    "m4-access-initial-cpu.json",
+    "m4-access-regression.json",
+    "m4-access-cases-cpu.json",
+    "m4-access-cases-final.json",
+    "m4-access-cases-retry.json",
+    "m4-access-cases-render-final.json"
+  ],
+  "profiles": [
+    {
+      "test": "work_diagnostics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: work diagnostics (32 checks, 0 failures)."
+      ],
+      "report": "m4-access-regression.json",
+      "run_id": "20261014-100926-624",
+      "source_changed": false
+    },
+    {
+      "test": "build_access_diagnostics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: build access diagnostics (21 checks, 0 failures)."
+      ],
+      "report": "m4-access-cases-render-final.json",
+      "run_id": "20261014-101909-012",
+      "source_changed": false
+    },
+    {
+      "test": "build_shapes_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: build shapes native (12 checks, 0 failures)."
+      ],
+      "report": "m4-access-regression.json",
+      "run_id": "20261014-100926-624",
+      "source_changed": false
+    },
+    {
+      "test": "build_access_diagnostics_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: build access diagnostics (33 checks, 0 failures)."
+      ],
+      "report": "m4-access-cases-render-final.json",
+      "run_id": "20261014-101909-012",
+      "source_changed": false
+    },
+    {
+      "test": "multistorey_build_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: multistorey construction native (49 checks, 0 failures)."
+      ],
+      "report": "m4-access-regression.json",
+      "run_id": "20261014-100926-624",
+      "source_changed": false
+    },
+    {
+      "test": "first_game_help_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: first game help (24 checks, 0 failures)."
+      ],
+      "report": "m4-access-regression.json",
+      "run_id": "20261014-100926-624",
+      "source_changed": false
+    },
+    {
+      "test": "first_game_help_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: first game help input (18 checks, 0 failures)."
+      ],
+      "report": "m4-access-regression.json",
+      "run_id": "20261014-100926-624",
+      "source_changed": false
+    },
+    {
+      "test": "work_diagnostics_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: work diagnostics input (12 checks, 0 failures)."
+      ],
+      "report": "m4-access-regression.json",
+      "run_id": "20261014-100926-624",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Cztery rzeczywiste przyczyny: wysokosc, zajete stanowiska, przerwana droga, odciecie wyjscia.",
+    "Ostatnia para CPU/GPU source_changed=false; 21 CPU i 33 GPU asercje, cztery obrazy GPU w 720p.",
+    "Pierwotne bledy fixture i proby przed implementacja zachowano."
+  ]
+}

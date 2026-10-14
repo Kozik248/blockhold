@@ -1,0 +1,41 @@
+{
+  "stage": "M4 budowa na wysokosci z checkpointem",
+  "passed": 2,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m4-multistorey-cpu.json",
+    "m4-multistorey-height.json",
+    "m4-multistorey-height-retry.json",
+    "m4-multistorey-final.json"
+  ],
+  "profiles": [
+    {
+      "test": "multistorey_build_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: multistorey construction native (49 checks, 0 failures)."
+      ],
+      "report": "m4-multistorey-final.json",
+      "run_id": "20261014-100123-803",
+      "source_changed": false
+    },
+    {
+      "test": "multistorey_build_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: multistorey construction native (50 checks, 0 failures)."
+      ],
+      "report": "m4-multistorey-final.json",
+      "run_id": "20261014-100123-803",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Test rzeczywistej fizyki: 14 prefabow, 11 kamieni i 3 deski, pieciopoziomowa wieza ze schodami.",
+    "Końcowe CPU i GPU na niezmienionych zrodlach; zachowano bledny poczatkowy pomiar wysokosci i poprawiono obserwator w fixture.",
+    "Nie zamyka calego M4 ani nie zastępuje budowy wielopietrowego zamku i mostu linowego."
+  ]
+}
