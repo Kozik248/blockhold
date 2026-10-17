@@ -546,6 +546,7 @@ func _create_bottom_bar() -> void:
 		selection_class_buttons[int(entry[0])] = button
 	selection_slot_option = OptionButton.new()
 	selection_slot_option.custom_minimum_size = Vector2(64, 34)
+	selection_slot_option.focus_mode = Control.FOCUS_NONE
 	for slot in range(1, 10): selection_slot_option.add_item("Gr. %d" % slot)
 	selection_tools_row.add_child(selection_slot_option)
 	selection_store_button = _button(selection_tools_row, "StoreSelectionGroup", "Zapisz", Vector2(64, 34))
@@ -559,10 +560,12 @@ func _create_bottom_bar() -> void:
 	forestry_zone_toggle = CheckBox.new()
 	forestry_zone_toggle.name = "ForestryZone"
 	forestry_zone_toggle.text = "Trwała strefa"
+	forestry_zone_toggle.focus_mode = Control.FOCUS_NONE
 	forestry_zone_toggle.tooltip_text = "Alt + przeciągnij LPM: utwórz flagę wybranej pracy. Przypisz cywilów PPM; pusta strefa pozostaje."
 	_forestry_row.add_child(forestry_zone_toggle)
 	area_task_option = OptionButton.new()
 	area_task_option.name = "AreaTask"
+	area_task_option.focus_mode = Control.FOCUS_NONE
 	area_task_option.add_item("Drzewa")
 	area_task_option.add_item("Luźne surowce")
 	area_task_option.add_item("Tunel")
@@ -598,6 +601,7 @@ func _create_bottom_bar() -> void:
 	status_row.add_child(_craft_batch_row)
 	production_mode_option = OptionButton.new()
 	production_mode_option.name = "ProductionMode"
+	production_mode_option.focus_mode = Control.FOCUS_NONE
 	for label: String in ["Partie", "Ciągle", "Do zapasu", "Wyłącz"]:
 		production_mode_option.add_item(label)
 	production_mode_option.item_selected.connect(func(index: int):

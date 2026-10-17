@@ -345,6 +345,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if _hud.is_pointer_over_ui(event.position):
 			return # Sidebar/scroll gestures never become queued world orders.
+		var focused := get_viewport().gui_get_focus_owner()
+		if focused != null:
+			focused.release_focus()
 		if not _world.can_issue_orders():
 			return
 		if event.button_index == MOUSE_BUTTON_LEFT:

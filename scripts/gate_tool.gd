@@ -28,6 +28,7 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", Color("f2cf58"))
 	column.add_child(title)
 	action = Button.new()
+	action.focus_mode = Control.FOCUS_NONE
 	action.custom_minimum_size.y = 36
 	column.add_child(action)
 	action.pressed.connect(func():
@@ -35,6 +36,7 @@ func _ready() -> void:
 			pending.append(world.make_world_command(Cmd.Kind.SET_GATE_OPEN, cell, {"open": world.get_voxel_material(cell) == C.BlockType.GATE})))
 	var close := Button.new()
 	close.text = "Zamknij panel"
+	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(panel.hide)
 	column.add_child(close)
 	world.world_reset.connect(_cancel)

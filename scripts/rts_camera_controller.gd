@@ -99,8 +99,10 @@ func _process(delta: float) -> void:
 	var accepts_input := controls_enabled and _camera.is_current() and get_window().has_focus()
 	if not accepts_input:
 		_end_orbit()
-	# Focused GUI controls own the keyboard (including text fields and menus).
-	if accepts_input and get_viewport().gui_get_focus_owner() == null:
+	# Focused GUI controls own the keyboard only when entering text.
+	var focus_owner := get_viewport().gui_get_focus_owner()
+	var text_editing := focus_owner is LineEdit or focus_owner is TextEdit
+	if accepts_input and not text_editing:
 		var move := Vector2(
 			float(CameraBindings.pressed("right")) - float(CameraBindings.pressed("left")),
 			float(CameraBindings.pressed("back")) - float(CameraBindings.pressed("forward")))
@@ -141,6 +143,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_MIDDLE:
+			var focused := get_viewport().gui_get_focus_owner()
+			if focused != null:
+				focused.release_focus()
 			if not _orbiting:
 				_previous_mouse_mode = Input.mouse_mode
 				_previous_mouse_position = get_viewport().get_mouse_position()

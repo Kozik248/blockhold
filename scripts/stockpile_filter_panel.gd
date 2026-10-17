@@ -28,6 +28,7 @@ func _ready() -> void:
 	stock_status.add_theme_font_size_override("font_size", 13)
 	column.add_child(stock_status)
 	kinds = OptionButton.new()
+	kinds.focus_mode = Control.FOCUS_NONE
 	_refresh_kinds()
 	column.add_child(kinds)
 	var row := HBoxContainer.new()
@@ -42,6 +43,7 @@ func _ready() -> void:
 	row.add_child(capacity)
 	apply_button = Button.new()
 	apply_button.text = "Zastosuj"
+	apply_button.focus_mode = Control.FOCUS_NONE
 	apply_button.pressed.connect(func():
 		if cell != INVALID: filter_requested.emit(cell, target_id, keys[kinds.selected], int(capacity.value)))
 	column.add_child(apply_button)

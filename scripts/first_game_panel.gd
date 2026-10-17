@@ -30,6 +30,7 @@ func _ready() -> void:
 	toggle.tooltip_text = toggle.text
 	toggle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	toggle.custom_minimum_size.y = 32
+	toggle.focus_mode = Control.FOCUS_NONE
 	toggle.pressed.connect(_toggle)
 	column.add_child(toggle)
 	content = VBoxContainer.new()
@@ -49,10 +50,12 @@ func _ready() -> void:
 	content.add_child(row)
 	previous = Button.new()
 	previous.text = "Wstecz"
+	previous.focus_mode = Control.FOCUS_NONE
 	previous.pressed.connect(func(): step = maxi(0, step - 1))
 	row.add_child(previous)
 	next = Button.new()
 	next.text = "Dalej"
+	next.focus_mode = Control.FOCUS_NONE
 	next.pressed.connect(func(): step = mini(4, step + 1))
 	row.add_child(next)
 	content.hide()

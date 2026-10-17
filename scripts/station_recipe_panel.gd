@@ -41,6 +41,7 @@ func _ready() -> void:
 	scroll.add_child(rows)
 	cancel_button = Button.new()
 	cancel_button.text = "Anuluj"
+	cancel_button.focus_mode = Control.FOCUS_NONE
 	cancel_button.pressed.connect(close)
 	column.add_child(cancel_button)
 	hide()
@@ -77,6 +78,7 @@ func open_for(world: VoxelWorldManager, selected: Vector3i, batches: int, mode: 
 	for key: String in keys:
 		var button := Button.new()
 		button.text = "%s · %s" % [C.craft_text(station,key), C.craft_work_text(station,key)]
+		button.focus_mode = Control.FOCUS_NONE
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size = Vector2(350,48)
 		button.pressed.connect(_choose.bind(key))
@@ -84,6 +86,7 @@ func open_for(world: VoxelWorldManager, selected: Vector3i, batches: int, mode: 
 		recipe_buttons[key] = button
 	for bundle: Dictionary in bundles:
 		var button := Button.new()
+		button.focus_mode = Control.FOCUS_NONE
 		var count := 0
 		var details: Array[String] = []
 		for item: Dictionary in bundle.recipes:

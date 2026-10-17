@@ -43,6 +43,7 @@ func _ready() -> void:
 	choices = OptionButton.new()
 	choices.fit_to_longest_item = false
 	choices.custom_minimum_size = Vector2(320,36)
+	choices.focus_mode = Control.FOCUS_NONE
 	column.add_child(choices)
 	choices.item_selected.connect(func(_index: int): _refresh())
 	requirements = Label.new()
@@ -61,11 +62,13 @@ func _ready() -> void:
 	column.add_child(status)
 	apply = Button.new()
 	apply.text = "Wybierz zestaw"
+	apply.focus_mode = Control.FOCUS_NONE
 	apply.custom_minimum_size.y = 36
 	column.add_child(apply)
 	apply.pressed.connect(_queue)
 	var close := Button.new()
 	close.text = "Zamknij panel"
+	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(_cancel)
 	column.add_child(close)
 	world.world_reset.connect(_cancel)

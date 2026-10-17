@@ -79,6 +79,7 @@ func _create_panel() -> void:
 	toggle.text = "Projekty"
 	toggle.position = Vector2(112, 24)
 	toggle.custom_minimum_size = Vector2(94, 34)
+	toggle.focus_mode = Control.FOCUS_NONE
 	hud._root.add_child(toggle)
 	hud.blueprint_library_button = toggle
 	panel = PanelContainer.new()
@@ -114,6 +115,7 @@ func _create_panel() -> void:
 	close_button.pressed.connect(func(): panel.hide(); _cancel())
 	names = OptionButton.new()
 	names.name = "Designs"
+	names.focus_mode = Control.FOCUS_NONE
 	column.add_child(names)
 	names.item_selected.connect(func(_index: int): _refresh_details())
 	select_button = _button(column, "Capture", "Zaznacz konstrukcje")
@@ -163,6 +165,7 @@ func _button(parent: Node, id: String, caption: String) -> Button:
 	var button := Button.new()
 	button.name = id
 	button.text = caption
+	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_font_size_override("font_size", 13)
 	parent.add_child(button)
 	return button
@@ -226,6 +229,9 @@ func _save_capture() -> void:
 	if error != OK: details.text = "Zapis nie powiódł się (%d). Układ pozostaje zaznaczony." % error; return
 	designs = updated
 	captured.clear()
+	if is_instance_valid(name_edit):
+		name_edit.text = ""
+		name_edit.release_focus()
 	_refresh()
 	names.select(designs.size() - 1)
 	_refresh_details()
@@ -282,6 +288,8 @@ func _cancel() -> void:
 	previews.clear()
 	preview_meshes.clear()
 	preview_cell = Vector3i(-1, -1, -1)
+	if is_instance_valid(name_edit) and name_edit.has_focus():
+		name_edit.release_focus()
 
 func _input(event: InputEvent) -> void:
 	if world.enable_controls and world.can_issue_orders() and event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed:

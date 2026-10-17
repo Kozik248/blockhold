@@ -30,6 +30,7 @@ func _ready() -> void:
 	automatic_targeting_button = CheckButton.new()
 	automatic_targeting_button.text = "Nowe cele"
 	automatic_targeting_button.tooltip_text = "Automatycznie wybieraj kolejnych przeciwników. Wyłączenie nie przerywa obecnego starcia ani rozkazów Atak / Idź i atakuj. Preferencja cywila zadziała po przezbrojeniu."
+	automatic_targeting_button.focus_mode = Control.FOCUS_NONE
 	automatic_targeting_button.set_pressed_no_signal(true)
 	automatic_targeting_button.toggled.connect(func(enabled: bool): automatic_targeting_requested.emit(enabled))
 	header.add_child(automatic_targeting_button)
@@ -41,6 +42,7 @@ func _ready() -> void:
 		var button := Button.new()
 		button.name = "Order_%d" % int(entry[0])
 		button.text = entry[1]
+		button.focus_mode = Control.FOCUS_NONE
 		button.custom_minimum_size = Vector2(124, 40)
 		button.pressed.connect(func(): order_requested.emit(int(entry[0])))
 		row.add_child(button)

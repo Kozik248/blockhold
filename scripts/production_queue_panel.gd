@@ -32,6 +32,7 @@ func _ready() -> void:
 	summary = Label.new()
 	column.add_child(summary)
 	view_option = OptionButton.new()
+	view_option.focus_mode = Control.FOCUS_NONE
 	view_option.add_item("Partie ręczne")
 	view_option.add_item("Automatyzacja")
 	view_option.add_item("Ścinanie")
@@ -51,10 +52,12 @@ func _ready() -> void:
 	column.add_child(pager)
 	back = Button.new()
 	back.text = "Wstecz"
+	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(func(): page = maxi(0, page - 1); refresh(_manager))
 	pager.add_child(back)
 	forward = Button.new()
 	forward.text = "Dalej"
+	forward.focus_mode = Control.FOCUS_NONE
 	forward.pressed.connect(func(): page += 1; refresh(_manager))
 	pager.add_child(forward)
 	hide()
@@ -123,6 +126,7 @@ func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 			row.add_child(priority)
 			var pause := Button.new()
 			pause.name = "Pause"
+			pause.focus_mode = Control.FOCUS_NONE
 			pause.custom_minimum_size.x = 76
 			pause.pressed.connect(func():
 				if is_policy:
@@ -136,6 +140,7 @@ func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 			var cancel := Button.new()
 			cancel.name = "Cancel"
 			cancel.text = "Usuń"
+			cancel.focus_mode = Control.FOCUS_NONE
 			cancel.custom_minimum_size.x = 66
 			cancel.pressed.connect(func():
 				if is_policy: policy_edit_requested.emit(policy_cell, id, 0, 1, false)

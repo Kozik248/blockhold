@@ -48,6 +48,7 @@ func enable_inspect_control() -> void:
 	inspect_button = Button.new()
 	inspect_button.name = "Inspect"
 	inspect_button.text = "Edytuj"
+	inspect_button.focus_mode = Control.FOCUS_NONE
 	inspect_button.add_theme_font_size_override("font_size", 13)
 	inspect_button.tooltip_text = "Otwórz rozmiar i położenie strefy także wtedy, gdy flagę zasłaniają drzewa."
 	inspect_button.pressed.connect(func(): inspect_requested.emit())
@@ -67,6 +68,7 @@ func set_filter_control(mask: int, resources: bool = false) -> void:
 		for index in range(names.size()):
 			var button := CheckBox.new()
 			button.text = names[index]
+			button.focus_mode = Control.FOCUS_NONE
 			button.add_theme_font_size_override("font_size", 13)
 			button.tooltip_text = "Wybiera nowe towary do zebrania. Niesiony materiał zostanie dostarczony." if resources else "Wybiera nowe cele. Rozpoczęta praca kończy się; pominięty blok zatrzymuje niższą warstwę."
 			button.toggled.connect(func(_enabled: bool):
@@ -110,6 +112,7 @@ func enable_activity_control(active: bool) -> void:
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		activity_button = Button.new()
 		activity_button.name = "Activity"
+		activity_button.focus_mode = Control.FOCUS_NONE
 		activity_button.add_theme_font_size_override("font_size", 13)
 		activity_button.mouse_filter = Control.MOUSE_FILTER_STOP
 		activity_button.pressed.connect(func(): activity_requested.emit())
