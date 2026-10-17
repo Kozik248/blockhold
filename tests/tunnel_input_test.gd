@@ -93,6 +93,14 @@ func _run() -> void:
 	await process_frame
 	await physics_frame
 	var flag_point := camera.unproject_position(marker.global_position + Vector3(0.3, 0.95, 0))
+	if hud.is_pointer_over_ui(flag_point):
+		scene.get_node("CameraBase").set_process(false)
+		var right := camera.global_basis.x
+		camera.global_position += right
+		var dx := camera.unproject_position(marker.global_position + Vector3(0.3,0.95,0)).x - flag_point.x
+		if absf(dx) > 0.001:
+			camera.global_position += right * ((hud.unit_orders_panel.get_global_rect().end.x + 40.0 - flag_point.x) / dx - 1.0)
+		flag_point = camera.unproject_position(marker.global_position + Vector3(0.3,0.95,0))
 	_check(not hud.is_pointer_over_ui(flag_point), "entrance flag picking is outside selected-unit panel")
 	await _motion(flag_point)
 	await _mouse(flag_point, true, MOUSE_BUTTON_RIGHT)

@@ -4,6 +4,7 @@ signal priority_requested(intent_id: int, priority: int)
 signal policy_edit_requested(cell: Vector3i, target_id: int, mode: int, limit: int, active: bool)
 const C = preload("res://scripts/block_catalog.gd")
 const Diagnostics = preload("res://scripts/work_diagnostics.gd")
+const MaterialBalance = preload("res://scripts/material_balance.gd")
 const PAGE_SIZE := 20
 var page := 0
 var summary: Label
@@ -14,6 +15,7 @@ var view_option: OptionButton
 var policy_view := false
 var harvest_view := false
 var other_view := false
+var materials_view := false
 var _row_nodes: Dictionary = {}
 var _manager: TaskManager
 
@@ -34,7 +36,8 @@ func _ready() -> void:
 	view_option.add_item("Automatyzacja")
 	view_option.add_item("Ścinanie")
 	view_option.add_item("Pozostałe zlecenia")
-	view_option.item_selected.connect(func(index: int): policy_view = index == 1; harvest_view = index == 2; other_view = index == 3; page = 0; refresh(_manager))
+	view_option.add_item("Materiały")
+	view_option.item_selected.connect(func(index: int): policy_view = index == 1; harvest_view = index == 2; other_view = index == 3; materials_view = index == 4; page = 0; refresh(_manager))
 	column.add_child(view_option)
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(360, 220)
@@ -59,12 +62,17 @@ func _ready() -> void:
 func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 	_manager = manager
 	if not is_instance_valid(manager): return
+	if materials_view:
+		if not visible: return
+		_refresh_materials(MaterialBalance.capture(manager,work_snapshot if not work_snapshot.is_empty() else Diagnostics.capture(manager)))
+		return
+	summary.tooltip_text = ""
 	var entries: Array[Dictionary] = []
 	if policy_view:
 		for cell: Vector3i in manager.production_policies:
 			var policy: Dictionary = manager.production_policies[cell]
 			entries.append({"intent_id": policy.target_id, "station_id": manager._world.get_voxel_material(cell),
-				"intent_active": policy.active, "state": TaskManager.TaskState.PENDING, "policy": policy})
+				"intent_active": policy.active, "recipe_key": str(policy.get("recipe_key", "")), "state": TaskManager.TaskState.PENDING, "policy": policy})
 	else:
 		for task: Dictionary in manager.tasks:
 			if task.has("intent_id") and _matches_view(task):
@@ -139,7 +147,7 @@ func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 		rows.move_child(row, index - first)
 		var active := bool(task.get("intent_active", true))
 		var state_text := "wstrzymane" if not active else ("w pracy" if task.state == TaskManager.TaskState.RESERVED else "czeka")
-		var output := _other_title(task) if other_view else ("Drzewo (%d, %d)" % [task.target_cell.x, task.target_cell.z] if harvest_view else C.resource_name(C.craft_output_material(int(task.station_id) as C.BlockType)))
+		var output := _other_title(task) if other_view else ("Drzewo (%d, %d)" % [task.target_cell.x, task.target_cell.z] if harvest_view else C.resource_name(C.craft_output_material(int(task.station_id) as C.BlockType, str(task.get("recipe_key", "")))))
 		if is_policy:
 			state_text = ("ciągle" if task.policy.mode == 1 else "cel %d" % int(task.policy.limit)) if active else "wstrzymane"
 		(row.get_node("Title") as Label).text = "%s · %s" % [output.capitalize(), state_text]
@@ -147,8 +155,59 @@ func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 		var priority := row.get_node("Priority") as SpinBox
 		priority.visible = not is_policy
 		priority.set_value_no_signal(int(task.get("intent_priority", 0)))
-		row.tooltip_text = _other_title(task) if other_view else ("Ścinanie drzewa · 3 kłody po rzeczywistej pracy" if harvest_view else "%s · %s" % [C.display_name(int(task.station_id) as C.BlockType), C.craft_text(int(task.station_id) as C.BlockType)])
+		row.tooltip_text = _other_title(task) if other_view else ("Ścinanie drzewa · 3 kłody po rzeczywistej pracy" if harvest_view else "%s · %s" % [C.display_name(int(task.station_id) as C.BlockType), C.craft_text(int(task.station_id) as C.BlockType, str(task.get("recipe_key", "")))])
 		if not diagnostics.is_empty(): row.tooltip_text += "\n" + _work_hint(manager, task, diagnostics)
+
+func _refresh_materials(entries: Array[Dictionary]) -> void:
+	page = clampi(page,0,maxi(0,ceili(entries.size()/float(PAGE_SIZE))-1))
+	var first := page*PAGE_SIZE
+	var last := mini(entries.size(),first+PAGE_SIZE)
+	summary.text = "Materiały · %d rodzajów · %d–%d" % [entries.size(),first+1 if last > first else 0,last]
+	summary.tooltip_text = "Pozostałe koszty aktywnych zleceń. Brak uwzględnia wolne, przydzielone i istniejące towary w drodze. Zamówione wyniki czekają na wykonanie i nie są jeszcze fizycznym zapasem."
+	back.disabled = page == 0
+	forward.disabled = last >= entries.size()
+	var visible_ids: Dictionary = {}
+	for index in range(first,last): visible_ids[-int(entries[index].material_id)] = true
+	for id: int in _row_nodes.keys():
+		if not visible_ids.has(id):
+			var row: Control = _row_nodes[id]
+			rows.remove_child(row)
+			row.queue_free()
+			_row_nodes.erase(id)
+	for index in range(first,last):
+		var entry: Dictionary = entries[index]
+		var id := -int(entry.material_id)
+		if not _row_nodes.has(id):
+			var row := VBoxContainer.new()
+			row.name = "Material%d" % entry.material_id
+			var top := HBoxContainer.new()
+			top.name = "Top"
+			row.add_child(top)
+			var title := Label.new()
+			title.name = "Title"
+			title.clip_text = true
+			title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			title.add_theme_font_size_override("font_size",14)
+			top.add_child(title)
+			var shortfall := Label.new()
+			shortfall.name = "Shortfall"
+			shortfall.add_theme_font_size_override("font_size",14)
+			top.add_child(shortfall)
+			var detail := Label.new()
+			detail.name = "Detail"
+			detail.clip_text = true
+			detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			detail.add_theme_font_size_override("font_size",12)
+			row.add_child(detail)
+			rows.add_child(row)
+			_row_nodes[id] = row
+		var row: VBoxContainer = _row_nodes[id]
+		rows.move_child(row,index-first)
+		(row.get_node("Top/Title") as Label).text = entry.name
+		(row.get_node("Top/Shortfall") as Label).text = "Brak %d" % entry.shortfall
+		(row.get_node("Detail") as Label).text = "Do zleceń %d · wolne %d · przydzielone %d\nW drodze %d · zamówione %d" % [entry.required,entry.stored+entry.loose,entry.assigned,entry.moving+entry.pending,entry.ordered]
+		row.tooltip_text = "%s\nW magazynie: %d · luźne: %d\nPrzydzielone: %d · dostarczone do zleceń: %d\nW drodze: %d · oczekują na aktywację: %d\nNiesione poza tymi zleceniami: %d · zamówione wyniki: %d" % [entry.name,entry.stored,entry.loose,entry.assigned,entry.delivered,entry.moving,entry.pending,entry.held,entry.ordered]
 
 func _count_label(count: int) -> String:
 	if other_view:
@@ -170,7 +229,7 @@ func _work_hint(manager: TaskManager, task: Dictionary, snapshot: Dictionary) ->
 			if derived.get("policy_cell", Vector3i(-1, -1, -1)) == task.policy.cell:
 				if derived.state == TaskManager.TaskState.RESERVED: return "Cywil realizuje partię tego stanowiska."
 				return String(Diagnostics.task_reason(manager, derived, snapshot).text)
-		if task.policy.mode == 2 and manager._production_total(C.craft_output_material(int(task.station_id) as C.BlockType)) >= int(task.policy.limit):
+		if task.policy.mode == 2 and manager._production_total(C.craft_output_material(int(task.station_id) as C.BlockType, str(task.get("recipe_key", "")))) >= int(task.policy.limit):
 			return "Cel zapasu jest pokryty towarem lub zamówionymi partiami. Produkcja wznowi się po zużyciu."
 		return "Stanowisko czeka na zaplanowanie kolejnej partii."
 	if task.state == TaskManager.TaskState.RESERVED: return "Cywil realizuje to zlecenie."

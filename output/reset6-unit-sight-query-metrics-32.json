@@ -1,0 +1,53 @@
+{
+  "answer_mismatches": 0,
+  "arena_cells": 64,
+  "maximum_sampled_range": 32.0,
+  "notes": [
+    "Actual logical world boxes, open gate and terrain wall; no physics mesh raycasts or pathfinding.",
+    "The old bounding-grid volume is an upper bound; its early-exit visited-cell count was not instrumented.",
+    "Isolated query timings during concurrent CPU/GPU regression; not full-game FPS, AI throughput or a hardware-independent guarantee.",
+    "Both algorithms must agree for every sampled finite non-grid-boundary ray; separate oracle tests cover exact grid contacts."
+  ],
+  "old_bounding_grid_candidate_volume_upper_bound": 297708,
+  "order": "ABBA",
+  "passes": [
+    {
+      "microseconds": 343712,
+      "mode": "bounding_grid",
+      "queries": 1200,
+      "visible": 1018
+    },
+    {
+      "microseconds": 81090,
+      "mode": "supercover",
+      "queries": 1200,
+      "visible": 1018
+    },
+    {
+      "microseconds": 94823,
+      "mode": "supercover",
+      "queries": 1200,
+      "visible": 1018
+    },
+    {
+      "microseconds": 338533,
+      "mode": "bounding_grid",
+      "queries": 1200,
+      "visible": 1018
+    }
+  ],
+  "query_count": 1200,
+  "renderer": "headless",
+  "sampled_supercover_cell_visits": 22726,
+  "sampled_supercover_unique_anchor_tests": 183,
+  "seed": 602616,
+  "source_sha256": {
+    "res://scripts/block_catalog.gd": "f7fab2f162e409cd461ec242b999d58c67cd99bed1a3e61743f1bc846bab79fa",
+    "res://scripts/contact_visibility.gd": "5af4c7b426c043569f9163d586ffe030fa52d9719d258a0e81292b1b47b8dc62",
+    "res://scripts/unit_line_of_sight.gd": "12a676e5e9442d895d3d0df361d5361e2d9e7792081cdd5a4d8d3af7cf94057b",
+    "res://scripts/voxel_world_manager.gd": "c1633169b4b9d9afc137720105aa9615a6626060cbac85ed9cbd33d87d50fe70",
+    "res://tests/task_marker_fixture.gd": "96a6d2a0c3bbfd924f538386dcc80ef2378b25e31f32270efe55d615536baa47",
+    "res://tools/benchmark_unit_sight.gd": "8c890955d595fb9694386f7d4719ee1242def5074f98bf329bb1a7766d424d2f"
+  },
+  "stage": "bounded logical sight query benchmark"
+}

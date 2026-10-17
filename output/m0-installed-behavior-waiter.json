@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "origin": "installed_behavior_waiter_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Motus.Behavior.Node::WaitForTicks": {
+      "rva": 2159988,
+      "facts": {
+        "forwards_argument_unchanged_to": "Motus.Behavior.Waiter::Make",
+        "runtime_wait_seconds": null
+      }
+    },
+    "Motus.Behavior.Waiter::Make": {
+      "rva": 2209712,
+      "facts": {
+        "forwards_argument_unchanged_to": ".TickWaitNode::Request",
+        "runtime_wait_seconds": null
+      }
+    },
+    ".TickWaitNode::Request": {
+      "rva": 2209780,
+      "facts": {
+        "requested_count_stored_as": "_delay",
+        "clamps_or_converts_to_seconds": false
+      }
+    },
+    ".TickWaitNode::Spawn": {
+      "rva": 2209752,
+      "facts": {
+        "forwards_argument_unchanged_to": ".TickWaitNodeRun::Request",
+        "runtime_wait_seconds": null
+      }
+    },
+    ".TickWaitNodeRun::Request": {
+      "rva": 2209816,
+      "facts": {
+        "copies_requested_node_delay_to_run": true,
+        "runtime_wait_seconds": null
+      }
+    },
+    ".TickWaitNodeRun::Init": {
+      "rva": 2209872,
+      "facts": {
+        "counter_initialized_from": "_delay"
+      }
+    },
+    ".TickWaitNodeRun::Tick": {
+      "rva": 2209888,
+      "facts": {
+        "calls_IsDelayed_once": true,
+        "when_false_sets_state_numeric": 2,
+        "when_true_leaves_state_unchanged": true,
+        "state_enum_name_not_interpreted": true
+      }
+    },
+    ".TickWaitNodeRun::IsDelayed": {
+      "rva": 2209920,
+      "facts": {
+        "test": "old_counter > 0",
+        "post_decrement_per_call": 1,
+        "nonnegative_delay_checks_until_first_false": "delay + 1",
+        "zero_delay_checks_until_first_false": 1,
+        "unit": "calls to IsDelayed after checked Init",
+        "behavior_ticks_per_second": null,
+        "runtime_wait_seconds": null
+      }
+    }
+  },
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only checked scalar dataflow and method locators are exported; no code or delegates are executed.",
+    "WaitForTicks forwards its requested integer through checked factory/node/run paths. Init copies the delay; IsDelayed tests the old counter and post-decrements.",
+    "For an isolated initialized nonnegative delay, the first false result is on check delay+1. This is not a measured count of game frames or seconds.",
+    "Scheduling of Run/Init/Tick, pooling/restart behavior outside these methods, frame frequency and elapsed attack intervals remain unverified.",
+    "Numeric state2 is recorded without guessing an enum label. No game timing or balance is changed."
+  ],
+  "runtime_wait_seconds": null
+}

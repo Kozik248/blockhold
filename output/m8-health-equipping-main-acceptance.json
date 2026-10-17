@@ -1,0 +1,246 @@
+{
+  "stage": "M8 shared health indicators and paid equip cue; isolated reference artifacts and early-failure harness",
+  "passed": 21,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m8-health-equipping-main-core.json",
+    "m8-health-equipping-main-neighbors.json"
+  ],
+  "profiles": [
+    {
+      "test": "combat_animation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat animation (24 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "unit_health_indicator_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit health indicators (22 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_bundle_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: recipe bundle native (12 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-neighbors.json",
+      "run_id": "20261016-023516-465",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: unit order input (14 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-neighbors.json",
+      "run_id": "20261016-023516-465",
+      "source_changed": false
+    },
+    {
+      "test": "equipping_animation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: equipping animation (18 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "equipping_animation_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: equipping animation (19 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "equipment_identity_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: equipment identity physics (19 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-neighbors.json",
+      "run_id": "20261016-023516-465",
+      "source_changed": false
+    },
+    {
+      "test": "combat_animation_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: combat animation (25 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "large_recipe_inputs_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: large recipe inputs (18 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-neighbors.json",
+      "run_id": "20261016-023516-465",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit order physics (27 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-neighbors.json",
+      "run_id": "20261016-023516-465",
+      "source_changed": false
+    },
+    {
+      "test": "humanoid_rig_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: humanoid rig (27 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "visual_feedback_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: visual feedback (45 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "save_entities_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-neighbors.json",
+      "run_id": "20261016-023516-465",
+      "source_changed": false
+    },
+    {
+      "test": "humanoid_rig_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: humanoid rig (28 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "legacy_world_migration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: legacy world migration (52 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-neighbors.json",
+      "run_id": "20261016-023516-465",
+      "source_changed": false
+    },
+    {
+      "test": "reference_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: reference catalogue (35 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "unit_health_indicator_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: unit health indicators (23 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "automatic_targeting_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: automatic targeting input (10 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-neighbors.json",
+      "run_id": "20261016-023516-465",
+      "source_changed": false
+    },
+    {
+      "test": "unit_death_animation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit death animation (18 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "combat_audio_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat audio (15 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    },
+    {
+      "test": "unit_death_animation_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: unit death animation (19 checks, 0 failures)."
+      ],
+      "report": "m8-health-equipping-main-core.json",
+      "run_id": "20261016-023317-867",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "21 current-source CPU/GPU profiles; includes paid equipment identity, legacy saves, user input and42 physical production inputs. Full262 baseline is earlier, before these prepared changes. Main harness7 isolated cases PASS; exporter6 cases PASS separately."
+  ]
+}

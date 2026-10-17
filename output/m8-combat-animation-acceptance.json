@@ -1,0 +1,125 @@
+{
+  "stage": "M8 combat/panic/hurt poses synchronized to actual AI clocks",
+  "passed": 10,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m8-combat-animation-core.json",
+    "m8-combat-animation-integration.json"
+  ],
+  "profiles": [
+    {
+      "test": "combat_hostility_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat hostility (53 checks, 0 failures)."
+      ],
+      "report": "m8-combat-animation-integration.json",
+      "run_id": "20261016-010528-201",
+      "source_changed": false
+    },
+    {
+      "test": "automatic_targeting_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic targeting native (14 checks, 0 failures)."
+      ],
+      "report": "m8-combat-animation-integration.json",
+      "run_id": "20261016-010528-201",
+      "source_changed": false
+    },
+    {
+      "test": "combat_animation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat animation (24 checks, 0 failures)."
+      ],
+      "report": "m8-combat-animation-core.json",
+      "run_id": "20261016-010436-844",
+      "source_changed": false
+    },
+    {
+      "test": "combat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat PoC regression suite (133 checks)."
+      ],
+      "report": "m8-combat-animation-integration.json",
+      "run_id": "20261016-010528-201",
+      "source_changed": false
+    },
+    {
+      "test": "humanoid_rig_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: humanoid rig (27 checks, 0 failures)."
+      ],
+      "report": "m8-combat-animation-core.json",
+      "run_id": "20261016-010436-844",
+      "source_changed": false
+    },
+    {
+      "test": "combat_animation_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: combat animation (25 checks, 0 failures)."
+      ],
+      "report": "m8-combat-animation-integration.json",
+      "run_id": "20261016-010528-201",
+      "source_changed": false
+    },
+    {
+      "test": "humanoid_rig_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: humanoid rig (28 checks, 0 failures)."
+      ],
+      "report": "m8-combat-animation-integration.json",
+      "run_id": "20261016-010528-201",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit order physics (27 checks, 0 failures)."
+      ],
+      "report": "m8-combat-animation-integration.json",
+      "run_id": "20261016-010528-201",
+      "source_changed": false
+    },
+    {
+      "test": "visual_feedback_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: visual feedback (45 checks, 0 failures)."
+      ],
+      "report": "m8-combat-animation-core.json",
+      "run_id": "20261016-010436-844",
+      "source_changed": false
+    },
+    {
+      "test": "combat_prefab_geometry_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat prefab geometry (76 checks, 0 failures)."
+      ],
+      "report": "m8-combat-animation-integration.json",
+      "run_id": "20261016-010528-201",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Original combat timings, damage, equipment IDs and save meaning preserved; authored cosmetic motion, no reference timing claims."
+  ]
+}

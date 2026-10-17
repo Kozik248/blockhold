@@ -1,0 +1,22 @@
+{
+  "utc": "2026-10-15T13:07:35.497680+00:00",
+  "tests": 50,
+  "passed": true,
+  "failures": 0,
+  "errors": 0,
+  "source_sha256": {
+    "tests/test_reference_bundle_reader.py": "996996760c01f402d3892e00c02235ace6313efc6097b02552e3edfbbc0eec45",
+    "tests/test_reference_character_reader.py": "cd0b94353cc3655fcb7c72820a9a2991a5b3e95ebde017cce4bd352b8862772c",
+    "tests/test_reference_gear_reader.py": "4b761d80dd6a970ca00982a22748bfb486462a891e1ea5e1f49bfeb36e37f04a",
+    "tests/test_reference_mode_reader.py": "3cae1a42597e4b7e1e4083d620ff6d25ebe968b67bd625f4472d0379fcc450e5",
+    "tests/test_reference_recipe_reader.py": "15e5a9d30812803d914bbdd25ef9dac0ad2fe6ec29af82346e8ace76de28996f",
+    "tests/test_reference_work_reader.py": "71490d8653dc5bc6843ddc18ab4120ee092826db16da8299f6cd081b9d19d140",
+    "tools/read_reference_bundles.py": "d1ff8efc40a77ce1050c3b1fcb8d3f5993b3d849f3ff28b17b16a84e9baf1705",
+    "tools/read_reference_characters.py": "a10b0d48e4d3db359f75a2980a0c7ad6e20b0df859e7a898be6ca98d1713bef3",
+    "tools/read_reference_gear.py": "15acfa76d2c976e58e9bd2307d052abc2426d1cb3583ada1fd19534afe505523",
+    "tools/read_reference_modes.py": "274ab5e938826ad19275e7480eb3b88a4a0bfc4cb3f99dd72d4ba86a7bfb8d8b",
+    "tools/read_reference_recipes.py": "7e519d0c561e85f53ed88bcb81c3df37a36d46ed9d671f4e01569e7ecd7e9da5",
+    "tools/read_reference_work.py": "6d982cfa26d2caf5153863455f609a98624480ef1cfa390a158fcf7bdf11938b",
+    "tools/reference_unity_requirements.txt": "fbce730531d4165c7b2197f4a00c8819f7a4fc7eae8fb2386f79562954ab11cc"
+  }
+}

@@ -335,8 +335,8 @@ func _test_raw_duplicates_and_edge_phase_edits() -> void:
 	nav.update_cells(data, repeated)
 	repeated.clear() # Kolejka musi posiadać własną kopię danych zgłoszenia.
 	nav.flush_updates()
-	_check(nav.last_update_cell_count == 4 and not nav._solid(edited),
-		"raw duplicate burst expands one support set even when caller clears its array")
+	_check(nav.last_update_cell_count == 1 and not nav._solid(edited),
+		"raw duplicate burst retires its original point and skips empty lower supports even when caller clears its array")
 	var invalid: Array[Vector3i] = []
 	for index in range(20):
 		invalid.append(Vector3i(-index - 1, 0, 0))

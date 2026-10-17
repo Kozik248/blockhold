@@ -34,6 +34,11 @@ var siege_astar := SiegeGraph.new()
 var siege_rebuild_count: int = 0
 var siege_full_rebuild_count: int = 0
 var last_siege_update_cell_count: int = 0
+const UNREACHABLE_PATH_LIMIT := 256
+var ordinary_path_search_count: int = 0
+var unreachable_path_hit_count: int = 0
+var _unreachable_paths: Dictionary = {}
+var _unreachable_revision: int = -1
 var graph_revision: int = 0
 var occupancy_revision: int = 0
 var last_update_cell_count: int = 0
@@ -94,6 +99,8 @@ func flush_updates(build_siege: bool = false) -> void:
 
 
 func _clear_update_jobs() -> void:
+	_unreachable_paths.clear()
+	_unreachable_revision = -1
 	_generated_rebuild_active = false
 	_loading_point_ids = PackedInt32Array()
 	_loading_cursor = 0
@@ -139,7 +146,7 @@ func rebuild(data: PackedByteArray) -> void:
 		if block_type == Catalog.BlockType.AIR or Catalog.navigation_obstacle(block_type):
 			continue
 		var cell := _cell_from_id(point_id)
-		if block_type in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
+		if not _is_cube_type(block_type):
 			if is_walkable(cell):
 				astar.add_point(point_id, surface_position(cell))
 		elif _cube_clearance_free(cell, point_id):
@@ -197,7 +204,7 @@ func advance_generated_rebuild(time_budget_usec: int) -> void:
 		var id := _loading_point_ids[_loading_cursor]
 		var cell := Integrity.cell_of(id)
 		if _loading_phase == 0:
-			astar.add_point(id, Vector3(cell) + Vector3(0.5, 1.0, 0.5))
+			astar.add_point(id, surface_position(cell))
 		else:
 			_connect_neighbors(cell, true)
 		_loading_cursor += 1
@@ -397,7 +404,12 @@ func _advance_ordinary_update() -> void:
 		for below in range(4):
 			var support := changed - Vector3i.UP * below
 			if Integrity.contains(support):
-				_pending_dirty[support] = true
+				var support_id := Integrity.index_of(support)
+				# AIR with no existing ordinary point cannot gain a walkable
+				# surface. Keep removed points until their edges are retired;
+				# retain the full siege dirty set independently.
+				if _voxels[support_id] != Catalog.BlockType.AIR or astar.has_point(support_id):
+					_pending_dirty[support] = true
 				_siege_dirty[support] = true
 		last_update_cell_count = _pending_dirty.size()
 		return
@@ -503,8 +515,8 @@ func surface_position(cell: Vector3i) -> Vector3:
 	# Początek CharacterBody3D to stopy, a nie środek kapsułki.
 	if is_stair(cell):
 		return _stair_transform(cell) * STAIR_HIGH_TREAD
-	if _solid(cell) and _voxels[Integrity.index_of(cell)] == Catalog.BlockType.STOCKPILE:
-		return Vector3(cell) + Vector3(0.5, Catalog.STOCKPILE_HEIGHT, 0.5)
+	if _solid(cell):
+		return Vector3(cell) + Vector3(0.5, Catalog.walk_surface_height(_voxels[Integrity.index_of(cell)] as Catalog.BlockType), 0.5)
 	return Vector3(cell) + Vector3(0.5, 1.0, 0.5)
 
 
@@ -604,17 +616,30 @@ func find_path_avoiding_cells(from_cell: Vector3i, to_cell: Vector3i, blocked: A
 func find_path(from_cell: Vector3i, to_cell: Vector3i) -> Array[Vector3i]:
 	var path: Array[Vector3i] = []
 	if _ordinary_pending:
-		return path # Częściowy graf nigdy nie jest udostępniany agentom.
-	# Nie wolno liczyć ID spoza chunka: mogłoby wskazać inną, prawidłową komórkę.
+		return path # Partial graphs never publish or cache a route result.
 	if not Integrity.contains(from_cell) or not Integrity.contains(to_cell):
 		return path
 	var start_id := Integrity.index_of(from_cell)
 	var end_id := Integrity.index_of(to_cell)
 	if not astar.has_point(start_id) or not astar.has_point(end_id):
 		return path
-	# Domyślne koszty i heurystyka AStar3D są euklidesowe. Bez ścieżek częściowych.
-	for point_id in astar.get_id_path(start_id, end_id, false):
-		path.append(_cell_from_id(point_id))
+	if _unreachable_revision != graph_revision:
+		_unreachable_paths.clear()
+		_unreachable_revision = graph_revision
+	var pair := Vector2i(start_id,end_id)
+	if _unreachable_paths.has(pair):
+		unreachable_path_hit_count += 1
+		return path
+	ordinary_path_search_count += 1
+	var route := astar.get_id_path(start_id,end_id,false)
+	if route.is_empty():
+		# Bound memory under many actors/goals. FIFO eviction only recomputes a
+		# later miss; graph revisions invalidate all misses before reuse.
+		if _unreachable_paths.size() >= UNREACHABLE_PATH_LIMIT:
+			_unreachable_paths.erase(_unreachable_paths.keys()[0])
+		_unreachable_paths[pair] = true
+	else:
+		for point_id: int in route: path.append(_cell_from_id(point_id))
 	return path
 
 
@@ -740,7 +765,7 @@ func _stair_connection_allowed(a: Vector3i, b: Vector3i) -> bool:
 	var b_level := _connection_level(b, -direction)
 	if a_level < 0 or b_level < 0:
 		return false
-	var tolerance := Catalog.STOCKPILE_HEIGHT + 0.00001 if _is_stockpile(a) or _is_stockpile(b) else 0.00001
+	var tolerance := 0.00001 + maxf(_flat_step_tolerance(a),_flat_step_tolerance(b))
 	return absf(a_level - b_level) <= tolerance
 
 
@@ -807,8 +832,8 @@ func _siege_edge_cost(from_id: int, to_id: int) -> float:
 	var b := _cell_from_id(to_id)
 	var movement_cost := siege_astar.get_point_position(from_id).distance_to(siege_astar.get_point_position(to_id))
 	var blockers := 0
-	if _voxels[from_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE] \
-			and _voxels[to_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
+	if _is_cube_type(_voxels[from_id]) \
+			and _is_cube_type(_voxels[to_id]):
 		# Callback A* otrzymuje istniejącą krawędź. Jej podpory, maski i limit
 		# kroku zostały sprawdzone przy budowie grafu. Dwie odrębne kolumny
 		# mają po dwa pola głowy, a schodek jedno dodatkowe pole niższej kolumny.
@@ -859,7 +884,7 @@ func _ensure_siege_graph(force_immediate: bool = false) -> bool:
 			if block_type == Catalog.BlockType.AIR or Catalog.navigation_obstacle(block_type):
 				continue
 			var cell := _cell_from_id(point_id)
-			if block_type in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
+			if not _is_cube_type(block_type):
 				if _siege_support_available(cell):
 					siege_astar.add_point(point_id, surface_position(cell))
 			elif _cube_siege_clearance_available(cell):
@@ -959,7 +984,7 @@ func _refresh_siege_points() -> void:
 func _connect_siege_neighbors(cell: Vector3i, unique_edges: bool = false) -> void:
 	var point_id := Integrity.index_of(cell)
 	var a_height := siege_astar.get_point_position(point_id).y
-	var a_is_cube := _voxels[point_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]
+	var a_is_cube := _is_cube_type(_voxels[point_id])
 	for direction: Vector3i in FORWARD_EDGES if unique_edges else CARDINAL:
 		for step_y in range(-1, 2):
 			var neighbor := cell + direction + Vector3i.UP * step_y
@@ -969,7 +994,7 @@ func _connect_siege_neighbors(cell: Vector3i, unique_edges: bool = false) -> voi
 			if not siege_astar.has_point(neighbor_id) \
 					or (not unique_edges and siege_astar.are_points_connected(point_id, neighbor_id)):
 				continue
-			if a_is_cube and _voxels[neighbor_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
+			if a_is_cube and _is_cube_type(_voxels[neighbor_id]):
 				# Równe kostki już mają legalne podpory i prześwit stojącego
 				# agenta. Schodek potrzebuje jeszcze jednego pola ponad niższą
 				# kolumną; solidny sufit wolno zaplanować do rozbicia.
@@ -1019,7 +1044,7 @@ func _cube_siege_clearance_available(cell: Vector3i) -> bool:
 
 func _connect_neighbors(cell: Vector3i, unique_edges: bool = false) -> void:
 	var point_id := Integrity.index_of(cell)
-	var a_is_cube := _voxels[point_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]
+	var a_is_cube := _is_cube_type(_voxels[point_id])
 	for direction: Vector3i in FORWARD_EDGES if unique_edges else CARDINAL:
 		for step_y in range(-1, 2):
 			var neighbor := cell + direction + Vector3i.UP * step_y
@@ -1029,7 +1054,7 @@ func _connect_neighbors(cell: Vector3i, unique_edges: bool = false) -> void:
 			if not astar.has_point(neighbor_id) \
 					or (not unique_edges and astar.are_points_connected(point_id, neighbor_id)):
 				continue
-			if a_is_cube and _voxels[neighbor_id] not in [Catalog.BlockType.STAIRS, Catalog.BlockType.STOCKPILE]:
+			if a_is_cube and _is_cube_type(_voxels[neighbor_id]):
 				var extra_head := (cell if step_y > 0 else neighbor) + Vector3i.UP * 3
 				if step_y == 0 or (not _solid(extra_head) and not _tree_occupancy.has(extra_head)):
 					astar.connect_points(point_id, neighbor_id, true)
@@ -1045,3 +1070,11 @@ func _solid(cell: Vector3i) -> bool:
 
 func _cell_from_id(point_id: int) -> Vector3i:
 	return Integrity.cell_of(point_id)
+
+func _is_cube_type(block_type: int) -> bool:
+	return block_type != Catalog.BlockType.STAIRS and is_equal_approx(Catalog.walk_surface_height(block_type as Catalog.BlockType),1.0)
+
+func _flat_step_tolerance(cell: Vector3i) -> float:
+	if not _solid(cell) or is_stair(cell): return 0.0
+	var height := Catalog.walk_surface_height(_voxels[Integrity.index_of(cell)] as Catalog.BlockType)
+	return height if height < 1.0 else 0.0

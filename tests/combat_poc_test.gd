@@ -14,6 +14,7 @@ var failures := 0
 class EphemeralKnight:
 	extends Node3D
 	var role := 1
+	var faction_id := Faction.Id.PLAYER
 	var current_cell := Vector3i.ZERO
 	var _world: Node3D
 	var _pathfinder: Node
@@ -550,7 +551,14 @@ func _test_melee_obstructions() -> void:
 	# that floor, otherwise recovery to an intact neighboring cell is correct.
 	var feet: Vector3 = world.to_local(worker.global_position)
 	var actual_support := Vector3i(floori(feet.x), floori(feet.y - 0.05), floori(feet.z))
+	# The wall-blocking assertion is complete. A new visibility rule can leave
+	# the knight waiting instead of intercepting; explicitly construct the
+	# independent adjacent supported contact before testing floor removal.
+	for wall_cell: Vector3i in [Vector3i(5,1,8),Vector3i(5,2,8)]: world.voxels[I.index_of(wall_cell)] = Catalog.BlockType.AIR
+	world._rebuild_static()
+	world.get_node("VoxelPathfinder").update_cells(world.voxels,changed)
 	_put(worker, world, actual_support)
+	_put(enemy, world, actual_support+Vector3i.RIGHT)
 	worker.state = WorkerAI.State.IN_COMBAT
 	worker._knight_target = weakref(enemy)
 	_check(CombatRules.can_melee(worker, enemy), "loss-of-floor fixture begins in reachable supported melee")

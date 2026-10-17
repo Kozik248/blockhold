@@ -1,0 +1,2317 @@
+{
+  "stage": "Regresja sesji: baza i zintegrowane poprawki",
+  "passed": 209,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "continuation-2026-10-14-full-cpu.json",
+    "continuation-2026-10-14-integrated-cpu.json",
+    "continuation-2026-10-14-full-gpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "production_queue_hints_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production queue hints (19 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_activity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker activity (21 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "craft_batches_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: craft batches (21 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: unit order input (14 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "flat_walk_profile_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: flat walking profiles (76 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-integrated-cpu.json",
+      "run_id": "20261014-164135-200",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_stairs_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic stairs physics (10 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "building_tools_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: building tools (269 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "production_policy_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: production policy input (9 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "async_chunks_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: async chunks (101 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "build_access_diagnostics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: build access diagnostics (21 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "deconstruction_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: rotation and deconstruction (136 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "economy_migration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy migration (52 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "first_game_help_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: first game help input (18 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_goal_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: traffic occupied destination (5 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "ai_polling_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: AI staggered polling (77 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "save_slots_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save slots (23 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "save_slots_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: save slots input (14 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "chop_area_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: chop area physics (8 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "agent_gravity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: agent gravity Jolt suite (213 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_filter_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile filter physics (11 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-integrated-cpu.json",
+      "run_id": "20261014-164135-200",
+      "source_changed": false
+    },
+    {
+      "test": "marker_filter_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: marker filters input (15 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "marker_worker_limit_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker worker limit (29 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "chop_area_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: chop area input (12 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "intent_priority_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: intent priority physics (4 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_staffing_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic marker staffing (45 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "navigation_slicing_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: navigation time slicing (51 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_library_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint library input (18 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "marker_navigation_wait_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker navigation native (32 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "warehouse_stack_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: warehouse stack render (22 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "production_queue_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production queue (19 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "server_chunk_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: server chunks (32 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "deconstruct_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU deconstruction input (33 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "invasion_waves_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: Invasion waves (29 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_cycle_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic cycle native (8 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "parallel_economy_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: parallel economy native (31 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-integrated-cpu.json",
+      "run_id": "20261014-164135-200",
+      "source_changed": false
+    },
+    {
+      "test": "castle_build_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: castle construction native (360 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "build_face_reach_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: build face reach (5 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "production_policy_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production policy physics (23 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "task_marker_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU task marker input (47 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_filter_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile filters (22 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "logistics_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: logistics PoC regression suite (70 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "stair_chain_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stair chain native (24 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "siege_pathfinder_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: siege pathfinder regression suite (64 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "gate_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: gate logic (32 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "cleanup_zone_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: cleanup zones native (15 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "production_queue_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production queue physics (17 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_worker_limit_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker worker limit native (7 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "manual_queue_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: manual queue input (18 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "block_type_enum_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: block type enum persistence (37 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "forge_inventory_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: forge inventory (88 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "economy_rules_file_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy rules file (19 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "cargo_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: cargo/escrow identity (33 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "construction_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: construction identity (36 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "tunnel_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: tunnel frontiers (30 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "rearm_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: rearm commands/rack identity (24 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "cleanup_zone_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: cleanup zones (24 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit order physics (27 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_filter_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker filters native (9 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "production_queue_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: production queue input (11 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "marker_crew_checkpoint_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker crew checkpoint (15 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "prefab_preview_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab preview (304 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "voxel_chunk_mesher_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: pure voxel chunk mesher (101 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "work_diagnostics_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: work diagnostics input (12 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_siding_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic siding native (8 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-integrated-cpu.json",
+      "run_id": "20261014-164135-200",
+      "source_changed": false
+    },
+    {
+      "test": "forge_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: forge physical economy suite (40 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_history_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint history input (16 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "tree_logistics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: tree logistics (48 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "block_icon_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU block icons (210 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "production_dependency_pause_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production dependency pause (13 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "monumental_loading_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: monumental loading lifecycle (28 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "large_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: large navigation (138 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "session_rng_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: session RNG (28 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_library_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint library (38 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "rts_selection_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: RTS selection/direct move (71 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_move_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint move native (14 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "spatial_audio_mix_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: spatial audio DSP (7 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "rts_camera_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: RTS camera (73 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_worker_limit_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: marker worker limit input (15 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "construction_order_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: construction order (3 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "prefab_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab catalogue (115 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "new_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: tool UI (82 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "selection_groups_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: selection groups input (13 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "save_recovery_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save recovery (29 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "warehouse_occupied_delivery_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: occupied warehouse delivery native (22 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "settings_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: settings UI (54 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic (10 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "task_marker_assignment_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: RTS task assignment (36 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "economy_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy commands (19 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "crafting_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: crafting PoC regression suite (144 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "equipment_identity_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: equipment identity physics (19 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "voxel_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: voxel PoC regression suite (177 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic physics (14 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "overhang_building_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: overhang building (206 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "work_diagnostics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: work diagnostics (32 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "quarry_spiral_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: quarry spiral (94 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "summon_jobs_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: summoning jobs (49 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "equipment_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: equipment catalog (16 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "reference_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: reference catalogue (31 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "craft_batches_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: craft batches physics (14 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "resource_types_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: resource types (38 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "spatial_audio_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: spatial audio (54 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "chop_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: chop commands/tree identity (18 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_reroute_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile reroute (39 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "side_build_menu_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: side build menu (222 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "visual_feedback_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: visual feedback (45 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "selection_groups_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: selection groups (11 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "group_navigation_wait_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: group navigation wait (21 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "gate_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: gate input (11 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "first_game_help_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: first game help (24 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "start_balance_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: start balance (104 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "task_intent_actions_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: durable chop/summon (15 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "line_building_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: line building (801 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "warehouse_stack_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: warehouse stacks (265 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "chop_area_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: chop area (9 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "tunnel_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: tunnel input (14 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "craft_batches_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: craft batches input (9 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "line_build_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU line input (82 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_integration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile integration (55 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "legacy_world_migration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: legacy world migration (52 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "first_party_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: first party native (46 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "production_policy_pause_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production policy pause physics (19 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_navigation_wait_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker navigation wait (32 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_activity_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker activity native (13 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "forge_world_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: forge world (31 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_activity_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: marker activity input (12 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "build_shapes_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: build shapes input (13 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "summon_crystal_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: summoning crystal (74 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "threat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: threat PoC regression suite (49 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "task_marker_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task markers (62 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "world_generation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: world generation (20 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "forestry_zone_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: forestry zones native (19 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "resource_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: resource identity/pool/storage (18 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "debris_pool_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: debris pooling (30 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "warehouse_occupied_delivery_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: occupied warehouse delivery native (19 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-integrated-cpu.json",
+      "run_id": "20261014-164135-200",
+      "source_changed": false
+    },
+    {
+      "test": "work_diagnostics_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: work diagnostics physics (23 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_move_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint move input (10 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "block_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: block catalog (804 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_staffing_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: automatic staffing input (12 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "task_intent_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task intent physics (18 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "save_entities_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "monumental_island_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: monumental island (335 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "group_destinations_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: group destinations (21 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit orders (26 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "art_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: island art render (17 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "craft_inventory_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: crafting inventory (77 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "build_shapes_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: build shapes native (12 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "economy_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy catalog (30 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "developer_mode_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: developer mode (21 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_history_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint history (25 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "game_session_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: game session (50 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "crystal_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: crystal identity/addressed summon (23 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_filter_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile filter input (15 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "task_cards_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU task cards input (19 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "marker_filter_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker filters (34 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "quarry_spiral_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: quarry spiral GPU (5 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "game_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "functional_logistics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: functional logistics (41 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "group_destinations_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: group destinations physics (18 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "deferred_resource_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: deferred resource identity (29 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "population_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: population physics (27 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile navigation (43 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "building_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: building PoC regression suite (102 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "equipment_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: equipment identity (23 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "wave_director_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: wave director (33 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_haul_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic haul physics (5 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_return_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic return native (27 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "multistorey_build_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: multistorey construction native (50 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "navigation_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: navigation PoC regression suite (253 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_return_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic return native (24 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-integrated-cpu.json",
+      "run_id": "20261014-164135-200",
+      "source_changed": false
+    },
+    {
+      "test": "forestry_zone_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: forestry zones input (18 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "task_marker_worker_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker worker Jolt (46 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "forestry_zone_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: forestry zones (25 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "task_cards_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task cards (62 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_crew_checkpoint_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: manual crew checkpoint native (17 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "build_shapes_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: build shapes (17 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "castle_build_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: castle construction native (359 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_history_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint history native (13 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "worker_fail_safes_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker fail-safes (34 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "multistorey_build_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: multistorey construction native (49 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "production_policy_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production policy (22 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "flat_walk_profile_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: flat walking profiles (77 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "collapse_resource_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: collapse resource identity (32 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker commands (17 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "intent_priority_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: intent priority (11 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "task_intent_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task intents (44 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "chunk_performance_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: chunk performance benchmark (8 equivalent oriented collision coverage checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU RTS selection input (33 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "group_navigation_wait_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: group navigation wait physics (16 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "tunnel_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: tunnel native (25 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "auto_crafting_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: auto crafting (92 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-integrated-cpu.json",
+      "run_id": "20261014-164135-200",
+      "source_changed": false
+    },
+    {
+      "test": "gate_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: gate native (22 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_move_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint move (32 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "floating_island_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: floating island regression suite (326 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "save_load_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save/load UI (30 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "marker_staffing_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic staffing native (13 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "cleanup_zone_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: cleanup zones input (26 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "build_peer_exit_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: build peer exit (8 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "forge_worker_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: forge worker integration suite (75 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "blueprint_library_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: blueprint library native (16 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "voxel_integrity_job_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: structural integrity background job (19 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "build_access_diagnostics_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: build access diagnostics (33 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-gpu.json",
+      "run_id": "20261014-164710-157",
+      "source_changed": false
+    },
+    {
+      "test": "summon_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: summon UI (12 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "save_load_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save/load persistence (112 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "combat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat PoC regression suite (133 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "settings_manager_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: settings manager (63 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "stair_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stair navigation (145 checks)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "prefab_world_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab world (93 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "tutorial_progress_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: tutorial progress (27 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    },
+    {
+      "test": "game_flow_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: game flow (48 checks, 0 failures)."
+      ],
+      "report": "continuation-2026-10-14-full-cpu.json",
+      "run_id": "20261014-153726-180",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Bazowe 169 CPU: 167 PASS, 2 FAIL, bez zmiany zrodel. Oba FAIL naprawione i powtorzone w probie integracji 7/7 PASS.",
+    "Pelny GPU po integracji: 38/38 PASS, bez zmiany zrodel.",
+    "Najnowsze profile sa z roznych zgodnych przebiegow; nie sa jednym pelnym CPU na identycznym koncowym zrodle. Dwa dlugie benchmarki nie wykonane."
+  ]
+}

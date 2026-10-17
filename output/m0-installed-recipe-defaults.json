@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "origin": "installed_build_static_default",
+  "target_version": "1.1.10a",
+  "runtime_recipe_observed": false,
+  "source": {
+    "assembly": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
+    "method": "Brix.Game.Components.CookBook::.cctor",
+    "rva": 949308
+  },
+  "recipes": [
+    {
+      "name": "RopeBallot",
+      "inputs": [
+        {
+          "adjective": "plant",
+          "quantity": 10,
+          "lua_resource": "Plant"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Rope",
+          "quantity": 1
+        }
+      ],
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1581,
+      "il_end": 1667
+    },
+    {
+      "name": "FabricPile",
+      "inputs": [
+        {
+          "adjective": "plant",
+          "quantity": 10,
+          "lua_resource": "Plant"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Fabric",
+          "quantity": 1
+        }
+      ],
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1672,
+      "il_end": 1758
+    }
+  ],
+  "notes": [
+    "No game assembly was loaded into a runtime by this reader.",
+    "Input adjectives retain their exact installed semantic identifiers.",
+    "Work units have not been converted to elapsed seconds.",
+    "Runtime overrides and mod changes require separate observation."
+  ]
+}

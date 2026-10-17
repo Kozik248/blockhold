@@ -1,6 +1,10 @@
 extends PanelContainer
 signal order_requested(kind: int)
+signal automatic_targeting_requested(enabled: bool)
+var automatic_targeting_button: CheckButton
 const Cmd = preload("res://scripts/game_command.gd")
+const SelectionDetails = preload("res://scripts/unit_selection_details.gd")
+var details: Label
 var _summary: Label
 var explanation: Label
 var _buttons: Dictionary = {}
@@ -17,7 +21,18 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 8)
 	add_child(column)
 	_summary = Label.new()
-	column.add_child(_summary)
+	var header := HBoxContainer.new()
+	column.add_child(header)
+	_summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_summary.clip_text = true
+	_summary.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	header.add_child(_summary)
+	automatic_targeting_button = CheckButton.new()
+	automatic_targeting_button.text = "Nowe cele"
+	automatic_targeting_button.tooltip_text = "Automatycznie wybieraj kolejnych przeciwników. Wyłączenie nie przerywa obecnego starcia ani rozkazów Atak / Idź i atakuj. Preferencja cywila zadziała po przezbrojeniu."
+	automatic_targeting_button.set_pressed_no_signal(true)
+	automatic_targeting_button.toggled.connect(func(enabled: bool): automatic_targeting_requested.emit(enabled))
+	header.add_child(automatic_targeting_button)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	column.add_child(row)
@@ -30,6 +45,13 @@ func _ready() -> void:
 		button.pressed.connect(func(): order_requested.emit(int(entry[0])))
 		row.add_child(button)
 		_buttons[int(entry[0])] = button
+	details = Label.new()
+	details.name = "SelectionDetails"
+	details.clip_text = true
+	details.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	details.mouse_filter = Control.MOUSE_FILTER_STOP
+	details.hide()
+	column.add_child(details)
 	explanation = Label.new()
 	explanation.name = "WorkExplanation"
 	explanation.custom_minimum_size.x = 630
@@ -43,9 +65,20 @@ func _ready() -> void:
 func update_explanation(text: String) -> void:
 	explanation.text = text
 
-func update_selection(count: int, knights: int, selecting: bool) -> void:
+func update_selection(count: int, knights: int, selecting: bool, automatic_count: int = -1) -> void:
 	visible = selecting and count > 0
 	_summary.text = "Wybrane jednostki: %d · Cywile: %d · Rycerze: %d · PPM na wroga: atak" % [count, count - knights, knights]
+	_summary.tooltip_text = _summary.text
+	if automatic_count < 0: automatic_count = count
+	automatic_targeting_button.set_pressed_no_signal(automatic_count == count)
+	automatic_targeting_button.text = "Nowe cele: różne" if automatic_count > 0 and automatic_count < count else "Nowe cele"
+	automatic_targeting_button.disabled = count == 0
 	_buttons[Cmd.Kind.DEFEND].disabled = knights == 0
 	_buttons[Cmd.Kind.ATTACK_MOVE].disabled = knights == 0
 	_buttons[Cmd.Kind.REARM].disabled = count == knights
+
+func update_details(workers: Array) -> void:
+	var snapshot := SelectionDetails.capture(workers)
+	details.text = snapshot.text
+	details.tooltip_text = snapshot.tooltip
+	details.visible = snapshot.count > 0

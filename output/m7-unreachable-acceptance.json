@@ -1,0 +1,129 @@
+{
+  "stage": "M7: bounded revision-aware unreachable paths",
+  "passed": 10,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m7-unreachable-before.json",
+    "m7-unreachable-after-cpu.json",
+    "m7-unreachable-gpu.json",
+    "m7-unreachable-required-metrics.json"
+  ],
+  "profiles": [
+    {
+      "test": "group_navigation_wait_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: group navigation wait physics (16 checks, 0 failures)."
+      ],
+      "report": "m7-unreachable-after-cpu.json",
+      "run_id": "20261015-030942-910",
+      "source_changed": false
+    },
+    {
+      "test": "unreachable_path_cache_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unreachable path cache (13 checks, 0 failures)."
+      ],
+      "report": "m7-unreachable-required-metrics.json",
+      "run_id": "20261015-031209-806",
+      "source_changed": false
+    },
+    {
+      "test": "combat_prefab_geometry_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: combat prefab geometry (77 checks, 0 failures)."
+      ],
+      "report": "m7-unreachable-gpu.json",
+      "run_id": "20261015-031006-500",
+      "source_changed": false
+    },
+    {
+      "test": "navigation_slicing_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: navigation time slicing (51 checks)."
+      ],
+      "report": "m7-unreachable-after-cpu.json",
+      "run_id": "20261015-030942-910",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_return_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic return native (24 checks, 0 failures)."
+      ],
+      "report": "m7-unreachable-after-cpu.json",
+      "run_id": "20261015-030942-910",
+      "source_changed": false
+    },
+    {
+      "test": "flat_walk_profile_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: flat walking profiles (77 checks, 0 failures)."
+      ],
+      "report": "m7-unreachable-gpu.json",
+      "run_id": "20261015-031006-500",
+      "source_changed": false
+    },
+    {
+      "test": "marker_navigation_wait_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker navigation native (32 checks, 0 failures)."
+      ],
+      "report": "m7-unreachable-after-cpu.json",
+      "run_id": "20261015-030942-910",
+      "source_changed": false
+    },
+    {
+      "test": "combat_hostility_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat hostility (53 checks, 0 failures)."
+      ],
+      "report": "m7-unreachable-after-cpu.json",
+      "run_id": "20261015-030942-910",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_return_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic return native (27 checks, 0 failures)."
+      ],
+      "report": "m7-unreachable-gpu.json",
+      "run_id": "20261015-031006-500",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile navigation (43 checks)."
+      ],
+      "report": "m7-unreachable-after-cpu.json",
+      "run_id": "20261015-030942-910",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "7 CPU and 3 GPU profiles pass with immutable per-run source hashes.",
+    "64 repeated disconnected requests: 17.545ms before; 0.640ms first after measurement. Timing is synthetic; mandatory actual search counter proves one A* and 63 hits.",
+    "Bridge repair, occupancy recovery, transient avoidance isolation, bounded eviction and cold rebuild verified."
+  ]
+}

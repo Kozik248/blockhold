@@ -1,0 +1,187 @@
+{
+  "stage": "M8 persistent UI scale and responsive HUD",
+  "passed": 14,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m8-ui-scale-first.json",
+    "m8-ui-scale-input.json",
+    "m8-ui-scale-trace.json",
+    "m8-ui-scale-popup.json",
+    "m8-ui-scale-focused.json",
+    "m8-ui-scale-focus-trace.json",
+    "m8-ui-scale-window-input.json",
+    "m8-ui-scale-world-gpu.json",
+    "m8-ui-scale-neighbors.json",
+    "m8-ui-scale-responsive-gpu.json",
+    "m8-ui-scale-final-gpu.json",
+    "m8-ui-scale-final-cpu.json",
+    "m8-ui-scale-minimap-gpu.json",
+    "m8-ui-scale-native-gpu.json",
+    "m8-ui-scale-input-final-cpu.json",
+    "m8-ui-scale-guide-gpu.json",
+    "m8-ui-scale-guide-cpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "task_cards_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU task cards input (19 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-native-gpu.json",
+      "run_id": "20261015-141156-690",
+      "source_changed": false
+    },
+    {
+      "test": "new_ui_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: tool UI (82 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-native-gpu.json",
+      "run_id": "20261015-141156-690",
+      "source_changed": false
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU RTS selection input (34 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-native-gpu.json",
+      "run_id": "20261015-141156-690",
+      "source_changed": false
+    },
+    {
+      "test": "settings_manager_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: settings manager (63 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-final-cpu.json",
+      "run_id": "20261015-140813-392",
+      "source_changed": false
+    },
+    {
+      "test": "world_minimap_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: world minimap (33 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-final-cpu.json",
+      "run_id": "20261015-140813-392",
+      "source_changed": false
+    },
+    {
+      "test": "ui_scale_settings_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: UI scale settings (35 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-input-final-cpu.json",
+      "run_id": "20261015-141317-091",
+      "source_changed": false
+    },
+    {
+      "test": "settings_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: settings UI (56 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-final-cpu.json",
+      "run_id": "20261015-140813-392",
+      "source_changed": false
+    },
+    {
+      "test": "world_minimap_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: world minimap (36 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-native-gpu.json",
+      "run_id": "20261015-141156-690",
+      "source_changed": false
+    },
+    {
+      "test": "ui_scale_settings_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: UI scale settings (54 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-guide-gpu.json",
+      "run_id": "20261015-141545-636",
+      "source_changed": false
+    },
+    {
+      "test": "first_game_help_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: first game help input (18 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-guide-gpu.json",
+      "run_id": "20261015-141545-636",
+      "source_changed": false
+    },
+    {
+      "test": "build_shapes_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: build shapes input (13 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-native-gpu.json",
+      "run_id": "20261015-141156-690",
+      "source_changed": false
+    },
+    {
+      "test": "camera_keybindings_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: camera keybindings (44 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-input-final-cpu.json",
+      "run_id": "20261015-141317-091",
+      "source_changed": false
+    },
+    {
+      "test": "new_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: tool UI (82 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-guide-cpu.json",
+      "run_id": "20261015-141644-524",
+      "source_changed": false
+    },
+    {
+      "test": "first_game_help_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: first game help (25 checks, 0 failures)."
+      ],
+      "report": "m8-ui-scale-guide-cpu.json",
+      "run_id": "20261015-141644-524",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "35 CPU / 54 GPU checks in the new scale suite, all four scales at two window sizes.",
+    "Native GPU input covers camera focus through scaled minimap, current binding help, catalog, tasks, tools and scrolling tutorial.",
+    "Original layout and fixture failures retained; image dimensions measured from the physical GPU image, pointer events use logical viewport coordinates.",
+    "This acceptance covers the stage, not the entire implementation plan."
+  ]
+}

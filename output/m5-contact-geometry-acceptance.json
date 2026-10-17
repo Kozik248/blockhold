@@ -1,0 +1,90 @@
+{
+  "stage": "M5 kontakt wręcz i geometria prefabów",
+  "passed": 6,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m5-contact-geometry-before.json",
+    "m5-contact-geometry-baseline.json",
+    "m5-contact-geometry-after.json",
+    "m5-contact-geometry-native.json",
+    "m5-contact-geometry-hit-trace.json",
+    "m5-contact-geometry-equipped-native.json",
+    "m5-contact-geometry-verified.json",
+    "m5-contact-geometry-final.json",
+    "m5-contact-geometry-exact.json"
+  ],
+  "profiles": [
+    {
+      "test": "combat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat PoC regression suite (133 checks)."
+      ],
+      "report": "m5-contact-geometry-verified.json",
+      "run_id": "20261014-234522-599",
+      "source_changed": false
+    },
+    {
+      "test": "combat_prefab_geometry_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat prefab geometry (76 checks, 0 failures)."
+      ],
+      "report": "m5-contact-geometry-exact.json",
+      "run_id": "20261014-235014-155",
+      "source_changed": false
+    },
+    {
+      "test": "gate_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: gate native (22 checks, 0 failures)."
+      ],
+      "report": "m5-contact-geometry-verified.json",
+      "run_id": "20261014-234522-599",
+      "source_changed": false
+    },
+    {
+      "test": "combat_prefab_geometry_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: combat prefab geometry (77 checks, 0 failures)."
+      ],
+      "report": "m5-contact-geometry-exact.json",
+      "run_id": "20261014-235014-155",
+      "source_changed": false
+    },
+    {
+      "test": "gate_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: gate logic (32 checks, 0 failures)."
+      ],
+      "report": "m5-contact-geometry-after.json",
+      "run_id": "20261014-233858-712",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit order physics (27 checks, 0 failures)."
+      ],
+      "report": "m5-contact-geometry-verified.json",
+      "run_id": "20261014-234522-599",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "76 CPU / 77 GPU asercji na ostatnim spójnym snapshotcie.",
+    "Dotychczasowa walka, brama i rozkazy PASS; brak zmian statystyk lub niepotwierdzonych parametrów referencji.",
+    "Oryginalne błędy przygotowania fixture zachowane."
+  ]
+}

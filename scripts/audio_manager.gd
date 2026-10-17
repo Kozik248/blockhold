@@ -8,6 +8,8 @@ const MINE_STONE := "MINE_STONE"
 const CHOP_WOOD := "CHOP_WOOD"
 const BUILD_BLOCK := "BUILD_BLOCK"
 const COLLAPSE_DEBRIS := "COLLAPSE_DEBRIS"
+const UNIT_HIT := "UNIT_HIT"
+const EQUIP_ARMOR := "EQUIP_ARMOR"
 const BUS := &"WorldSFX"
 const WINDOW_USEC := 50_000
 const COLLAPSE_LIMIT := 3
@@ -24,6 +26,8 @@ const BURST_LIMIT := 8
 @export var chop_wood: AudioStream
 @export var build_block: AudioStream
 @export var collapse_debris: AudioStream
+@export var unit_hit: AudioStream
+@export var equip_armor: AudioStream
 
 var _voices: Array[AudioStreamPlayer3D] = []
 var _busy := PackedByteArray()
@@ -37,15 +41,18 @@ var _collapse_cursor := 0
 var _voice_cursor := 0
 var _rng := RandomNumberGenerator.new()
 var metrics := {"played": 0, "limited": 0, "pool_full": 0, "rejected": 0}
-var played_counts := {MINE_STONE: 0, CHOP_WOOD: 0, BUILD_BLOCK: 0, COLLAPSE_DEBRIS: 0}
+var played_counts := {MINE_STONE: 0, CHOP_WOOD: 0, BUILD_BLOCK: 0, COLLAPSE_DEBRIS: 0, UNIT_HIT: 0, EQUIP_ARMOR: 0}
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_rng.randomize()
 	_prepare_buses()
+	var settings := get_node_or_null("/root/SettingsManager")
+	if settings != null: settings.apply_audio_buses()
 	_streams = {MINE_STONE: mine_stone, CHOP_WOOD: chop_wood,
-		BUILD_BLOCK: build_block, COLLAPSE_DEBRIS: collapse_debris}
+		BUILD_BLOCK: build_block, COLLAPSE_DEBRIS: collapse_debris,
+		UNIT_HIT: unit_hit, EQUIP_ARMOR: equip_armor}
 	for kind: String in _streams:
 		if _streams[kind] == null and use_placeholders:
 			_streams[kind] = _make_placeholder(kind)
@@ -211,6 +218,14 @@ func _make_placeholder(kind: String) -> AudioStreamWAV:
 			seconds = 0.16
 			frequency = 700.0
 			noise_mix = 0.25
+		UNIT_HIT:
+			seconds = 0.14
+			frequency = 145.0
+			noise_mix = 0.55
+		EQUIP_ARMOR:
+			seconds = 0.24
+			frequency = 1700.0
+			noise_mix = 0.2
 		COLLAPSE_DEBRIS:
 			seconds = 0.42
 			frequency = 70.0

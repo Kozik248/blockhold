@@ -1,0 +1,129 @@
+{
+  "stage": "M3 bounded high-input recipes and native 42-ID batch",
+  "passed": 10,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-large-inputs-cpu.json",
+    "m3-large-inputs-gpu.json",
+    "m3-large-inputs-neighbors.json"
+  ],
+  "profiles": [
+    {
+      "test": "station_recipe_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: station recipe catalog (19 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-neighbors.json",
+      "run_id": "20261015-152517-975",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_policy_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: recipe policies (21 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-neighbors.json",
+      "run_id": "20261015-152517-975",
+      "source_changed": false
+    },
+    {
+      "test": "large_recipe_inputs_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: large recipe inputs (19 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-gpu.json",
+      "run_id": "20261015-152516-064",
+      "source_changed": false
+    },
+    {
+      "test": "task_intent_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task intents (44 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-neighbors.json",
+      "run_id": "20261015-152517-975",
+      "source_changed": false
+    },
+    {
+      "test": "save_entities_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-neighbors.json",
+      "run_id": "20261015-152517-975",
+      "source_changed": false
+    },
+    {
+      "test": "economy_rules_file_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy rules file (19 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-neighbors.json",
+      "run_id": "20261015-152517-975",
+      "source_changed": false
+    },
+    {
+      "test": "station_recipe_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: station recipes native (26 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-neighbors.json",
+      "run_id": "20261015-152517-975",
+      "source_changed": false
+    },
+    {
+      "test": "economy_extensions_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy extensions (17 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-neighbors.json",
+      "run_id": "20261015-152517-975",
+      "source_changed": false
+    },
+    {
+      "test": "large_recipe_inputs_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: large recipe inputs (18 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-cpu.json",
+      "run_id": "20261015-152441-660",
+      "source_changed": false
+    },
+    {
+      "test": "economy_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy catalog (30 checks, 0 failures)."
+      ],
+      "report": "m3-large-inputs-neighbors.json",
+      "run_id": "20261015-152517-975",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "64 total input units supported; output bound remains sixteen. Core recipe definitions and save meaning unchanged.",
+    "Synthetic native batch uses 40 fiber plus a plank and ore, matching the scale of verified 42-input reference recipes; its duration is not reference data.",
+    "Save after at least 17 native deliveries preserves all 42 original IDs once; normal reload finishes one product without cargo or reservation leaks.",
+    "Previous complete 245-profile acceptance is captured separately; this change has targeted CPU/GPU coverage."
+  ]
+}

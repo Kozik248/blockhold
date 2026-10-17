@@ -1,0 +1,220 @@
+{
+  "stage": "M5 per-unit automatic target acquisition and targeting module",
+  "passed": 18,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m5-auto-targeting-before.json",
+    "m5-auto-targeting-core.json",
+    "m5-auto-targeting-native.json",
+    "m5-auto-targeting-neighbors.json",
+    "m5-auto-targeting-extracted-final.json",
+    "m5-auto-targeting-reference.json"
+  ],
+  "profiles": [
+    {
+      "test": "combat_hostility_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat hostility (53 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-extracted-final.json",
+      "run_id": "20261015-212839-278",
+      "source_changed": false
+    },
+    {
+      "test": "reference_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: reference catalogue (31 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-reference.json",
+      "run_id": "20261015-213053-531",
+      "source_changed": false
+    },
+    {
+      "test": "game_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-extracted-final.json",
+      "run_id": "20261015-212839-278",
+      "source_changed": false
+    },
+    {
+      "test": "save_load_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save/load persistence (112 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-neighbors.json",
+      "run_id": "20261015-211747-653",
+      "source_changed": false
+    },
+    {
+      "test": "combat_prefab_geometry_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat prefab geometry (76 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-extracted-final.json",
+      "run_id": "20261015-212839-278",
+      "source_changed": false
+    },
+    {
+      "test": "automatic_targeting_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic targeting (16 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-extracted-final.json",
+      "run_id": "20261015-212839-278",
+      "source_changed": false
+    },
+    {
+      "test": "legacy_world_migration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: legacy world migration (52 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-neighbors.json",
+      "run_id": "20261015-211747-653",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit orders (26 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-core.json",
+      "run_id": "20261015-211319-402",
+      "source_changed": false
+    },
+    {
+      "test": "ui_scale_settings_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: UI scale settings (54 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-native.json",
+      "run_id": "20261015-211514-618",
+      "source_changed": false
+    },
+    {
+      "test": "automatic_targeting_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic targeting native (14 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-extracted-final.json",
+      "run_id": "20261015-212839-278",
+      "source_changed": false
+    },
+    {
+      "test": "group_navigation_wait_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: group navigation wait physics (16 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-neighbors.json",
+      "run_id": "20261015-211747-653",
+      "source_changed": false
+    },
+    {
+      "test": "save_entities_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-extracted-final.json",
+      "run_id": "20261015-212839-278",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: unit order input (14 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-native.json",
+      "run_id": "20261015-211514-618",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit order physics (27 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-extracted-final.json",
+      "run_id": "20261015-212839-278",
+      "source_changed": false
+    },
+    {
+      "test": "humanoid_rig_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: humanoid rig (27 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-neighbors.json",
+      "run_id": "20261015-211747-653",
+      "source_changed": false
+    },
+    {
+      "test": "combat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat PoC regression suite (133 checks)."
+      ],
+      "report": "m5-auto-targeting-neighbors.json",
+      "run_id": "20261015-211747-653",
+      "source_changed": false
+    },
+    {
+      "test": "automatic_targeting_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: automatic targeting input (10 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-extracted-final.json",
+      "run_id": "20261015-212839-278",
+      "source_changed": false
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU RTS selection input (34 checks, 0 failures)."
+      ],
+      "report": "m5-auto-targeting-native.json",
+      "run_id": "20261015-211514-618",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "18 targeted profiles PASS; current control tests: 16 DTO/save checks,14 native physics checks,10 GUI checks.",
+    "New target acquisition preference does not interrupt current fights or explicit attack orders.",
+    "Final extracted module passed eight affected native and compatibility profiles; earlier profiles are retained as stage history.",
+    "Initial extraction parse errors were stopped and corrected; original engine log archived separately."
+  ]
+}

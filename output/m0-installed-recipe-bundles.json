@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "origin": "installed_build_static_menus_and_bundles",
+  "runtime_observed": false,
+  "source": {
+    "assembly": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
+    "method": "Brix.Lua.LuaCrafting::MapRecipes",
+    "rva": 966064,
+    "station_menus": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_Operable.lua",
+    "station_menus_sha256": "7804cadd243999c170a0c1ef5726ed2693b25f6b85a6303e6e50247f2a3cbeda"
+  },
+  "direct_recipe_count": 31,
+  "bundles": [
+    {
+      "name": "HalberdierKit",
+      "enum_value": 17,
+      "components": [
+        "Poleaxe",
+        "KettleHat"
+      ],
+      "il_start": 539,
+      "il_end": 572,
+      "inputs_total": [
+        {
+          "lua_resource": "Iron",
+          "quantity": 1
+        },
+        {
+          "lua_resource": "PlankBlock",
+          "quantity": 1
+        }
+      ],
+      "output_components": [
+        {
+          "factory_resource": "Poleaxe",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "KettleHat",
+          "quantity": 1
+        }
+      ],
+      "work_units_total": 20,
+      "elapsed_seconds": null
+    },
+    {
+      "name": "ArcherKit",
+      "enum_value": 18,
+      "components": [
+        "Bow",
+        "Quiver",
+        "Cap"
+      ],
+      "il_start": 577,
+      "il_end": 621,
+      "inputs_total": [
+        {
+          "lua_resource": "Fabric",
+          "quantity": 1
+        },
+        {
+          "lua_resource": "PlankBlock",
+          "quantity": 2
+        },
+        {
+          "lua_resource": "Rope",
+          "quantity": 1
+        }
+      ],
+      "output_components": [
+        {
+          "factory_resource": "Bow",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "Quiver",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "Cap",
+          "quantity": 1
+        }
+      ],
+      "work_units_total": 30,
+      "elapsed_seconds": null
+    },
+    {
+      "name": "KnightKit",
+      "enum_value": 19,
+      "components": [
+        "Sword",
+        "Shield",
+        "Helmet"
+      ],
+      "il_start": 626,
+      "il_end": 670,
+      "inputs_total": [
+        {
+          "lua_resource": "Iron",
+          "quantity": 5
+        }
+      ],
+      "output_components": [
+        {
+          "factory_resource": "Sword",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "Shield",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "Helmet",
+          "quantity": 1
+        }
+      ],
+      "work_units_total": 30,
+      "elapsed_seconds": null
+    },
+    {
+      "name": "ArbalistKit",
+      "enum_value": 20,
+      "components": [
+        "CrossbowWeapon",
+        "CrossbowPouch",
+        "CrossbowMorion"
+      ],
+      "il_start": 675,
+      "il_end": 719,
+      "inputs_total": [
+        {
+          "lua_resource": "Cog",
+          "quantity": 2
+        },
+        {
+          "lua_resource": "Fabric",
+          "quantity": 1
+        },
+        {
+          "lua_resource": "Iron",
+          "quantity": 2
+        },
+        {
+          "lua_resource": "Rope",
+          "quantity": 1
+        }
+      ],
+      "output_components": [
+        {
+          "factory_resource": "Crossbow",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "Pouch",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "Kepi",
+          "quantity": 1
+        }
+      ],
+      "work_units_total": 30,
+      "elapsed_seconds": null
+    },
+    {
+      "name": "ArtificerKit",
+      "enum_value": 21,
+      "components": [
+        "Staff",
+        "Sachel",
+        "ArtificerHat"
+      ],
+      "il_start": 724,
+      "il_end": 768,
+      "inputs_total": [
+        {
+          "lua_resource": "Fabric",
+          "quantity": 2
+        },
+        {
+          "lua_resource": "Glass",
+          "quantity": 1
+        },
+        {
+          "lua_resource": "Iron",
+          "quantity": 1
+        },
+        {
+          "lua_resource": "OrangeCrystal",
+          "quantity": 80
+        },
+        {
+          "lua_resource": "PlankBlock",
+          "quantity": 1
+        }
+      ],
+      "output_components": [
+        {
+          "factory_resource": "Staff",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "Sachel",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "ArtificerHat",
+          "quantity": 1
+        }
+      ],
+      "work_units_total": 30,
+      "elapsed_seconds": null
+    },
+    {
+      "name": "AlchemistKit",
+      "enum_value": 22,
+      "components": [
+        "AlchemistPouch",
+        "AlchemistHat"
+      ],
+      "il_start": 773,
+      "il_end": 806,
+      "inputs_total": [
+        {
+          "lua_resource": "Fabric",
+          "quantity": 3
+        },
+        {
+          "lua_resource": "Glass",
+          "quantity": 3
+        },
+        {
+          "lua_resource": "OrangeCrystal",
+          "quantity": 30
+        }
+      ],
+      "output_components": [
+        {
+          "factory_resource": "Backpack",
+          "quantity": 1
+        },
+        {
+          "factory_resource": "Bonnet",
+          "quantity": 1
+        }
+      ],
+      "work_units_total": 31,
+      "elapsed_seconds": null
+    }
+  ],
+  "stations": [
+    {
+      "station": "fy_Furnace",
+      "menu_recipes_in_order": [
+        "IronIngot",
+        "GlassIngot"
+      ]
+    },
+    {
+      "station": "fy_PrimitiveWorkbench",
+      "menu_recipes_in_order": [
+        "Planks"
+      ]
+    },
+    {
+      "station": "fy_Loom",
+      "menu_recipes_in_order": [
+        "FabricPile",
+        "RopeBallot"
+      ]
+    },
+    {
+      "station": "fy_Workbench",
+      "menu_recipes_in_order": [
+        "HalberdierKit",
+        "ArcherKit",
+        "LanternWard"
+      ]
+    },
+    {
+      "station": "fy_Anvil",
+      "menu_recipes_in_order": [
+        "KnightKit",
+        "Cog"
+      ]
+    },
+    {
+      "station": "fy_MachineShop",
+      "menu_recipes_in_order": [
+        "ArbalistKit",
+        "BearTrap"
+      ]
+    },
+    {
+      "station": "fy_Laboratory",
+      "menu_recipes_in_order": [
+        "AlchemistKit",
+        "Bomb",
+        "ExplosiveBarrel"
+      ]
+    },
+    {
+      "station": "fy_Altar",
+      "menu_recipes_in_order": [
+        "ArtificerKit",
+        "SentinelWard",
+        "HealingWard",
+        "CaptureWard",
+        "PylonWard"
+      ]
+    }
+  ],
+  "notes": [
+    "Bundles queue separate direct recipes; they are not one merged recipe.",
+    "Work totals are units, never elapsed seconds.",
+    "No CIL or Lua was executed by this reader."
+  ]
+}

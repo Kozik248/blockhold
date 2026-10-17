@@ -1,0 +1,139 @@
+{
+  "stage": "M8: bounded minimap, camera focus and UI occlusion",
+  "passed": 10,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m8-minimap-initial-cpu.json",
+    "m8-minimap-typed-cpu.json",
+    "m8-minimap-integrated-cpu.json",
+    "m8-minimap-stretch-cpu.json",
+    "m8-minimap-owned-cpu.json",
+    "m8-minimap-verified-cpu.json",
+    "m8-minimap-complete-cpu.json",
+    "m8-minimap-gpu.json",
+    "m8-minimap-final-cpu.json",
+    "m8-minimap-final-gpu.json",
+    "m8-minimap-layout-final.json",
+    "m8-minimap-placed-gpu.json",
+    "m8-minimap-ui-occlusion-final.json"
+  ],
+  "profiles": [
+    {
+      "test": "gate_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: gate input (11 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-placed-gpu.json",
+      "run_id": "20261015-073156-573",
+      "source_changed": false
+    },
+    {
+      "test": "game_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-complete-cpu.json",
+      "run_id": "20261015-032415-304",
+      "source_changed": false
+    },
+    {
+      "test": "world_minimap_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: world minimap (33 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-ui-occlusion-final.json",
+      "run_id": "20261015-082416-312",
+      "source_changed": false
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU RTS selection input (34 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-ui-occlusion-final.json",
+      "run_id": "20261015-082416-312",
+      "source_changed": false
+    },
+    {
+      "test": "production_queue_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: production queue input (11 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-placed-gpu.json",
+      "run_id": "20261015-073156-573",
+      "source_changed": false
+    },
+    {
+      "test": "unreachable_path_cache_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unreachable path cache (13 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-verified-cpu.json",
+      "run_id": "20261015-032301-142",
+      "source_changed": false
+    },
+    {
+      "test": "rts_camera_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: RTS camera (73 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-complete-cpu.json",
+      "run_id": "20261015-032415-304",
+      "source_changed": false
+    },
+    {
+      "test": "task_cards_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU task cards input (19 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-placed-gpu.json",
+      "run_id": "20261015-073156-573",
+      "source_changed": false
+    },
+    {
+      "test": "task_cards_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task cards (62 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-complete-cpu.json",
+      "run_id": "20261015-032415-304",
+      "source_changed": false
+    },
+    {
+      "test": "world_minimap_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: world minimap (36 checks, 0 failures)."
+      ],
+      "report": "m8-minimap-ui-occlusion-final.json",
+      "run_id": "20261015-082416-312",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "10 newest CPU/GPU profiles pass; per-run source_changed=false.",
+    "Final minimap CPU 33 checks and GPU 36 checks include UI occlusion, preserved selection, three resolutions, Save/Load and a normal fresh game.",
+    "Original parse/type errors and original RTS click occluded by new minimap retained; fixture now checks exposed terrain.",
+    "Visual inspection caught overlap with existing information panel; final layout positions map beside that panel and asserts no overlap."
+  ]
+}

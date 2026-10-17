@@ -1,0 +1,97 @@
+{
+  "stage": "M3 zajeta fizycznie paleta dostawy",
+  "passed": 7,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-occupied-delivery-before-cpu.json",
+    "m3-occupied-delivery-after-cpu.json",
+    "m3-occupied-delivery-verified.json",
+    "m3-occupied-delivery-complete.json"
+  ],
+  "profiles": [
+    {
+      "test": "flat_walk_profile_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: flat walking profiles (76 checks, 0 failures)."
+      ],
+      "report": "m3-occupied-delivery-verified.json",
+      "run_id": "20261014-162958-810",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_haul_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic haul physics (5 checks, 0 failures)."
+      ],
+      "report": "m3-occupied-delivery-after-cpu.json",
+      "run_id": "20261014-162209-426",
+      "source_changed": false
+    },
+    {
+      "test": "warehouse_occupied_delivery_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: occupied warehouse delivery native (22 checks, 0 failures)."
+      ],
+      "report": "m3-occupied-delivery-complete.json",
+      "run_id": "20261014-163558-578",
+      "source_changed": false
+    },
+    {
+      "test": "parallel_economy_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: parallel economy native (31 checks, 0 failures)."
+      ],
+      "report": "m3-occupied-delivery-complete.json",
+      "run_id": "20261014-163558-578",
+      "source_changed": false
+    },
+    {
+      "test": "warehouse_occupied_delivery_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: occupied warehouse delivery native (19 checks, 0 failures)."
+      ],
+      "report": "m3-occupied-delivery-complete.json",
+      "run_id": "20261014-163558-578",
+      "source_changed": false
+    },
+    {
+      "test": "auto_crafting_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: auto crafting (92 checks, 0 failures)."
+      ],
+      "report": "m3-occupied-delivery-after-cpu.json",
+      "run_id": "20261014-162209-426",
+      "source_changed": false
+    },
+    {
+      "test": "flat_walk_profile_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: flat walking profiles (77 checks, 0 failures)."
+      ],
+      "report": "m3-occupied-delivery-verified.json",
+      "run_id": "20261014-162958-810",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Pierwotny zator odtworzony przed zmiana; nowa dostawa 19 CPU i 22 GPU asercje PASS.",
+    "Przewoznik wybiera wolna zgodna palete po krotkim postoju, zachowuje cargo gdy brak alternatywy i wznawia po zmianie filtra takze po Load.",
+    "24 pracownikow ponownie wykonuje osiem mieczy; 31 asercji PASS. Obraz panelu obejrzano.",
+    "Raporty izolacji; zintegrowana proba siedmiu CPU w glownym katalogu rowniez PASS bez zmian zrodel."
+  ]
+}

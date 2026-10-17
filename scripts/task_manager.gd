@@ -386,6 +386,7 @@ func serialize() -> Dictionary:
 			for task: Dictionary in tasks:
 				if task.get("policy_cell", INVALID_CELL) == cell:
 					policy.work_seconds = maxf(float(policy.work_seconds), float(task.get("work_seconds", 0.0)))
+					if policy.has("work_units"): policy.work_units = maxi(int(policy.work_units),int(task.get("work_units",0)))
 			policies.append(policy)
 	return {"active_workstations": stations, "delivered_resources": resources, "task_intents": intents, "production_policies": policies}
 
@@ -407,7 +408,7 @@ func deserialize(_data: Dictionary = {}) -> void:
 		match int(record.kind):
 			TaskType.MINE: add_mine_task(record.cell)
 			TaskType.CHOP_TREE: add_chop_task(_world.resolve_entity(record.target_id))
-			TaskType.CRAFT_PLANKS, TaskType.CRAFT_SWORD: add_craft_task(record.cell)
+			TaskType.CRAFT_PLANKS, TaskType.CRAFT_SWORD: add_craft_task(record.cell, str(record.get("recipe_key", "")))
 			TaskType.SUMMON_WORKER: add_summon_task(_world.resolve_entity(record.target_id))
 			TaskType.DECONSTRUCT: add_deconstruct_task(record.cell)
 	_restoring_intent = {}
@@ -422,6 +423,7 @@ func _attach_intent(task: Dictionary, target_id: int, material: int = 0) -> void
 	task.intent_active = bool(_restoring_intent.get("active", true))
 	task.intent_priority = int(_restoring_intent.get("priority", 0))
 	task.work_seconds = float(_restoring_intent.get("work_seconds", 0.0))
+	if task.has("work_units"): task.work_units = int(_restoring_intent.get("work_units",0))
 
 
 func _intent_slots() -> int:
@@ -493,7 +495,8 @@ func edit_intent(intent_id: int, active: bool, cancel: bool = false) -> bool:
 
 func _policy_target_matches(policy: Dictionary) -> bool:
 	return is_instance_valid(_world) and _world.is_crafting_station(policy.cell) \
-		and _world.get_construction_id(policy.cell) == policy.target_id
+		and _world.get_construction_id(policy.cell) == policy.target_id \
+		and not Catalog.craft_inputs(_world.get_voxel_material(policy.cell), str(policy.get("recipe_key", ""))).is_empty()
 
 
 func set_intent_priority(intent_id: int, priority: int) -> bool:
@@ -506,19 +509,27 @@ func set_intent_priority(intent_id: int, priority: int) -> bool:
 	return true
 
 
-func set_production_policy(cell: Vector3i, mode: int, limit: int, active: bool) -> bool:
+func set_production_policy(cell: Vector3i, mode: int, limit: int, active: bool, recipe_key: String = "") -> bool:
 	if _editing_intent or mode not in [Policy.Mode.MANUAL, Policy.Mode.CONTINUOUS, Policy.Mode.TARGET] \
 			or limit < 1 or limit > Policy.MAX_TARGET or not is_instance_valid(_world):
 		return false
 	cell = _world.get_block_state(cell).anchor
 	if not _world.is_crafting_station(cell): return false
 	var previous: Dictionary = production_policies.get(cell, {})
-	var progress := float(previous.get("work_seconds", 0.0))
+	var station := int(_world.get_voxel_material(cell)) as Catalog.BlockType
+	var default_key := str(Catalog.definition(station).get("recipe_key", ""))
+	var previous_key := str(previous.get("recipe_key", default_key))
+	if recipe_key.is_empty(): recipe_key = previous_key
+	if Catalog.craft_inputs(station, recipe_key).is_empty(): return false
+	var same_recipe := recipe_key == previous_key
+	var progress := float(previous.get("work_seconds", 0.0)) if same_recipe else 0.0
+	var progress_units := int(previous.get("work_units",0)) if same_recipe else 0
 	var affected: Array[Dictionary] = []
 	for task: Dictionary in tasks:
 		if task.get("policy_cell", INVALID_CELL) == cell:
 			affected.append(task)
-			progress = maxf(progress, float(task.get("work_seconds", 0.0)))
+			if same_recipe: progress = maxf(progress, float(task.get("work_seconds", 0.0)))
+			if same_recipe: progress_units = maxi(progress_units,int(task.get("work_units",0)))
 			affected.append_array(_intent_descendants(task))
 	_editing_intent = true
 	# Freeze demand before returning any physical ingredient.
@@ -529,8 +540,12 @@ func set_production_policy(cell: Vector3i, mode: int, limit: int, active: bool) 
 		tasks.erase(task)
 	production_policies.erase(cell)
 	if mode != Policy.Mode.MANUAL:
-		var policy := Policy.create(cell, _world.get_construction_id(cell), mode, limit, active)
+		var policy := Policy.create(cell, _world.get_construction_id(cell), mode, limit, active, recipe_key)
 		policy.work_seconds = progress
+		if Catalog.craft_work_units(station,recipe_key) > 0:
+			policy.version = 3
+			policy.work_units = progress_units
+			policy.work_seconds = 0.0
 		production_policies[cell] = policy
 	_editing_intent = false
 	tasks_changed.emit()
@@ -549,8 +564,8 @@ func _production_total(material: int) -> int:
 			for delivered: int in task.get("delivered", []):
 				if delivered == material: total += 1
 		if _is_crafting(task) and task.get("intent_active", true) and not task.get("consumed", false) and _work_target_exists(task) \
-				and int(Catalog.craft_output_material(task.station_id)) == material:
-			total += Catalog.craft_output_count(task.station_id)
+				and int(Catalog.craft_output_material(task.station_id, str(task.get("recipe_key", "")))) == material:
+			total += Catalog.craft_output_count(task.station_id, str(task.get("recipe_key", "")))
 	total += int(_world.get_debris_pool().pending_material_counts().get(material, 0))
 	for record: Dictionary in _world._deferred_mined:
 		if int(record.material) == material: total += 1
@@ -576,14 +591,18 @@ func _resolve_production_policies() -> bool:
 				break
 		if exists: continue # One actual policy batch, including reserved/working.
 		var station := int(_world.get_voxel_material(cell)) as Catalog.BlockType
-		if policy.mode == Policy.Mode.TARGET and _production_total(Catalog.craft_output_material(station)) >= int(policy.limit): continue
-		var id := _append_craft_task(cell, true)
+		var recipe_key := str(policy.get("recipe_key", ""))
+		if policy.mode == Policy.Mode.TARGET and _production_total(Catalog.craft_output_material(station, recipe_key)) >= int(policy.limit): continue
+		var id := _append_craft_task(cell, true, -1, recipe_key)
 		if id < 0: continue
 		for task: Dictionary in tasks:
 			if task.id == id:
 				task.policy_cell = cell
 				task.work_seconds = float(policy.work_seconds)
 				policy.work_seconds = 0.0
+				if policy.has("work_units"):
+					task.work_units = int(policy.work_units)
+					policy.work_units = 0
 				break
 		changed = true
 	return changed
@@ -733,14 +752,14 @@ func add_build_task(cell: Vector3i) -> int:
 	return task.id
 
 
-func add_craft_task(cell: Vector3i) -> int:
-	var id := _append_craft_task(cell)
+func add_craft_task(cell: Vector3i, recipe_key: String = "") -> int:
+	var id := _append_craft_task(cell, false, -1, recipe_key)
 	if id >= 0:
 		tasks_changed.emit()
 	return id
 
 
-func craft_batch_rejection(cell: Vector3i, batches: Variant) -> String:
+func craft_batch_rejection(cell: Vector3i, batches: Variant, recipe_key: String = "") -> String:
 	if not batches is int or batches < 1 or batches > preload("res://scripts/game_command.gd").MAX_CRAFT_BATCHES:
 		return "batch_amount"
 	if not is_instance_valid(_world) or not _restoring_intent.is_empty():
@@ -753,24 +772,57 @@ func craft_batch_rejection(cell: Vector3i, batches: Variant) -> String:
 	if not _world.is_crafting_station(cell):
 		return "station"
 	var station_id := int(_world.get_block_state(cell).id) as Catalog.BlockType
-	if not Catalog.is_functional(station_id) or Catalog.craft_output_material(station_id) == Catalog.BlockType.AIR \
-			or Catalog.craft_output_count(station_id) <= 0 or Catalog.craft_inputs(station_id).is_empty():
-		return "station"
+	if not Catalog.is_functional(station_id) or Catalog.craft_output_material(station_id, recipe_key) == Catalog.BlockType.AIR \
+			or Catalog.craft_output_count(station_id, recipe_key) <= 0 or Catalog.craft_inputs(station_id, recipe_key).is_empty():
+		return "recipe" if not recipe_key.is_empty() else "station"
 	return ""
 
 
-func add_craft_batches(cell: Vector3i, batches: Variant) -> int:
-	if not craft_batch_rejection(cell, batches).is_empty():
+func add_craft_batches(cell: Vector3i, batches: Variant, recipe_key: String = "") -> int:
+	if not craft_batch_rejection(cell, batches, recipe_key).is_empty():
 		return 0
 	cell = _world.get_block_state(cell).anchor
 	# No callbacks until all rows exist; a capacity failure leaves no partial order.
 	for index in range(int(batches)):
-		_append_craft_task(cell)
+		_append_craft_task(cell, false, -1, recipe_key)
 	tasks_changed.emit()
 	return int(batches)
 
 
-func _append_craft_task(cell: Vector3i, automatic: bool = false, parent_id: int = -1) -> int:
+func _bundle_recipes(bundle_key: String, copies: Variant) -> Array[String]:
+	var result: Array[String] = []
+	if not copies is int or copies < 1 or copies > preload("res://scripts/game_command.gd").MAX_CRAFT_BATCHES: return result
+	var bundle := preload("res://scripts/economy_catalog.gd").bundle(bundle_key)
+	if bundle.is_empty(): return result
+	# Expand only bounded recipe orders. A bundle has no physical output of its own.
+	var count := 0
+	for item: Dictionary in bundle.recipes: count += int(item.batches)
+	if count * int(copies) > preload("res://scripts/game_command.gd").MAX_CRAFT_BATCHES: return result
+	for copy in range(int(copies)):
+		for item: Dictionary in bundle.recipes:
+			for batch in range(int(item.batches)): result.append(item.recipe_key)
+	return result
+
+func craft_bundle_rejection(cell: Vector3i, copies: Variant, bundle_key: String) -> String:
+	var keys := _bundle_recipes(bundle_key,copies)
+	if keys.is_empty(): return "bundle"
+	# Every recipe, the combined pending capacity and the identity budget must
+	# pass before any task or stable ID is allocated.
+	for key: String in keys:
+		var reason := craft_batch_rejection(cell,keys.size(),key)
+		if not reason.is_empty(): return reason
+	return ""
+
+func add_craft_bundle(cell: Vector3i, copies: Variant, bundle_key: String) -> int:
+	if not craft_bundle_rejection(cell,copies,bundle_key).is_empty(): return 0
+	var keys := _bundle_recipes(bundle_key,copies)
+	cell = _world.get_block_state(cell).anchor
+	for key: String in keys: _append_craft_task(cell,false,-1,key)
+	tasks_changed.emit()
+	return keys.size()
+
+
+func _append_craft_task(cell: Vector3i, automatic: bool = false, parent_id: int = -1, recipe_key: String = "") -> int:
 	if not is_instance_valid(_world):
 		return -1
 	if not automatic and _intent_slots() == 0:
@@ -779,14 +831,18 @@ func _append_craft_task(cell: Vector3i, automatic: bool = false, parent_id: int 
 	if not _world.is_crafting_station(cell):
 		return -1
 	var station_id := int(_world.get_block_state(cell).id) as Catalog.BlockType
-	var output := Catalog.craft_output_material(station_id)
+	if recipe_key.is_empty():
+		recipe_key = str(Catalog.definition(station_id).get("recipe_key", ""))
+	var output := Catalog.craft_output_material(station_id, recipe_key)
 	if not Catalog.is_functional(station_id) or output == Catalog.BlockType.AIR \
-			or Catalog.craft_output_count(station_id) <= 0 or Catalog.craft_inputs(station_id).is_empty():
+			or Catalog.craft_output_count(station_id, recipe_key) <= 0 or Catalog.craft_inputs(station_id, recipe_key).is_empty():
 		return -1
 	# Task kinds preserve old saves/UI; the recipe itself comes entirely from
 	# the prefab definition. Another forge ID can produce equipment unchanged.
 	var task := _make_task(TaskType.CRAFT_SWORD if output == Catalog.BlockType.SWORD else TaskType.CRAFT_PLANKS, cell)
-	_init_requirements(task, Catalog.craft_inputs(station_id))
+	_init_requirements(task, Catalog.craft_inputs(station_id, recipe_key))
+	task.recipe_key = recipe_key
+	if Catalog.craft_work_units(station_id,recipe_key) > 0: task.work_units = 0
 	# Metadane bloku są unikatowym obiektem Dictionary dla tej budowy.
 	# Usunięcie i odtworzenie stacji w tym samym miejscu nie wznawia zlecenia.
 	task.station_state = _world.block_states.get(cell)
@@ -843,7 +899,7 @@ func add_supply_rack_task(rack: Node3D) -> int:
 		if task.type == TaskType.SUPPLY_RACK and task.rack_id == rack_id:
 			return task.id
 	var task := _make_task(TaskType.SUPPLY_RACK, rack.cell)
-	_init_requirements(task, [Catalog.BlockType.SWORD])
+	_init_requirements(task, [rack.supply_material()])
 	task.rack = weakref(rack)
 	task.rack_id = rack_id
 	tasks.append(task)
@@ -1613,6 +1669,7 @@ func _work_target_exists(task: Dictionary) -> bool:
 		return get_summon_crystal(task) != null
 	return _world.is_crafting_station(task.target_cell) \
 		and _world.get_voxel_material(task.target_cell) == task.station_id \
+		and not Catalog.craft_inputs(task.station_id, str(task.get("recipe_key", ""))).is_empty() \
 		and is_same(_world.block_states.get(task.target_cell), task.station_state)
 
 
@@ -1671,7 +1728,7 @@ func _resolve_crafting_dependencies() -> bool:
 		supply = trial
 		var dependencies: Array = task.get("dependencies", [])
 		for batch: Dictionary in planned:
-			var id := _append_craft_task(batch.cell, true, task.id)
+			var id := _append_craft_task(batch.cell, true, task.id, str(batch.get("recipe_key", "")))
 			if id >= 0:
 				dependencies.append(id)
 				created += 1
@@ -1683,14 +1740,18 @@ func _dependency_supply() -> Dictionary:
 	var supply: Dictionary = {}
 	var products: Dictionary = {Catalog.BlockType.WOOD_PLANK: true, Catalog.BlockType.SWORD: true}
 	for station_id: Catalog.BlockType in active_workstations.values():
-		var output := Catalog.craft_output_material(station_id)
-		if output > Catalog.BlockType.AIR:
-			products[output] = true
+		for recipe_key: String in _station_recipe_keys(station_id):
+			var output := Catalog.craft_output_material(station_id, recipe_key)
+			if output > Catalog.BlockType.AIR:
+				products[output] = true
 	var warehouse := _warehouse()
 	if warehouse != null and warehouse.is_active():
-		for material_index in range(Catalog.BlockType.DIRT, Catalog.BlockType.SWORD + 1):
-			var material := material_index as Catalog.BlockType
-			supply[material] = warehouse.available_count(INVALID_CELL, material)
+		for key: String in Catalog.Economy.resource_keys():
+			# Count physical byte IDs separately, including legacy aliases. The
+			# resource registry supplies every extension without a fixed ceiling.
+			for material_id: int in Catalog.Economy.resource(key).aliases:
+				var material := material_id as Catalog.BlockType
+				supply[material] = warehouse.available_count(INVALID_CELL, material)
 	var debris := _world.get_node_or_null("Debris")
 	if debris != null:
 		for body: Node3D in debris.get_children():
@@ -1726,8 +1787,9 @@ func _dependency_supply() -> Dictionary:
 		if _is_crafting(task) and task.get("intent_active", true) and not task.get("consumed", false) and _work_target_exists(task):
 			# Ręczne i automatyczne partie mają taki sam produkt. Rezerwacja
 			# lub przerwanie pracy nie usuwa obietnicy wyniku tego samego ID.
-			var material := Catalog.craft_output_material(task.station_id)
-			supply[material] = int(supply.get(material, 0)) + Catalog.craft_output_count(task.station_id)
+			var recipe_key := str(task.get("recipe_key", ""))
+			var material := Catalog.craft_output_material(task.station_id, recipe_key)
+			supply[material] = int(supply.get(material, 0)) + Catalog.craft_output_count(task.station_id, recipe_key)
 	return supply
 
 
@@ -1748,9 +1810,11 @@ func _plan_material(
 	if material == Catalog.BlockType.SWORD and (_warehouse() == null or not _warehouse().is_active()):
 		return false # Dotychczasowa receptura Kuźni korzysta z zapasu magazynu.
 	var shortage := quantity - available
-	for station: Vector3i in _production_stations(material, near_cell):
+	for candidate: Dictionary in _production_candidates(material, near_cell):
+		var station: Vector3i = candidate.cell
+		var recipe_key: String = candidate.recipe_key
 		var station_id := int(active_workstations[station]) as Catalog.BlockType
-		var output := Catalog.craft_output_count(station_id)
+		var output := Catalog.craft_output_count(station_id, recipe_key)
 		var batches := ceili(float(shortage) / output)
 		if batches + planned.size() > 32:
 			continue
@@ -1760,7 +1824,7 @@ func _plan_material(
 		var chain: Array[int] = ancestors.duplicate()
 		chain.append(material)
 		var possible := true
-		for input: int in Catalog.craft_inputs(station_id):
+		for input: int in Catalog.craft_inputs(station_id, recipe_key):
 			if not _plan_material(input as Catalog.BlockType, batches, trial, children, station, chain):
 				possible = false
 				break
@@ -1771,7 +1835,7 @@ func _plan_material(
 		supply.merge(trial)
 		planned.append_array(children)
 		for _batch in range(batches):
-			planned.append({"cell": station})
+			planned.append({"cell": station, "recipe_key": recipe_key})
 		return true
 	return false
 
@@ -1796,15 +1860,30 @@ func _nearest_production_station(material: Catalog.BlockType, near_cell: Vector3
 
 func _production_stations(material: Catalog.BlockType, near_cell: Vector3i) -> Array[Vector3i]:
 	var stations: Array[Vector3i] = []
+	for candidate: Dictionary in _production_candidates(material, near_cell):
+		if candidate.cell not in stations: stations.append(candidate.cell)
+	return stations
+
+
+func _station_recipe_keys(station_id: Catalog.BlockType) -> Array[String]:
+	var keys := Catalog.craft_recipe_keys(station_id)
+	if keys.is_empty(): keys.append("") # Legacy prefab-local crafting fields.
+	return keys
+
+
+func _production_candidates(material: Catalog.BlockType, near_cell: Vector3i) -> Array[Dictionary]:
+	var candidates: Array[Dictionary] = []
 	for cell: Vector3i in active_workstations:
 		var station_id := int(active_workstations[cell]) as Catalog.BlockType
-		if not Catalog.is_functional(station_id) \
-				or Catalog.craft_output_material(station_id) != material \
-				or Catalog.craft_output_count(station_id) <= 0 \
-				or Catalog.craft_inputs(station_id).is_empty():
-			continue
-		stations.append(cell)
-	stations.sort_custom(func(a: Vector3i, b: Vector3i) -> bool:
+		if not Catalog.is_functional(station_id): continue
+		var keys := _station_recipe_keys(station_id)
+		for index in range(keys.size()):
+			var key := keys[index]
+			if Catalog.craft_output_material(station_id, key) == material and Catalog.craft_output_count(station_id, key) > 0 and not Catalog.craft_inputs(station_id, key).is_empty():
+				candidates.append({"cell":cell, "recipe_key":key, "order":index})
+	candidates.sort_custom(func(first: Dictionary, second: Dictionary) -> bool:
+		var a: Vector3i = first.cell
+		var b: Vector3i = second.cell
 		var a_distance := Vector3(a).distance_squared_to(Vector3(near_cell))
 		var b_distance := Vector3(b).distance_squared_to(Vector3(near_cell))
 		if not is_equal_approx(a_distance, b_distance):
@@ -1813,5 +1892,6 @@ func _production_stations(material: Catalog.BlockType, near_cell: Vector3i) -> A
 			return a.x < b.x
 		if a.y != b.y:
 			return a.y < b.y
-		return a.z < b.z)
-	return stations
+		if a.z != b.z: return a.z < b.z
+		return first.order < second.order)
+	return candidates

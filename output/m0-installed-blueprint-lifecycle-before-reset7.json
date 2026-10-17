@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "origin": "installed_blueprint_lifecycle_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.Components.Blueprint::OnReceivedNewItem": {
+      "rva": 935228,
+      "facts": {
+        "server_active_required": true,
+        "released_blueprint_rejected": true,
+        "receiver_IsFull_required": true,
+        "paired_blueprint_morphs_if_present": true,
+        "self_morph_called_after_guards": true,
+        "separate_work_timer_in_this_method": false,
+        "runtime_build_seconds": null,
+        "runtime_consumed_materials": null
+      }
+    },
+    "Brix.Game.Components.Blueprint::OnRequested": {
+      "rva": 934512,
+      "facts": {
+        "receiver_inventory_changed_connects_completion_handler": true,
+        "connection_requires_receiver": true,
+        "runtime_delivery_observed": false
+      }
+    },
+    "Brix.Game.Semantique.Recepteur::IsFull": {
+      "rva": 1286160,
+      "facts": {
+        "condition": "_currentCapacity.NoneOrZeros()",
+        "overload": "instance Boolean IsFull()",
+        "runtime_full_observed": false
+      }
+    },
+    "Brix.Game.Semantique.Recepteur::AddTo": {
+      "rva": 1291108,
+      "facts": {
+        "tracks_descriptor_in_stored_set": true,
+        "adds_descriptor_to_content_description": true,
+        "subtracts_descriptor_from_current_capacity": true,
+        "single_resource_mode_intersects_capacity_first": true,
+        "one_descriptor_equals_one_physical_unit": null,
+        "runtime_consumed_materials": null
+      }
+    },
+    "Brix.Game.Semantique.Recepteur::OnDestroy": {
+      "rva": 1289272,
+      "facts": {
+        "calls_Wipe_before_clearing_signals": true,
+        "runtime_resource_destruction_observed": false
+      }
+    }
+  },
+  "notes": [
+    "Static completion/delivery guards only; no method bodies, assets or delegates are exported or executed.",
+    "Receiver semantic capacity is not automatically a count of physical inputs. Mapping and actual consumed building materials remain unverified.",
+    "Absence of a timer in one handler does not establish total construction duration or absence of timers elsewhere.",
+    "No prototype costs, timing or completion rules are changed by this report."
+  ],
+  "runtime_consumed_materials": null,
+  "runtime_build_seconds": null
+}

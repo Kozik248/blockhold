@@ -19,6 +19,16 @@ var _probe: PhysicsProbe
 var _metrics: Dictionary = {}
 
 
+class ResourceHost extends Node3D:
+	# Use the production logical allocator without adding unrelated game systems
+	# to this isolated pooling measurement.
+	var registry = preload("res://scripts/entity_registry.gd").new()
+	func reserve_resource_id(restored_id: int = 0) -> int:
+		if restored_id > 0:
+			registry.reserve_id(restored_id)
+			return restored_id
+		return registry.allocate_id()
+
 class PhysicsProbe extends Node:
 	signal finished
 	var action: Callable
@@ -136,7 +146,7 @@ func _air_position(index: int) -> Vector3:
 
 
 func _benchmark_debris() -> Dictionary:
-	var world := Node3D.new()
+	var world := ResourceHost.new()
 	root.add_child(world)
 	var active := Node3D.new()
 	world.add_child(active)
@@ -200,6 +210,12 @@ func _benchmark_debris() -> Dictionary:
 	current_ids.sort()
 	_check(original_ids == current_ids and current_ids.size() == 300,
 		"activation wave preserves all 300 prewarmed body IDs")
+	var resource_ids: Dictionary = {}
+	for body: DebrisBlock in pool._all:
+		if body.pool_active:
+			_check(body.resource_id > 0 and not resource_ids.has(body.resource_id), "active drop has a unique production logical ID")
+			resource_ids[body.resource_id] = true
+	_check(resource_ids.size() == WAVE_SIZE, "all original requests retain distinct drop identities")
 	var pool_physics_after := await _sample_physics(MONITOR_CAPTURE_FRAMES)
 	pool.reset()
 	_check(pool.available_count() == 300 and pool.active_count() == 0 and pool.pending_count() == 0,
@@ -338,7 +354,7 @@ func _graphs_match(a: AStar3D, b: AStar3D) -> bool:
 func _benchmark_navigation() -> Dictionary:
 	var data := PackedByteArray()
 	data.resize(Integrity.VOLUME)
-	# Deterministyczne 4096 podpór; usuwamy połowę powierzchni, bez RNG.
+	# Deterministic current world dimensions; remove the first 32 X columns.
 	for x in range(Integrity.SIZE_X):
 		for z in range(Integrity.SIZE_Z):
 			data[Integrity.index_of(Vector3i(x, 12, z))] = Catalog.BlockType.STONE
@@ -382,7 +398,7 @@ func _benchmark_navigation() -> Dictionary:
 	_check(not sliced.is_update_pending() and frames < 1000 and budget_ok,
 		"navigation wave terminates while respecting its operation cap")
 	_check(_graphs_match(baseline.astar, sliced.astar), "synchronous and sliced navigation produce identical graph points and edges")
-	_check(sliced.astar.get_point_count() == 2048, "navigation benchmark preserves exactly the remaining surface supports")
+	_check(sliced.astar.get_point_count() == (Integrity.SIZE_X - 32) * Integrity.SIZE_Z, "navigation benchmark preserves exactly the remaining surface supports")
 	var result := {"changed_voxels": changed.size(), "sync_burst_usec": sync_usec,
 		"sliced_enqueue_usec": enqueue_usec, "slice_usec": _statistics(slice_costs),
 		"frames": frames, "slice_operations": slice_operations, "total_wall_latency_usec": latency_usec,

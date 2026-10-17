@@ -1,0 +1,14 @@
+{
+  "checks": 9,
+  "failures": 0,
+  "passed": true,
+  "schema_version": 1,
+  "scope": "synthetic 52-material structural queue; native payment/deconstruction tested separately",
+  "source_sha256": {
+    "res://scripts/block_definition.gd": "6d853abac22335dc51b67b8f859d2369cedf0223f29ca4949c21d4f1382eed66",
+    "res://scripts/economy_catalog.gd": "c55d51a8a688880b2289857952690c66777e91cfc57a93368a8871f88a1b765d",
+    "res://scripts/save_state_validator.gd": "be6e43625de8606d3afb128d670bece38b6bf4a0804157fd9930662c691dd6fc",
+    "res://scripts/voxel_world_manager.gd": "cc4f78bb2f56c5f3e6763c094be6a58733554cb4e2a945c1e27c8d7f3165b760",
+    "res://tools/check_large_pending_receipts.gd": "82b38c4383818bf4202d92d8497f289dd6e86a5d2c774e2e6775103a2900ba4e"
+  }
+}

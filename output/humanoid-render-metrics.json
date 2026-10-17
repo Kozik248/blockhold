@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "animation_script_ms_median": 0.107,
+      "cpu_render_ms_median": 0.204999998211861,
+      "gpu_render_ms_median": 1.06700003147125,
+      "gpu_timestamps_available": true,
+      "instances": 128,
+      "model": "capsule",
+      "samples": 120,
+      "visible_draw_calls": 2,
+      "visible_primitives": 442370,
+      "warmup_frames": 30
+    },
+    {
+      "animation_script_ms_median": 0.486,
+      "cpu_render_ms_median": 0.84799998998642,
+      "gpu_render_ms_median": 0.694000005722046,
+      "gpu_timestamps_available": true,
+      "instances": 128,
+      "model": "rig",
+      "samples": 120,
+      "visible_draw_calls": 130,
+      "visible_primitives": 21506,
+      "warmup_frames": 30
+    },
+    {
+      "animation_script_ms_median": 0.382,
+      "cpu_render_ms_median": 0.658999979496002,
+      "gpu_render_ms_median": 0.694000005722046,
+      "gpu_timestamps_available": true,
+      "instances": 128,
+      "model": "rig",
+      "samples": 120,
+      "visible_draw_calls": 130,
+      "visible_primitives": 21506,
+      "warmup_frames": 30
+    },
+    {
+      "animation_script_ms_median": 0.062,
+      "cpu_render_ms_median": 0.150999993085861,
+      "gpu_render_ms_median": 0.814000010490417,
+      "gpu_timestamps_available": true,
+      "instances": 128,
+      "model": "capsule",
+      "samples": 120,
+      "visible_draw_calls": 2,
+      "visible_primitives": 442370,
+      "warmup_frames": 30
+    }
+  ],
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "device": "NVIDIA GeForce GTX 1650",
+  "godot": "4.7.2-stable (steam)",
+  "materials": "Shared role material in both cases; controlled geometry/animation comparison",
+  "measurement_docs": "https://docs.godotengine.org/en/stable/classes/class_renderingserver.html#class-renderingserver-method-viewport-get-measured-render-time-gpu",
+  "order": "capsule,rig,rig,capsule",
+  "renderer": "forward_plus",
+  "scope": "Standalone render and animation; other project checks may run concurrently on CPU; excludes navigation, Jolt, AI, world meshes and save logic.",
+  "source_sha256": {
+    "res://project.godot": "9f51655752bca477468dfd70c5a892f810540bfaeefd79ae2412ede233b2d1b6",
+    "res://scripts/humanoid_visual_rig.gd": "87181cfd6b54ed39b500d272249526e7db9d89887f6cada7ade191075a39ea82",
+    "res://tools/humanoid_render_budget.gd": "80578b0f8ab88f2455bf136995c46bd695fb63e3920e168c8bb6a91d23b7e0f2"
+  },
+  "viewport": [
+    1280,
+    800
+  ]
+}

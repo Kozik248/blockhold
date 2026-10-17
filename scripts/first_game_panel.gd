@@ -5,6 +5,9 @@ var content: VBoxContainer
 var instruction: Label
 var previous: Button
 var next: Button
+var _scroll: ScrollContainer
+var _obscured := false
+var _session_active := false
 var _progress: RefCounted
 var step := 0:
 	set(value):
@@ -24,15 +27,24 @@ func _ready() -> void:
 	add_child(column)
 	toggle = Button.new()
 	toggle.text = "Poradnik pierwszej partii"
+	toggle.tooltip_text = toggle.text
+	toggle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	toggle.custom_minimum_size.y = 32
 	toggle.pressed.connect(_toggle)
 	column.add_child(toggle)
 	content = VBoxContainer.new()
 	column.add_child(content)
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_child(_scroll)
 	instruction = Label.new()
 	instruction.add_theme_font_size_override("font_size", 14)
 	instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	instruction.custom_minimum_size.x = 330
-	content.add_child(instruction)
+	instruction.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(instruction)
 	var row := HBoxContainer.new()
 	content.add_child(row)
 	previous = Button.new()
@@ -54,7 +66,8 @@ func _toggle() -> void:
 func refresh(world: VoxelWorldManager) -> void:
 	if not is_instance_valid(world):
 		return
-	visible = world.game_session.active
+	_session_active = world.game_session.active
+	visible = _session_active and not _obscured
 	_progress = world.tutorial_progress
 	step = int(_progress.step)
 	content.visible = visible and not bool(_progress.collapsed)
@@ -65,3 +78,14 @@ func refresh(world: VoxelWorldManager) -> void:
 		("Obiekt gotowy; cel jeszcze niezaliczony." if entry.done else "Przejdź dalej, gdy chcesz poznać kolejny krok.")]
 	previous.disabled = step == 0
 	next.disabled = step == entries.size() - 1
+
+
+func fit_space(compact: bool, available_height: float, obscured: bool) -> void:
+	_obscured = obscured
+	visible = _session_active and not obscured
+	var width := 188.0 if compact and not content.visible else 354.0
+	custom_minimum_size.x = width
+	instruction.custom_minimum_size.x = width - 24.0
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if compact else ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.custom_minimum_size.y = maxf(32.0,available_height-toggle.get_combined_minimum_size().y-previous.get_combined_minimum_size().y-32.0) if compact and content.visible else 0.0
+	size = Vector2(width,0)

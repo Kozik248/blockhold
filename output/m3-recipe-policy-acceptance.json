@@ -1,0 +1,142 @@
+{
+  "stage": "M3 selected recipe policies and dependency candidates",
+  "passed": 11,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-recipe-policy-smoke.json",
+    "m3-recipe-policy-rules.json",
+    "m3-recipe-policy-native.json",
+    "m3-recipe-policy-neighbors.json",
+    "m3-recipe-policy-final.json"
+  ],
+  "profiles": [
+    {
+      "test": "production_policy_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: production policy input (9 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-native.json",
+      "run_id": "20261015-094237-138",
+      "source_changed": false
+    },
+    {
+      "test": "production_policy_pause_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production policy pause physics (19 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-native.json",
+      "run_id": "20261015-094237-138",
+      "source_changed": false
+    },
+    {
+      "test": "auto_crafting_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: auto crafting (92 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-neighbors.json",
+      "run_id": "20261015-094614-805",
+      "source_changed": false
+    },
+    {
+      "test": "work_diagnostics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: work diagnostics (32 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-neighbors.json",
+      "run_id": "20261015-094614-805",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_policy_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: recipe policy native (16 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-final.json",
+      "run_id": "20261015-094706-081",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_policy_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: recipe policy native (14 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-native.json",
+      "run_id": "20261015-094237-138",
+      "source_changed": false
+    },
+    {
+      "test": "production_policy_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production policy (22 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-rules.json",
+      "run_id": "20261015-094208-947",
+      "source_changed": false
+    },
+    {
+      "test": "economy_dependency_extensions_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stored extended dependency supply (20 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-rules.json",
+      "run_id": "20261015-094208-947",
+      "source_changed": false
+    },
+    {
+      "test": "production_dependency_pause_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production dependency pause (13 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-neighbors.json",
+      "run_id": "20261015-094614-805",
+      "source_changed": false
+    },
+    {
+      "test": "economy_dependency_extension_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic extended production native (24 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-neighbors.json",
+      "run_id": "20261015-094614-805",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_policy_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: recipe policies (21 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-policy-final.json",
+      "run_id": "20261015-094706-081",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Targeted stage acceptance, not full project regression.",
+    "21 rules checks; physical policy 14 CPU and 16 GPU checks.",
+    "Physical automatic build demand for the second recipe and product selector remain open.",
+    "Original parser failures retained in stage archive."
+  ]
+}

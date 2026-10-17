@@ -1,0 +1,150 @@
+{
+  "stage": "M8 original humanoid visual rig",
+  "passed": 12,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m8-humanoid-main.json",
+    "m8-humanoid-integration.json"
+  ],
+  "profiles": [
+    {
+      "test": "unit_order_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: unit order input (14 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-main.json",
+      "run_id": "20261015-210120-382",
+      "source_changed": false
+    },
+    {
+      "test": "humanoid_rig_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: humanoid rig (28 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-main.json",
+      "run_id": "20261015-210120-382",
+      "source_changed": false
+    },
+    {
+      "test": "equipment_identity_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: equipment identity physics (19 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-main.json",
+      "run_id": "20261015-210120-382",
+      "source_changed": false
+    },
+    {
+      "test": "agent_gravity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: agent gravity Jolt suite (213 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-integration.json",
+      "run_id": "20261015-210443-801",
+      "source_changed": false
+    },
+    {
+      "test": "art_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: island art render (17 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-integration.json",
+      "run_id": "20261015-210443-801",
+      "source_changed": false
+    },
+    {
+      "test": "combat_hostility_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat hostility (53 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-main.json",
+      "run_id": "20261015-210120-382",
+      "source_changed": false
+    },
+    {
+      "test": "humanoid_rig_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: humanoid rig (27 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-main.json",
+      "run_id": "20261015-210120-382",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_bundle_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: recipe bundle native (11 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-integration.json",
+      "run_id": "20261015-210443-801",
+      "source_changed": false
+    },
+    {
+      "test": "visual_feedback_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: visual feedback (45 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-main.json",
+      "run_id": "20261015-210120-382",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_stairs_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic stairs physics (10 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-integration.json",
+      "run_id": "20261015-210443-801",
+      "source_changed": false
+    },
+    {
+      "test": "rts_selection_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: GPU RTS selection input (34 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-main.json",
+      "run_id": "20261015-210120-382",
+      "source_changed": false
+    },
+    {
+      "test": "save_entities_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ],
+      "report": "m8-humanoid-main.json",
+      "run_id": "20261015-210120-382",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "12 main-checkout profiles PASS after coherent 252-profile pre-change acceptance.",
+    "New rig: 27 CPU checks / 28 GPU checks; existing visual feedback: 45 checks.",
+    "Isolated preflight detected retained facing after abort; fixed by explicit visual pose reset. Original isolated logs are archived separately.",
+    "Standalone 128-model render measurements do not represent complete simulation frame time."
+  ]
+}

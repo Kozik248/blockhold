@@ -508,16 +508,16 @@ func _test_physical_bootstrap() -> void:
 		and world.place_blueprint(stockpile, Catalog.BlockType.STOCKPILE)
 		and world.place_blueprint(stairs, Catalog.BlockType.STAIRS),
 		"player plans the stone workstation, warehouse and stairs before production exists")
-	var outputs: Dictionary = {"plank": 0, "log": 0, "stone": 0}
+	var outputs: Dictionary = {"plank": {}, "log": {}, "stone": {}}
 	world.get_node("Debris").child_entered_tree.connect(func(body: Node) -> void:
 		if body.stored:
 			return
 		if body.material_id == Catalog.BlockType.WOOD_PLANK:
-			outputs.plank += 1
+			outputs.plank[body.resource_id] = true
 		elif body.material_id == Catalog.BlockType.WOOD_LOG:
-			outputs.log += 1
+			outputs.log[body.resource_id] = true
 		elif body.material_id == Catalog.BlockType.STONE:
-			outputs.stone += 1)
+			outputs.stone[body.resource_id] = true)
 	Engine.physics_ticks_per_second = 240
 	Engine.time_scale = 4.0
 	world.set_physics_process(true)
@@ -538,8 +538,19 @@ func _test_physical_bootstrap() -> void:
 		printerr("PHYSICS QUEUE: ", manager.tasks)
 		for worker in world.get_workers():
 			printerr("WORKER: ", worker.current_cell, " state=", worker.state, " cargo=", worker.carried_material, " task=", worker.current_task)
-	_check(outputs.stone == 1 and outputs.log == 3 and outputs.plank == 2,
+	_check(outputs.stone.size() == 1 and outputs.log.size() == 3 and outputs.plank.size() == 2,
 		"one mined stone plus three tree logs create exactly one two-plank batch")
+	var identities: Dictionary = {}
+	for kind: String in outputs:
+		for id: int in outputs[kind]: identities[id] = true
+	_check(identities.size() == 6, "mining, tree logs and craft outputs retain six distinct resource identities")
+	var snapshot: Dictionary = world.serialize()
+	var remaining: Array = snapshot.debris
+	_check(remaining.size() == 2 and remaining.all(func(item: Dictionary):
+		return item.material_id == Catalog.BlockType.WOOD_LOG and item.stored and outputs.log.has(item.resource_id)),
+		"only two original stored logs survive; paid stone and both plank identities are consumed")
+	_check(snapshot.workers.all(func(item: Dictionary): return item.carried_material == Catalog.BlockType.AIR),
+		"finished dependency chain leaves no hidden carried copy")
 	_check(world.get_voxel_material(STATION) == Catalog.BlockType.CHOPPING_BLOCK \
 		and world.get_warehouse().material_count(Catalog.BlockType.WOOD_LOG) == 2 \
 		and _resources(world, Catalog.BlockType.WOOD_PLANK).is_empty(),

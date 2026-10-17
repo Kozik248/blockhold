@@ -1,0 +1,121 @@
+{
+  "stage": "M3 rozszerzone zależności produkcji — izolacja",
+  "passed": 9,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-dependency-extension-before.json",
+    "m3-dependency-extension-after.json",
+    "m3-dependency-extension-diagnostics-before.json",
+    "m3-dependency-extension-diagnostics-after.json",
+    "m3-dependency-extension-native-initial.json",
+    "m3-dependency-extension-native-physics.json",
+    "m3-dependency-extension-complete.json"
+  ],
+  "profiles": [
+    {
+      "test": "economy_extensions_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy extensions (17 checks, 0 failures)."
+      ],
+      "report": "m3-dependency-extension-after.json",
+      "run_id": "20261014-221633-676",
+      "source_changed": false
+    },
+    {
+      "test": "auto_crafting_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: auto crafting (92 checks, 0 failures)."
+      ],
+      "report": "m3-dependency-extension-after.json",
+      "run_id": "20261014-221633-676",
+      "source_changed": false
+    },
+    {
+      "test": "economy_dependency_extensions_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stored extended dependency supply (20 checks, 0 failures)."
+      ],
+      "report": "m3-dependency-extension-diagnostics-after.json",
+      "run_id": "20261014-222116-253",
+      "source_changed": false
+    },
+    {
+      "test": "economy_dependency_extension_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic extended production native (16 checks, 0 failures)."
+      ],
+      "report": "m3-dependency-extension-native-physics.json",
+      "run_id": "20261014-222345-696",
+      "source_changed": false
+    },
+    {
+      "test": "work_diagnostics_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: work diagnostics input (12 checks, 0 failures)."
+      ],
+      "report": "m3-dependency-extension-complete.json",
+      "run_id": "20261014-222447-253",
+      "source_changed": false
+    },
+    {
+      "test": "economy_dependency_extension_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: automatic extended production native (17 checks, 0 failures)."
+      ],
+      "report": "m3-dependency-extension-complete.json",
+      "run_id": "20261014-222447-253",
+      "source_changed": false
+    },
+    {
+      "test": "work_diagnostics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: work diagnostics (32 checks, 0 failures)."
+      ],
+      "report": "m3-dependency-extension-diagnostics-after.json",
+      "run_id": "20261014-222116-253",
+      "source_changed": false
+    },
+    {
+      "test": "craft_batches_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: craft batches (21 checks, 0 failures)."
+      ],
+      "report": "m3-dependency-extension-complete.json",
+      "run_id": "20261014-222447-253",
+      "source_changed": false
+    },
+    {
+      "test": "production_policy_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production policy (22 checks, 0 failures)."
+      ],
+      "report": "m3-dependency-extension-complete.json",
+      "run_id": "20261014-222447-253",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Raporty i logi zachowano w main; kod poprawki nadal w .godot/extended-dependencies, oczekuje na zakończenie pełnej regresji main.",
+    "16 CPU / 17 GPU dla rzeczywistej automatycznej produkcji, 20 nowych sprawdzeń zależności i diagnoz.",
+    "Dane testowe nie są parametrami referencji."
+  ]
+}

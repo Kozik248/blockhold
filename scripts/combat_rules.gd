@@ -4,18 +4,21 @@ extends RefCounted
 ## Komórka jednostki nadal oznacza podporę pod stopami, nie jej tułów.
 
 const MELEE_RANGE := 1.6
-const Catalog = preload("res://scripts/block_catalog.gd")
+const ContactVisibility = preload("res://scripts/contact_visibility.gd")
 
 
 static func valid_target(attacker: Node3D, target: Node3D) -> bool:
-	return is_instance_valid(attacker) and is_instance_valid(target) \
-		and attacker != target and not attacker.is_queued_for_deletion() \
-		and not target.is_queued_for_deletion() \
-		and attacker.is_inside_tree() and target.is_inside_tree() \
-		and attacker.has_method("is_alive") and attacker.is_alive() \
-		and target.has_method("is_alive") and target.is_alive() \
-		and is_instance_valid(attacker.get("_world")) \
+	return (
+		is_instance_valid(attacker) and is_instance_valid(target)
+		and attacker != target
+		and not attacker.is_queued_for_deletion() and not target.is_queued_for_deletion()
+		and attacker.is_inside_tree() and target.is_inside_tree()
+		and attacker.has_method("is_alive") and attacker.is_alive()
+		and target.has_method("is_alive") and target.is_alive()
+		and is_instance_valid(attacker.get("_world"))
 		and attacker.get("_world") == target.get("_world")
+		and Faction.are_hostile(attacker.get("faction_id"), target.get("faction_id"))
+	)
 
 
 static func can_melee(attacker: Node3D, target: Node3D) -> bool:
@@ -44,9 +47,4 @@ static func can_melee_from(world: Node3D, nav: Node, from_cell: Vector3i,
 		return false
 	var start: Vector3 = world.to_local(from_global) + Vector3.UP * 0.85
 	var finish: Vector3 = world.to_local(target.global_position) + Vector3.UP * 0.85
-	var steps := maxi(1, ceili(start.distance_to(finish) / 0.1))
-	for i in range(steps + 1):
-		var sample := Vector3i(start.lerp(finish, float(i) / steps).floor())
-		if world.get_voxel_material(sample) != Catalog.BlockType.AIR:
-			return false
-	return true
+	return ContactVisibility.clear_segment(world,start,finish)

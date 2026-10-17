@@ -42,8 +42,8 @@ func configure(world: Node3D, active_root: Node3D, tasks: Node, count := DEFAULT
 	_parking.name = "InactiveBodies"
 	add_child(_parking)
 	# Wszystkie współdzielone zasoby powstają w fazie ładowania.
-	for raw_material in range(Catalog.BlockType.DIRT, Catalog.BlockType.SWORD + 1):
-		var material := raw_material as Catalog.BlockType
+	for key: String in Catalog.Economy.resource_keys():
+		var material := Catalog.Economy.material_for_key(key) as Catalog.BlockType
 		Catalog.resource_mesh(material)
 		Catalog.resource_shape(material)
 	for index in range(capacity):
@@ -204,9 +204,4 @@ func pending_material_counts() -> Dictionary:
 
 
 func _resource_type(material: Catalog.BlockType) -> int:
-	match material:
-		Catalog.BlockType.ORE, Catalog.BlockType.GOLD: return DebrisBlock.ResourceType.ORE_CHUNK
-		Catalog.BlockType.WOOD_LOG: return DebrisBlock.ResourceType.WOOD_LOG
-		Catalog.BlockType.WOOD_PLANK: return DebrisBlock.ResourceType.WOOD_PLANK
-		Catalog.BlockType.SWORD: return DebrisBlock.ResourceType.SWORD
-	return DebrisBlock.ResourceType.STONE_CHUNK
+	return Catalog.Economy.stack_group_for_material(int(material))

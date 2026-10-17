@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "animation_script_ms_median": 0.468,
+      "cached_texture_count": 1,
+      "cpu_render_ms_median": 0.5,
+      "gpu_render_ms_median": 0.921000003814697,
+      "gpu_timestamps_available": true,
+      "health_indicators": "hidden",
+      "health_texture_changes": 128,
+      "health_texture_payload_bytes": 2048,
+      "instances": 128,
+      "samples": 120,
+      "visible_draw_calls": 130,
+      "visible_primitives": 21506,
+      "warmup_frames": 30
+    },
+    {
+      "animation_script_ms_median": 0.464,
+      "cached_texture_count": 1,
+      "cpu_render_ms_median": 0.537000000476837,
+      "gpu_render_ms_median": 0.811999976634979,
+      "gpu_timestamps_available": true,
+      "health_indicators": "visible",
+      "health_texture_changes": 128,
+      "health_texture_payload_bytes": 2048,
+      "instances": 128,
+      "samples": 120,
+      "visible_draw_calls": 131,
+      "visible_primitives": 21762,
+      "warmup_frames": 30
+    },
+    {
+      "animation_script_ms_median": 0.473,
+      "cached_texture_count": 1,
+      "cpu_render_ms_median": 0.552999973297119,
+      "gpu_render_ms_median": 0.805000007152557,
+      "gpu_timestamps_available": true,
+      "health_indicators": "visible",
+      "health_texture_changes": 128,
+      "health_texture_payload_bytes": 2048,
+      "instances": 128,
+      "samples": 120,
+      "visible_draw_calls": 131,
+      "visible_primitives": 21762,
+      "warmup_frames": 30
+    },
+    {
+      "animation_script_ms_median": 0.466,
+      "cached_texture_count": 1,
+      "cpu_render_ms_median": 0.518999993801117,
+      "gpu_render_ms_median": 0.804000020027161,
+      "gpu_timestamps_available": true,
+      "health_indicators": "hidden",
+      "health_texture_changes": 128,
+      "health_texture_payload_bytes": 2048,
+      "instances": 128,
+      "samples": 120,
+      "visible_draw_calls": 130,
+      "visible_primitives": 21506,
+      "warmup_frames": 30
+    }
+  ],
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "device": "NVIDIA GeForce GTX 1650",
+  "godot": "4.7.2-stable (steam)",
+  "materials": "Shared body palette; shared immutable 64x8 texture/material/quad for equal bar pixels. Hidden/visible comparison with identical articulated units",
+  "measurement_docs": "https://docs.godotengine.org/en/stable/classes/class_renderingserver.html#class-renderingserver-method-viewport-get-measured-render-time-gpu",
+  "order": "hidden,visible,visible,hidden",
+  "renderer": "forward_plus",
+  "scope": "Standalone rendering/animation,128 unchanged health API calls per frame as a stress check; other CPU checks may run concurrently. Excludes navigation,Jolt,AI,world meshes and saves. No full-game FPS claim.",
+  "source_sha256": {
+    "res://project.godot": "9f51655752bca477468dfd70c5a892f810540bfaeefd79ae2412ede233b2d1b6",
+    "res://scripts/humanoid_visual_rig.gd": "0ceb3e21e830e355ec89865bf0919fefaeffa5b66dbfcd494210f81b11f9f3cd",
+    "res://scripts/unit_health_indicator.gd": "4dbcf70dc296e1ec292e90997560fec51d236b8d69582e86b5e76ca4ce9bce02",
+    "res://tools/health_indicator_render_budget.gd": "7c2e3578d2c71a455e355ab8ad23daf4175be54241c3b5166ddfd1c910c7d108"
+  },
+  "viewport": [
+    1280,
+    800
+  ]
+}

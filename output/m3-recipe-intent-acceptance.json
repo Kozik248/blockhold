@@ -1,0 +1,187 @@
+{
+  "stage": "M3 selected manual recipe and saved intent",
+  "passed": 15,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-recipe-intent-first.json",
+    "m3-recipe-intent-native.json",
+    "m3-recipe-intent-compatibility.json",
+    "m3-recipe-intent-physical.json",
+    "m3-recipe-intent-final.json",
+    "m3-recipe-intent-save-compatibility.json"
+  ],
+  "profiles": [
+    {
+      "test": "game_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-save-compatibility.json",
+      "run_id": "20261015-093601-972",
+      "source_changed": false
+    },
+    {
+      "test": "station_recipe_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: station recipe catalog (19 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-native.json",
+      "run_id": "20261015-093027-761",
+      "source_changed": false
+    },
+    {
+      "test": "production_queue_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: production queue input (11 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-physical.json",
+      "run_id": "20261015-093215-967",
+      "source_changed": false
+    },
+    {
+      "test": "economy_migration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy migration (52 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-save-compatibility.json",
+      "run_id": "20261015-093601-972",
+      "source_changed": false
+    },
+    {
+      "test": "task_intent_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task intents (44 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-compatibility.json",
+      "run_id": "20261015-093110-460",
+      "source_changed": false
+    },
+    {
+      "test": "station_recipe_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: station recipes native (28 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-final.json",
+      "run_id": "20261015-093532-147",
+      "source_changed": false
+    },
+    {
+      "test": "task_intent_actions_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: durable chop/summon (15 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-save-compatibility.json",
+      "run_id": "20261015-093601-972",
+      "source_changed": false
+    },
+    {
+      "test": "production_policy_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: production policy (22 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-compatibility.json",
+      "run_id": "20261015-093110-460",
+      "source_changed": false
+    },
+    {
+      "test": "station_recipe_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: station recipes native (26 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-final.json",
+      "run_id": "20261015-093532-147",
+      "source_changed": false
+    },
+    {
+      "test": "legacy_world_migration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: legacy world migration (52 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-save-compatibility.json",
+      "run_id": "20261015-093601-972",
+      "source_changed": false
+    },
+    {
+      "test": "craft_batches_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: craft batches (21 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-compatibility.json",
+      "run_id": "20261015-093110-460",
+      "source_changed": false
+    },
+    {
+      "test": "economy_dependency_extension_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic extended production native (24 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-physical.json",
+      "run_id": "20261015-093215-967",
+      "source_changed": false
+    },
+    {
+      "test": "economy_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy commands (19 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-compatibility.json",
+      "run_id": "20261015-093110-460",
+      "source_changed": false
+    },
+    {
+      "test": "material_balance_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: material balance (17 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-compatibility.json",
+      "run_id": "20261015-093110-460",
+      "source_changed": false
+    },
+    {
+      "test": "craft_batches_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: craft batches physics (14 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-intent-physical.json",
+      "run_id": "20261015-093215-967",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "15 targeted profiles; not a full project regression.",
+    "Native second recipe consumes ten distinct physical IDs and restores actual partial work.",
+    "Original compile and UI assertion failures remain archived; latest complete invocation selected.",
+    "Policies, automatic recipe selection and product selector remain open."
+  ]
+}

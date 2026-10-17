@@ -1,0 +1,45 @@
+{
+  "stage": "M4 zamek z checkpointem i wyjsciem",
+  "passed": 2,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m4-castle-initial-cpu.json",
+    "m4-castle-trace-cpu.json",
+    "m4-castle-budget-cpu.json",
+    "m4-castle-order-cpu.json",
+    "m4-castle-face-cpu.json",
+    "m4-castle-siding-cpu.json",
+    "m4-castle-resumed-cpu.json",
+    "m4-castle-final-gpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "castle_build_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: castle construction native (359 checks, 0 failures)."
+      ],
+      "report": "m4-castle-resumed-cpu.json",
+      "run_id": "20261014-141327-376",
+      "source_changed": false
+    },
+    {
+      "test": "castle_build_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: castle construction native (360 checks, 0 failures)."
+      ],
+      "report": "m4-castle-final-gpu.json",
+      "run_id": "20261014-143034-813",
+      "source_changed": true
+    }
+  ],
+  "notes": [
+    "359 CPU i 360 GPU asercji PASS; 116 prefabow, 112 kamieni i 6 desek.",
+    "CPU source_changed=false; podczas GPU zmieniono tylko fixture wejscia flag, nie kod symulacji.",
+    "Pierwotne FAIL i przerwany niekompletny proces po zmianie srodowiska zachowano; obraz GPU obejrzano."
+  ]
+}

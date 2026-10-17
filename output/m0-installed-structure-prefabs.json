@@ -1,0 +1,1676 @@
+{
+  "schema_version": 1,
+  "origin": "installed_serialized_structure_prefabs",
+  "runtime_observed": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level6",
+      "sha256": "14fd6049ac476eeb4654755d01f403affccc644b0a6ea89b27765d2cbc9ccbca"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\globalgamemanagers.assets",
+      "sha256": "623e6c84a5952b385969f5c44a2f7f8b2655ee362d615c8e09d67fe047a6c82a"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\AmplifyOcclusion.dll",
+      "sha256": "718b74f021768e0152ea9cdae36ac889eeb62bf52eabf5f89874ceb5e90f49c3"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\ArabicSupport.dll",
+      "sha256": "64e4226ed624172ce7654aa9ee5946d48219084bb02cbf49c5d76898409ead23"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp.dll",
+      "sha256": "c084c2eb86444146c8c5937f26ebf126648a9bf5b0c43f202532f69f803515fe"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-UnityScript-firstpass.dll",
+      "sha256": "c98c63405656a27a0e675d88f173ed80dd88206825c61b64a8d8deaa078b7209"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-UnityScript.dll",
+      "sha256": "ac19409978f4680d2e56d14d499fa11448d098b590e42d939b844d6895db88fa"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.Compiler.dll",
+      "sha256": "24e13b4ddad5ed9324d1ae33dce75d90522b2d42c1b516ebae3e6446b54a191c"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.dll",
+      "sha256": "8d842f1bf1d5919b1f798f548f028d9f8d7a191f28d41962b926909b6ee2b29a"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.Parser.dll",
+      "sha256": "4b1a94a0cf6d4cb9dcefd79c1e4265f78b19bf193547eff4fedf355793060b09"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.PatternMatching.dll",
+      "sha256": "f660e1857f7d5eebf22bf0ba84427f1ccdac4064da75491dff7a1976bc0d4949"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.Useful.dll",
+      "sha256": "311d07db8e74b51305e53fc11876788d66ec26214a1f08c9e48ce305953f0484"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\brix-common.dll",
+      "sha256": "8bb8deb92589364ad24802042884815d7a2184eb469b5f284a1ebd2beb6c8277"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+      "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Cinemachine.dll",
+      "sha256": "e23cb840b15db0a8b62a13577befba538c715e45ac0ac5bf95c443d279891403"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\log4net.dll",
+      "sha256": "a0571306197004fb8376d7ae66be8b38330131354be43331ce987ffe77547061"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Mono.CSharp.dll",
+      "sha256": "6593824a3d827c5eb30f5242d5d98009f6b8cb24863cd77c580b13b8f73c0b8c"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Mono.Nat.dll",
+      "sha256": "e2cfb932c18240bd35158b77e0328baa9c4443b2776119e5c154584259af6bad"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Mono.Posix.dll",
+      "sha256": "e3bc9fb4f0f4e59c1e4772a9238d6ee9e34a30e7dbb77c4f684d996e72028a66"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Mono.Security.dll",
+      "sha256": "a4de21fee2576a013011f32b5bd1307e173df78f7ef86c957650373965fbb1df"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\MoonSharp.Interpreter.dll",
+      "sha256": "a52f74ce71ed86481b2b9c3b36db7672642219c97f8c4084e61d575c474b52d9"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\MouseLibWin.dll",
+      "sha256": "9df1bac22ac41f68caa412e08ff999949be33c12acb225622a7f906dde87e2c0"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\mscorlib.dll",
+      "sha256": "eaee6db64b0447b909844e53fbdd07e789131f42db5bcde00143cc4d31a102d8"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Newtonsoft.Json.dll",
+      "sha256": "1ae51d4cb7329d8959f225b6c0ea136cb3bf803ab5831d63f41d77d1601a8099"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\ProMouseDll.dll",
+      "sha256": "d44b86aa87efae4a27f21f0f35ff51b416c9a21e59cc47dfc0ad23b4b4b93390"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Rewired_Core.dll",
+      "sha256": "d1f90f269f48a9632214f1d6782def2a1dffb3acf1460f89e4840441aabb5832"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Rewired_Windows_Lib.dll",
+      "sha256": "6e9ca1b517899dc748413bac9355c9c9d21378c44f90ee8ca600c653ce2b2c9a"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Smooth.Foundations.dll",
+      "sha256": "bfd1e04a25a8b4712c145054305bce8063eed473eb3dc05e0be89c5f858696cc"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Configuration.dll",
+      "sha256": "042f6782894fd0455e487e2d992fc7d97a3846b66d9648ef4c90cea0ff010897"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Core.dll",
+      "sha256": "f0c701dc96b4a85d2bece567490497aad5cfcbe363c5a968cb7ab0b67ad54566"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.dll",
+      "sha256": "c4f48e99942c487143a9a79454fe273caabe95299296ab09ac2c5ac96d633620"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Runtime.Serialization.dll",
+      "sha256": "5b5a460cba37588b51100e34c7659381bdb49cd55340ae45734fd7bf84a3a756"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Security.dll",
+      "sha256": "1e2a55f5d5ed19eeb6b5b181caf01489c49198451d26992f398f324add9c6985"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Xml.dll",
+      "sha256": "a8e97e02e4595d83efe16e859da3dc5f4f4a0ff49797ab253a8d93b5363f1d6d"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Xml.Linq.dll",
+      "sha256": "0d2e938bef6145d25844a96ba89c9ad87070e11d6d6faf3dc06bd497e2a00a47"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityEngine.dll",
+      "sha256": "5a74bc0330adee35a358238c29e33de90ad4c819af98fcee3324bd70c654a750"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityEngine.Networking.dll",
+      "sha256": "9a96ba34de7fd32e73d23ca743fec4c3431130ff1ee12e115e13262e2b1660ba"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityEngine.UI.dll",
+      "sha256": "7d8093c850bd6d034796770c01489e00ab610bf95ad73484df605d89c53a15df"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityScript.dll",
+      "sha256": "fb41b9a15f4e04b923336f83ac76b97d582d549ddc22ce7c514e53334463d8e3"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityScript.Lang.dll",
+      "sha256": "dabd84a520cfc995366f04198aaa11e4a1d1597536737e017e655cd6563da37d"
+    }
+  ],
+  "reader_versions": {
+    "UnityPy": "1.25.4",
+    "TypeTreeGeneratorAPI": "0.0.10"
+  },
+  "header_validation": "independent Unity header, corrected Enabled alignment, complete byte consumption",
+  "structures": [
+    {
+      "object_name": "Catapulte",
+      "factory_handle": "fy_Catapult",
+      "serialized_damage_receiver": {
+        "_maxHP": 1500.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 27,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 3492,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 3489,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "BanishingWard",
+      "factory_handle": "fy_BanishingWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 60.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 0.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 50,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 3550,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 3547,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "LanternWard",
+      "factory_handle": "fy_LanternWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 120.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 2.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.8999999761581421,
+        "_magicResistance": 0.75,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 88,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 3606,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 3604,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Toolrack",
+      "factory_handle": "fy_Toolrack",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 131,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 3717,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 3715,
+          "byte_size_verified": 108,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "LanternWall",
+      "factory_handle": "fy_LanternWallWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 120.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 2.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.8999999761581421,
+        "_magicResistance": 0.75,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 153,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 3745,
+          "byte_size_verified": 76,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 3743,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "KnightStatue",
+      "factory_handle": "fy_KnightStatue",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 3.0,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 156,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 3761,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 3759,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Baril",
+      "factory_handle": "fy_Barrel",
+      "serialized_damage_receiver": {
+        "_maxHP": 20.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 179,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 3796,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 3789,
+          "byte_size_verified": 124,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "SingleToolrack",
+      "factory_handle": "fy_Toolrack",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 219,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 3897,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 3895,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Workbench",
+      "factory_handle": "fy_Workbench",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 252,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 3949,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 3947,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "PaintingBig",
+      "factory_handle": "fy_PaintingBig",
+      "serialized_damage_receiver": {
+        "_maxHP": 60.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 313,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4029,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4026,
+          "byte_size_verified": 136,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Palette",
+      "factory_handle": "fy_Stockpile",
+      "serialized_damage_receiver": {
+        "_maxHP": 240.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 323,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4058,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4079,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "PylonGround",
+      "factory_handle": "fy_PylonWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 120.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 2.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.8999999761581421,
+        "_magicResistance": 0.75,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 328,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4106,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4103,
+          "byte_size_verified": 108,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Window",
+      "factory_handle": "fy_Window",
+      "serialized_damage_receiver": {
+        "_maxHP": 60.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 340,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4125,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4122,
+          "byte_size_verified": 136,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "ShakyDoor",
+      "factory_handle": "fy_ShakyDoor",
+      "serialized_damage_receiver": {
+        "_maxHP": 240.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": true,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 342,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4141,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4138,
+          "byte_size_verified": 136,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Loom",
+      "factory_handle": "fy_Loom",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 375,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4177,
+          "byte_size_verified": 64,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4175,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "CrystalPatch",
+      "factory_handle": "fy_CrystalPatch",
+      "serialized_damage_receiver": {
+        "_maxHP": 240.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": true,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 452,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4306,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4303,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "PylonWard",
+      "factory_handle": "fy_PylonWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 60.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 0.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 502,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4444,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4441,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Forge",
+      "factory_handle": "fy_Anvil",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 506,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4475,
+          "byte_size_verified": 64,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4473,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Chest",
+      "factory_handle": "fy_Chest",
+      "serialized_damage_receiver": {
+        "_maxHP": 180.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 541,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4509,
+          "byte_size_verified": 64,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4501,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "MachineShop",
+      "factory_handle": "fy_MachineShop",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 549,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4540,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4538,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "PaintingTall",
+      "factory_handle": "fy_PaintingTall",
+      "serialized_damage_receiver": {
+        "_maxHP": 60.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 596,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4592,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4589,
+          "byte_size_verified": 136,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "HeavyDoor",
+      "factory_handle": "fy_HeavyDoor",
+      "serialized_damage_receiver": {
+        "_maxHP": 960.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 3.0,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": true,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 598,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4608,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4605,
+          "byte_size_verified": 136,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Porte",
+      "factory_handle": "fy_Door",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": true,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 616,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4631,
+          "byte_size_verified": 64,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4628,
+          "byte_size_verified": 136,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Furnace",
+      "factory_handle": "fy_Furnace",
+      "serialized_damage_receiver": {
+        "_maxHP": 1500.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 671,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4691,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4689,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "CaptureWard",
+      "factory_handle": "fy_CaptureWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 120.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 2.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.8999999761581421,
+        "_magicResistance": 0.75,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 691,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4718,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4715,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "SoulWard",
+      "factory_handle": "fy_SoulWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 60.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 0.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 713,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4772,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4769,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "PylonWall",
+      "factory_handle": "fy_PylonWallWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 120.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 2.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.8999999761581421,
+        "_magicResistance": 0.75,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 797,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4933,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4930,
+          "byte_size_verified": 108,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "DoubleWindow",
+      "factory_handle": "fy_DoubleWindow",
+      "serialized_damage_receiver": {
+        "_maxHP": 60.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 800,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4952,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4949,
+          "byte_size_verified": 136,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "PaintingSmall",
+      "factory_handle": "fy_PaintingSmall",
+      "serialized_damage_receiver": {
+        "_maxHP": 60.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 803,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4967,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4964,
+          "byte_size_verified": 136,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "ChoppingBlock",
+      "factory_handle": "fy_PrimitiveWorkbench",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 820,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 4998,
+          "byte_size_verified": 80,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 4996,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Altar",
+      "factory_handle": "fy_Altar",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 836,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 5031,
+          "byte_size_verified": 64,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 5029,
+          "byte_size_verified": 108,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "PaintingWide",
+      "factory_handle": "fy_PaintingWide",
+      "serialized_damage_receiver": {
+        "_maxHP": 60.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.0,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 853,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 5056,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 5053,
+          "byte_size_verified": 136,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "HealingWard",
+      "factory_handle": "fy_HealingWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 120.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 2.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.8999999761581421,
+        "_magicResistance": 0.75,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 856,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 5081,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 5079,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "Lab",
+      "factory_handle": "fy_Laboratory",
+      "serialized_damage_receiver": {
+        "_maxHP": 480.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 922,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 5174,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 5172,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "BearTrap",
+      "factory_handle": "fy_BearTrap",
+      "serialized_damage_receiver": {
+        "_maxHP": 240.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 944,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 5209,
+          "byte_size_verified": 68,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 5205,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "PumpkinPatch",
+      "factory_handle": "fy_PumpkinPatch",
+      "serialized_damage_receiver": {
+        "_maxHP": 240.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 1.5,
+        "_delayBeforeRegenPops": 30.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.75,
+        "_magicResistance": 0.0,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": true,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 952,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 5235,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 5232,
+          "byte_size_verified": 112,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    },
+    {
+      "object_name": "SentinelWard",
+      "factory_handle": "fy_SentinelWard",
+      "serialized_damage_receiver": {
+        "_maxHP": 120.0,
+        "_hp": 3.0,
+        "_overkillThreshold": 0.0,
+        "_regenPerSecond": 2.0,
+        "_delayBeforeRegenPops": 10.0
+      },
+      "serialized_resistance_fields": {
+        "_meleeResistance": 0.0,
+        "_piercingResistance": 0.8999999761581421,
+        "_magicResistance": 0.75,
+        "_explosiveResistance": 0.0,
+        "_siegeResistance": 0.0
+      },
+      "serialized_flags": {
+        "Invincible": false,
+        "_corruptronDmgReductionEnabled": false,
+        "component_enabled": true
+      },
+      "effective_initial_hp": null,
+      "effective_damage_reduction": null,
+      "game_object_path_id": 977,
+      "component_locators": {
+        "Brix.Lua.LuaDriver": {
+          "object_path_id": 5267,
+          "byte_size_verified": 72,
+          "script_path_id": 2102,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        },
+        "Brix.Game.AI.Damage.ObjectDamageReceiver": {
+          "object_path_id": 5265,
+          "byte_size_verified": 116,
+          "script_path_id": 2309,
+          "script_assembly": "Assembly-CSharp-firstpass.dll"
+        }
+      }
+    }
+  ],
+  "distinct_factory_handle_count": 35,
+  "factory_variants": {
+    "fy_PylonWard": [
+      "PylonGround",
+      "PylonWard"
+    ],
+    "fy_Toolrack": [
+      "SingleToolrack",
+      "Toolrack"
+    ]
+  },
+  "notes": [
+    "Only scalar prefab facts, factory keys and locators are exported; no game assets or code execution.",
+    "Serialized _hp is not observed initial HP. Resistances are raw fields, not verified damage-reduction formulas.",
+    "Scope is 37 factory-identified level6 objects; no inference for terrain blocks, other prefabs, runtime upgrades or effective health.",
+    "SoulStone had no unique Lua factory driver in this scene and is intentionally excluded.",
+    "37 named prefabs share35 distinct handles. Toolrack/SingleToolrack and PylonGround/PylonWard are separate variants; a handle alone does not select runtime HP."
+  ]
+}

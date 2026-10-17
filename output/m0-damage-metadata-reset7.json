@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "origin": "installed_damage_and_regeneration_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.AI.Damage.DamageReceiver::ApplyResistances": {
+      "rva": 1163544,
+      "facts": {
+        "formula": "incoming_damage * (1 - resistance_for_type)",
+        "resistance_fields_by_type_id": {
+          "0": "_meleeResistance",
+          "1": "_piercingResistance",
+          "2": "_explosiveResistance",
+          "4": "_magicResistance",
+          "5": "_siegeResistance"
+        },
+        "suicide_absolute_and_unmatched_type": "incoming_damage unchanged",
+        "runtime_damage_observed": false
+      }
+    },
+    "Brix.Game.AI.Damage.DamageReceiver::get_RegenPerSecond": {
+      "rva": 1163088,
+      "facts": {
+        "source": "_regenPerSecond"
+      }
+    },
+    "Brix.Game.AI.Damage.DamageReceiver::BrixFixedUpdate": {
+      "rva": 1163412,
+      "facts": {
+        "nonzero_regen_required": true,
+        "minimum_regen_timestamp_delta": 1.0,
+        "positive_heal_delay_comparison": "last_damage_delta > _delayBeforeRegenPops",
+        "positive_heal_amount": "_regenPerSecond",
+        "negative_regen_action": "ApplyDamage(-_regenPerSecond, null)",
+        "resets_regen_timestamp_after_eligible_check": true,
+        "catch_up_loop": false,
+        "uses_external_regenerator_in_this_method": false,
+        "actual_runtime_healing_observed": false
+      }
+    },
+    "Brix.Game.AI.Damage.DamageReceiver::get_EffectiveRegenPerSecond": {
+      "rva": 1163108,
+      "facts": {
+        "with_external_regenerator": "max(external.RegenPerSecond, own.RegenPerSecond)",
+        "without_external_regenerator": "own.RegenPerSecond",
+        "runtime_aura_observed": false
+      }
+    },
+    "Brix.Game.AI.Damage.DamageReceiver::set_CurrentHP": {
+      "rva": 1163028,
+      "facts": {
+        "hp_assignment": "clamp(requested_hp, 0, MaxHP)",
+        "network_hp_set_only_when_changed": true
+      }
+    },
+    "Brix.Game.AI.Damage.BricktronDamageReceiver::Heal": {
+      "rva": 1160704,
+      "facts": {
+        "requested_hp": "CurrentHP + amount",
+        "resets_last_heal_timestamp": true
+      }
+    },
+    "Brix.Game.AI.Damage.ObjectDamageReceiver::Heal": {
+      "rva": 1167660,
+      "facts": {
+        "requested_hp": "CurrentHP + amount",
+        "resets_last_heal_timestamp": true
+      }
+    },
+    ".SerializableTimestamp::get_Delta": {
+      "rva": 2125880,
+      "facts": {
+        "expression": "UnityEngine.Time.time - Timestamp",
+        "clock": "Unity game time",
+        "clock_unit": "seconds (Unity 5.6 API documentation)",
+        "wall_clock": false
+      }
+    },
+    ".SerializableTimestamp::get_Timestamp": {
+      "rva": 2125860,
+      "facts": {
+        "timestamp_source": "_dateOfBirthAccordingToLocalTime"
+      }
+    },
+    ".SerializableTimestamp::Reset": {
+      "rva": 2125984,
+      "facts": {
+        "sets_age": 0.0,
+        "birth_timestamp_source": "UnityEngine.Time.time"
+      }
+    }
+  },
+  "notes": [
+    "Only verified formulas, predicates and method locators are exported; no game code execution or asset export.",
+    "Formulas do not prove actual initialized HP, resistances, alive/server scheduling, aura state or observed healing of a character.",
+    "Resistance calculation is one stage of receiving damage, not the entire blocking/armor/reaction pipeline. Prototype gameplay remains unchanged."
+  ],
+  "damage_type_enum": {
+    "Melee": 0,
+    "Piercing": 1,
+    "Explosive": 2,
+    "Suicide": 3,
+    "Magical": 4,
+    "Siege": 5,
+    "Absolute": 6
+  },
+  "clock_api_documentation": [
+    "https://docs.unity3d.com/560/Documentation/ScriptReference/Time-time.html",
+    "https://docs.unity3d.com/560/Documentation/ScriptReference/Time-timeScale.html"
+  ]
+}

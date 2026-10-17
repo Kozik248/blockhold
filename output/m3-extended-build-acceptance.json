@@ -1,0 +1,40 @@
+{
+  "stage": "M3 budowa i rozbiorka z nowym surowcem",
+  "passed": 2,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-extended-build-initial.json",
+    "m3-extended-build-native.json",
+    "m3-extended-build-final.json"
+  ],
+  "profiles": [
+    {
+      "test": "extended_build_salvage_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: extended build salvage native (14 checks, 0 failures)."
+      ],
+      "report": "m3-extended-build-final.json",
+      "run_id": "20261014-175210-718",
+      "source_changed": false
+    },
+    {
+      "test": "extended_build_salvage_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: extended build salvage native (15 checks, 0 failures)."
+      ],
+      "report": "m3-extended-build-final.json",
+      "run_id": "20261014-175210-718",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "14 CPU i 15 GPU asercji; oryginalny material zuzyty raz, ID projektu zachowane, jeden nowy salvage material i fizyczny transport po Load.",
+    "Pierwotny blad deklaracji typu i zatrzymany przez fixture budzet puli zachowano.",
+    "Brak nowych zmian kodu produkcyjnego; to odbior nazwanych kosztow rozszerzonego katalogu."
+  ]
+}

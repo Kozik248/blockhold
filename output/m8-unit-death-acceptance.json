@@ -1,0 +1,70 @@
+{
+  "stage": "M8 detached budgeted death animation",
+  "passed": 5,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m8-unit-death-retry.json",
+    "m8-unit-death-verified.json"
+  ],
+  "profiles": [
+    {
+      "test": "unit_death_animation_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: unit death animation (19 checks, 0 failures)."
+      ],
+      "report": "m8-unit-death-verified.json",
+      "run_id": "20261016-011139-544",
+      "source_changed": false
+    },
+    {
+      "test": "combat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat PoC regression suite (133 checks)."
+      ],
+      "report": "m8-unit-death-verified.json",
+      "run_id": "20261016-011139-544",
+      "source_changed": false
+    },
+    {
+      "test": "visual_feedback_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: visual feedback (45 checks, 0 failures)."
+      ],
+      "report": "m8-unit-death-verified.json",
+      "run_id": "20261016-011139-544",
+      "source_changed": false
+    },
+    {
+      "test": "unit_death_animation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit death animation (18 checks, 0 failures)."
+      ],
+      "report": "m8-unit-death-verified.json",
+      "run_id": "20261016-011139-544",
+      "source_changed": false
+    },
+    {
+      "test": "combat_animation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat animation (24 checks, 0 failures)."
+      ],
+      "report": "m8-unit-death-verified.json",
+      "run_id": "20261016-011139-544",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "First fixture incorrectly expected dead workers in save; fixed. Original parent check rejected Workers/Enemies containers; corrected world ancestry. Incomplete original attempts retained. Latest 5 profiles PASS."
+  ]
+}

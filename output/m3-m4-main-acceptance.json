@@ -1,0 +1,192 @@
+{
+  "stage": "Current main: work-unit recipes and bounded large construction receipts",
+  "passed": 16,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-m4-main-cpu.json",
+    "m3-m4-main-gpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "legacy_world_migration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: legacy world migration (52 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_work_units_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: recipe work units input (12 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-gpu.json",
+      "run_id": "20261016-185123-512",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_work_units_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: recipe work units physics (19 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-gpu.json",
+      "run_id": "20261016-185123-512",
+      "source_changed": false
+    },
+    {
+      "test": "typed_unit_damage_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: typed unit damage (45 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-gpu.json",
+      "run_id": "20261016-185123-512",
+      "source_changed": false
+    },
+    {
+      "test": "task_intent_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task intent physics (18 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_work_units_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: recipe work units (49 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "large_construction_receipt_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: large construction receipts (32 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-gpu.json",
+      "run_id": "20261016-185123-512",
+      "source_changed": false
+    },
+    {
+      "test": "unit_selection_details_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: unit selection details render (15 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-gpu.json",
+      "run_id": "20261016-185123-512",
+      "source_changed": false
+    },
+    {
+      "test": "prefab_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab catalogue (115 checks)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "fractional_unit_health_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: fractional unit health (45 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "equipment_identity_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: equipment identity physics (19 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "crafting_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: crafting PoC regression suite (144 checks)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "forge_worker_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: forge worker integration suite (75 checks)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_policy_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: recipe policies (21 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_work_units_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: recipe work units physics (18 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    },
+    {
+      "test": "large_construction_receipt_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: large construction receipts (31 checks, 0 failures)."
+      ],
+      "report": "m3-m4-main-cpu.json",
+      "run_id": "20261016-185122-581",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Current406 source files; targeted CPU/GPU integration after full271 pre-change baseline.",
+    "Default resource/recipe balance unchanged; reference costs/timings remain unobserved where documented."
+  ]
+}

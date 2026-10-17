@@ -2,7 +2,10 @@ class_name RTSCameraController
 extends Node3D
 ## Dual gimbal: CameraBase (world Y yaw) -> CameraElevation (local X pitch)
 ## -> Camera3D (positive local Z distance, looking along local -Z).
-## Attach to CameraBase. No InputMap actions are required.
+## Attach to CameraBase. Camera InputMap actions are provided by SettingsManager.
+
+const CameraBindings = preload("res://scripts/camera_bindings.gd")
+var _camera_keys: Dictionary = CameraBindings.DEFAULTS.duplicate()
 
 @export_group("Movement")
 @export var controls_enabled := true:
@@ -59,6 +62,15 @@ func _ready() -> void:
 	set_view(global_position, rad_to_deg(global_rotation.y),
 		rad_to_deg(_elevation.rotation.x), _camera.position.z, true)
 	get_window().focus_exited.connect(_end_orbit)
+	var settings := get_node_or_null("/root/SettingsManager")
+	if settings != null:
+		_apply_controls(settings.get_settings())
+		settings.settings_applied.connect(_apply_controls)
+
+
+func _apply_controls(values: Dictionary) -> void:
+	invert_mouse_y = bool(values.get("camera_invert_y", false))
+	_camera_keys = CameraBindings.normalize(values.get("camera_keys"))
 
 
 ## Use this instead of moving the Camera3D directly (e.g. for scenario resets).
@@ -77,6 +89,12 @@ func set_view(base_position: Vector3, yaw_degrees: float, pitch_degrees: float,
 		_camera.position = Vector3(0.0, 0.0, _target_zoom)
 
 
+func focus_horizontal(point: Vector3) -> bool:
+	if not controls_enabled or not point.is_finite(): return false
+	_target_position.x = point.x
+	_target_position.z = point.z
+	return true
+
 func _process(delta: float) -> void:
 	var accepts_input := controls_enabled and _camera.is_current() and get_window().has_focus()
 	if not accepts_input:
@@ -84,15 +102,11 @@ func _process(delta: float) -> void:
 	# Focused GUI controls own the keyboard (including text fields and menus).
 	if accepts_input and get_viewport().gui_get_focus_owner() == null:
 		var move := Vector2(
-			float(_key(KEY_D, KEY_RIGHT)) - float(_key(KEY_A, KEY_LEFT)),
-			float(_key(KEY_S, KEY_DOWN)) - float(_key(KEY_W, KEY_UP)))
-		var lift := float(Input.is_physical_key_pressed(KEY_E)) - float(Input.is_physical_key_pressed(KEY_Q))
+			float(CameraBindings.pressed("right")) - float(CameraBindings.pressed("left")),
+			float(CameraBindings.pressed("back")) - float(CameraBindings.pressed("forward")))
+		var lift := float(CameraBindings.pressed("up")) - float(CameraBindings.pressed("down"))
 		_move_target(move, lift, delta)
 	_smooth(delta)
-
-
-func _key(primary: Key, alternative: Key) -> bool:
-	return Input.is_physical_key_pressed(primary) or Input.is_physical_key_pressed(alternative)
 
 
 func _move_target(move: Vector2, lift: float, delta: float) -> void:

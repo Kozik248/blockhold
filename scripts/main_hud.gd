@@ -10,6 +10,7 @@ signal quarry_confirmed
 signal quarry_cancelled
 signal quarry_deleted
 signal unit_order_requested(kind: int)
+signal automatic_targeting_requested(enabled: bool)
 signal selection_class_requested(role: int)
 signal selection_group_requested(slot: int, store_group: bool)
 var selection_tools_row: HBoxContainer
@@ -34,10 +35,14 @@ signal production_policy_edit_requested(cell: Vector3i, target_id: int, mode: in
 signal stockpile_filter_requested(cell: Vector3i, target_id: int, material_key: String, max_count: int)
 const StockpileFilterPanel = preload("res://scripts/stockpile_filter_panel.gd")
 var stockpile_filter_panel: PanelContainer
+const StationRecipePanel = preload("res://scripts/station_recipe_panel.gd")
+var station_recipe_panel: PanelContainer
 const ProductionQueuePanel = preload("res://scripts/production_queue_panel.gd")
 var production_queue_panel: PanelContainer
 const UnitOrdersPanel = preload("res://scripts/unit_orders_panel.gd")
 var unit_orders_panel: PanelContainer
+const WorldMinimap = preload("res://scripts/world_minimap.gd")
+var minimap: Control
 const FirstGamePanel = preload("res://scripts/first_game_panel.gd")
 const FirstGameHelp = preload("res://scripts/first_game_help.gd")
 const WorkDiagnostics = preload("res://scripts/work_diagnostics.gd")
@@ -84,6 +89,7 @@ var task_list_container: HBoxContainer
 var task_list_scroll: ScrollContainer
 var task_list_panel: PanelContainer
 var gate_panel: Control
+var rack_panel: Control
 var general_task_card: TaskCard
 var idle_task_card: TaskCard
 var _marker_cards: Dictionary[int, TaskCard] = {}
@@ -145,12 +151,24 @@ func _ready() -> void:
 	theme.set_stylebox("pressed", "Button", _box(Color("3f4036"), GOLD, 8))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	_root.theme = theme
+	minimap = WorldMinimap.new()
+	minimap.name = "Minimap"
+	_root.add_child(minimap)
+	minimap.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	minimap.offset_left = -206
+	minimap.offset_right = -18
+	minimap.offset_top = 24
+	minimap.offset_bottom = 224
+	minimap.add_theme_stylebox_override("panel",_box(Color("111b24"),Color("405362"),8))
 	unit_orders_panel = UnitOrdersPanel.new()
 	_root.add_child(unit_orders_panel)
+	unit_orders_panel.minimum_size_changed.connect(func(): _layout_panels.call_deferred())
 	unit_orders_panel.order_requested.connect(func(kind: int): unit_order_requested.emit(kind))
+	unit_orders_panel.automatic_targeting_requested.connect(func(enabled: bool): automatic_targeting_requested.emit(enabled))
 	first_game_panel = FirstGamePanel.new()
 	first_game_panel.add_theme_stylebox_override("panel", _box(Color("111b24"), Color("405362"), 10))
 	_root.add_child(first_game_panel)
+	first_game_panel.minimum_size_changed.connect(func(): _layout_panels.call_deferred())
 	production_queue_panel = ProductionQueuePanel.new()
 	production_queue_panel.priority_requested.connect(func(id: int, priority: int): intent_priority_requested.emit(id, priority))
 	production_queue_panel.add_theme_stylebox_override("panel", _box(Color("111b24"), Color("405362"), 10))
@@ -163,6 +181,9 @@ func _ready() -> void:
 	_root.add_child(stockpile_filter_panel)
 	stockpile_filter_panel.filter_requested.connect(func(cell: Vector3i, id: int, key: String, count: int):
 		stockpile_filter_requested.emit(cell, id, key, count))
+	station_recipe_panel = StationRecipePanel.new()
+	station_recipe_panel.add_theme_stylebox_override("panel", _box(Color("111b24"), Color("405362"), 10))
+	_root.add_child(station_recipe_panel)
 	# An offscreen SubViewport has no visible rectangle and receives no HUD input.
 	_icon_studio = IconStudioScene.instantiate() as BlockIconStudio
 	_icon_studio.name = "BlockIconStudio"
@@ -175,6 +196,10 @@ func _ready() -> void:
 	_layout_panels.call_deferred()
 	set_mode(SELECT)
 	set_status("LPM: wykop blok lub zetnij drzewo")
+	var settings := get_node_or_null("/root/SettingsManager")
+	if settings != null:
+		_refresh_camera_help(settings.get_settings())
+		settings.settings_applied.connect(_refresh_camera_help)
 	var save_manager := get_node_or_null("/root/SaveManager")
 	if save_manager != null:
 		save_manager.status_changed.connect(set_status)
@@ -250,6 +275,7 @@ func configure_task_tracking(world: VoxelWorldManager) -> void:
 	_disconnect_task_tracking()
 	_clear_marker_cards()
 	_task_world = world
+	if is_instance_valid(minimap): minimap.bind_world(world)
 	_task_manager = manager
 	if is_instance_valid(_task_manager):
 		_task_manager.marker_created.connect(_on_task_marker_created)
@@ -594,9 +620,11 @@ func _create_bottom_bar() -> void:
 		_production_queue_open = not _production_queue_open
 		production_queue_panel.visible = _mode == CRAFT and _production_queue_open
 		production_queue_panel.refresh(_task_manager))
-	var row := HBoxContainer.new()
+	var row := GridContainer.new()
+	row.columns = 5
 	row.name = "Tools"
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("h_separation", 10)
+	row.add_theme_constant_override("v_separation", 8)
 	column.add_child(row)
 	var tools := [
 		{"id": SELECT, "name": "Select", "caption": "Zaznacz\nSelect"},
@@ -629,7 +657,13 @@ func _create_build_panel() -> void:
 	_block_panel_input(_sidebar)
 	_root.add_child(_sidebar)
 	_category_bar = _side_panel(_sidebar, "CategoryBar", 88)
-	var rail_margin := _margin(_category_bar, 8)
+	var rail_scroll := ScrollContainer.new()
+	rail_scroll.name = "Scroll"
+	rail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	rail_scroll.follow_focus = true
+	_category_bar.add_child(rail_scroll)
+	var rail_margin := _margin(rail_scroll, 8)
+	rail_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var rail := _column(rail_margin, "Content")
 	var heading := _label(rail, "BUDUJ", 11, GOLD)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -800,6 +834,36 @@ func _layout_panels() -> void:
 	if not is_instance_valid(_sidebar):
 		return
 	var size := _root.size
+	var compact := size.x < 1100.0 or size.y < 700.0
+	var tools := _root.get_node("BottomBar/Content/Tools") as GridContainer
+	tools.columns = 3 if compact else 5
+	var catalog_hint := _build_panel.get_node_or_null("Margin/Content/Hint") as Control
+	if catalog_hint != null: catalog_hint.visible = not compact
+	var info_panel := get_node_or_null("../HUD/Panel") as Control
+	if info_panel != null:
+		for node_name: String in ["Title", "Controls", "Caption"]:
+			var label := info_panel.get_node_or_null("Text/" + node_name) as Control
+			if label != null: label.visible = not compact
+		for node_name: String in ["WorkerStatus", "TaskCounts", "ThreatStatus", "CombatStatus"]:
+			var label := info_panel.get_node_or_null("Text/" + node_name) as Label
+			if label != null:
+				label.custom_minimum_size.x = 280.0 if compact else 335.0
+				label.max_lines_visible = (2 if node_name == "WorkerStatus" else 1) if compact else -1
+				label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if compact else TextServer.OVERRUN_NO_TRIMMING
+				label.mouse_filter = Control.MOUSE_FILTER_STOP if compact else Control.MOUSE_FILTER_IGNORE
+				if not label.has_meta("status_tooltip"):
+					label.set_meta("status_tooltip",true)
+					label.mouse_entered.connect(func(): label.tooltip_text = label.text)
+		info_panel.offset_left = -330.0 if compact else -385.0
+		info_panel.size = Vector2(314.0 if compact else 369.0,0.0)
+	if is_instance_valid(minimap):
+		minimap.visible = not _quarry_panel.visible and not (compact and (_build_panel.visible or (first_game_panel.visible and first_game_panel.content.visible)))
+		var info := get_node_or_null("../HUD/Panel") as Control
+		var right := -18.0
+		if is_instance_valid(info):
+			right = info.get_global_rect().position.x-_root.global_position.x-size.x-14.0
+		minimap.offset_right = right
+		minimap.offset_left = right-188.0
 	var width := _category_bar.get_combined_minimum_size().x
 	if _build_panel.visible:
 		width += 10 + _build_panel.get_combined_minimum_size().x
@@ -825,6 +889,11 @@ func _layout_panels() -> void:
 			unit_orders_panel.offset_bottom = task_list_panel.offset_top - 10.0
 			unit_orders_panel.offset_top = unit_orders_panel.offset_bottom - orders_height
 
+	if is_instance_valid(task_list_panel):
+		_sidebar.offset_bottom = task_list_panel.offset_top - 10.0
+		if is_instance_valid(minimap): minimap.offset_bottom = minf(224.0,task_list_panel.position.y - 10.0)
+		first_game_panel.fit_space(compact, task_list_panel.position.y - first_game_panel.position.y - 10.0, compact and _build_panel.visible)
+
 
 func _add_block(parent: Node, node_name: String, caption: String, block_type: Catalog.BlockType) -> void:
 	var button := _button(parent, node_name, "", Vector2(96, 84))
@@ -838,7 +907,7 @@ func _add_block(parent: Node, node_name: String, caption: String, block_type: Ca
 	button.add_theme_stylebox_override("pressed", _box(Color("494437"), GOLD, 8))
 	button.tooltip_text = "%s · koszt: %s" % [caption, Catalog.cost_text(block_type)]
 	if not Catalog.craft_inputs(block_type).is_empty():
-		button.tooltip_text += "\nZleć produkcję: %s, praca: 2 s." % Catalog.craft_text(block_type)
+		button.tooltip_text += "\nZleć produkcję: %s, praca: %s." % [Catalog.craft_text(block_type),Catalog.craft_work_text(block_type)]
 	elif block_type == Catalog.BlockType.WEAPON_RACK:
 		button.tooltip_text += "\nPusty stojak czeka na dostawę miecza. Jeden miecz wyposaża jednego rycerza."
 	button.toggle_mode = true
@@ -988,6 +1057,7 @@ func set_mode(mode: int) -> void:
 		production_queue_panel.visible = mode in [CRAFT, MINE, SUMMON, DECONSTRUCT] and _production_queue_open
 		production_queue_panel.refresh(_task_manager)
 	if mode != STORAGE and is_instance_valid(stockpile_filter_panel): stockpile_filter_panel.hide()
+	if mode != CRAFT and is_instance_valid(station_recipe_panel): station_recipe_panel.close()
 	for i in range(_tool_buttons.size()):
 		if is_instance_valid(_tool_buttons[i]):
 			_tool_buttons[i].set_pressed_no_signal(i == mode)
@@ -1000,6 +1070,7 @@ func set_mode(mode: int) -> void:
 
 func show_quarry_panel(show_panel: bool) -> void:
 	_quarry_panel.visible = show_panel
+	if is_instance_valid(minimap): minimap.visible = not show_panel
 	if show_panel:
 		close_category()
 
@@ -1102,17 +1173,32 @@ func _on_size_changed(value: float, axis: int) -> void:
 
 
 ## Used before GUI dispatch solely for reserving Build's wheel input.
-func update_unit_selection(count: int, knights: int, selecting: bool) -> void:
+func update_unit_selection(count: int, knights: int, selecting: bool, automatic_count: int = -1) -> void:
 	if is_instance_valid(unit_orders_panel):
-		unit_orders_panel.update_selection(count, knights, selecting)
+		unit_orders_panel.update_selection(count, knights, selecting, automatic_count)
 
 
 func is_pointer_over_ui(screen_position: Vector2) -> bool:
 	if not visible:
 		return false
+	var info := get_node_or_null("../HUD/Panel") as Control
+	if info != null and (_root.size.x < 1100.0 or _root.size.y < 700.0) and info.get_global_rect().has_point(screen_position): return true
 	for panel: Control in [_sidebar, _root.get_node("BottomBar"), _quarry_panel, task_list_panel, unit_orders_panel, first_game_panel, production_queue_panel, stockpile_filter_panel]:
 		if panel.is_visible_in_tree() and panel.get_global_rect().has_point(screen_position):
 			return true
-	for panel: Control in [blueprint_library_panel, blueprint_library_button, gate_panel]:
+	for panel: Control in [blueprint_library_panel, blueprint_library_button, gate_panel, rack_panel, minimap, station_recipe_panel]:
 		if is_instance_valid(panel) and panel.is_visible_in_tree() and panel.get_global_rect().has_point(screen_position): return true
 	return false
+
+
+func _refresh_camera_help(values: Dictionary) -> void:
+	var label := get_node_or_null("../HUD/Panel/Text/Controls") as Label
+	if label == null: return
+	var keys: Dictionary = preload("res://scripts/camera_bindings.gd").normalize(values.get("camera_keys"))
+	var names: Array[String] = []
+	for action: String in ["forward","back","left","right","down","up"]:
+		names.append(OS.get_keycode_string(keys[action]))
+	label.text = "%s/%s/%s/%s: ruch · %s/%s: wysokość\nMMB: obrót · Rolka: zoom\nEsc: pauza" % names
+
+func update_unit_details(workers: Array) -> void:
+	if is_instance_valid(unit_orders_panel): unit_orders_panel.update_details(workers)

@@ -1,6 +1,6 @@
 # Kamera RTS — Dual Gimbal
 
-Kompletny kontroler: `scripts/rts_camera_controller.gd` (`RTSCameraController`). Jest już podłączony do `scenes/main.tscn`; uruchom F5. Nie wymaga InputMapy. Projekt używa Godot 4.7.2; `screen_relative` wymaga Godot 4.3 lub nowszego.
+Kompletny kontroler: `scripts/rts_camera_controller.gd` (`RTSCameraController`). Jest już podłączony do `scenes/main.tscn`; uruchom F5. SettingsManager tworzy akcje InputMap kamery na podstawie preferencji gracza. Projekt używa Godot 4.7.2; `screen_relative` wymaga Godot 4.3 lub nowszego.
 
 ## Architektura
 
@@ -54,3 +54,5 @@ W Main przebudowa demonstratora ustawia cele przez `set_view()`. Przezbrojenie p
 Testy zachowania kontrolera: `godot --headless --path . --script res://tests/rts_camera_test.gd`. Obejmują ruch przy obróconej kamerze, brak ruchu pionowego od pitch, wysokość poniżej gruntu, niezależność wysokości od zoomu, modyfikatory rolki, limity, granicę ±180°, wielokrotne obroty oraz wygładzanie przy 30/60/144 FPS. Dotychczasowe testy budowania, logistyki i walki sprawdzają także wybieranie obiektów nową kamerą.
 
 Wynik w Godot 4.7.2: **351 sprawdzeń PASS** — kamera 73, budowanie 99, logistyka 68, walka 111. Dodatkowo sprawdzono wyrenderowaną scenę Main w Forward+ / D3D12 i czytelność podpowiedzi sterowania.
+
+Zmiana sześciu klawiszy kamery w Opcjach: [opis i testy](CAMERA_KEYBINDINGS.md).

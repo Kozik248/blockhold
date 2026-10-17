@@ -1,0 +1,102 @@
+{
+  "stage": "M5 melee pursuit and cooldown execution module",
+  "passed": 8,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m5-melee-module-integration.json"
+  ],
+  "profiles": [
+    {
+      "test": "combat_prefab_geometry_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat prefab geometry (76 checks, 0 failures)."
+      ],
+      "report": "m5-melee-module-integration.json",
+      "run_id": "20261016-011428-166",
+      "source_changed": false
+    },
+    {
+      "test": "combat_hostility_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat hostility (53 checks, 0 failures)."
+      ],
+      "report": "m5-melee-module-integration.json",
+      "run_id": "20261016-011428-166",
+      "source_changed": false
+    },
+    {
+      "test": "combat_animation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat animation (24 checks, 0 failures)."
+      ],
+      "report": "m5-melee-module-integration.json",
+      "run_id": "20261016-011428-166",
+      "source_changed": false
+    },
+    {
+      "test": "combat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat PoC regression suite (133 checks)."
+      ],
+      "report": "m5-melee-module-integration.json",
+      "run_id": "20261016-011428-166",
+      "source_changed": false
+    },
+    {
+      "test": "automatic_targeting_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: automatic targeting native (14 checks, 0 failures)."
+      ],
+      "report": "m5-melee-module-integration.json",
+      "run_id": "20261016-011428-166",
+      "source_changed": false
+    },
+    {
+      "test": "combat_audio_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat audio (15 checks, 0 failures)."
+      ],
+      "report": "m5-melee-module-integration.json",
+      "run_id": "20261016-011428-166",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit order physics (27 checks, 0 failures)."
+      ],
+      "report": "m5-melee-module-integration.json",
+      "run_id": "20261016-011428-166",
+      "source_changed": false
+    },
+    {
+      "test": "combat_animation_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: combat animation (25 checks, 0 failures)."
+      ],
+      "report": "m5-melee-module-integration.json",
+      "run_id": "20261016-011428-166",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "8 affected CPU/GPU profiles retain existing damage, orders, physical ownership and save semantics."
+  ]
+}

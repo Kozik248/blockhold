@@ -1,0 +1,119 @@
+{
+  "stage": "M2 powrot z zatoczki po utracie drogi",
+  "passed": 9,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m2-traffic-return-before-cpu.json",
+    "m2-traffic-return-after-cpu.json",
+    "m2-traffic-return-final.json",
+    "m2-traffic-return-neighbours-cpu.json",
+    "m2-traffic-return-verified.json"
+  ],
+  "profiles": [
+    {
+      "test": "worker_traffic_return_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic return native (24 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-return-verified.json",
+      "run_id": "20261014-153523-596",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic physics (14 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-return-neighbours-cpu.json",
+      "run_id": "20261014-153412-656",
+      "source_changed": true
+    },
+    {
+      "test": "cargo_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: cargo/escrow identity (33 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-return-neighbours-cpu.json",
+      "run_id": "20261014-153412-656",
+      "source_changed": true
+    },
+    {
+      "test": "worker_traffic_cycle_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic cycle native (8 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-return-neighbours-cpu.json",
+      "run_id": "20261014-153412-656",
+      "source_changed": true
+    },
+    {
+      "test": "worker_traffic_haul_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic haul physics (5 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-return-neighbours-cpu.json",
+      "run_id": "20261014-153412-656",
+      "source_changed": true
+    },
+    {
+      "test": "marker_navigation_wait_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker navigation native (32 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-return-neighbours-cpu.json",
+      "run_id": "20261014-153412-656",
+      "source_changed": true
+    },
+    {
+      "test": "worker_traffic_return_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic return native (27 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-return-verified.json",
+      "run_id": "20261014-153523-596",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_siding_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic siding native (8 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-return-neighbours-cpu.json",
+      "run_id": "20261014-153412-656",
+      "source_changed": true
+    },
+    {
+      "test": "group_navigation_wait_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: group navigation wait physics (16 checks, 0 failures)."
+      ],
+      "report": "m2-traffic-return-neighbours-cpu.json",
+      "run_id": "20261014-153412-656",
+      "source_changed": true
+    }
+  ],
+  "notes": [
+    "24 CPU i 27 GPU asercji nowych prob; siedem sasiednich zestawow CPU PASS.",
+    "Pierwotny blad oczekiwania odtworzono przed implementacja; blad typowania selekcji w nowym fixture GPU poprawiono.",
+    "Końcowa para bez zmiany źródeł. Podczas sasiedniej regresji poprawiono tylko nowy fixture selekcji, nie kod symulacji."
+  ]
+}

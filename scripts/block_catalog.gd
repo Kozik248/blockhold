@@ -65,6 +65,7 @@ static var _terrain_materials: Dictionary[BlockType, StandardMaterial3D] = {}
 static var _resource_materials: Dictionary[BlockType, StandardMaterial3D] = {}
 static var _resource_meshes: Dictionary[BlockType, Mesh] = {}
 static var _resource_shapes: Dictionary[BlockType, Shape3D] = {}
+static var _resource_revision := -1
 
 
 func _ready() -> void:
@@ -164,12 +165,15 @@ static func _read_scene(scene: PackedScene) -> Dictionary:
 		subcategory = "Inne" if result.is_functional else "Podstawowe"
 	result.build_category = category
 	result.build_subcategory = subcategory
-	var recipe := Economy.recipe_for_station(int(result.id), scene.resource_path)
+	var recipes := Economy.recipes_for_station(int(result.id), scene.resource_path)
+	result.craft_recipes = recipes
+	var recipe: Dictionary = recipes[0] if not recipes.is_empty() else {}
 	if not recipe.is_empty():
 		result.craft_inputs = Economy.legacy_inputs(recipe)
 		result.craft_output = Economy.material_for_key(recipe.outputs[0].resource)
 		result.craft_output_count = int(recipe.outputs[0].quantity)
-		result.craft_seconds = float(recipe.work_seconds)
+		result.craft_seconds = float(recipe.get("work_seconds",0.0))
+		result.craft_work_units = int(recipe.get("work_units",0))
 		result.recipe_key = str(recipe.key)
 		result.recipe_version = int(recipe.version)
 	return result
@@ -260,6 +264,11 @@ static func is_functional(block_type: BlockType) -> bool:
 static func navigation_obstacle(block_type: BlockType) -> bool:
 	_ensure()
 	return bool(_definitions.get(block_type, {}).get("nav_obstacle", false))
+
+
+static func walk_surface_height(block_type: BlockType) -> float:
+	_ensure()
+	return float(_definitions.get(block_type, {}).get("walk_surface_height", 1.0))
 
 
 static func instantiate_preview(block_type: BlockType) -> Node3D:
@@ -370,31 +379,55 @@ static func resource_name(material_id: BlockType) -> String:
 	return Economy.name_for_material(int(material_id))
 
 
-static func craft_inputs(block_type: BlockType) -> Array[int]:
+## An explicit unknown/foreign key never falls back to another product.
+## An empty key retains the prefab's legacy/default recipe.
+static func craft_recipe_keys(block_type: BlockType) -> Array[String]:
+	_ensure()
+	var result: Array[String] = []
+	for recipe: Dictionary in _definitions.get(block_type, {}).get("craft_recipes", []):
+		result.append(str(recipe.key))
+	return result
+
+
+static func _craft_definition(block_type: BlockType, recipe_key: String) -> Dictionary:
+	_ensure()
+	var definition: Dictionary = _definitions.get(block_type, {})
+	if recipe_key.is_empty():
+		return definition
+	for recipe: Dictionary in definition.get("craft_recipes", []):
+		if recipe.key == recipe_key:
+			return {"craft_inputs": Economy.legacy_inputs(recipe),
+				"craft_output": Economy.material_for_key(recipe.outputs[0].resource),
+				"craft_output_count": int(recipe.outputs[0].quantity),
+				"craft_seconds": float(recipe.get("work_seconds",0.0)), "craft_work_units": int(recipe.get("work_units",0))}
+	return {}
+
+
+static func craft_inputs(block_type: BlockType, recipe_key: String = "") -> Array[int]:
 	_ensure()
 	var inputs: Array[int] = []
-	inputs.assign(_definitions.get(block_type, {}).get("craft_inputs", []))
+	inputs.assign(_craft_definition(block_type, recipe_key).get("craft_inputs", []))
 	return inputs
 
 
-static func craft_output_material(block_type: BlockType) -> BlockType:
+static func craft_output_material(block_type: BlockType, recipe_key: String = "") -> BlockType:
 	_ensure()
-	return int(_definitions.get(block_type, {}).get("craft_output", BlockType.AIR)) as BlockType
+	return int(_craft_definition(block_type, recipe_key).get("craft_output", BlockType.AIR)) as BlockType
 
 
-static func craft_output_count(block_type: BlockType) -> int:
+static func craft_output_count(block_type: BlockType, recipe_key: String = "") -> int:
 	_ensure()
-	return int(_definitions.get(block_type, {}).get("craft_output_count", 0))
+	return int(_craft_definition(block_type, recipe_key).get("craft_output_count", 0))
 
 
-static func craft_seconds(block_type: BlockType = BlockType.CHOPPING_BLOCK) -> float:
+static func craft_seconds(block_type: BlockType = BlockType.CHOPPING_BLOCK, recipe_key: String = "") -> float:
 	_ensure()
-	return float(_definitions.get(block_type, {}).get("craft_seconds", 2.0))
+	return float(_craft_definition(block_type, recipe_key).get("craft_seconds", 2.0 if recipe_key.is_empty() else 0.0))
 
 
-static func craft_text(block_type: BlockType) -> String:
+static func craft_text(block_type: BlockType, recipe_key: String = "") -> String:
 	var counts: Dictionary[BlockType, int] = {}
-	for input: int in craft_inputs(block_type):
+	for input: int in craft_inputs(block_type, recipe_key):
 		var material := input as BlockType
 		counts[material] = int(counts.get(material, 0)) + 1
 	if counts.is_empty():
@@ -402,14 +435,14 @@ static func craft_text(block_type: BlockType) -> String:
 	var parts := PackedStringArray()
 	for material: BlockType in counts:
 		parts.append("%d %s" % [int(counts[material]), resource_name(material)])
-	var output := craft_output_material(block_type)
-	var output_name := "deski" if output == BlockType.WOOD_PLANK and craft_output_count(block_type) == 2 else resource_name(output)
-	return "%s → %d %s" % [" + ".join(parts), craft_output_count(block_type), output_name]
+	var output := craft_output_material(block_type, recipe_key)
+	var output_name := "deski" if output == BlockType.WOOD_PLANK and craft_output_count(block_type, recipe_key) == 2 else resource_name(output)
+	return "%s → %d %s" % [" + ".join(parts), craft_output_count(block_type, recipe_key), output_name]
 
 
 static func resource_material(block_type: BlockType) -> BlockType:
 	# Functional IDs describe an object, not an index in the raw-resource palette.
-	if block_type >= BlockType.DIRT and block_type <= BlockType.SWORD:
+	if is_resource_material(block_type):
 		return block_type
 	return build_material(block_type)
 
@@ -428,7 +461,7 @@ static func terrain_color(material_id: BlockType) -> Color:
 		BlockType.WOOD_LOG: return WOOD
 		BlockType.WOOD_PLANK: return PLANK
 		BlockType.SWORD: return METAL
-	return Color.TRANSPARENT
+	return STONE_LIGHT if is_resource_material(material_id) else Color.TRANSPARENT
 
 
 static func terrain_material(material_id: BlockType) -> StandardMaterial3D:
@@ -444,6 +477,7 @@ static func terrain_material(material_id: BlockType) -> StandardMaterial3D:
 
 
 static func resource_visual_material(material_id: BlockType) -> StandardMaterial3D:
+	_sync_resource_definitions()
 	if not _resource_materials.has(material_id):
 		var material := StandardMaterial3D.new()
 		material.albedo_color = terrain_color(material_id)
@@ -454,6 +488,7 @@ static func resource_visual_material(material_id: BlockType) -> StandardMaterial
 
 
 static func resource_mesh(material_id: BlockType) -> Mesh:
+	_sync_resource_definitions()
 	if _resource_meshes.has(material_id):
 		return _resource_meshes[material_id]
 	var mesh: Mesh
@@ -476,7 +511,7 @@ static func resource_mesh(material_id: BlockType) -> Mesh:
 		mesh = ore
 	else:
 		var stone := BoxMesh.new()
-		stone.size = Vector3.ONE * 0.4
+		stone.size = Economy.resource_for_material(int(material_id)).get("collider_size",Vector3.ONE * 0.4)
 		stone.material = resource_visual_material(material_id)
 		mesh = stone
 	_resource_meshes[material_id] = mesh
@@ -484,6 +519,7 @@ static func resource_mesh(material_id: BlockType) -> Mesh:
 
 
 static func resource_shape(material_id: BlockType) -> Shape3D:
+	_sync_resource_definitions()
 	if not _resource_shapes.has(material_id):
 		var shape := BoxShape3D.new()
 		# Conservative boxes prevent rolling logs from endlessly waking stockpiles.
@@ -491,6 +527,15 @@ static func resource_shape(material_id: BlockType) -> Shape3D:
 		shape.size = Economy.resource_for_material(int(material_id)).get("collider_size", Vector3.ONE * 0.4)
 		_resource_shapes[material_id] = shape
 	return _resource_shapes[material_id]
+
+
+static func _sync_resource_definitions() -> void:
+	Economy.group_count() # Initializes the catalogue before comparing its revision.
+	if _resource_revision == Economy.revision: return
+	_resource_meshes.clear()
+	_resource_shapes.clear()
+	_resource_materials.clear()
+	_resource_revision = Economy.revision
 
 
 static func _create_sword_mesh() -> ArrayMesh:
@@ -576,6 +621,21 @@ static func placement_transform(block_type: BlockType, rotation: int, cell: Vect
 	return Transform3D(orientation, Vector3(cell) - minimum)
 
 
+static func required_support_cells(block_type: BlockType, rotation: int = 0) -> Array[Vector3i]:
+	_ensure()
+	var result: Array[Vector3i] = []
+	var contacts: Array = _definitions.get(block_type, {}).get("required_support_cells", [])
+	if contacts.is_empty(): return result
+	var size := dimensions(block_type)
+	var minimum := Vector3i.ZERO
+	for x in [0, size.x - 1]:
+		for z in [0, size.z - 1]:
+			minimum = minimum.min(_rotate_cell(Vector3i(x, 0, z), normalize_rotation(rotation)))
+	for contact: Vector3i in contacts:
+		result.append(_rotate_cell(contact, normalize_rotation(rotation)) - minimum)
+	return result
+
+
 static func dimensions(block_type: BlockType) -> Vector3i:
 	_ensure()
 	return _definitions.get(block_type, {}).get("dimensions", Vector3i.ZERO)
@@ -634,3 +694,15 @@ static func _append_box(surface: SurfaceTool, box: AABB, color: Color) -> void:
 		surface.set_color(color)
 		surface.set_normal(normals[index])
 		surface.add_vertex(vertices[index] + center)
+
+static func craft_work_units(block_type: BlockType, recipe_key: String = "") -> int:
+	_ensure()
+	var definition: Dictionary = _definitions.get(block_type,{})
+	if recipe_key.is_empty(): return int(definition.get("craft_work_units",0))
+	for recipe: Dictionary in definition.get("craft_recipes",[]):
+		if recipe.key == recipe_key: return int(recipe.get("work_units",0))
+	return 0
+
+static func craft_work_text(block_type: BlockType, recipe_key: String = "") -> String:
+	var units := craft_work_units(block_type,recipe_key)
+	return "Uderzenia: %d" % units if units > 0 else "%.2f s" % craft_seconds(block_type,recipe_key)

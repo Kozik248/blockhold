@@ -8,7 +8,7 @@ enum ResourceType { STONE_CHUNK, ORE_CHUNK, WOOD_LOG, WOOD_PLANK, SWORD }
 const Catalog = preload("res://scripts/block_catalog.gd")
 
 var material_id: Catalog.BlockType = Catalog.BlockType.STONE
-var resource_type: ResourceType = ResourceType.STONE_CHUNK
+var resource_type: int = ResourceType.STONE_CHUNK
 var stored: bool = false
 var picked_up: bool = false
 var voxel_world: Node3D
@@ -246,12 +246,7 @@ func _apply_resource_geometry() -> void:
 
 
 func _sync_resource_type() -> void:
-	match material_id:
-		Catalog.BlockType.ORE, Catalog.BlockType.GOLD: resource_type = ResourceType.ORE_CHUNK
-		Catalog.BlockType.WOOD_LOG: resource_type = ResourceType.WOOD_LOG
-		Catalog.BlockType.WOOD_PLANK: resource_type = ResourceType.WOOD_PLANK
-		Catalog.BlockType.SWORD: resource_type = ResourceType.SWORD
-		_: resource_type = ResourceType.STONE_CHUNK
+	resource_type = Catalog.Economy.stack_group_for_material(int(material_id))
 
 
 func is_available() -> bool:

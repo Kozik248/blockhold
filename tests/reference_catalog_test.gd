@@ -73,13 +73,18 @@ func _run() -> void:
 	var serialized := JSON.stringify(data)
 	_check(Catalog.validate(JSON.parse_string(serialized)), "plain JSON round trip preserves provenance validation")
 	for extension: String in ["json", "md"]:
-		var path := "res://output/reference-catalog." + extension
+		var path := "user://reference-catalog." + extension
 		var file := FileAccess.open(path, FileAccess.WRITE)
-		_check(file != null, "artifact output can be opened")
+		var open_error: int = FileAccess.get_open_error()
+		_check(file != null, "isolated artifact output can be opened: %s (error=%d)" % [path,open_error])
 		if file != null:
-			file.store_string(JSON.stringify(data, "\t") if extension == "json" else Catalog.markdown(data))
+			var encoded := JSON.stringify(data, "\t") if extension == "json" else Catalog.markdown(data)
+			file.store_string(encoded)
+			file.flush()
+			_check(file.get_error() == OK,"isolated artifact flush succeeds: " + extension)
 			file.close()
-	_check(Catalog.validate(JSON.parse_string(FileAccess.get_file_as_string("res://output/reference-catalog.json"))),
+			_check(FileAccess.get_file_as_string(path) == encoded,"fresh artifact bytes match this extraction: " + extension)
+	_check(Catalog.validate(JSON.parse_string(FileAccess.get_file_as_string("user://reference-catalog.json"))),
 		"saved artifact remains readable and validated")
 	print("%s: reference catalogue (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)

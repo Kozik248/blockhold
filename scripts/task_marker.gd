@@ -50,7 +50,7 @@ func configure(world: Node3D, manager: TaskManager, cell: Vector3i, size: Vector
 		_world.get_entity_id(self)
 	_manager = manager
 	task_type = kind
-	if kind == TaskType.CLEANUP: material_filter = 31
+	if kind == TaskType.CLEANUP: material_filter = Catalog.Economy.all_group_mask()
 	preserve_stairs = stairs and kind == TaskType.QUARRY
 	anchor = normalize_anchor(cell, preserve_stairs)
 	if kind == TaskType.TUNNEL: anchor.y = maxi(2, anchor.y)
@@ -83,7 +83,7 @@ func set_staffing(count: int, priority: int) -> bool:
 	return true
 
 func set_material_filter(mask: int) -> bool:
-	if _removed or task_type == TaskType.FORESTRY or mask < 0 or mask > (31 if task_type == TaskType.CLEANUP else FILTER_ALL): return false
+	if _removed or task_type == TaskType.FORESTRY or mask < 0 or mask > (Catalog.Economy.all_group_mask() if task_type == TaskType.CLEANUP else FILTER_ALL): return false
 	if material_filter == mask: return true
 	material_filter = mask
 	filter_changed.emit(self)
@@ -92,8 +92,9 @@ func set_material_filter(mask: int) -> bool:
 func accepts_material(material: int) -> bool:
 	if material == Catalog.BlockType.AIR: return false
 	if task_type == TaskType.CLEANUP:
-		var index: int = Catalog.RESOURCE_TO_MATERIAL.find(Catalog.resource_material(material as Catalog.BlockType))
-		return index >= 0 and (material_filter & (1 << index)) != 0
+		var canonical := Catalog.resource_material(material as Catalog.BlockType)
+		var index: int = Catalog.Economy.stack_group_for_material(int(canonical))
+		return Catalog.is_resource_material(canonical) and (material_filter & (1 << index)) != 0
 	var bit := 8
 	match material:
 		Catalog.BlockType.DIRT: bit = 1

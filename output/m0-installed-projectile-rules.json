@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "origin": "installed_projectile_availability_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.AI.ProjectileWeapon::get_AmmoCountGetter": {
+      "rva": 653876,
+      "facts": {
+        "source_field": "AmmoCount",
+        "runtime_count_observed": false
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::HasAmmo": {
+      "rva": 654060,
+      "facts": {
+        "predicate": "AmmoCount > 0",
+        "zero_counts_as_ammo": false,
+        "runtime_availability": null
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::HasEnoughStamina": {
+      "rva": 654032,
+      "facts": {
+        "finite_values_predicate": "CurrentStamina >= StaminaCost",
+        "unordered_comparison_is_rejected": true,
+        "runtime_stamina_observed": false
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::HasThrowableUnit": {
+      "rva": 654072,
+      "facts": {
+        "predicate": "Grabbing.GrabbedTarget != null (Unity object comparison)",
+        "runtime_grabbed_target_observed": false,
+        "successful_throw_is_proved": false
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::IsAvailableFor": {
+      "rva": 654108,
+      "facts": {
+        "predicate": "(HasAmmo OR HasThrowableUnit) AND HasEnoughStamina",
+        "range_checked_in_this_method": false,
+        "line_of_sight_checked_in_this_method": false,
+        "runtime_weapon_enabled": null
+      }
+    }
+  },
+  "notes": [
+    "Only verified predicate facts and method locators are exported; no game code is executed.",
+    "Availability of the component is not proof of class activation, target eligibility, a successful throw or ammunition after initialization.",
+    "Zero AmmoCount is not positive ammunition in HasAmmo; a grabbed target can satisfy the alternative condition.",
+    "This does not establish ammo consumption, reload logistics or actual runtime stamina. Prototype combat is unchanged."
+  ],
+  "runtime_weapon_enabled": null
+}

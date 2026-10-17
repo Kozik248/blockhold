@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "scope": "four isolated real-Godot runner artifact cases; no user project outputs modified",
+  "fixture": "D:\\GoDot\\blockhold\\.godot\\png-artifact-probe-20261016-212923-042272",
+  "passed": true,
+  "cases": [
+    {
+      "case": "keep",
+      "passed": true,
+      "checks": {
+        "coherent_sources": true,
+        "unchanged_png_not_copied_per_suite": true,
+        "prior_bytes_preserved": true,
+        "captured_bytes_match": true,
+        "profile_pass": true,
+        "all_prior_preserved": true,
+        "no_changed_pngs": true,
+        "root_untouched": true
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\png-artifact-probe-20261016-212923-042272\\output\\keep-report.json"
+    },
+    {
+      "case": "change",
+      "passed": true,
+      "checks": {
+        "coherent_sources": true,
+        "unchanged_png_not_copied_per_suite": true,
+        "prior_bytes_preserved": true,
+        "captured_bytes_match": true,
+        "profile_pass": true,
+        "old_version_preserved": true,
+        "new_versions_captured": true,
+        "removed_recorded": true,
+        "removed_version_preserved": true,
+        "root_latest_preserved": true
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\png-artifact-probe-20261016-212923-042272\\output\\change-report.json"
+    },
+    {
+      "case": "script_error",
+      "passed": true,
+      "checks": {
+        "coherent_sources": true,
+        "unchanged_png_not_copied_per_suite": true,
+        "prior_bytes_preserved": true,
+        "captured_bytes_match": true,
+        "failure_not_hidden": true,
+        "png_before_error_preserved": true,
+        "no_artifact_error": true
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\png-artifact-probe-20261016-212923-042272\\output\\script_error-report.json"
+    },
+    {
+      "case": "capture_error",
+      "passed": true,
+      "checks": {
+        "coherent_sources": true,
+        "unchanged_png_not_copied_per_suite": true,
+        "prior_bytes_preserved": true,
+        "captured_bytes_match": true,
+        "copy_failure_fails_profile": true,
+        "copy_error_reported": true,
+        "no_script_error": true
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\png-artifact-probe-20261016-212923-042272\\output\\capture_error-report.json"
+    }
+  ],
+  "source_sha256": {
+    "D:\\GoDot\\blockhold\\tools\\check_regression_artifact_preservation.py": "38040cf9c93ad37f92721d4db23f187976bc9372ebc31ada8ac529d1d01477c8",
+    "D:\\GoDot\\blockhold\\.godot\\regression-artifacts-verification-reset6\\tests\\run_regression.ps1": "1295d559760f1ad19565717929544ba787dfe6135e14d67c67e020c0403eaea7",
+    "D:\\GoDot\\blockhold\\.godot\\regression-artifacts-verification-reset6\\tests\\regression_artifacts.ps1": "6933cda6359a877e3f6c502f7d79b20cdab9dee6ee759b3b0917399b41a40df9"
+  }
+}

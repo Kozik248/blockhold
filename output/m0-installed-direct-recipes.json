@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "origin": "installed_build_static_default",
+  "target_version": "1.1.10a",
+  "runtime_recipe_observed": false,
+  "source": {
+    "assembly": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
+    "method": "Brix.Game.Components.CookBook::.cctor",
+    "rva": 949308
+  },
+  "recipes": [
+    {
+      "name": "Sword",
+      "inputs": [
+        {
+          "adjective": "iron",
+          "quantity": 2,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Sword",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Sword",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 28,
+      "il_end": 113
+    },
+    {
+      "name": "Shield",
+      "inputs": [
+        {
+          "adjective": "iron",
+          "quantity": 2,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Shield",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Shield",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 118,
+      "il_end": 203
+    },
+    {
+      "name": "Helmet",
+      "inputs": [
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Helmet",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Helmet",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 208,
+      "il_end": 293
+    },
+    {
+      "name": "Bow",
+      "inputs": [
+        {
+          "adjective": "plankBlock",
+          "quantity": 1,
+          "lua_resource": "PlankBlock"
+        },
+        {
+          "adjective": "rope",
+          "quantity": 1,
+          "lua_resource": "Rope"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Bow",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Bow",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 298,
+      "il_end": 394
+    },
+    {
+      "name": "Quiver",
+      "inputs": [
+        {
+          "adjective": "plankBlock",
+          "quantity": 1,
+          "lua_resource": "PlankBlock"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Quiver",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Quiver",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 399,
+      "il_end": 484
+    },
+    {
+      "name": "Cap",
+      "inputs": [
+        {
+          "adjective": "fabric",
+          "quantity": 1,
+          "lua_resource": "Fabric"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Cap",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Cap",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 489,
+      "il_end": 574
+    },
+    {
+      "name": "CrossbowWeapon",
+      "inputs": [
+        {
+          "adjective": "cog",
+          "quantity": 2,
+          "lua_resource": "Cog"
+        },
+        {
+          "adjective": "rope",
+          "quantity": 1,
+          "lua_resource": "Rope"
+        },
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Crossbow",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Crossbow",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 579,
+      "il_end": 686
+    },
+    {
+      "name": "CrossbowPouch",
+      "inputs": [
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Pouch",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Pouch",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 691,
+      "il_end": 776
+    },
+    {
+      "name": "CrossbowMorion",
+      "inputs": [
+        {
+          "adjective": "fabric",
+          "quantity": 1,
+          "lua_resource": "Fabric"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Kepi",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Kepi",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 781,
+      "il_end": 866
+    },
+    {
+      "name": "AlchemistPouch",
+      "inputs": [
+        {
+          "adjective": "fabric",
+          "quantity": 2,
+          "lua_resource": "Fabric"
+        },
+        {
+          "adjective": "glass",
+          "quantity": 3,
+          "lua_resource": "Glass"
+        },
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 30,
+          "lua_resource": "OrangeCrystal"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Backpack",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Backpack",
+      "work_units": 21,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 871,
+      "il_end": 979
+    },
+    {
+      "name": "AlchemistHat",
+      "inputs": [
+        {
+          "adjective": "fabric",
+          "quantity": 1,
+          "lua_resource": "Fabric"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Bonnet",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Bonnet",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 984,
+      "il_end": 1069
+    },
+    {
+      "name": "Staff",
+      "inputs": [
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 40,
+          "lua_resource": "OrangeCrystal"
+        },
+        {
+          "adjective": "plankBlock",
+          "quantity": 1,
+          "lua_resource": "PlankBlock"
+        },
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Staff",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Staff",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1074,
+      "il_end": 1182
+    },
+    {
+      "name": "Sachel",
+      "inputs": [
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 40,
+          "lua_resource": "OrangeCrystal"
+        },
+        {
+          "adjective": "fabric",
+          "quantity": 1,
+          "lua_resource": "Fabric"
+        },
+        {
+          "adjective": "glass",
+          "quantity": 1,
+          "lua_resource": "Glass"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Sachel",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Sachel",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1187,
+      "il_end": 1295
+    },
+    {
+      "name": "ArtificerHat",
+      "inputs": [
+        {
+          "adjective": "fabric",
+          "quantity": 1,
+          "lua_resource": "Fabric"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "ArtificerHat",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::ArtificerHat",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1300,
+      "il_end": 1385
+    },
+    {
+      "name": "Poleaxe",
+      "inputs": [
+        {
+          "adjective": "plankBlock",
+          "quantity": 1,
+          "lua_resource": "PlankBlock"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Poleaxe",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::Poleaxe",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1390,
+      "il_end": 1475
+    },
+    {
+      "name": "KettleHat",
+      "inputs": [
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "KettleHat",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Accessories::KettleHat",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1480,
+      "il_end": 1576
+    },
+    {
+      "name": "RopeBallot",
+      "inputs": [
+        {
+          "adjective": "plant",
+          "quantity": 10,
+          "lua_resource": "Plant"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Rope",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.BuildResources::Rope",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1581,
+      "il_end": 1667
+    },
+    {
+      "name": "FabricPile",
+      "inputs": [
+        {
+          "adjective": "plant",
+          "quantity": 10,
+          "lua_resource": "Plant"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Fabric",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.BuildResources::Fabric",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1672,
+      "il_end": 1758
+    },
+    {
+      "name": "Planks",
+      "inputs": [
+        {
+          "adjective": "woodBlock",
+          "quantity": 1,
+          "lua_resource": "WoodBlock"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Wood_DoublePlank_AA",
+          "quantity": 3
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Blocks::Wood_DoublePlank_AA",
+      "work_units": 3,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1763,
+      "il_end": 1847
+    },
+    {
+      "name": "IronIngot",
+      "inputs": [
+        {
+          "adjective": "rawIron",
+          "quantity": 10,
+          "lua_resource": "RawIron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "IronIngot",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.BuildResources::IronIngot",
+      "work_units": 0,
+      "heat_units": 2,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1852,
+      "il_end": 1937
+    },
+    {
+      "name": "GlassIngot",
+      "inputs": [
+        {
+          "adjective": "stones",
+          "quantity": 10,
+          "lua_resource": "Stones"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "GlassIngot",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.BuildResources::GlassIngot",
+      "work_units": 0,
+      "heat_units": 5,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 1942,
+      "il_end": 2027
+    },
+    {
+      "name": "Cog",
+      "inputs": [
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Cog",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.BuildResources::Cog",
+      "work_units": 6,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 2032,
+      "il_end": 2116
+    },
+    {
+      "name": "Bomb",
+      "inputs": [
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 15,
+          "lua_resource": "OrangeCrystal"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Bomb",
+          "quantity": 3
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.BuildResources::Bomb",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 2121,
+      "il_end": 2207
+    },
+    {
+      "name": "BearTrap",
+      "inputs": [
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "BearTrap",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.ObjetsDynamiques::BearTrap",
+      "work_units": 6,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 2212,
+      "il_end": 2296
+    },
+    {
+      "name": "ExplosiveBarrel",
+      "inputs": [
+        {
+          "adjective": "plankBlock",
+          "quantity": 1,
+          "lua_resource": "PlankBlock"
+        },
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 10,
+          "lua_resource": "OrangeCrystal"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Baril",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.ObjetsDynamiques::Baril",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 2301,
+      "il_end": 2398
+    },
+    {
+      "name": "SentinelWard",
+      "inputs": [
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 40,
+          "lua_resource": "OrangeCrystal"
+        },
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "SentinelWard",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.ObjetsDynamiques::SentinelWard",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 2403,
+      "il_end": 2500
+    },
+    {
+      "name": "HealingWard",
+      "inputs": [
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 20,
+          "lua_resource": "OrangeCrystal"
+        },
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "HealingWard",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.ObjetsDynamiques::HealingWard",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 2505,
+      "il_end": 2602
+    },
+    {
+      "name": "CaptureWard",
+      "inputs": [
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 40,
+          "lua_resource": "OrangeCrystal"
+        },
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "CaptureWard",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.ObjetsDynamiques::CaptureWard",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 2607,
+      "il_end": 2704
+    },
+    {
+      "name": "LanternWard",
+      "inputs": [
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 5,
+          "lua_resource": "OrangeCrystal"
+        },
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "LanternWard",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.ObjetsDynamiques::LanternWard",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 2709,
+      "il_end": 2805
+    },
+    {
+      "name": "PylonWard",
+      "inputs": [
+        {
+          "adjective": "orangeCrystal",
+          "quantity": 10,
+          "lua_resource": "OrangeCrystal"
+        },
+        {
+          "adjective": "iron",
+          "quantity": 1,
+          "lua_resource": "Iron"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "PylonGround",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.ObjetsDynamiques::PylonGround",
+      "work_units": 10,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": false,
+      "il_start": 2810,
+      "il_end": 2907
+    },
+    {
+      "name": "FireFly",
+      "inputs": [
+        {
+          "adjective": "blueCrystal",
+          "quantity": 10,
+          "lua_resource": "BlueCrystal"
+        }
+      ],
+      "outputs": [
+        {
+          "factory_resource": "Firefly",
+          "quantity": 1
+        }
+      ],
+      "output_factory_symbol": "Brix.External.Factories.Environment::Firefly",
+      "work_units": 0,
+      "heat_units": 0,
+      "work_seconds": null,
+      "drop_on_completion": true,
+      "il_start": 2912,
+      "il_end": 2997
+    }
+  ],
+  "catalog_scope": "direct_recipe_maker_definitions",
+  "recipe_count": 31,
+  "notes": [
+    "No game assembly was loaded into a runtime by this reader.",
+    "Input adjectives retain their exact installed semantic identifiers.",
+    "Work units have not been converted to elapsed seconds.",
+    "Runtime overrides and mod changes require separate observation."
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "stage": "M7: empty ordinary supports and native recovery",
+  "passed": 13,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m7-empty-support-after.json",
+    "m7-empty-support-gpu.json",
+    "m7-empty-support-native.json"
+  ],
+  "profiles": [
+    {
+      "test": "required_support_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: required support contacts (177 checks, 0 failures)."
+      ],
+      "report": "m7-empty-support-after.json",
+      "run_id": "20261015-025708-122",
+      "source_changed": false
+    },
+    {
+      "test": "flat_walk_profile_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: flat walking profiles (77 checks, 0 failures)."
+      ],
+      "report": "m7-empty-support-gpu.json",
+      "run_id": "20261015-025833-442",
+      "source_changed": false
+    },
+    {
+      "test": "navigation_slicing_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: navigation time slicing (51 checks)."
+      ],
+      "report": "m7-empty-support-after.json",
+      "run_id": "20261015-025708-122",
+      "source_changed": false
+    },
+    {
+      "test": "large_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: large navigation (138 checks)."
+      ],
+      "report": "m7-empty-support-after.json",
+      "run_id": "20261015-025708-122",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_return_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic return native (24 checks, 0 failures)."
+      ],
+      "report": "m7-empty-support-native.json",
+      "run_id": "20261015-025913-015",
+      "source_changed": false
+    },
+    {
+      "test": "group_navigation_wait_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: group navigation wait physics (16 checks, 0 failures)."
+      ],
+      "report": "m7-empty-support-native.json",
+      "run_id": "20261015-025913-015",
+      "source_changed": false
+    },
+    {
+      "test": "marker_navigation_wait_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: marker navigation native (32 checks, 0 failures)."
+      ],
+      "report": "m7-empty-support-native.json",
+      "run_id": "20261015-025913-015",
+      "source_changed": false
+    },
+    {
+      "test": "flat_walk_profile_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: flat walking profiles (76 checks, 0 failures)."
+      ],
+      "report": "m7-empty-support-after.json",
+      "run_id": "20261015-025708-122",
+      "source_changed": false
+    },
+    {
+      "test": "worker_traffic_return_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: worker traffic return native (27 checks, 0 failures)."
+      ],
+      "report": "m7-empty-support-gpu.json",
+      "run_id": "20261015-025833-442",
+      "source_changed": false
+    },
+    {
+      "test": "required_support_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: required support contacts (179 checks, 0 failures)."
+      ],
+      "report": "m7-empty-support-gpu.json",
+      "run_id": "20261015-025833-442",
+      "source_changed": false
+    },
+    {
+      "test": "extreme_performance_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: extreme performance benchmark (138 correctness checks)."
+      ],
+      "report": "m7-empty-support-after.json",
+      "run_id": "20261015-025708-122",
+      "source_changed": false
+    },
+    {
+      "test": "stair_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stair navigation (145 checks)."
+      ],
+      "report": "m7-empty-support-after.json",
+      "run_id": "20261015-025708-122",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile navigation (43 checks)."
+      ],
+      "report": "m7-empty-support-after.json",
+      "run_id": "20261015-025708-122",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "CPU 7/7, native recovery 3/3, GPU 3/3; immutable source hashes for each run.",
+    "417 to 129 headless render frames for 4096 edits; synthetic workload, not full-game FPS.",
+    "Original long benchmark failures retained separately in resume-2026-10-15-scale-baseline.json and its isolated logs."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "origin": "installed_steam_build_manifest_snapshot",
+  "observed_at_utc": "2026-10-16T21:06:00.961511+00:00",
+  "steam_app_id": 227860,
+  "installed_steam_build_id": 3418235,
+  "installation_last_updated_utc": "2026-10-15T05:23:17+00:00",
+  "installation_directory": "D:\\SteamLibrary\\steamapps\\common\\Castle Story",
+  "game_version": null,
+  "target_game_version_verified": false,
+  "manifest_source": {
+    "path": "D:\\SteamLibrary\\steamapps\\appmanifest_227860.acf",
+    "sha256": "cf59beb9f03e9027e81bb26c91307b86073f025f7fc16d021659bccd6d9ae489"
+  },
+  "assembly_source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "notes": [
+    "Only four installation metadata fields were selected; no account fields or user saves are exported.",
+    "Steam build ID identifies the installed Steam build; it does not verify the semantic game version 1.1.10a.",
+    "The mutable Steam manifest is a dated snapshot and is deliberately excluded from the immutable static source index.",
+    "No gameplay parameter or runtime observation is inferred."
+  ]
+}

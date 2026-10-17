@@ -1,0 +1,26 @@
+{
+  "stage": "M3 tozsamosc materialow w bootstrapie",
+  "passed": 1,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-auto-output-trace.json",
+    "m3-auto-output-fixed-cpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "auto_crafting_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: auto crafting (92 checks, 0 failures)."
+      ],
+      "report": "m3-auto-output-fixed-cpu.json",
+      "run_id": "20261014-155046-054",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Powtorna aktywacja ID18 odklada jedna istniejaca deske; 92 asercje PASS."
+  ]
+}

@@ -1,6 +1,6 @@
 # BH-001 — rejestr zakresu i zgodności
 
-Stan rejestru: 12 października 2026; baza `3dc3532` i zmiany robocze.
+Stan rejestru: 17 października 2026; aktualizacja na podstawie kodu i raportów lokalnych.
 Katalog konfiguracji identyfikuje źródła przez SHA-256. Referencja docelowa:
 Castle Story **1.1.10a**, zgodnie z PLAN_CASTLE_STORY.md.
 To rejestr kontraktów i braków, nie deklaracja zmierzonej zgodności.
@@ -38,29 +38,29 @@ prototypu, a nie zatwierdzonymi parametrami 1.1.10a.
 | ID / etap | Zachowanie i dane | Dowód | Właściciel | Stan Blockhold | Test odbioru przed implementacją |
 |---|---|---|---|---|---|
 | REF-01 / M0 | Normalna partia oddzielona od demonstratorów; jawny tryb deweloperski | P | VoxelWorldManager / PlayerController | wdrożone: F3 | Nowa gra działa bez 1–8, P/K, Home i darmowych surowców; skróty debug działają tylko po włączeniu trybu |
-| REF-02 / M0 | Komendy z ID, nadawcą, celem, seedem i fakcją; stabilne ID encji | P | GameCommand / EntityRegistry / Faction / SessionRng | częściowo: 26 typów poleceń, trwałe ID encji/zasobów/budowli/intencji, RNG i zapis; odtwarzanie/sieć otwarte | Niepoprawny właściciel/cel odrzucany bez kosztu; ID przetrwają zapis i nie zostaną ponownie użyte |
+| REF-02 / M0 | Komendy z ID, nadawcą, celem, seedem i fakcją; stabilne ID encji | P | GameCommand / EntityRegistry / Faction / SessionRng | częściowo: 42 rodzaje poleceń (format v26), trwałe ID encji/zasobów/budowli/intencji, RNG i walidacja; odtwarzanie/sieć otwarte | Niepoprawny właściciel/cel odrzucany bez kosztu; ID przetrwają zapis i nie zostaną ponownie użyte |
 | REF-03 / M1 | Start Sandbox i Invasion z konfiguracji mapy/trybu | R1 | GameSession / ModeRules | wdrożone tryby na proceduralnej wyspie; parametry autorskie | Menu uruchamia oba tryby; Sandbox nie spawnuje przeciwników, Invasion startuje zegar przygotowania |
 | REF-04 / M1 | Fazy fal, skład, miejsca wejścia, tempo i finał | R1 + P | WaveDirector | wdrożone trzy autorskie fale; jedno wejście i jeden typ wroga | Trzy autorskie fale przechodzą przygotowanie/atak/przerwę/finał; żywy wróg blokuje koniec fali |
 | REF-05 / M1 | Zwycięstwo, porażka, statystyki, zegar/fala | P | GameSession / GameFlowManager / HUD | wdrożone wyniki i podstawowe statystyki autorskiego scenariusza | Ostatnia fala daje wynik; śmierć kryształu kończy sesję raz i blokuje dalsze koszty |
-| REF-06 / M1–M2 | Zapis stanu partii, RNG, fal i trwałych intencji | P | SaveRepository / TaskIntent | sesja/fale, ręczne zlecenia i rozkazy jednostek zapisane; ogólne zamówienia produkcji do M3 | Odczyt w przygotowaniu/ataku/przerwie zachowuje wynik, zegary, skład i nierozstrzygnięte zlecenia |
-| REF-07 / M2 | Selekcja klik/prostokąt/Shift, grupy, inspektor i wybór po klasie | R2 + P | PlayerController / HUD | częściowo: klik/prostokąt/Shift już istnieją | Selekcja nie obejmuje martwych i innych fakcji; grupa/klasa odtwarza właściwy zbiór |
+| REF-06 / M1–M2 | Zapis stanu partii, RNG, fal i trwałych intencji | P | SaveRepository / TaskIntent | sesja/fale, trwałe intencje i rozkazy, kolejki/polityki produkcji oraz postęp kontaktów pracy zapisane; pełny zakres trybów otwarty | Odczyt w przygotowaniu/ataku/przerwie zachowuje wynik, zegary, skład i nierozstrzygnięte zlecenia |
+| REF-07 / M2 | Selekcja klik/prostokąt/Shift, grupy, inspektor i wybór po klasie | R2 + P | PlayerController / HUD | klik/prostokąt/Shift, grupy i wybór obecnej klasy, inspektor HP/stanu/ładunku/sprzętu; pełne klasy otwarte | Selekcja nie obejmuje martwych i innych fakcji; grupa/klasa odtwarza właściwy zbiór |
 | REF-08 / M2 | Ruch, stop, obrona, atak, attack-move, powrót do pracy | R2 + P | CombatController / AgentMotor | wdrożone dla cywila/rycerza, z zapisem; parametry autorskie | Wskazana grupa broni przejścia, zatrzymuje się i wraca do gospodarki; rozkaz przechodzi zapis |
-| REF-09 / M2 | Wyposażenie wybranych jednostek i zwrot fizycznego sprzętu | R2 | Equipment / WorkerBrain | cywil/rycerz: wybrany rezerwujący, fizyczny zwrot i trwałe ID sprzętu; pozostałe klasy otwarte | Jeden miecz wyposaża jedną wskazaną jednostkę; anulowanie/śmierć/odłożenie nie duplikuje sprzętu |
+| REF-09 / M2 | Wyposażenie wybranych jednostek i zwrot fizycznego sprzętu | R2 | Equipment / WorkerBrain | fizyczne zestawy rycerza do ośmiu slotów, dostawy i rezerwacja całego zestawu, zwrot oryginalnych ID; pozostałe klasy otwarte | Jeden miecz wyposaża jedną wskazaną jednostkę; anulowanie/śmierć/odłożenie nie duplikuje sprzętu |
 | REF-10 / M2 | Miejsca grupy, ciasne przejścia, omijanie i oczekiwanie na graf | P | NavigationService / AgentMotor | różne miejsca, brama/schody, oczekiwanie na graf i kooperacja kroków; skala/cała matryca otwarte | Grupa przechodzi bramę/schody; edycja grafu opóźnia rozkaz bez uznania go za trwale niemożliwy |
 | REF-11 / M2–M8 | Przyczyny blokad i ich wznowienie | R2 + P | TaskScheduler / HUD | BH-006: konkretne materiały, producent, paleta, podpora, zajęte stanowisko, urobek i wznowienie; drogi z ostatniej próby | Brak drogi/składnika/stacji/pojemności ma osobny komunikat i znika po usunięciu przyczyny |
-| REF-12 / M3 | Zasoby/przedmioty/receptury/sprzęt oddzielone od wokseli | P | Resource / Item / Recipe / Equipment | BH-007: katalog pięciu rodzajów, dwóch receptur i definicja wyposażenia rycerza; klucze, ID i migracja; dalsze produkty/klasy otwarte | Migracja zachowuje bajtowe ID; dodanie receptury nie wymaga nowej gałęzi WorkerAI |
-| REF-13 / M3 | Kolejki, liczba partii, produkcja ciągła/limit, anulowanie | R2 | ProductionService | partie 1–20, kolejka, pauza/wznowienie/anulowanie, fizyczny zwrot oraz ciągła/cel 1–100 z zapisem | Wieloetapowa produkcja ze zwrotem niewykorzystanych składników i zachowaniem postępu po odczycie |
+| REF-12 / M3 | Zasoby/przedmioty/receptury/sprzęt oddzielone od wokseli | P | Resource / Item / Recipe / Equipment | stabilne katalogi i rozszerzenia danych; domyślnie pięć zasobów/dwie receptury/rycerz; wieloskładnikowe receptury i zestawy sprzętu dostępne dla rozszerzeń | Migracja zachowuje bajtowe ID; dodanie receptury nie wymaga nowej gałęzi WorkerAI |
+| REF-13 / M3 | Kolejki, liczba partii, produkcja ciągła/limit, anulowanie | R2 | ProductionService | partie, kolejka, pauza/anulowanie, ciągła/cel i zestawy zleceń; opcjonalne work_units liczą kontakty z zapisem, nie sekundy referencji | Wieloetapowa produkcja ze zwrotem niewykorzystanych składników i zachowaniem postępu po odczycie |
 | REF-14 / M3 | Kamień/metal/włókna/szkło, sprzęt, amunicja, materiały wybuchowe | R1/R2; szczegóły do weryfikacji | Recipe catalog | brak pełnego katalogu | Każdy wpis ma źródło, recepturę, stację, koszt, czas i sprawdzony bilans wejścia/wyjścia |
 | REF-15 / M3 | Kopanie/tunele, ścinanie, zbieranie, sprzątanie; filtry, priorytet i pauza | R1 + P | TaskIntent / TaskScheduler | flagi kopania, limity/przydziały oraz obszar obecnych drzew z trwałymi intencjami; ogólne strefy otwarte | Strefy zachowują priorytet/pauzę/filtry po odczycie; niedostępny cel nie blokuje innych |
 | REF-16 / M3 | Magazyny: typy, pojemność, limity, potrzeby stacji i bezpieczny ładunek | P; parametry do pomiaru | WarehouseInventory | rodzaj/limit 1–4, stan stosu, zachowanie starych sztuk, przekierowanie i zapis; potrzeby stacji dalej rozwijane | Pełny magazyn nie usuwa cargo; filtr/limit wznawia transport po zwolnieniu miejsca |
-| REF-17 / M4 | Planowanie obszarów/warstw, ścian, grup, obrót/kopia i undo/redo | R1 + P | ConstructionService / BlueprintProject | częściowo: linie i mosty | Edycja grupy i cofnięcie nie zużywają zasobów; zlecenie ma poprawny łączny koszt |
+| REF-17 / M4 | Planowanie obszarów/warstw, ścian, grup, obrót/kopia i undo/redo | R1 + P | ConstructionService / BlueprintProject | obszary/warstwy, grupy i biblioteka, obrót/kopia/przeniesienie oraz undo/redo planowania; rozbudowana matryca zamku nadal otwarta | Edycja grupy i cofnięcie nie zużywają zasobów; zlecenie ma poprawny łączny koszt |
 | REF-18 / M4 | Rozbiórka wykonywana przez cywilów i odzysk materiałów | P; odzysk do pomiaru | ConstructionService | częściowo: rozbiórka już istnieje | Usunięcie następuje po pracy i raz zwraca określony odzysk; anulowanie nie daje zasobów |
-| REF-19 / M4 | Katalog kamiennych/drewnianych kształtów i dekoracji | R1/R2/R3 | BlockCatalog / NavigationService | częściowo: siedem prefabów | Każdy kształt ma zmierzony obrys, koszt, obrót, kolizję, dostęp i podparcie |
-| REF-20 / M4 | Drzwi/bramy i mosty linowe ze stanem przejścia | P/R3: do weryfikacji | ConstructionService / AgentMotor | brak | Otwieranie/zamykanie aktualizuje dostęp; destrukcja/odczyt zachowują stan i materiały |
+| REF-19 / M4 | Katalog kamiennych/drewnianych kształtów i dekoracji | R1/R2/R3 | BlockCatalog / NavigationService | rozszerzony katalog oraz profile geometrii/podparcia; pełny zmierzony katalog referencji otwarty | Każdy kształt ma zmierzony obrys, koszt, obrót, kolizję, dostęp i podparcie |
+| REF-20 / M4 | Drzwi/bramy i mosty linowe ze stanem przejścia | P/R3: do weryfikacji | ConstructionService / AgentMotor | otwierane/zamykane bramy z kolizją, zajętością i zapisem; mosty linowe otwarte | Otwieranie/zamykanie aktualizuje dostęp; destrukcja/odczyt zachowują stan i materiały |
 | REF-21 / M4 | Kolejność budowy i dostęp na wysokości | P | ConstructionService / TaskScheduler | częściowo | Wielopiętrowy zamek realizowany bez ręcznego przemieszczania pracowników i bez uwięzienia |
-| REF-22 / M4 | Biblioteka projektów: układ, koszt, obrót, podgląd | R3: do przypisania komunikatu | BlueprintProject / SaveRepository | brak | Eksport/import projektu i obrót odtwarzają identyczny układ na innej mapie |
+| REF-22 / M4 | Biblioteka projektów: układ, koszt, obrót, podgląd | R3: do przypisania komunikatu | BlueprintProject / SaveRepository | lokalna biblioteka projektów z podglądem/obrotem i zapisem układu; zgodność pełnego katalogu referencji otwarta | Eksport/import projektu i obrót odtwarzają identyczny układ na innej mapie |
 | REF-23 / M5 | Knight, Archer, Halberdier, Arbalist, Alchemist, Artificer | R2 | CombatController / Equipment | częściowo: Knight | Każda klasa ma sprzęt, rolę, statystyki i własny scenariusz starcia oraz powrotu do pracy |
-| REF-24 / M5 | Pociski, LOS, osłony, pancerz, leczenie, amunicja i postawy | R2 + P | CombatRules / VisibilityService | częściowo: walka wręcz | Osłona zatrzymuje pocisk; amunicja jest zużywana raz; leczenie/obrażenia przechodzą zapis |
+| REF-24 / M5 | Pociski, LOS, osłony, pancerz, leczenie, amunicja i postawy | R2 + P | CombatRules / VisibilityService | ułamkowe HP, typy obrażeń/odporności, opcjonalna regeneracja i bonus maks. HP fizycznego sprzętu; LOS nowych celów automatycznych wdrożony, główna regresja po wdrożeniu trwa; pociski/amunicja otwarte | Osłona zatrzymuje pocisk; amunicja jest zużywana raz; leczenie/obrażenia przechodzą zapis |
 | REF-25 / M5 | HP budowli, odporności, eksplozje, katapulty i pułapki | R1 | CombatRules / ConstructionService | częściowo: usuwanie wokseli przez wroga | Oblężenie zużywa fizyczną amunicję, niszczy właściwe materiały i aktualizuje podpory/dostęp |
 | REF-26 / M5 | Różne Corruptrony, Biftron/Warlock, grupy i trudność | R2 + P; parametry 1.1.10a do weryfikacji | EnemyAI / WaveDirector | częściowo: jeden typ | Mieszana fala używa różnych ataków i ról, reaguje na obronę i nie utknie bez komunikatu |
 | REF-27 / M6 | Fakcje, energia, populacja, własność i przejmowanie kryształów/shardów | R1 + P | Faction / ModeRules | częściowo: jeden kryształ, przyzwanie za rudę | Utrata/odzyskanie punktu zmienia właściciela i populację zgodnie z regułami trybu |
@@ -69,16 +69,16 @@ prototypu, a nie zatwierdzonymi parametrami 1.1.10a.
 | REF-30 / M7 | Konfigurowalna mapa, archipelagi, kilka startów, biomy | R1/R3 + P | WorldData / WorldGeneration | częściowo: 128×64×128, jedna wyspa | Trzy docelowe mapy, w tym archipelag/oblężenie, działają bez zmiany stałych w skryptach |
 | REF-31 / M7 | Walidacja startu, zasobów, spawnu i osiągalności | P | WorldGeneration / ModeRules | częściowo: testy seedów | 20 map/seedów pozwala zacząć gospodarkę i obronę; błędna mapa dostaje konkretny powód |
 | REF-32 / M7 | Budżety całej partii i opóźnienie poleceń/grafu | P | NavigationService / ChunkRenderer | częściowo: wątki i porcjowanie | Scenariusz 50 pracowników/100 wrogów mierzy p95/p99 oraz czas odzyskania po zawaleniu |
-| REF-33 / M8 | Modele/animacje, materiały, roślinność i czytelność RTS | P | UnitVisualFeedback / IslandLighting | częściowo: kapsuły i efekty | Klasy i cargo rozpoznawalne na docelowym zoomie; kontakt animacji odpowiada działaniu |
-| REF-34 / M8 | HUD/minimapa, tooltipy, lokalizacja, skróty i skala UI | R2 + P | MainHUD / Settings | częściowo: narzędzia i ustawienia grafiki | Obsługiwane rozdzielczości mieszczą panele; minimapa/inspektor odzwierciedlają widoczność |
-| REF-35 / M8 | SFX, głosy, muzyka i ustawienia audio | P | AudioManager | częściowo: proceduralne dźwięki | Praca/materiał/atak mają rozpoznawalny dźwięk; muzyka i miks reagują na stan partii |
+| REF-33 / M8 | Modele/animacje, materiały, roślinność i czytelność RTS | P | UnitVisualFeedback / IslandLighting | autorski rig humanoida, pozy pracy/walki, animacja wyposażania i śmierci, paski HP; pełne modele klas/biomy/oprawa otwarte | Klasy i cargo rozpoznawalne na docelowym zoomie; kontakt animacji odpowiada działaniu |
+| REF-34 / M8 | HUD/minimapa, tooltipy, lokalizacja, skróty i skala UI | R2 + P | MainHUD / Settings | minimapa, inspektor jednostek, skróty kamery i skala UI 0,75–1,5; eksploracja/mgła i pełna lokalizacja otwarte | Obsługiwane rozdzielczości mieszczą panele; minimapa/inspektor odzwierciedlają widoczność |
+| REF-35 / M8 | SFX, głosy, muzyka i ustawienia audio | P | AudioManager | proceduralne przestrzenne SFX, ograniczone pule i trwałe ustawienia miksu; właściwe próbki/głosy/muzyka otwarte | Praca/materiał/atak mają rozpoznawalny dźwięk; muzyka i miks reagują na stan partii |
 | REF-36 / M8 | Samouczek gospodarka → budowa → wyposażenie → obrona | R2 | Tutorial / GameSession | BH-006: pięć rzeczywistych celów, trwały postęp i próba pełnego startu; test z nowym graczem otwarty | Nowy gracz kończy pierwszą partię bez README; kroki zaliczane przez rzeczywiste działania |
 | REF-37 / M9 | Host autorytatywny, komendy, snapshoty, synchronizacja | R1 + P | GameCommand / NetworkSession | brak | Dwa komputery z opóźnieniem/utratą pakietów zachowują koszty, właścicieli i wynik |
 | REF-38 / M9 | Lobby, kooperacja, PvP, dołączenie/rozłączenie i zapis sesji | R1 + P | NetworkSession / ModeRules | brak | Kooperacyjny Sandbox/Invasion i Conquest PvP kończą się poprawnie po ponownym połączeniu |
 | REF-39 / M10 | Edytor terenu/biomów/złóż/kryształów/startów i undo/redo | R1 + P | WorldEditor / WorldData | brak | Nowy archipelag można sprawdzić, eksportować i zagrać na drugim komputerze |
 | REF-40 / M10 | Wersjonowane mapy/projekty/treść, import/export i przeglądarka | R1 + P | ContentRepository / Migration | brak | Zły plik odrzucony bez uszkodzenia świata; poprawna mapa działa we wskazanych trybach |
 | REF-41 / M11 | Sloty/autosave, migracje, błędy dysku i zgodność katalogów | P | SaveRepository / Migration | częściowo: 3 sloty ręczne, oddzielny autozapis 5 min, walidacja i migracja świata | Aktualizacja i przerwany zapis zachowują poprzednią poprawną sesję oraz możliwość kontynuacji |
-| REF-42 / M11 | Eksport, wersja, licencje zasobów, CI i balans | P | Release / Regression | częściowo: lokalne testy | Czysty komputer uruchamia całą partię bez edytora; CI wykrywa crash/błąd skryptu/timeout |
+| REF-42 / M11 | Eksport, wersja, licencje zasobów, CI i balans | P | Release / Regression | lokalny runner CPU/GPU, timeout/SCRIPT ERROR i hashe źródeł; zachowanie PNG przygotowane osobno; eksport/CI/licencje i balans otwarte | Czysty komputer uruchamia całą partię bez edytora; CI wykrywa crash/błąd skryptu/timeout |
 
 ## Parametry do pomiaru
 
@@ -156,3 +156,22 @@ jednostek, wybrane przezbrojenie i fizyczny powrót wyposażenia. BH-006
 wdraża samouczek pierwszej partii i powody blokad. BH-007 i dalsze M3 dodają katalog gospodarki, kolejki, automatyzację, filtry oraz trwałe ID mieczy. Następne pozostają formacje/omijanie, strefy zadań i kolejne zmierzone łańcuchy.
 Działająca już selekcja/przydziały/rozbiórka/większy świat mają
 być zachowane i rozwijane, nie ponownie implementowane według starego audytu.
+
+## Aktualizacja dowodów — 17.10.2026
+
+Instalacja wskazana przez użytkownika ma Steam build **3418235**. Nie potwierdzono
+semantycznego numeru wersji gry; numer Unity i data gałęzi nie rozstrzygają tej kwestii.
+[Indeks dowodów](output/reference-evidence-index.md) wiąże 14 raportów statycznych
+z 67 plikami instalacji, a [regresja czytników](output/m0-blueprint-disposal-tests.json)
+obejmuje 228 testów. Odczyt CIL/serializacji jest odrębny od obserwacji rozgrywki.
+Nie uruchamiano odczytanych delegatów ani kodu gry.
+
+Pojemność odbiornika blueprintu nie potwierdza jeszcze faktycznego kosztu budowy.
+Work nie oznacza zmierzonych sekund. Protection zwiększa maksymalne HP, a nie
+procent odporności; wdrożony mechanizm wymaga rzeczywiście posiadanego sprzętu.
+Domyślne katalogi i bazowy balans prototypu pozostają wcześniejsze.
+
+Bieżąca promocja ochrony HP i widoczności ma oddzielną regresję po zastosowaniu:
+[raport](output/resume-2026-10-16-reset6-post-candidates.json). Starsze wyniki oraz
+przygotowane zmiany należy odróżniać od źródeł faktycznie wdrożonych i sprawdzonych.
+Cały plan, pełne M5, Conquest, sieć, edytor i wydanie produkcyjne pozostają otwarte.

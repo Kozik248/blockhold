@@ -12,14 +12,15 @@ static func capture(manager: TaskManager) -> Dictionary:
 	var warehouse := world.get_warehouse()
 	var cells := warehouse.get_stockpile_cells()
 	snapshot.warehouse = not cells.is_empty()
-	for material_index in range(C.BlockType.DIRT, C.BlockType.SWORD + 1):
-		var material := material_index as C.BlockType
-		var capacity := false
-		for cell: Vector3i in cells:
-			if warehouse._accepts(cell, material):
-				capacity = true
-				break
-		snapshot.capacity[material_index] = capacity
+	for key: String in C.Economy.resource_keys():
+		for material_index: int in C.Economy.resource(key).aliases:
+			var material := material_index as C.BlockType
+			var capacity := false
+			for cell: Vector3i in cells:
+				if warehouse._accepts(cell, material):
+					capacity = true
+					break
+			snapshot.capacity[material_index] = capacity
 	for body: Node3D in warehouse._stock:
 		if not is_instance_valid(body) or body.is_queued_for_deletion() or not body.get("stored") or body.get("picked_up"):
 			continue
@@ -106,9 +107,12 @@ static func task_reason(manager: TaskManager, task: Dictionary, snapshot: Dictio
 	var production: Array[String] = []
 	for material: int in missing:
 		names.append("%d × %s" % [int(missing[material]), C.resource_name(material as C.BlockType)])
-		if material in [C.BlockType.WOOD_PLANK, C.BlockType.SWORD]:
-			if manager._production_stations(material as C.BlockType, task.target_cell).is_empty():
-				production.append("Pień Cieśli" if material == C.BlockType.WOOD_PLANK else "Kuźnia")
+		if manager._production_stations(material as C.BlockType, task.target_cell).is_empty():
+			for station_id: C.BlockType in C.BUILDABLE_IDS:
+				for key: String in manager._station_recipe_keys(station_id):
+					if C.craft_output_material(station_id, key) == material and not C.craft_inputs(station_id, key).is_empty():
+						var producer := C.display_name(station_id)
+						if not producer in production: production.append(producer)
 	var text := "Brak wolnego kompletu składników: %s. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń." % ", ".join(names)
 	if task.type == TaskManager.TaskType.CRAFT_SWORD:
 		text += " Składniki miecza muszą być razem w magazynie."

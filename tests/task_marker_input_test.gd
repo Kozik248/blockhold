@@ -162,6 +162,7 @@ func _create_marker(anchor: Vector3i) -> TaskMarker3D:
 
 
 func _test_context_assignment(marker: TaskMarker3D) -> void:
+	var context_camera_transform := _camera.global_transform
 	var first := _world.get_node("WorkerAI") as WorkerAI
 	first.show()
 	first.reset_to(Vector3i(19, 4, 26))
@@ -174,6 +175,14 @@ func _test_context_assignment(marker: TaskMarker3D) -> void:
 	_player.set_selected_workers([first, second, knight])
 	await _frames()
 	var point := _flag_point(marker)
+	if _hud.is_pointer_over_ui(point):
+		var right := _camera.global_basis.x
+		_camera.global_position += right
+		var dx := _flag_point(marker).x - point.x
+		if absf(dx) > 0.001:
+			_camera.global_position += right * ((_hud.unit_orders_panel.get_global_rect().end.x + 40.0 - point.x) / dx - 1.0)
+		point = _flag_point(marker)
+	_check(not _hud.is_pointer_over_ui(point), "context flag remains visible outside the responsive unit panel")
 	root.push_input(_motion(point), true)
 	for pressed: bool in [true, false]:
 		var event := _mouse(point, pressed)
@@ -210,6 +219,7 @@ func _test_context_assignment(marker: TaskMarker3D) -> void:
 	root.push_input(event, true)
 	await _frames()
 	_check(marker.assigned_workers.size() == count, "empty-selection PPM cannot assign a hidden default worker")
+	_camera.global_transform = context_camera_transform
 
 
 func _test_pick_and_allocation(marker: TaskMarker3D) -> void:
@@ -239,6 +249,7 @@ func _test_pick_and_allocation(marker: TaskMarker3D) -> void:
 
 func _start_drag(marker: TaskMarker3D) -> void:
 	var point := _flag_point(marker)
+
 	root.push_input(_motion(point), true)
 	root.push_input(_mouse(point, true), true)
 	await _frames()

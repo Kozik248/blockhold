@@ -8,6 +8,9 @@ const Equipment = preload("res://scripts/equipment_catalog.gd")
 
 signal equipment_changed
 @export var cell := Vector3i(4, 0, 8)
+const Loadout = preload("res://scripts/equipment_loadout.gd")
+var loadout_key := Equipment.KNIGHT_KEY
+var _loadout_items: Array = []
 var equipment_resource_id := 0
 var charges := 0:
 	set(value):
@@ -23,11 +26,14 @@ const INVALID := Vector3i(-1, -1, -1)
 
 
 func serialize() -> Dictionary:
-	return {"cell": cell, "built_block": built_block, "charges": charges, "active": _active,
-		"equipment_resource_id": get_equipment_resource_id(), "equipment_key": Equipment.KNIGHT_KEY if charges == 1 else ""}
+	var record := {"cell": cell, "built_block": built_block, "charges": charges, "active": _active,
+		"equipment_resource_id": get_equipment_resource_id(), "equipment_key": loadout_key if equipment_resource_id > 0 else ""}
+	if loadout_key != Equipment.KNIGHT_KEY: record.equipment_loadout = get_equipment_loadout()
+	return record
 
 
 func get_equipment_resource_id() -> int:
+	if loadout_key != Equipment.KNIGHT_KEY: return equipment_resource_id
 	if charges == 0: return 0
 	equipment_resource_id = _world.reserve_resource_id(equipment_resource_id)
 	return equipment_resource_id
@@ -38,8 +44,10 @@ func get_equipment_resource_id() -> int:
 func deserialize(data: Dictionary) -> void:
 	cell = data.get("cell", cell)
 	built_block = bool(data.get("built_block", built_block))
+	loadout_key = String(data.get("equipment_loadout",{}).get("key",Equipment.KNIGHT_KEY))
+	_loadout_items = data.get("equipment_loadout",{}).get("items",[]).duplicate(true)
 	charges = clampi(int(data.get("charges", 0)), 0, 1)
-	equipment_resource_id = int(data.get("equipment_resource_id", 0)) if charges == 1 else 0
+	equipment_resource_id = Loadout.weapon_id(data.equipment_loadout) if data.has("equipment_loadout") else (int(data.get("equipment_resource_id", 0)) if charges == 1 else 0)
 	if charges == 1: get_equipment_resource_id()
 	_active = bool(data.get("active", true))
 	_equipment_owner = null
@@ -107,15 +115,16 @@ func _update_transform() -> void:
 func set_active(active: bool) -> void:
 	if not active and _active:
 		# Destrukcja zwraca ekwipunek; reset świata zeruje go przed tą funkcją.
-		var count := charges
-		var item_id := get_equipment_resource_id()
+		var items := get_equipment_loadout().items as Array
+		_loadout_items.clear()
 		charges = 0
 		_equipment_owner = null
 		_active = false
 		if is_instance_valid(_world):
 			_world.get_node("TaskManager").cancel_rack(get_instance_id())
-			if count > 0 and not _world.get("_resetting_environment"):
-				_world.spawn_resource_with_id(Equipment.material_for(Equipment.KNIGHT_KEY) as Catalog.BlockType, global_position + Vector3.UP * 0.7, item_id)
+			if not _world.get("_resetting_environment"):
+				for index in range(items.size()):
+					_world.spawn_resource_with_id(Loadout.material(items[index]) as Catalog.BlockType,global_position+Vector3.UP*(0.7+index*0.44),int(items[index].resource_id))
 	_active = active
 	_update_transform()
 	_refresh_visuals()
@@ -124,6 +133,8 @@ func set_active(active: bool) -> void:
 
 
 func reset_inventory() -> void:
+	_loadout_items.clear()
+	loadout_key = Equipment.KNIGHT_KEY
 	charges = 0
 	_equipment_owner = null
 	_refresh_visuals()
@@ -155,7 +166,7 @@ func is_available() -> bool:
 
 
 func has_equipment() -> bool:
-	return is_available() and charges == 1
+	return is_available() and charges == 1 and (loadout_key == Equipment.KNIGHT_KEY or Loadout.valid(get_equipment_loadout(),true))
 
 
 func needs_supply() -> bool:
@@ -225,7 +236,7 @@ func accept_delivery(worker: Node3D, task_id: int) -> bool:
 	if not needs_supply() or not is_instance_valid(worker) or worker.get("_world") != _world \
 			or not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN \
 			or worker.state != WorkerAI.State.MOVING_TO_TASK or worker.is_moving or not worker._at_anchor \
-			or worker.carried_material != Equipment.material_for(Equipment.KNIGHT_KEY) or not can_access_from(worker.current_cell):
+			or worker.carried_material != supply_material() or not can_access_from(worker.current_cell):
 		return false
 	var manager: TaskManager = _world.get_node("TaskManager")
 	var task: Dictionary = worker.current_task
@@ -236,8 +247,15 @@ func accept_delivery(worker: Node3D, task_id: int) -> bool:
 	if item_id <= 0 or not manager.consume_resources(task_id, worker.get_instance_id(), worker.carried_material): return false
 	# Po odbiorze miecz istnieje wyłącznie jako jeden ładunek stojaka.
 	worker.carried_material = Catalog.BlockType.AIR
-	charges = 1
-	equipment_resource_id = item_id
+	if loadout_key != Equipment.KNIGHT_KEY:
+		var item := Loadout.next_item(get_equipment_loadout())
+		item.resource_id = item_id
+		_loadout_items.append(item)
+		charges = 1 if Loadout.valid(get_equipment_loadout(),true) else 0
+		equipment_resource_id = Loadout.weapon_id(get_equipment_loadout())
+	else:
+		charges = 1
+		equipment_resource_id = item_id
 	manager.complete_task(task_id, worker.get_instance_id())
 	_refresh_visuals()
 	return true
@@ -274,11 +292,14 @@ func consume_equipment(worker: Node3D) -> bool:
 	# Commit both owners before publishing equipment_changed; save callbacks see one owner.
 	var item_id := get_equipment_resource_id()
 	var definition := Equipment.definition(Equipment.KNIGHT_KEY)
-	if item_id <= 0 or definition.is_empty(): return false
+	if item_id <= 0 or definition.is_empty() or not worker._can_equip_health(get_equipment_loadout()): return false
+	worker._equipment_loadout = get_equipment_loadout()
 	worker.equipment_resource_id = item_id
 	worker.role = int(definition.legacy_role) as WorkerAI.Role
+	_loadout_items.clear()
 	charges = 0
 	_equipment_owner = null
+	worker._sync_equipment_health()
 	_refresh_visuals()
 	_ensure_supply() # Natychmiast zamawiamy następny miecz.
 	return true
@@ -290,3 +311,21 @@ func equip(worker: Node3D) -> bool:
 
 func occupies(voxel_cell: Vector3i) -> bool:
 	return _active and not built_block and (voxel_cell == cell + Vector3i.UP or voxel_cell == cell + Vector3i.UP * 2)
+
+func configure_loadout(key: String) -> bool:
+	var owner := _equipment_owner.get_ref() as Node3D if _equipment_owner != null else null
+	if Equipment.definition(key).is_empty() or not get_equipment_loadout().items.is_empty() or is_instance_valid(owner): return false
+	if is_instance_valid(_world): _world.get_node("TaskManager").cancel_rack(get_instance_id())
+	loadout_key = key
+	_loadout_items.clear()
+	if is_instance_valid(_world): _ensure_supply()
+	_refresh_visuals()
+	return true
+
+func get_equipment_loadout() -> Dictionary:
+	if loadout_key != Equipment.KNIGHT_KEY: return Loadout.create(loadout_key,_loadout_items)
+	var id := get_equipment_resource_id()
+	return Loadout.create(loadout_key,[{"slot":"weapon","item":"sword","resource_id":id}] if id > 0 else [])
+
+func supply_material() -> int:
+	return Loadout.material(Loadout.next_item(get_equipment_loadout()))

@@ -55,11 +55,15 @@ func enable_inspect_control() -> void:
 
 func set_filter_control(mask: int, resources: bool = false) -> void:
 	if filter_buttons.is_empty():
-		var row := HBoxContainer.new()
+		var row: Container = HFlowContainer.new() if resources and preload("res://scripts/economy_catalog.gd").group_count() > 5 else HBoxContainer.new()
+		if row is HFlowContainer: row.custom_minimum_size.x = 380
 		row.name = "MaterialFilter"
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		get_node("Content").add_child(row)
 		var names := ["Kamień", "Ruda", "Kłody", "Deski", "Miecze"] if resources else ["Ziemia", "Kamień", "Ruda", "Inne"]
+		if resources:
+			var economy = preload("res://scripts/economy_catalog.gd")
+			for group in range(5,economy.group_count()): names.append(economy.name_for_material(economy.material_for_group(group)))
 		for index in range(names.size()):
 			var button := CheckBox.new()
 			button.text = names[index]

@@ -21,6 +21,7 @@ BlockRegistry="*res://scenes/block_catalog.tscn"
 SettingsManager="*res://scripts/settings_manager.gd"
 SaveManager="*res://scripts/save_manager.gd"
 AudioManager="*res://scenes/audio_manager.tscn"
+MusicDirector="*res://scripts/music_director.gd"
 
 [debug]
 

@@ -1,0 +1,152 @@
+{
+  "stage": "M4 profil niskiego pomostu",
+  "passed": 12,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m4-flat-profile-initial-cpu.json",
+    "m4-flat-profile-second-cpu.json",
+    "m4-flat-profile-verified.json",
+    "m4-flat-profile-corridor.json",
+    "m4-flat-profile-generated.json",
+    "m4-flat-profile-generation-compatibility.json"
+  ],
+  "profiles": [
+    {
+      "test": "stockpile_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile navigation (43 checks)."
+      ],
+      "report": "m4-flat-profile-verified.json",
+      "run_id": "20261014-155749-309",
+      "source_changed": false
+    },
+    {
+      "test": "siege_pathfinder_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: siege pathfinder regression suite (64 checks)."
+      ],
+      "report": "m4-flat-profile-verified.json",
+      "run_id": "20261014-155749-309",
+      "source_changed": false
+    },
+    {
+      "test": "stair_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stair navigation (145 checks)."
+      ],
+      "report": "m4-flat-profile-verified.json",
+      "run_id": "20261014-155749-309",
+      "source_changed": false
+    },
+    {
+      "test": "flat_walk_profile_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: flat walking profiles (73 checks, 0 failures)."
+      ],
+      "report": "m4-flat-profile-generated.json",
+      "run_id": "20261014-160837-669",
+      "source_changed": false
+    },
+    {
+      "test": "gate_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: gate native (22 checks, 0 failures)."
+      ],
+      "report": "m4-flat-profile-verified.json",
+      "run_id": "20261014-155749-309",
+      "source_changed": false
+    },
+    {
+      "test": "prefab_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab catalogue (115 checks)."
+      ],
+      "report": "m4-flat-profile-corridor.json",
+      "run_id": "20261014-160413-122",
+      "source_changed": false
+    },
+    {
+      "test": "navigation_slicing_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: navigation time slicing (51 checks)."
+      ],
+      "report": "m4-flat-profile-generation-compatibility.json",
+      "run_id": "20261014-161052-030",
+      "source_changed": false
+    },
+    {
+      "test": "large_navigation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: large navigation (138 checks)."
+      ],
+      "report": "m4-flat-profile-generation-compatibility.json",
+      "run_id": "20261014-161052-030",
+      "source_changed": false
+    },
+    {
+      "test": "world_generation_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: world generation (20 checks, 0 failures)."
+      ],
+      "report": "m4-flat-profile-generation-compatibility.json",
+      "run_id": "20261014-161052-030",
+      "source_changed": false
+    },
+    {
+      "test": "stair_chain_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stair chain native (24 checks, 0 failures)."
+      ],
+      "report": "m4-flat-profile-verified.json",
+      "run_id": "20261014-155749-309",
+      "source_changed": false
+    },
+    {
+      "test": "prefab_world_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab world (93 checks, 0 failures)."
+      ],
+      "report": "m4-flat-profile-verified.json",
+      "run_id": "20261014-155749-309",
+      "source_changed": false
+    },
+    {
+      "test": "flat_walk_profile_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: flat walking profiles (72 checks, 0 failures)."
+      ],
+      "report": "m4-flat-profile-generated.json",
+      "run_id": "20261014-160837-669",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Profil 76 CPU / 77 GPU asercji, podloga demonstratora wylaczona.",
+    "Kod zintegrowany, przeszla generacja i legacy nawigacja. Nie jest to gotowy most linowy."
+  ]
+}

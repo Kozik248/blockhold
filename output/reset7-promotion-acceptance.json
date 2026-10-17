@@ -1,0 +1,34 @@
+{
+  "stage": "Reset7 guarded promotion of protection HP, target LOS and PNG artifact runner",
+  "reports": [
+    "output\\resume-2026-10-16-reset6-post-candidates.json",
+    "output\\resume-2026-10-16-reset6-artifact-runner.json"
+  ],
+  "post_game_profiles": 32,
+  "post_runner_profiles": 3,
+  "all_passed": true,
+  "game_source_count": 422,
+  "runner_source_count": 423,
+  "png_evidence": [
+    {
+      "name": "unit-line-of-sight.png",
+      "bytes": 189179,
+      "sha256": "918E373B9100920A808CE460684B9EFCB37C3031AF1FEEE46C70BF1690AF6EF7",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\regression\\20261017-082727-753\\unit_line_of_sight_render_test\\artifacts\\unit-line-of-sight.png"
+    },
+    {
+      "name": "unit-regeneration.png",
+      "bytes": 194680,
+      "sha256": "C7078BA03C6831B31FE6AF26D6CCA004591B5CC7DE05D86EBE8BC0A9A31D0D5E",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\regression\\20261017-082727-753\\unit_regeneration_render_test\\artifacts\\unit-regeneration.png"
+    }
+  ],
+  "prior_png_snapshot": "D:\\GoDot\\blockhold\\.godot\\regression\\20261017-082727-753\\artifacts-before\\manifest.json",
+  "notes": [
+    "Two source snapshots: only run_regression.ps1 and new regression_artifacts.ps1 differ.",
+    "Full current CPU217/GPU72 acceptance is running separately.",
+    "Rack inspector candidate remains unapplied.",
+    "Historical failures and preexisting images are preserved."
+  ],
+  "verified_utc": "2026-10-17T06:30:13.634851+00:00"
+}

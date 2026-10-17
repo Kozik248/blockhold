@@ -1,0 +1,33 @@
+{
+  "observed_date": "2026-10-15",
+  "installation_path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story",
+  "user_confirmed_path": true,
+  "game_executable_present": true,
+  "game_executable_sha256": "95A0D10F32264FAC3A564585E11AC8211819005BC5FC5D0DCF68FE7B25AAEEF7",
+  "game_executable_file_version": "5.6.5.2927702",
+  "engine_version_is_game_patch_evidence": false,
+  "steam_app_id": 227860,
+  "steam_build_id": "3418235",
+  "steam_state_flags": "4",
+  "root_version_file": "v1.8.8",
+  "confirmed_game_patch_version": null,
+  "identified_public_release": "1.1.10a",
+  "release_identification_basis": "User Steam public-branch screenshot dated 2018-12-21 matches official Hotfix 1.1.10a announcement",
+  "release_announcement": "https://steamcommunity.com/app/227860/allnews/",
+  "runtime_patch_string_observed": false,
+  "running_game_observed": true,
+  "game_ui_capture_succeeded": false,
+  "capture_errors": ["FrameArrived timed out", "window capture timed out"],
+  "unity_player_bundle_version": "1.0",
+  "recipe_quantities_verified": true,
+  "recipe_verification_scope": "Installed static defaults; runtime recipe UI and elapsed durations have not been observed",
+  "recipe_defaults_report": "m0-installed-recipe-defaults.json",
+  "installed_recipe_label": "Rope Coil",
+  "recipe_label_locator": "Info/Languages/English/language.csv:2082",
+  "recipe_api_locator": "Info/Lua/LUI/Data/Data_Recipe.lua:__GetInfo -> Crafting.GetRecipeInfo",
+  "notes": [
+    "Current files supersede the earlier observation of an incomplete directory.",
+    "Executable and engine metadata do not alone prove Castle Story 1.1.10a.",
+    "Record contains metadata and locators, not copied game assets or code."
+  ]
+}

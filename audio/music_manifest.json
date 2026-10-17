@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "origin": "original_blockhold_offline_score",
+  "generator_sha256": "37a8f99f8094dbca6c228e976ae98feff6ffce27d090b9ae772a5afb40d64ff8",
+  "reference_audio_used": false,
+  "third_party_samples_used": false,
+  "tracks": [
+    {
+      "duration_seconds": 24.0,
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_width": 2,
+      "loop": true,
+      "frames": 529200,
+      "note_events": 128,
+      "peak": 0.47998046875,
+      "dc": [
+        -1.3227513227513228e-05,
+        0.0005272108843537415
+      ],
+      "rms": 0.10339836637841933,
+      "seam_delta": [
+        14,
+        21
+      ],
+      "name": "menu",
+      "file": "menu.wav",
+      "bytes": 2116844,
+      "sha256": "08dc2a39d1ae6bdbb6a54c44aca230e857f829ae7cf81ff3d9a89602c4b5bdeb"
+    },
+    {
+      "duration_seconds": 24.0,
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_width": 2,
+      "loop": true,
+      "frames": 529200,
+      "note_events": 96,
+      "peak": 0.47998046875,
+      "dc": [
+        0.00045729402872260016,
+        -0.000744520030234316
+      ],
+      "rms": 0.11574218347622489,
+      "seam_delta": [
+        16,
+        24
+      ],
+      "name": "settlement",
+      "file": "settlement.wav",
+      "bytes": 2116844,
+      "sha256": "dff44488aff2f4f9025947a7c9b1dc61005f6b9c626dfd07565c8c9fe46a5782"
+    },
+    {
+      "duration_seconds": 24.0,
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_width": 2,
+      "loop": true,
+      "frames": 529200,
+      "note_events": 160,
+      "peak": 0.47998046875,
+      "dc": [
+        0.00026832955404383976,
+        -0.00045540438397581254
+      ],
+      "rms": 0.08779134399452222,
+      "seam_delta": [
+        15,
+        24
+      ],
+      "name": "invasion",
+      "file": "invasion.wav",
+      "bytes": 2116844,
+      "sha256": "0e03e02ca8c2bf215cb778df16161262eabd716bf90b37441e04e4d56236eb16"
+    },
+    {
+      "duration_seconds": 6.0,
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_width": 2,
+      "loop": false,
+      "frames": 132300,
+      "note_events": 24,
+      "peak": 0.47998046875,
+      "dc": [
+        0.047535903250188964,
+        0.050211640211640214
+      ],
+      "rms": 0.11494318019149034,
+      "seam_delta": [
+        0,
+        0
+      ],
+      "name": "victory",
+      "file": "victory.wav",
+      "bytes": 529244,
+      "sha256": "82f9d6a4e269cf73fc53e77685d62f2811ae842832b021a282517bb92aa0936e"
+    },
+    {
+      "duration_seconds": 6.0,
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_width": 2,
+      "loop": false,
+      "frames": 132300,
+      "note_events": 24,
+      "peak": 0.47998046875,
+      "dc": [
+        -0.013597883597883598,
+        -0.010952380952380953
+      ],
+      "rms": 0.12173862008803515,
+      "seam_delta": [
+        0,
+        0
+      ],
+      "name": "defeat",
+      "file": "defeat.wav",
+      "bytes": 529244,
+      "sha256": "8a2d680375e633da8962501e84f5266527951e07a5299b85be451d3062b51668"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "M8 humanoid baseline before implementation",
+  "exit_code": 1,
+  "expected_missing_feature": true,
+  "stdout": "Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org\n\nFAIL: humanoid rig (1 checks, 1 failures).\n",
+  "stderr": "FAIL: ordinary worker scene creates the articulated humanoid instead of a capsule\n",
+  "test_sha256": "c421b33d18a0398c553d76a01c6c930b9e916a672c3757dbd12d47c9ce777e53"
+}

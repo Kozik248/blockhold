@@ -1,0 +1,111 @@
+{
+  "stage": "M8 camera key remapping",
+  "passed": 8,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m8-camera-keys-first.json",
+    "m8-camera-keys-cpu.json",
+    "m8-camera-keys-input.json",
+    "m8-camera-keys-flush.json",
+    "m8-camera-keys-gpu.json",
+    "m8-camera-keys-neighbors.json",
+    "m8-camera-keys-final-cpu.json",
+    "m8-camera-keys-final-gpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "audio_settings_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: audio settings (20 checks, 0 failures)."
+      ],
+      "report": "m8-camera-keys-neighbors.json",
+      "run_id": "20261015-135540-706",
+      "source_changed": false
+    },
+    {
+      "test": "rts_camera_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: RTS camera (73 checks, 0 failures)."
+      ],
+      "report": "m8-camera-keys-neighbors.json",
+      "run_id": "20261015-135540-706",
+      "source_changed": false
+    },
+    {
+      "test": "camera_control_settings_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: camera control settings (12 checks, 0 failures)."
+      ],
+      "report": "m8-camera-keys-neighbors.json",
+      "run_id": "20261015-135540-706",
+      "source_changed": false
+    },
+    {
+      "test": "camera_keybindings_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: camera keybindings (46 checks, 0 failures)."
+      ],
+      "report": "m8-camera-keys-final-gpu.json",
+      "run_id": "20261015-135800-700",
+      "source_changed": false
+    },
+    {
+      "test": "settings_manager_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: settings manager (63 checks, 0 failures)."
+      ],
+      "report": "m8-camera-keys-neighbors.json",
+      "run_id": "20261015-135540-706",
+      "source_changed": false
+    },
+    {
+      "test": "settings_ui_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: settings UI (56 checks, 0 failures)."
+      ],
+      "report": "m8-camera-keys-final-gpu.json",
+      "run_id": "20261015-135800-700",
+      "source_changed": false
+    },
+    {
+      "test": "settings_ui_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: settings UI (56 checks, 0 failures)."
+      ],
+      "report": "m8-camera-keys-final-cpu.json",
+      "run_id": "20261015-135743-301",
+      "source_changed": false
+    },
+    {
+      "test": "camera_keybindings_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: camera keybindings (44 checks, 0 failures)."
+      ],
+      "report": "m8-camera-keys-final-cpu.json",
+      "run_id": "20261015-135743-301",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "44 CPU / 46 GPU key checks; real physical events, held-action release, failed config save, paused GUI and two window sizes.",
+    "Existing real-game options: 56 checks on CPU and GPU including ESC capture priority.",
+    "Full plan and remapping of other actions remain open; no full-catalog regression claimed."
+  ]
+}

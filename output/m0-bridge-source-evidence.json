@@ -1,0 +1,30 @@
+{
+  "evidence_kind": "official_announcement",
+  "app_id": 227860,
+  "checked_on": "2026-10-14T20:20:23.1867500Z",
+  "source": {
+    "title": "0.9 & You - Rope Bridges",
+    "published_on": "2017-04-11T15:27:26.0000000+00:00",
+    "announced_version": "0.9 preview",
+    "feed": "steam_community_announcements",
+    "api_gid": "3819571572130275148",
+    "announcement_url": "https://steamcommunity.com/ogg/227860/announcements/detail/468780061929168249",
+    "api_url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=227860&count=100&maxlength=0&enddate=1491955200",
+    "utf8_content_sha256": "1259f4337e73d88ab8e01afbe5f660c0469a431b83da772405e0a3eebc88f2d6"
+  },
+  "historical_facts": [
+    "Most budowany pomiędzy dwoma brzegami bez pracowników po drugiej stronie.",
+    "Końce mogą znajdować się na dwóch budowlach, nie tylko na naturalnym terenie.",
+    "Most zapowiedziano jako konstrukcję dynamiczną."
+  ],
+  "not_established": [
+    "Koszt i receptura",
+    "Maksymalna długość",
+    "HP",
+    "Czas pracy",
+    "Dokładne reguły utraty podpór",
+    "Potwierdzenie tych parametrów w docelowym buildzie 1.1.10a"
+  ],
+  "implementation_evidence": "output/m4-required-support-threaded.json",
+  "implementation_scope": "Syntetyczny prefab i pojedynczy cywil budujący z jednego brzegu; nie gotowy most referencji."
+}

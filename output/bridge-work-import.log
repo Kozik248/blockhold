@@ -1,0 +1,669 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started Registering global classes... (284 steps)
+[   0% ] update_scripts_classes | AgentLocomotion
+[   0% ] update_scripts_classes | AIPollingSchedule
+[   0% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | BlockCatalog
+[   1% ] update_scripts_classes | BlockDefinition
+[   1% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | CombatRules
+[   3% ] update_scripts_classes | DebrisBlock
+[   3% ] update_scripts_classes | DebrisPool
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | EnemyAI
+[   4% ] update_scripts_classes | EnemySpawner
+[   4% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | Faction
+[   5% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | GameCommand
+[   7% ] update_scripts_classes | GameFlowManager
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | HomeCrystal
+[   9% ] update_scripts_classes | BlockIconStudio
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | MainHUD
+[  11% ] update_scripts_classes | MainMenu
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | PlayerController
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | QuarryMarker
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | RTSCameraController
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | SelectionMarquee
+[  15% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | SettingsMenu
+[  16% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | StoredResource
+[  17% ] update_scripts_classes | StructuralIntegrityManager
+[  18% ] update_scripts_classes | TaskCard
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | TaskManager
+[  19% ] update_scripts_classes | TaskMarker3D
+[  19% ] update_scripts_classes | TreeEntity
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | UnitVisualFeedback
+[  21% ] update_scripts_classes | VoxelBuildLine
+[  21% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | VoxelChunkMesher
+[  22% ] update_scripts_classes | VoxelDust
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | VoxelPathfinder
+[  24% ] update_scripts_classes | VoxelWorldManager
+[  24% ] update_scripts_classes | WarehouseInventory
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | WeaponRack
+[  25% ] update_scripts_classes | WorkerAI
+[  25% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  99% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Scanning actions... (116 steps)
+[   0% ] _update_scan_actions | art-overview.png
+[   0% ] _update_scan_actions | art-underside.png
+[   1% ] _update_scan_actions | audit-2026-10-11-catalog.png
+[   2% ] _update_scan_actions | audit-2026-10-11-game.png
+[   3% ] _update_scan_actions | block-icons-functional.png
+[   4% ] _update_scan_actions | block-icons-stone.png
+[   5% ] _update_scan_actions | blueprint-history.png
+[   5% ] _update_scan_actions | blueprint-library-preview.png
+[   6% ] _update_scan_actions | blueprint-library.png
+[   7% ] _update_scan_actions | blueprint-move-preview.png
+[   8% ] _update_scan_actions | blueprint-move.png
+[   9% ] _update_scan_actions | build-access-exit.png
+[  10% ] _update_scan_actions | build-access-height.png
+[  11% ] _update_scan_actions | build-access-route.png
+[  11% ] _update_scan_actions | build-access-traffic.png
+[  12% ] _update_scan_actions | build-menu-functional.png
+[  13% ] _update_scan_actions | build-menu-stone.png
+[  14% ] _update_scan_actions | build-shapes-preview.png
+[  15% ] _update_scan_actions | build-shapes.png
+[  16% ] _update_scan_actions | build-tools.png
+[  17% ] _update_scan_actions | building-blueprints.png
+[  17% ] _update_scan_actions | building-carry.png
+[  18% ] _update_scan_actions | building-finished.png
+[  19% ] _update_scan_actions | chop-area.png
+[  20% ] _update_scan_actions | cleanup-zone.png
+[  21% ] _update_scan_actions | combat-duel.png
+[  22% ] _update_scan_actions | combat-knight.png
+[  23% ] _update_scan_actions | combat-loot.png
+[  23% ] _update_scan_actions | combat-start.png
+[  24% ] _update_scan_actions | combat-wall.png
+[  25% ] _update_scan_actions | craft-batches.png
+[  26% ] _update_scan_actions | crafting-island-stockpile.png
+[  27% ] _update_scan_actions | crafting-island.png
+[  28% ] _update_scan_actions | crafting-ui-build.png
+[  29% ] _update_scan_actions | crafting-ui-order.png
+[  29% ] _update_scan_actions | deconstruction.png
+[  30% ] _update_scan_actions | first-game-help.png
+[  31% ] _update_scan_actions | first-party-complete.png
+[  32% ] _update_scan_actions | flat-stockpiles.png
+[  33% ] _update_scan_actions | floating-island.png
+[  34% ] _update_scan_actions | flow-defeat.png
+[  35% ] _update_scan_actions | flow-pause.png
+[  35% ] _update_scan_actions | flow-title.png
+[  36% ] _update_scan_actions | forestry-zone.png
+[  37% ] _update_scan_actions | forge-knight.png
+[  38% ] _update_scan_actions | forge-ready.png
+[  39% ] _update_scan_actions | gate-corridor.png
+[  40% ] _update_scan_actions | gate-inspector.png
+[  41% ] _update_scan_actions | invasion-defeat.png
+[  41% ] _update_scan_actions | invasion-victory.png
+[  42% ] _update_scan_actions | island-chopped-logs.png
+[  43% ] _update_scan_actions | island-wood-stockpile.png
+[  44% ] _update_scan_actions | juice-build.png
+[  45% ] _update_scan_actions | juice-collapse.png
+[  46% ] _update_scan_actions | juice-hit.png
+[  47% ] _update_scan_actions | juice-mine.png
+[  47% ] _update_scan_actions | juice-walk.png
+[  48% ] _update_scan_actions | juice-work.png
+[  49% ] _update_scan_actions | large-island-detail.png
+[  50% ] _update_scan_actions | large-island-overview.png
+[  51% ] _update_scan_actions | large-island-underside.png
+[  52% ] _update_scan_actions | line-build-bridge.png
+[  52% ] _update_scan_actions | line-build-preview.png
+[  53% ] _update_scan_actions | loading-screen.png
+[  54% ] _update_scan_actions | logistics-carry.png
+[  55% ] _update_scan_actions | logistics-start.png
+[  56% ] _update_scan_actions | logistics-stored.png
+[  57% ] _update_scan_actions | m0-developer-mode.png
+[  58% ] _update_scan_actions | manual-queue.png
+[  58% ] _update_scan_actions | marker-activity.png
+[  59% ] _update_scan_actions | marker-filter.png
+[  60% ] _update_scan_actions | marker-navigation-wait.png
+[  61% ] _update_scan_actions | marker-staffing.png
+[  62% ] _update_scan_actions | marker-worker-limit.png
+[  63% ] _update_scan_actions | monumental-island-overview.png
+[  64% ] _update_scan_actions | monumental-island-underside.png
+[  64% ] _update_scan_actions | multistorey-built.png
+[  65% ] _update_scan_actions | navigation-interrupted.png
+[  66% ] _update_scan_actions | navigation-start.png
+[  67% ] _update_scan_actions | navigation-walking.png
+[  68% ] _update_scan_actions | poc-collapse.png
+[  69% ] _update_scan_actions | poc-tower.png
+[  70% ] _update_scan_actions | population-emergency.png
+[  70% ] _update_scan_actions | population-paid.png
+[  71% ] _update_scan_actions | prefab-preview.png
+[  72% ] _update_scan_actions | production-policy.png
+[  73% ] _update_scan_actions | production-queue.png
+[  74% ] _update_scan_actions | quarry-spiral.png
+[  75% ] _update_scan_actions | quarry-tools.png
+[  76% ] _update_scan_actions | rts-selection.png
+[  76% ] _update_scan_actions | save-load-pause.png
+[  77% ] _update_scan_actions | save-load-title-empty.png
+[  78% ] _update_scan_actions | save-load-title-save.png
+[  79% ] _update_scan_actions | save-slots.png
+[  80% ] _update_scan_actions | selection-groups.png
+[  81% ] _update_scan_actions | session-invasion.png
+[  82% ] _update_scan_actions | session-menu.png
+[  82% ] _update_scan_actions | session-sandbox.png
+[  83% ] _update_scan_actions | settings-advanced.png
+[  84% ] _update_scan_actions | settings-paused.png
+[  85% ] _update_scan_actions | settings-title.png
+[  86% ] _update_scan_actions | stockpile-filter-720.png
+[  87% ] _update_scan_actions | stockpile-filter.png
+[  88% ] _update_scan_actions | task-cards.png
+[  88% ] _update_scan_actions | task-marker-assignment.png
+[  89% ] _update_scan_actions | task-markers.png
+[  90% ] _update_scan_actions | threat-breach.png
+[  91% ] _update_scan_actions | threat-fortress.png
+[  92% ] _update_scan_actions | threat-safe.png
+[  93% ] _update_scan_actions | threat-wall-attack.png
+[  94% ] _update_scan_actions | tunnel-corridor.png
+[  94% ] _update_scan_actions | tunnel-editor.png
+[  95% ] _update_scan_actions | unit-orders.png
+[  96% ] _update_scan_actions | warehouse-stacks.png
+[  97% ] _update_scan_actions | work-blockers.png
+[  98% ] _update_scan_actions | icon.svg
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started (Re)Importing Assets (116 steps)
+[   0% ] reimport | Preparing files to reimport...
+[   0% ] reimport | Preparing files to reimport...
+[   1% ] reimport | Preparing files to reimport...
+[   2% ] reimport | Preparing files to reimport...
+[   3% ] reimport | Preparing files to reimport...
+[   4% ] reimport | Preparing files to reimport...
+[   5% ] reimport | Preparing files to reimport...
+[   5% ] reimport | Preparing files to reimport...
+[   6% ] reimport | Preparing files to reimport...
+[   7% ] reimport | Preparing files to reimport...
+[   8% ] reimport | Preparing files to reimport...
+[   9% ] reimport | Preparing files to reimport...
+[  10% ] reimport | Preparing files to reimport...
+[  11% ] reimport | Preparing files to reimport...
+[  11% ] reimport | Preparing files to reimport...
+[  12% ] reimport | Preparing files to reimport...
+[  13% ] reimport | Preparing files to reimport...
+[  14% ] reimport | Preparing files to reimport...
+[  15% ] reimport | Preparing files to reimport...
+[  16% ] reimport | Preparing files to reimport...
+[  17% ] reimport | Preparing files to reimport...
+[  17% ] reimport | Preparing files to reimport...
+[  18% ] reimport | Preparing files to reimport...
+[  19% ] reimport | Preparing files to reimport...
+[  20% ] reimport | Preparing files to reimport...
+[  21% ] reimport | Preparing files to reimport...
+[  22% ] reimport | Preparing files to reimport...
+[  23% ] reimport | Preparing files to reimport...
+[  23% ] reimport | Preparing files to reimport...
+[  24% ] reimport | Preparing files to reimport...
+[  25% ] reimport | Preparing files to reimport...
+[  26% ] reimport | Preparing files to reimport...
+[  27% ] reimport | Preparing files to reimport...
+[  28% ] reimport | Preparing files to reimport...
+[  29% ] reimport | Preparing files to reimport...
+[  29% ] reimport | Preparing files to reimport...
+[  30% ] reimport | Preparing files to reimport...
+[  31% ] reimport | Preparing files to reimport...
+[  32% ] reimport | Preparing files to reimport...
+[  33% ] reimport | Preparing files to reimport...
+[  34% ] reimport | Preparing files to reimport...
+[  35% ] reimport | Preparing files to reimport...
+[  35% ] reimport | Preparing files to reimport...
+[  36% ] reimport | Preparing files to reimport...
+[  37% ] reimport | Preparing files to reimport...
+[  38% ] reimport | Preparing files to reimport...
+[  39% ] reimport | Preparing files to reimport...
+[  40% ] reimport | Preparing files to reimport...
+[  41% ] reimport | Preparing files to reimport...
+[  41% ] reimport | Preparing files to reimport...
+[  42% ] reimport | Preparing files to reimport...
+[  43% ] reimport | Preparing files to reimport...
+[  44% ] reimport | Preparing files to reimport...
+[  45% ] reimport | Preparing files to reimport...
+[  46% ] reimport | Preparing files to reimport...
+[  47% ] reimport | Preparing files to reimport...
+[  47% ] reimport | Preparing files to reimport...
+[  48% ] reimport | Preparing files to reimport...
+[  49% ] reimport | Preparing files to reimport...
+[  50% ] reimport | Preparing files to reimport...
+[  51% ] reimport | Preparing files to reimport...
+[  52% ] reimport | Preparing files to reimport...
+[  52% ] reimport | Preparing files to reimport...
+[  53% ] reimport | Preparing files to reimport...
+[  54% ] reimport | Preparing files to reimport...
+[  55% ] reimport | Preparing files to reimport...
+[  56% ] reimport | Preparing files to reimport...
+[  57% ] reimport | Preparing files to reimport...
+[  58% ] reimport | Preparing files to reimport...
+[  58% ] reimport | Preparing files to reimport...
+[  59% ] reimport | Preparing files to reimport...
+[  60% ] reimport | Preparing files to reimport...
+[  61% ] reimport | Preparing files to reimport...
+[  62% ] reimport | Preparing files to reimport...
+[  63% ] reimport | Preparing files to reimport...
+[  64% ] reimport | Preparing files to reimport...
+[  64% ] reimport | Preparing files to reimport...
+[  65% ] reimport | Preparing files to reimport...
+[  66% ] reimport | Preparing files to reimport...
+[  67% ] reimport | Preparing files to reimport...
+[  68% ] reimport | Preparing files to reimport...
+[  69% ] reimport | Preparing files to reimport...
+[  70% ] reimport | Preparing files to reimport...
+[  70% ] reimport | Preparing files to reimport...
+[  71% ] reimport | Preparing files to reimport...
+[  72% ] reimport | Preparing files to reimport...
+[  73% ] reimport | Preparing files to reimport...
+[  74% ] reimport | Preparing files to reimport...
+[  75% ] reimport | Preparing files to reimport...
+[  76% ] reimport | Preparing files to reimport...
+[  76% ] reimport | Preparing files to reimport...
+[  77% ] reimport | Preparing files to reimport...
+[  78% ] reimport | Preparing files to reimport...
+[  79% ] reimport | Preparing files to reimport...
+[  80% ] reimport | Preparing files to reimport...
+[  81% ] reimport | Preparing files to reimport...
+[  82% ] reimport | Preparing files to reimport...
+[  82% ] reimport | Preparing files to reimport...
+[  83% ] reimport | Preparing files to reimport...
+[  84% ] reimport | Preparing files to reimport...
+[  85% ] reimport | Preparing files to reimport...
+[  86% ] reimport | Preparing files to reimport...
+[  87% ] reimport | Preparing files to reimport...
+[  88% ] reimport | Preparing files to reimport...
+[  88% ] reimport | Preparing files to reimport...
+[  89% ] reimport | Preparing files to reimport...
+[  90% ] reimport | Preparing files to reimport...
+[  91% ] reimport | Preparing files to reimport...
+[  92% ] reimport | Preparing files to reimport...
+[  93% ] reimport | Preparing files to reimport...
+[  94% ] reimport | Preparing files to reimport...
+[  94% ] reimport | Preparing files to reimport...
+[  95% ] reimport | Preparing files to reimport...
+[  96% ] reimport | Preparing files to reimport...
+[  97% ] reimport | Preparing files to reimport...
+[  98% ] reimport | Preparing files to reimport...
+[   0% ] reimport | Executing pre-reimport operations...
+[   0% ] reimport | production-queue.png
+[   0% ] reimport | production-policy.png
+[   1% ] reimport | prefab-preview.png
+[   2% ] reimport | population-paid.png
+[   3% ] reimport | population-emergency.png
+[   4% ] reimport | poc-tower.png
+[   5% ] reimport | poc-collapse.png
+[   5% ] reimport | navigation-walking.png
+[   6% ] reimport | navigation-start.png
+[   7% ] reimport | navigation-interrupted.png
+[   8% ] reimport | multistorey-built.png
+[   9% ] reimport | monumental-island-underside.png
+[  10% ] reimport | monumental-island-overview.png
+[  11% ] reimport | marker-worker-limit.png
+[  11% ] reimport | marker-staffing.png
+[  12% ] reimport | marker-navigation-wait.png
+[  13% ] reimport | marker-filter.png
+[  14% ] reimport | marker-activity.png
+[  15% ] reimport | manual-queue.png
+[  16% ] reimport | m0-developer-mode.png
+[  17% ] reimport | logistics-stored.png
+[  17% ] reimport | logistics-start.png
+[  18% ] reimport | logistics-carry.png
+[  19% ] reimport | loading-screen.png
+[  20% ] reimport | line-build-preview.png
+[  21% ] reimport | line-build-bridge.png
+[  22% ] reimport | large-island-underside.png
+[  23% ] reimport | large-island-overview.png
+[  23% ] reimport | large-island-detail.png
+[  24% ] reimport | icon.svg
+[  25% ] reimport | work-blockers.png
+[  26% ] reimport | warehouse-stacks.png
+[  27% ] reimport | unit-orders.png
+[  28% ] reimport | tunnel-editor.png
+[  29% ] reimport | tunnel-corridor.png
+[  29% ] reimport | threat-wall-attack.png
+[  30% ] reimport | threat-safe.png
+[  31% ] reimport | threat-fortress.png
+[  32% ] reimport | threat-breach.png
+[  33% ] reimport | task-markers.png
+[  34% ] reimport | task-marker-assignment.png
+[  35% ] reimport | task-cards.png
+[  35% ] reimport | stockpile-filter.png
+[  36% ] reimport | stockpile-filter-720.png
+[  37% ] reimport | settings-title.png
+[  38% ] reimport | settings-paused.png
+[  39% ] reimport | settings-advanced.png
+[  40% ] reimport | session-sandbox.png
+[  41% ] reimport | session-menu.png
+[  41% ] reimport | session-invasion.png
+[  42% ] reimport | selection-groups.png
+[  43% ] reimport | save-slots.png
+[  44% ] reimport | save-load-title-save.png
+[  45% ] reimport | save-load-title-empty.png
+[  46% ] reimport | save-load-pause.png
+[  47% ] reimport | rts-selection.png
+[  47% ] reimport | quarry-tools.png
+[  48% ] reimport | quarry-spiral.png
+[  49% ] reimport | combat-start.png
+[  50% ] reimport | combat-loot.png
+[  51% ] reimport | combat-knight.png
+[  52% ] reimport | combat-duel.png
+[  52% ] reimport | cleanup-zone.png
+[  53% ] reimport | chop-area.png
+[  54% ] reimport | building-finished.png
+[  55% ] reimport | building-carry.png
+[  56% ] reimport | building-blueprints.png
+[  57% ] reimport | build-tools.png
+[  58% ] reimport | build-shapes.png
+[  58% ] reimport | build-shapes-preview.png
+[  59% ] reimport | build-menu-stone.png
+[  60% ] reimport | build-menu-functional.png
+[  61% ] reimport | build-access-traffic.png
+[  62% ] reimport | build-access-route.png
+[  63% ] reimport | build-access-height.png
+[  64% ] reimport | build-access-exit.png
+[  64% ] reimport | blueprint-move.png
+[  65% ] reimport | blueprint-move-preview.png
+[  66% ] reimport | blueprint-library.png
+[  67% ] reimport | blueprint-library-preview.png
+[  68% ] reimport | blueprint-history.png
+[  69% ] reimport | block-icons-stone.png
+[  70% ] reimport | block-icons-functional.png
+[  70% ] reimport | audit-2026-10-11-game.png
+[  71% ] reimport | audit-2026-10-11-catalog.png
+[  72% ] reimport | art-underside.png
+[  73% ] reimport | art-overview.png
+[  74% ] reimport | juice-work.png
+[  75% ] reimport | juice-walk.png
+[  76% ] reimport | juice-mine.png
+[  76% ] reimport | juice-hit.png
+[  77% ] reimport | juice-collapse.png
+[  78% ] reimport | juice-build.png
+[  79% ] reimport | island-wood-stockpile.png
+[  80% ] reimport | island-chopped-logs.png
+[  81% ] reimport | invasion-victory.png
+[  82% ] reimport | invasion-defeat.png
+[  82% ] reimport | gate-inspector.png
+[  83% ] reimport | gate-corridor.png
+[  84% ] reimport | forge-ready.png
+[  85% ] reimport | forge-knight.png
+[  86% ] reimport | forestry-zone.png
+[  87% ] reimport | flow-title.png
+[  88% ] reimport | flow-pause.png
+[  88% ] reimport | flow-defeat.png
+[  89% ] reimport | floating-island.png
+[  90% ] reimport | flat-stockpiles.png
+[  91% ] reimport | first-party-complete.png
+[  92% ] reimport | first-game-help.png
+[  93% ] reimport | deconstruction.png
+[  94% ] reimport | crafting-ui-order.png
+[  94% ] reimport | crafting-ui-build.png
+[  95% ] reimport | crafting-island.png
+[  96% ] reimport | crafting-island-stockpile.png
+[  97% ] reimport | craft-batches.png
+[  98% ] reimport | combat-wall.png
+[  99% ] reimport | Finalizing Asset Import...
+[ DONE ] reimport
+
+[   0% ] reimport | Started (Re)Importing Assets (116 steps)
+[   0% ] reimport | Executing post-reimport operations...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[ DONE ] loading_editor_layout
+
+ERROR: Cannot save file 'D:/SteamLibrary/steamapps/common/Godot Engine/editor_data/editor_settings-4.7.tres'.
+   at: save (scene/resources/resource_format_text.cpp:1768)
+ERROR: Error saving editor settings to D:/SteamLibrary/steamapps/common/Godot Engine/editor_data/editor_settings-4.7.tres
+   at: save (editor/settings/editor_settings.cpp:1525)

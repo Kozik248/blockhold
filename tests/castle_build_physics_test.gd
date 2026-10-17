@@ -96,6 +96,13 @@ func _run() -> void:
 			for actor: WorkerAI in world.get_workers():
 				if actor.is_moving or actor.current_cell.y != 0 or actor.current_cell.z != 9: return false
 			return true, 90, false), "all four builders leave enclosed castle through gate after construction")
+	if DisplayServer.get_name() != "headless":
+		root.size = Vector2i(1280,720)
+		scene.get_node("CameraBase").set_view(world.to_global(Vector3(9.5,2.5,13)), -55.0, -45.0, 32.0, true)
+		await process_frame
+		await process_frame
+		await RenderingServer.frame_post_draw
+		_check(root.get_texture().get_image().save_png("res://output/castle-built.png") == OK,"GPU captures completed paid two-storey castle")
 	scene.free()
 	print("%s: castle construction native (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)

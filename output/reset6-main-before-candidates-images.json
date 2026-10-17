@@ -1,0 +1,754 @@
+{
+  "captured_at_utc": "2026-10-16T21:16:55.471721+00:00",
+  "phase": "main415 full GPU70 complete, before candidate promotion",
+  "archive": "D:\\GoDot\\blockhold\\output\\reset6-main-before-candidates-images.zip",
+  "archive_sha256": "568e878ce3874472a5a8cb0af44ff0f0a1e5e440640938c91b2a1c585154dc2b",
+  "files": [
+    {
+      "file": "art-overview.png",
+      "bytes": 709901,
+      "sha256": "b0fd75afad296d8d24eacddd20aafe1ac9dc022390f9d987e7bc7f981610815e"
+    },
+    {
+      "file": "art-underside.png",
+      "bytes": 469965,
+      "sha256": "d619d3e8b5b15b1234772b02bced97a70e80a091abcb71123fc46d158d94b1f1"
+    },
+    {
+      "file": "audio-settings.png",
+      "bytes": 68359,
+      "sha256": "029dea87bf89f889406f4d1f1b07d0b12d6d9752a54db018f4533edfba842f88"
+    },
+    {
+      "file": "audit-2026-10-11-catalog.png",
+      "bytes": 358855,
+      "sha256": "11f778a3f0607390595479c6febd68e6045cf203a3012745b09e3fc8399dc6fa"
+    },
+    {
+      "file": "audit-2026-10-11-game.png",
+      "bytes": 601259,
+      "sha256": "b8ced1ca9c685afb6c782fbc3b1d3635675503220e46ac9a8644ebafd276eb8f"
+    },
+    {
+      "file": "automatic-targeting.png",
+      "bytes": 269318,
+      "sha256": "96c4054c20f087d57caadd74de99489322c8eaeb5c37aaca7759125e13562b85"
+    },
+    {
+      "file": "block-icons-functional.png",
+      "bytes": 516971,
+      "sha256": "941b5286b66a76153c2a01bc54a2c0d8aa6e32634091754a19c86495fe9c90b5"
+    },
+    {
+      "file": "block-icons-stone.png",
+      "bytes": 510612,
+      "sha256": "688ea75f0e1c43de1ffc60e76ff6ab6402c21e308ba300f984fd95ed44a8858c"
+    },
+    {
+      "file": "blueprint-history.png",
+      "bytes": 221889,
+      "sha256": "481b1d0234d8f5dc2c29c68400b8b6f4765936e32f678aa6286e5a1679ee07e0"
+    },
+    {
+      "file": "blueprint-library-preview.png",
+      "bytes": 194077,
+      "sha256": "509c03ea3c55cf8444dc809b31179186991be32dddd9dc49dd666c612a877b2d"
+    },
+    {
+      "file": "blueprint-library.png",
+      "bytes": 223283,
+      "sha256": "5bcf63a6e7630ad2dbb166f9ea70a3e447ecf9eed5e6618ed3532a9515f6877e"
+    },
+    {
+      "file": "blueprint-move-preview.png",
+      "bytes": 190735,
+      "sha256": "7a021d6e0d10c2aae11b69deabb1579024d078e25cbfab86e81162a4d451cb6f"
+    },
+    {
+      "file": "blueprint-move.png",
+      "bytes": 224112,
+      "sha256": "4acf2fbe9bd87147a3d6a0e8918469b50d538524914023face5152c86147dc00"
+    },
+    {
+      "file": "build-access-exit.png",
+      "bytes": 333431,
+      "sha256": "bf84d3c657eaa7eb32f3321a4f9df53f063c8e8e35da3b290e8e6d9b2a9087b8"
+    },
+    {
+      "file": "build-access-height.png",
+      "bytes": 322275,
+      "sha256": "8e50b0437eac86570809cb5f9bf3cef4fd5c5a33c6b7b201c88f32bd8faa5cb9"
+    },
+    {
+      "file": "build-access-route.png",
+      "bytes": 338670,
+      "sha256": "52805b1f1a00a6509169cdb5986168ff8c2ead5df36add09d7101ff970258ca3"
+    },
+    {
+      "file": "build-access-traffic.png",
+      "bytes": 328950,
+      "sha256": "5c1fd32838d29183766c4f2a1aec5dd20cbdf9558cfa2c4a0aa2989c7c1adc78"
+    },
+    {
+      "file": "build-menu-functional.png",
+      "bytes": 529502,
+      "sha256": "0c7268cb671859130e4dde5b9f78cfa38b50b14dd55d4716fb6533b7724e2820"
+    },
+    {
+      "file": "build-menu-stone.png",
+      "bytes": 523962,
+      "sha256": "fd626320e12f69241b86c3e70d50597733bb060877e7dbcac5888b065fd47256"
+    },
+    {
+      "file": "build-shapes-preview.png",
+      "bytes": 174183,
+      "sha256": "ab392e6d0229ca0fbccfa1ac22f87a669422f118e26af415118cfede4f85d484"
+    },
+    {
+      "file": "build-shapes.png",
+      "bytes": 192818,
+      "sha256": "818b357a5c036e48bc7c20031787a4264fc6dfe34db065236da6aad64cd1857c"
+    },
+    {
+      "file": "build-tools.png",
+      "bytes": 98169,
+      "sha256": "08c896f7db2e204611b462ff87a71b1ce924c7b9ae4f1862e1af67fd23f8ce02"
+    },
+    {
+      "file": "building-blueprints.png",
+      "bytes": 71677,
+      "sha256": "814fbc2542b43e875df7adc63373f91a9c972c76b7ee1a69201a1f94535cb7b7"
+    },
+    {
+      "file": "building-carry.png",
+      "bytes": 65004,
+      "sha256": "24800152a187373ee9707d33048da143748974a7d5a20eb070136f1c7bb0269c"
+    },
+    {
+      "file": "building-finished.png",
+      "bytes": 67438,
+      "sha256": "0fa59f1852c19e4c406dab685712a125536c653da0e1dea5d6012a3b1f93b36a"
+    },
+    {
+      "file": "camera-control-settings.png",
+      "bytes": 67222,
+      "sha256": "c2f0d830ac9f127c6bde53380999faad6d4889ba10cf902323057ef2641b3285"
+    },
+    {
+      "file": "camera-keybindings.png",
+      "bytes": 67905,
+      "sha256": "c8e20363a5e633232b4487c000d6be605bc1830b4ac88d5dc51370c38113f508"
+    },
+    {
+      "file": "castle-built.png",
+      "bytes": 316938,
+      "sha256": "e3ef8a1ab0549ad34b6f8f2d67d8e875f619c1833f08e8f10bda333e8e6659b8"
+    },
+    {
+      "file": "chop-area.png",
+      "bytes": 230828,
+      "sha256": "6cfaaf98d76b7c6dd3a066799d3fe44ffef8a89072badacacec2921ab75d9921"
+    },
+    {
+      "file": "cleanup-zone.png",
+      "bytes": 274806,
+      "sha256": "55c3e386f1068faef3affd99ec680bf88139db7c23f90ead17c57534d3e1d99e"
+    },
+    {
+      "file": "combat-animation.png",
+      "bytes": 128086,
+      "sha256": "530995ec7414f19df7dbd8fce5eba20aee7401c887556f2e598d2b8875694578"
+    },
+    {
+      "file": "combat-duel.png",
+      "bytes": 93629,
+      "sha256": "58168cd9b2146627efa052dcf9f2c4a88d58fb4dc3d3fb0934e8d2af2f237412"
+    },
+    {
+      "file": "combat-knight.png",
+      "bytes": 94789,
+      "sha256": "63e5f377373a1a1f5a8a8bcb745e08fa9220e8dd94718a4de49df39bea5e09d2"
+    },
+    {
+      "file": "combat-loot.png",
+      "bytes": 91774,
+      "sha256": "459fb200bfd19d19f670d6bbe9bea6e407fabea5cb752234daa0d2e574497765"
+    },
+    {
+      "file": "combat-open-gate.png",
+      "bytes": 211156,
+      "sha256": "5bda243dcccc25f6afe5fdd45938945b0192bb65dffc91422596fa50430314bf"
+    },
+    {
+      "file": "combat-start.png",
+      "bytes": 94510,
+      "sha256": "eacc50ee11589e06c2fd3ea80b96484fb2b45c39a4dc4e8ef5190ab9bd037a24"
+    },
+    {
+      "file": "combat-wall.png",
+      "bytes": 94292,
+      "sha256": "c9614f854a782d7e19673308630ac0d95106ae4d992d013cab838b102ec63a3a"
+    },
+    {
+      "file": "craft-batches.png",
+      "bytes": 220035,
+      "sha256": "e239aef844cb1280eae3c20c4754c0ed4cfc04d53b555226d8954bd09ba85b9b"
+    },
+    {
+      "file": "crafting-island-stockpile.png",
+      "bytes": 98216,
+      "sha256": "a18d7f7e2dc4872a865e9e94b5197c84949e0083bdb22987926b48145e4731c6"
+    },
+    {
+      "file": "crafting-island.png",
+      "bytes": 101884,
+      "sha256": "1528ba8ac8abf63c7f957b199ca9812d4bc629b295830e38886014a94d842f5c"
+    },
+    {
+      "file": "crafting-ui-build.png",
+      "bytes": 59818,
+      "sha256": "e4efa03412ef1aa72a35c61ec4a498a87bbf890b304349bfd9fd107008dc5ef2"
+    },
+    {
+      "file": "crafting-ui-order.png",
+      "bytes": 25295,
+      "sha256": "87772b81dbe47cabcfb1fc64b5e76087f974b38d132bf804a86edc6cd8233feb"
+    },
+    {
+      "file": "deconstruction.png",
+      "bytes": 195200,
+      "sha256": "b8226a9a58309f9a22d760f8e45f824e1cddcbc747616c7c40b56974b274a4b4"
+    },
+    {
+      "file": "equipment-loadout.png",
+      "bytes": 191877,
+      "sha256": "12a8960e60739dcad0328541bfea558d816687ce10422531065dc4c832f4fc8f"
+    },
+    {
+      "file": "equipping-animation.png",
+      "bytes": 106490,
+      "sha256": "383b86f290657dce2652bd8e3582ce92d86d47e5f979acd1d1a8d5e5167c7f28"
+    },
+    {
+      "file": "extended-auto-production.png",
+      "bytes": 295141,
+      "sha256": "6ab78155ededd9f08843d3b4b206990f114c2e083d67ac5a02ae943888095bd1"
+    },
+    {
+      "file": "extended-economy.png",
+      "bytes": 322255,
+      "sha256": "96c35627aa14dae9075873729769fb5a43dfe0e7b8ba068248adf46d4946b129"
+    },
+    {
+      "file": "extended-salvage.png",
+      "bytes": 290126,
+      "sha256": "a683a7ab9711b68bef53a8217e9291645dc7e662c5f4803709a5e43bbe00a56f"
+    },
+    {
+      "file": "first-game-help.png",
+      "bytes": 265785,
+      "sha256": "fd77c58f481043e68bd1aeb947ebaacbc3dc11562dd74ccfaf3485c10f119e1c"
+    },
+    {
+      "file": "first-party-complete.png",
+      "bytes": 419598,
+      "sha256": "1dd5777db406d0aa2457aa4a3e7873b1a4b3a3fcb2f86ebf0cc2c5cd1e670713"
+    },
+    {
+      "file": "flat-deck.png",
+      "bytes": 183763,
+      "sha256": "87def243727b28af41c274296f4d3466ae960dbee0cb23df27aa6f9c7f7a97f6"
+    },
+    {
+      "file": "flat-stockpiles.png",
+      "bytes": 84870,
+      "sha256": "6bd4ce790865382a8e79bb8ddac85cf8d7284fafaac5223d5f147e817c32dacd"
+    },
+    {
+      "file": "floating-island.png",
+      "bytes": 101035,
+      "sha256": "997aac863aa0ed5f335b1b58c70674cd36c19e4a3f7b8a94ea0320627b1829a1"
+    },
+    {
+      "file": "flow-defeat.png",
+      "bytes": 90601,
+      "sha256": "c2a9cfd864751fb4db2c51ead95f871d269db86082beadea784aa8d9c38147a9"
+    },
+    {
+      "file": "flow-pause.png",
+      "bytes": 86641,
+      "sha256": "8b81cdcea55dc7454090e507149325d76b0232a025651aa7b63f9dc7b1f2fd86"
+    },
+    {
+      "file": "flow-title.png",
+      "bytes": 24776,
+      "sha256": "34f3c7ee6f7b6c5293fdebc248bf117c044598d42647f476edc4acbcc669bc9b"
+    },
+    {
+      "file": "forestry-zone.png",
+      "bytes": 182917,
+      "sha256": "98ca4d199c7ab5a2183896154bf86f87fc884ebcade4863208c6b7404554c39b"
+    },
+    {
+      "file": "forge-knight.png",
+      "bytes": 100556,
+      "sha256": "e7292fefdc99f83cecf5c260c119f05a3e5ab00469b4927a64e1124b7e46aac4"
+    },
+    {
+      "file": "forge-ready.png",
+      "bytes": 96891,
+      "sha256": "4187d3e437ac3e0c0165b8f34c63a9ea753b3610cf94c4dd565fd16ea80f8ae1"
+    },
+    {
+      "file": "gate-corridor.png",
+      "bytes": 216006,
+      "sha256": "52a3e77f53e264e0bcf5c8837077beb66663b13fae95851844845a3a2214916a"
+    },
+    {
+      "file": "gate-inspector.png",
+      "bytes": 194682,
+      "sha256": "54e25676969bf148ced001c4cc44572d57e08fbe66d50a20279ab2e839f1cba6"
+    },
+    {
+      "file": "humanoid-rig.png",
+      "bytes": 133699,
+      "sha256": "1dfcf7aef1b6a35ffd7eb5e96efc12d81862f0366351ceabc597c9fbcddcd99c"
+    },
+    {
+      "file": "invasion-defeat.png",
+      "bytes": 229350,
+      "sha256": "9c3bdaec27206cc04a9b5f3f55c160bfde4ceaf32c731a5a13c9f0a74b163f64"
+    },
+    {
+      "file": "invasion-victory.png",
+      "bytes": 236056,
+      "sha256": "c51786faffc7575c6ca1a1f52bc4418ece84d54aa21ea23b05049eba3ede17d3"
+    },
+    {
+      "file": "island-chopped-logs.png",
+      "bytes": 95988,
+      "sha256": "5582281dc980d02fc166ce4e4c7dde48058fecc6880a6b8b5758a94034a26d86"
+    },
+    {
+      "file": "island-wood-stockpile.png",
+      "bytes": 92846,
+      "sha256": "31571b4f448fac383d12a6ed1212d8205833222392e8ebc630f8e49620c1cd13"
+    },
+    {
+      "file": "juice-build.png",
+      "bytes": 100471,
+      "sha256": "db9f38be6ab330c52d1ac39f6d9d847f7118c7bb7888ab8d0541a479638bccd0"
+    },
+    {
+      "file": "juice-collapse.png",
+      "bytes": 91644,
+      "sha256": "c70161cec840d6833f13680389cf66286ca885d02b3998e94329238aa393dcf4"
+    },
+    {
+      "file": "juice-hit.png",
+      "bytes": 124598,
+      "sha256": "ea390a905b3189ca3fd781e63451961cccabec25c0a219d508e2d66d26db9a81"
+    },
+    {
+      "file": "juice-mine.png",
+      "bytes": 83501,
+      "sha256": "4ee66d19ea543548c3ffc897348472fad479a7424145667d2be94a0edf9d38a9"
+    },
+    {
+      "file": "juice-walk.png",
+      "bytes": 87827,
+      "sha256": "7a8a6eee8e94cfb3ac9638ccc7da6a8d2a3f1e5bdaf9263dcc329a9fc6eac7c6"
+    },
+    {
+      "file": "juice-work.png",
+      "bytes": 96664,
+      "sha256": "a55436cb8628eacddee075569c47c623d413f2ae13ed9b8e959de08681053705"
+    },
+    {
+      "file": "large-construction-receipt.png",
+      "bytes": 193439,
+      "sha256": "6ffa784fd95f0a3701073cda1f115b86965a2a90f692db8fc247f4bc542d3df4"
+    },
+    {
+      "file": "large-island-detail.png",
+      "bytes": 415996,
+      "sha256": "b9a4e97d869aa6c5164fd0ba0b4da954de0e218b850ec1dc00b214d1e0b170ea"
+    },
+    {
+      "file": "large-island-overview.png",
+      "bytes": 935212,
+      "sha256": "dddff67e369a80ea710e32c2514424c09b3fe8905fde554ccfa1da3fd5cdffdf"
+    },
+    {
+      "file": "large-island-underside.png",
+      "bytes": 712763,
+      "sha256": "3296b51624786e0509257e330766783f5d45784de62737be7fa660dfe9168ea2"
+    },
+    {
+      "file": "large-recipe-inputs.png",
+      "bytes": 286127,
+      "sha256": "792ec5f0aa183ba94653dd25f1ff3021f8707e38b566ebbc00e9604eae4c51ab"
+    },
+    {
+      "file": "line-build-bridge.png",
+      "bytes": 172782,
+      "sha256": "958e1594c6594a5b52218b8492ec19ed6ffde5f8c74485b37b552f4a6b1cde12"
+    },
+    {
+      "file": "line-build-preview.png",
+      "bytes": 167796,
+      "sha256": "079fce60444f6b59805e6a8532d99f321a97529085a7ddee17111da1a07d7f32"
+    },
+    {
+      "file": "loading-screen.png",
+      "bytes": 21205,
+      "sha256": "320a8d2dd00233ec674285f70ee39d36c3afb097b2a7269a0091251536d16870"
+    },
+    {
+      "file": "logistics-carry.png",
+      "bytes": 59503,
+      "sha256": "b00786c3341dd163bcaaae5ddccb1f25b3ab5a470fb62b3a231a1918e41bbd31"
+    },
+    {
+      "file": "logistics-start.png",
+      "bytes": 62428,
+      "sha256": "7256113b9f58dd94362ec198102cfd6b79061203379d407a3ae9d849e3e3efb5"
+    },
+    {
+      "file": "logistics-stored.png",
+      "bytes": 58697,
+      "sha256": "c93ac74f625f45955635ed24968bd564f9dc7e25af438c24d5505a96940408af"
+    },
+    {
+      "file": "m0-developer-mode.png",
+      "bytes": 266389,
+      "sha256": "21c018304dd9d03dcc9ebdeb3bf46bb0643041be13cf9c7e4d6ee2f989c1f15b"
+    },
+    {
+      "file": "manual-queue.png",
+      "bytes": 319032,
+      "sha256": "c589f6df454cd3623a440e7c8ca8d0d5cd633ed85e27fac61b1fb0767881b827"
+    },
+    {
+      "file": "marker-activity.png",
+      "bytes": 305158,
+      "sha256": "b565106097c591305d95d7e8fd6739e73a3e048ceb6ffeddfacb29eeb97047f7"
+    },
+    {
+      "file": "marker-filter.png",
+      "bytes": 305148,
+      "sha256": "2aae1941c95c06eaaffe8daf6d0bb9eda54f90d69010f71843a4e01c2f3974c3"
+    },
+    {
+      "file": "marker-navigation-wait.png",
+      "bytes": 356922,
+      "sha256": "96dcca5ffdb57207f34c827e3cbea814fd9d1b8b5948802b73a1da86ee9846ab"
+    },
+    {
+      "file": "marker-staffing.png",
+      "bytes": 303821,
+      "sha256": "14756e4f4b8c2a10bbf608f17e062656495871478bc29eae940ae9c16de748c0"
+    },
+    {
+      "file": "marker-worker-limit.png",
+      "bytes": 210961,
+      "sha256": "b9dcbdc88caed1cf0127b1a811d4b883308317ff81d8991b6ea9ad779186d681"
+    },
+    {
+      "file": "material-balance.png",
+      "bytes": 305763,
+      "sha256": "c1adb851738f91619b656e720d5bec6dc377073eb09f5cbb1a1a302890343cd6"
+    },
+    {
+      "file": "monumental-island-overview.png",
+      "bytes": 703505,
+      "sha256": "1ce214a0c90224d2140f4f68a74a811dde6a0049534e21fcaeeeea028a016c89"
+    },
+    {
+      "file": "monumental-island-underside.png",
+      "bytes": 585286,
+      "sha256": "866c4cb1538a83eaf95c47afe6c30179cb62e779a2b7abbfb2a3a0ab8a733614"
+    },
+    {
+      "file": "multistorey-built.png",
+      "bytes": 300385,
+      "sha256": "da5a52f95311da23657aea4d9eba9603e2cc3e355b20fdbf207b4881d0273c60"
+    },
+    {
+      "file": "navigation-interrupted.png",
+      "bytes": 52962,
+      "sha256": "38d2289fcf89e9b359d26ece26c6a26ff380a03562dacf7872f6605b0d781f2d"
+    },
+    {
+      "file": "navigation-start.png",
+      "bytes": 54173,
+      "sha256": "52a18e3176ca7073085444d755bf3f0bb6933e4ca2c6d404f0d13fb19f82c9b2"
+    },
+    {
+      "file": "navigation-walking.png",
+      "bytes": 55852,
+      "sha256": "dee00d37533447034debfd1cb44dfcca171db74bd1e2e6a8e05cff78630a133d"
+    },
+    {
+      "file": "occupied-delivery.png",
+      "bytes": 325168,
+      "sha256": "16e3d6aa11f2a42c525377eb88d4c0c463577538c2eb5aadc05bfa9832b1a434"
+    },
+    {
+      "file": "poc-collapse.png",
+      "bytes": 54832,
+      "sha256": "de9125f872be0165ca86d972c98f9d2deb767b9dae150560156ab179f4a2aa6e"
+    },
+    {
+      "file": "poc-tower.png",
+      "bytes": 47588,
+      "sha256": "195d0eb0381e2f4b428c626084b1593a9ed9ce32a485b8c779062a5e5e3249a5"
+    },
+    {
+      "file": "population-emergency.png",
+      "bytes": 92944,
+      "sha256": "2f233b9c50c38ea389635890cfa6ec17229ee039bdc7b30ddc5c3b41076ba690"
+    },
+    {
+      "file": "population-paid.png",
+      "bytes": 98760,
+      "sha256": "0b0df1bc2a596c93361e87a24d463665fedfa9e342ef3a5ea989874e17975791"
+    },
+    {
+      "file": "prefab-preview.png",
+      "bytes": 151878,
+      "sha256": "c7e0a4eaf72768fc737f167a70636cd0f7b8e06c5dc9fa687423a9f0b278e82b"
+    },
+    {
+      "file": "production-policy.png",
+      "bytes": 217259,
+      "sha256": "621f3344105e3faa6cb52389eb696ffe7f63727705644b677700b0588c616710"
+    },
+    {
+      "file": "production-queue.png",
+      "bytes": 262263,
+      "sha256": "f9d0c8a52f874f7d9f43c34611efa029e573b1d0e78223a4c6298765ae874fac"
+    },
+    {
+      "file": "quarry-spiral.png",
+      "bytes": 221749,
+      "sha256": "7f29e6840833982394a40bb6a3bb00b8cc3997b3c57c566e41bcc4c681088a1d"
+    },
+    {
+      "file": "quarry-tools.png",
+      "bytes": 103939,
+      "sha256": "41598bab13366930095f95e2adee72a615ad109b21ff2be01b62fdd7476497b1"
+    },
+    {
+      "file": "recipe-bundle-products.png",
+      "bytes": 251248,
+      "sha256": "b1542a52c53b30bca62cc5cbbefe7cd165c5a00ce8c5c1c812a810e9a508daf6"
+    },
+    {
+      "file": "recipe-bundle-selector.png",
+      "bytes": 242018,
+      "sha256": "8ab4e6450959f163151bd3e2a6f3ba4018177932cd8f61b8fe35640c10c42c84"
+    },
+    {
+      "file": "recipe-policy.png",
+      "bytes": 297738,
+      "sha256": "1513ce0f36cdfa141b6179da707e10ec4cce71880afca1cf961bf4b66e28b71c"
+    },
+    {
+      "file": "recipe-work-contact.png",
+      "bytes": 83901,
+      "sha256": "29b29801f465f403f0c2725722d77e509bb61d5eb13be3b1473db0090cebee18"
+    },
+    {
+      "file": "recipe-work-units.png",
+      "bytes": 263709,
+      "sha256": "4bbf1fae75b9bf2de4a62ea645c6392e1bb4af0be49935df3c354f11267d2b6f"
+    },
+    {
+      "file": "required-support-collapse.png",
+      "bytes": 452845,
+      "sha256": "7c31ef8664d6e7ff0795e637b448cde3586e4772c720ba4278cbd5066aed0c01"
+    },
+    {
+      "file": "rts-selection.png",
+      "bytes": 158739,
+      "sha256": "8d19735074687aef0400124fa3c518986b07e2b3e7e058d575baca1df36d306b"
+    },
+    {
+      "file": "save-load-pause.png",
+      "bytes": 235019,
+      "sha256": "9a612a73bfcee6509c43189a6e9e279a1306a28b8222b4065008bac873f10772"
+    },
+    {
+      "file": "save-load-title-empty.png",
+      "bytes": 28287,
+      "sha256": "981569b71b307ca45d00f2791183641892a4f5f609b5f1bc680102d32f114134"
+    },
+    {
+      "file": "save-load-title-save.png",
+      "bytes": 29514,
+      "sha256": "8125b2d9507001bb414e8486f2ce98b79a649f48ca5973915ec3debec879483f"
+    },
+    {
+      "file": "save-slots.png",
+      "bytes": 195015,
+      "sha256": "a01001e05cda83fa45b0020cc0efad587800d5606d7c6a52908020185841da58"
+    },
+    {
+      "file": "selection-groups.png",
+      "bytes": 342839,
+      "sha256": "9f808973e284a40c41b09a461ef0420c4958c99549b59932f46e2a7ca782c96b"
+    },
+    {
+      "file": "session-invasion.png",
+      "bytes": 580420,
+      "sha256": "b689ea4e4c69881024c2a9bd41d3b523346fd64af7ed1d3bece93f5ca79c862d"
+    },
+    {
+      "file": "session-menu.png",
+      "bytes": 42624,
+      "sha256": "9f3348849ac515d2f5d572ebf729a24f1aad6281b36e32845094cb7b68483501"
+    },
+    {
+      "file": "session-sandbox.png",
+      "bytes": 577574,
+      "sha256": "cb99a57793f8bacfb94903cd1aa6539ff2903cd2d5c5cb510b00af35e904f58f"
+    },
+    {
+      "file": "settings-advanced.png",
+      "bytes": 63650,
+      "sha256": "b01497a8321ce0cf376b3b9a2922d51494de27575ba58064297864e36c50d25d"
+    },
+    {
+      "file": "settings-paused.png",
+      "bytes": 134760,
+      "sha256": "f01b58d4ee4ee3833464b57e37b5b1a904dd8af92f96a1830f703c5a57176f3f"
+    },
+    {
+      "file": "settings-title.png",
+      "bytes": 60968,
+      "sha256": "07641e25f6cca379932e54e4bcb1676479fc2cf99dac3eb561eaa2d3792525b0"
+    },
+    {
+      "file": "station-recipe-queue.png",
+      "bytes": 296811,
+      "sha256": "3bb3144e724d30b37f4476b54232ea27e277240dd92c9dac733a6036c4f1a615"
+    },
+    {
+      "file": "station-recipe-selector.png",
+      "bytes": 242407,
+      "sha256": "9f7315f18d9e58543bfb983a7e7708ce18e0df676dbf763a1082f7b5de56b307"
+    },
+    {
+      "file": "stockpile-filter-720.png",
+      "bytes": 280859,
+      "sha256": "cd80c38eac630b1ddfb5469c8876b0277fd0805b51048c51adb829e11d68baa4"
+    },
+    {
+      "file": "stockpile-filter.png",
+      "bytes": 234906,
+      "sha256": "2dbc148b014c3f79f790d1fc2bd8bba1a46ebbb8f2f21073e95ed97b92147c76"
+    },
+    {
+      "file": "task-cards.png",
+      "bytes": 195394,
+      "sha256": "9cf78b6d67c24472d073b96e567093e5b3de3da8cc3588766e876ae8dfe970f2"
+    },
+    {
+      "file": "task-marker-assignment.png",
+      "bytes": 243093,
+      "sha256": "4f4dc0f85c36dac9324b2685ce49a42e100bd5ea7b9d562f953cd3e1220207ec"
+    },
+    {
+      "file": "task-markers.png",
+      "bytes": 239367,
+      "sha256": "0b56edc695b8d1ffa7c106834076a3e98d77f99ff2dd2b18ed7e3d0fa8edafc3"
+    },
+    {
+      "file": "threat-breach.png",
+      "bytes": 86575,
+      "sha256": "eab7c7124cdd5c9c42d614327fb6587e1c0706ef0abf5606a695dcd715c90839"
+    },
+    {
+      "file": "threat-fortress.png",
+      "bytes": 86815,
+      "sha256": "409636aa889128b64ba6e83b26011f1ac73789ece8592011d2d7884f4dc1a507"
+    },
+    {
+      "file": "threat-safe.png",
+      "bytes": 81204,
+      "sha256": "476c7bc3e4fe78631d1fb6c9166686bf586c7ee89f90a5cae0caeca25c45f663"
+    },
+    {
+      "file": "threat-wall-attack.png",
+      "bytes": 85861,
+      "sha256": "7ab9e7184ec77249c0541951a57c59c91572aca4f86f56fd2e1e4cfc97f4baf0"
+    },
+    {
+      "file": "traffic-return.png",
+      "bytes": 334897,
+      "sha256": "a6e85dd3bda6fff0494ab83aeb83fad74ca9f1b8c2890cbc06093e37dae5e15a"
+    },
+    {
+      "file": "tunnel-corridor.png",
+      "bytes": 224679,
+      "sha256": "ecdd14fad4c058653d2d024e7ed62c9895014258faeb422a1e4d50742b792069"
+    },
+    {
+      "file": "tunnel-editor.png",
+      "bytes": 167225,
+      "sha256": "e162b9509dad320055295423a6e52db8f4e3df603faf7524515f6ee2c15be60b"
+    },
+    {
+      "file": "typed-unit-damage.png",
+      "bytes": 269049,
+      "sha256": "5857e576f84ca48ed6362b73a7ca83fa2c756b7f346d036b5c65bf2352438bec"
+    },
+    {
+      "file": "ui-scale-settings.png",
+      "bytes": 340375,
+      "sha256": "c2c254a439e8b4263e98d5f3482d7853e7a8d52ee4bb1bab7c3ad4ebd5583dfc"
+    },
+    {
+      "file": "unit-death-animation.png",
+      "bytes": 108678,
+      "sha256": "d45ef8d85e782a82f8ad31a9982260a234efe97e7306ee4a07f66d28a37e9254"
+    },
+    {
+      "file": "unit-health-indicators.png",
+      "bytes": 137171,
+      "sha256": "36ef16810f368caf5dc97e1598c356849b87ebd639e399f2f1f4dfa435d96c82"
+    },
+    {
+      "file": "unit-orders.png",
+      "bytes": 250247,
+      "sha256": "f318156fa16733af4f8481a8e95983b806f8653259cf1524daa7520d6eb67a76"
+    },
+    {
+      "file": "unit-regeneration.png",
+      "bytes": 194878,
+      "sha256": "7624007cc54995b7787f62a48076f2448b5bbfedc592b1df20e41a82f51c986f"
+    },
+    {
+      "file": "unit-selection-details.png",
+      "bytes": 282167,
+      "sha256": "51eddec61836213494323ba838b37e409e17f2a7489ee2a503bfd31116a35bc0"
+    },
+    {
+      "file": "warehouse-stacks.png",
+      "bytes": 138240,
+      "sha256": "90b2861fa4b166c3def8e69e1697e33b1001843d6d1f38d6ebf9f9b06cc63139"
+    },
+    {
+      "file": "work-blockers.png",
+      "bytes": 371168,
+      "sha256": "0ecbb6c78f549311f4420086de2ae91c343940f261b3c86202c594254bbea341"
+    },
+    {
+      "file": "world-minimap.png",
+      "bytes": 582663,
+      "sha256": "8716da274e578b0c4a2af4ce80f4d507ba50d270dcce745888f634ce14326d70"
+    }
+  ],
+  "note": "Preserves current mutable output PNGs before later acceptance may replace them; individual historical test reports/logs remain unchanged."
+}

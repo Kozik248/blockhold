@@ -88,6 +88,10 @@ func _run() -> void:
 	panel.next.pressed.emit()
 	panel.refresh(world)
 	_check(panel.step == 1 and panel.instruction.text.contains("magazyn"), "guide navigates to next step with the actual building workflow")
+	world.game_session.active = false
+	panel.refresh(world)
+	panel.fit_space(true,160.0,false)
+	_check(not panel.visible,"responsive layout cannot reopen a guide for an inactive session")
 	scene.free()
 	await process_frame
 	print("%s: first game help (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])

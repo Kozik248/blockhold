@@ -2926,7 +2926,7 @@
 	"scope": "Katalog aktualnego prototypu i wybranych nazw potwierdzonych w komunikatach; pełny katalog referencji nadal otwarty.",
 	"source_sha256": {
 		"res://data/castle_story_reference.json": "43ae020252e669fd284ff859985a3d22b0a32dd3489ac3139a45ff73f2a6a5ff",
-		"res://data/economy_catalog.json": "dd6ecf80c638624e2c17c0d68e8de08abf68c2f54d8afe15eaf247a9b98f3eea",
+		"res://data/economy_catalog.json": "293e46afa14c3b8411fb519d0f270121d0b91edb05f627163bf20d90aeadc919",
 		"res://data/equipment_catalog.json": "d77bd54f2c4a37c6b864456cad6c491b3fb74b80a9a48515b4060d9e2c2f1525",
 		"res://scenes/block_catalog.tscn": "7125e04e1764c43e8baa5d2ec87b0068d03923eaf9445e70a6b0916955528a20",
 		"res://scenes/blocks/brick.tscn": "212bd3ab44d5ccf8acbe9120188e38d70f711a92916ec946cfb15ba9b29b5aaa",
@@ -2939,15 +2939,15 @@
 		"res://scenes/blocks/weapon_rack.tscn": "fc9676979211b13718c0f563d39119e9e05848008440be96c674648fb9237ace",
 		"res://scenes/enemy.tscn": "0ef577bf3e2f99736395fca3575cd1ca9551797577af7124a43494239ac85df7",
 		"res://scenes/worker.tscn": "ee6425af02ab638f53c0e2af91eb18a3ddf7c3c59fbdc9d950a39b640d11f893",
-		"res://scripts/block_catalog.gd": "a44b332a9e4cea02c571a54bb07e82ee0a1d5e134975127bc8123ffadd49c2a4",
-		"res://scripts/block_definition.gd": "cbdd96d3ad537b99c908a855b325bceacc8ea9fc76fa89182bf5483e8caab89c",
-		"res://scripts/economy_catalog.gd": "26133ac3f8b60e795168a84da7efb075fea9a200cf71b6d28be48f64eea19b91",
-		"res://scripts/enemy_ai.gd": "9e04deba9573973248380a3a6e0afd1a141d7ab92df25145cf47a4d70b51f965",
+		"res://scripts/block_catalog.gd": "7821dcdec1798df9e009a62ac1b57bd0326d9c34a908bc8734e8ee2ccd06be52",
+		"res://scripts/block_definition.gd": "cac26fa3705ef9fdefaedd4bc12d42b9a39e3061e1fffd9d97496f19929f9416",
+		"res://scripts/economy_catalog.gd": "11ee4ec110e2de34315d1273079669eb5f59b64810b28108c8bf81b4514422c7",
+		"res://scripts/enemy_ai.gd": "b0072c21bcae2d7bc8ddad8a52dbd764a6fec1d0b66379de32113635747f59ab",
 		"res://scripts/equipment_catalog.gd": "261f071b2b0a81b6e8e5a574ca4dec72885eefa88d8fc245e05fdc7c1763ebac",
 		"res://scripts/home_crystal.gd": "f208cb5ff042f4417e49307bf6f88cd2bd026454f686a574834b6f5753079064",
 		"res://scripts/reference_catalog.gd": "75b80f773a18550bbb9ec5070de2f44a11fe60b8bc05f93cb366bccc04598a7a",
 		"res://scripts/warehouse_inventory.gd": "aa4e01693a5219204a680ab9d558fd442ab6ba905fd82824f402162afbd08668",
-		"res://scripts/worker_ai.gd": "4e83a1bd9f6a02c2fe58415001f640475f1d265f4b5b61d7e314db709ff64613"
+		"res://scripts/worker_ai.gd": "db001d8286066b1f61b1b69156b2bf0181a8461b0672c89546f8ad6e684a47fe"
 	},
 	"sources": [
 		{

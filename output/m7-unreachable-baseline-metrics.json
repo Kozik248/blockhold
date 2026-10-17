@@ -1,0 +1,9 @@
+{
+	"actual_astar_searches": null,
+	"checks": 10,
+	"failures": 0,
+	"negative_hits": null,
+	"repeated_requests": 64,
+	"repeated_usec": 17545,
+	"supports": 3088
+}

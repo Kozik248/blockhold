@@ -1,0 +1,13 @@
+{
+  "utc": "2026-10-15T12:24:53.316362+00:00",
+  "tests": 15,
+  "passed": true,
+  "failures": 0,
+  "errors": 0,
+  "source_sha256": {
+    "tools/read_reference_recipes.py": "37bdd7532d760a97b99e553d7531f77ca37a603cb6de943fb2244ef8fdb97676",
+    "tools/read_reference_work.py": "6d982cfa26d2caf5153863455f609a98624480ef1cfa390a158fcf7bdf11938b",
+    "tests/test_reference_recipe_reader.py": "059075bf5d3183cfeb1ace4f3dcc8568f1201b0bed754b02fc0bf86b01d8aa84",
+    "tests/test_reference_work_reader.py": "71490d8653dc5bc6843ddc18ab4120ee092826db16da8299f6cd081b9d19d140"
+  }
+}

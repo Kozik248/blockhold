@@ -4,6 +4,21 @@
 
 Projekt zweryfikowano w lokalnym Godot 4.7.2 z Jolt. Konfiguracja nowej sceny używa API tej wersji. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
 
+**Minimapa:** obok panelu informacji pokazuje teren, jednostki i kryształ.
+LPM przesuwa kamerę bez zmiany zoomu i zaznaczenia.
+[Obsługa i zakres](WORLD_MINIMAP.md).
+
+**Dźwięk i muzyka:** ustawienia mają oddzielne poziomy główny, efektów świata
+oraz muzyki. Autorski soundtrack reaguje na menu, budowę, aktywną falę i wynik;
+muzyka ścisza się podczas pauzy. Zastosuj zachowuje preferencje dla kolejnych sesji.
+[Ustawienia audio](AUDIO_SETTINGS.md), [muzyka i zakres](MUSIC_DIRECTOR.md).
+
+**Stojaki i sprzęt:** LPM na własnym stojaku pokazuje wymagania i dostarczone
+przedmioty. Pusty, niezarezerwowany stojak pozwala wybrać dostępny zestaw z katalogu;
+PPM z zaznaczoną jednostką zachowuje przezbrojenie. Własne zestawy pokazują faktycznie
+posiadane sloty. Domyślny katalog nadal zawiera rycerza z mieczem.
+[Inspektor](RACK_LOADOUT_INSPECTOR.md), [modele slotów](EQUIPMENT_SLOT_VISUALS.md).
+
 **Sandbox / Invasion:** menu pozwala wybrać spokojną budowę albo obronę kryształu.
 Sandbox blokuje przeciwników; Invasion daje 5 minut przygotowania i trzy fale
 po 2, 4 i 6 wrogów, z przerwami po 60 sekund. Wszystkie fale trzeba rozstrzygnąć,
@@ -384,3 +399,58 @@ rozkazy. Limit przetrwa zapis: [reguły](TASK_MARKERS.md).
 **Przenoszenie planów**: Projekty → Zaznacz konstrukcje → Przenieś zaznaczone plany pokazuje pełny podgląd grupy. R obraca, LPM przenosi wszystko, PPM anuluje. Ruch zachowuje bilans składników i można go cofać/ponawiać. [Reguły](BLUEPRINT_MOVE.md).
 
 **Warstwy i ściany**: narzędzie budowania ma Linia / Warstwa / Ściana / Obwód oraz 1–16 warstw całych prefabów. Nowe kształty tworzą jedną atomową grupę z kosztem i undo. Cywil wybiera stanowisko z zachowaną drogą powrotną. [Reguły i odbiór](BUILD_SHAPES.md).
+
+Budowniczowie realizują też dwukondygnacyjny prototyp zamku po Save/Load, zachowując materiały i wyjście. [Reguły i odbiór](CASTLE_BUILDING.md). Cywile mogą ustąpić do zatoczki z zachowaniem pracy i celu. [Ruch w ciasnych wejściach](WORKER_TRAFFIC_SIDINGS.md).
+
+Dalsze reguły wdrożonej infrastruktury: [profile pomostów](FLAT_WALK_PROFILES.md), [dostawa na zajętą paletę](OCCUPIED_DELIVERY.md) i [rozszerzalna gospodarka](EXPANDABLE_ECONOMY.md).
+
+Prefaby mogą wymagać wszystkich wskazanych styków podpór. Planowanie,
+biblioteka i zawalenia respektują oba końce pomostu, również w wątku
+latającej wyspy. [Reguły i zakres](REQUIRED_SUPPORTS.md).
+
+**Materiały**: Zleć produkcję → Kolejka → Materiały pokazuje pozostałe koszty,
+wolne i przydzielone sztuki, istniejące towary w drodze oraz zamówione wyniki.
+Przydzielony lub dostarczony materiał jest liczony raz; niezrobiony produkt
+pozostaje oddzielną obietnicą. [Reguły i odbiór](MATERIAL_BALANCE.md).
+
+Kontakt wręcz uwzględnia bryły kolizji prefabu: walka działa w otwartym
+przejściu bramy, a słupki i belka zachowują przeszkodę.
+[Reguły i odbiór](COMBAT_CONTACT_GEOMETRY.md).
+
+W Opcjach → Sterowanie można zmienić sześć klawiszy kamery, anulować wybór Esc i przywrócić WASD/QE. Zmiany wymagają Zastosuj: [szczegóły](CAMERA_KEYBINDINGS.md).
+
+Opcje → Interfejs pozwalają wybrać skalę 75–150%; pasek narzędzi i katalog dopasowują się do miejsca. [Opis i wyniki](UI_SCALE_SETTINGS.md).
+
+Receptury katalogu obsługują do 64 fizycznych składników; odbiór obejmuje 42 oryginalne ID i Save/Load: [opis](LARGE_RECIPE_INPUTS.md). Odczyt referencji: [receptury i zestawy](REFERENCE_DIRECT_CATALOG.md), [presety](REFERENCE_MODE_PRESETS.md), [postacie](REFERENCE_CHARACTER_PREFABS.md), [wyposażenie](REFERENCE_GEAR_PREFABS.md).
+
+Zestawy produkcji: [RECIPE_BUNDLES.md](RECIPE_BUNDLES.md) — ręczne zamówienie rozwija się atomowo w osobne, trwałe receptury; opcjonalne definicje katalogu i limit 20 zleceń.
+
+Referencja sprzętu: [REFERENCE_SEMANTIC_STATISTICS.md](REFERENCE_SEMANTIC_STATISTICS.md) — 23 definicje, odrębne parametry pocisków, bonus HP i warunkowa inicjalizacja; efektywne statystyki rozgrywki nadal wymagają obserwacji.
+
+Postacie: [HUMANOID_RIG.md](HUMANOID_RIG.md) — autorskie modele z sześcioma kośćmi, chodem, pracą i noszeniem; testy natywne i osobny pomiar renderowania 128 modeli.
+
+Sterowanie celami: [AUTOMATIC_TARGETING.md](AUTOMATIC_TARGETING.md) — indywidualne wybieranie nowych przeciwników, preferencje grupy i zapis; rozpoczęte starcia i jawne rozkazy zachowują znaczenie.
+
+Animacje M8 walki, obrażeń i paniki: [opis](COMBAT_ANIMATION.md).
+
+Kosmetyczna śmierć postaci: [opis](UNIT_DEATH_ANIMATION.md).
+
+Walka: [moduł wykonawczy](WORKER_MELEE_COMBAT.md), [impact i wyposażenie audio](COMBAT_AUDIO.md).
+
+Referencja M0: [ticki cooldownu i poziomy](REFERENCE_COMBAT_TIMING.md).
+
+M0: [warunki dostępności broni dystansowej](REFERENCE_PROJECTILE_RULES.md).
+
+M0: [surowe HP i odporności 37 prefabów budowli](REFERENCE_STRUCTURE_PREFABS.md).
+
+M0: [obliczanie odporności i regeneracja](REFERENCE_DAMAGE_RULES.md).
+
+M0: [spójny indeks 12 raportów z 64 zweryfikowanych źródeł](REFERENCE_EVIDENCE_INDEX.md).
+
+Nowe etapy M8: [HP przy modelu](UNIT_HEALTH_INDICATORS.md),
+[animacja wyposażania](EQUIPPING_ANIMATION.md).
+Narzędzia: [szybka odmowa błędnych skryptów](REGRESSION_EARLY_FAILURE.md),
+[izolacja i nazwane snapshoty rejestru](REFERENCE_ARTIFACT_ISOLATION.md).
+
+Etapy 16.10.2026: [moduł wyposażenia](WORKER_EQUIPMENT.md), [inspektor zaznaczenia](UNIT_SELECTION_DETAILS.md), [ułamkowe HP i zapis](UNIT_HEALTH_MIGRATION.md), [typowane obrażenia](TYPED_DAMAGE.md), [jednostki pracy receptur](RECIPE_WORK_UNITS.md), [duże rachunki budowy](LARGE_CONSTRUCTION_RECEIPTS.md).
+M0: [pojemności 35 blueprintów](REFERENCE_BLUEPRINT_CAPACITIES.md); ich faktyczne zużycie, czas i obrys pozostają do pomiaru.

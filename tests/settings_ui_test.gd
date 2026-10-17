@@ -228,6 +228,15 @@ func _run() -> void:
 	_check(panel.visible and flow._settings_open and paused and not flow.get_node("PauseMenu").visible,
 		"pause Options hides pause card while keeping simulation stopped")
 	_check((_field(panel, "Apply") as Button).can_process(), "Apply remains interactive under global pause")
+	var binding: Control = panel.get_control(&"forward")
+	(panel.get_node("Card/Content/Scroll") as ScrollContainer).ensure_control_visible(binding)
+	await process_frame
+	await _click(binding)
+	_check(panel.is_capturing_key(), "paused game options start real key capture")
+	await _escape()
+	_check(panel.visible and flow._settings_open and paused and not panel.is_capturing_key(),
+		"game flow ESC cancels key capture before closing settings or resuming")
+
 	var body_position: Vector3 = body.global_position
 	var worker_position: Vector3 = world.get_workers()[0].global_position
 	var wave_time: float = world.get_enemy_spawner().seconds_remaining

@@ -1,0 +1,96 @@
+{
+  "stage": "M5/M6: shared combat allegiance",
+  "passed": 7,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m5-hostility-before.json",
+    "m5-hostility-after-cpu.json",
+    "m5-hostility-verified-cpu.json",
+    "m5-hostility-gpu.json"
+  ],
+  "profiles": [
+    {
+      "test": "combat_hostility_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: combat hostility (53 checks, 0 failures)."
+      ],
+      "report": "m5-hostility-gpu.json",
+      "run_id": "20261015-030512-096",
+      "source_changed": false
+    },
+    {
+      "test": "combat_prefab_geometry_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: combat prefab geometry (77 checks, 0 failures)."
+      ],
+      "report": "m5-hostility-gpu.json",
+      "run_id": "20261015-030512-096",
+      "source_changed": false
+    },
+    {
+      "test": "combat_prefab_geometry_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat prefab geometry (76 checks, 0 failures)."
+      ],
+      "report": "m5-hostility-verified-cpu.json",
+      "run_id": "20261015-030451-459",
+      "source_changed": false
+    },
+    {
+      "test": "combat_hostility_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat hostility (53 checks, 0 failures)."
+      ],
+      "report": "m5-hostility-verified-cpu.json",
+      "run_id": "20261015-030451-459",
+      "source_changed": false
+    },
+    {
+      "test": "combat_poc_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: combat PoC regression suite (133 checks)."
+      ],
+      "report": "m5-hostility-verified-cpu.json",
+      "run_id": "20261015-030451-459",
+      "source_changed": false
+    },
+    {
+      "test": "game_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "report": "m5-hostility-verified-cpu.json",
+      "run_id": "20261015-030451-459",
+      "source_changed": false
+    },
+    {
+      "test": "unit_order_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: unit order physics (27 checks, 0 failures)."
+      ],
+      "report": "m5-hostility-verified-cpu.json",
+      "run_id": "20261015-030451-459",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "53 assertions per native CPU/GPU hostility suite; six ownership pairs and Save/Load.",
+    "Original 16 behavior failures and first integration parse errors preserved; latest complete invocation selected.",
+    "CPU 5/5 and GPU 2/2 pass with source_changed=false."
+  ]
+}

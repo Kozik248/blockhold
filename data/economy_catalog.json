@@ -1,14 +1,14 @@
 {
   "version": 1,
   "resources": [
-    {"key": "stone", "name": "kamień", "legacy_id": 2, "aliases": [1, 2], "stack_group": 0, "kind": "raw", "collider_size": [0.4, 0.4, 0.4]},
-    {"key": "ore", "name": "ruda", "legacy_id": 3, "aliases": [3, 4], "stack_group": 1, "kind": "raw", "collider_size": [0.4, 0.4, 0.4]},
-    {"key": "wood_log", "name": "kłoda", "legacy_id": 5, "aliases": [5], "stack_group": 2, "kind": "raw", "collider_size": [0.38, 0.24, 0.38]},
-    {"key": "wood_plank", "name": "deska", "legacy_id": 6, "aliases": [6], "stack_group": 3, "kind": "processed", "collider_size": [0.38, 0.12, 0.38]},
-    {"key": "sword", "name": "miecz", "legacy_id": 7, "aliases": [7], "stack_group": 4, "kind": "equipment", "collider_size": [0.38, 0.12, 0.38]}
+	{"key": "stone", "name": "kamień", "legacy_id": 2, "aliases": [1, 2], "stack_group": 0, "kind": "raw", "collider_size": [0.4, 0.4, 0.4]},
+	{"key": "ore", "name": "ruda", "legacy_id": 3, "aliases": [3, 4], "stack_group": 1, "kind": "raw", "collider_size": [0.4, 0.4, 0.4]},
+	{"key": "wood_log", "name": "kłoda", "legacy_id": 5, "aliases": [5], "stack_group": 2, "kind": "raw", "collider_size": [0.38, 0.24, 0.38]},
+	{"key": "wood_plank", "name": "deska", "legacy_id": 6, "aliases": [6], "stack_group": 3, "kind": "processed", "collider_size": [0.38, 0.12, 0.38]},
+	{"key": "sword", "name": "miecz", "legacy_id": 7, "aliases": [7], "stack_group": 4, "kind": "equipment", "collider_size": [0.38, 0.12, 0.38]}
   ],
   "recipes": [
-    {"key": "carpentry.planks", "version": 1, "station_block": 13, "station_scene": "res://scenes/blocks/chopping_block.tscn", "inputs": [{"resource": "wood_log", "quantity": 1}], "outputs": [{"resource": "wood_plank", "quantity": 2}], "work_seconds": 2.0},
-    {"key": "forge.sword", "version": 1, "station_block": 14, "station_scene": "res://scenes/blocks/forge.tscn", "inputs": [{"resource": "ore", "quantity": 1}, {"resource": "wood_plank", "quantity": 1}], "outputs": [{"resource": "sword", "quantity": 1}], "work_seconds": 2.0}
+	{"key": "carpentry.planks", "version": 1, "station_block": 13, "station_scene": "res://scenes/blocks/chopping_block.tscn", "inputs": [{"resource": "wood_log", "quantity": 1}], "outputs": [{"resource": "wood_plank", "quantity": 2}], "work_seconds": 2.0},
+	{"key": "forge.sword", "version": 1, "station_block": 14, "station_scene": "res://scenes/blocks/forge.tscn", "inputs": [{"resource": "ore", "quantity": 1}, {"resource": "wood_plank", "quantity": 1}], "outputs": [{"resource": "sword", "quantity": 1}], "work_seconds": 2.0}
   ]
 }

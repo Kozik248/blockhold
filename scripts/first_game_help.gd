@@ -14,10 +14,16 @@ static func worker_reason(worker: WorkerAI, snapshot: Dictionary = {}) -> String
 	if is_instance_valid(worker._world):
 		var waiting: String = worker._world.group_orders.reason_for(int(worker._world._entity_registry._ids.get(worker.get_instance_id(), 0)))
 		if not waiting.is_empty(): return waiting
-	if is_instance_valid(worker._pathfinder) and worker._pathfinder._ordinary_pending and worker.unit_order.kind == Orders.Kind.MOVE:
+	if is_instance_valid(worker._pathfinder) and worker._pathfinder._ordinary_pending \
+			and (worker.unit_order.kind == Orders.Kind.MOVE or worker._traffic_resume_goal.x >= 0 or worker._storage_waiting_for_clearance):
 		return "Ruch czeka na spójny graf nawigacji. Jednostka wznowi marsz do zapisanego celu automatycznie."
+	if worker.unit_order.kind == Orders.Kind.MOVE and not worker.is_moving \
+			and worker.last_interrupt_reason.begins_with("Droga po ustąpieniu"):
+		return worker.last_interrupt_reason
 	if worker._traffic_waiting:
 		return "Przejście zajmuje inny pracownik. Jednostka poczeka na odstęp lub poszuka obejścia; możesz zwolnić przejście."
+	if worker.state == WorkerAI.State.HAULING and not worker.is_moving and worker._storage_waiting_for_clearance:
+		return "Paletę zajmuje inna jednostka. Zwolnij ją albo udostępnij inną; zachowuję ładunek."
 	if int(worker.unit_order.kind) == Orders.Kind.STOP:
 		return "Rozkaz Stop wstrzymuje pracę. Wybierz Do pracy, aby ją wznowić."
 	if worker.role == WorkerAI.Role.KNIGHT:

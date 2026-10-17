@@ -1,0 +1,229 @@
+{
+  "stage": "M3 rozszerzalne materialy i nazwane receptury",
+  "passed": 18,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-resource-extension-before-cpu.json",
+    "m3-resource-extension-guarded-before-cpu.json",
+    "m3-resource-extension-loader-cpu.json",
+    "m3-resource-extension-physical-initial.json",
+    "m3-resource-extension-physical-trace.json",
+    "m3-resource-extension-physical-budget.json",
+    "m3-resource-extension-physical-complete.json",
+    "m3-resource-extension-output-trace.json",
+    "m3-resource-extension-verified.json",
+    "m3-resource-extension-final.json",
+    "m3-resource-extension-filters.json",
+    "m3-resource-extension-ui-final.json",
+    "m3-resource-extension-neighbours-cpu.json",
+    "m3-resource-extension-filter-trace.json",
+    "m3-resource-extension-ui-viewport.json",
+    "m3-resource-extension-integrated.json"
+  ],
+  "profiles": [
+    {
+      "test": "save_load_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: save/load persistence (112 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-integrated.json",
+      "run_id": "20261014-174143-556",
+      "source_changed": false
+    },
+    {
+      "test": "cleanup_zone_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: cleanup zones input (26 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-integrated.json",
+      "run_id": "20261014-174143-556",
+      "source_changed": false
+    },
+    {
+      "test": "marker_filter_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: marker filters input (15 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-filters.json",
+      "run_id": "20261014-172900-367",
+      "source_changed": false
+    },
+    {
+      "test": "economy_migration_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy migration (52 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-integrated.json",
+      "run_id": "20261014-174143-556",
+      "source_changed": false
+    },
+    {
+      "test": "cleanup_zone_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: cleanup zones (24 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-filters.json",
+      "run_id": "20261014-172900-367",
+      "source_changed": false
+    },
+    {
+      "test": "resource_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: resource identity/pool/storage (18 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-neighbours-cpu.json",
+      "run_id": "20261014-173249-372",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_filter_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile filters (22 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-neighbours-cpu.json",
+      "run_id": "20261014-173249-372",
+      "source_changed": false
+    },
+    {
+      "test": "economy_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy catalog (30 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-integrated.json",
+      "run_id": "20261014-174143-556",
+      "source_changed": false
+    },
+    {
+      "test": "economy_extension_render_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: extended economy native (28 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-integrated.json",
+      "run_id": "20261014-174143-556",
+      "source_changed": false
+    },
+    {
+      "test": "economy_extension_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: extended economy native (24 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-integrated.json",
+      "run_id": "20261014-174143-556",
+      "source_changed": false
+    },
+    {
+      "test": "economy_rules_file_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy rules file (19 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-neighbours-cpu.json",
+      "run_id": "20261014-173249-372",
+      "source_changed": false
+    },
+    {
+      "test": "cleanup_zone_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: cleanup zones native (15 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-neighbours-cpu.json",
+      "run_id": "20261014-173249-372",
+      "source_changed": false
+    },
+    {
+      "test": "prefab_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: prefab catalogue (115 checks)."
+      ],
+      "report": "m3-resource-extension-final.json",
+      "run_id": "20261014-172434-774",
+      "source_changed": false
+    },
+    {
+      "test": "debris_pool_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: debris pooling (30 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-integrated.json",
+      "run_id": "20261014-174143-556",
+      "source_changed": false
+    },
+    {
+      "test": "economy_extensions_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: economy extensions (17 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-integrated.json",
+      "run_id": "20261014-174143-556",
+      "source_changed": false
+    },
+    {
+      "test": "cargo_identity_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: cargo/escrow identity (33 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-neighbours-cpu.json",
+      "run_id": "20261014-173249-372",
+      "source_changed": false
+    },
+    {
+      "test": "resource_types_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: resource types (38 checks)."
+      ],
+      "report": "m3-resource-extension-neighbours-cpu.json",
+      "run_id": "20261014-173249-372",
+      "source_changed": false
+    },
+    {
+      "test": "stockpile_filter_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: stockpile filter input (15 checks, 0 failures)."
+      ],
+      "report": "m3-resource-extension-integrated.json",
+      "run_id": "20261014-174143-556",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "Zintegrowane 9 CPU/GPU PASS, źródła nie zmieniały się w przebiegu. 24 CPU i 28 GPU asercji nowego scenariusza.",
+    "Wszystkie oryginalne błędy i powtórki izolacji skopiowano wraz z katalogami logów przed sprzątaniem kopii.",
+    "Nowa receptura nie wymaga gałęzi WorkerAI; syntetyczne dane nie są kosztami Castle Story."
+  ]
+}

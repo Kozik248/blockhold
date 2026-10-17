@@ -1,0 +1,112 @@
+{
+  "stage": "M3 station product chooser and stale command protection",
+  "passed": 8,
+  "failed": 0,
+  "selection": "Newest complete invocation per test and renderer; original failures retained",
+  "reports": [
+    "m3-recipe-ui-compile.json",
+    "m3-recipe-ui-first.json",
+    "m3-recipe-ui-picking.json",
+    "m3-recipe-ui-layer.json",
+    "m3-recipe-ui-sequence.json",
+    "m3-recipe-ui-final.json",
+    "m3-recipe-ui-cpu.json",
+    "m3-recipe-ui-layout.json"
+  ],
+  "profiles": [
+    {
+      "test": "production_policy_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: production policy input (9 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-ui-final.json",
+      "run_id": "20261015-095710-647",
+      "source_changed": false
+    },
+    {
+      "test": "recipe_policy_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: recipe policies (21 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-ui-cpu.json",
+      "run_id": "20261015-095756-723",
+      "source_changed": false
+    },
+    {
+      "test": "station_recipe_physics_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: station recipes native (26 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-ui-cpu.json",
+      "run_id": "20261015-095756-723",
+      "source_changed": false
+    },
+    {
+      "test": "game_command_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-ui-final.json",
+      "run_id": "20261015-095710-647",
+      "source_changed": false
+    },
+    {
+      "test": "task_intent_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: task intents (44 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-ui-cpu.json",
+      "run_id": "20261015-095756-723",
+      "source_changed": false
+    },
+    {
+      "test": "craft_batches_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: craft batches input (9 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-ui-final.json",
+      "run_id": "20261015-095710-647",
+      "source_changed": false
+    },
+    {
+      "test": "station_recipe_catalog_test.gd",
+      "renderer": "headless",
+      "passed": true,
+      "summary": [
+        "PASS: station recipe catalog (19 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-ui-compile.json",
+      "run_id": "20261015-095122-896",
+      "source_changed": false
+    },
+    {
+      "test": "station_recipe_input_test.gd",
+      "renderer": "gpu",
+      "passed": true,
+      "summary": [
+        "PASS: station recipe input (20 checks, 0 failures)."
+      ],
+      "report": "m3-recipe-ui-layout.json",
+      "run_id": "20261015-095917-335",
+      "source_changed": false
+    }
+  ],
+  "notes": [
+    "20 GUI checks including 800x600, 1280x720, 1280x800.",
+    "8 targeted profiles; not full project regression.",
+    "Test station collision layer corrected to match selectable functional prefabs.",
+    "Original picking and occluded Cancel failures retained."
+  ]
+}

@@ -1,12 +1,22 @@
 class_name WorkerAI
 extends CharacterBody3D
+const Regeneration = preload("res://scripts/unit_regeneration.gd")
+var _regeneration: Dictionary = Regeneration.create()
+const HealthValues = preload("res://scripts/unit_health_values.gd")
+const DamageProfile = preload("res://scripts/unit_damage_profile.gd")
+var _damage_profile: Dictionary = DamageProfile.create()
 var faction_id: int = Faction.Id.PLAYER
 
 const Catalog = preload("res://scripts/block_catalog.gd")
+const EquipmentCommands = preload("res://scripts/worker_equipment.gd")
 const Equipment = preload("res://scripts/equipment_catalog.gd")
+const MeleeCombat = preload("res://scripts/worker_melee_combat.gd")
+const Targeting = preload("res://scripts/worker_targeting.gd")
+const HumanoidRig = preload("res://scripts/humanoid_visual_rig.gd")
 const Orders = preload("res://scripts/unit_order.gd")
 const Tutorial = preload("res://scripts/tutorial_progress.gd")
 var unit_order := Orders.create()
+var automatic_targeting := true
 var _preserve_move_on_graph := false
 var _traffic_retry := 0.0
 var _traffic_waited := 0.0
@@ -15,6 +25,8 @@ var _traffic_resume_goal := Vector3i(-1,-1,-1)
 var _traffic_yield_for := 0
 var _traffic_yield_cell := Vector3i(-1,-1,-1)
 var _traffic_yield_seen := false
+var _storage_blocked_time := 0.0
+var _storage_waiting_for_clearance := false
 var _order_retry := 0.0
 ## PoC ruchu po grafie. Origin = stopy; kapsułka zajmuje < 2 m wysokości.
 ## Ruch przez CharacterBody3D; wspólny motor schodów i swobodnego spadania.
@@ -22,7 +34,7 @@ var _order_retry := 0.0
 signal movement_cancelled(reason: String)
 signal destination_reached(cell: Vector3i)
 signal status_changed(message: String)
-signal health_changed(current: int, maximum: int)
+signal health_changed(current: float, maximum: float)
 signal role_changed(new_role: int)
 signal died
 
@@ -35,7 +47,7 @@ const MOVEMENT_WATCHDOG_DISTANCE := 0.1
 
 @export_range(0.1, 10.0) var move_speed := 1.5
 @export var autonomy_enabled := false
-@export var max_health := 100
+@export var max_health: float = 100.0
 @export var knight_damage := 25
 @export var knight_attack_seconds := 1.5
 @export var knight_sense_radius := 8.0
@@ -50,12 +62,17 @@ const MOVEMENT_WATCHDOG_DISTANCE := 0.1
 enum Role { CIVILIAN, KNIGHT }
 enum State { IDLE, MOVING_TO_TASK, WORKING, HAULING, FETCHING_RESOURCE, FLEEING,
 	EQUIPPING, GUARDING, INTERCEPTING, IN_COMBAT, DEAD, FALLING, MARKER_WAITING, DIRECT_MOVE }
+const Loadout = preload("res://scripts/equipment_loadout.gd")
+var _equipment_loadout: Dictionary = {}
+var _equipment_base_maximum := 0.0
 var equipment_resource_id := 0
 var role: Role = Role.CIVILIAN:
 	set(value):
 		role = value
-		if role == Role.CIVILIAN: equipment_resource_id = 0
-var health := 100
+		if role == Role.CIVILIAN:
+			equipment_resource_id = 0
+			_equipment_loadout.clear()
+var health: float = 100.0
 ## Zaznaczenie i bezpośredni rozkaz są lokalnym stanem interfejsu, bez zapisu.
 var is_selected := false
 var _selection_visual: MeshInstance3D
@@ -76,6 +93,9 @@ var _warehouse := Vector3i(-1, -1, -1)
 var _build_pickup := Vector3i(-1, -1, -1)
 var _poll_time := 0.0
 var _work_time := 0.0
+var _craft_work_units := 0
+var _craft_cycle_phase := 0.0
+const RecipeWorkCycle = preload("res://scripts/recipe_work_cycle.gd")
 var _skipped_tasks: Dictionary = {}
 var _retry_round_time := 0.0
 var _carry_visual: MeshInstance3D
@@ -137,9 +157,10 @@ var polling_metrics := {"task_polls": 0, "threat_scans": 0, "knight_scans": 0,
 func serialize() -> Dictionary:
 	var record := {
 		"position": global_position, "transform": global_transform,
-		"cell": current_cell, "role": int(role), "health": health,
-		"max_health": max_health, "carried_material": carried_material,
-		"autonomy_enabled": autonomy_enabled,
+		"cell": current_cell, "role": int(role), "health": HealthValues.save_number(health),
+		"max_health": HealthValues.save_number(max_health), "carried_material": carried_material,
+		"autonomy_enabled": autonomy_enabled, "automatic_targeting": automatic_targeting,
+		"work_cycle_seconds": work_cycle_seconds,
 		"falling": state == State.FALLING, "velocity": velocity,
 		"segment": {
 			"at_anchor": _at_anchor, "target": _segment_to,
@@ -150,13 +171,19 @@ func serialize() -> Dictionary:
 	if carried_material > Catalog.BlockType.AIR:
 		record.carried_resource_id = get_carried_resource_id()
 	record.equipment_resource_id = get_equipment_resource_id()
-	record.equipment_key = Equipment.key_for_role(role) if role == Role.KNIGHT and health > 0 else ""
+	record.equipment_key = get_equipment_loadout().key if role == Role.KNIGHT and health > 0 else ""
+	if not _equipment_loadout.is_empty() and _equipment_loadout.key != Equipment.KNIGHT_KEY:
+		record.equipment_loadout = get_equipment_loadout()
+	if _equipment_base_maximum > 0.0:
+		record.equipment_health = {"version":1,"base_maximum":HealthValues.save_number(_equipment_base_maximum),"bonus":Equipment.health_bonus_for(_equipment_loadout)}
 	var order := unit_order.duplicate(true)
 	if _traffic_resume_goal.x >= 0 and state == State.IDLE and order.kind == Orders.Kind.AUTO:
 		order = Orders.create(Orders.Kind.MOVE,_traffic_resume_goal)
 	if order.kind == Orders.Kind.ATTACK and not _valid_enemy(_world.resolve_entity(order.target_id)):
 		order = Orders.create()
 	record.unit_order = order
+	if not _damage_profile.resistances.is_empty(): record.damage_profile = get_damage_profile()
+	if _regeneration.rate > 0.0: record.regeneration = _regeneration.duplicate(true)
 	return record
 
 
@@ -164,6 +191,14 @@ func get_equipment_resource_id() -> int:
 	if role != Role.KNIGHT or health <= 0: return 0
 	equipment_resource_id = _world.reserve_resource_id(equipment_resource_id)
 	return equipment_resource_id
+
+
+func get_equipment_loadout() -> Dictionary:
+	if role != Role.KNIGHT: return Loadout.create(Equipment.KNIGHT_KEY)
+	if not _equipment_loadout.is_empty(): return _equipment_loadout.duplicate(true)
+	var id := equipment_resource_id
+	if id <= 0 and health > 0: id = get_equipment_resource_id()
+	return Loadout.create(Equipment.KNIGHT_KEY,[{"slot":"weapon","item":"sword","resource_id":id}] if id > 0 else [])
 
 
 func get_carried_resource_id() -> int:
@@ -177,17 +212,24 @@ func get_carried_resource_id() -> int:
 ## symulacji. Materiał pozostaje przypięty do kapsułki; po odczycie wróci
 ## do zwykłej logistyki, zamiast próbować wznowić nieistniejące zadanie.
 func deserialize(data: Dictionary) -> void:
+	_equipment_base_maximum = float(data.get("equipment_health",{}).get("base_maximum",0.0))
+	_regeneration = data.get("regeneration",Regeneration.create()).duplicate(true)
+	_damage_profile = DamageProfile.create()
+	if DamageProfile.valid(data.get("damage_profile")): _damage_profile = data.damage_profile.duplicate(true)
 	clear_assignment()
 	unit_order = data.get("unit_order", Orders.create()).duplicate(true)
 	_order_retry = 0.0
 	current_cell = data.get("cell", current_cell)
 	_segment_to = current_cell
-	max_health = maxi(1, int(data.get("max_health", max_health)))
-	health = clampi(int(data.get("health", max_health)), 0, max_health)
+	max_health = maxf(1.0, float(data.get("max_health", max_health)))
+	health = clampf(float(data.get("health", max_health)), 0.0, max_health)
 	role = Role.KNIGHT if int(data.get("role", 0)) == Role.KNIGHT else Role.CIVILIAN
 	equipment_resource_id = int(data.get("equipment_resource_id", 0)) if role == Role.KNIGHT and health > 0 else 0
+	_equipment_loadout = data.get("equipment_loadout",{}).duplicate(true) if role == Role.KNIGHT and health > 0 else {}
 	if role == Role.KNIGHT and health > 0: get_equipment_resource_id()
 	autonomy_enabled = bool(data.get("autonomy_enabled", autonomy_enabled))
+	automatic_targeting = bool(data.get("automatic_targeting", true))
+	work_cycle_seconds = float(data.get("work_cycle_seconds",0.5))
 	var saved_transform: Transform3D = data.get("transform", global_transform)
 	global_transform = saved_transform
 	global_position = data.get("position", saved_transform.origin)
@@ -338,6 +380,7 @@ func _create_selection_indicator() -> void:
 
 func set_selected(value: bool) -> void:
 	is_selected = value and is_alive()
+	if is_instance_valid(_feedback): _feedback.set_health_selected(is_selected)
 	if is_instance_valid(_selection_visual):
 		_selection_visual.visible = is_selected
 
@@ -452,30 +495,7 @@ func command_attack_move(target: Vector3i) -> bool:
 
 
 func command_return_work() -> bool:
-	if not is_alive() or state == State.FALLING:
-		return false
-	var returning_sword := role == Role.KNIGHT
-	var item_id := get_equipment_resource_id() if returning_sword else 0
-	var item_material := Equipment.material_for(Equipment.key_for_role(role)) as Catalog.BlockType
-	var sword_position := Vector3.ZERO
-	if returning_sword:
-		var positions: Array[Vector3] = _world._craft_output_positions(_planning_start(), 1, item_material)
-		if positions.is_empty():
-			status_changed.emit("Brak wolnego miejsca na odłożenie miecza. Zmień pozycję i spróbuj ponownie.")
-			return false
-		sword_position = positions[0]
-	role = Role.CIVILIAN # Wyposażenie opuszcza klasę PRZED publikacją zasobu.
-	unit_order = Orders.create()
-	if returning_sword:
-		_world.spawn_resource_with_id(item_material, sword_position, item_id)
-	command_stop()
-	unit_order = Orders.create()
-	autonomy_enabled = true
-	_apply_role_visual()
-	if returning_sword:
-		role_changed.emit(role)
-	status_changed.emit("Wracam do pracy; odłożony miecz można ponownie dostarczyć do stojaka.")
-	return true
+	return EquipmentCommands.return_to_work(self)
 
 
 func _inside_defense(enemy: Node3D) -> bool:
@@ -581,11 +601,12 @@ func _sync_work_animation() -> void:
 		if working and is_instance_valid(_tasks):
 			var marker := _tasks.get_marker_for_task(current_task)
 			if marker != null and (not marker.work_enabled or _pathfinder._ordinary_pending): working = false
-		_feedback.set_working(working)
+		_feedback.set_working(working, working and _craft_unit_total() > 0)
 
 
 func _update_visual_feedback(delta: float, advanced: bool) -> void:
 	_sync_work_animation()
+	_feedback.set_panicking(state == State.FLEEING)
 	_feedback.update_motion(is_moving and advanced, delta)
 
 
@@ -611,9 +632,13 @@ func configure(pathfinder: VoxelPathfinder, world: Node3D) -> void:
 
 
 func reset_to(cell: Vector3i) -> bool:
+	automatic_targeting = true
 	unit_order = Orders.create()
 	clear_assignment() # Reset mapy usuwa też ładunek; nie tworzy nowego dropu.
 	role = Role.CIVILIAN
+	if _equipment_base_maximum > 0.0:
+		max_health = _equipment_base_maximum
+		_equipment_base_maximum = 0.0
 	health = max_health
 	_apply_role_visual()
 	role_changed.emit(role)
@@ -761,6 +786,8 @@ func _physics_process(delta: float) -> void:
 	if global_position.y < kill_z:
 		_die("Pracownik wpadł w przepaść.")
 		return
+	_tick_regeneration(delta)
+	_feedback.begin_tick()
 	var previous := global_position
 	var support := Locomotion.support_cell(self, _world)
 	var controlled_step := is_moving and Locomotion.allows_air_transition(
@@ -796,7 +823,7 @@ func _physics_process(delta: float) -> void:
 			if _traffic_retry <= 0.0 and not current_task.is_empty() and not _tasks.owns_task(current_task.id,get_instance_id()):
 				abort_task("Zlecenie anulowano podczas ustępowania — odkładam ładunek.")
 				return
-			if _traffic_retry <= 0.0 and _traffic_yield_released():
+			if _traffic_retry <= 0.0 and not _pathfinder._ordinary_pending and _traffic_yield_released():
 				var goal := _traffic_resume_goal
 				var recipient := _world.resolve_entity(_traffic_yield_for) as WorkerAI
 				var route: Array[Vector3i] = []
@@ -809,9 +836,16 @@ func _physics_process(delta: float) -> void:
 				_traffic_retry = 0.0
 				var resumed := _follow_traffic_route(route) if not route.is_empty() else move_to(goal)
 				if not resumed:
-					_traffic_resume_goal = goal
-					_traffic_waiting = true
-					_traffic_retry = 0.2
+					# The graph is complete: this is lost work access, not a peer
+					# still occupying the crossing. Return cargo/reservations once.
+					var reason := "Droga po ustąpieniu jest niedostępna."
+					if unit_order.kind == Orders.Kind.MOVE and current_task.is_empty():
+						last_interrupt_reason = reason + " Czekam na dojście do zapisanego celu."
+						_order_retry = 0.5
+						status_changed.emit(last_interrupt_reason)
+					else:
+						abort_task(reason + " Przerywam zadanie i odkładam ładunek.")
+					return
 			if not is_moving:
 				Locomotion.tick_idle(self,delta)
 				_update_visual_feedback(delta,false)
@@ -1091,6 +1125,8 @@ func configure_tasks(manager: TaskManager, _legacy_warehouse: Vector3i) -> void:
 
 func clear_assignment() -> void:
 	_clear_traffic_yield()
+	_storage_blocked_time = 0.0
+	_storage_waiting_for_clearance = false
 	set_selected(false)
 	_reset_movement_watchdog()
 	_restored_cargo_pending = false
@@ -1126,6 +1162,8 @@ func clear_assignment() -> void:
 
 func abort_task(reason: String) -> void:
 	_clear_traffic_yield()
+	_storage_blocked_time = 0.0
+	_storage_waiting_for_clearance = false
 	_traffic_retry = 0.0
 	_traffic_waited = 0.0
 	_traffic_waiting = false
@@ -1153,7 +1191,7 @@ func abort_task(reason: String) -> void:
 	current_task = {}
 	is_moving = false
 	velocity = Vector3.ZERO
-	_feedback.update_motion(false, 0.0)
+	_feedback.reset_pose()
 	_path.clear()
 	_equip_rack = null
 	_knight_target = null
@@ -1228,9 +1266,12 @@ func _tick_brain(delta: float) -> void:
 					return
 				state = State.WORKING
 				_work_time = float(current_task.get("work_seconds", 0.0))
+				_craft_work_units = int(current_task.get("work_units",0))
+				_craft_cycle_phase = 0.0
 				if _is_craft_task():
 					var station_id := int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType
-					status_changed.emit("WORKING: %s (%.2f s)." % [BlockCatalog.craft_text(station_id), BlockCatalog.craft_seconds(station_id)])
+					var recipe_key := str(current_task.get("recipe_key", ""))
+					status_changed.emit("WORKING: %s (%s)." % [BlockCatalog.craft_text(station_id, recipe_key), BlockCatalog.craft_work_text(station_id, recipe_key)])
 				elif current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 					status_changed.emit("WORKING: przekazuję energię rudy Kryształowi przez 3 sekundy.")
 				elif current_task.type == TaskManager.TaskType.DECONSTRUCT:
@@ -1248,8 +1289,12 @@ func _tick_brain(delta: float) -> void:
 			if not _can_work_here():
 				abort_task("Miejsce pracy stało się niedostępne.")
 				return
+			var total_units := _craft_unit_total()
+			if total_units > 0:
+				_tick_craft_units(delta,total_units)
+				return
 			_work_time += delta
-			var duration := BlockCatalog.craft_seconds(int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType) if _is_craft_task() else 1.0
+			var duration := BlockCatalog.craft_seconds(int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType, str(current_task.get("recipe_key", ""))) if _is_craft_task() else 1.0
 			if current_task.type == TaskManager.TaskType.SUMMON_WORKER:
 				duration = 3.0
 			elif current_task.type == TaskManager.TaskType.DECONSTRUCT:
@@ -1285,7 +1330,14 @@ func _tick_brain(delta: float) -> void:
 					return
 				# Wait while another actor is physically crossing the empty plate.
 				if not _world.is_stockpile_clear(_warehouse):
+					_storage_waiting_for_clearance = true
+					_storage_blocked_time += delta
+					if _storage_blocked_time >= 0.5 and _heavy_poll_ready():
+						_storage_blocked_time = 0.0
+						_retarget_warehouse(true)
 					return
+				_storage_blocked_time = 0.0
+				_storage_waiting_for_clearance = false
 				if not _deposit_carried_resource():
 					if not _retarget_warehouse():
 						abort_task("Magazyny są pełne lub zabudowane — upuszczam surowiec.")
@@ -1671,7 +1723,7 @@ func _build_pickup_task(task_id: int, resource: Node3D) -> Dictionary:
 
 
 func _select_warehouse(from_cell: Vector3i, material_id: Catalog.BlockType = Catalog.BlockType.AIR,
-		excluded_cell := Vector3i(-1, -1, -1)) -> Vector3i:
+		excluded_cell := Vector3i(-1, -1, -1), clear_only := false) -> Vector3i:
 	if material_id == Catalog.BlockType.AIR:
 		material_id = carried_material # AIR represents no cargo / legacy wildcard in previews.
 	var best := Vector3i(-1, -1, -1)
@@ -1680,6 +1732,7 @@ func _select_warehouse(from_cell: Vector3i, material_id: Catalog.BlockType = Cat
 	for cell: Vector3i in inventory.get_stockpile_cells():
 		if cell == excluded_cell or not inventory.can_accept(cell, material_id):
 			continue
+		if clear_only and not _world.is_stockpile_clear(cell): continue
 		var access: Vector3i = inventory.get_access_cell(cell, from_cell, null, material_id, self)
 		if access.x < 0:
 			continue
@@ -1703,13 +1756,18 @@ func _has_warehouse_capacity(material: Catalog.BlockType) -> bool:
 	return false
 
 
-func _retarget_warehouse() -> bool:
+func _retarget_warehouse(clear_only := false) -> bool:
 	# Revalidate on delivery: choosing a destination never promises a slot.
 	# Retry another compatible reachable tile without consuming/spawning cargo.
 	var previous := _warehouse
-	_warehouse = _select_warehouse(_planning_start(), carried_material, previous)
-	if _warehouse.x < 0 or not move_to(_warehouse_access()):
+	var replacement := _select_warehouse(_planning_start(), carried_material, previous,clear_only)
+	if replacement.x < 0: return false
+	_warehouse = replacement
+	if not move_to(_warehouse_access()):
+		_warehouse = previous
 		return false
+	_storage_blocked_time = 0.0
+	_storage_waiting_for_clearance = false
 	status_changed.emit("Magazyn zajęty — niosę surowiec do innej palety.")
 	return true
 
@@ -2108,7 +2166,7 @@ func _fetch_build_resource() -> void:
 			TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD:
 				status_changed.emit("CRAFT: niosę składnik do %s." % BlockCatalog.display_name(int(current_task.station_id) as Catalog.BlockType))
 			TaskManager.TaskType.SUPPLY_RACK:
-				status_changed.emit("SUPPLY_RACK: dostarczam miecz do zbrojowni.")
+				status_changed.emit("SUPPLY_RACK: dostawa do zbrojowni: %s." % Catalog.resource_name(carried_material))
 			TaskManager.TaskType.SUMMON_WORKER:
 				status_changed.emit("SUMMON_WORKER: niosę rudę do Kryształu.")
 			_:
@@ -2146,7 +2204,7 @@ func _finish_summon() -> void:
 func _finish_craft() -> void:
 	# World atomowo sprawdza recepturę, własność oraz wolne miejsce na wyniki.
 	# Do tego momentu kłoda jest nadal ładunkiem i każdy interrupt ją upuszcza.
-	var recipe := BlockCatalog.craft_text(int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType)
+	var recipe := BlockCatalog.craft_text(int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType,str(current_task.get("recipe_key","")))
 	if _world.complete_craft(current_task.target_cell, self, current_task.id):
 		_carry_visual.hide()
 		_return_idle("Gotowe: %s. Produkty czekają na transport." % recipe)
@@ -2300,255 +2358,148 @@ func is_alive() -> bool:
 	return health > 0 and visible and is_inside_tree() and not is_queued_for_deletion()
 
 
-func take_damage(amount: int, _attacker: Node3D = null) -> void:
-	if amount <= 0 or not is_alive():
+func take_damage(amount: float, _attacker: Node3D = null) -> void:
+	take_typed_damage(amount,DamageProfile.Kind.MELEE,_attacker)
+
+
+func take_typed_damage(amount: float, kind: int, _attacker: Node3D = null) -> void:
+	amount = DamageProfile.apply(amount,kind,_damage_profile)
+	if not HealthValues.valid_amount(amount) or not is_alive():
 		return
 	_feedback.flash_hit()
 	_world.spawn_hit_feedback(global_position + Vector3.UP * 0.9)
-	health = maxi(0, health - amount)
+	_regeneration.damage_age = 0.0
+	health = HealthValues.damage(health,amount)
+	_feedback.update_health(health,max_health,true)
+	_world.play_world_sound(preload("res://scripts/audio_manager.gd").UNIT_HIT,global_position+Vector3.UP*0.9)
 	if health == 0:
 		_die("Pracownik poległ. Home: rozpocznij próbę od nowa.")
 	else:
 		health_changed.emit(health, max_health)
 
 
+
+func heal(amount: float) -> float:
+	if not is_alive(): return 0.0
+	var previous := health
+	health = HealthValues.healed(health,max_health,amount)
+	if health == previous: return 0.0
+	_feedback.update_health(health,max_health)
+	health_changed.emit(health,max_health)
+	return health-previous
+
 func _die(reason: String) -> void:
 	if state == State.DEAD:
 		return
-	var item_id := equipment_resource_id
-	var item_material := Equipment.material_for(Equipment.key_for_role(role)) as Catalog.BlockType
+	var items: Array = get_equipment_loadout().items if equipment_resource_id > 0 else []
+	_equipment_loadout.clear()
 	equipment_resource_id = 0
 	health = 0
 	set_selected(false)
 	health_changed.emit(health, max_health)
 	abort_task(reason)
 	state = State.DEAD
-	if item_id > 0:
-		_world.spawn_resource_with_id(item_material, global_position + Vector3.UP * 0.5, item_id)
+	for index in range(items.size()):
+		_world.spawn_resource_with_id(Loadout.material(items[index]) as Catalog.BlockType,global_position+Vector3.UP*(0.5+index*0.44),int(items[index].resource_id))
 	velocity = Vector3.ZERO
 	_path.clear()
 	_waypoints.clear()
 	_panic_enemies.clear()
+	if global_position.y >= kill_z: _world.spawn_unit_death_feedback(self)
 	hide()
 	died.emit() # HomeCrystal.civilian_count() widzi od razu brak żywego cywila.
 
 
 func request_rearm(rack: Node3D) -> bool:
-	if not is_alive() or state == State.FALLING or role != Role.CIVILIAN or not autonomy_enabled \
-			or not is_instance_valid(rack) or rack.get("_world") != _world or not rack.is_available():
-		return false
-	if not rack.has_equipment():
-		status_changed.emit("Brak mieczy w zbrojowni!")
-		return false
-	var access: Vector3i = rack.get_access_cell(_planning_start(), self)
-	if access.x < 0:
-		status_changed.emit("Zbrojownia jest nieosiągalna.")
-		return false
-	if not rack.reserve_equipment(self):
-		status_changed.emit("Wyposażenie zbrojowni jest już zarezerwowane.")
-		return false
-	# Zachowujemy nową rezerwację podczas porzucania cywilnego zadania.
-	# Ponowne F nie może otworzyć okna, w którym ktoś zabierze ten sam miecz.
-	var previous_rack := _equip_rack.get_ref() as Node3D if _equip_rack != null else null
-	if is_instance_valid(previous_rack) and previous_rack != rack:
-		previous_rack.release_equipment(self)
-	_equip_rack = null
-	abort_task("Idę do zbrojowni. Zwalniam zadanie i odkładam ładunek.")
-	unit_order = Orders.create()
-	if not is_alive():
-		rack.release_equipment(self)
-		return false
-	_equip_rack = weakref(rack)
-	state = State.EQUIPPING
-	if not move_to(access):
-		abort_task("Zbrojownia jest nieosiągalna.")
-		return false
-	status_changed.emit("EQUIPPING: idę po miecz i tarczę.")
-	return true
+	return EquipmentCommands.request(self, rack)
 
 
 func _tick_equipping() -> void:
-	var rack := _equip_rack.get_ref() as Node3D if _equip_rack != null else null
-	if not is_instance_valid(rack) or not rack.is_available():
-		abort_task("Zbrojownia utraciła dostęp lub podporę.")
-	elif not is_moving and not rack.equip(self):
-		abort_task("Nie dotarłem do zbrojowni — pozostaję cywilem.")
+	EquipmentCommands.tick(self)
 
 
 func become_knight(rack: Node3D) -> bool:
-	# Tylko ukończone dojście, nigdy zdalna zmiana klasy lub leczenie spamem.
-	if not is_alive() or role != Role.CIVILIAN or state != State.EQUIPPING \
-			or _equip_rack == null or _equip_rack.get_ref() != rack \
-			or not is_instance_valid(rack) or not rack.is_available() \
-			or not _at_anchor or is_moving or not rack.can_access_from(current_cell):
-		return false
-	if not rack.consume_equipment(self):
-		return false
-	_release_marker_assignment()
-	_equip_rack = null
-	_panic_enemies.clear()
-	role = Role.KNIGHT
-	_world.record_tutorial_goal(self, Tutorial.Goal.EQUIPPED)
-	state = State.GUARDING
-	_knight_scan_time = 0.0
-	_combat_time = 0.0
-	_apply_role_visual()
-	role_changed.emit(role)
-	status_changed.emit("GUARDING: rycerz gotowy. Wykrywa wrogów w promieniu 8 m.")
-	return true
+	return EquipmentCommands.commit_knight(self, rack)
 
 
 func _release_equipment_reservation() -> void:
-	var rack := _equip_rack.get_ref() as Node3D if _equip_rack != null else null
-	if is_instance_valid(rack):
-		rack.release_equipment(self)
+	EquipmentCommands.release_reservation(self)
 
 
 func _apply_role_visual() -> void:
-	var visual := get_node_or_null("MeshInstance3D") as MeshInstance3D
-	if visual != null:
-		# Materiał konkretnej jednostki, bez zmieniania współdzielonego mesha.
-		var material := StandardMaterial3D.new()
-		material.albedo_color = Color(0.28, 0.48, 0.95) if role == Role.KNIGHT else Color(0.12, 0.7, 0.4)
-		material.metallic = 0.65 if role == Role.KNIGHT else 0.0
-		material.roughness = 0.45
-		visual.material_override = material
-	for equipment in ["Sword", "Shield"]:
-		var item := get_node_or_null(equipment) as MeshInstance3D
-		if item == null and role == Role.KNIGHT:
-			item = MeshInstance3D.new()
-			item.name = equipment
-			var box := BoxMesh.new()
-			box.size = Vector3(0.09, 0.85, 0.09) if equipment == "Sword" else Vector3(0.12, 0.6, 0.4)
-			var metal := StandardMaterial3D.new()
-			metal.albedo_color = Color(0.75, 0.84, 0.95)
-			metal.metallic = 0.7
-			box.material = metal
-			item.mesh = box
-			item.position = Vector3(0.38, 1.0, 0) if equipment == "Sword" else Vector3(-0.36, 1.0, 0)
-			add_child(item)
-		if item != null:
-			item.visible = role == Role.KNIGHT
+	EquipmentCommands.apply_visual(self)
 
 
 func _tick_knight(delta: float) -> void:
-	_knight_scan_time -= delta
-	_intercept_time -= delta
-	var enemy := _knight_target.get_ref() as Node3D if _knight_target != null else null
-	var selected_approach := Vector3i(-1, -1, -1)
-	if not _valid_enemy(enemy):
-		_knight_target = null
-		_combat_time = 0.0
-		if state != State.GUARDING:
-			_stop_combat_route()
-			state = State.GUARDING
-			_knight_scan_time = 0.0
-			status_changed.emit("GUARDING: brak celu. Pilnuję okolicy.")
-		if _knight_scan_time > 0.0 or not _heavy_poll_ready():
-			return
-		_knight_scan_time = 0.5
-		enemy = _select_enemy()
-		if enemy == null:
-			return
-		_knight_target = weakref(enemy)
-		# _select_enemy już sprawdził dostępność. Nie powtarzamy tej samej
-		# serii zapytań A* w tej samej klatce dla wybranego przeciwnika.
-		selected_approach = _selected_intercept_cell
-		_intercept_time = 0.0
-	if global_position.distance_squared_to(enemy.global_position) <= CombatRules.MELEE_RANGE * CombatRules.MELEE_RANGE \
-			and CombatRules.can_melee(self, enemy):
-		_stop_combat_route()
-		if state != State.IN_COMBAT:
-			state = State.IN_COMBAT
-			_combat_time = 0.0
-			status_changed.emit("IN_COMBAT: walczę mieczem.")
-		_combat_time += delta
-		if _combat_time >= knight_attack_seconds:
-			_combat_time = 0.0
-			enemy.take_damage(knight_damage, self)
-		return
-	_combat_time = 0.0 # Wyjście z zasięgu przerywa rozpoczęty zamach.
-	if state != State.INTERCEPTING:
-		state = State.INTERCEPTING
-		_intercept_time = 0.0
-	if _intercept_time > 0.0 or not _heavy_poll_ready():
-		return
-	_intercept_time = 0.4
-	var approach := selected_approach if selected_approach.x >= 0 else _find_intercept_cell(enemy)
-	if approach.x < 0 or not move_to(approach):
-		_stop_combat_route()
-		_knight_target = null
-		state = State.GUARDING
-		_knight_scan_time = 0.5
-		status_changed.emit("GUARDING: wróg za przeszkodą. Szukam dostępnego celu.")
-	else:
-		status_changed.emit("INTERCEPTING: przechwytuję wroga.")
-
+	MeleeCombat.tick(self,delta)
 
 func _valid_enemy(enemy: Node3D) -> bool:
-	return is_instance_valid(enemy) and enemy.is_inside_tree() and not enemy.is_queued_for_deletion() \
-		and enemy.get("_world") == _world and enemy.is_alive() \
-		and faction_id in [Faction.Id.PLAYER, Faction.Id.HOSTILE] \
-		and enemy.faction_id in [Faction.Id.PLAYER, Faction.Id.HOSTILE] and enemy.faction_id != faction_id
+	return Targeting.valid_enemy(self, enemy)
 
 
 func _select_enemy() -> Node3D:
-	polling_metrics.knight_scans += 1
-	_selected_intercept_cell = Vector3i(-1, -1, -1)
-	var best: Node3D
-	var distance := INF
-	for candidate in get_tree().get_nodes_in_group("voxel_enemies"):
-		if not _valid_enemy(candidate):
-			continue
-		if unit_order.kind == Orders.Kind.DEFEND and not _inside_defense(candidate):
-			continue
-		var squared := global_position.distance_squared_to(candidate.global_position)
-		if squared > knight_sense_radius * knight_sense_radius or squared >= distance:
-			continue
-		# Najbliższy niedostępny wróg nie blokuje przechwycenia innego.
-		if squared <= CombatRules.MELEE_RANGE * CombatRules.MELEE_RANGE and CombatRules.can_melee(self, candidate):
-			distance = squared
-			best = candidate
-			_selected_intercept_cell = Vector3i(-1, -1, -1)
-		else:
-			var approach := _find_intercept_cell(candidate)
-			if approach.x >= 0:
-				distance = squared
-				best = candidate
-				_selected_intercept_cell = approach
-	return best
+	return Targeting.select_enemy(self)
 
 
 func _find_intercept_cell(enemy: Node3D) -> Vector3i:
-	polling_metrics.intercept_plans += 1
-	var start := current_cell if _at_anchor else _segment_to
-	var best := Vector3i(-1, -1, -1)
-	var cost := INF
-	var centers: Array[Vector3i] = [enemy.current_cell]
-	if not enemy.get("_at_anchor"):
-		centers.append(enemy.get("_segment_to"))
-	for center in centers:
-		for direction: Vector3i in VoxelPathfinder.CARDINAL:
-			for dy in range(-1, 2):
-				var cell := center + direction + Vector3i.UP * dy
-				if not _pathfinder.is_walkable(cell) or not CombatRules.can_melee_from(
-					_world, _pathfinder, cell, _world.to_global(_pathfinder.surface_position(cell)), enemy):
-					continue
-				polling_metrics.path_queries += 1
-				var route := _pathfinder.find_path(start, cell)
-				if route.is_empty():
-					continue
-				var distance := 0.0
-				for i in range(1, route.size()):
-					distance += Vector3(route[i]).distance_to(Vector3(route[i - 1]))
-				if distance < cost:
-					cost = distance
-					best = cell
-	return best
+	return Targeting.intercept_cell(self, enemy)
 
 
 func _stop_combat_route() -> void:
-	is_moving = false
-	velocity = Vector3.ZERO
-	_path.clear()
-	# Zachowujemy waypoint rozpoczętego kroku: kolejny move_to nie teleportuje.
+	MeleeCombat.stop_route(self)
+
+func configure_damage_profile(profile: Dictionary) -> bool:
+	if not DamageProfile.valid(profile): return false
+	_damage_profile = profile.duplicate(true)
+	return true
+
+func get_damage_profile() -> Dictionary:
+	return _damage_profile.duplicate(true)
+
+func _craft_unit_total() -> int:
+	if not _is_craft_task(): return 0
+	return BlockCatalog.craft_work_units(int(current_task.get("station_id",Catalog.BlockType.AIR)) as Catalog.BlockType,str(current_task.get("recipe_key","")))
+
+func _craft_work_complete(station: Catalog.BlockType, recipe_key: String) -> bool:
+	var units := BlockCatalog.craft_work_units(station,recipe_key)
+	return _craft_work_units >= units if units > 0 else _work_time >= BlockCatalog.craft_seconds(station,recipe_key)
+
+func _tick_craft_units(delta: float, total: int) -> void:
+	var cycle := RecipeWorkCycle.advance(_craft_cycle_phase,delta,work_cycle_seconds)
+	_craft_cycle_phase = cycle.phase
+	_feedback.pose_work_cycle(0.5 if cycle.contacts > 0 else _craft_cycle_phase)
+	var task_id: int = current_task.get("id",-1)
+	for contact in range(mini(int(cycle.contacts),maxi(0,total-_craft_work_units))):
+		_craft_work_units += 1
+		current_task.work_units = _craft_work_units
+		_feedback.report_work_contact()
+		if current_task.get("id",-1) != task_id or state != State.WORKING: return
+	if _craft_work_units >= total: _finish_craft()
+
+func configure_regeneration(profile: Dictionary) -> bool:
+	if not Regeneration.valid_profile(profile): return false
+	_regeneration = Regeneration.create(float(profile.rate),float(profile.delay))
+	return true
+
+func get_regeneration_state() -> Dictionary:
+	return _regeneration.duplicate(true)
+
+func _tick_regeneration(delta: float) -> void:
+	if not is_alive() or _regeneration.rate <= 0.0: return
+	var amount := Regeneration.advance(_regeneration,delta)
+	if amount > 0.0: heal(amount)
+
+func _can_equip_health(manifest: Dictionary) -> bool:
+	return is_finite(max_health) and max_health >= 1.0 and max_health+Equipment.health_bonus_for(manifest) <= 10000.0
+
+func _sync_equipment_health() -> void:
+	var bonus := Equipment.health_bonus_for(_equipment_loadout) if role == Role.KNIGHT else 0
+	if bonus == 0 and _equipment_base_maximum <= 0.0: return
+	if _equipment_base_maximum <= 0.0: _equipment_base_maximum = max_health
+	var previous := max_health
+	max_health = _equipment_base_maximum+bonus
+	health = HealthValues.changed_maximum(health,previous,max_health)
+	if bonus == 0: _equipment_base_maximum = 0.0
+	if previous != max_health:
+		_feedback.update_health(health,max_health)
+		health_changed.emit(health,max_health)

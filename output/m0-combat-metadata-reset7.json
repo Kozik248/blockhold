@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.AI.Profession::get_RandomizedAttackCooldown": {
+      "rva": 821336,
+      "facts": {
+        "expression": "AttackCooldown + Random.Range(-AttackCooldownRandomness, AttackCooldownRandomness)",
+        "random_overload": "Int32 Range(Int32, Int32)",
+        "runtime_random_result": null
+      }
+    },
+    "Brix.Game.AI.Nodes.AttackInfo::NextFrame": {
+      "rva": 767732,
+      "facts": {
+        "counter": "CurrentFrame",
+        "increment_per_call": 1,
+        "seconds_per_increment": null
+      }
+    },
+    "Brix.Game.AI.Nodes.CombatNodes::<AttackLoop>m__3": {
+      "rva": 762144,
+      "facts": {
+        "cooldown_consumed_by": "Motus.Behavior.Node.WaitForTicks",
+        "unit": "behavior_ticks",
+        "seconds": null
+      }
+    },
+    "Brix.Game.AI.Nodes.AttackInfo::Strike": {
+      "rva": 767748,
+      "facts": {
+        "next_attack_frame": "CurrentFrame + RandomizedAttackCooldown",
+        "unit": "behavior_ticks",
+        "calls_DoStrike_before_scheduling": true,
+        "DoStrike_result_discarded": true,
+        "actual_hit_observed": false
+      }
+    },
+    "Brix.Game.AI.Profession::get_AttackSpeedLevelMultiplier": {
+      "rva": 824512,
+      "facts": {
+        "expression": "1 + max(CharacterLevel - 1, 0) * 0.3",
+        "effective_runtime_level": null
+      }
+    },
+    "Brix.Game.AI.Profession::set_CharacterLevel": {
+      "rva": 821372,
+      "facts": {
+        "expression": "RoundToInt(factory_template.AttackCooldown / AttackSpeedLevelMultiplier)",
+        "base_is_factory_template": true,
+        "repeated_level_setter_compounds_previous_cooldown": false,
+        "effective_runtime_cooldown": null
+      }
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

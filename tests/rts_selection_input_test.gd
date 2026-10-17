@@ -175,7 +175,14 @@ func _test_click_and_marquee() -> void:
 	await _begin_drag(Rect2(rect.end, -rect.size))
 	await _finish_drag(rect.position)
 	_check(_player.selected_workers.size() == 2, "reverse-direction real drag selects the same pair")
-	await _click(_point(Vector3i(14, 0, 3)))
+	var empty_point := Vector2(-1, -1)
+	for cell: Vector3i in [Vector3i(14, 0, 3), Vector3i(14, 0, 10), Vector3i(3, 0, 14)]:
+		var candidate := _point(cell)
+		if not _hud.is_pointer_over_ui(candidate):
+			empty_point = candidate
+			break
+	_check(empty_point.x >= 0, "empty-terrain click is outside every visible HUD panel")
+	await _click(empty_point)
 	_check(_player.selected_workers.is_empty(), "single empty-terrain click clears selection")
 	_check(_world.get_task_markers().is_empty(), "default terrain click is no longer single-block mining")
 	# A wall on the sight ray must not allow single-click picking through it.

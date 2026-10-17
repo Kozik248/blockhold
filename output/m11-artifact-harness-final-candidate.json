@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "scope": "isolated Godot project; not game feature acceptance",
+  "harness": "D:\\GoDot\\blockhold\\.godot\\regression-artifacts-verification-reset6\\tests\\run_regression.ps1",
+  "harness_sha256": "1295d559760f1ad19565717929544ba787dfe6135e14d67c67e020c0403eaea7",
+  "fixture": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356",
+  "passed": true,
+  "cases": [
+    {
+      "case": "ok",
+      "passed": true,
+      "wall_seconds": 1.125,
+      "profile": {
+        "test": "ok_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 0.19,
+        "renderer": "headless",
+        "summary": [
+          "PASS: isolated fixture"
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232914-049\\ok_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232914-049\\ok_test\\engine.log",
+        "test_sha256": "153312D88FBE0ED6C147648A299357B6C955BF0CFC9D525930870153350E7856",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\output\\ok.json"
+    },
+    {
+      "case": "parse",
+      "passed": true,
+      "wall_seconds": 1.015,
+      "profile": {
+        "test": "parse_test.gd",
+        "passed": false,
+        "exit_code": 1,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 0.2,
+        "renderer": "headless",
+        "summary": [],
+        "script_errors": [
+          "SCRIPT ERROR: Parse Error: Expected end of statement after expression, found \"Identifier\" instead."
+        ],
+        "log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232915-108\\parse_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232915-108\\parse_test\\engine.log",
+        "test_sha256": "8E7A7DB32841D0A142AB85896B195CF1628C862D1B91A12C12CA5669E94D50A8",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\output\\parse.json"
+    },
+    {
+      "case": "inherited_parse",
+      "passed": true,
+      "wall_seconds": 0.985,
+      "profile": {
+        "test": "inherited_parse_test.gd",
+        "passed": false,
+        "exit_code": 1,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 0.19,
+        "renderer": "headless",
+        "summary": [],
+        "script_errors": [
+          "SCRIPT ERROR: Parse Error: Could not resolve super class inheritance from \"res://scripts/broken_base.gd\"."
+        ],
+        "log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232916-102\\inherited_parse_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232916-102\\inherited_parse_test\\engine.log",
+        "test_sha256": "B28E5340B569C0BB337D94845288E4839989CEBC1C65ED695A3AF6F82E68D0CF",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\output\\inherited_parse.json"
+    },
+    {
+      "case": "runtime",
+      "passed": true,
+      "wall_seconds": 1.125,
+      "profile": {
+        "test": "runtime_test.gd",
+        "passed": false,
+        "exit_code": -1,
+        "timed_out": false,
+        "terminated_on_script_error": true,
+        "live_script_error_detected": true,
+        "seconds": 0.3,
+        "renderer": "headless",
+        "summary": [],
+        "script_errors": [
+          "SCRIPT ERROR: Invalid call. Nonexistent function 'missing' in base 'Nil'."
+        ],
+        "log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232917-108\\runtime_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232917-108\\runtime_test\\engine.log",
+        "test_sha256": "D60A9A5DA255B97E7F9D9804CB8092E93F6A6468885456FDAA0054078C021EC5",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\output\\runtime.json"
+    },
+    {
+      "case": "false_green",
+      "passed": true,
+      "wall_seconds": 1.109,
+      "profile": {
+        "test": "false_green_test.gd",
+        "passed": false,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": true,
+        "seconds": 0.28,
+        "renderer": "headless",
+        "summary": [
+          "PASS: intentionally followed by script failure"
+        ],
+        "script_errors": [
+          "SCRIPT ERROR: Invalid call. Nonexistent function 'missing' in base 'Nil'."
+        ],
+        "log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232918-218\\false_green_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232918-218\\false_green_test\\engine.log",
+        "test_sha256": "6536EEBD08E9038482267E0DC1A45CD07131A933E7F900082934FBB4F362EAB1",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\output\\false_green.json"
+    },
+    {
+      "case": "data_error",
+      "passed": true,
+      "wall_seconds": 1.016,
+      "profile": {
+        "test": "data_error_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 0.19,
+        "renderer": "headless",
+        "summary": [
+          "PASS: intentional data error"
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232919-333\\data_error_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232919-333\\data_error_test\\engine.log",
+        "test_sha256": "175DF7AF55CEDAC52FDCA51D31260BDC0200030038C3408854B558A2D306454E",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\output\\data_error.json"
+    },
+    {
+      "case": "timeout",
+      "passed": true,
+      "wall_seconds": 2.953,
+      "profile": {
+        "test": "timeout_test.gd",
+        "passed": false,
+        "exit_code": -1,
+        "timed_out": true,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 2.13,
+        "renderer": "headless",
+        "summary": [],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232920-344\\timeout_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\.godot\\regression\\20261016-232920-344\\timeout_test\\engine.log",
+        "test_sha256": "4861464EE420AA9F561AFAE16B40591F329EC824155ED906C9447D5295BCFD61",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      },
+      "report": "D:\\GoDot\\blockhold\\.godot\\regression-harness-check-20261016-212913-564356\\output\\timeout.json"
+    }
+  ]
+}

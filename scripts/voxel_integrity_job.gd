@@ -7,20 +7,22 @@ var elapsed_usec := 0
 var _voxels := PackedByteArray()
 var _support_cells: Array[Vector3i] = []
 var _ground_support := true
+var _required_objects: Array = []
 var _result: Array[Vector3i] = []
 var _complete := false
 var _mutex := Mutex.new()
 
 
-func _init(voxels: PackedByteArray, support_cells: Array[Vector3i], ground_support: bool) -> void:
+func _init(voxels: PackedByteArray, support_cells: Array[Vector3i], ground_support: bool, required_objects: Array = []) -> void:
 	_voxels = voxels.duplicate()
 	_support_cells.assign(support_cells)
 	_ground_support = ground_support
+	_required_objects = required_objects.duplicate(true)
 
 
 func run() -> void:
 	var started := Time.get_ticks_usec()
-	var detached := Integrity.compute_detached(_voxels, _support_cells, _ground_support)
+	var detached := Integrity.compute_detached(_voxels, _support_cells, _ground_support, _required_objects)
 	_mutex.lock()
 	_result = detached
 	elapsed_usec = Time.get_ticks_usec() - started
@@ -36,11 +38,11 @@ func is_completed() -> bool:
 
 
 func matches_snapshot(voxels: PackedByteArray, support_cells: Array[Vector3i],
-		ground_support: bool) -> bool:
+		ground_support: bool, required_objects: Array = []) -> bool:
 	# Inputs never change after construction; no mutex is needed for these
 	# reads. The caller joins the completed task before accepting its result.
 	return _voxels == voxels and _support_cells == support_cells \
-		and _ground_support == ground_support
+		and _ground_support == ground_support and _required_objects == required_objects
 
 
 func take_result() -> Array[Vector3i]:

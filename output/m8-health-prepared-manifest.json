@@ -1,0 +1,16 @@
+{
+  "scope": "Originally isolated preparation, subsequently applied and verified in main project",
+  "passed": 5,
+  "failed": 0,
+  "report": "D:\\GoDot\\blockhold\\.godot\\health-verification-reset4\\output\\m8-health-isolated-shared-mesh.json",
+  "main_patch_applied": true,
+  "source_guard": ".godot/health_indicator_stage_patch.py",
+  "fixed": "health_changed updates display after deserialize and max-health changes",
+  "pending": "wait for full CPU/GPU frozen-source checkpoint, then apply guarded stage and run main acceptance",
+  "additional_checks": "D:\\GoDot\\blockhold\\.godot\\health-verification-reset4\\output\\m8-health-isolated-bounded-cache.json",
+  "render_metrics": "D:\\GoDot\\blockhold\\.godot\\health-verification-reset4\\output\\health-indicator-render-metrics.json",
+  "implementation": "Shared immutable QuadMesh/material/64x8 texture, finite122-entry cache; excluded from body posing",
+  "main_acceptance": "output/m8-health-equipping-main-acceptance.json",
+  "main_passed": 21,
+  "main_failed": 0
+}

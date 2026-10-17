@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "animation_script_ms_median": 0.541,
+      "cpu_render_ms_median": 0.564999997615814,
+      "gpu_render_ms_median": 0.921000003814697,
+      "gpu_timestamps_available": true,
+      "health_indicators": "hidden",
+      "health_texture_payload_bytes": 262144,
+      "health_texture_updates": 128,
+      "instances": 128,
+      "samples": 120,
+      "visible_draw_calls": 130,
+      "visible_primitives": 21506,
+      "warmup_frames": 30
+    },
+    {
+      "animation_script_ms_median": 0.521,
+      "cpu_render_ms_median": 0.745999991893768,
+      "gpu_render_ms_median": 0.848999977111816,
+      "gpu_timestamps_available": true,
+      "health_indicators": "visible",
+      "health_texture_payload_bytes": 262144,
+      "health_texture_updates": 128,
+      "instances": 128,
+      "samples": 120,
+      "visible_draw_calls": 258,
+      "visible_primitives": 21762,
+      "warmup_frames": 30
+    },
+    {
+      "animation_script_ms_median": 0.531,
+      "cpu_render_ms_median": 0.777999997138977,
+      "gpu_render_ms_median": 0.851000010967255,
+      "gpu_timestamps_available": true,
+      "health_indicators": "visible",
+      "health_texture_payload_bytes": 262144,
+      "health_texture_updates": 128,
+      "instances": 128,
+      "samples": 120,
+      "visible_draw_calls": 258,
+      "visible_primitives": 21762,
+      "warmup_frames": 30
+    },
+    {
+      "animation_script_ms_median": 0.519,
+      "cpu_render_ms_median": 0.586000025272369,
+      "gpu_render_ms_median": 0.833999991416931,
+      "gpu_timestamps_available": true,
+      "health_indicators": "hidden",
+      "health_texture_payload_bytes": 262144,
+      "health_texture_updates": 128,
+      "instances": 128,
+      "samples": 120,
+      "visible_draw_calls": 130,
+      "visible_primitives": 21506,
+      "warmup_frames": 30
+    }
+  ],
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "device": "NVIDIA GeForce GTX 1650",
+  "godot": "4.7.2-stable (steam)",
+  "materials": "Shared body palette; per-unit 64x8 health texture. Hidden/visible comparison with identical articulated units",
+  "measurement_docs": "https://docs.godotengine.org/en/stable/classes/class_renderingserver.html#class-renderingserver-method-viewport-get-measured-render-time-gpu",
+  "order": "hidden,visible,visible,hidden",
+  "renderer": "forward_plus",
+  "scope": "Standalone rendering/animation,128 unchanged health API calls per frame as a stress check; other CPU checks may run concurrently. Excludes navigation,Jolt,AI,world meshes and saves. No full-game FPS claim.",
+  "source_sha256": {
+    "res://project.godot": "9f51655752bca477468dfd70c5a892f810540bfaeefd79ae2412ede233b2d1b6",
+    "res://scripts/humanoid_visual_rig.gd": "ce3b7d036c8c0068a5d389687f059449d0a4f034a9b6f55466fad038cd82549d",
+    "res://scripts/unit_health_indicator.gd": "9189c3d66c43c9968af8cc4704256971d9565ddad94fce23162d77c6409e57e8",
+    "res://tools/health_indicator_render_budget.gd": "195056ba4707d3590e5167d1a820c4f94443b0aeb0b3551d98417991ebc1aff3"
+  },
+  "viewport": [
+    1280,
+    800
+  ]
+}

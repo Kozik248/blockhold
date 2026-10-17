@@ -1,0 +1,11 @@
+# Typed damage — implemented after fractional HP acceptance
+
+A small M5 resistance stage uses the measured M0 mapping: melee 0, piercing 1, explosive 2, suicide 3, magic 4, siege 5, absolute 6. Calculation for the five resisted types is `incoming * (1 - resistance)`. Suicide/absolute bypass that stage. The public Blockhold API rejects undefined type IDs; this is an input boundary, not a claim that Castle Story rejects unmatched values.
+
+Profiles contain version 1 and at most five named resistances, finite between 0 and 1. This first format supports resistance/immunity; vulnerability values and the rest of Castle Story damage blocking/reactions remain out of scope. Empty default profiles retain all existing authored damage and health. Fixture coefficients are authored acceptance scenarios, not observed reference armor values. A shield remains cosmetic under the existing single-sword cost; no free protection is inferred from it.
+
+`take_damage(amount, attacker)` preserves existing melee callers. A separate `take_typed_damage(amount, kind, attacker)` uses fractional HP without rounding. A zero result does not flash, play impact, retarget or trigger death. Valid profiles are copied on assignment and read so callers cannot mutate actor state by editing a returned dictionary. Nonempty profiles survive Save/Load under unit_health_version 1; malformed/unknown profiles fail before world teardown.
+
+Acceptance will check all seven types, fractional melee resistance, immunity with no audio, absolute bypass, defaults, malformed profiles, alias isolation, save migration and hostile actors, plus existing native combat and GPU health/inspector presentation.
+
+`output/m5-typed-damage-verified.json` passed five profiles: 44 CPU and 45 GPU typed-damage checks, strengthened fractional HP/file persistence, native equipment identity and unit orders. The original test used the explicit spawn/reset helper around rearm (which intentionally restores HP/removes role); this fixture was corrected to issue the actual owned command and await Jolt arrival. Both original reports remain retained. The current screenshot `output/typed-unit-damage.png` was visually inspected. Full headless/GPU suites are running against the frozen main source.

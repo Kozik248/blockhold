@@ -1,0 +1,154 @@
+"""Read attack cooldown units and level scaling as metadata, never execute game code."""
+from __future__ import annotations
+import argparse,hashlib,json,math,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'.godot'/'reference-tools'))
+PROF='Brix.Game.AI.Profession'
+INFO='Brix.Game.AI.Nodes.AttackInfo'
+
+def variable_index(value):
+    if type(value) is not int or not 0<=value<=65535:raise ValueError("Invalid CIL variable index")
+    return value
+
+def type_token_row(pe,token):
+    table_name={1:'TypeRef',2:'TypeDef',27:'TypeSpec'}.get(token.table)
+    if table_name is None:raise ValueError('Unsupported type metadata token')
+    table=getattr(pe.net.mdtables,table_name,None)
+    if table is None or type(token.rid) is not int or token.rid<1 or token.rid>len(table.rows):
+        raise ValueError('Type metadata token is out of range')
+    return table.rows[token.rid-1]
+
+def exact(rows,expected):
+    if [(r['op'],r.get('value')) for r in rows]!=expected:raise ValueError('Unsupported cooldown dataflow')
+
+def randomized(rows):
+    exact(rows,[('ldarg.0',None),('ldfld',PROF+'::AttackCooldown'),('ldarg.0',None),
+        ('ldfld',PROF+'::AttackCooldownRandomness'),('neg',None),('ldarg.0',None),
+        ('ldfld',PROF+'::AttackCooldownRandomness'),('call','UnityEngine.Random::Range'),('add',None),('ret',None)])
+    if rows[7].get('signature')!='0002080808':raise ValueError('Random.Range is not verified Int32 overload')
+    return {'expression':'AttackCooldown + Random.Range(-AttackCooldownRandomness, AttackCooldownRandomness)',
+            'random_overload':'Int32 Range(Int32, Int32)','runtime_random_result':None}
+
+def next_frame(rows):
+    exact(rows,[('ldarg.0',None),('dup',None),('ldfld',INFO+'::CurrentFrame'),('ldc.i4.1',None),
+                ('add',None),('stfld',INFO+'::CurrentFrame'),('ret',None)])
+    return {'counter':'CurrentFrame','increment_per_call':1,'seconds_per_increment':None}
+
+def wait_ticks(rows):
+    exact(rows,[('ldarg.0',None),('callvirt','Brix.Game.AI.Labor::get_Occupation'),
+        ('callvirt','Brix.Game.AI.Occupation::get_Profession'),('callvirt',PROF+'::get_RandomizedAttackCooldown'),
+        ('call','Motus.Behavior.Node::WaitForTicks'),('ret',None)])
+    return {'cooldown_consumed_by':'Motus.Behavior.Node.WaitForTicks','unit':'behavior_ticks','seconds':None}
+
+def strike(rows):
+    exact(rows,[('ldarg.0',None),('call',INFO+'::get_Locomotion'),('ldarg.0',None),('ldfld',INFO+'::MeleeTarget'),
+        ('callvirt','UnityEngine.GameObject::GetComponent'),('ldarg.0',None),('ldflda',INFO+'::WantStrikeFrom'),
+        ('call','Brix.Engine.XYZ::ToVector3'),('callvirt','Brix.Game.AI.Locomotion4::DoStrike'),('pop',None),
+        ('ldarg.0',None),('ldarg.0',None),('ldfld',INFO+'::CurrentFrame'),('ldarg.0',None),
+        ('ldfld',INFO+'::Attacker'),('callvirt','Brix.Game.AI.Labor::get_Profession'),
+        ('callvirt',PROF+'::get_RandomizedAttackCooldown'),('add',None),('stfld',INFO+'::NextAttackFrame'),('ret',None)])
+    return {'next_attack_frame':'CurrentFrame + RandomizedAttackCooldown','unit':'behavior_ticks',
+            'calls_DoStrike_before_scheduling':True,'DoStrike_result_discarded':True,'actual_hit_observed':False}
+
+def speed_multiplier(rows):
+    if len(rows)!=12 or not math.isclose(rows[8].get('value',float('inf')),0.3,abs_tol=1e-6):raise ValueError('Unsupported attack level factor')
+    normalized=[dict(x) for x in rows];normalized[8]['value']=0.3
+    exact(normalized,[('ldc.r4',1.0),('ldarg.0',None),('call',PROF+'::get_CharacterLevel'),('ldc.i4.1',None),
+        ('sub',None),('ldc.i4.0',None),('call','UnityEngine.Mathf::Max'),('conv.r4',None),
+        ('ldc.r4',0.3),('mul',None),('add',None),('ret',None)])
+    return {'expression':'1 + max(CharacterLevel - 1, 0) * 0.3','effective_runtime_level':None}
+
+def level_cooldown(rows):
+    # Full prefix has appearance/movement branches. Only this final closed dataflow is interpreted.
+    tail=[('ldarg.0',None),('callvirt','Brix.Network.NetworkGameComponent::get_AssetKey'),
+          ('call','Brix.External.Factories.Factory::Peek'),('callvirt','UnityEngine.GameObject::GetComponent'),
+          ('stloc.2',None),('ldarg.0',None),('ldloc.2',None),('ldfld',PROF+'::AttackCooldown'),('conv.r4',None),
+          ('ldarg.0',None),('call',PROF+'::get_AttackSpeedLevelMultiplier'),('div',None),
+          ('call','UnityEngine.Mathf::RoundToInt'),('stfld',PROF+'::AttackCooldown'),('ret',None)]
+    if len(rows)<len(tail):raise ValueError('Missing level cooldown tail')
+    exact(rows[-len(tail):],tail)
+    # Reject any branch into the interpreted tail: its first instruction must be the only entry.
+    target_offsets={r['offset'] for r in rows[-len(tail)+1:]}
+    for row in rows[:-len(tail)]:
+        if row['op'].startswith(('br','bge','ble','bgt','blt','beq','bne','leave')) and row.get('value') in target_offsets:
+            raise ValueError('Branch enters level cooldown dataflow')
+        if row['op']=='switch' and any(v in target_offsets for v in row.get('value',[])):
+            raise ValueError('Switch enters level cooldown dataflow')
+    return {'expression':'RoundToInt(factory_template.AttackCooldown / AttackSpeedLevelMultiplier)',
+            'base_is_factory_template':True,'repeated_level_setter_compounds_previous_cooldown':False,'effective_runtime_cooldown':None}
+
+CHECKS={PROF+'::get_RandomizedAttackCooldown':randomized,INFO+'::NextFrame':next_frame,
+        'Brix.Game.AI.Nodes.CombatNodes::<AttackLoop>m__3':wait_ticks,INFO+'::Strike':strike,
+        PROF+'::get_AttackSpeedLevelMultiplier':speed_multiplier,PROF+'::set_CharacterLevel':level_cooldown}
+
+def read_reference(installation: Path, checks=None, selectors=None):
+    checks=CHECKS if checks is None else checks
+    import dnfile
+    from dncil.cil.body.reader import read_method_body_from_bytes
+    from dncil.clr.token import Token
+    from dncil.clr.local import Local
+    from dncil.clr.argument import Argument
+    assembly=installation/'Castle Story_Data'/'Managed'/'Assembly-CSharp-firstpass.dll'
+    before=hashlib.sha256(assembly.read_bytes()).hexdigest()
+    pe=dnfile.dnPE(str(assembly));owners={};methods={}
+    for typ in pe.net.mdtables.TypeDef.rows:
+        owner=str(typ.TypeNamespace)+'.'+str(typ.TypeName)
+        for entry in [*typ.FieldList,*typ.MethodList]:owners[id(entry.row)]=owner
+        for entry in typ.MethodList:methods.setdefault(owner+'::'+str(entry.row.Name),[]).append(entry.row)
+    def row_for(value):
+        if value.table==43:return pe.net.mdtables.MethodSpec.rows[value.rid-1].Method.row
+        table={4:'Field',6:'MethodDef',10:'MemberRef'}.get(value.table)
+        if table is None:raise ValueError('Unsupported metadata token')
+        return getattr(pe.net.mdtables,table).rows[value.rid-1]
+    def type_name(row):
+        if hasattr(row,'TypeName'):return str(row.TypeNamespace)+'.'+str(row.TypeName)
+        if hasattr(row,'Signature'):
+            data=row.Signature.value
+            if data[:2] in (bytes([21,18]),bytes([21,17])):
+                first=data[2]
+                if first<128:token=first
+                elif first<192:token=((first&63)<<8)|data[3]
+                else:token=((first&31)<<24)|(data[3]<<16)|(data[4]<<8)|data[5]
+                tag=token&3
+                if tag>2:raise ValueError('Unsupported generic metadata tag')
+                table=('TypeDef','TypeRef','TypeSpec')[tag]
+                return type_name(getattr(pe.net.mdtables,table).rows[(token>>2)-1])
+        raise ValueError('Unsupported metadata owner')
+    def resolve(value):
+        if isinstance(value,(Local,Argument)):return variable_index(value.index)
+        if not isinstance(value,Token):return value
+        if value.table in (1,2,27):return type_name(type_token_row(pe,value))
+        row=row_for(value);owner=owners.get(id(row))
+        if owner is None:
+            cls=row.Class.row
+            owner=type_name(cls)
+        return owner+'::'+str(row.Name)
+    facts={}
+    for full,check in checks.items():
+        candidates=methods.get(full,[])
+        if selectors and full in selectors:candidates=[m for m in candidates if m.Signature.value.hex()==selectors[full]]
+        if len(candidates)!=1:raise ValueError('Missing or ambiguous method: '+full)
+        method=candidates[0];rows=[]
+        for ins in read_method_body_from_bytes(pe.get_data(method.Rva)).instructions:
+            if ins.opcode.name=='nop':continue
+            row={'op':ins.opcode.name,'value':resolve(ins.operand),'offset':ins.offset}
+            if isinstance(ins.operand,Token) and ins.opcode.name in ('call','callvirt'):
+                member=row_for(ins.operand)
+                if hasattr(member,'Signature'):row['signature']=member.Signature.value.hex()
+            rows.append(row)
+        facts[full]={'rva':method.Rva,'facts':check(rows)}
+    if hashlib.sha256(assembly.read_bytes()).hexdigest()!=before:raise ValueError('Assembly changed during metadata read')
+    return {'schema_version':1,'origin':'installed_combat_clock_metadata','runtime_observed':False,
+            'source':{'path':str(assembly),'sha256':before},
+            'methods':facts,'cooldown_seconds':None,'behavior_ticks_per_second':None,
+            'notes':['Only verified dataflow facts and method locators are exported; no game method bodies or assets.',
+                     'Behavior tick units are established; runtime frequency and actual attack intervals are not observed.',
+                     'Existing prototype combat timing is unchanged.']}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--installation',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    args=p.parse_args();result=read_reference(args.installation)
+    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('Verified',len(result['methods']),'combat clock methods; elapsed seconds remain unknown.')
+if __name__=='__main__':main()

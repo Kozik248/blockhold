@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "cases": [
+    {
+      "case": "new",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org\n\nPASS: exported reference catalogue (45 records) to res://output/reference-catalog-reset4.json/.md.\n\n"
+    },
+    {
+      "case": "replace",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org\n\nPASS: exported reference catalogue (45 records) to res://output/reference-catalog-reset4.json/.md.\n\n"
+    },
+    {
+      "case": "outside",
+      "passed": true,
+      "exit_code": 1,
+      "output": "Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org\n\n\nFAIL: invalid artifact name\n"
+    },
+    {
+      "case": "bad_character",
+      "passed": true,
+      "exit_code": 1,
+      "output": "Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org\n\n\nFAIL: invalid artifact name\n"
+    },
+    {
+      "case": "normalized_terminal_newline",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org\n\nPASS: exported reference catalogue (45 records) to res://output/reference-catalog-reset4.json/.md.\n\n"
+    },
+    {
+      "case": "unknown",
+      "passed": true,
+      "exit_code": 1,
+      "output": "Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org\n\n\nFAIL: unknown export argument\n"
+    }
+  ],
+  "records": 45,
+  "snapshot": "output/reference-catalog-reset4.json",
+  "snapshot_sha256": "7b9d0e8ab1c135631914aa0d4daca857f4e5ee5f112d7e30c23dcb737ad2a571",
+  "exporter_sha256": "581d26998898599fb6fc8b2004555de4cf9385907d7ab1b74751830ace686e2c",
+  "user_data_isolation": "D:\\GoDot\\blockhold\\.godot\\reference-export-main-profile",
+  "note": "A terminal newline in this Windows/Godot CLI invocation arrived as the canonical valid name; initial validator incorrectly expected rejection. Final check requires exactly the safe named target. Original expectation failure retained."
+}

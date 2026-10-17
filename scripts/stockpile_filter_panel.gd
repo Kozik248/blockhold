@@ -3,7 +3,7 @@ signal filter_requested(cell: Vector3i, target_id: int, material_key: String, ma
 const INVALID := Vector3i(-1, -1, -1)
 const Economy = preload("res://scripts/economy_catalog.gd")
 const C = preload("res://scripts/block_catalog.gd")
-const KEYS := ["", "stone", "ore", "wood_log", "wood_plank", "sword"]
+var keys: Array[String] = [""]
 var cell := INVALID
 var target_id := 0
 var title: Label
@@ -28,8 +28,7 @@ func _ready() -> void:
 	stock_status.add_theme_font_size_override("font_size", 13)
 	column.add_child(stock_status)
 	kinds = OptionButton.new()
-	for text: String in ["Wszystkie surowce", "Kamień", "Ruda", "Kłody", "Deski", "Miecze"]:
-		kinds.add_item(text)
+	_refresh_kinds()
 	column.add_child(kinds)
 	var row := HBoxContainer.new()
 	column.add_child(row)
@@ -44,7 +43,7 @@ func _ready() -> void:
 	apply_button = Button.new()
 	apply_button.text = "Zastosuj"
 	apply_button.pressed.connect(func():
-		if cell != INVALID: filter_requested.emit(cell, target_id, KEYS[kinds.selected], int(capacity.value)))
+		if cell != INVALID: filter_requested.emit(cell, target_id, keys[kinds.selected], int(capacity.value)))
 	column.add_child(apply_button)
 	var note := Label.new()
 	note.text = "Obecne przedmioty pozostają na stosie.\nFiltr i limit dotyczą kolejnych dostaw."
@@ -54,14 +53,25 @@ func _ready() -> void:
 
 func open_for(world: VoxelWorldManager, selected: Vector3i) -> void:
 	if not world.get_warehouse().has_stockpile(selected): return
+	_refresh_kinds()
 	cell = selected
 	target_id = world.get_construction_id(cell)
 	title.text = "Magazyn · %d, %d, %d" % [cell.x, cell.y, cell.z]
 	var filter := _current_filter(world.get_warehouse())
-	kinds.select(maxi(0, KEYS.find(filter.get("material_key", ""))))
+	kinds.select(maxi(0, keys.find(filter.get("material_key", ""))))
 	capacity.value = int(filter.get("max_count", 4))
 	show()
 	refresh_stock(world)
+
+func _refresh_kinds() -> void:
+	var wanted: Array[String] = [""]
+	wanted.append_array(Economy.resource_keys())
+	if wanted == keys and kinds.item_count == wanted.size(): return
+	keys = wanted
+	kinds.clear()
+	var labels := ["Wszystkie surowce", "Kamień", "Ruda", "Kłody", "Deski", "Miecze"]
+	for index in range(keys.size()):
+		kinds.add_item(labels[index] if index < labels.size() else Economy.resource(keys[index]).name)
 
 func refresh_stock(world: VoxelWorldManager) -> void:
 	if not visible: return

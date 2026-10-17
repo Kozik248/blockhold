@@ -53,7 +53,7 @@ static func build() -> Dictionary:
 			records.append(_record("BH-RECIPE-%d" % id, C.craft_text(type), "recipe",
 				{"station_byte_id": id, "inputs": C.craft_inputs(type),
 				"output_byte_id": int(C.craft_output_material(type)), "output_count": C.craft_output_count(type),
-				"seconds": C.craft_seconds(type), "recipe_key": str(definition.get("recipe_key", ""))},
+				"seconds": C.craft_seconds(type) if C.craft_work_units(type) == 0 else null, "work_units": C.craft_work_units(type) if C.craft_work_units(type) > 0 else null, "recipe_key": str(definition.get("recipe_key", ""))},
 				[path, "res://scripts/economy_catalog.gd", "res://data/economy_catalog.json"],
 				"Dostarcz składniki; zmierz czas, policz wynik i zwrot po anulowaniu oraz odczycie."))
 	var names := {1: "Ziemia — zgodność dawnych zapisów", 2: "Kamień", 3: "Ruda", 4: "Historyczny złoty blok",

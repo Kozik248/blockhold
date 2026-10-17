@@ -82,6 +82,7 @@ func _ready() -> void:
 	_marker = get_node(quarry_marker_path) as QuarryMarker
 	_hud.tool_selected.connect(set_mode)
 	_hud.unit_order_requested.connect(_queue_unit_order)
+	_hud.automatic_targeting_requested.connect(_queue_automatic_targeting)
 	_hud.selection_class_requested.connect(func(role: int): select_role(role, Input.is_key_pressed(KEY_SHIFT)))
 	_hud.selection_group_requested.connect(func(slot: int, storing: bool):
 		if storing: store_selection_group(slot)
@@ -100,6 +101,9 @@ func _ready() -> void:
 		if _world.can_issue_orders(): _clicks.append({"action": "marker_inspect", "screen": Vector2.ZERO, "target_id": id}))
 	_hud.production_policy_edit_requested.connect(_queue_production_policy_edit)
 	_hud.stockpile_filter_requested.connect(_queue_stockpile_filter)
+	_hud.station_recipe_panel.command_requested.connect(func(command: Dictionary):
+		if _world.can_issue_orders() and not get_tree().paused:
+			_clicks.append({"screen":Vector2.ZERO,"action":"recipe_command","command":command.duplicate(true)}))
 	_hud.block_selected.connect(select_block)
 	_hud.quarry_size_changed.connect(_on_quarry_size_changed)
 	_hud.quarry_confirmed.connect(_confirm_quarry)
@@ -128,6 +132,9 @@ func _ready() -> void:
 	var gate_tool := preload("res://scripts/gate_tool.gd").new()
 	gate_tool.name = "GateTool"
 	add_child(gate_tool)
+	var rack_tool := preload("res://scripts/rack_loadout_tool.gd").new()
+	rack_tool.name = "RackLoadoutTool"
+	add_child(rack_tool)
 
 
 func _ghost_material(color: Color) -> StandardMaterial3D:
@@ -140,6 +147,8 @@ func _ghost_material(color: Color) -> StandardMaterial3D:
 
 
 func set_mode(next_mode: int) -> void:
+	var rack_tool := get_node_or_null("RackLoadoutTool")
+	if rack_tool != null: rack_tool._cancel()
 	_unit_point_order = -1
 	_clicks.clear()
 	_cancel_selection_drag()
@@ -462,6 +471,16 @@ func _handle_world_click(click: Dictionary) -> void:
 		_world.execute_game_command(command)
 		_hud.production_queue_panel.refresh(_world.get_node("TaskManager"))
 		return
+	if click.get("action", "") == "recipe_command":
+		var result := _world.execute_game_command(click.command)
+		if result.accepted > 0:
+			_hud.set_status("Przyjęto %d osobnych zleceń zestawu." % int(result.accepted) if click.command.payload.has("bundle_key") else "Wybrany produkt przyjęty do produkcji.")
+		elif result.reason == "queue_capacity":
+			_hud.set_status("Kolejka jest pełna. Zmniejsz liczbę partii lub poczekaj na ukończenie zleceń.")
+		else:
+			_hud.set_status("Stanowisko lub zapis świata zmieniły się. Wybierz stację ponownie.")
+		_hud.production_queue_panel.refresh(_world.get_task_manager())
+		return
 	if click.get("action", "") == "intent_priority":
 		var command := _world.make_game_command(GameCommand.Kind.SET_INTENT_PRIORITY, [], Vector3i.ZERO,
 			int(click.intent_id), 0, {"priority": int(click.priority)})
@@ -501,6 +520,13 @@ func _handle_world_click(click: Dictionary) -> void:
 			else ("Zlecenie wznowione" if bool(click.active) else "Zlecenie wstrzymane; materiały są zwalniane") if result.accepted > 0 else "Zlecenie jest już niedostępne")
 		_hud.production_queue_panel.refresh(_world.get_node("TaskManager"))
 		return
+	if click.get("action", "") == "automatic_targeting":
+		var command: Dictionary = click.command.duplicate(true)
+		command.id = _world.make_game_command(GameCommand.Kind.SET_AUTOMATIC_TARGETING,command.actors,Vector3i.ZERO,0,0,command.payload).id
+		var result := _world.execute_game_command(command)
+		_show_order_result(result,command.actors.size(),"Wybór nowych celów")
+		_refresh_unit_panel()
+		return
 	if click.get("action", "") == "unit_order":
 		_issue_selected_unit_order(int(click.kind))
 		return
@@ -538,6 +564,7 @@ func _handle_world_click(click: Dictionary) -> void:
 	match int(click["mode"]):
 		Mode.SELECT:
 			if get_node("GateTool").inspect_at(screen): return
+			if get_node("RackLoadoutTool").inspect_at(screen): return
 			_begin_selection_drag(screen)
 		Mode.MINE:
 			var tree := _world.pick_tree(screen)
@@ -569,6 +596,9 @@ func _handle_world_click(click: Dictionary) -> void:
 				return
 			var batches := int(click.get("batches", 1))
 			var production_mode := int(click.get("production_mode", 0))
+			if production_mode != 3 and _hud.station_recipe_panel.open_for(_world,cell,batches,production_mode):
+				_hud.set_status("Wybierz produkt tego stanowiska.")
+				return
 			if production_mode != 0:
 				var payload := {"mode": 0 if production_mode == 3 else production_mode,
 					"limit": batches, "active": production_mode != 3}
@@ -843,7 +873,8 @@ func _refresh_unit_panel() -> void:
 	for worker: WorkerAI in selected_workers:
 		if is_instance_valid(worker) and worker.role == WorkerAI.Role.KNIGHT:
 			knights += 1
-	_hud.update_unit_selection(selected_workers.size(), knights, mode == Mode.SELECT)
+	_hud.update_unit_selection(selected_workers.size(), knights, mode == Mode.SELECT, selected_workers.filter(func(worker: WorkerAI): return is_instance_valid(worker) and worker.automatic_targeting).size())
+	_hud.update_unit_details(selected_workers)
 
 
 func select_role(role: int, additive: bool = false) -> void:
@@ -873,6 +904,16 @@ func recall_selection_group(slot: int, additive: bool = false) -> void:
 	set_mode(Mode.SELECT)
 	set_selected_workers(chosen)
 	_hud.set_status("Grupa %d: wybrano %d jednostek" % [slot, selected_workers.size()])
+
+
+func _queue_automatic_targeting(enabled: bool) -> void:
+	if not _world.can_issue_orders() or get_tree().paused: return
+	_prune_selection()
+	var ids: Array[int] = []
+	for worker: WorkerAI in selected_workers: ids.append(_world.get_entity_id(worker))
+	if ids.is_empty(): return
+	var command := _world.make_game_command(GameCommand.Kind.SET_AUTOMATIC_TARGETING,ids,Vector3i.ZERO,0,0,{"enabled":enabled})
+	_clicks.append({"screen":Vector2.ZERO,"action":"automatic_targeting","command":command})
 
 
 func _queue_unit_order(kind: int) -> void:
@@ -1208,6 +1249,7 @@ func _update_build_preview() -> void:
 
 
 func _on_world_reset() -> void:
+	if is_instance_valid(_hud.station_recipe_panel): _hud.station_recipe_panel.close()
 	block_rotation = 0
 	clear_selection()
 	set_mode(Mode.SELECT)
@@ -1248,7 +1290,7 @@ func _cancel_world_clicks() -> void:
 	# Release nad HUD anuluje gest terenu, ale SpinBox emituje wartość na press.
 	# Zachowaj jawne polecenia kontrolek aż do kroku fizyki.
 	for index in range(_clicks.size() - 1, -1, -1):
-		if _clicks[index].get("action", "") not in ["unit_order", "intent_priority", "intent_edit", "policy_edit", "stockpile_filter", "marker_activity", "marker_limit", "marker_filter", "marker_staffing", "marker_inspect"]:
+		if _clicks[index].get("action", "") not in ["unit_order", "automatic_targeting", "intent_priority", "intent_edit", "policy_edit", "recipe_command", "stockpile_filter", "marker_activity", "marker_limit", "marker_filter", "marker_staffing", "marker_inspect"]:
 			_clicks.remove_at(index)
 
 func _clear_pending_input() -> void:

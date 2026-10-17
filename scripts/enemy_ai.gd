@@ -1,5 +1,10 @@
 class_name EnemyAI
 extends CharacterBody3D
+const Regeneration = preload("res://scripts/unit_regeneration.gd")
+var _regeneration: Dictionary = Regeneration.create()
+const HealthValues = preload("res://scripts/unit_health_values.gd")
+const DamageProfile = preload("res://scripts/unit_damage_profile.gd")
+var _damage_profile: Dictionary = DamageProfile.create()
 var faction_id: int = Faction.Id.HOSTILE
 ## Ruch po podporach jak u pracownika. Kosztowna krawędź oblężenia jest
 ## tylko planem: przed ruchem wróg musi fizycznie usunąć wszystkie przeszkody.
@@ -19,13 +24,13 @@ enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT, FA
 @export_range(0.01, 30.0) var wall_attack_seconds := 2.0
 @export_range(0.01, 30.0) var crystal_attack_seconds := 1.0
 @export_range(1, 1000) var crystal_damage := 10
-@export_range(1, 1000) var max_health := 80
+@export_range(1, 1000) var max_health: float = 80.0
 @export_range(0.01, 30.0) var melee_attack_seconds := 1.5
 @export_range(1, 1000) var melee_damage := 20
 @export_range(1, 60, 1) var ai_tick_interval := 12
 @export var kill_z := -30.0
 
-var health := 80
+var health: float = 80.0
 var state: State = State.MOVING_TO_CRYSTAL
 var current_cell := Vector3i.ZERO
 var is_moving := false
@@ -57,21 +62,27 @@ var polling_metrics := {"knight_scans": 0, "path_queries": 0, "wall_visibility_c
 
 
 func serialize() -> Dictionary:
-	return {
+	var record := {
 		"position": global_position, "transform": global_transform,
-		"cell": current_cell, "health": health, "max_health": max_health,
+		"cell": current_cell, "health": HealthValues.save_number(health), "max_health": HealthValues.save_number(max_health),
 		"segment": {"at_anchor": _at_anchor, "target": _segment_to,
 			"waypoints": _waypoints.duplicate(), "waypoint_index": _waypoint_index},
 		"falling": state == State.FALLING, "velocity": velocity,
 	}
+	if not _damage_profile.resistances.is_empty(): record.damage_profile = get_damage_profile()
+	if _regeneration.rate > 0.0: record.regeneration = _regeneration.duplicate(true)
+	return record
 
 
 ## Odtwarzamy geometrię rozpoczętego kroku, ale nie dawny cel walki ani
 ## licznik uderzenia. Oblężenie ponownie wyliczy cel z odbudowanego świata.
 func deserialize(data: Dictionary) -> void:
+	_regeneration = data.get("regeneration",Regeneration.create()).duplicate(true)
+	_damage_profile = DamageProfile.create()
+	if DamageProfile.valid(data.get("damage_profile")): _damage_profile = data.damage_profile.duplicate(true)
 	current_cell = data.get("cell", current_cell)
-	max_health = maxi(1, int(data.get("max_health", max_health)))
-	health = clampi(int(data.get("health", max_health)), 0, max_health)
+	max_health = maxf(1.0, float(data.get("max_health", max_health)))
+	health = clampf(float(data.get("health", max_health)), 0.0, max_health)
 	var saved_transform: Transform3D = data.get("transform", global_transform)
 	global_transform = saved_transform
 	global_position = data.get("position", saved_transform.origin)
@@ -115,7 +126,7 @@ func _ready() -> void:
 	_feedback = VisualFeedback.new()
 	_feedback.name = "VisualFeedback"
 	add_child(_feedback)
-	_feedback.configure(self)
+	_feedback.configure(self,true)
 
 
 func configure(pathfinder: VoxelPathfinder, world: Node3D, crystal: Node3D, start_cell: Vector3i,
@@ -164,12 +175,20 @@ func is_alive() -> bool:
 	return _configured and not _dead and health > 0 and is_inside_tree() and not is_queued_for_deletion()
 
 
-func take_damage(amount: int, attacker: Node3D = null) -> void:
-	if amount <= 0 or not is_alive():
+func take_damage(amount: float, attacker: Node3D = null) -> void:
+	take_typed_damage(amount,DamageProfile.Kind.MELEE,attacker)
+
+
+func take_typed_damage(amount: float, kind: int, attacker: Node3D = null) -> void:
+	amount = DamageProfile.apply(amount,kind,_damage_profile)
+	if not HealthValues.valid_amount(amount) or not is_alive():
 		return
 	_feedback.flash_hit()
 	_world.spawn_hit_feedback(global_position + Vector3.UP * 0.9)
-	health = maxi(0, health - amount)
+	_regeneration.damage_age = 0.0
+	health = HealthValues.damage(health,amount)
+	_feedback.update_health(health,max_health,true)
+	_world.play_world_sound(preload("res://scripts/audio_manager.gd").UNIT_HIT,global_position+Vector3.UP*0.9)
 	if health == 0:
 		_die(true)
 	elif _is_knight(attacker) and CombatRules.can_melee(self, attacker):
@@ -177,6 +196,15 @@ func take_damage(amount: int, attacker: Node3D = null) -> void:
 		if state != State.FALLING:
 			_engage(attacker)
 
+
+
+func heal(amount: float) -> float:
+	if not is_alive(): return 0.0
+	var previous := health
+	health = HealthValues.healed(health,max_health,amount)
+	if health == previous: return 0.0
+	_feedback.update_health(health,max_health)
+	return health-previous
 
 func despawn() -> void:
 	# Reset i klawisz czyszczenia sceny nie są zwycięstwem: nie generują łupu.
@@ -191,6 +219,7 @@ func _die(drop_loot: bool, counts_as_defeat: bool = true) -> void:
 	is_moving = false
 	velocity = Vector3.ZERO
 	_combat_target = null
+	if drop_loot: _world.spawn_unit_death_feedback(self)
 	hide()
 	# Flaga śmierci jest ustawiona PRZED sygnałem i spawnem; jeden wróg = jeden łup.
 	if drop_loot and is_inside_tree() and is_instance_valid(_world) \
@@ -251,6 +280,8 @@ func _physics_process(delta: float) -> void:
 	if global_position.y < kill_z:
 		_die(false) # Łup w pustce jest nieosiągalny, więc nie tworzymy go.
 		return
+	_tick_regeneration(delta)
+	_feedback.begin_tick()
 	var support := Locomotion.support_cell(self, _world)
 	var stepping := state == State.MOVING_TO_CRYSTAL \
 		and Locomotion.allows_air_transition(self, _world, _pathfinder,
@@ -268,6 +299,7 @@ func _physics_process(delta: float) -> void:
 		support = Locomotion.support_cell(self, _world)
 		if is_on_floor() and support.x >= 0:
 			_recover_after_landing(support)
+		_feedback.update_motion(false,delta)
 		return
 	# Jeden ruch fizyczny także podczas czekania, bicia muru oraz walki.
 	# _tick_grounded_ai() może wcześnie wrócić, ale nie pomija grawitacji.
@@ -275,6 +307,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
 	is_moving = false
+	var visual_start := global_position
 	_tick_grounded_ai(delta)
 	if not _movement_applied:
 		Locomotion.tick_idle(self, delta)
@@ -288,6 +321,8 @@ func _physics_process(delta: float) -> void:
 			current_cell, _segment_to, _at_anchor)
 	if not stepping and (support.x < 0 or not is_on_floor()):
 		_enter_falling()
+	var visual_delta := Vector2(global_position.x - visual_start.x,global_position.z - visual_start.z)
+	_feedback.update_motion(state != State.FALLING and is_moving and visual_delta.length_squared() > 0.000001,delta)
 
 
 func _tick_grounded_ai(delta: float) -> void:
@@ -301,9 +336,11 @@ func _tick_grounded_ai(delta: float) -> void:
 	if _at_anchor and current_cell == _crystal.cell and _pathfinder.is_walkable(current_cell):
 		_set_state(State.ATTACKING_CRYSTAL)
 		_attack_time += delta
+		_feedback.set_combat(_crystal.global_position,_attack_time / maxf(0.001,crystal_attack_seconds))
 		if _attack_time >= crystal_attack_seconds:
 			_attack_time = 0.0
 			_crystal.take_damage(crystal_damage)
+			_feedback.confirm_attack_contact()
 		return
 	# Graf może zmienić się dla całej fali jednocześnie. Przeliczenia trasy
 	# mają osobne fazy, ale aktualny krok nadal jest sprawdzany co tick.
@@ -338,10 +375,13 @@ func _tick_grounded_ai(delta: float) -> void:
 
 
 func _is_knight(candidate: Node3D) -> bool:
-	return is_instance_valid(candidate) and not candidate.is_queued_for_deletion() \
-		and candidate.is_inside_tree() \
-		and candidate.has_method("is_alive") and candidate.is_alive() \
+	return (
+		is_instance_valid(candidate) and not candidate.is_queued_for_deletion()
+		and candidate.is_inside_tree()
+		and candidate.has_method("is_alive") and candidate.is_alive()
 		and candidate.get("role") == 1 and candidate.get("_world") == _world
+		and Faction.are_hostile(faction_id, candidate.get("faction_id"))
+	)
 
 
 func _heavy_poll_ready() -> bool:
@@ -390,10 +430,12 @@ func _tick_combat(delta: float) -> bool:
 		return false
 	_engage(target)
 	_attack_time += delta
+	_feedback.set_combat(target.global_position,_attack_time / maxf(0.001,melee_attack_seconds))
 	if _attack_time >= melee_attack_seconds:
 		# Maksymalnie jeden cios na tick; pauza nie kumuluje serii ciosów.
 		_attack_time = 0.0
 		target.take_damage(melee_damage, self)
+		_feedback.confirm_attack_contact()
 	return true
 
 
@@ -458,6 +500,8 @@ func _attack_wall(next_cell: Vector3i, delta: float) -> void:
 		_awaiting_removal = false
 	_set_state(State.ATTACKING_WALL)
 	_attack_time += delta
+	if not _awaiting_removal:
+		_feedback.set_combat(_world.to_global(Vector3(_wall_cell)+Vector3.ONE*0.5),_attack_time / maxf(0.001,wall_attack_seconds))
 	if _awaiting_removal:
 		# Kolejka świata przetwarza usunięcie w następnym ticku; nadal stoimy.
 		# Ponowienie pomaga również, gdy inny system chwilowo odrzuci żądanie.
@@ -516,3 +560,24 @@ func _set_state(value: State) -> void:
 	state = value
 	_attack_time = 0.0
 	state_changed.emit(state)
+
+func configure_damage_profile(profile: Dictionary) -> bool:
+	if not DamageProfile.valid(profile): return false
+	_damage_profile = profile.duplicate(true)
+	return true
+
+func get_damage_profile() -> Dictionary:
+	return _damage_profile.duplicate(true)
+
+func configure_regeneration(profile: Dictionary) -> bool:
+	if not Regeneration.valid_profile(profile): return false
+	_regeneration = Regeneration.create(float(profile.rate),float(profile.delay))
+	return true
+
+func get_regeneration_state() -> Dictionary:
+	return _regeneration.duplicate(true)
+
+func _tick_regeneration(delta: float) -> void:
+	if not is_alive() or _regeneration.rate <= 0.0: return
+	var amount := Regeneration.advance(_regeneration,delta)
+	if amount > 0.0: heal(amount)

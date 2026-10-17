@@ -2,6 +2,7 @@ extends RefCounted
 ## Walidacja całego dokumentu PRZED skasowaniem choć jednej encji.
 const Integrity = preload("res://scripts/structural_integrity_manager.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
+const Loadout = preload("res://scripts/equipment_loadout.gd")
 const Equipment = preload("res://scripts/equipment_catalog.gd")
 const MAX_ENTITIES := Integrity.VOLUME
 const LEGACY_DIMENSIONS := Vector3i(64, 48, 64)
@@ -88,13 +89,16 @@ static func _entity_identity(data: Dictionary) -> bool:
 static func _equipment_identity(data: Dictionary, header: Variant, seen: Dictionary) -> bool:
 	for key: String in ["workers", "racks"]:
 		for record: Dictionary in data.get(key, []):
+			if record.has("equipment_loadout"):
+				if header == null or header.version < 5 or not _loadout_identity(record,key,header,seen): return false
+				continue
 			if not record.has("equipment_resource_id"):
 				if header != null and header.version >= 5: return false
 				if record.has("equipment_key") and record.equipment_key != "": return false
 				continue # Earlier schemas owned a sword by role/charge; allocate once on restore.
 			var owns_item := false
 			if key == "workers":
-				if not _integer(record.get("role"), 0, 1) or not _integer(record.get("health"), 0, 10000): return false
+				if not _integer(record.get("role"), 0, 1) or not _number(record.get("health"), 0, 10000): return false
 				owns_item = record.role == 1 and record.health > 0
 			else:
 				if not _integer(record.get("charges"), 0, 1): return false
@@ -109,6 +113,22 @@ static func _equipment_identity(data: Dictionary, header: Variant, seen: Diction
 				continue
 			if header == null or not _integer(id, 1, header.next_id - 1) or seen.has(id): return false
 			seen[id] = true
+	return true
+
+
+static func _loadout_identity(record: Dictionary, key: String, header: Dictionary, seen: Dictionary) -> bool:
+	var manifest: Variant = record.equipment_loadout
+	if not Loadout.valid(manifest,key == "workers"): return false
+	if key == "workers":
+		if not _integer(record.get("role"),1,1) or not _number(record.get("health"),0,10000) or record.health <= 0: return false
+	else:
+		if not _integer(record.get("charges"),0,1) or record.charges != (1 if Loadout.valid(manifest,true) else 0): return false
+	var weapon := Loadout.weapon_id(manifest)
+	if not _integer(record.get("equipment_resource_id"),weapon,weapon) or not record.get("equipment_key") is String \
+			or record.equipment_key != (manifest.key if weapon > 0 else ""): return false
+	for item: Dictionary in manifest.items:
+		if not _integer(item.resource_id,1,header.next_id-1) or seen.has(item.resource_id): return false
+		seen[item.resource_id] = true
 	return true
 
 
@@ -150,8 +170,10 @@ static func normalize_world(data: Dictionary) -> Dictionary:
 
 
 static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Error:
+	if data.has("unit_health_version") and not _integer(data.unit_health_version,1,1): return ERR_FILE_CORRUPT
 	if not Catalog.Economy.valid_snapshot(data):
 		return ERR_FILE_CORRUPT
+	var maximum_materials := Catalog.Economy.MAX_BUILD_INPUTS if data.has("construction_materials_version") else 16
 	if data.has("tutorial_progress") and (not data.has("game_session") \
 			or not preload("res://scripts/tutorial_progress.gd").valid(data.tutorial_progress)):
 		return ERR_FILE_CORRUPT
@@ -221,8 +243,8 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 		if data.voxels[i] != Catalog.BlockType.AIR and (data.pending_voxels[i] != Catalog.BlockType.AIR or data.blueprints_voxels[i] != Catalog.BlockType.AIR) \
 				or data.pending_voxels[i] != Catalog.BlockType.AIR and data.blueprints_voxels[i] != Catalog.BlockType.AIR:
 			return ERR_FILE_CORRUPT
-	if not _placements(data.get("block_states"), data.voxels, false, dimensions) \
-			or not _placements(data.get("blueprint_states"), data.blueprints_voxels, true, dimensions):
+	if not _placements(data.get("block_states"), data.voxels, false, dimensions,maximum_materials) \
+			or not _placements(data.get("blueprint_states"), data.blueprints_voxels, true, dimensions,maximum_materials):
 		return ERR_FILE_CORRUPT
 	var integrity: Variant = data.get("integrity")
 	if not integrity is Dictionary or not integrity.get("use_ground") is bool or not _cells(integrity.get("anchors"), dimensions):
@@ -235,7 +257,7 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 				return ERR_FILE_CORRUPT
 			if key == "pending_rotations" and not _rotation(data[key][cell]):
 				return ERR_FILE_CORRUPT
-			if key == "pending_salvage" and not _materials(data[key][cell], true):
+			if key == "pending_salvage" and not _materials(data[key][cell], true,maximum_materials):
 				return ERR_FILE_CORRUPT
 	if not _cells(data.get("queued_removals"), dimensions) or not _number(data.get("collapse_remaining"), 0.0, 10.0):
 		return ERR_FILE_CORRUPT
@@ -268,7 +290,7 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 			return ERR_FILE_CORRUPT
 		if marker.has("auto_workers") and not _integer(marker.auto_workers, 0, 4096): return ERR_FILE_CORRUPT
 		if marker.has("staffing_priority") and not _integer(marker.staffing_priority, -10, 10): return ERR_FILE_CORRUPT
-		if marker.has("material_filter") and not _integer(marker.material_filter, 0, 31 if marker.task_type == 2 else 15):
+		if marker.has("material_filter") and not _integer(marker.material_filter, 0, Catalog.Economy.all_group_mask() if marker.task_type == 2 else 15):
 			return ERR_FILE_CORRUPT
 		if marker.task_type == 1 and marker.get("material_filter", 15) != 15:
 			return ERR_FILE_CORRUPT
@@ -278,11 +300,13 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 				or size.y > anchor.y + 1 or size.z > dimensions.z - anchor.z:
 			return ERR_FILE_CORRUPT
 	for unit: Variant in data.workers:
-		if not _unit(unit, dimensions) or not _integer(unit.get("role"), 0, 1) \
-				or not _integer(unit.get("carried_material"), Catalog.BlockType.AIR, Catalog.BlockType.SWORD) or not unit.get("autonomy_enabled") is bool:
+		if not _unit(unit, dimensions, int(data.get("unit_health_version",0))) or not _integer(unit.get("role"), 0, 1) \
+				or not _material(unit.get("carried_material"), true) or not unit.get("autonomy_enabled") is bool \
+				or (unit.has("automatic_targeting") and not unit.automatic_targeting is bool) \
+				or (unit.has("work_cycle_seconds") and not _number(unit.work_cycle_seconds,0.1,2.0)):
 			return ERR_FILE_CORRUPT
 	for unit: Variant in data.enemies:
-		if not _unit(unit, dimensions):
+		if not _unit(unit, dimensions, int(data.get("unit_health_version",0))):
 			return ERR_FILE_CORRUPT
 	var tree_cells: Dictionary = {}
 	for tree: Variant in data.trees:
@@ -292,8 +316,8 @@ static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Erro
 		tree_cells[tree.cell] = true
 	for body: Variant in data.debris:
 		if not body is Dictionary or not _entity_transform(body) \
-				or not _integer(body.get("material_id"), Catalog.BlockType.DIRT, Catalog.BlockType.SWORD) \
-				or not _integer(body.get("resource_type"), 0, 4) \
+				or not _material(body.get("material_id")) \
+				or not _integer(body.get("resource_type"), 0, Catalog.Economy.group_count() - 1) \
 				or not body.get("stored") is bool or not body.get("sleeping") is bool \
 				or not body.get("full_size") is bool \
 				or not _vector(body.get("linear_velocity")) or not _vector(body.get("angular_velocity")):
@@ -403,9 +427,10 @@ static func _production_policies(data: Dictionary, dimensions: Vector3i) -> bool
 		if not preload("res://scripts/production_policy.gd").valid(record) or not _cell(record.cell, false, dimensions) \
 				or seen.has(record.cell) or not blocks.has(record.cell): return false
 		var block: Dictionary = blocks[record.cell]
+		var recipe_key := str(record.get("recipe_key", ""))
 		if int(block.get("construction_id", 0)) != record.target_id \
-				or Catalog.craft_inputs(int(block.id) as Catalog.BlockType).is_empty() \
-				or record.work_seconds > Catalog.craft_seconds(int(block.id) as Catalog.BlockType): return false
+				or Catalog.craft_inputs(int(block.id) as Catalog.BlockType, recipe_key).is_empty() \
+				or not _craft_progress(record,int(block.id) as Catalog.BlockType,recipe_key): return false
 		seen[record.cell] = true
 	return true
 
@@ -480,10 +505,12 @@ static func _task_intents(data: Dictionary, dimensions: Vector3i) -> bool:
 			4, 5:
 				if target.is_empty() or target.anchor != record.cell or record.material != 0:
 					return false
-				var output := Catalog.craft_output_material(target.id as Catalog.BlockType)
+				var recipe_key := str(record.get("recipe_key", ""))
+				var output := Catalog.craft_output_material(target.id as Catalog.BlockType, recipe_key)
 				if output == Catalog.BlockType.AIR or (record.kind == 5) != (output == Catalog.BlockType.SWORD):
 					return false
-				duration = Catalog.craft_seconds(target.id as Catalog.BlockType)
+				duration = Catalog.craft_seconds(target.id as Catalog.BlockType, recipe_key)
+				if not _craft_progress(record,target.id as Catalog.BlockType,recipe_key): return false
 			7:
 				if data.crystal.get("entity_id") != record.target_id or data.crystal.cell != record.cell \
 						or data.crystal.health <= 0 or not data.crystal.active or record.material != 0 \
@@ -505,7 +532,7 @@ static func _task_intents(data: Dictionary, dimensions: Vector3i) -> bool:
 
 
 static func _placements(records: Variant, buffer: PackedByteArray, blueprints: bool,
-		dimensions: Vector3i = Integrity.DIMENSIONS) -> bool:
+		dimensions: Vector3i = Integrity.DIMENSIONS, maximum_materials: int = 16) -> bool:
 	if not records is Array or records.size() > dimensions.x * dimensions.y * dimensions.z:
 		return false
 	var seen: Dictionary = {}
@@ -519,8 +546,8 @@ static func _placements(records: Variant, buffer: PackedByteArray, blueprints: b
 		if record.has("footprint_dimensions") and (not record.footprint_dimensions is Vector3i \
 				or record.footprint_dimensions != Catalog.dimensions(int(record.id) as Catalog.BlockType)):
 			return false
-		if not blueprints and (not _integer(record.get("material"), Catalog.BlockType.DIRT, Catalog.BlockType.SWORD) \
-				or not _materials(record.get("materials"))):
+		if not blueprints and (not _material(record.get("material")) \
+				or not _materials(record.get("materials"),false,maximum_materials)):
 			return false
 		for offset: Vector3i in Catalog.footprint(int(record.id) as Catalog.BlockType, record.rotation):
 			var cell: Vector3i = record.anchor + offset
@@ -542,7 +569,7 @@ static func _warehouse_records(records: Array, debris: Array, voxels: PackedByte
 	for stack: Variant in records:
 		if not stack is Dictionary or not _cell(stack.get("cell"), false, dimensions) or cells.has(stack.cell) \
 				or voxels[_index_of(stack.cell, dimensions)] != Catalog.BlockType.STOCKPILE \
-				or not _integer(stack.get("stored_type"), -1, 4) or not _integer(stack.get("current_count"), 0, 4) \
+				or not _integer(stack.get("stored_type"), -1, Catalog.Economy.group_count() - 1) or not _integer(stack.get("current_count"), 0, 4) \
 				or not stack.get("item_indices") is Array or stack.item_indices.size() != stack.current_count:
 			return false
 		if (stack.current_count == 0) != (stack.stored_type == -1):
@@ -573,10 +600,20 @@ static func _workstations(records: Array, voxels: PackedByteArray,
 	return true
 
 
-static func _unit(record: Variant, dimensions: Vector3i = Integrity.DIMENSIONS) -> bool:
+static func _unit(record: Variant, dimensions: Vector3i = Integrity.DIMENSIONS, health_version: int = 0) -> bool:
 	if not record is Dictionary or not _entity_transform(record) or not _cell(record.get("cell"), false, dimensions) \
-			or not _integer(record.get("max_health"), 1, 10000) or not _integer(record.get("health"), 1, record.max_health):
+			or not _health_pair(record, health_version):
 		return false
+	if Loadout.valid(record.get("equipment_loadout"),true) and Equipment.health_bonus_for(record.equipment_loadout) > 0 and not record.has("equipment_health"): return false
+	if record.has("equipment_health"):
+		var stats: Variant = record.equipment_health
+		if health_version != 1 or not stats is Dictionary or stats.size() != 3 or not _integer(stats.get("version"),1,1) \
+				or not _number(stats.get("base_maximum"),1,10000) or not _integer(stats.get("bonus"),1,8000) \
+				or not _integer(record.get("role"),1,1) or not Loadout.valid(record.get("equipment_loadout"),true) \
+				or stats.bonus != Equipment.health_bonus_for(record.equipment_loadout) or record.max_health != stats.base_maximum+stats.bonus:
+			return false
+	if record.has("regeneration") and (health_version != 1 or not preload("res://scripts/unit_regeneration.gd").valid_state(record.regeneration)): return false
+	if record.has("damage_profile") and (health_version != 1 or not preload("res://scripts/unit_damage_profile.gd").valid(record.damage_profile)): return false
 	if (record.has("falling") and not record.falling is bool) \
 			or (record.has("velocity") and not _vector(record.velocity)):
 		return false
@@ -649,11 +686,11 @@ static func _cells(values: Variant, dimensions: Vector3i = Integrity.DIMENSIONS)
 	return true
 
 
-static func _materials(values: Variant, allow_empty: bool = false) -> bool:
-	if not values is Array or values.size() > 16 or (not allow_empty and values.is_empty()):
+static func _materials(values: Variant, allow_empty: bool = false, maximum: int = 16) -> bool:
+	if not values is Array or values.size() > maximum or (not allow_empty and values.is_empty()):
 		return false
 	for value: Variant in values:
-		if not _integer(value, Catalog.BlockType.DIRT, Catalog.BlockType.SWORD):
+		if not _material(value):
 			return false
 	return true
 
@@ -663,10 +700,19 @@ static func _voxel_id(id: int) -> bool:
 	return id >= Catalog.BlockType.DIRT and id <= Catalog.BlockType.SWORD or Catalog.is_buildable(id as Catalog.BlockType)
 
 
-static func _resource_type(material: Catalog.BlockType) -> DebrisBlock.ResourceType:
-	match material:
-		Catalog.BlockType.ORE, Catalog.BlockType.GOLD: return DebrisBlock.ResourceType.ORE_CHUNK
-		Catalog.BlockType.WOOD_LOG: return DebrisBlock.ResourceType.WOOD_LOG
-		Catalog.BlockType.WOOD_PLANK: return DebrisBlock.ResourceType.WOOD_PLANK
-		Catalog.BlockType.SWORD: return DebrisBlock.ResourceType.SWORD
-	return DebrisBlock.ResourceType.STONE_CHUNK
+static func _resource_type(material: Catalog.BlockType) -> int:
+	return Catalog.Economy.stack_group_for_material(int(material))
+
+static func _material(value: Variant, allow_air: bool = false) -> bool:
+	return value is int and ((allow_air and value == 0) or Catalog.is_resource_material(value as Catalog.BlockType))
+
+static func _health_pair(record: Dictionary, version: int) -> bool:
+	if version == 0:
+		return _integer(record.get("max_health"),1,10000) and _integer(record.get("health"),1,record.max_health)
+	return _number(record.get("max_health"),1.0,10000.0) and _number(record.get("health"),0.0,record.max_health) and record.health > 0.0
+
+static func _craft_progress(record: Dictionary, station: Catalog.BlockType, recipe_key: String) -> bool:
+	var total := Catalog.craft_work_units(station,recipe_key)
+	if total > 0:
+		return record.version == 3 and record.get("work_units") is int and record.work_units >= 0 and record.work_units <= total and record.work_seconds == 0.0
+	return record.version != 3 and not record.has("work_units") and record.work_seconds <= Catalog.craft_seconds(station,recipe_key)

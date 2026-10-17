@@ -28,6 +28,7 @@ var _last_command_id: int = 0
 var _marker_drag_states: Dictionary = {} # EntityId -> authoritative gesture snapshot.
 ## Świat 128×64×128. Voxel = bajt danych, nie osobny Node3D.
 
+signal map_geometry_changed(cells: Array[Vector3i])
 signal blueprints_changed
 signal planning_history_changed
 var planning_history = preload("res://scripts/blueprint_history.gd").new()
@@ -498,6 +499,8 @@ func serialize() -> Dictionary:
 		_ensure_pending_resource_ids(_pending[index])
 	var snapshot := {
 		"dimensions": DIMENSIONS, "transform": global_transform, "preset": preset,
+		"unit_health_version": preload("res://scripts/unit_health_values.gd").VERSION,
+		"construction_materials_version": Blocks.Economy.CONSTRUCTION_MATERIALS_VERSION,
 		"entity_identity": {"version": 5, "next_id": _entity_registry.next_id},
 		"pending_group_orders": group_orders.serialize(),
 		"selection_groups": selection_groups.serialize(),
@@ -711,7 +714,7 @@ func deserialize(data: Dictionary) -> Error:
 		marker.set_work_enabled(record.get("work_enabled", true))
 		marker.set_worker_limit(record.get("worker_limit", 0))
 		marker.set_staffing(record.get("auto_workers", 0), record.get("staffing_priority", 0))
-		marker.set_material_filter(record.get("material_filter", 31 if marker.task_type == TaskMarker3D.TaskType.CLEANUP else TaskMarker3D.FILTER_ALL))
+		marker.set_material_filter(record.get("material_filter", Blocks.Economy.all_group_mask() if marker.task_type == TaskMarker3D.TaskType.CLEANUP else TaskMarker3D.FILTER_ALL))
 		_restore_identity(marker, record)
 	for record: Dictionary in data.get("task_markers", []):
 		var marker := resolve_entity(record.get("entity_id", 0)) as TaskMarker3D
@@ -1424,7 +1427,7 @@ func _begin_collapse(changed_cells: Array[Vector3i]) -> void:
 		last_integrity_usec = Time.get_ticks_usec() - integrity_started
 		_rebuild_static(changed_cells)
 		return
-	var detached := _integrity.find_detached(voxels)
+	var detached := Integrity.compute_detached(voxels, _integrity.anchors, _integrity.use_ground, _required_support_objects())
 	last_integrity_usec = Time.get_ticks_usec() - integrity_started
 	_transfer_detached(detached, changed_cells)
 	# Odczyt może naprawić odłączone voxele przez BFS. Mimo niepustej listy
@@ -1476,13 +1479,28 @@ func _transfer_detached(detached: Array[Vector3i], changed_cells: Array[Vector3i
 	_pending.sort_custom(func(a: Vector3i, b: Vector3i) -> bool: return a.y < b.y)
 
 
+func _required_support_objects() -> Array:
+	var objects: Array = []
+	var anchors: Array = block_states.keys()
+	anchors.sort()
+	for anchor: Vector3i in anchors:
+		var state: Dictionary = block_states[anchor]
+		var id := state.id as Blocks.BlockType
+		var required := Blocks.required_support_cells(id, int(state.rotation))
+		if required.is_empty(): continue
+		var contacts: Array[Vector3i] = []
+		for offset: Vector3i in required: contacts.append(anchor + offset)
+		objects.append({"cells": _footprint(anchor, id, int(state.rotation)), "required": contacts})
+	return objects
+
+
 func _kick_integrity_job() -> void:
 	if not _integrity_requested or not _integrity_job.is_empty() \
 			or not _integrity_upload.is_empty() or not _retired_integrity_jobs.is_empty():
 		return # Najwyżej jeden BFS, także po resetach; edycje się scalają.
 	_integrity_requested = false
 	_integrity_revision += 1
-	var job := IntegrityJob.new(voxels, _integrity.anchors, _integrity.use_ground)
+	var job := IntegrityJob.new(voxels, _integrity.anchors, _integrity.use_ground, _required_support_objects())
 	var task_id := WorkerThreadPool.add_task(job.run, false, "Voxel integrity")
 	_integrity_job = {"id": task_id, "job": job,
 		"epoch": _integrity_epoch, "revision": _integrity_revision}
@@ -1512,7 +1530,7 @@ func _apply_integrity_result(epoch: int, revision: int) -> void:
 		return
 	# BUILD, kolejne wykopanie lub zmiana kotwic mogą nastąpić podczas BFS.
 	# Nigdy nie odłączamy nowej konstrukcji na podstawie starego snapshotu.
-	if not record.job.matches_snapshot(voxels, _integrity.anchors, _integrity.use_ground):
+	if not record.job.matches_snapshot(voxels, _integrity.anchors, _integrity.use_ground, _required_support_objects()):
 		integrity_discarded_results += 1
 		_integrity_requested = true
 		_kick_integrity_job()
@@ -1575,7 +1593,7 @@ func _spawn_wave() -> void:
 		_pending_salvage.erase(cell)
 		_pending_resource_ids.erase(cell)
 		for slot in range(salvage.size()):
-			var offset := Vector3((slot - (salvage.size() - 1) * 0.5) * 0.44, 0, 0)
+			var offset := _salvage_offset(slot,salvage.size())
 			_debris_pool.request_spawn(salvage[slot] as Blocks.BlockType,
 				to_global(Vector3(cell) + Vector3.ONE * 0.5 + offset), salvage.size() == 1, {"resource_id": logical_ids[slot]})
 		# Pył w chwili zamiany oczekującego mesha w spadający gruz,
@@ -1751,6 +1769,25 @@ func execute_game_command(command: Dictionary, trusted_sender: int = Faction.Id.
 	var rollback: bool = command.kind == Commands.Kind.MARKER_FINISH and command.payload.restore
 	if not can_issue_orders() and not rollback:
 		return {"accepted": 0, "reason": "unavailable"}
+	if command.kind == Commands.Kind.SET_RACK_LOADOUT:
+		var rack := resolve_entity(command.target_id) as WeaponRack
+		if rack == null or rack._world != self or rack.faction_id != trusted_sender or not rack.is_available() \
+				or rack.built_block and command.target_revision != get_command_target_revision(rack.cell):
+			return {"accepted":0,"reason":"target"}
+		_last_command_id = command.id
+		_next_command_id = maxi(_next_command_id,command.id+1)
+		return {"accepted":int(rack.configure_loadout(command.payload.key)),"reason":"executed"}
+	if command.kind == Commands.Kind.SET_AUTOMATIC_TARGETING:
+		var actors: Array[WorkerAI] = []
+		for id: int in command.actors:
+			var worker := resolve_entity(id) as WorkerAI
+			if worker == null or worker._world != self or not worker.is_alive() or worker.faction_id != trusted_sender:
+				return {"accepted":0,"reason":"ownership"}
+			actors.append(worker)
+		_last_command_id = command.id
+		_next_command_id = maxi(_next_command_id,command.id + 1)
+		for worker: WorkerAI in actors: worker.automatic_targeting = command.payload.enabled
+		return {"accepted":actors.size(),"reason":"executed"}
 	if command.kind == Commands.Kind.SUMMON:
 		var crystal := resolve_entity(command.target_id) as HomeCrystal
 		if crystal == null or crystal != _crystal or crystal._world != self or not crystal.is_alive() \
@@ -2034,12 +2071,18 @@ func _execute_world_command(command: Dictionary) -> Dictionary:
 			accepted = place_bulk_blueprints(cells, command.payload.block as Blocks.BlockType, command.payload.rotation)
 		Commands.Kind.CRAFT:
 			var batches: Variant = command.get("payload", {}).get("batches", 1)
-			var rejection := _tasks.craft_batch_rejection(command.cell, batches)
+			if command.payload.has("bundle_key"):
+				var bundle_rejection := _tasks.craft_bundle_rejection(command.cell,batches,command.payload.bundle_key)
+				if not bundle_rejection.is_empty(): return {"accepted":0,"reason":bundle_rejection}
+				accepted = _tasks.add_craft_bundle(command.cell,batches,command.payload.bundle_key)
+				return {"accepted":accepted,"reason":"executed","entity_id":0}
+			var recipe_key: String = command.get("payload", {}).get("recipe_key", "")
+			var rejection := _tasks.craft_batch_rejection(command.cell, batches, recipe_key)
 			if not rejection.is_empty():
 				return {"accepted": 0, "reason": rejection}
-			accepted = request_craft_batches(command.cell, batches)
+			accepted = request_craft_batches(command.cell, batches, recipe_key)
 		Commands.Kind.SET_PRODUCTION_POLICY:
-			accepted = int(_tasks.set_production_policy(command.cell, command.payload.mode, command.payload.limit, command.payload.active))
+			accepted = int(_tasks.set_production_policy(command.cell, command.payload.mode, command.payload.limit, command.payload.active, str(command.payload.get("recipe_key", ""))))
 		Commands.Kind.SET_STOCKPILE_FILTER:
 			accepted = int(_warehouse.set_stockpile_filter(command.cell, command.payload.material_key, command.payload.max_count))
 		Commands.Kind.DECONSTRUCT: accepted = int(_tasks.add_deconstruct_task(command.cell) >= 0)
@@ -2249,7 +2292,7 @@ func _pick_weapon_rack(screen_position: Vector2) -> bool:
 	return _picked_rack != null
 
 
-func _show_threat_status(_health: int = 0, _maximum: int = 0) -> void:
+func _show_threat_status(_health: float = 0.0, _maximum: float = 0.0) -> void:
 	if _resetting_environment or not is_instance_valid(_worker):
 		return # Kryształ może emitować HP między skasowaniem a odtworzeniem jednostek.
 	var label := get_node_or_null("../HUD/Panel/Text/ThreatStatus") as Label
@@ -2265,10 +2308,10 @@ func _show_threat_status(_health: int = 0, _maximum: int = 0) -> void:
 			if representative.role == WorkerAI.Role.KNIGHT:
 				break
 		combat_label.visible = preset == 5 or representative.role == WorkerAI.Role.KNIGHT
-		combat_label.text = "%s: %d/%d HP" % ["Rycerz" if representative.role == WorkerAI.Role.KNIGHT else "Cywil", representative.health, representative.max_health]
+		combat_label.text = "%s: %s/%s HP" % ["Rycerz" if representative.role == WorkerAI.Role.KNIGHT else "Cywil", preload("res://scripts/unit_health_values.gd").label(representative.health), preload("res://scripts/unit_health_values.gd").label(representative.max_health)]
 		for enemy in _enemies.get_children():
 			if enemy.is_alive():
-				combat_label.text += " | Wróg: %d/%d" % [enemy.health, enemy.max_health]
+				combat_label.text += " | Wróg: %s/%s" % [preload("res://scripts/unit_health_values.gd").label(enemy.health), preload("res://scripts/unit_health_values.gd").label(enemy.max_health)]
 				break
 	if not _crystal.is_alive():
 		label.text = "Kryształ zniszczony — baza upadła. Spróbuj ponownie."
@@ -2309,7 +2352,7 @@ func spawn_debris(
 	full_size: bool = false
 ) -> Node3D:
 	material_id = Blocks.resource_material(material_id)
-	assert(material_id != Blocks.BlockType.AIR and material_id < _block_meshes.size())
+	assert(Blocks.is_resource_material(material_id))
 	if stored:
 		return _warehouse.create_stored_resource(material_id, world_position)
 	return _debris_pool.request_spawn(material_id, world_position, full_size)
@@ -2504,7 +2547,7 @@ func _can_place_with_support(cell: Vector3i, block_type: Blocks.BlockType, rotat
 	# ANY podpora nadal wystarcza dla całego obiektu. Konstrukcje strukturalne
 	# mogą też przekazywać ją poziomo, dzięki czemu kolejne przęsło mostu nie
 	# potrzebuje nowego filaru. Stacje funkcjonalne wymagają podpory od dołu.
-	return not _supported_cells(cells, block_type, rooted_blueprints).is_empty()
+	return not _supported_cells(cells, block_type, rooted_blueprints, cell, rotation).is_empty()
 
 
 func _support_directions(block_type: Blocks.BlockType) -> Array[Vector3i]:
@@ -2515,7 +2558,14 @@ func _support_directions(block_type: Blocks.BlockType) -> Array[Vector3i]:
 
 
 func _supported_cells(cells: Array[Vector3i], block_type: Blocks.BlockType,
-		rooted_blueprints: Dictionary = {}) -> Array[Vector3i]:
+		rooted_blueprints: Dictionary = {}, anchor: Vector3i = NO_BUILD_HIT, rotation: int = 0) -> Array[Vector3i]:
+	var required := Blocks.required_support_cells(block_type, rotation)
+	if not required.is_empty():
+		for offset: Vector3i in required:
+			var contact := anchor + offset
+			if not ((contact.y == -1 and preset != 7) or _solid(contact) or rooted_blueprints.has(contact)):
+				return []
+		return cells.duplicate()
 	var footprint: Dictionary = {}
 	for occupied in cells:
 		footprint[occupied] = true
@@ -2535,59 +2585,82 @@ func _supported_cells(cells: Array[Vector3i], block_type: Blocks.BlockType,
 	return supported
 
 
-func _rooted_blueprint_cells(excluded: Dictionary = {}) -> Dictionary:
-	# BFS po WŁAŚCICIELACH projektów. Wzajemnie dotykające się duchy nie są
-	# korzeniami: wsparcie zawsze zaczyna się od rzeczywistego świata/podłoża.
-	# Jedno podparte pole zatwierdza cały prefab (także obrócony Duży Klocek).
-	# O(komórki projektów + styki), bez skanowania miliona voxeli przy ruchu myszy.
+func _blueprint_support_groups(anchor: Vector3i, block_type: Blocks.BlockType, rotation: int) -> Array:
+	var required := Blocks.required_support_cells(block_type, rotation)
+	var groups: Array = []
+	if not required.is_empty():
+		for contact: Vector3i in required:
+			groups.append([anchor + contact])
+		return groups
+	var own: Dictionary = {}
+	for cell: Vector3i in _footprint(anchor, block_type, rotation): own[cell] = true
+	var candidates: Dictionary = {}
+	for cell: Vector3i in own:
+		for direction: Vector3i in _support_directions(block_type):
+			var neighbor := cell + direction
+			if not own.has(neighbor): candidates[neighbor] = true
+	groups.append(candidates.keys())
+	return groups
+
+
+func _resolve_plan_support(records: Array, existing: Dictionary = {}) -> Dictionary:
+	# Each object requires ALL groups; each group accepts ANY rooted contact.
+	# A satisfied group is counted once, even if several contacts later root.
+	var owners: Dictionary = {}
+	var missing: Array[int] = []
+	var satisfied: Dictionary = {}
 	var dependents: Dictionary = {}
+	var queue: Array[int] = []
 	var rooted: Dictionary = {}
-	var footprints: Dictionary = {}
-	var queue: Array[Vector3i] = []
-	for anchor: Vector3i in blueprint_states:
-		if excluded.has(anchor): continue
-		var state: Dictionary = blueprint_states[anchor]
-		var block_type := state.id as Blocks.BlockType
-		var cells := _footprint(anchor, block_type, int(state.rotation))
-		footprints[anchor] = cells
-		var own_cells: Dictionary = {}
-		for occupied in cells:
-			own_cells[occupied] = true
-		var dependencies: Dictionary = {}
-		var has_real_support := false
-		for occupied in cells:
-			has_real_support = has_real_support or (occupied.y == 0 and preset != 7)
-			for direction in _support_directions(block_type):
-				var neighbor := occupied + direction
-				if own_cells.has(neighbor):
-					continue
-				if _solid(neighbor):
-					has_real_support = true
-				elif _blueprint_owners.has(neighbor):
-					var source: Vector3i = _blueprint_owners[neighbor]
-					if source != anchor and blueprint_states.has(source) and not excluded.has(source):
-						dependencies[source] = true
-		for source: Vector3i in dependencies:
-			if not dependents.has(source):
-				dependents[source] = []
-			dependents[source].append(anchor)
-		if has_real_support:
-			rooted[anchor] = true
-			queue.append(anchor)
+	for index in range(records.size()):
+		for cell: Vector3i in records[index].cells: owners[cell] = index
+	for index in range(records.size()):
+		var groups: Array = records[index].groups
+		missing.append(groups.size())
+		for group_index in range(groups.size()):
+			var token := Vector2i(index, group_index)
+			var sources: Dictionary = {}
+			for contact: Vector3i in groups[group_index]:
+				if owners.get(contact, -1) == index: continue
+				if (contact.y == -1 and preset != 7) or _solid(contact) or existing.has(contact):
+					satisfied[token] = true
+				elif owners.has(contact): sources[owners[contact]] = true
+			if satisfied.has(token):
+				missing[index] -= 1
+			else:
+				for source: int in sources:
+					if not dependents.has(source): dependents[source] = []
+					dependents[source].append(token)
+		if missing[index] == 0:
+			rooted[index] = true
+			queue.append(index)
 	var head := 0
 	while head < queue.size():
 		var source := queue[head]
 		head += 1
-		for dependent: Vector3i in dependents.get(source, []):
-			if not rooted.has(dependent):
-				rooted[dependent] = true
-				queue.append(dependent)
-	var result: Dictionary = {}
-	for anchor: Vector3i in rooted:
-		for occupied: Vector3i in footprints[anchor]:
-			result[occupied] = true
-	return result
+		for token: Vector2i in dependents.get(source, []):
+			if satisfied.has(token): continue
+			satisfied[token] = true
+			missing[token.x] -= 1
+			if missing[token.x] == 0:
+				rooted[token.x] = true
+				queue.append(token.x)
+	return rooted
 
+
+func _rooted_blueprint_cells(excluded: Dictionary = {}) -> Dictionary:
+	var records: Array = []
+	for anchor: Vector3i in blueprint_states:
+		if excluded.has(anchor): continue
+		var state: Dictionary = blueprint_states[anchor]
+		var id := state.id as Blocks.BlockType
+		records.append({"cells": _footprint(anchor, id, int(state.rotation)),
+			"groups": _blueprint_support_groups(anchor, id, int(state.rotation))})
+	var rooted := _resolve_plan_support(records)
+	var result: Dictionary = {}
+	for index: int in rooted:
+		for cell: Vector3i in records[index].cells: result[cell] = true
+	return result
 
 func get_blueprint_support_cells(cell: Vector3i, allow_blueprints: bool = false) -> Array[Vector3i]:
 	var anchor: Vector3i = _blueprint_owners.get(cell, cell)
@@ -2598,7 +2671,7 @@ func get_blueprint_support_cells(cell: Vector3i, allow_blueprints: bool = false)
 	# Zwracamy komórki BUDOWANEGO bloku, nie komórki jego podpory. Worker
 	# dzięki temu pracuje z poprzedniego, ukończonego przęsła obok nowego.
 	var rooted_blueprints := _rooted_blueprint_cells() if allow_blueprints else {}
-	return _supported_cells(_footprint(anchor, block_type, int(state.rotation)), block_type, rooted_blueprints)
+	return _supported_cells(_footprint(anchor, block_type, int(state.rotation)), block_type, rooted_blueprints, anchor, int(state.rotation))
 
 
 func preview_bulk_blueprints(cells: Array[Vector3i], block_type: Blocks.BlockType,
@@ -2654,7 +2727,6 @@ func preview_blueprint_design(origin: Vector3i, entries: Array, excluded: Dictio
 	if not can_issue_orders() or not preload("res://scripts/blueprint_library.gd").valid_entries(entries): return false
 	if _entity_registry.next_id + entries.size() > _entity_registry.MAX_ID: return false
 	var occupied: Dictionary = {}
-	var owners: Dictionary = {}
 	var footprints: Array = []
 	for index in range(entries.size()):
 		var entry: Dictionary = entries[index]
@@ -2666,37 +2738,12 @@ func preview_blueprint_design(origin: Vector3i, entries: Array, excluded: Dictio
 					or _crystal_occupies(cell) or _rack_occupies(cell) or _tree_occupies(cell) or _cell_contains_worker(cell) \
 					or (preset == 7 and cell.y == 0): return false
 			occupied[cell] = true
-			owners[cell] = index
-	# Resolve supports over prefab owners in O(cells + contacts), independent of
-	# serialization order. A floating cycle cannot become its own support.
-	var rooted_existing := _rooted_blueprint_cells(excluded)
-	var rooted: Dictionary = {}
-	var dependents: Dictionary = {}
-	var queue: Array[int] = []
+	var records: Array = []
 	for index in range(entries.size()):
-		var supported := false
-		for cell: Vector3i in footprints[index]:
-			supported = supported or (cell.y == 0 and preset != 7)
-			for direction: Vector3i in _support_directions(entries[index].block as Blocks.BlockType):
-				var neighbor := cell + direction
-				if owners.get(neighbor, -1) == index: continue
-				if _solid(neighbor) or rooted_existing.has(neighbor): supported = true
-				elif owners.has(neighbor):
-					var source: int = owners[neighbor]
-					if not dependents.has(source): dependents[source] = {}
-					dependents[source][index] = true
-		if supported:
-			rooted[index] = true
-			queue.append(index)
-	var head := 0
-	while head < queue.size():
-		var source := queue[head]
-		head += 1
-		for target: int in dependents.get(source, {}):
-			if not rooted.has(target):
-				rooted[target] = true
-				queue.append(target)
-	return rooted.size() == entries.size()
+		var entry: Dictionary = entries[index]
+		records.append({"cells": footprints[index], "groups": _blueprint_support_groups(
+			origin + entry.cell, entry.block as Blocks.BlockType, int(entry.rotation))})
+	return _resolve_plan_support(records, _rooted_blueprint_cells(excluded)).size() == entries.size()
 
 func place_blueprint_design(origin: Vector3i, entries: Array, record_history: bool = true) -> int:
 	# Revalidate once before all mutation; either the whole mixed group is planned
@@ -2923,7 +2970,7 @@ func _remove_block(cell: Vector3i, changed: Array[Vector3i], mined: Array[Dictio
 	var salvage := _salvage_materials(state)
 	for slot in range(salvage.size()):
 		mined.append({"resource_id": reserve_resource_id(), "cell": anchor, "material": salvage[slot],
-			"offset": Vector3((slot - (salvage.size() - 1) * 0.5) * 0.44, 0, 0)})
+			"offset": _salvage_offset(slot,salvage.size())})
 	for occupied in get_block_cells(cell):
 		spawn_voxel_feedback(occupied, state.id as Blocks.BlockType)
 		voxels[Integrity.index_of(occupied)] = Blocks.BlockType.AIR
@@ -3027,6 +3074,19 @@ func spawn_voxel_feedback(cell: Vector3i, block_type: Blocks.BlockType, kind: Du
 	return _spawn_feedback(to_global(bounds.get_center()), color, kind, bounds.size)
 
 
+func spawn_unit_death_feedback(unit: Node3D) -> Node3D:
+	if not visual_feedback_enabled or _feedback_budget <= 0 or not is_instance_valid(_effects_root) \
+			or _effects_root.get_child_count() >= max_feedback_effects \
+			or not is_instance_valid(unit) or not is_ancestor_of(unit) or unit.get("_world") != self or unit.get("health") != 0:
+		return null
+	_feedback_budget -= 1
+	var effect := preload("res://scripts/unit_death_visual.gd").new()
+	_effects_root.add_child(effect)
+	effect.global_transform = unit.global_transform
+	effect.configure(unit)
+	return effect
+
+
 func spawn_hit_feedback(point: Vector3) -> Node3D:
 	return _spawn_feedback(point, Color("ff574c"), Dust.Kind.HIT, Vector3.ONE * 0.3)
 
@@ -3098,8 +3158,8 @@ func request_craft(cell: Vector3i) -> bool:
 	return can_issue_orders() and _tasks.add_craft_task(cell) >= 0
 
 
-func request_craft_batches(cell: Vector3i, batches: Variant = 1) -> int:
-	return _tasks.add_craft_batches(cell, batches) if can_issue_orders() else 0
+func request_craft_batches(cell: Vector3i, batches: Variant = 1, recipe_key: String = "") -> int:
+	return _tasks.add_craft_batches(cell, batches, recipe_key) if can_issue_orders() else 0
 
 
 func complete_craft(cell: Vector3i, worker: Node3D, task_id: int) -> bool:
@@ -3110,24 +3170,27 @@ func complete_craft(cell: Vector3i, worker: Node3D, task_id: int) -> bool:
 		return false
 	var task: Dictionary = worker.current_task
 	var station_id := get_voxel_material(cell)
-	var expected_type := TaskManager.TaskType.CRAFT_SWORD if Blocks.craft_output_material(station_id) == Blocks.BlockType.SWORD else TaskManager.TaskType.CRAFT_PLANKS
+	var recipe_key := str(task.get("recipe_key", ""))
+	var output := Blocks.craft_output_material(station_id, recipe_key)
+	var count := Blocks.craft_output_count(station_id, recipe_key)
+	if output == Blocks.BlockType.AIR or count <= 0:
+		return false
+	var expected_type := TaskManager.TaskType.CRAFT_SWORD if output == Blocks.BlockType.SWORD else TaskManager.TaskType.CRAFT_PLANKS
 	if not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN \
 			or worker.state != WorkerAI.State.WORKING or worker.is_moving or not worker._at_anchor \
-			or worker._work_time < Blocks.craft_seconds(station_id) \
+			or not worker._craft_work_complete(station_id, recipe_key) \
 			or task.get("id", -1) != task_id or task.get("type", -1) != expected_type \
 			or task.get("target_cell", NO_BUILD_HIT) != cell \
 			or not _tasks.resources_ready(task_id, worker.get_instance_id(), worker.carried_material) or not worker._can_work_here():
 		return false
-	var count := Blocks.craft_output_count(station_id)
-	var positions := _craft_output_positions(cell, count, Blocks.craft_output_material(station_id))
+	var positions := _craft_output_positions(cell, count, output)
 	if positions.size() != count:
 		return false # Brak miejsca nie zużywa żadnego składnika.
 	if not _tasks.consume_resources(task_id, worker.get_instance_id(), worker.carried_material):
 		return false
 	worker.carried_material = Blocks.BlockType.AIR
 	for point: Vector3 in positions:
-		spawn_debris(Blocks.craft_output_material(station_id), point)
-	var output := Blocks.craft_output_material(station_id)
+		spawn_debris(output, point)
 	if output in [Blocks.BlockType.SWORD, Blocks.BlockType.WOOD_PLANK]:
 		record_tutorial_goal(worker, TutorialProgress.Goal.SWORD if output == Blocks.BlockType.SWORD else TutorialProgress.Goal.PLANK)
 	# tasks_changed może synchronicznie wywołać auto-crafting. Wyniki muszą
@@ -3136,9 +3199,9 @@ func complete_craft(cell: Vector3i, worker: Node3D, task_id: int) -> bool:
 	return true
 
 
-func _craft_output_positions(cell: Vector3i, count: int = 2, material_id: Blocks.BlockType = Blocks.BlockType.WOOD_PLANK) -> Array[Vector3]:
+func _craft_output_positions(cell: Vector3i, count: int = 2, material_id: Blocks.BlockType = Blocks.BlockType.WOOD_PLANK, reserved: Array[AABB] = []) -> Array[Vector3]:
 	var positions: Array[Vector3] = []
-	var bounds: Array[AABB] = []
+	var bounds: Array[AABB] = reserved.duplicate()
 	var resource_shape := Blocks.resource_shape(material_id) as BoxShape3D
 	var half_size: Vector3 = resource_shape.size * 0.5 + Vector3.ONE * 0.01
 	var seen: Dictionary = {}
@@ -3673,6 +3736,7 @@ func _trace_shaped_face(cell: Vector3i, block_type: Blocks.BlockType, rotation: 
 
 
 func _rebuild_static(changed_cells: Array[Vector3i] = []) -> void:
+	map_geometry_changed.emit(changed_cells)
 	_sync_functional_blocks()
 	if preset == 7:
 		# Jedna globalna siatka, lokalne meshe i kolidery. Powierzchnia na
@@ -4142,3 +4206,13 @@ func _remove_functional_entity(anchor: Vector3i) -> void:
 func _clear_functional_entities() -> void:
 	for anchor: Vector3i in _functional_entities.keys():
 		_remove_functional_entity(anchor)
+
+static func _salvage_offset(slot: int, count: int) -> Vector3:
+	if count <= 16: return Vector3((slot-(count-1)*0.5)*0.44,0,0)
+	# New large receipts stay over their own support cell instead of a long line.
+	@warning_ignore("integer_division")
+	var layer := slot/4
+	var within := slot%4
+	@warning_ignore("integer_division")
+	var row := within/2
+	return Vector3((within%2-0.5)*0.44,layer*0.44,(row-0.5)*0.44)

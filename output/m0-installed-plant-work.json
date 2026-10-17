@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "origin": "installed_build_static_semantics",
+  "runtime_observed": false,
+  "source": {
+    "assembly": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "plant_harvest": {
+    "nature_type": 1,
+    "expected_quantity": 2,
+    "physical_spawn": {
+      "factory_resource": "RawFiber",
+      "quantity": 2,
+      "natural": true
+    },
+    "elapsed_seconds": null,
+    "regrowth_seconds": null
+  },
+  "crafting_work": {
+    "work_units_per_WorkOn_invocation": 1,
+    "elapsed_seconds_per_invocation": null
+  },
+  "animation_wait": {
+    "wait_source": "animationEventBoard.OnEvent",
+    "timeout_guard_milliseconds": 2000,
+    "elapsed_recipe_seconds": null
+  },
+  "evidence": [
+    {
+      "method": "Brix.Engine.Nature.PlantData::get_Type",
+      "rva": 553628
+    },
+    {
+      "method": "Brix.Engine.Nature.NatureData::ExpectedQte",
+      "rva": 551172
+    },
+    {
+      "method": "Brix.Engine.Nature.PlantRegistry::SpawnGarnottes",
+      "rva": 555232
+    },
+    {
+      "method": "Brix.Game.Components.Recipe::WorkOn",
+      "rva": 969224
+    },
+    {
+      "method": "Brix.Game.AI.Nodes.AnimationNodes::WaitForHit",
+      "rva": 791332
+    }
+  ],
+  "notes": [
+    "No game assemblies were executed.",
+    "WorkOn invocations are not elapsed seconds.",
+    "Plant harvest timing, growth rules and runtime overrides remain unmeasured."
+  ]
+}
