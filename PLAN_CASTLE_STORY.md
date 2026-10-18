@@ -3191,3 +3191,9 @@ W ramach przygotowania pod pełen zestaw klas (REF-23: Knight, Archer, Halberdie
 - Zintegrowano nazewnictwo w unit_selection_details.gd z WorkerRole.role_name().
 - Uogólniono _sync_equipment_health() w worker_ai.gd dla wszystkich ról bojowych.
 - Zweryfikowano działanie testami: unit_selection_details_test.gd, unit_order_test.gd, ts_selection_test.gd, selection_groups_input_test.gd, equipment_health_bonus_test.gd — wszystkie PASS.
+### M5 — uogólnienie walidacji rozkazów wojskowych (REF-23), 18.10.2026
+
+W skrypcie scripts/worker_ai.gd zintegrowano walidację z WorkerRole.is_military(role):
+- command_defend, command_attack, command_attack_move przyjmują teraz dowolną klasę wojskową zamiast wyłącznie sztywnego ole == Role.KNIGHT.
+- W pętli fizyki _physics_process oraz _scan_threats uogólniono sprawdzanie jednostek wojskowych (WorkerRole.is_military), zapobiegając ucieczce (FLEEING) jednostek bojowych przed wrogiem oraz kierując je do pętli walki.
+- Zweryfikowano działanie testami: unit_order_test.gd, unit_order_physics_test.gd, unit_order_input_test.gd, combat_hostility_test.gd — wszystkie 4/4 PASS.
