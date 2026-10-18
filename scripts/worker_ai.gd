@@ -13,6 +13,7 @@ const Equipment = preload("res://scripts/equipment_catalog.gd")
 const MeleeCombat = preload("res://scripts/worker_melee_combat.gd")
 const Targeting = preload("res://scripts/worker_targeting.gd")
 const HumanoidRig = preload("res://scripts/humanoid_visual_rig.gd")
+const _SELECTION_RING_SCENE := preload("res://scenes/selection_ring.tscn")
 const Orders = preload("res://scripts/unit_order.gd")
 const Tutorial = preload("res://scripts/tutorial_progress.gd")
 var unit_order := Orders.create()
@@ -346,36 +347,17 @@ func _ready() -> void:
 	_sync_work_animation()
 
 
+
 func _create_selection_indicator() -> void:
 	# Osobny rodzic chroni pierścień przed bobbingiem i pochyleniem modeli
 	# w UnitVisualFeedback. Nie dodajemy ani kolidera, ani maski nawigacji.
 	var holder := Node3D.new()
 	holder.name = "SelectionIndicator"
 	add_child(holder)
-	_selection_visual = MeshInstance3D.new()
+	_selection_visual = _SELECTION_RING_SCENE.instantiate() as MeshInstance3D
 	_selection_visual.name = "Ring"
-	holder.add_child(_selection_visual)
-	_selection_visual.position.y = 0.025
-	_selection_visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var vertices := PackedVector3Array()
-	const SEGMENTS := 48
-	for i in range(SEGMENTS):
-		var a := Vector3(cos(TAU * i / SEGMENTS), 0, sin(TAU * i / SEGMENTS))
-		var b := Vector3(cos(TAU * (i + 1) / SEGMENTS), 0, sin(TAU * (i + 1) / SEGMENTS))
-		vertices.append_array(PackedVector3Array([a * 0.37, a * 0.44, b * 0.44,
-			a * 0.37, b * 0.44, b * 0.37]))
-	var arrays: Array = []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.albedo_color = Color(1.0, 0.86, 0.12)
-	mesh.surface_set_material(0, material)
-	_selection_visual.mesh = mesh
 	_selection_visual.visible = is_selected
+	holder.add_child(_selection_visual)
 
 
 func set_selected(value: bool) -> void:

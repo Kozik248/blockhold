@@ -39,8 +39,8 @@ func get_equipment_resource_id() -> int:
 	return equipment_resource_id
 
 
-## Rezerwacja konkretnego rycerza nie przeżywa odczytu. Ładunek miecza
-## pozostaje realnym wyposażeniem; zadanie uzupełnienia odtwarza świat.
+## Rezerwacja konkretnego rycerza nie przeĹĽywa odczytu. Ĺadunek miecza
+## pozostaje realnym wyposaĹĽeniem; zadanie uzupeĹ‚nienia odtwarza Ĺ›wiat.
 func deserialize(data: Dictionary) -> void:
 	cell = data.get("cell", cell)
 	built_block = bool(data.get("built_block", built_block))
@@ -57,44 +57,33 @@ func deserialize(data: Dictionary) -> void:
 
 
 func _ready() -> void:
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.3, 0.18, 0.09)
-	_add_box("Base", Vector3(0.95, 0.08, 0.8), Vector3(0, 0.04, 0), wood)
-	_add_box("Frame", Vector3(0.85, 0.12, 0.12), Vector3(0, 0.9, 0.15), wood)
-	for side in [-1, 1]:
-		_add_box("Post" + str(side), Vector3(0.1, 1.0, 0.12), Vector3(side * 0.37, 0.5, 0.15), wood)
-	var sword := MeshInstance3D.new()
-	sword.name = "Sword"
-	sword.mesh = BlockCatalog.resource_mesh(Equipment.material_for(Equipment.KNIGHT_KEY) as Catalog.BlockType)
-	sword.position = Vector3(0, 0.65, -0.04)
-	sword.rotation.x = PI * 0.5
-	sword.scale = Vector3.ONE * 1.8
-	add_child(sword)
-	_pick_area = Area3D.new()
-	_pick_area.name = "PickArea"
-	_pick_area.collision_layer = 0
-	_pick_area.collision_mask = 0
-	_pick_area.monitoring = false
-	_pick_area.monitorable = false
-	var collision := CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = Vector3(0.95, 1.2, 0.8)
-	collision.shape = box
-	collision.position.y = 0.6
-	_pick_area.add_child(collision)
-	add_child(_pick_area)
+	# Frame geometry (Base, Frame, Post-1, Post1) is authored in scenes/weapon_rack.tscn.
+	# PickArea is also pre-authored in the scene or created here if instantiated directly from script.
+	_pick_area = get_node_or_null("PickArea") as Area3D
+	if _pick_area == null:
+		_pick_area = Area3D.new()
+		_pick_area.name = "PickArea"
+		_pick_area.collision_layer = 0
+		_pick_area.collision_mask = 0
+		_pick_area.monitoring = false
+		_pick_area.monitorable = false
+		var collision := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(0.95, 1.2, 0.8)
+		collision.shape = box
+		collision.position.y = 0.6
+		_pick_area.add_child(collision)
+		add_child(_pick_area)
+	var sword := get_node_or_null("Sword") as MeshInstance3D
+	if sword == null:
+		sword = MeshInstance3D.new()
+		sword.name = "Sword"
+		sword.mesh = BlockCatalog.resource_mesh(Equipment.material_for(Equipment.KNIGHT_KEY) as Catalog.BlockType)
+		sword.position = Vector3(0, 0.65, -0.04)
+		sword.rotation.x = PI * 0.5
+		sword.scale = Vector3.ONE * 1.8
+		add_child(sword)
 	_refresh_visuals()
-
-
-func _add_box(item_name: String, size: Vector3, offset: Vector3, material: Material) -> void:
-	var visual := MeshInstance3D.new()
-	visual.name = item_name
-	var box := BoxMesh.new()
-	box.size = size
-	box.material = material
-	visual.mesh = box
-	visual.position = offset
-	add_child(visual)
 
 
 func configure(world: Node3D) -> void:
@@ -114,7 +103,7 @@ func _update_transform() -> void:
 
 func set_active(active: bool) -> void:
 	if not active and _active:
-		# Destrukcja zwraca ekwipunek; reset świata zeruje go przed tą funkcją.
+		# Destrukcja zwraca ekwipunek; reset Ĺ›wiata zeruje go przed tÄ… funkcjÄ….
 		var items := get_equipment_loadout().items as Array
 		_loadout_items.clear()
 		charges = 0
@@ -149,7 +138,7 @@ func _refresh_visuals() -> void:
 	var sword := get_node_or_null("Sword") as MeshInstance3D
 	if sword != null:
 		# Wersja budowana ma drewniany panel: miecz wisi przed jego frontem,
-		# a nie wewnątrz solidnego modelu. Wersja scenowa ma otwartą ramę.
+		# a nie wewnÄ…trz solidnego modelu. Wersja scenowa ma otwartÄ… ramÄ™.
 		sword.position = Vector3(0, 0.53, 0.4) if built_block else Vector3(0, 0.65, -0.04)
 		sword.visible = charges > 0
 	if is_instance_valid(_pick_area):
@@ -245,7 +234,7 @@ func accept_delivery(worker: Node3D, task_id: int) -> bool:
 		return false
 	var item_id: int = worker.get_carried_resource_id()
 	if item_id <= 0 or not manager.consume_resources(task_id, worker.get_instance_id(), worker.carried_material): return false
-	# Po odbiorze miecz istnieje wyłącznie jako jeden ładunek stojaka.
+	# Po odbiorze miecz istnieje wyĹ‚Ä…cznie jako jeden Ĺ‚adunek stojaka.
 	worker.carried_material = Catalog.BlockType.AIR
 	if loadout_key != Equipment.KNIGHT_KEY:
 		var item := Loadout.next_item(get_equipment_loadout())
@@ -281,7 +270,7 @@ func release_equipment(worker: Node3D) -> void:
 
 
 func consume_equipment(worker: Node3D) -> bool:
-	# Nie można ominąć kosztu przez bezpośrednie become_knight/equip.
+	# Nie moĹĽna ominÄ…Ä‡ kosztu przez bezpoĹ›rednie become_knight/equip.
 	if not has_equipment() or not is_instance_valid(worker) or _equipment_owner == null \
 			or _equipment_owner.get_ref() != worker or worker.get("_world") != _world \
 			or not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN \
@@ -301,7 +290,7 @@ func consume_equipment(worker: Node3D) -> bool:
 	_equipment_owner = null
 	worker._sync_equipment_health()
 	_refresh_visuals()
-	_ensure_supply() # Natychmiast zamawiamy następny miecz.
+	_ensure_supply() # Natychmiast zamawiamy nastÄ™pny miecz.
 	return true
 
 

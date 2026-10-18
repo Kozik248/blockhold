@@ -69,54 +69,24 @@ func _ready() -> void:
 	# Runtime load avoids a preload cycle: scene -> WorkerAI -> HomeCrystal.
 	if worker_scene == null:
 		worker_scene = load("res://scenes/worker.tscn") as PackedScene
-	_pick_area = Area3D.new()
-	_pick_area.name = "PickArea"
-	_pick_area.collision_layer = 0
-	_pick_area.collision_mask = 0
-	_pick_area.monitoring = false
-	_pick_area.monitorable = false
-	var pick_shape := CollisionShape3D.new()
-	var shape := CylinderShape3D.new()
-	shape.radius = 0.48
-	shape.height = 1.6
-	pick_shape.shape = shape
-	pick_shape.position.y = 0.8
-	_pick_area.add_child(pick_shape)
-	add_child(_pick_area)
+	_pick_area = get_node_or_null("PickArea") as Area3D
+	if _pick_area == null:
+		_pick_area = Area3D.new()
+		_pick_area.name = "PickArea"
+		_pick_area.collision_layer = 0
+		_pick_area.collision_mask = 0
+		_pick_area.monitoring = false
+		_pick_area.monitorable = false
+		var pick_shape := CollisionShape3D.new()
+		var shape := CylinderShape3D.new()
+		shape.radius = 0.48
+		shape.height = 1.6
+		pick_shape.shape = shape
+		pick_shape.position.y = 0.8
+		_pick_area.add_child(pick_shape)
+		add_child(_pick_area)
 	# Model dekoracyjny nie zajmuje grafu i nie blokuje dojścia do celu.
-	if get_node_or_null("CrystalTop") == null:
-		var material := StandardMaterial3D.new()
-		material.albedo_color = Color(0.16, 0.7, 1.0)
-		material.metallic = 0.45
-		material.roughness = 0.25
-		material.emission_enabled = true
-		material.emission = Color(0.05, 0.25, 0.5)
-		for upper in [true, false]:
-			var part := MeshInstance3D.new()
-			part.name = "CrystalTop" if upper else "CrystalBottom"
-			var mesh := CylinderMesh.new()
-			mesh.radial_segments = 6
-			mesh.rings = 1
-			mesh.height = 0.8
-			mesh.top_radius = 0.0 if upper else 0.45
-			mesh.bottom_radius = 0.45 if upper else 0.0
-			mesh.material = material
-			part.mesh = mesh
-			part.position.y = 1.2 if upper else 0.4
-			add_child(part)
-		var base := MeshInstance3D.new()
-		base.name = "GoldBase"
-		var base_mesh := CylinderMesh.new()
-		base_mesh.top_radius = 0.55
-		base_mesh.bottom_radius = 0.6
-		base_mesh.height = 0.12
-		var gold := StandardMaterial3D.new()
-		gold.albedo_color = Color(0.95, 0.65, 0.12)
-		gold.metallic = 0.6
-		base_mesh.material = gold
-		base.mesh = base_mesh
-		base.position.y = 0.06
-		add_child(base)
+	# Crystal geometry (CrystalTop, CrystalBottom, GoldBase) is authored in scenes/home_crystal.tscn.
 
 
 func configure(world: Node3D) -> void:

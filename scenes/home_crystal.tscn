@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/home_crystal.gd" id="1_crystal"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_crystal"]
+albedo_color = Color(0.16, 0.7, 1.0, 1)
+metallic = 0.45
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.05, 0.25, 0.5, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_crystal_top"]
+material = SubResource("Mat_crystal")
+top_radius = 0.0
+bottom_radius = 0.45
+height = 0.8
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_crystal_bottom"]
+material = SubResource("Mat_crystal")
+top_radius = 0.45
+bottom_radius = 0.0
+height = 0.8
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(0.95, 0.65, 0.12, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="Mesh_gold_base"]
+material = SubResource("Mat_gold")
+top_radius = 0.55
+bottom_radius = 0.6
+height = 0.12
+
+[sub_resource type="CylinderShape3D" id="Shape_pick"]
+radius = 0.48
+height = 1.6
+
+[node name="HomeCrystal" type="Node3D"]
+script = ExtResource("1_crystal")
+
+[node name="CrystalTop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.2, 0)
+mesh = SubResource("Mesh_crystal_top")
+
+[node name="CrystalBottom" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("Mesh_crystal_bottom")
+
+[node name="GoldBase" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("Mesh_gold_base")
+
+[node name="PickArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickArea"]
+position = Vector3(0, 0.8, 0)
+shape = SubResource("Shape_pick")

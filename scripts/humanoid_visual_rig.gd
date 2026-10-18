@@ -31,9 +31,10 @@ func configure(body: MeshInstance3D, hostile: bool) -> void:
 	if _body_mesh == null:
 		_body_mesh = BoxMesh.new()
 		_body_mesh.size = Vector3(0.46,0.62,0.30)
-	var original_material: Material = body.get_active_material(0) if body.mesh != null else null
-	body.mesh = _body_mesh
-	if body.material_override == null: body.material_override = original_material
+	if body.mesh == null or not (body.mesh is BoxMesh):
+		var original_material: Material = body.get_active_material(0) if body.mesh != null else null
+		body.mesh = _body_mesh
+		if body.material_override == null: body.material_override = original_material
 	skeleton = Skeleton3D.new()
 	skeleton.name = "Skeleton3D"
 	add_child(skeleton)
