@@ -1,33 +1,23 @@
 ﻿{
-    "run_id":  "20261017-230251-878",
-    "source_commit":  "a5febdea5491a44689f083c369ee8d8cbf2e53fe",
+    "run_id":  "20261018-025750-693",
+    "source_commit":  "abbe30106e8eee21c3d7ce25c4271271fc80b21c",
     "working_changes":  [
-                            " M output/blueprint-library.png",
-                            " M output/first-game-help.png",
-                            " M scripts/blueprint_library_tool.gd",
-                            " M scripts/first_game_panel.gd",
-                            " M scripts/gate_tool.gd",
-                            " M scripts/main_hud.gd",
-                            " M scripts/player_controller.gd",
-                            " M scripts/production_queue_panel.gd",
-                            " M scripts/rack_loadout_tool.gd",
-                            " M scripts/rts_camera_controller.gd",
-                            " M scripts/station_recipe_panel.gd",
-                            " M scripts/stockpile_filter_panel.gd",
-                            " M scripts/task_card.gd",
-                            " M scripts/unit_orders_panel.gd",
-                            " M tests/camera_keybindings_test.gd",
-                            "?? output/regression-current.json"
+                            " M output/equipment-health-bonus.png",
+                            " M output/regression-current.json",
+                            " M output/selection-groups.png",
+                            " M output/unit-selection-details.png",
+                            " M output/unreachable-path-metrics.json",
+                            " M scripts/worker_ai.gd"
                         ],
     "engine_version":  "4.7.2.stable.steam.ed1daf0bf",
-    "group":  "gpu",
+    "group":  "headless",
     "timeout_seconds":  900,
-    "selected":  1,
-    "completed":  1,
-    "passed":  1,
+    "selected":  4,
+    "completed":  4,
+    "passed":  4,
     "failed":  0,
     "user_data_isolation":  "Separate APPDATA/LOCALAPPDATA per suite",
-    "prior_png_snapshot":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261017-230251-878\\artifacts-before\\manifest.json",
+    "prior_png_snapshot":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\artifacts-before\\manifest.json",
     "artifact_preservation":  "Pre-run PNG copies plus observed per-suite PNG snapshots and SHA256; tests may replace root outputs",
     "source_sha256":  {
                           "audio/defeat.wav":  "8A2D680375E633DA8962501E84F5266527951E07A5299B85BE451D3062B51668",
@@ -52,20 +42,23 @@
                           "scenes/blocks/stairs.tscn":  "CCE6EF6868FC202014EAB327183DC0325F8F50F6D1110F0345054BBCAD20588D",
                           "scenes/blocks/stockpile.tscn":  "479DAC47360C3831BC3A8BCD154A8819E89CAF623A7CA64CF40A3FCFBAA2515B",
                           "scenes/blocks/weapon_rack.tscn":  "FC9676979211B13718C0F563D39119E9E05848008440BE96C674648FB9237ACE",
-                          "scenes/enemy.tscn":  "0EF577BF3E2F99736395FCA3575CD1CA9551797577AF7124A43494239AC85DF7",
+                          "scenes/enemy.tscn":  "D0A83C8B941C8D04203A4A789E46A29A1797D421E3ECDB7FB93D506E50291FA3",
                           "scenes/fixtures/test_bulk_construction.tscn":  "49E77BC06BA6697A853556080DFBF9C97763173252AF537E235E4A6E70060C65",
                           "scenes/fixtures/test_fabric_block.tscn":  "59981CA3CD33203127A9C7090C2BB5AF091BC96DFA4EF5EF28F64146CEDE8BFE",
                           "scenes/fixtures/test_loom.tscn":  "087FF1BFD3B71CAA10504252C29F4F29D5CBACCAB7DB596F0B3CE4E28D96026E",
                           "scenes/fixtures/test_rope_block.tscn":  "1A987879BB3F8D02386E93A237CC1AC77D48D6781D909F32E25BE25D75563478",
+                          "scenes/home_crystal.tscn":  "1807A5C4EAD8F6440DD7BBC622E99FCC206D8646A052E188063ACB8D8DA06B2A",
                           "scenes/loading_screen.tscn":  "F1961E8F282224043BFB2124D6AEDC8713A4028AFDE3B167A9078F2A475AA10F",
                           "scenes/main.tscn":  "FFDAF9050B8F93EB0B5EE969F16D0D198FD6D19EAAA3E49E0A8F50F4F54BA7D8",
                           "scenes/main_menu.tscn":  "9FE8874954524A2BD89DF2E156F86BD7213F7FE59556C415D99EE37885F64F0B",
+                          "scenes/selection_ring.tscn":  "BCCB27FE003174E3CB8BE8EF4CC140862FAFD0F74D23E0A8972B146F2188452F",
                           "scenes/settings_menu.tscn":  "F10597E0416D5FAC660CEB72C70FBF28B73EA5283806629307532C83FB44A1DC",
                           "scenes/task_card.tscn":  "0E6474E9B535F6FBFD926AA4F8A9E2162C94641C7F7ECB1CE15B40554875DE5F",
                           "scenes/task_marker.tscn":  "361F6740878BA0DD24A922F4ADEDAA9A4360A26627681A93BD8B9800C5FF40E1",
                           "scenes/tree.tscn":  "867E59F6E63CBBA23F7B0D4247967AE1CAB9CDE0F8129AE3B613047C6308D757",
                           "scenes/voxel_dust.tscn":  "6714C834B5ECA69D0C4CB9486E27619F6225CD7F0F80ECCAEA199FC129A8624B",
-                          "scenes/worker.tscn":  "EE6425AF02AB638F53C0E2AF91EB18A3DDF7C3C59FBDC9D950A39B640D11F893",
+                          "scenes/weapon_rack.tscn":  "2A820DEBF2869D5D97560752EB1A182D62EE20732D53806DC3FE32E123B999EB",
+                          "scenes/worker.tscn":  "454CFDAEA6996934EC8EFFF1DA247110590AFFA01BB286CFB22BEA1541C4FFDA",
                           "scripts/agent_locomotion.gd":  "A46C6B485184528C24A8A2F7B1F88E240A5756CD8D1C5F0D9A949A612A6476BF",
                           "scripts/ai_polling_schedule.gd":  "779E0178C3C572142F34744020B7435C806E86C54462AF5044EDFCEAA004505D",
                           "scripts/audio_manager.gd":  "626493D6A671428DD9572FB11EAD3DCFB10CD6E2F1879CDD9C33A99865BD3A93",
@@ -80,7 +73,8 @@
                           "scripts/debris_block.gd":  "1CB32F0167D31EF9D9CA463509F855822A0E14944013032177D25CA5AE5545A1",
                           "scripts/debris_pool.gd":  "98E2C33E4455C7E1F80A56BE26E294046F5695E0005FD9638FC5DD57C6A5BEC3",
                           "scripts/economy_catalog.gd":  "C55D51A8A688880B2289857952690C66777E91CFC57A93368A8871F88A1B765D",
-                          "scripts/enemy_ai.gd":  "544FC3FFB8AB529703B6D79384BFD7373872B79AC70D6C26F332D7BC88001E48",
+                          "scripts/enemy_ai.gd":  "EC00FEFDE18F659234FE044B6835D271EA2C14BD149F2D1AC499E693F629D034",
+                          "scripts/enemy_melee_combat.gd":  "25FDD1354BEB6AAEA15C9C882388460F277BA500A72DA59D1FAAE8F1EFCE1EAE",
                           "scripts/enemy_spawner.gd":  "80490FCAE90E14E3B6356EEDA98F59D84B455FF85F2963045691C0C3AC96C69F",
                           "scripts/entity_registry.gd":  "045A95D628AA0C4AFB1FC128001E863FA2D3D03B77DC79B2CAC802523E8E1A10",
                           "scripts/equipment_catalog.gd":  "DAE77DA23131C03BC1659897CB432E6168723A8B5A5DF6C231DADC3B9237F70D",
@@ -97,8 +91,8 @@
                           "scripts/gate_tool.gd":  "F30782EAFD839DD6CE8ABAACBD530863AB73157D24D5B73FD976018E23703119",
                           "scripts/group_destinations.gd":  "257142055F37E948C6136309FBA39FF34882D71FCEAA4EC3FBF618A90B7F6F68",
                           "scripts/group_movement_orders.gd":  "CC85F79AC572B355619D5B33768EA73C11C6FC4F6ACDC9FFC283ADAFA2A9B9AC",
-                          "scripts/home_crystal.gd":  "F208CB5FF042F4417E49307BF6F88CD2BD026454F686A574834B6F5753079064",
-                          "scripts/humanoid_visual_rig.gd":  "0CEB3E21E830E355EC89865BF0919FEFAEFFA5B66DBFCD494210F81B11F9F3CD",
+                          "scripts/home_crystal.gd":  "50E93E875D5D6F077752C23234BB004F43CDC1B3891893280E6C7EFF27E854ED",
+                          "scripts/humanoid_visual_rig.gd":  "D6024FAD58936D73E471E3C44A4CD60D32B48E19A8FCC56B555F671B7C16743F",
                           "scripts/icon_studio.gd":  "B00D2DCB8FCCA014F4D0EE69AD79D6D9C05A73C48073A59AD20EF8CB005C1F05",
                           "scripts/island_lighting.gd":  "7817EF9090F94EB042D121AD243CC413BCD55F177316E9A3652F5567523151AE",
                           "scripts/loading_spinner.gd":  "A64D73CF21AD66DAB8BBD5B56D58EA59C96F94E3DAD0BC4AC3F754ADFCD5CE69",
@@ -142,7 +136,7 @@
                           "scripts/unit_order.gd":  "3E7A917AE99811842B586FE5355C6CF4090EB09072BA1DEEA5FCDCE12D109583",
                           "scripts/unit_orders_panel.gd":  "6B73964B9FADF0A7D0EB9980A299FBEFD25ECE0069399E234AE29E7E0D5C4059",
                           "scripts/unit_regeneration.gd":  "59C48796539A618FC81519B48BE28479BEE44F9B91CDEA7EF5005F3EFDA974A0",
-                          "scripts/unit_selection_details.gd":  "EEDBCFD3F327FCC084F83979B19FF9020B59FF4F9C6C66D45373CA994DA64A74",
+                          "scripts/unit_selection_details.gd":  "FFE7AC6A1A6E68822FAD5CBA896C8EA7E38E397DF54B437728DC71FF1A497F29",
                           "scripts/unit_visual_feedback.gd":  "AF037F079E54FA379791A9EC27B12EAC27CC3FD293B6CA378A4A45F19CBF39E3",
                           "scripts/voxel_build_line.gd":  "8A96502AB34333EBF3B62A6E34109138ED586CAAD18F3EAFDDC80170CBDFCACD",
                           "scripts/voxel_build_shape.gd":  "EE6BE64212ADF4B253A439A8B2EC1ED29EB9B12F65B2E62EA512FD6701263176",
@@ -155,11 +149,12 @@
                           "scripts/voxel_world_manager.gd":  "C1633169B4B9D9AFC137720105AA9615A6626060CBAC85ED9CBD33D87D50FE70",
                           "scripts/warehouse_inventory.gd":  "AA4E01693A5219204A680AB9D558FD442AB6BA905FD82824F402162AFBD08668",
                           "scripts/wave_director.gd":  "4928D6E6B6DA221F31B22C35F21145E2D89AE1F79E04B15E2B78FB0AE5CD9A60",
-                          "scripts/weapon_rack.gd":  "FBDFDDCA206A39DDAFB8247D60B850CEB8C7A263730C11A9BB5D5CDC980F0B44",
+                          "scripts/weapon_rack.gd":  "BED5CA8C79200E3BC731004E981602CD23AE27EDD29F035C4C63D66FA42C611E",
                           "scripts/work_diagnostics.gd":  "2DD3FC3C0296952AFCC51EDCE373F950AA53D173A79148D1C9448B40EE794623",
-                          "scripts/worker_ai.gd":  "0B6E0E344DBF994AA94FB61E052286E6C181426425132CDB1F46E349652C5043",
+                          "scripts/worker_ai.gd":  "3826ADF60C3FB735A8E4716537B1C9A668CFF62D9AAC54045554F81B67419A6A",
                           "scripts/worker_equipment.gd":  "C72A19982254D38BB7E3E2B1A9E19085B1DA0C61711AE4EF0ECDA207F571FB44",
                           "scripts/worker_melee_combat.gd":  "20819AC0AD7DF74BBD261C7319F541A8BC413A90A0AC2DF788C86DC7B7A670CA",
+                          "scripts/worker_role.gd":  "746AF9F9764E81F70E86094631A85D625D881321C3FF1369549C1CCC2B43C1F5",
                           "scripts/worker_targeting.gd":  "647F7C7CC91E908B56EFDE4013B17F0883EEA461D7D88CF9ED264B126E95AA1B",
                           "scripts/worker_traffic.gd":  "5C7BFDCF07F91B35B336CAB86AA052BC81C7D0BBAC8EE8FEE761A4E889FB90C4",
                           "scripts/world_minimap.gd":  "1B694DEECEEF53871730C1AB0816CCD01B7515A9599E847ECB030E2B27913CF5",
@@ -474,30 +469,114 @@
                              ],
     "results":  [
                     {
-                        "test":  "camera_keybindings_render_test.gd",
+                        "test":  "combat_hostility_test.gd",
                         "passed":  true,
                         "exit_code":  0,
                         "timed_out":  false,
                         "terminated_on_script_error":  false,
                         "live_script_error_detected":  false,
-                        "seconds":  4.09,
-                        "renderer":  "gpu",
+                        "seconds":  15.61,
+                        "renderer":  "headless",
                         "summary":  [
-                                        "PASS: camera keybindings (48 checks, 0 failures)."
+                                        "PASS: combat hostility (53 checks, 0 failures)."
                                     ],
                         "script_errors":  [
 
                                           ],
-                        "log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261017-230251-878\\camera_keybindings_render_test\\test.log",
-                        "engine_log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261017-230251-878\\camera_keybindings_render_test\\engine.log",
-                        "test_sha256":  "ED433C078ABAF69F82A4B71E3226CE095222D5DFD9CF5A9C8AB989A1F9C84221",
+                        "log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\combat_hostility_test\\test.log",
+                        "engine_log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\combat_hostility_test\\engine.log",
+                        "test_sha256":  "C68685CE8326D323B3072AAA63663792D197D63F5F7FEABD878A26792A1E6C13",
+                        "png_artifacts":  [
+
+                                          ],
+                        "removed_pngs":  [
+
+                                         ],
+                        "artifact_capture_errors":  [
+
+                                                    ]
+                    },
+                    {
+                        "test":  "unit_order_input_test.gd",
+                        "passed":  true,
+                        "exit_code":  0,
+                        "timed_out":  false,
+                        "terminated_on_script_error":  false,
+                        "live_script_error_detected":  false,
+                        "seconds":  7.14,
+                        "renderer":  "gpu",
+                        "summary":  [
+                                        "PASS: unit order input (14 checks, 0 failures)."
+                                    ],
+                        "script_errors":  [
+
+                                          ],
+                        "log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\unit_order_input_test\\test.log",
+                        "engine_log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\unit_order_input_test\\engine.log",
+                        "test_sha256":  "F0771CE92A7763602D550C8DB563A538B3A7C6CDD9D74E42E34C93FCED5CCCAA",
                         "png_artifacts":  [
                                               {
-                                                  "name":  "camera-keybindings.png",
-                                                  "bytes":  67913,
-                                                  "sha256":  "A3203AB44143F620E36628455D09EA74836A624856A02ED11B9C42A42400AB64",
-                                                  "snapshot":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261017-230251-878\\camera_keybindings_render_test\\artifacts\\camera-keybindings.png"
+                                                  "name":  "unit-orders.png",
+                                                  "bytes":  246689,
+                                                  "sha256":  "A962D2862B16AB077354C641560EE98CABDD6137AB48D595CD999E12A22B1D5D",
+                                                  "snapshot":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\unit_order_input_test\\artifacts\\unit-orders.png"
                                               }
+                                          ],
+                        "removed_pngs":  [
+
+                                         ],
+                        "artifact_capture_errors":  [
+
+                                                    ]
+                    },
+                    {
+                        "test":  "unit_order_physics_test.gd",
+                        "passed":  true,
+                        "exit_code":  0,
+                        "timed_out":  false,
+                        "terminated_on_script_error":  false,
+                        "live_script_error_detected":  false,
+                        "seconds":  52.77,
+                        "renderer":  "headless",
+                        "summary":  [
+                                        "PASS: unit order physics (27 checks, 0 failures)."
+                                    ],
+                        "script_errors":  [
+
+                                          ],
+                        "log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\unit_order_physics_test\\test.log",
+                        "engine_log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\unit_order_physics_test\\engine.log",
+                        "test_sha256":  "4DA29CC114DB861D2E09DA4739F460B527EE76C771CEE69A5525A50F0A31C3FC",
+                        "png_artifacts":  [
+
+                                          ],
+                        "removed_pngs":  [
+
+                                         ],
+                        "artifact_capture_errors":  [
+
+                                                    ]
+                    },
+                    {
+                        "test":  "unit_order_test.gd",
+                        "passed":  true,
+                        "exit_code":  0,
+                        "timed_out":  false,
+                        "terminated_on_script_error":  false,
+                        "live_script_error_detected":  false,
+                        "seconds":  6.87,
+                        "renderer":  "headless",
+                        "summary":  [
+                                        "PASS: unit orders (26 checks, 0 failures)."
+                                    ],
+                        "script_errors":  [
+
+                                          ],
+                        "log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\unit_order_test\\test.log",
+                        "engine_log":  "D:\\GoDot\\blockhold\\.godot\\regression\\20261018-025750-693\\unit_order_test\\engine.log",
+                        "test_sha256":  "F5155A4EC582C416C002718197B6E79A042C734F972B163D7056E9250F65619C",
+                        "png_artifacts":  [
+
                                           ],
                         "removed_pngs":  [
 

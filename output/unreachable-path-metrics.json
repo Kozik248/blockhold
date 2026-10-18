@@ -4,6 +4,6 @@
 	"failures": 0,
 	"negative_hits": 63,
 	"repeated_requests": 64,
-	"repeated_usec": 419,
+	"repeated_usec": 1544,
 	"supports": 3088
 }
