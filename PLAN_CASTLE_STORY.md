@@ -3183,3 +3183,11 @@ Przeniesiono wygląd i geometrię ze skryptów bezpośrednio do plików scen .ts
 - scenes/selection_ring.tscn: pierścień zaznaczenia jednostki oparty o TorusMesh ze złotym nieszadującym materiałem, zastępujący proceduralny 288-wierzchołkowy ArrayMesh z kodu.
 
 Zgodnie z wymaganiami M5 dotyczącymi wydzielania odpowiedzialności z dużych skryptów AI, logikę walki wręcz przeciwnika i skanowania rycerzy wydzielono z enemy_ai.gd do osobnego modułu scripts/enemy_melee_combat.gd (analogicznie do wcześniejszego worker_melee_combat.gd). Wszystkie testy regresyjne przeszły pomyślnie.
+### M5 — model klas i centralizacja ról w worker_role.gd, 18.10.2026
+
+W ramach przygotowania pod pełen zestaw klas (REF-23: Knight, Archer, Halberdier, Arbalist, Alchemist, Artificer):
+- Utworzono moduł scripts/worker_role.gd zawierający definicje identyfikatorów enum Id, nazwy ról dla UI oraz funkcje pomocnicze is_military(), is_civilian(), alid_role().
+- Rozszerzono enum Role w scripts/worker_ai.gd o identyfikatory klas docelowych z zachowaniem stałych wartości numerycznych (CIVILIAN = 0, KNIGHT = 1, ARCHER = 2 itd.).
+- Zintegrowano nazewnictwo w unit_selection_details.gd z WorkerRole.role_name().
+- Uogólniono _sync_equipment_health() w worker_ai.gd dla wszystkich ról bojowych.
+- Zweryfikowano działanie testami: unit_selection_details_test.gd, unit_order_test.gd, ts_selection_test.gd, selection_groups_input_test.gd, equipment_health_bonus_test.gd — wszystkie PASS.
