@@ -17,6 +17,7 @@ const VisualFeedback = preload("res://scripts/unit_visual_feedback.gd")
 const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
 const Locomotion = preload("res://scripts/agent_locomotion.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
+const MeleeCombat = preload("res://scripts/enemy_melee_combat.gd")
 var _feedback: VisualFeedback
 
 enum State { MOVING_TO_CRYSTAL, ATTACKING_WALL, ATTACKING_CRYSTAL, IN_COMBAT, FALLING }
@@ -375,13 +376,7 @@ func _tick_grounded_ai(delta: float) -> void:
 
 
 func _is_knight(candidate: Node3D) -> bool:
-	return (
-		is_instance_valid(candidate) and not candidate.is_queued_for_deletion()
-		and candidate.is_inside_tree()
-		and candidate.has_method("is_alive") and candidate.is_alive()
-		and candidate.get("role") == 1 and candidate.get("_world") == _world
-		and Faction.are_hostile(faction_id, candidate.get("faction_id"))
-	)
+	return MeleeCombat.is_knight(self, candidate)
 
 
 func _heavy_poll_ready() -> bool:
@@ -401,42 +396,7 @@ func _engage(knight: Node3D) -> void:
 
 
 func _tick_combat(delta: float) -> bool:
-	var target: Node3D = null
-	# Sprawdzenie przed typowanym wywołaniem obejmuje także już zwolniony Node.
-	if is_instance_valid(_combat_target) and _is_knight(_combat_target) \
-			and global_position.distance_squared_to(_combat_target.global_position) <= CombatRules.MELEE_RANGE * CombatRules.MELEE_RANGE \
-			and CombatRules.can_melee(self, _combat_target):
-		target = _combat_target
-	elif _heavy_poll_ready():
-		polling_metrics.knight_scans += 1
-		var nearest := INF
-		for node in get_tree().get_nodes_in_group("voxel_workers"):
-			var knight := node as Node3D
-			if not _is_knight(knight):
-				continue
-			var distance := global_position.distance_squared_to(knight.global_position)
-			# Tani filtr przed sprawdzaniem krawędzi i voxelowej widoczności.
-			if distance > CombatRules.MELEE_RANGE * CombatRules.MELEE_RANGE \
-					or distance >= nearest or not CombatRules.can_melee(self, knight):
-				continue
-			if distance < nearest:
-				nearest = distance
-				target = knight
-	if target == null:
-		_combat_target = null
-		if state == State.IN_COMBAT:
-			_set_state(State.MOVING_TO_CRYSTAL)
-			_graph_dirty = true
-		return false
-	_engage(target)
-	_attack_time += delta
-	_feedback.set_combat(target.global_position,_attack_time / maxf(0.001,melee_attack_seconds))
-	if _attack_time >= melee_attack_seconds:
-		# Maksymalnie jeden cios na tick; pauza nie kumuluje serii ciosów.
-		_attack_time = 0.0
-		target.take_damage(melee_damage, self)
-		_feedback.confirm_attack_contact()
-	return true
+	return MeleeCombat.tick_combat(self, delta)
 
 
 func _replan() -> void:
