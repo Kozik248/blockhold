@@ -3173,3 +3173,13 @@ Wdrożono wybór istniejących zestawów pustego stojaka przez normalny interfej
 Pięć oryginalnych nagrań reaguje na menu, budowę, falę i wynik. Stałe dwa odtwarzacze łagodnie zmieniają utwór i ściszają muzykę w pauzie; osobna zapisywana głośność nie zmienia efektów świata. Nie użyto próbek Castle Story ani zewnętrznych utworów. Reprodukcję PCM i manifest hashy sprawdza sześć testów.
 
 Pełna baza przed tym etapem:289PASS na423 źródłach. Połączony kandydat:44PASS na437 źródłach; główna integracja po wdrożeniu:14PASS na tym samym437-plikowym zestawie. Każdy przebieg source_changed=false. Bieżący katalog296 zestawów obejmuje220CPU,74GPU i2 długie; nie wykonano nowej pełnej regresji296 po promocji. [Wynik główny](output/resume-2026-10-17-reset7-post-combined.json), [źródła](output/reset7-applied-sources.zip), [dowody](output/reset7-main-post-promotion-evidence.zip). Cały plan nadal otwarty, w tym klasy, pociski, Conquest, sieć i edytor.
+
+### M5/M8 — przeniesienie modeli do scen .tscn i moduł walki wroga, 18.10.2026
+
+Przeniesiono wygląd i geometrię ze skryptów bezpośrednio do plików scen .tscn:
+- scenes/worker.tscn i scenes/enemy.tscn: placeholder CapsuleMesh zastąpiony właściwymi modelami torsu BoxMesh z materiałami ról; w scenie pracownika dodano predefiniowany węzeł CarriedResource.
+- scenes/home_crystal.tscn: predefiniowana geometria obu pryzmatów kryształu CylinderMesh, złotej podstawy oraz obszaru detekcji kliknięć PickArea.
+- scenes/weapon_rack.tscn: predefiniowana drewniana rama stojaka na broń (Base, Frame, słupki) oraz strefa PickArea.
+- scenes/selection_ring.tscn: pierścień zaznaczenia jednostki oparty o TorusMesh ze złotym nieszadującym materiałem, zastępujący proceduralny 288-wierzchołkowy ArrayMesh z kodu.
+
+Zgodnie z wymaganiami M5 dotyczącymi wydzielania odpowiedzialności z dużych skryptów AI, logikę walki wręcz przeciwnika i skanowania rycerzy wydzielono z enemy_ai.gd do osobnego modułu scripts/enemy_melee_combat.gd (analogicznie do wcześniejszego worker_melee_combat.gd). Wszystkie testy regresyjne przeszły pomyślnie.
