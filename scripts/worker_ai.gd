@@ -60,7 +60,7 @@ const MOVEMENT_WATCHDOG_DISTANCE := 0.1
 @export_range(0.0, 30.0, 1.0) var work_tilt_degrees := 12.0
 @export_range(0.1, 2.0, 0.05) var work_cycle_seconds := 0.5
 
-enum Role { CIVILIAN, KNIGHT }
+enum Role { CIVILIAN = 0, KNIGHT = 1, ARCHER = 2, HALBERDIER = 3, ARBALIST = 4, ALCHEMIST = 5, ARTIFICER = 6 }
 enum State { IDLE, MOVING_TO_TASK, WORKING, HAULING, FETCHING_RESOURCE, FLEEING,
 	EQUIPPING, GUARDING, INTERCEPTING, IN_COMBAT, DEAD, FALLING, MARKER_WAITING, DIRECT_MOVE }
 const Loadout = preload("res://scripts/equipment_loadout.gd")
@@ -2475,7 +2475,7 @@ func _can_equip_health(manifest: Dictionary) -> bool:
 	return is_finite(max_health) and max_health >= 1.0 and max_health+Equipment.health_bonus_for(manifest) <= 10000.0
 
 func _sync_equipment_health() -> void:
-	var bonus := Equipment.health_bonus_for(_equipment_loadout) if role == Role.KNIGHT else 0
+	var bonus := Equipment.health_bonus_for(_equipment_loadout) if role != Role.CIVILIAN else 0
 	if bonus == 0 and _equipment_base_maximum <= 0.0: return
 	if _equipment_base_maximum <= 0.0: _equipment_base_maximum = max_health
 	var previous := max_health

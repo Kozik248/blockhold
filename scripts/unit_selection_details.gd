@@ -4,6 +4,7 @@ const HealthValues = preload("res://scripts/unit_health_values.gd")
 const Equipment = preload("res://scripts/equipment_catalog.gd")
 const Catalog = preload("res://scripts/block_catalog.gd")
 const Orders = preload("res://scripts/unit_order.gd")
+const WorkerRole = preload("res://scripts/worker_role.gd")
 static func capture(selection: Array) -> Dictionary:
 	var result := {"count":0,"health":0.0,"maximum":0.0,"injured":0,"equipping":0,"carrying":0,"knights":0,"text":"","tooltip":""}
 	var seen: Dictionary = {}
@@ -25,7 +26,7 @@ static func capture(selection: Array) -> Dictionary:
 		if worker.carried_material != Catalog.BlockType.AIR: result.carrying += 1
 	if result.count == 0: return result
 	if result.count == 1:
-		var role_name := "Rycerz" if only.role == WorkerAI.Role.KNIGHT else "Cywil"
+		var role_name := WorkerRole.role_name(only.role)
 		var equipment_name := "brak"
 		if only.role == WorkerAI.Role.KNIGHT and only.equipment_resource_id > 0:
 			var key := String(only._equipment_loadout.get("key",Equipment.key_for_role(only.role)))
