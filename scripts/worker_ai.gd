@@ -16,6 +16,7 @@ const HumanoidRig = preload("res://scripts/humanoid_visual_rig.gd")
 const _SELECTION_RING_SCENE := preload("res://scenes/selection_ring.tscn")
 const Orders = preload("res://scripts/unit_order.gd")
 const Tutorial = preload("res://scripts/tutorial_progress.gd")
+const WorkerRole = preload("res://scripts/worker_role.gd")
 var unit_order := Orders.create()
 var automatic_targeting := true
 var _preserve_move_on_graph := false
@@ -310,7 +311,7 @@ func _recover_restored_cargo() -> void:
 	_restored_cargo_pending = false
 	if carried_material <= Catalog.BlockType.AIR:
 		return
-	if role == Role.KNIGHT:
+	if WorkerRole.is_military(role):
 		abort_task("Odzyskany ładunek odkładam przed powrotem do obrony.")
 		return
 	_warehouse = _select_warehouse(_planning_start(), carried_material)
@@ -450,7 +451,7 @@ func command_stop() -> bool:
 
 
 func command_defend(anchor: Vector3i) -> bool:
-	if role != Role.KNIGHT or not command_direct_move(anchor):
+	if not WorkerRole.is_military(role) or not command_direct_move(anchor):
 		return false
 	unit_order = Orders.create(Orders.Kind.DEFEND, anchor)
 	_world.record_tutorial_goal(self, Tutorial.Goal.DEFENSE)
@@ -459,7 +460,7 @@ func command_defend(anchor: Vector3i) -> bool:
 
 
 func command_attack(enemy: Node3D) -> bool:
-	if not is_alive() or state == State.FALLING or role != Role.KNIGHT or not _valid_enemy(enemy):
+	if not is_alive() or state == State.FALLING or not WorkerRole.is_military(role) or not _valid_enemy(enemy):
 		return false
 	if _find_intercept_cell(enemy).x < 0 and not CombatRules.can_melee(self, enemy):
 		status_changed.emit("Cel ataku jest niedostępny.")
@@ -470,7 +471,7 @@ func command_attack(enemy: Node3D) -> bool:
 
 
 func command_attack_move(target: Vector3i) -> bool:
-	if role != Role.KNIGHT or not command_direct_move(target):
+	if not WorkerRole.is_military(role) or not command_direct_move(target):
 		return false
 	unit_order = Orders.create(Orders.Kind.ATTACK_MOVE, target)
 	return true
@@ -838,7 +839,7 @@ func _physics_process(delta: float) -> void:
 	if autonomy_enabled and not manual_order and not _restored_step_pending and state != State.DIRECT_MOVE:
 		if _restored_cargo_pending and not is_moving:
 			_recover_restored_cargo()
-		if role == Role.KNIGHT:
+		if WorkerRole.is_military(role):
 			# Don't cancel a riser halfway through to attack in midair.
 			if not controlled_step or is_on_floor():
 				_tick_knight(delta)
@@ -2292,7 +2293,7 @@ func configure_threats(crystal: Node3D) -> void:
 
 
 func _scan_threats(delta: float) -> void:
-	if role == Role.KNIGHT:
+	if WorkerRole.is_military(role):
 		return
 	_threat_scan_time -= delta
 	if _threat_scan_time > 0.0 or not _heavy_poll_ready():
