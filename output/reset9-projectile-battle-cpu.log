@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+FAIL: nearest hostile contact applies50 authored hits exactly once
+FAIL: projectile execution benchmark50v100,50 paid shots,150 physical resources; excludes moving-AI FPS.

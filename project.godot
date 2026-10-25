@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="blockhold"
+config/version="0.1.0-dev"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -18,10 +19,10 @@ config/icon="res://icon.svg"
 [autoload]
 
 BlockRegistry="*res://scenes/block_catalog.tscn"
-SettingsManager="*res://scripts/settings_manager.gd"
-SaveManager="*res://scripts/save_manager.gd"
+SettingsManager="*res://scripts/system/settings_manager.gd"
+SaveManager="*res://scripts/system/save_manager.gd"
 AudioManager="*res://scenes/audio_manager.tscn"
-MusicDirector="*res://scripts/music_director.gd"
+MusicDirector="*res://scripts/system/music_director.gd"
 
 [debug]
 

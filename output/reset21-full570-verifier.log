@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\.godot\verify_reset21_full570.py", line 43, in <module>
+    assert all_passed,'Completed full570 contains failed suites; all evidence preserved, no acceptance'
+           ^^^^^^^^^^
+AssertionError: Completed full570 contains failed suites; all evidence preserved, no acceptance

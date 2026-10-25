@@ -1,10 +1,10 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Crystal lifecycle, population recovery and transactional spawn validation.
 ## Deterministic clock stepping complements population_physics_test's Jolt loop.
 
-const Worker = preload("res://scripts/worker_ai.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
 const DT := 1.0 / 60.0
 var _checks := 0

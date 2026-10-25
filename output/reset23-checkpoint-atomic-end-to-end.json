@@ -1,0 +1,10 @@
+{
+  "source_count": 575,
+  "selected": 1,
+  "passed": 1,
+  "test": "economy_catalog_test.gd",
+  "new_controller_sha256": "44e1b567875e6155a039c79afbbd5c984df01ff56a6e0212714437e03a163dc1",
+  "unchanged_part_report_and_logs_reused_on_second_run": true,
+  "report": "D:\\GoDot\\blockhold\\.godot\\coherent-validation575-reset23\\output\\reset23-atomic-controller-proof-headless.json",
+  "scope": "Actual updated checkpoint controller first run +strict resume on frozen575; not full393 completion."
+}

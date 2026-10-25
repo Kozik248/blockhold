@@ -1,0 +1,7 @@
+BUILD snapshot prepared; importing runtime resources.
+BUILD exporting actual Windows release template.
+BUILD preparing separate instrumented release pack.
+BUILD running real release smoke headless.
+BUILD running real release smoke gpu.
+BUILD capturing normal release startup.
+PASS: local Windows release exported, audited and exercised without editor; D:\GoDot\blockhold\output\builds\windows\reset22-windows570-v1\build-manifest.json

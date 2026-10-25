@@ -1,0 +1,623 @@
+--- 592/_attach_marker
++++ current/_attach_marker
+@@ -1,12 +1,2 @@
+ func _attach_marker(marker: TaskMarker3D) -> void:
+-	if assigned_marker() == marker:
+-		return
+-	_assigned_marker = weakref(marker)
+-	_marker_revision = marker.revision
+-	_marker_excluded_cells.clear()
+-	_marker_retry_time = 0.0
+-	marker.zone_changed.connect(_on_marker_zone_changed)
+-	marker.marker_removed.connect(_on_marker_removed)
+-	marker.completed.connect(_on_marker_removed)
+-	marker.allocation_changed.connect(_on_marker_allocation_changed)
+-	status_changed.emit("Przydzielono do tunelu. Drążę od dostępnego frontu." if marker.task_type == TaskMarker3D.TaskType.TUNNEL else ("Przydzielono do strefy zbierania. Odnoszę luźne towary do magazynu." if marker.task_type == TaskMarker3D.TaskType.CLEANUP else ("Przydzielono do strefy ścinania. Ścinam drzewa i odnoszę kłody." if marker.task_type == TaskMarker3D.TaskType.FORESTRY else "Przydzielono do flagi kopalni. Kopię warstwami od góry.")))
++	MarkerTracker.attach_marker(self, marker)
+--- 592/_begin_segment
++++ current/_begin_segment
+@@ -15,20 +15,8 @@
+ 		_traffic_retry = 0.2
+ 		if _traffic_waited >= 0.5 and not _path.is_empty():
+ 			_traffic_waited = 0.0
+-			# A pickup contact can become occupied after its ingredients were
+-			# reserved. Recheck this same input at the existing blocked retry
+-			# cadence, keeping the task and delivered escrow intact.
+-			if state == State.FETCHING_RESOURCE and _traffic_resume_goal.x < 0 \
+-					and not current_task.is_empty() and not _pathfinder._ordinary_pending:
+-				var pickup := _find_build_pickup(current_task)
+-				if pickup.x >= 0 and pickup != _build_pickup:
+-					var replacement: Array[Vector3i] = _pathfinder.find_path(current_cell, pickup)
+-					if not replacement.is_empty():
+-						_build_pickup = pickup
+-						_traffic_waiting = false
+-						_traffic_retry = 0.0
+-						_follow_traffic_route(replacement)
+-						return not _at_anchor
++			if CraftingExecution.retry_occupied_pickup(self):
++				return not _at_anchor
+ 			var detour: Array[Vector3i] = _world.worker_traffic.detour(self, _path.back(), next_cell)
+ 			if detour.size() > 1:
+ 				_path = detour
+--- 592/_cancel_marker_step
++++ current/_cancel_marker_step
+@@ -1,30 +1,2 @@
+-func _cancel_marker_step() -> void:
+-	# Lokalna zmiana rozkazu flagi zachowuje przydział i nie tworzy surowców.
+-	# Fizyczny ładunek jest wyjątkiem: jego dostawa kończy się przed nowym MINE.
+-	var held_cargo := _marker_navigation_waiting and _marker_navigation_state == State.HAULING and carried_material > Catalog.BlockType.AIR
+-	_marker_spawn_pending = false
+-	_marker_navigation_waiting = false
+-	_marker_mine_task_id = -1
+-	if not current_task.is_empty() and is_instance_valid(_tasks):
+-		_tasks.release_task(current_task.id, get_instance_id())
+-	current_task = {}
+-	if is_instance_valid(_tasks):
+-		_tasks.release_marker_wait(self)
+-	if held_cargo:
+-		# Usunięcie lub przeniesienie flagi nie osieroca fizycznego ładunku.
+-		# Ten sam mechanizm odzyskiwania po odczycie wznowi jego dostawę.
+-		state = State.IDLE
+-		_restored_cargo_pending = true
+-		return
+-	if state == State.HAULING and carried_material > Catalog.BlockType.AIR:
+-		return
+-	is_moving = false
+-	velocity = Vector3.ZERO
+-	_path.clear()
+-	# Ruch nie teleportuje do kotwicy. move_to zachowuje rozpoczęty odcinek,
+-	# a nowy plan rozpoczyna od jego końca lub retrasy istniejącego kroku.
+-	state = State.IDLE
+-	_work_time = 0.0
+-	_poll_time = 0.0
+-	if is_instance_valid(_feedback):
+-		_feedback.update_motion(false, 0.0)
++func _cancel_marker_step(description: String) -> void:
++	MarkerTracker.cancel_marker_step(self, description)
+--- 592/_claim_marker_work
++++ current/_claim_marker_work
+@@ -1,89 +1,2 @@
+ func _claim_marker_work() -> void:
+-	var marker := assigned_marker()
+-	if marker == null:
+-		if state == State.MARKER_WAITING:
+-			_return_idle("Flaga niedostępna. Wracam do ogólnej kolejki.")
+-		return
+-	if not marker.is_assigned(self) or role != Role.CIVILIAN or not is_alive():
+-		_on_marker_allocation_changed(marker)
+-		return
+-	if _pathfinder._ordinary_pending:
+-		state = State.MARKER_WAITING
+-		return
+-	if _marker_spawn_pending:
+-		state = State.MARKER_WAITING
+-		return # Drop czeka na kolider chunka i aktywację wolnego ciała z puli.
+-	if _tasks.has_marker_resources(self) and not _world.get_warehouse().is_active():
+-		# Pierwszy magazyn i Pień Cieśli powstają z luźnego kamienia. Kopalnia
+-		# nie może zablokować materiału potrzebnego do uruchomienia logistyki.
+-		# Pełny magazyn jest inną sytuacją: wtedy zachowujemy własny urobek.
+-		_tasks.release_marker_wait(self)
+-		status_changed.emit("Brak magazynu — wydobyty materiał dostępny do budowy.")
+-	var hauling := _tasks.get_marker_haul(self)
+-	if not hauling.is_empty():
+-		current_task = hauling
+-		var resource := _tasks.get_resource(hauling)
+-		if resource != null and not _has_warehouse_capacity(int(resource.material_id) as Catalog.BlockType):
+-			state = State.MARKER_WAITING
+-			return # Pełne stosy nie pozwalają wykopać kolejnego bloku strefy.
+-		var approach := _find_approach(hauling)
+-		if approach.x >= 0:
+-			state = State.MOVING_TO_TASK
+-			if move_to(approach):
+-				status_changed.emit("Flaga: zbieram własny urobek i odnoszę do magazynu.")
+-				return
+-		abort_task("Urobek flagi lub magazyn jest nieosiągalny — zwalniam przydział.")
+-		return
+-	if _tasks.has_marker_resources(self):
+-		state = State.MARKER_WAITING
+-		return # Surowiec jeszcze spada: nie sięgamy po niego w powietrzu.
+-	_tasks.release_marker_wait(self)
+-	# Zwolnienie ostatniej dostawy może synchronicznie zakończyć całą strefę.
+-	marker = assigned_marker()
+-	if marker == null:
+-		_return_idle("Kopalnia wykopana. Urobek odłożony w magazynie.")
+-		return
+-	if not marker.work_enabled:
+-		state = State.MARKER_WAITING
+-		return
+-	if _auto_marker_assignment and (marker.auto_workers == 0 or marker.get_assigned_worker_count() > marker.auto_workers):
+-		_release_marker_assignment()
+-		_return_idle("Cel automatycznej ekipy zmniejszony. Wracam do ogólnej kolejki.")
+-		return
+-	if _marker_retry_time <= 0.0:
+-		_marker_excluded_cells.clear()
+-		_marker_retry_time = 2.0
+-	for attempt in range(4):
+-		var task := _tasks.get_marker_task(self, _marker_excluded_cells)
+-		if task.is_empty():
+-			if assigned_marker() == null:
+-				_return_idle("Kopalnia wykopana. Wracam do ogólnej kolejki.")
+-				return
+-			if _auto_marker_assignment and (marker.task_type != TaskMarker3D.TaskType.TUNNEL or not marker._tunnel_scan.has(get_instance_id())):
+-				_auto_marker_cooldowns[_world.get_entity_id(marker)] = Time.get_ticks_msec() + 5000
+-				_release_marker_assignment()
+-				_return_idle("Strefa czeka na nowe cele. Wracam do ogólnej kolejki.")
+-				return
+-			if not _marker_excluded_cells.is_empty():
+-				if marker.task_type == TaskMarker3D.TaskType.TUNNEL:
+-					state = State.MARKER_WAITING
+-					return
+-				_release_unreachable_marker()
+-				return
+-			state = State.MARKER_WAITING
+-			return # Wyższa warstwa jest zarezerwowana lub czeka na dostęp.
+-		current_task = task
+-		var approach := _find_approach(task)
+-		if approach.x >= 0:
+-			state = State.MOVING_TO_TASK
+-			if move_to(approach):
+-				status_changed.emit(("Tunel: idę drążyć %s." if marker.task_type == TaskMarker3D.TaskType.TUNNEL else ("Flaga: zbieram towar %s." if marker.task_type == TaskMarker3D.TaskType.CLEANUP else ("Flaga: idę ścinać drzewo %s." if marker.task_type == TaskMarker3D.TaskType.FORESTRY else "Flaga: idę kopać %s, od góry strefy."))) % task.target_cell)
+-				return
+-		_marker_excluded_cells.append(task.target_cell)
+-		_tasks.release_task(task.id, get_instance_id())
+-		current_task = {}
+-		state = State.MARKER_WAITING
+-	if marker.task_type == TaskMarker3D.TaskType.TUNNEL:
+-		state = State.MARKER_WAITING
+-	else:
+-		_release_unreachable_marker()
++	MarkerTracker.claim_marker_work(self)
+--- 592/_craft_unit_total
++++ current/_craft_unit_total
+@@ -1,3 +1,2 @@
+ func _craft_unit_total() -> int:
+-	if not _is_craft_task(): return 0
+-	return BlockCatalog.craft_work_units(int(current_task.get("station_id",Catalog.BlockType.AIR)) as Catalog.BlockType,str(current_task.get("recipe_key","")))
++	return CraftingExecution.craft_unit_total(current_task)
+--- 592/_craft_work_complete
++++ current/_craft_work_complete
+@@ -1,5 +1,2 @@
+ func _craft_work_complete(station: Catalog.BlockType, recipe_key: String) -> bool:
+-	var heat_profile := BlockCatalog.craft_heat_profile(station,recipe_key)
+-	if not heat_profile.is_empty(): return Heat.valid_for_profile(current_task.get("heat_state"),heat_profile) and Heat.finished(current_task.heat_state)
+-	var units := BlockCatalog.craft_work_units(station,recipe_key)
+-	return _craft_work_units >= units if units > 0 else _work_time >= BlockCatalog.craft_seconds(station,recipe_key)
++	return CraftingExecution.craft_work_complete(current_task, _craft_work_units, _work_time, station, recipe_key)
+--- 592/_deliver_and_continue
++++ current/_deliver_and_continue
+@@ -1,24 +1,2 @@
+ func _deliver_and_continue() -> bool:
+-	if not _at_anchor or not _at_task_site() or carried_material <= Catalog.BlockType.AIR:
+-		abort_task("Brak dostępu do miejsca dostawy składnika.")
+-		return false
+-	# Menedżer przejmuje własność dostawy; przy anulowaniu odda dokładnie te
+-	# składniki, które już odłożono, a Worker upuści tylko aktualny ładunek.
+-	if not _tasks.deliver_task_resource(current_task.id, get_instance_id(), carried_material,
+-			global_position + Vector3.UP * 0.4, get_carried_resource_id()):
+-		abort_task("Dostawa składnika została anulowana.")
+-		return false
+-	carried_material = Catalog.BlockType.AIR
+-	_carry_visual.hide()
+-	if not _tasks.has_more_task_resources(current_task.id):
+-		return true
+-	_build_pickup = _find_build_pickup(current_task)
+-	if _build_pickup.x < 0 or _find_approach(current_task, _build_pickup).x < 0:
+-		abort_task("Droga po kolejny składnik została przerwana.")
+-		return false
+-	state = State.FETCHING_RESOURCE
+-	if not move_to(_build_pickup):
+-		abort_task("Nie mogę odebrać kolejnego składnika.")
+-		return false
+-	status_changed.emit("FETCHING_RESOURCE: składnik dostarczony, idę po następny.")
+-	return false
++	return CraftingExecution.deliver_and_continue(self)
+--- 592/_find_approach
++++ current/_find_approach
+@@ -1,4 +1,4 @@
+-func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1), allow_idle_yield: bool = true) -> Vector3i:
++func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1), allow_idle_yield := true) -> Vector3i:
+ 	var candidates: Array[Vector3i] = []
+ 	if task.type == TaskManager.TaskType.DECONSTRUCT and not _tasks.deconstruction_target_matches(task):
+ 		return Vector3i(-1, -1, -1)
+@@ -64,10 +64,10 @@
+ 	if not allow_idle_yield:
+ 		# An unstarted input reservation cannot rely on a peer leaving a
+ 		# one-exit transit cell after this courier has entered its only exit.
+-		for peer:WorkerAI in _world.get_workers():
+-			if peer==self or peer.state==State.FALLING:continue
++		for peer: WorkerAI in _world.get_workers():
++			if peer == self or peer.state == State.FALLING: continue
+ 			route_blockers.append(peer.current_cell)
+-			if not peer._at_anchor:route_blockers.append(peer._segment_to)
++			if not peer._at_anchor: route_blockers.append(peer._segment_to)
+ 	for cell in candidates:
+ 		if task.type == TaskManager.TaskType.MINE:
+ 			var marker := _tasks.get_marker_for_task(task)
+@@ -81,8 +81,8 @@
+ 		if not _world.worker_traffic.stand_available(self, cell): continue
+ 		free_stand_found = true
+ 		polling_metrics.path_queries += 1
+-		var route: Array[Vector3i] = _pathfinder.find_path(start,cell) if allow_idle_yield \
+-			else _pathfinder.find_path_avoiding_cells(start,cell,route_blockers)
++		var route: Array[Vector3i] = _pathfinder.find_path(start, cell) if allow_idle_yield \
++			else _pathfinder.find_path_avoiding_cells(start, cell, route_blockers)
+ 		if route.is_empty():
+ 			continue
+ 		route_found = true
+--- 592/_finish_craft
++++ current/_finish_craft
+@@ -1,9 +1,2 @@
+ func _finish_craft() -> void:
+-	# World atomowo sprawdza recepturę, własność oraz wolne miejsce na wyniki.
+-	# Do tego momentu kłoda jest nadal ładunkiem i każdy interrupt ją upuszcza.
+-	var recipe := BlockCatalog.craft_text(int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType,str(current_task.get("recipe_key","")))
+-	if _world.complete_craft(current_task.target_cell, self, current_task.id):
+-		_carry_visual.hide()
+-		_return_idle("Gotowe: %s. Produkty czekają na transport." % recipe)
+-	else:
+-		abort_task("Produkcja przerwana: stanowisko niedostępne lub brak miejsca na produkt.")
++	CraftingExecution.finish_craft(self)
+--- 592/_finish_marker_mine
++++ current/_finish_marker_mine
+@@ -1,17 +1,2 @@
+ func _finish_marker_mine() -> void:
+-	var marker := assigned_marker()
+-	if marker == null or _tasks.get_marker_for_task(current_task) != marker \
+-			or int(current_task.get("marker_revision", -1)) != marker.revision:
+-		abort_task("Flaga zmieniła strefę przed zakończeniem kopania.")
+-		return
+-	var cell: Vector3i = current_task.target_cell
+-	_marker_revision = marker.revision
+-	_marker_mine_task_id = current_task.id
+-	_tasks.begin_marker_drop_wait(self, marker)
+-	_marker_spawn_pending = true
+-	state = State.MARKER_WAITING
+-	current_task = {} # Po faktycznym usunięciu MINE znika z kolejki świata.
+-	if not _world.request_marker_mine(cell, self, marker, _marker_mine_task_id):
+-		abort_task("Nie można ukończyć kopania flagi — zlecenie zostało anulowane.")
+-		return
+-	status_changed.emit("Flaga: wykopano. Czekam na fizyczny urobek.")
++	MarkerTracker.finish_marker_mine(self)
+--- 592/_hold_marker_navigation
++++ current/_hold_marker_navigation
+@@ -1,32 +1,2 @@
+ func _hold_marker_navigation() -> void:
+-	if not _marker_navigation_waiting: _marker_navigation_state = state
+-	_marker_navigation_waiting = true
+-	var support := Locomotion.support_cell(self, _world)
+-	if support == Locomotion.INVALID:
+-		# Dokończ już rozpoczęty, fizycznie podparty ruch po schodku.
+-		# Następny odcinek będzie zatrzymany w _begin_segment.
+-		if is_moving and Locomotion.allows_air_transition(self, _world, _pathfinder, current_cell, _segment_to, _at_anchor): return
+-		_enter_falling()
+-		return
+-	is_moving = false
+-	velocity = Vector3.ZERO
+-	_path.clear()
+-	_waypoints.clear()
+-	_waypoint_index = 0
+-	_path_index = 1
+-	current_cell = support
+-	_segment_to = support
+-	_at_anchor = true
+-	_returning_to_anchor = false
+-	_contact_initialized = false
+-	_traffic_waiting = false
+-	_traffic_waited = 0.0
+-	_reset_movement_watchdog()
+-	state = State.MARKER_WAITING
+-	_poll_time = 0.0
+-	if _pathfinder._ordinary_pending:
+-		status_changed.emit("Przejścia są przeliczane — zachowuję przydział, cel i towar.")
+-	elif carried_material > Catalog.BlockType.AIR and not _has_warehouse_capacity(carried_material):
+-		status_changed.emit("Magazyny są pełne — zachowuję towar i przydział, czekam na miejsce.")
+-	else:
+-		status_changed.emit("Przeliczam dojście do zachowanego celu flagi.")
++	MarkerTracker.hold_marker_navigation(self)
+--- 592/_inside_defense
++++ current/_inside_defense
+@@ -1,3 +1,2 @@
+ func _inside_defense(enemy: Node3D) -> bool:
+-	var point := _world.to_global(_pathfinder.surface_position(unit_order.cell))
+-	return _valid_enemy(enemy) and point.distance_squared_to(enemy.global_position) <= Orders.DEFEND_RADIUS * Orders.DEFEND_RADIUS
++	return WorkerOrders.inside_defense(self, enemy)
+--- 592/_is_craft_task
++++ current/_is_craft_task
+@@ -1,2 +1,2 @@
+ func _is_craft_task() -> bool:
+-	return current_task.get("type", -1) in [TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]
++	return CraftingExecution.is_craft_task(current_task)
+--- 592/_on_marker_allocation_changed
++++ current/_on_marker_allocation_changed
+@@ -1,6 +1,2 @@
+ func _on_marker_allocation_changed(marker: TaskMarker3D) -> void:
+-	if marker != assigned_marker() or marker.is_assigned(self):
+-		return
+-	_cancel_marker_step()
+-	_release_marker_assignment()
+-	status_changed.emit("Zwolniono przydział do flagi. Wracam do ogólnej kolejki.")
++	MarkerTracker.on_marker_allocation_changed(self, marker)
+--- 592/_on_marker_removed
++++ current/_on_marker_removed
+@@ -1,6 +1,2 @@
+ func _on_marker_removed(marker: TaskMarker3D) -> void:
+-	if marker != assigned_marker():
+-		return
+-	_cancel_marker_step()
+-	_release_marker_assignment()
+-	status_changed.emit("Zadanie flagi zakończone lub usunięte. Wracam do IDLE.")
++	MarkerTracker.on_marker_removed(self, marker)
+--- 592/_on_marker_zone_changed
++++ current/_on_marker_zone_changed
+@@ -1,10 +1,2 @@
+ func _on_marker_zone_changed(marker: TaskMarker3D, revision: int) -> void:
+-	if marker != assigned_marker():
+-		return
+-	_marker_revision = revision
+-	_marker_excluded_cells.clear()
+-	_marker_retry_time = 0.0
+-	_cancel_marker_step()
+-	status_changed.emit("Flaga przesunięta lub strefa zmieniona. Pobieram nowy cel.")
+-	# Przerwanie jest synchroniczne. Nowy A* wykona najbliższy rozłożony
+-	# tick AI; szybki drag nie uruchamia dziesiątek wyszukiwań w jednej klatce.
++	MarkerTracker.on_marker_zone_changed(self, marker, revision)
+--- 592/_release_marker_assignment
++++ current/_release_marker_assignment
+@@ -1,21 +1,2 @@
+ func _release_marker_assignment() -> void:
+-	var marker := assigned_marker()
+-	_assigned_marker = null # Callback zwolnienia przydziału nie może wejść ponownie.
+-	_auto_marker_assignment = false
+-	_marker_navigation_waiting = false
+-	_marker_spawn_pending = false
+-	_marker_mine_task_id = -1
+-	_marker_revision = -1
+-	_marker_excluded_cells.clear()
+-	_marker_retry_time = 0.0
+-	if marker != null:
+-		if marker.zone_changed.is_connected(_on_marker_zone_changed):
+-			marker.zone_changed.disconnect(_on_marker_zone_changed)
+-		if marker.marker_removed.is_connected(_on_marker_removed):
+-			marker.marker_removed.disconnect(_on_marker_removed)
+-		if marker.completed.is_connected(_on_marker_removed):
+-			marker.completed.disconnect(_on_marker_removed)
+-		if marker.allocation_changed.is_connected(_on_marker_allocation_changed):
+-			marker.allocation_changed.disconnect(_on_marker_allocation_changed)
+-	if is_instance_valid(_tasks):
+-		_tasks.release_marker(self)
++	MarkerTracker.release_marker_assignment(self)
+--- 592/_release_unreachable_marker
++++ current/_release_unreachable_marker
+@@ -1,6 +1,2 @@
+ func _release_unreachable_marker() -> void:
+-	if _auto_marker_assignment and assigned_marker() != null:
+-		_auto_marker_cooldowns[_world.get_entity_id(assigned_marker())] = Time.get_ticks_msec() + 5000
+-	_cancel_marker_step()
+-	_release_marker_assignment()
+-	_return_idle("Najwyższa warstwa kopalni jest niedostępna. Zwalniam przydział do flagi.")
++	MarkerTracker.release_unreachable_marker(self)
+--- 592/_resume_marker_navigation
++++ current/_resume_marker_navigation
+@@ -1,14 +1,2 @@
+ func _resume_marker_navigation() -> void:
+-	var target := Vector3i(-1, -1, -1)
+-	if _marker_navigation_state == State.HAULING and carried_material > Catalog.BlockType.AIR:
+-		if _world.get_warehouse().is_active() and not _has_warehouse_capacity(carried_material):
+-			return # Zachowaj rzeczywisty ładunek, gdy podczas przebudowy zapełniono stosy.
+-		_warehouse = _select_warehouse(_planning_start(), carried_material)
+-		if _warehouse.x >= 0: target = _warehouse_access()
+-	elif not current_task.is_empty():
+-		target = _find_approach(current_task)
+-	var resume_state := _marker_navigation_state
+-	_marker_navigation_waiting = false
+-	state = resume_state
+-	if target.x < 0 or not move_to(target):
+-		abort_task("Po przeliczeniu przejść cel flagi jest niedostępny.")
++	MarkerTracker.resume_marker_navigation(self)
+--- 592/_tick_brain
++++ current/_tick_brain
+@@ -81,7 +81,7 @@
+ 				abort_task("Miejsce pracy stało się niedostępne.")
+ 				return
+ 			if current_task.has("heat_state"):
+-				_tick_craft_heat(delta)
++				CraftingExecution.tick_craft_heat(self, delta)
+ 				return
+ 			var total_units := _craft_unit_total()
+ 			if total_units > 0:
+--- 592/_tick_craft_units
++++ current/_tick_craft_units
+@@ -1,11 +1,2 @@
+ func _tick_craft_units(delta: float, total: int) -> void:
+-	var cycle := RecipeWorkCycle.advance(_craft_cycle_phase,delta,work_cycle_seconds)
+-	_craft_cycle_phase = cycle.phase
+-	_feedback.pose_work_cycle(0.5 if cycle.contacts > 0 else _craft_cycle_phase)
+-	var task_id: int = current_task.get("id",-1)
+-	for contact in range(mini(int(cycle.contacts),maxi(0,total-_craft_work_units))):
+-		_craft_work_units += 1
+-		current_task.work_units = _craft_work_units
+-		_feedback.report_work_contact()
+-		if current_task.get("id",-1) != task_id or state != State.WORKING: return
+-	if _craft_work_units >= total: _finish_craft()
++	CraftingExecution.tick_craft_units(self, delta, total)
+--- 592/_tick_unit_order
++++ current/_tick_unit_order
+@@ -1,89 +1,2 @@
+ func _tick_unit_order(delta: float) -> bool:
+-	_order_retry = maxf(0.0, _order_retry - delta)
+-	match int(unit_order.kind):
+-		Orders.Kind.AUTO:
+-			return false
+-		Orders.Kind.HOLD:
+-			preload("res://scripts/worker_hold_combat.gd").tick(self, delta)
+-			return true
+-		Orders.Kind.STOP:
+-			return true
+-		Orders.Kind.MOVE:
+-			if _pathfinder._ordinary_pending: return true
+-			if is_moving:
+-				return true
+-			if current_cell == unit_order.cell:
+-				unit_order = Orders.create()
+-				return false
+-			if _order_retry <= 0.0:
+-				_order_retry = 0.5
+-				state = State.DIRECT_MOVE
+-				move_to(unit_order.cell)
+-			return true
+-		Orders.Kind.ATTACK:
+-			var enemy := _world.resolve_entity(unit_order.target_id) as Node3D
+-			if not _valid_enemy(enemy):
+-				unit_order = Orders.create()
+-				_knight_target = null
+-				return false
+-			if state == State.DIRECT_MOVE and is_moving:
+-				return true # Najpierw kończymy bezpieczny krok po STOP.
+-			_knight_target = weakref(enemy)
+-			_tick_knight(delta)
+-			return true
+-		Orders.Kind.DEFEND:
+-			# Finish an in-flight physical step, then defend the commanded zone even
+-			# while a friendly capsule temporarily occupies the exact guard point.
+-			if state == State.DIRECT_MOVE and is_moving and not _at_anchor:
+-				return true
+-			var enemy := _knight_target.get_ref() as Node3D if _knight_target != null else null
+-			if not _inside_defense(enemy):
+-				_knight_target = null
+-				if state in [State.INTERCEPTING, State.IN_COMBAT]:
+-					_stop_combat_route()
+-					state = State.GUARDING
+-				if current_cell != unit_order.cell:
+-					# At the guard point the existing combat tick owns this clock;
+-					# only the approach needs its own acquisition pass.
+-					_knight_scan_time -= delta
+-					if _knight_scan_time <= 0.0 and _heavy_poll_ready():
+-						_knight_scan_time = 0.5
+-						enemy = _select_enemy()
+-					if _inside_defense(enemy):
+-						_knight_target = weakref(enemy)
+-						_intercept_time = 0.0
+-						_combat_time = 0.0
+-					else:
+-						if _order_retry <= 0.0:
+-							_order_retry = 0.5
+-							state = State.DIRECT_MOVE
+-							move_to(unit_order.cell)
+-						return true
+-			_tick_knight(delta)
+-			return true
+-		Orders.Kind.ATTACK_MOVE:
+-			var enemy := _knight_target.get_ref() as Node3D if _knight_target != null else null
+-			if not _valid_enemy(enemy):
+-				_knight_target = null
+-				_knight_scan_time -= delta
+-				if _knight_scan_time <= 0.0 and _heavy_poll_ready():
+-					_knight_scan_time = 0.5
+-					enemy = _select_enemy()
+-			if _valid_enemy(enemy):
+-				_knight_target = weakref(enemy)
+-				_tick_knight(delta)
+-				return true
+-			if state in [State.INTERCEPTING, State.IN_COMBAT]:
+-				_stop_combat_route()
+-				state = State.GUARDING
+-			if is_moving:
+-				return true
+-			if current_cell == unit_order.cell:
+-				unit_order = Orders.create(Orders.Kind.DEFEND, unit_order.cell)
+-				return true
+-			if _order_retry <= 0.0:
+-				_order_retry = 0.5
+-				state = State.DIRECT_MOVE
+-				move_to(unit_order.cell)
+-			return true
+-	return false
++	return WorkerOrders.tick_unit_order(self, delta)
+--- 592/_wait_for_marker_storage
++++ current/_wait_for_marker_storage
+@@ -1,5 +1,2 @@
+ func _wait_for_marker_storage() -> bool:
+-	if assigned_marker() == null or carried_material <= Catalog.BlockType.AIR \
+-		or not _world.get_warehouse().is_active() or _has_warehouse_capacity(carried_material): return false
+-	_hold_marker_navigation()
+-	return true
++	return MarkerTracker.wait_for_marker_storage(self)
+--- 592/assigned_marker
++++ current/assigned_marker
+@@ -1,4 +1,2 @@
+ func assigned_marker() -> TaskMarker3D:
+-	var marker := _assigned_marker.get_ref() as TaskMarker3D if _assigned_marker != null else null
+-	return marker if is_instance_valid(marker) and marker.is_inside_tree() \
+-		and not marker.is_queued_for_deletion() else null
++	return MarkerTracker.assigned_marker(self)
+--- 592/command_hold_position
++++ current/command_hold_position
+@@ -1,5 +1,7 @@
+ func command_hold_position() -> bool:
+-	if not WorkerRole.is_military(role) or not command_stop(): return false
++	if not WorkerRole.is_military(role) or not command_stop():
++		return false
+ 	unit_order = Orders.create(Orders.Kind.HOLD, _planning_start())
++	_world.record_tutorial_goal(self, Tutorial.Goal.DEFENSE)
+ 	status_changed.emit("Trzymaj pozycję: walczę w zasięgu, bez pościgu.")
+ 	return true
+--- 592/deserialize
++++ current/deserialize
+@@ -10,7 +10,7 @@
+ 	_segment_to = current_cell
+ 	max_health = maxf(1.0, float(data.get("max_health", max_health)))
+ 	health = clampf(float(data.get("health", max_health)), 0.0, max_health)
+-	role = int(data.get("role",0)) as Role
++	role = int(data.get("role", 0)) as Role
+ 	equipment_resource_id = int(data.get("equipment_resource_id", 0)) if WorkerRole.is_military(role) and health > 0 else 0
+ 	_equipment_loadout = data.get("equipment_loadout",{}).duplicate(true) if WorkerRole.is_military(role) and health > 0 else {}
+ 	if WorkerRole.is_military(role) and health > 0: get_equipment_resource_id()
+@@ -31,7 +31,6 @@
+ 	if not BlockCatalog.is_resource_material(carried_material):
+ 		carried_material = Catalog.BlockType.AIR
+ 	carried_resource_id = int(data.get("carried_resource_id", 0)) if carried_material > Catalog.BlockType.AIR else 0
+-	_ranged_remaining = float(data.get("ranged_cooldown_remaining",0.0))
+ 	if carried_material > Catalog.BlockType.AIR:
+ 		get_carried_resource_id()
+ 	_restored_cargo_pending = carried_material > Catalog.BlockType.AIR
+@@ -39,6 +38,7 @@
+ 		_show_carried_resource()
+ 	_apply_role_visual()
+ 	visible = health > 0
++	_ranged_remaining = float(data.get("ranged_cooldown_remaining", 0.0))
+ 	state = State.GUARDING if WorkerRole.is_military(role) else State.IDLE
+ 	if health == 0:
+ 		state = State.DEAD
+--- 592/is_waiting_marker_drop
++++ current/is_waiting_marker_drop
+@@ -1,6 +1,2 @@
+ func is_waiting_marker_drop(marker: TaskMarker3D, revision: int, task_id: int) -> bool:
+-	return is_alive() and role == Role.CIVILIAN and autonomy_enabled \
+-		and state == State.MARKER_WAITING and _marker_spawn_pending \
+-		and marker == assigned_marker() and marker.is_assigned(self) \
+-		and marker.revision == revision and _marker_revision == revision \
+-		and _marker_mine_task_id == task_id
++	return MarkerTracker.is_waiting_marker_drop(self, marker, revision, task_id)
+--- 592/on_marker_mining_finished
++++ current/on_marker_mining_finished
+@@ -1,8 +1,2 @@
+ func on_marker_mining_finished(marker: TaskMarker3D, revision: int, task_id: int) -> void:
+-	if not is_waiting_marker_drop(marker, revision, task_id):
+-		return # Stary callback puli nie może wznowić nowego rozkazu w tym samym miejscu.
+-	_marker_spawn_pending = false
+-	_marker_mine_task_id = -1
+-	_world.record_tutorial_goal(self, Tutorial.Goal.HARVEST)
+-	_poll_time = 0.0
+-	status_changed.emit("Flaga: urobek gotowy. Podejmę transport po ustabilizowaniu.")
++	MarkerTracker.on_marker_mining_finished(self, marker, revision, task_id)
+--- 592/take_typed_damage
++++ current/take_typed_damage
+@@ -7,7 +7,7 @@
+ 	_regeneration.damage_age = 0.0
+ 	health = HealthValues.damage(health,amount)
+ 	_feedback.update_health(health,max_health,true)
+-	_world.play_world_sound(preload("res://scripts/audio_manager.gd").UNIT_HIT,global_position+Vector3.UP*0.9)
++	_world.play_world_sound(preload("res://scripts/system/audio_manager.gd").UNIT_HIT,global_position+Vector3.UP*0.9)
+ 	if health == 0:
+ 		_die("Pracownik poległ. Home: rozpocznij próbę od nowa.")
+ 	else:

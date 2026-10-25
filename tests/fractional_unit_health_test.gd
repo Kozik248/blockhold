@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
-const Details = preload("res://scripts/unit_selection_details.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
+const Details = preload("res://scripts/ui/unit_selection_details.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")
@@ -33,7 +33,7 @@ func _run() -> void:
 	worker.health_changed.emit(worker.health,worker.max_health)
 	var bar: MeshInstance3D = worker.get_node("HealthIndicator")
 	_check(worker.is_alive() and bar.visible and bar._current == 0.125, "sub-one positive health remains alive and visible")
-	_check(preload("res://scripts/unit_health_values.gd").label(0.00001) == "<0.001", "tiny positive life never displays zero HP")
+	_check(preload("res://scripts/combat/unit_health_values.gd").label(0.00001) == "<0.001", "tiny positive life never displays zero HP")
 	_check(Details.capture([worker]).text.contains("0.125/100"), "numeric inspector preserves fractional life")
 	var snapshot := world.serialize()
 	_check(Validator.validate(snapshot) == OK and snapshot.workers[0].health == 0.125, "fractional snapshot validates exact value")

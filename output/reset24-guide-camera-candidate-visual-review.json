@@ -1,0 +1,29 @@
+{
+  "at_utc": "2026-10-24T01:14:54.382631+00:00",
+  "accepted": true,
+  "source_count": 586,
+  "manifest": "output/reset24-guide-camera-final-prepared.json",
+  "images": {
+    "combat-approaches.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\guide-camera-final-reset24\\output\\combat-approaches.png",
+      "sha256": "8634d0b01b4099bbdeb0d9ddbec09d1c4b6ad1a557c0172f68b685fcc0db860e",
+      "review": "Three full blue equipped knights and red hostile visible together near center; no Pause overlay or HUD overlap with actors. Distinct target slots and actual damage/ownership come from35 native checks, not pixel inference."
+    },
+    "automatic-warehouse-guidance.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\guide-camera-final-reset24\\output\\automatic-warehouse-guidance.png",
+      "sha256": "de5a00575120c348464a49f687c3a0e084e531ab59310c080bac74c6a907dfb8",
+      "review": "Readable step2 says one initial manual batch then Forge/rack automatic next plank batch; two filtered pallets/last plank instruction visible. Back/Next, Projects and selected-civilian controls accessible at1280x720. All supported-scale navigation assertions retained, native test100checks PASS."
+    },
+    "fetch-access.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\guide-camera-final-reset24\\output\\fetch-access.png",
+      "sha256": "69a287acaff55e922fa0ed2d440eeccafc95b6254f286fd6da646a8fc368f7bc",
+      "review": "Both actual civilians, held pallet contact and carried plank/Forge fixture visible within viewport after real SaveLoad. Exact ore/plank IDs and STOP intention are asserted by native test."
+    },
+    "escrow-live-refund.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\guide-camera-final-reset24\\output\\escrow-live-refund.png",
+      "sha256": "fe48514498a3dc58fa9b6a3e6f166a7d0c938ddb11089eede574cc97c1811534",
+      "review": "Translated flat-floor engineering fixture and Carpenter/pallet framed centrally after individual worker removal. No remaining worker expected. Material identity/refund ownership proven by31 native assertions, not inferred from photo."
+    }
+  },
+  "scope": "Explicitly viewed all4 actual candidate frames; camera local->global repair resolves rejected old crop. Functional reports remain separate; no natural victory or art-quality claim."
+}

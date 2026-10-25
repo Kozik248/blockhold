@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+FAIL: default resource filter includes five types and exact horizontal bounds
+FAIL: bad resource-filter checkpoint rejects before teardown
+FAIL: bad resource-filter checkpoint rejects before teardown
+FAIL: missing cleanup filter defaults to all five resources
+FAIL: cleanup zones (24 checks, 4 failures).

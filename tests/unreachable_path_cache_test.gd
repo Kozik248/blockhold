@@ -1,7 +1,7 @@
 extends SceneTree
-const P = preload("res://scripts/voxel_pathfinder.gd")
-const I = preload("res://scripts/structural_integrity_manager.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const P = preload("res://scripts/world/voxel_pathfinder.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")

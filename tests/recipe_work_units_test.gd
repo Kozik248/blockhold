@@ -1,6 +1,6 @@
 extends "res://tests/recipe_policy_test.gd"
-const Intent = preload("res://scripts/task_intent.gd")
-const Clock = preload("res://scripts/recipe_work_cycle.gd")
+const Intent = preload("res://scripts/ai/task_intent.gd")
+const Clock = preload("res://scripts/economy/recipe_work_cycle.gd")
 func _run() -> void:
 	var data := Recipes.data()
 	var recipe: Dictionary = data.recipes.back()

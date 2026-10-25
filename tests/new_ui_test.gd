@@ -1,13 +1,13 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## --headless --path . --script res://tests/new_ui_test.gd
 ## Menu routing, queued intent cancellation and bounded live quarry preview.
 
-const Hud = preload("res://scripts/main_hud.gd")
-const Marker = preload("res://scripts/quarry_marker.gd")
-const Controller = preload("res://scripts/player_controller.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Hud = preload("res://scripts/ui/main_hud.gd")
+const Marker = preload("res://scripts/ai/quarry_marker.gd")
+const Controller = preload("res://scripts/system/player_controller.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 
 var _checks := 0
 var _failures := 0

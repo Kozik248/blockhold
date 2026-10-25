@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "external_probe": ".godot\\save-slot-details-reset17\\.godot\\prefab-preview-supported-probe.gd",
+  "external_probe_sha256": "1f1465e5f4113a55201e9dc8bfaa78ac22349aa07810dcc918db2690af373537",
+  "raw_log": ".godot\\save-slot-details-reset17\\output\\reset17-prefab-preview-supported-probe.log",
+  "canonical_sources_unchanged": true,
+  "original_checks_preserved": 780,
+  "new_grounded_contact_checks": 8,
+  "production_changed": false
+}

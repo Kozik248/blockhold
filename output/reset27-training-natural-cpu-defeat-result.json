@@ -1,0 +1,31 @@
+{
+  "status": "NATURAL_REGISTERED_TRAINING_CPU_DEFEAT",
+  "checks": 180,
+  "failures": 1,
+  "outcome": "DEFEAT",
+  "game_seconds": 1362.74999999909,
+  "actual_spawned": 6,
+  "actual_defeated": 5,
+  "completed_waves": 2,
+  "crystal_health": 0,
+  "paid_army_sword_ids": [
+    246,
+    254,
+    255,
+    265
+  ],
+  "army_ready_at": 675.066666666381,
+  "held_max": 4,
+  "controller": {
+    "exit_code": 1,
+    "wall_seconds": 1428.7650000001304,
+    "renderer": "headless",
+    "main_sources_and_uid_metadata_verified": true,
+    "scope": "Actual natural registered Training CPU party on current601 v2 gameplay and550 preserved metadata, plus3 private CPU strategy helpers and diagnostic. No GPU helper copied or run. No benchmark, Standard victory or whole-plan claim."
+  },
+  "manifest": "output\\reset27-training-current-cpu-prepared.json",
+  "evidence": "output\\reset27-training-natural-cpu-defeat-evidence.zip",
+  "evidence_sha256": "77560d14ca06979c48ba14ed93c62c25d1585365f810c621df39a1cf0cf48bbd",
+  "scope": "Exact current601 v2 gameplay plus550 UID metadata; four paid held knights, real economy and mid/end Load. One observed defeat after old599 victory. Cause not established; do not substitute previous victory for this failure or claim unplayability from one strategy. No runtime stats/rules changed.",
+  "whole_plan_completed": false
+}

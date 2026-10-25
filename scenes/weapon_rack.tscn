@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="Script" path="res://scripts/weapon_rack.gd" id="1_rack"]
+[ext_resource type="Script" path="res://scripts/economy/weapon_rack.gd" id="1_rack"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_wood"]
 albedo_color = Color(0.3, 0.18, 0.09, 1)

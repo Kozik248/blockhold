@@ -1,0 +1,6 @@
+PASS [1/6] craft_inventory_test.gd (7,05s)
+PASS [2/6] idle_pickup_stand_test.gd (3,63s)
+PASS [3/6] loose_resource_reachability_test.gd (3,53s)
+PASS [4/6] production_policy_test.gd (6,5s)
+PASS [5/6] unit_order_physics_test.gd (52,54s)
+PASS [6/6] worker_traffic_cycle_physics_test.gd (4,84s)

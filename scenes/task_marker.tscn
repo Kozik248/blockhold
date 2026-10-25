@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="Script" path="res://scripts/task_marker.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ai/task_marker.gd" id="1"]
 [sub_resource type="StandardMaterial3D" id="Gold"]
 albedo_color = Color(1, 0.76, 0.12, 1)
 roughness = 0.7

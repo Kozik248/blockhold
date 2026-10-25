@@ -1,7 +1,7 @@
 extends SceneTree
-const Music = preload("res://scripts/music_director.gd")
+const Music = preload("res://scripts/system/music_director.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Settings = preload("res://scripts/settings_manager.gd")
+const Settings = preload("res://scripts/system/settings_manager.gd")
 var checks := 0
 var failures := 0
 var music: Node

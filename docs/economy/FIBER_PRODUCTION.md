@@ -1,0 +1,11 @@
+# Włókna, lina i tkanina
+
+W nowo generowanej zwykłej partii rosną autorskie rośliny włókniste. Kop / Ścinaj pozwala zebrać każdą z nich; pracownik tworzy i transportuje dwie fizyczne sztuki włókien. Trwała strefa leśna odzyskuje również pozostawione włókna, z jedną aktywną rezerwacją na pracownika. Odczyt zachowuje gatunek, ID i postęp; nie dosadza roślin do starych światów ani nie odnawia zebranych.
+
+W katalogu Funkcje / Rzemiosło dostępne jest Krosno (LOOM200). Budowa wymaga dwóch desek. Zleć produkcję przy gotowym stanowisku otwiera wybór: 10 włókien → 1 tkanina albo 10 włókien → 1 lina. Każdy przepis wymaga 10 jednostek pracy. Dostawy, escrow, praca, kolejka, magazyn i zapis używają istniejących systemów; oba produkty otrzymują osobne ID. Bilans materiałów i filtry zbierania obejmują osiem rodzajów zasobów.
+
+Dwie sztuki z rośliny oraz proporcje i work10 pochodzą ze statycznych raportów instalacji `m0-installed-plant-work`, `m0-installed-direct-recipes` i `m0-installed-recipe-bundles`. Nie zmierzono czasu referencji. Geometria, kolizje, koszt dwóch desek, rozmieszczenie roślin i kadencja kontaktów animacji są decyzjami Blockhold. Historyczny CUSTOM15 pozostaje dostępny. Starsze pięć ID i dwie receptury zachowano, w tym autorski przepis kłoda → dwie deski. Domyślny zestaw wojskowy nadal obejmuje wyłącznie rycerza.
+
+Odbiór 19.10.2026: pełny kandydat 235 CPU +79 GPU PASS oraz 9 CPU +4 GPU głównej integracji PASS, wszystkie na identycznych 476 źródłach; eksport 51 rekordów. Dwa długie benchmarki nie były ponawiane. Nie wykonano osobnego pełnego przebiegu głównej gry po promocji. Zachowano 10 ostrzeżeń ObjectDB przy zamykaniu różnych zestawów kandydata; brak nieoczekiwanych ERROR i SCRIPT ERROR. Import Godot zmienił wyłącznie formatowanie JSON; zachowano diagnostykę i przywrócono dokładne zweryfikowane bajty przed testami integracji.
+
+[Akceptacja](output/resume-2026-10-19-reset11-acceptance.json), [pełne dowody kandydata](output/reset11-fiber-v3-complete-evidence.zip), [główna integracja](output/reset11-fiber-main-integration-evidence.zip). M3 i cały plan pozostają otwarte. Następny etap: warsztat i oddzielne fizyczne produkty Bow/Quiver/Cap, bez zakładania pojemności amunicji.

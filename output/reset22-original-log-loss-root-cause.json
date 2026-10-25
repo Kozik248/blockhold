@@ -1,0 +1,65 @@
+{
+  "recorded_at_utc": "2026-10-23T15:50:15.195378+00:00",
+  "stage": "M3/M4/M11 observed original log loss in paid natural first-knight save",
+  "original_resource_id": 221,
+  "pre_guard_game_seconds": 285.716666666735,
+  "release_game_seconds": 290.166666666731,
+  "last_known_body": {
+    "active": true,
+    "picked_up": false,
+    "position": "(32.27921, -30.18078, 63.50721)",
+    "resource_id": 221,
+    "sleeping": false,
+    "stored": false,
+    "velocity": "(-0.0, -28.50124, -0.0)"
+  },
+  "release_stack": [
+    {
+      "function": "_watch_resource_exit",
+      "line": 70,
+      "source": "res://diagnostics/replay-paid-defender-supply.gd"
+    },
+    {
+      "function": "release",
+      "line": 83,
+      "source": "res://scripts/debris_pool.gd"
+    },
+    {
+      "function": "_process",
+      "line": 106,
+      "source": "res://scripts/debris_pool.gd"
+    }
+  ],
+  "original_center_local": "(32.27923, 41.11369, 63.50722)",
+  "carpenter_anchor": "(32, 41, 63)",
+  "diagnosis": "Original loose log center lay inside completed Carpenter collider. After ordinary Load it fell vertically below Kill-Z(-30), then the pool release queue removed it. No worker carried it and pending carpentry tasks remained unconsumed. Missing planks prevented two later swords despite two actually mined/stored ore. This is real earned-resource loss, not a recipe payment or absent warehouse.",
+  "replay": {
+    "script_errors": false,
+    "checks": 36,
+    "failures": 1,
+    "outcome": "DEFEAT",
+    "end_game_seconds": 392.166666666639,
+    "ore_stored_before_defeat": {
+      "3": 2
+    },
+    "rows": 23
+  },
+  "intentional_partial_watch": {
+    "frames": 268,
+    "save_validation": 0,
+    "scope": "Read-only8s watch stops at first release; not a completed match or green army test. Two outstanding ObjectDB script states warned at diagnostic shutdown; no ScriptError."
+  },
+  "archives": {
+    "supply-replay": {
+      "path": "output\\reset22-supply-replay-sources-and-evidence.zip",
+      "sha256": "25cc66bfbe9d02985b98d5f4259b995c38243142bc8505d14d69f50fa1f97be4"
+    },
+    "log-watch": {
+      "path": "output\\reset22-log-watch-sources-and-evidence.zip",
+      "sha256": "9e8663a0103834265f3ffb4b2c434bf0119703d6bccfb22fad6a967c24318282"
+    }
+  },
+  "candidate": "output/reset22-construction-resource-clearance-v2-prepared.json",
+  "fixture_note": "The first controlled red/green fixtures mistakenly used ID0 and were archived as invalid evidence. Corrected positive-ID baseline now fails8checks/1loss; candidate passes25checks with actual paid construction and real recovered-log carpentry. CoupledCPU/GPU and actual golden-checkpoint replay pending.",
+  "whole_plan_completed": false
+}

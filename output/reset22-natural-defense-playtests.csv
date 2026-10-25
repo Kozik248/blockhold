@@ -1,0 +1,5 @@
+scenario,source_count,seed,layout,checks,failures,first_knight_created,first_knight_game_seconds,guard_order_game_seconds,reinforcements_complete,outcome,end_game_seconds,spawned,defeated,crystal_health,canonical
+one_knight_default,572,12345,siege.v1,108,0,True,327.000000000031,,False,DEFEAT,397.183333333301,2,1,0,.godot\natural-invasion-v2-reset21\output\natural_invasion_playtest_test.json
+late_reinforcements,573,12345,siege.v1,128,1,True,326.983333333365,,False,DEFEAT,397.166666666634,2,1,0,.godot\natural-invasion-army3-reset21\output\natural_invasion_three_knights_test.json
+guard_unreachable_forge,574,12345,siege.v1,79,1,False,,,False,DEFEAT,388.683333333309,2,0,0,.godot\natural-invasion-guard-reset22\output\natural_invasion_crystal_guard_test.json
+open_stations_and_guard,575,12345,siege.v1,133,1,True,285.716666666735,285.716666666735,False,DEFEAT,392.249999999972,2,0,0,.godot\natural-invasion-open-guard-reset22\output\natural_invasion_open_contacts_guard_test.json

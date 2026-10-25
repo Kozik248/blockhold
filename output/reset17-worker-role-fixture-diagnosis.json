@@ -1,0 +1,11 @@
+{
+  "historical_full_archive": "output\\reset17-historical-full-results.zip",
+  "archive_sha256": "47e46bcfe481d95209009c9cb396bbdc90522f8cd2f1c3f5d2cfcdf605e8cf6f",
+  "newly_found_historical_failure": "worker_role_test.gd rejects schema6, now intentionally supported for optional paid ammunition slots; unknown schema7 probe preserves all25 assertions and passes",
+  "external_probe": ".godot\\laboratory-reset16\\.godot\\worker-role-future-version-probe.gd",
+  "log": ".godot\\laboratory-reset16\\output\\reset17-worker-role-future-version-probe.log",
+  "production_and_canonical_tests_changed": false,
+  "main_fix_pending_next_window": true,
+  "current538_full_test_expected_to_repeat_old_fixture_failure": true,
+  "plan_completed": false
+}

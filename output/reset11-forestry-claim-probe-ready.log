@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+FAIL: repeat adapter request while harvesting cannot create a second haul task
+FAIL: repeat request cannot reserve new loose fiber behind active harvest
+CLAIM TRACE: repeat={ "id": 2, "type": 1, "target_cell": (8, 1, 8), "state": 1, "owner_id": 98314487727, &"resource": <WeakRef#-9223371896597245726>, &"resource_id": 116014451619, &"resource_generation": 2, &"marker": <WeakRef#-9223371896580468509>, &"marker_revision": 1 } tasks=[{ "id": 1, "type": 3, "target_cell": (7, 0, 7), "state": 1, "owner_id": 98314487727, &"tree": <WeakRef#-9223371896630800160>, &"tree_id": 139787765643, &"marker": <WeakRef#-9223371896614022943>, &"marker_revision": 1 }, { "id": 2, "type": 1, "target_cell": (8, 1, 8), "state": 1, "owner_id": 98314487727, &"resource": <WeakRef#-9223371896597245726>, &"resource_id": 116014451619, &"resource_generation": 2, &"marker": <WeakRef#-9223371896580468509>, &"marker_revision": 1 }]
+FAIL: forestry single claim (5 checks, 2 failures).

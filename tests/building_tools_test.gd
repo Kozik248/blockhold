@@ -1,8 +1,8 @@
 extends SceneTree
 ## Integration of typed plans, whole-object mutations, quarry and real collision.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
 const ANCHOR := Vector3i(8, 5, 8)
 var checks := 0
@@ -49,6 +49,12 @@ func _test_types_and_rotation() -> void:
 	var world: Node = scene.get_node("VoxelWorldManager")
 	for id in Catalog.BUILDABLE_IDS:
 		for rotation in range(4):
+			var contacts:Array[Vector3i] = []
+			for offset:Vector3i in Catalog.required_support_cells(id,rotation):
+				var contact := ANCHOR+offset
+				_check(world.get_voxel_material(contact) == Catalog.BlockType.AIR and world.get_voxel_material(contact+Vector3i.DOWN) != Catalog.BlockType.AIR,"each explicit end contact has its own real grounded abutment")
+				world._register_block(contact,Catalog.BlockType.STONE,0,Catalog.BlockType.STONE)
+				contacts.append(contact)
 			_check(world.request_blueprint(ANCHOR, id, rotation), "typed plan accepted %d/%d" % [id, rotation])
 			var plan: Dictionary = world.get_blueprint_state(ANCHOR)
 			_check(plan.get("id") == id and plan.get("rotation") == rotation, "plan retains type and quarter turn")
@@ -67,6 +73,10 @@ func _test_types_and_rotation() -> void:
 			var salvage := _salvage_materials(world)
 			_check(salvage == payment, "destruction returns exactly the paid material quantities")
 			world._clear_debris()
+			if not contacts.is_empty():
+				for contact:Vector3i in contacts:world.request_remove_voxel(contact)
+				world._physics_process(0.0)
+				world._clear_debris()
 	scene.free()
 
 

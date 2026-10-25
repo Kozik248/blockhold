@@ -1,9 +1,9 @@
 extends SceneTree
 ## Old 64x48x64 saves are validated and restrided without changing gameplay data.
 ## Godot --headless --path . --script res://tests/legacy_world_migration_test.gd
-const I = preload("res://scripts/structural_integrity_manager.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const V = preload("res://scripts/save_state_validator.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const V = preload("res://scripts/system/save_state_validator.gd")
 const OLD := Vector3i(64, 48, 64)
 const OLD_VOLUME := 64 * 48 * 64
 const TEST_PATH := "res://.godot/legacy-world-migration-test.sav"

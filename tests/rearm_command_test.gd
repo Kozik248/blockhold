@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 var _checks := 0
 var _failures := 0
 

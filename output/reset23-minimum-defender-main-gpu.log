@@ -1,0 +1,4 @@
+Waiting for the shared GPU regression desktop lock...
+PASS [1/3] defend_occupied_anchor_render_test.gd (14,94s)
+PASS [2/3] first_game_help_input_test.gd (8,33s)
+PASS [3/3] natural_first_defender_render_test.gd (320,03s)

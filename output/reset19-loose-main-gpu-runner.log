@@ -1,0 +1,3 @@
+Waiting for the shared GPU regression desktop lock...
+PASS [1/2] loose_resource_reachability_render_test.gd (50,54s)
+PASS [2/2] material_balance_render_test.gd (8,35s)

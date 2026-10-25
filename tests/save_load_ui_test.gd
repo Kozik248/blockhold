@@ -2,8 +2,8 @@ extends SceneTree
 ## Przyciski działają podczas prawdziwej pauzy i przejść pomiędzy scenami.
 ## Osobny plik testowy nigdy nie nadpisuje zapisu gracza.
 
-const Flow = preload("res://scripts/game_flow_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Flow = preload("res://scripts/system/game_flow_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const TEST_PATH := "res://.godot/save-load-ui-test.sav"
 var _checks := 0
 var _failures := 0

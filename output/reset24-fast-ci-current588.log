@@ -1,0 +1,12 @@
+PASS [1/10] combat_group_contact_physics_test.gd (37,93s)
+PASS [2/10] defend_occupied_anchor_physics_test.gd (12,78s)
+PASS [3/10] economy_catalog_test.gd (3s)
+PASS [4/10] game_command_test.gd (6,44s)
+PASS [5/10] game_session_test.gd (118,3s)
+PASS [6/10] prefab_catalog_test.gd (2,53s)
+PASS [7/10] save_entities_test.gd (5,15s)
+PASS [8/10] tutorial_progress_test.gd (31,77s)
+PASS [9/10] unit_order_test.gd (7,28s)
+PASS [10/10] wave_director_test.gd (2,52s)
+CI_REPORT=D:\GoDot\blockhold\output\ci\20261024-014430-973-b12f5ac7\regression.json
+PASS: focused CPU CI (10 suites).

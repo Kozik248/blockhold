@@ -1,0 +1,32 @@
+{
+  "source": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\globalgamemanagers",
+  "source_sha256": "4af8519996d58912af7392a321c7d60b2d2cf3f8b1827efd76c3f4533121e081",
+  "object_path_id": 11,
+  "scenes": [
+    "Assets/Scenes/SceneSplashScreen.unity",
+    "Assets/Scenes/SceneMenu.unity",
+    "Assets/Scenes/ScenePrincipale.unity",
+    "Assets/Scenes/PersistentScene.unity",
+    "Assets/Scenes/Factories/PickingFactory.unity",
+    "Assets/Scenes/Factories/PropsFactory.unity",
+    "Assets/Scenes/Factories/StructuresFactory.unity",
+    "Assets/Scenes/Factories/CharactersFactory.unity",
+    "Assets/Scenes/Factories/EnvironmentFactory.unity",
+    "Assets/Scenes/Factories/ResourcesFactory.unity",
+    "Assets/Scenes/Factories/GoalsFactory.unity",
+    "Assets/Scenes/Factories/GUIFactory.unity",
+    "Assets/Scenes/Factories/LevelDesignFactory.unity",
+    "Assets/Scenes/Factories/EffectsFactory.unity",
+    "Assets/Scenes/Factories/ProjectsFactory.unity",
+    "Assets/Scenes/Factories/StoneBlocksFactory.unity",
+    "Assets/Scenes/Factories/TerrainBlocksFactory.unity",
+    "Assets/Scenes/Factories/WoodBlocksFactory.unity",
+    "Assets/Scenes/Factories/AdjectivesFactory.unity",
+    "Assets/Scenes/Factories/MenuFactory.unity",
+    "Assets/Scenes/Factories/VoxelEngineFactory.unity",
+    "Assets/Scenes/Factories/RopeBridgeFactory.unity",
+    "Assets/Scenes/ValidationTests.unity",
+    "Assets/Scenes/Factories/SkyboxFactory.unity"
+  ],
+  "unity_schema_version": "5.6.5f1"
+}

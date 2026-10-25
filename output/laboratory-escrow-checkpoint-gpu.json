@@ -1,0 +1,8 @@
+{
+	"delivered_after_load": 0,
+	"delivered_before_load": 17,
+	"existing_escrow_contract": "Unconsumed escrow becomes physical refunds with original IDs; ordinary workers recollect after Load.",
+	"load_code": 0,
+	"same_original_ids_once": true,
+	"same_recipe_and_full_requirements": true
+}

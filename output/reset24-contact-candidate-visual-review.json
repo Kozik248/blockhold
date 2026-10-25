@@ -1,0 +1,7 @@
+{
+  "at_utc": "2026-10-24T01:40:20.415176+00:00",
+  "accepted": true,
+  "image": "D:\\GoDot\\blockhold\\.godot\\combat-contact-final-reset24\\output\\combat-group-contact.png",
+  "sha256": "65ce650bfb6c0340b511c21183c165f111b00137aeef877d7b2a3e95c692b4e0",
+  "review": "Explicitly viewed final native frame: all3 full blue knights around red stationary dummy, clear of task/status HUD and no Pause overlay. Dummy950/1000 shown openly;1000HP is a controlled test-only durability value. All three physical melee contacts, original swords and SaveLoad are asserted by37 native checks; frame additionally checks projected foot/mid/head points clear of HUD."
+}

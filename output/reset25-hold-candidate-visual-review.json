@@ -1,0 +1,20 @@
+{
+  "at_utc": "2026-10-24T05:58:04.331939+00:00",
+  "accepted": true,
+  "manifest_sha256": "7a5a4a72d7d12c6686a8bcb91e84766b7a41435df496e9c5dbc23f425b1bf7bf",
+  "image": "D:\\GoDot\\blockhold\\.godot\\hold-position-validated-ui-reset25\\.godot\\regression\\20261024-075451-572\\hold_position_render_test\\artifacts\\hold-position-ui.png",
+  "sha256": "faa93f0ee5b66b7a3483261d3bad581ffb361e1f7d6b1ffcf72bb5e29eab024f",
+  "scope": "Explicitly viewed actual GPU Hold UI at1280x720 scale1.5; all four supported scales are independently applied and clicked by native test42checks",
+  "observations": [
+    "All six actions visible in two-row grid, including selected Trzymaj pozycję; no button clipped",
+    "Actual selected knight inspector now reads Trzyma pozycję after ordinary periodic refresh",
+    "Top status explicitly says fight in range without pursuit; underlying palette/minimap/task controls retain fit",
+    "Image review is UI-only; this frame is not a clear-body combat composition"
+  ],
+  "test_input_history": [
+    "Two raw-window input attempts failed all4 Hold clicks and preserved logs/PNGs; precise per-button logging showed0pressed signals with stable geometry.",
+    "Switching only to established viewport-local root.push_input delivered1realpressed signal at each scale.",
+    "Preliminary0.85 was normalized and is not counted; final verifies actual0.75/1/1.25/1.5 and inspector refresh."
+  ],
+  "artifact_association_note": "Concurrent headless ranged report also lists this same shared-outputPNG; visual provenance is asserted from GPU row and explicit review only, not from CPU incidental artifact listing."
+}

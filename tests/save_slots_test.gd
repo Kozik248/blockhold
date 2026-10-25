@@ -80,7 +80,7 @@ func _run() -> void:
 	_check(manager._autosave_elapsed == 20.0, "finished session does not autosave over active-game checkpoint")
 	manager.select_slot(3)
 	manager.set_autosave(false)
-	var fresh := load("res://scripts/save_manager.gd").new() as Node
+	var fresh := load("res://scripts/system/save_manager.gd").new() as Node
 	root.add_child(fresh)
 	_check(fresh.active_slot == 3 and not fresh.autosave_enabled, "fresh manager reads persisted slot and autosave preference")
 	fresh.free()

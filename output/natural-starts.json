@@ -1,0 +1,2840 @@
+{
+  "rows": [
+    {
+      "all_spawns_walkable": true,
+      "component_size": 4348,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 592,
+          "from": [
+            63,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 589,
+          "from": [
+            65,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            65,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 590,
+          "from": [
+            64,
+            40,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 591,
+          "from": [
+            64,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 274,
+      "ready": true,
+      "same_component": true,
+      "seed": 1,
+      "spawn_cells": [
+        [
+          63,
+          40,
+          63
+        ],
+        [
+          65,
+          40,
+          63
+        ],
+        [
+          64,
+          40,
+          62
+        ],
+        [
+          64,
+          40,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 561,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 4348,
+        "fiber_contact": {
+          "entity_id": 567,
+          "stand": "(62, 40, 62)",
+          "steps": 2,
+          "target": "(61, 40, 62)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 1,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 1,
+        "spawn_cells": [
+          "(63, 40, 63)",
+          "(65, 40, 63)",
+          "(64, 40, 62)",
+          "(64, 40, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(56, 40, 57)",
+          "steps": 13,
+          "target": "(55, 41, 57)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 283,
+          "stand": "(62, 40, 63)",
+          "steps": 1,
+          "target": "(61, 40, 63)"
+        },
+        "wood_contacts": 274
+      },
+      "validation_msec": 159.334,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 379,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 1214,
+          "from": [
+            63,
+            36,
+            65
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            36,
+            64
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 1211,
+          "from": [
+            65,
+            36,
+            65
+          ],
+          "speed": 1.5,
+          "target": [
+            65,
+            36,
+            64
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 1212,
+          "from": [
+            64,
+            36,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            36,
+            65
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 1213,
+          "from": [
+            64,
+            36,
+            66
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            36,
+            66
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 26,
+      "ready": true,
+      "same_component": true,
+      "seed": 2,
+      "spawn_cells": [
+        [
+          63,
+          36,
+          65
+        ],
+        [
+          65,
+          36,
+          65
+        ],
+        [
+          64,
+          36,
+          64
+        ],
+        [
+          64,
+          36,
+          66
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 594,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 379,
+        "fiber_contact": {
+          "entity_id": 1189,
+          "stand": "(62, 36, 64)",
+          "steps": 2,
+          "target": "(61, 36, 64)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 2,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 2,
+        "spawn_cells": [
+          "(63, 36, 65)",
+          "(65, 36, 65)",
+          "(64, 36, 64)",
+          "(64, 36, 66)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(64, 36, 64)",
+          "steps": 2,
+          "target": "(64, 37, 63)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 891,
+          "stand": "(63, 36, 65)",
+          "steps": 0,
+          "target": "(62, 36, 65)"
+        },
+        "wood_contacts": 26
+      },
+      "validation_msec": 132.371,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 3037,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 1782,
+          "from": [
+            62,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 1779,
+          "from": [
+            64,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 1780,
+          "from": [
+            63,
+            40,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 1781,
+          "from": [
+            63,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 167,
+      "ready": true,
+      "same_component": true,
+      "seed": 17,
+      "spawn_cells": [
+        [
+          62,
+          40,
+          63
+        ],
+        [
+          64,
+          40,
+          63
+        ],
+        [
+          63,
+          40,
+          62
+        ],
+        [
+          63,
+          40,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 540,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 3037,
+        "fiber_contact": {
+          "entity_id": 1755,
+          "stand": "(61, 40, 63)",
+          "steps": 1,
+          "target": "(60, 40, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 3,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 17,
+        "spawn_cells": [
+          "(62, 40, 63)",
+          "(64, 40, 63)",
+          "(63, 40, 62)",
+          "(63, 40, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(65, 40, 72)",
+          "steps": 12,
+          "target": "(66, 41, 72)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 1466,
+          "stand": "(63, 40, 61)",
+          "steps": 3,
+          "target": "(64, 40, 61)"
+        },
+        "wood_contacts": 167
+      },
+      "validation_msec": 130.171,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 2609,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 2362,
+          "from": [
+            63,
+            44,
+            65
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            44,
+            64
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 2359,
+          "from": [
+            65,
+            44,
+            65
+          ],
+          "speed": 1.5,
+          "target": [
+            65,
+            44,
+            64
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 2360,
+          "from": [
+            64,
+            44,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            44,
+            63
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 2361,
+          "from": [
+            64,
+            44,
+            66
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            44,
+            65
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 172,
+      "ready": true,
+      "same_component": true,
+      "seed": 42,
+      "spawn_cells": [
+        [
+          63,
+          44,
+          65
+        ],
+        [
+          65,
+          44,
+          65
+        ],
+        [
+          64,
+          44,
+          64
+        ],
+        [
+          64,
+          44,
+          66
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 552,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 2609,
+        "fiber_contact": {
+          "entity_id": 2338,
+          "stand": "(62, 44, 64)",
+          "steps": 2,
+          "target": "(61, 44, 64)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 4,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 42,
+        "spawn_cells": [
+          "(63, 44, 65)",
+          "(65, 44, 65)",
+          "(64, 44, 64)",
+          "(64, 44, 66)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(64, 45, 51)",
+          "steps": 15,
+          "target": "(64, 46, 50)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 2073,
+          "stand": "(63, 44, 65)",
+          "steps": 0,
+          "target": "(62, 44, 65)"
+        },
+        "wood_contacts": 172
+      },
+      "validation_msec": 194.946,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 3363,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 2950,
+          "from": [
+            62,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 2947,
+          "from": [
+            64,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 2948,
+          "from": [
+            63,
+            40,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 2949,
+          "from": [
+            63,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 217,
+      "ready": true,
+      "same_component": true,
+      "seed": 12345,
+      "spawn_cells": [
+        [
+          62,
+          40,
+          63
+        ],
+        [
+          64,
+          40,
+          63
+        ],
+        [
+          63,
+          40,
+          62
+        ],
+        [
+          63,
+          40,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 560,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 3363,
+        "fiber_contact": {
+          "entity_id": 2923,
+          "stand": "(61, 40, 63)",
+          "steps": 1,
+          "target": "(60, 40, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 5,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 12345,
+        "spawn_cells": [
+          "(62, 40, 63)",
+          "(64, 40, 63)",
+          "(63, 40, 62)",
+          "(63, 40, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(60, 41, 64)",
+          "steps": 3,
+          "target": "(59, 42, 64)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 2605,
+          "stand": "(62, 40, 61)",
+          "steps": 2,
+          "target": "(62, 40, 60)"
+        },
+        "wood_contacts": 217
+      },
+      "validation_msec": 142.81,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 2081,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 3545,
+          "from": [
+            62,
+            44,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            44,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 3542,
+          "from": [
+            64,
+            44,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            44,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 3543,
+          "from": [
+            63,
+            44,
+            61
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            44,
+            60
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 3544,
+          "from": [
+            63,
+            44,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            44,
+            62
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 137,
+      "ready": true,
+      "same_component": true,
+      "seed": 77777,
+      "spawn_cells": [
+        [
+          62,
+          44,
+          62
+        ],
+        [
+          64,
+          44,
+          62
+        ],
+        [
+          63,
+          44,
+          61
+        ],
+        [
+          63,
+          44,
+          63
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 567,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 2081,
+        "fiber_contact": {
+          "entity_id": 3518,
+          "stand": "(61, 44, 62)",
+          "steps": 1,
+          "target": "(60, 44, 62)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 6,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 77777,
+        "spawn_cells": [
+          "(62, 44, 62)",
+          "(64, 44, 62)",
+          "(63, 44, 61)",
+          "(63, 44, 63)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(46, 44, 90)",
+          "steps": 44,
+          "target": "(45, 45, 90)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 3250,
+          "stand": "(59, 45, 63)",
+          "steps": 4,
+          "target": "(58, 44, 63)"
+        },
+        "wood_contacts": 137
+      },
+      "validation_msec": 178.642,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 209,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 4138,
+          "from": [
+            63,
+            48,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            48,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 4135,
+          "from": [
+            65,
+            48,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            65,
+            48,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 4136,
+          "from": [
+            64,
+            48,
+            61
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            48,
+            60
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 4137,
+          "from": [
+            64,
+            48,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            48,
+            62
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 12,
+      "ready": true,
+      "same_component": true,
+      "seed": 424242,
+      "spawn_cells": [
+        [
+          63,
+          48,
+          62
+        ],
+        [
+          65,
+          48,
+          62
+        ],
+        [
+          64,
+          48,
+          61
+        ],
+        [
+          64,
+          48,
+          63
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 565,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 209,
+        "fiber_contact": {
+          "entity_id": 4111,
+          "stand": "(62, 49, 62)",
+          "steps": 1,
+          "target": "(61, 48, 62)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 7,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 424242,
+        "spawn_cells": [
+          "(63, 48, 62)",
+          "(65, 48, 62)",
+          "(64, 48, 61)",
+          "(64, 48, 63)"
+        ],
+        "stone_access": "excavation_required",
+        "stone_contact": {},
+        "stone_excavation_plan": {
+          "first_stand": "(71, 48, 64)",
+          "lower_stand": "(70, 47, 64)",
+          "steps": 10,
+          "targets": [
+            "(70, 48, 64)",
+            "(70, 48, 65)",
+            "(70, 47, 65)"
+          ]
+        },
+        "valid": true,
+        "warnings": [
+          "STONE_REQUIRES_EXCAVATION"
+        ],
+        "wood_contact": {
+          "entity_id": 3831,
+          "stand": "(63, 48, 64)",
+          "steps": 2,
+          "target": "(64, 48, 64)"
+        },
+        "wood_contacts": 12
+      },
+      "validation_msec": 115.113,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 3281,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 4746,
+          "from": [
+            62,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 4743,
+          "from": [
+            64,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 4744,
+          "from": [
+            63,
+            40,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 4745,
+          "from": [
+            63,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 215,
+      "ready": true,
+      "same_component": true,
+      "seed": 987654,
+      "spawn_cells": [
+        [
+          62,
+          40,
+          63
+        ],
+        [
+          64,
+          40,
+          63
+        ],
+        [
+          63,
+          40,
+          62
+        ],
+        [
+          63,
+          40,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 580,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 3281,
+        "fiber_contact": {
+          "entity_id": 4722,
+          "stand": "(61, 40, 62)",
+          "steps": 2,
+          "target": "(60, 40, 62)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 8,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 987654,
+        "spawn_cells": [
+          "(62, 40, 63)",
+          "(64, 40, 63)",
+          "(63, 40, 62)",
+          "(63, 40, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(55, 41, 58)",
+          "steps": 12,
+          "target": "(54, 42, 58)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 4408,
+          "stand": "(62, 40, 63)",
+          "steps": 0,
+          "target": "(61, 40, 63)"
+        },
+        "wood_contacts": 215
+      },
+      "validation_msec": 195.166,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 2777,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 5283,
+          "from": [
+            62,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            40,
+            63
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 5280,
+          "from": [
+            64,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            63
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 5281,
+          "from": [
+            63,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            64
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 5282,
+          "from": [
+            63,
+            40,
+            65
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            40,
+            65
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 168,
+      "ready": true,
+      "same_component": true,
+      "seed": 2147483647,
+      "spawn_cells": [
+        [
+          62,
+          40,
+          64
+        ],
+        [
+          64,
+          40,
+          64
+        ],
+        [
+          63,
+          40,
+          63
+        ],
+        [
+          63,
+          40,
+          65
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 509,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 2777,
+        "fiber_contact": {
+          "entity_id": 5256,
+          "stand": "(61, 40, 64)",
+          "steps": 1,
+          "target": "(60, 40, 64)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 9,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 2147483647,
+        "spawn_cells": [
+          "(62, 40, 64)",
+          "(64, 40, 64)",
+          "(63, 40, 63)",
+          "(63, 40, 65)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(62, 40, 63)",
+          "steps": 1,
+          "target": "(62, 41, 62)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 4991,
+          "stand": "(59, 40, 64)",
+          "steps": 5,
+          "target": "(58, 40, 64)"
+        },
+        "wood_contacts": 168
+      },
+      "validation_msec": 118.597,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 2499,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 5889,
+          "from": [
+            62,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 5886,
+          "from": [
+            64,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 5887,
+          "from": [
+            63,
+            40,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 5888,
+          "from": [
+            63,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 155,
+      "ready": true,
+      "same_component": true,
+      "seed": 54321,
+      "spawn_cells": [
+        [
+          62,
+          40,
+          63
+        ],
+        [
+          64,
+          40,
+          63
+        ],
+        [
+          63,
+          40,
+          62
+        ],
+        [
+          63,
+          40,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 578,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 2499,
+        "fiber_contact": {
+          "entity_id": 5862,
+          "stand": "(61, 40, 63)",
+          "steps": 1,
+          "target": "(60, 40, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 10,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 54321,
+        "spawn_cells": [
+          "(62, 40, 63)",
+          "(64, 40, 63)",
+          "(63, 40, 62)",
+          "(63, 40, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(55, 40, 65)",
+          "steps": 9,
+          "target": "(54, 41, 65)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 5566,
+          "stand": "(61, 40, 61)",
+          "steps": 3,
+          "target": "(60, 40, 61)"
+        },
+        "wood_contacts": 155
+      },
+      "validation_msec": 129.402,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 2569,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 6486,
+          "from": [
+            61,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            61,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 6483,
+          "from": [
+            63,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 6484,
+          "from": [
+            62,
+            40,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            40,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 6485,
+          "from": [
+            62,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            40,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 175,
+      "ready": true,
+      "same_component": true,
+      "seed": 891,
+      "spawn_cells": [
+        [
+          61,
+          40,
+          63
+        ],
+        [
+          63,
+          40,
+          63
+        ],
+        [
+          62,
+          40,
+          62
+        ],
+        [
+          62,
+          40,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 569,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 2569,
+        "fiber_contact": {
+          "entity_id": 6459,
+          "stand": "(60, 40, 63)",
+          "steps": 1,
+          "target": "(59, 40, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 11,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 891,
+        "spawn_cells": [
+          "(61, 40, 63)",
+          "(63, 40, 63)",
+          "(62, 40, 62)",
+          "(62, 40, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(61, 41, 60)",
+          "steps": 3,
+          "target": "(61, 42, 59)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 6181,
+          "stand": "(66, 41, 64)",
+          "steps": 6,
+          "target": "(66, 40, 63)"
+        },
+        "wood_contacts": 175
+      },
+      "validation_msec": 131.107,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 2466,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 7060,
+          "from": [
+            62,
+            44,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            44,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 7057,
+          "from": [
+            64,
+            44,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            44,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 7058,
+          "from": [
+            63,
+            44,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            44,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 7059,
+          "from": [
+            63,
+            44,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            44,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 153,
+      "ready": true,
+      "same_component": true,
+      "seed": 1203,
+      "spawn_cells": [
+        [
+          62,
+          44,
+          63
+        ],
+        [
+          64,
+          44,
+          63
+        ],
+        [
+          63,
+          44,
+          62
+        ],
+        [
+          63,
+          44,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 546,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 2466,
+        "fiber_contact": {
+          "entity_id": 7033,
+          "stand": "(61, 44, 63)",
+          "steps": 1,
+          "target": "(60, 44, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 12,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 1203,
+        "spawn_cells": [
+          "(62, 44, 63)",
+          "(64, 44, 63)",
+          "(63, 44, 62)",
+          "(63, 44, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(70, 44, 66)",
+          "steps": 11,
+          "target": "(71, 45, 66)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 6744,
+          "stand": "(61, 44, 62)",
+          "steps": 2,
+          "target": "(60, 44, 62)"
+        },
+        "wood_contacts": 153
+      },
+      "validation_msec": 143.651,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 1577,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 7627,
+          "from": [
+            63,
+            44,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            44,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 7624,
+          "from": [
+            65,
+            44,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            65,
+            44,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 7625,
+          "from": [
+            64,
+            44,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            44,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 7626,
+          "from": [
+            64,
+            44,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            44,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 107,
+      "ready": true,
+      "same_component": true,
+      "seed": 4567,
+      "spawn_cells": [
+        [
+          63,
+          44,
+          63
+        ],
+        [
+          65,
+          44,
+          63
+        ],
+        [
+          64,
+          44,
+          62
+        ],
+        [
+          64,
+          44,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 539,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 1577,
+        "fiber_contact": {
+          "entity_id": 7602,
+          "stand": "(63, 44, 65)",
+          "steps": 2,
+          "target": "(63, 44, 66)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 13,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 4567,
+        "spawn_cells": [
+          "(63, 44, 63)",
+          "(65, 44, 63)",
+          "(64, 44, 62)",
+          "(64, 44, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(35, 44, 66)",
+          "steps": 31,
+          "target": "(34, 45, 66)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 7335,
+          "stand": "(62, 44, 64)",
+          "steps": 2,
+          "target": "(61, 44, 64)"
+        },
+        "wood_contacts": 107
+      },
+      "validation_msec": 175.978,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 518,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 8233,
+          "from": [
+            62,
+            48,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            48,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 8230,
+          "from": [
+            64,
+            48,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            48,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 8231,
+          "from": [
+            63,
+            48,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            48,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 8232,
+          "from": [
+            63,
+            48,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            48,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 29,
+      "ready": true,
+      "same_component": true,
+      "seed": 76543,
+      "spawn_cells": [
+        [
+          62,
+          48,
+          63
+        ],
+        [
+          64,
+          48,
+          63
+        ],
+        [
+          63,
+          48,
+          62
+        ],
+        [
+          63,
+          48,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 578,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 518,
+        "fiber_contact": {
+          "entity_id": 8206,
+          "stand": "(65, 48, 63)",
+          "steps": 3,
+          "target": "(66, 48, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 14,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 76543,
+        "spawn_cells": [
+          "(62, 48, 63)",
+          "(64, 48, 63)",
+          "(63, 48, 62)",
+          "(63, 48, 64)"
+        ],
+        "stone_access": "excavation_required",
+        "stone_contact": {},
+        "stone_excavation_plan": {
+          "first_stand": "(67, 48, 54)",
+          "lower_stand": "(67, 47, 55)",
+          "steps": 14,
+          "targets": [
+            "(67, 48, 55)",
+            "(68, 48, 55)",
+            "(68, 47, 55)"
+          ]
+        },
+        "valid": true,
+        "warnings": [
+          "STONE_REQUIRES_EXCAVATION"
+        ],
+        "wood_contact": {
+          "entity_id": 7937,
+          "stand": "(63, 48, 65)",
+          "steps": 3,
+          "target": "(64, 48, 65)"
+        },
+        "wood_contacts": 29
+      },
+      "validation_msec": 144.632,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 218,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 8841,
+          "from": [
+            61,
+            36,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            61,
+            36,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 8838,
+          "from": [
+            63,
+            36,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            36,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 8839,
+          "from": [
+            62,
+            36,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            36,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 8840,
+          "from": [
+            62,
+            36,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            36,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 17,
+      "ready": true,
+      "same_component": true,
+      "seed": 1729,
+      "spawn_cells": [
+        [
+          61,
+          36,
+          63
+        ],
+        [
+          63,
+          36,
+          63
+        ],
+        [
+          62,
+          36,
+          62
+        ],
+        [
+          62,
+          36,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 580,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 218,
+        "fiber_contact": {
+          "entity_id": 8814,
+          "stand": "(60, 36, 63)",
+          "steps": 1,
+          "target": "(59, 36, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 15,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 1729,
+        "spawn_cells": [
+          "(61, 36, 63)",
+          "(63, 36, 63)",
+          "(62, 36, 62)",
+          "(62, 36, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(60, 36, 61)",
+          "steps": 3,
+          "target": "(59, 37, 61)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 8529,
+          "stand": "(63, 36, 63)",
+          "steps": 2,
+          "target": "(64, 36, 63)"
+        },
+        "wood_contacts": 17
+      },
+      "validation_msec": 119.674,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 2385,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 9445,
+          "from": [
+            62,
+            44,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            44,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 9442,
+          "from": [
+            64,
+            44,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            44,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 9443,
+          "from": [
+            63,
+            44,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            44,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 9444,
+          "from": [
+            63,
+            44,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            44,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 172,
+      "ready": true,
+      "same_component": true,
+      "seed": 40479,
+      "spawn_cells": [
+        [
+          62,
+          44,
+          63
+        ],
+        [
+          64,
+          44,
+          63
+        ],
+        [
+          63,
+          44,
+          62
+        ],
+        [
+          63,
+          44,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 576,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 2385,
+        "fiber_contact": {
+          "entity_id": 9419,
+          "stand": "(60, 44, 63)",
+          "steps": 2,
+          "target": "(59, 44, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 16,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 40479,
+        "spawn_cells": [
+          "(62, 44, 63)",
+          "(64, 44, 63)",
+          "(63, 44, 62)",
+          "(63, 44, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(35, 44, 63)",
+          "steps": 29,
+          "target": "(34, 45, 63)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 9120,
+          "stand": "(62, 44, 64)",
+          "steps": 1,
+          "target": "(62, 44, 65)"
+        },
+        "wood_contacts": 172
+      },
+      "validation_msec": 181.221,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 2843,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 10046,
+          "from": [
+            64,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 10043,
+          "from": [
+            66,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            66,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 10044,
+          "from": [
+            65,
+            40,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            65,
+            40,
+            63
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 10045,
+          "from": [
+            65,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            64
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 193,
+      "ready": true,
+      "same_component": true,
+      "seed": 65537,
+      "spawn_cells": [
+        [
+          64,
+          40,
+          63
+        ],
+        [
+          66,
+          40,
+          63
+        ],
+        [
+          65,
+          40,
+          62
+        ],
+        [
+          65,
+          40,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 573,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 2843,
+        "fiber_contact": {
+          "entity_id": 10019,
+          "stand": "(63, 40, 63)",
+          "steps": 1,
+          "target": "(62, 40, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 17,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 65537,
+        "spawn_cells": [
+          "(64, 40, 63)",
+          "(66, 40, 63)",
+          "(65, 40, 62)",
+          "(65, 40, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(54, 41, 62)",
+          "steps": 11,
+          "target": "(53, 42, 62)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 9705,
+          "stand": "(64, 40, 64)",
+          "steps": 1,
+          "target": "(63, 40, 64)"
+        },
+        "wood_contacts": 193
+      },
+      "validation_msec": 134.347,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 3096,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 10636,
+          "from": [
+            62,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            62,
+            40,
+            63
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 10633,
+          "from": [
+            64,
+            40,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            63
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 10634,
+          "from": [
+            63,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 10635,
+          "from": [
+            63,
+            40,
+            65
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            64
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 196,
+      "ready": true,
+      "same_component": true,
+      "seed": 999983,
+      "spawn_cells": [
+        [
+          62,
+          40,
+          64
+        ],
+        [
+          64,
+          40,
+          64
+        ],
+        [
+          63,
+          40,
+          63
+        ],
+        [
+          63,
+          40,
+          65
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 562,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 3096,
+        "fiber_contact": {
+          "entity_id": 10612,
+          "stand": "(61, 40, 63)",
+          "steps": 2,
+          "target": "(60, 40, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 18,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 999983,
+        "spawn_cells": [
+          "(62, 40, 64)",
+          "(64, 40, 64)",
+          "(63, 40, 63)",
+          "(63, 40, 65)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(60, 40, 57)",
+          "steps": 9,
+          "target": "(60, 41, 56)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 10352,
+          "stand": "(62, 40, 65)",
+          "steps": 1,
+          "target": "(62, 40, 66)"
+        },
+        "wood_contacts": 196
+      },
+      "validation_msec": 289.945,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 1479,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 11243,
+          "from": [
+            63,
+            44,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            44,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 11240,
+          "from": [
+            65,
+            44,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            65,
+            44,
+            62
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 11241,
+          "from": [
+            64,
+            44,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            44,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 11242,
+          "from": [
+            64,
+            44,
+            64
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            44,
+            63
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 96,
+      "ready": true,
+      "same_component": true,
+      "seed": 20261022,
+      "spawn_cells": [
+        [
+          63,
+          44,
+          63
+        ],
+        [
+          65,
+          44,
+          63
+        ],
+        [
+          64,
+          44,
+          62
+        ],
+        [
+          64,
+          44,
+          64
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 579,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 1479,
+        "fiber_contact": {
+          "entity_id": 11216,
+          "stand": "(62, 44, 63)",
+          "steps": 1,
+          "target": "(61, 44, 63)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 19,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 20261022,
+        "spawn_cells": [
+          "(63, 44, 63)",
+          "(65, 44, 63)",
+          "(64, 44, 62)",
+          "(64, 44, 64)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(66, 44, 53)",
+          "steps": 13,
+          "target": "(66, 45, 52)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 10917,
+          "stand": "(63, 44, 62)",
+          "steps": 1,
+          "target": "(62, 44, 62)"
+        },
+        "wood_contacts": 96
+      },
+      "validation_msec": 136.198,
+      "worker_count": 4
+    },
+    {
+      "all_spawns_walkable": true,
+      "component_size": 3732,
+      "fiber": 24,
+      "moves": [
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 11827,
+          "from": [
+            63,
+            40,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            63,
+            40,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 11824,
+          "from": [
+            65,
+            40,
+            62
+          ],
+          "speed": 1.5,
+          "target": [
+            65,
+            40,
+            61
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 11825,
+          "from": [
+            64,
+            40,
+            61
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            60
+          ]
+        },
+        {
+          "accepted": true,
+          "arrived": true,
+          "entity_id": 11826,
+          "from": [
+            64,
+            40,
+            63
+          ],
+          "speed": 1.5,
+          "target": [
+            64,
+            40,
+            62
+          ]
+        }
+      ],
+      "reachable_fiber": 24,
+      "reachable_trees": 229,
+      "ready": true,
+      "same_component": true,
+      "seed": 314159,
+      "spawn_cells": [
+        [
+          63,
+          40,
+          62
+        ],
+        [
+          65,
+          40,
+          62
+        ],
+        [
+          64,
+          40,
+          61
+        ],
+        [
+          64,
+          40,
+          63
+        ]
+      ],
+      "started": true,
+      "terrain_unchanged": true,
+      "trees": 556,
+      "unique_spawns": true,
+      "validation": {
+        "component_size": 3732,
+        "fiber_contact": {
+          "entity_id": 11800,
+          "stand": "(62, 40, 62)",
+          "steps": 1,
+          "target": "(61, 40, 62)"
+        },
+        "fiber_contacts": 24,
+        "graph_revision": 20,
+        "issues": [],
+        "occupancy_revision": 0,
+        "ready": true,
+        "seed": 314159,
+        "spawn_cells": [
+          "(63, 40, 62)",
+          "(65, 40, 62)",
+          "(64, 40, 61)",
+          "(64, 40, 63)"
+        ],
+        "stone_access": "direct",
+        "stone_contact": {
+          "stand": "(51, 40, 57)",
+          "steps": 17,
+          "target": "(50, 41, 57)"
+        },
+        "stone_excavation_plan": {},
+        "valid": true,
+        "warnings": [],
+        "wood_contact": {
+          "entity_id": 11516,
+          "stand": "(62, 40, 61)",
+          "steps": 2,
+          "target": "(61, 40, 61)"
+        },
+        "wood_contacts": 229
+      },
+      "validation_msec": 155.478,
+      "worker_count": 4
+    }
+  ],
+  "seed_count": 20,
+  "time_scale": 1.0
+}

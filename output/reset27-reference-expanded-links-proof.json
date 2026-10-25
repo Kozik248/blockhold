@@ -1,0 +1,477 @@
+{
+  "status": "STATIC_ONLY",
+  "link_count": 127,
+  "by_factory": {
+    "Accessories": 69,
+    "BuildResources": 10,
+    "Blocks": 48
+  },
+  "unresolved_static_key_count": 35,
+  "linked_recipes": [
+    {
+      "recipe": "Sword",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Sword",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Sword",
+        "static_symbol": "Brix.External.Factories.Accessories::Sword",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 1,
+        "template_component_path_id": 555,
+        "lua_handle": "fy_SwordProp",
+        "driver_component_path_id": 564,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Shield",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Shield",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Shield",
+        "static_symbol": "Brix.External.Factories.Accessories::Shield",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 90,
+        "template_component_path_id": 1180,
+        "lua_handle": "fy_ShieldProp",
+        "driver_component_path_id": 1189,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Helmet",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Helmet",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Helmet",
+        "static_symbol": "Brix.External.Factories.Accessories::Helmet",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 85,
+        "template_component_path_id": 1123,
+        "lua_handle": "fy_KnightHelmetProp",
+        "driver_component_path_id": 1132,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Bow",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Bow",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Bow",
+        "static_symbol": "Brix.External.Factories.Accessories::Bow",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 67,
+        "template_component_path_id": 1044,
+        "lua_handle": "fy_BowProp",
+        "driver_component_path_id": 1053,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Quiver",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Quiver",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Quiver",
+        "static_symbol": "Brix.External.Factories.Accessories::Quiver",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 88,
+        "template_component_path_id": 1151,
+        "lua_handle": "fy_QuiverProp",
+        "driver_component_path_id": 1160,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Cap",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Cap",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Cap",
+        "static_symbol": "Brix.External.Factories.Accessories::Cap",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 64,
+        "template_component_path_id": 982,
+        "lua_handle": "fy_ArcherCapProp",
+        "driver_component_path_id": 991,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "CrossbowWeapon",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Crossbow",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Crossbow",
+        "static_symbol": "Brix.External.Factories.Accessories::Crossbow",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 94,
+        "template_component_path_id": 1221,
+        "lua_handle": "fy_ArbalistWeapon",
+        "driver_component_path_id": 1230,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "CrossbowPouch",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Pouch",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Pouch",
+        "static_symbol": "Brix.External.Factories.Accessories::Pouch",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 66,
+        "template_component_path_id": 1025,
+        "lua_handle": "fy_ArbalistPouch",
+        "driver_component_path_id": 1034,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "CrossbowMorion",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Kepi",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Kepi",
+        "static_symbol": "Brix.External.Factories.Accessories::Kepi",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 92,
+        "template_component_path_id": 1201,
+        "lua_handle": "fy_ArbalistHat",
+        "driver_component_path_id": 1209,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "AlchemistPouch",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Backpack",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Backpack",
+        "static_symbol": "Brix.External.Factories.Accessories::Backpack",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 51,
+        "template_component_path_id": 886,
+        "lua_handle": "fy_AlchemistBackpack",
+        "driver_component_path_id": 895,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "AlchemistHat",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Bonnet",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Bonnet",
+        "static_symbol": "Brix.External.Factories.Accessories::Bonnet",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 7,
+        "template_component_path_id": 617,
+        "lua_handle": "fy_AlchemistHat",
+        "driver_component_path_id": 625,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Staff",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Staff",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Staff",
+        "static_symbol": "Brix.External.Factories.Accessories::Staff",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 65,
+        "template_component_path_id": 1006,
+        "lua_handle": "fy_ArtificerWeapon",
+        "driver_component_path_id": 1015,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Sachel",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Sachel",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Sachel",
+        "static_symbol": "Brix.External.Factories.Accessories::Sachel",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 53,
+        "template_component_path_id": 913,
+        "lua_handle": "fy_ArtificerPouch",
+        "driver_component_path_id": 922,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "ArtificerHat",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::ArtificerHat",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "ArtificerHat",
+        "static_symbol": "Brix.External.Factories.Accessories::ArtificerHat",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 50,
+        "template_component_path_id": 867,
+        "lua_handle": "fy_ArtificerHat",
+        "driver_component_path_id": 875,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Poleaxe",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::Poleaxe",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "Poleaxe",
+        "static_symbol": "Brix.External.Factories.Accessories::Poleaxe",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 18,
+        "template_component_path_id": 707,
+        "lua_handle": "fy_HalberdierWeapon",
+        "driver_component_path_id": 716,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "KettleHat",
+      "static_output_factory_symbol": "Brix.External.Factories.Accessories::KettleHat",
+      "serialized_template": {
+        "factory": "Accessories",
+        "name": "KettleHat",
+        "static_symbol": "Brix.External.Factories.Accessories::KettleHat",
+        "factory_game_object_path_id": 58,
+        "factory_component_path_id": 953,
+        "template_game_object_path_id": 9,
+        "template_component_path_id": 635,
+        "lua_handle": "fy_HalberdierHelmet",
+        "driver_component_path_id": 644,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level5"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": true,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "RopeBallot",
+      "static_output_factory_symbol": "Brix.External.Factories.BuildResources::Rope",
+      "serialized_template": {
+        "factory": "BuildResources",
+        "name": "Rope",
+        "static_symbol": "Brix.External.Factories.BuildResources::Rope",
+        "factory_game_object_path_id": 10,
+        "factory_component_path_id": 240,
+        "template_game_object_path_id": 18,
+        "template_component_path_id": 318,
+        "lua_handle": null,
+        "driver_component_path_id": null,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level9"
+      },
+      "independent_resource_descriptor_same_file_and_object": true,
+      "independent_gear_same_file_object_driver": false,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "FabricPile",
+      "static_output_factory_symbol": "Brix.External.Factories.BuildResources::Fabric",
+      "serialized_template": {
+        "factory": "BuildResources",
+        "name": "Fabric",
+        "static_symbol": "Brix.External.Factories.BuildResources::Fabric",
+        "factory_game_object_path_id": 10,
+        "factory_component_path_id": 240,
+        "template_game_object_path_id": 4,
+        "template_component_path_id": 176,
+        "lua_handle": null,
+        "driver_component_path_id": null,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level9"
+      },
+      "independent_resource_descriptor_same_file_and_object": true,
+      "independent_gear_same_file_object_driver": false,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "IronIngot",
+      "static_output_factory_symbol": "Brix.External.Factories.BuildResources::IronIngot",
+      "serialized_template": {
+        "factory": "BuildResources",
+        "name": "IronIngot",
+        "static_symbol": "Brix.External.Factories.BuildResources::IronIngot",
+        "factory_game_object_path_id": 10,
+        "factory_component_path_id": 240,
+        "template_game_object_path_id": 26,
+        "template_component_path_id": 379,
+        "lua_handle": null,
+        "driver_component_path_id": null,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level9"
+      },
+      "independent_resource_descriptor_same_file_and_object": true,
+      "independent_gear_same_file_object_driver": false,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "GlassIngot",
+      "static_output_factory_symbol": "Brix.External.Factories.BuildResources::GlassIngot",
+      "serialized_template": {
+        "factory": "BuildResources",
+        "name": "GlassIngot",
+        "static_symbol": "Brix.External.Factories.BuildResources::GlassIngot",
+        "factory_game_object_path_id": 10,
+        "factory_component_path_id": 240,
+        "template_game_object_path_id": 28,
+        "template_component_path_id": 407,
+        "lua_handle": null,
+        "driver_component_path_id": null,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level9"
+      },
+      "independent_resource_descriptor_same_file_and_object": true,
+      "independent_gear_same_file_object_driver": false,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Cog",
+      "static_output_factory_symbol": "Brix.External.Factories.BuildResources::Cog",
+      "serialized_template": {
+        "factory": "BuildResources",
+        "name": "Cog",
+        "static_symbol": "Brix.External.Factories.BuildResources::Cog",
+        "factory_game_object_path_id": 10,
+        "factory_component_path_id": 240,
+        "template_game_object_path_id": 13,
+        "template_component_path_id": 274,
+        "lua_handle": null,
+        "driver_component_path_id": null,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level9"
+      },
+      "independent_resource_descriptor_same_file_and_object": true,
+      "independent_gear_same_file_object_driver": false,
+      "runtime_observed": false
+    },
+    {
+      "recipe": "Bomb",
+      "static_output_factory_symbol": "Brix.External.Factories.BuildResources::Bomb",
+      "serialized_template": {
+        "factory": "BuildResources",
+        "name": "Bomb",
+        "static_symbol": "Brix.External.Factories.BuildResources::Bomb",
+        "factory_game_object_path_id": 10,
+        "factory_component_path_id": 240,
+        "template_game_object_path_id": 1,
+        "template_component_path_id": 145,
+        "lua_handle": null,
+        "driver_component_path_id": null,
+        "evidence_kind": "serialized_direct_factory_child_and_static_key_match",
+        "runtime_asset_resolved": false,
+        "source_level": "level9"
+      },
+      "independent_resource_descriptor_same_file_and_object": false,
+      "independent_gear_same_file_object_driver": false,
+      "runtime_observed": false
+    }
+  ],
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "scope": "Same-file path IDs verified against independent prior material/gear reports. Direct parent and CloneTemplate only; 35 unresolved keys retained rather than inferred."
+}

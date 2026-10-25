@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://nlo6gfvsej0d"]
 
-[ext_resource type="Script" uid="uid://cmg3dp51r3jdp" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://cmg3dp51r3jdp" path="res://scripts/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://scenes/settings_menu.tscn" id="2_settings"]
 
 [node name="MainMenu" type="Control" unique_id=276673997]
@@ -31,7 +31,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Card" type="PanelContainer" parent="Center" unique_id=651862401]
+[node name="Card" type="ScrollContainer" parent="Center" unique_id=651862401]
 custom_minimum_size = Vector2(540, 0)
 layout_mode = 2
 
@@ -52,7 +52,7 @@ theme_override_colors/font_color = Color(0.604, 0.686, 0.737, 1)
 text = "Zbuduj fortecę ponad przepaścią."
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="Center/Card/Content" unique_id=1127506973]
+[node name="Spacer" type="VBoxContainer" parent="Center/Card/Content" unique_id=1127506973]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2

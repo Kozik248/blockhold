@@ -1,9 +1,9 @@
 extends SceneTree
 ## Geometry/placement invariants shared by world rendering and build previews.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const UNKNOWN_BLOCK: Catalog.BlockType = 255 as Catalog.BlockType
-const Debris = preload("res://scripts/debris_block.gd")
+const Debris = preload("res://scripts/economy/debris_block.gd")
 var _checks := 0
 var _failures := 0
 
@@ -34,7 +34,7 @@ func _check(condition: bool, description: String) -> void:
 
 
 func _test_catalog() -> void:
-	_check(Catalog.BUILDABLE_IDS.size() == 8, "eight supported menu types include gate and exclude internal open variant")
+	_check(Catalog.BUILDABLE_IDS.size() == 15, "fifteen supported menu types include loom, workbench, furnace and gate and exclude internal open variant")
 	for block_id: Catalog.BlockType in Catalog.BUILDABLE_IDS:
 		_check(Catalog.is_buildable(block_id), "menu ID is buildable")
 		_check(not Catalog.display_name(block_id).is_empty(), "menu ID has a display name")
@@ -56,7 +56,7 @@ func _test_rotation_and_footprints() -> void:
 		for rotation in range(-4, 8):
 			var cells: Array[Vector3i] = Catalog.footprint(block_id, rotation)
 			var placement: Transform3D = Catalog.placement_transform(block_id, rotation, anchor)
-			var expected_count := 2 if block_id in [Catalog.BlockType.LARGE_BLOCK, Catalog.BlockType.GATE] else 1
+			var expected_count := 3 if block_id == Catalog.BlockType.ROPE_BRIDGE else (2 if block_id in [Catalog.BlockType.LARGE_BLOCK, Catalog.BlockType.GATE] else 1)
 			_check(cells.size() == expected_count, "rotation preserves occupied cell count")
 			_check(placement.basis.is_equal_approx(placement.basis.orthonormalized())
 				and is_equal_approx(placement.basis.determinant(), 1.0), "rotation has no reflection or scale")
@@ -78,7 +78,7 @@ func _test_rotation_and_footprints() -> void:
 func _test_mesh_geometry() -> void:
 	for block_id: Catalog.BlockType in Catalog.BUILDABLE_IDS:
 		var mesh: ArrayMesh = Catalog.create_mesh(block_id)
-		_check(mesh.get_surface_count() == (2 if block_id == Catalog.BlockType.GATE else 1), "gate distinguishes panel material while legacy meshes retain one surface")
+		_check(mesh.get_surface_count() == (2 if block_id in [Catalog.BlockType.GATE, Catalog.BlockType.LOOM, Catalog.BlockType.WORKBENCH, Catalog.BlockType.FURNACE, Catalog.BlockType.ANVIL, Catalog.BlockType.MACHINE_SHOP, Catalog.BlockType.LABORATORY] else 1), "gate, loom, workbench, furnace, anvil and machine shop distinguish their materials while legacy meshes retain one surface")
 		var arrays: Array = mesh.surface_get_arrays(0)
 		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
@@ -92,6 +92,7 @@ func _test_mesh_geometry() -> void:
 		_check(correct_winding, "all triangles wind clockwise around outward normals")
 		var expected_size := Vector3(2.0, 1.0, 1.0) if block_id == Catalog.BlockType.LARGE_BLOCK else Vector3.ONE
 		if block_id == Catalog.BlockType.GATE: expected_size = Vector3(1, 2, 1)
+		if block_id == Catalog.BlockType.ROPE_BRIDGE: expected_size = Vector3(3, 1, 1)
 		if block_id == Catalog.BlockType.STOCKPILE:
 			expected_size.y = Catalog.STOCKPILE_HEIGHT
 		_check(mesh.get_aabb().position.is_equal_approx(Vector3.ZERO)

@@ -1,12 +1,12 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Realne ticki silnika: tłum nie skanuje i nie odpytuje kolejki naraz.
 ## --headless --path . --script res://tests/ai_polling_test.gd
 
-const Schedule = preload("res://scripts/ai_polling_schedule.gd")
+const Schedule = preload("res://scripts/ai/ai_polling_schedule.gd")
 const WorkerScene = preload("res://scenes/worker.tscn")
-const I = preload("res://scripts/structural_integrity_manager.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
 const INTERVAL := 12
 var checks := 0
 var failures := 0

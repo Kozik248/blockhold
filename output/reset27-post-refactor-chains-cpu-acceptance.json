@@ -1,0 +1,19 @@
+{
+  "status": "CPU6_PASS",
+  "source_count": 601,
+  "cpu_suites": 6,
+  "gpu_run": false,
+  "tests": [
+    "furnace_production_physics_test.gd",
+    "halberdier_production_physics_test.gd",
+    "halberdier_rack_dependency_physics_test.gd",
+    "heat_recipe_physics_test.gd",
+    "laboratory_raw_chain_physics_test.gd",
+    "production_progress_physics_test.gd"
+  ],
+  "report": ".godot\\post-refactor-chains-cpu-reset27\\output\\reset27-post-refactor-chains-cpu-headless.json",
+  "evidence": "output\\reset27-post-refactor-chains-cpu-evidence.zip",
+  "evidence_sha256": "05ea14ae1a40a56233324890c3660c6c6ccd275a6738996886fc2419f3f71fe5",
+  "scope": "Current601 v2 source hash set, six previously failing old V1 heat-related production cases; not full296 CPU or GPU acceptance.",
+  "whole_plan_completed": false
+}

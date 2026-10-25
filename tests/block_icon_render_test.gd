@@ -2,8 +2,8 @@ extends SceneTree
 ## GPU regression: run WITHOUT --headless, with --audio-driver Dummy.
 ## Renders authored prefab geometry, then checks the asynchronous HUD lifecycle.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Hud = preload("res://scripts/main_hud.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Hud = preload("res://scripts/ui/main_hud.gd")
 const STUDIO_SCENE := "res://scenes/block_icon_studio.tscn"
 const CATEGORIES := ["Kamień", "Drewno", "Funkcjonalne"]
 
@@ -55,7 +55,7 @@ func _run() -> void:
 	_watchdog()
 	root.size = Vector2i(1280, 800)
 	_check(Catalog.reload_defaults(), "authored prefabs load before icon tests")
-	_check(Catalog.buildable_ids().size() == 8, "GPU regression covers eight exposed buildable prefabs")
+	_check(Catalog.buildable_ids().size() == 15, "GPU regression covers fifteen exposed buildable prefabs including Loom, Workbench, Furnace and Anvil")
 	var packed := load(STUDIO_SCENE) as PackedScene
 	_check(packed != null, "the reusable icon studio scene loads")
 	if packed == null:

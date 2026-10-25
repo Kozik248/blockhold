@@ -1,0 +1,21 @@
+{
+  "accepted": true,
+  "image": "D:\\GoDot\\blockhold\\.godot\\construction-resource-clearance-v2-reset22\\output\\construction-clearance-review.png",
+  "image_sha256": "b26359a6e976335f36197ab8e2c6eb3ef3834427f72591e8462af8dd640dc194",
+  "world_sha256": "a337cb5249865ed063ef300e9d6d04be5a4b32f0de2706df6c5f9932180b212b",
+  "helper_sha256": "29726b8064bf30a28b4b6d729e8b9a4f2cb63c0ba61c08d471d8f9a3d413db3f",
+  "review": "Native45deg/-55deg paid fixture after ordinary Load: completed Carpenter and civilian visible; independent brown log lies beside its footprint. Actual logID4 retained at local8.5,1.12,8.5, outside static volume; receipt exactly one original stone. Original low-angle test image retained separately.",
+  "metrics": {
+    "body_center_inside_static": false,
+    "body_position_local": "(8.500002, 1.12, 8.5)",
+    "body_still_present": true,
+    "checks": 12,
+    "failures": 0,
+    "original_log_id": 4,
+    "paid_materials": [
+      2
+    ],
+    "png_error": 0
+  },
+  "diagnostic_script_sha256": "cfbaae64971f66c2d9a40d6b479b113eefd41322aa4a3bf0f3b14d228c12e12e"
+}

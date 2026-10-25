@@ -1,0 +1,7 @@
+{
+  "accepted": true,
+  "main_hud_sha256": "5db31e29ae43d708a9be4f7ec67ac82a1059a4dfbf5684beda60cce82b3a2dc7",
+  "image": "D:\\GoDot\\blockhold\\.godot\\status-panel-v2-reset20\\output\\map-layout-compact-info.png",
+  "image_sha256": "c8501de3a3c9d6b3e46885f18b7fa79b8a18e99ff8860227fde945ca6dd15a9e",
+  "review": "Native image inspected: full material totals and crystal100/100/enemy0/phase remain visible; compact heading gives more world area. Actual expand/collapse clicks and existing narrow tooltip policy pass all four supported scales."
+}

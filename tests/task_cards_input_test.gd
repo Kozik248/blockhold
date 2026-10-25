@@ -2,7 +2,7 @@ extends SceneTree
 ## Real GPU + GUI input: the task strip owns clicks/wheel, never world orders.
 
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 var checks := 0
 var failures := 0
 var completed := false

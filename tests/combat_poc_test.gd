@@ -1,10 +1,10 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Integracja zbrojowni, ról, pojedynku i konsekwencji śmierci.
 ## --headless --path . --script res://tests/combat_poc_test.gd
 
-const I = preload("res://scripts/structural_integrity_manager.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
 const DT := 0.05
 var checks := 0

@@ -1,0 +1,63 @@
+{
+  "level6": [
+    {
+      "name": "ObjetsDynamiques",
+      "game_object_path_id": 362,
+      "component_path_id": 3441
+    },
+    {
+      "name": "MeshVariations",
+      "game_object_path_id": 129,
+      "component_path_id": 3693
+    },
+    {
+      "name": "Blueprints",
+      "game_object_path_id": 194,
+      "component_path_id": 3804
+    },
+    {
+      "name": "Visuals",
+      "game_object_path_id": 378,
+      "component_path_id": 4179
+    }
+  ],
+  "level9": [
+    {
+      "name": "BuildResources",
+      "game_object_path_id": 10,
+      "component_path_id": 240
+    },
+    {
+      "name": "RawResources",
+      "game_object_path_id": 25,
+      "component_path_id": 372
+    }
+  ],
+  "level15": [
+    {
+      "name": "CrackMaterialHolders",
+      "game_object_path_id": 10,
+      "component_path_id": 853
+    },
+    {
+      "name": "PlugDuplicates",
+      "game_object_path_id": 14,
+      "component_path_id": 913
+    },
+    {
+      "name": "Blueprints",
+      "game_object_path_id": 27,
+      "component_path_id": 1077
+    },
+    {
+      "name": "Blocks",
+      "game_object_path_id": 54,
+      "component_path_id": 1467
+    },
+    {
+      "name": "Blocks_MeshDescriptors",
+      "game_object_path_id": 102,
+      "component_path_id": 2207
+    }
+  ]
+}

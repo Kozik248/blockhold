@@ -1,0 +1,28 @@
+{
+  "at_utc": "2026-10-24T07:10:40.331923+00:00",
+  "scope": "reinforce private600 observed result, no main change",
+  "outcome": "DEFEAT",
+  "game_seconds": 851.149999999555,
+  "waves": 1,
+  "spawned": 6,
+  "killed": 3,
+  "limitations": [
+    "Private600 replay, not Standard300 or training profile.",
+    "Normal existing emergency civilian484 mined ore, normal newSword489 rearmed; existing population fallback is not a paid summon.",
+    "No causal balance claim; no productionfix."
+  ],
+  "evidence": "output\\reset25-reinforce-complete-evidence.zip",
+  "evidence_sha256": "78005752e3924ad9c990a1cebe29ac968e569b9c2493130281e9c43244360371",
+  "files_sha256": {
+    ".godot\\natural-hold-reinforce600-reset25\\output\\controller-result.json": "6c14710d133e92b7e011d63a89f1cd382dbc522e775dfd13fd1954fbf6bc9331",
+    ".godot\\natural-hold-reinforce600-reset25\\output\\import.log": "78c046dc17a048df16d080a7550970ca263c48be07219125613a2cc9795045f4",
+    ".godot\\natural-hold-reinforce600-reset25\\output\\natural-hold-reinforce.json": "cd618bffec16ed4c6c9859c5df2e0872634aee3f69c013cc8212abb975738e37",
+    ".godot\\natural-hold-reinforce600-reset25\\output\\natural-invasion-final.var": "a3c08ed11d703e67105c14e2826b309a872d76c789f21f5c2d663f0665617e14",
+    ".godot\\natural-hold-reinforce600-reset25\\output\\natural-invasion-progress.json": "9228dd35458ef191c39cfb20530cc3d4f2c630a80eba4162b68a242a2c5ac405",
+    ".godot\\natural-hold-reinforce600-reset25\\output\\playtest.log": "f004d9d70b58b945b536e14f428b3f139633c726e844c3f1162dc1c4ef15b5d0",
+    ".godot\\natural-hold-reinforce600-reset25\\diagnostics\\natural-army-rotation600.gd": "46d0235e663fb540a8e93f720f5b9f1fa203be0e84330de27315cc3e19b2a42b",
+    ".godot\\natural-hold-reinforce600-reset25\\diagnostics\\natural-focus3.gd": "db779b920fd1f53960934a6b900650a7df15992892bedaee4d31a4b7e2b68fdc",
+    ".godot\\natural-hold-reinforce600-reset25\\diagnostics\\natural-hold-reinforce.gd": "8ccc85123c800795a1c04ef518d3cdf892589f0e7448cd882ad41e531643633a"
+  },
+  "whole_plan_completed": false
+}

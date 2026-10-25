@@ -1,0 +1,28 @@
+# Indeks dowodów zainstalowanej referencji
+
+Raporty: 17; unikalne sprawdzone pliki źródłowe: 67.
+Wersja gry i wyniki runtime pozostają niepotwierdzone. Liczniki dziedzin nie są sumą unikalnych przedmiotów.
+
+| Zakres | Liczba wpisów | Raport |
+| --- | ---: | --- |
+| recipes | 31 | [m0-installed-direct-recipes.json](m0-installed-direct-recipes.json) |
+| plant-work | 3 | [m0-installed-plant-work.json](m0-installed-plant-work.json) |
+| bundles | 6 | [m0-installed-recipe-bundles.json](m0-installed-recipe-bundles.json) |
+| modes | 2 | [m0-installed-mode-presets.json](m0-installed-mode-presets.json) |
+| characters | 5 | [m0-installed-character-prefabs.json](m0-installed-character-prefabs.json) |
+| gear | 23 | [m0-installed-expanded-gear-prefabs.json](m0-installed-expanded-gear-prefabs.json) |
+| statistics | 23 | [m0-installed-semantic-statistics.json](m0-installed-semantic-statistics.json) |
+| combat-timing | 6 | [m0-installed-combat-timing.json](m0-installed-combat-timing.json) |
+| projectile-rules | 5 | [m0-installed-projectile-rules.json](m0-installed-projectile-rules.json) |
+| structures | 37 | [m0-installed-structure-prefabs.json](m0-installed-structure-prefabs.json) |
+| damage-rules | 10 | [m0-installed-damage-rules.json](m0-installed-damage-rules.json) |
+| blueprint-capacities | 35 | [m0-installed-blueprint-capacities.json](m0-installed-blueprint-capacities.json) |
+| blueprint-lifecycle | 9 | [m0-installed-blueprint-lifecycle.json](m0-installed-blueprint-lifecycle.json) |
+| resource-descriptors | 16 | [m0-installed-resource-descriptors.json](m0-installed-resource-descriptors.json) |
+| behavior-waiter | 8 | [m0-installed-behavior-waiter.json](m0-installed-behavior-waiter.json) |
+| projectile-parameters | 5 | [m0-installed-projectile-parameters.json](m0-installed-projectile-parameters.json) |
+| projectile-firing | 4 | [m0-installed-projectile-firing.json](m0-installed-projectile-firing.json) |
+
+SHA-256 Assembly-CSharp-firstpass.dll: `6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31`.
+
+Indeks nie zmienia katalogu gry, statystyk ani statusów pomiarów runtime. Każdy raport zachowuje własne surowe pola, warunki i lokalizatory.

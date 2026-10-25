@@ -1,9 +1,9 @@
 extends SceneTree
 ## Empty plates, resource occupancy snapshots and local path graph updates.
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Pathfinder = preload("res://scripts/voxel_pathfinder.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Pathfinder = preload("res://scripts/world/voxel_pathfinder.gd")
 const PLATE := Vector3i(5, 1, 5)
 const SECOND := Vector3i(5, 1, 4)
 const START := Vector3i(3, 0, 5)

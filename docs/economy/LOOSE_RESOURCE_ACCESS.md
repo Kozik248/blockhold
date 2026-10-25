@@ -1,0 +1,13 @@
+# Osiągalne luźne materiały przed rezerwacją
+
+Po ścięciu naturalnego drzewa i zwykłej budowie Cieśli na ziarnie2 najbliższa kłoda628 znalazła się pod stanowiskiem. Cywile wybierali ją w każdej próbie, mimo że kłody626 i627 miały legalne dojście. Odczyt zachowanego świata potwierdził dostępność, sen fizyki, tożsamość i brak obcych rezerwacji; rzeczywisty planer podnoszenia odrzucał wyłącznie najbliższy przedmiot.
+
+TaskManager otrzymuje tożsamość rezerwującego cywila i przed atomową rezerwacją sprawdza jego faktyczne dojście, zasięg, widoczność i ruch innych pracowników. Pomija niedostępną kłodę i sprawdza następną według odległości. Cała partia nadal wymaga odrębnych fizycznych przedmiotów; nieudana próba nie zatrzymuje części składników. Własność flag i transportu pozostaje respektowana. Każda nowa próba odczytuje bieżącą geometrię. Wywołania bez tożsamości pracownika zachowują dotychczasową politykę.
+
+Na spójnym553 zaliczono12CPU i2GPU kandydata oraz te same14 zestawów głównego projektu. Nowa jednostkowa sonda ma15 kontroli. Natywny test wykonuje zwykłe Chop, Mine, Blueprint i Craft na naturalnym ziarnie2: jedna opłacona stacja, jedna zużyta kłoda, dwie fizyczne deski, bez dodawania materiałów, zmiany terenu, prędkości lub czasu symulacji. [Odbiór](output/resume-2026-10-23-reset19-loose-resource-acceptance.json).
+
+Dalsze próby wykazały dwa konflikty na12345 i424242: zajęte jedyne miejsce odbioru, a następnie wolny cel za zajętym przejściem. Zapisano ich pełne snapshoty. Poprawka555 wybiera trasę i miejsce odbioru wolne od aktualnych pozycji innych cywilów, także ich rozpoczętych kroków. Nie zmienia ogólnego mijania, nie przestawia jednostek i nie pamięta trwałego braku drogi; kolejne sprawdzenie odczytuje bieżący stan. Mieszkaniec wnęki może sam zarezerwować przedmiot, do którego ma dojście.
+
+Kontrolowany test ma17 asercji, dwie odtworzone czerwone awarie przed poprawką i17PASS po niej. Kandydat555 zaliczył21CPU+6GPU oraz20 pełnych pierwszych gospodarek/697 kontroli. Główny projekt zaliczył6CPU+3GPU na dokładnie tych samych555 źródłach. Wszystkie20 map ukończyło opłaconego Cieślę i pierwsze dwie deski przy normalnej prędkości1.5/czasie1. Stop pozostaje trwałym poleceniem: fixture po kopaniu wybiera zwykłe Do pracy. To start gospodarki, nie pełna wygrana ani wszystkie możliwe mapy. [Odbiór555](output/resume-2026-10-23-reset19-idle-pickup-stand-acceptance.json).
+
+Osobna pełna standardowa macierz starszego553 ukończyła273CPU+101GPU,374PASS; późniejszy555 ma własne kontrole. [Pełna macierz553](output/resume-2026-10-23-reset20-coherent553-full-acceptance.json). Lokalny release544 pozostaje osobnym starszym wydaniem do czasu ponownego eksportu.

@@ -1,0 +1,11 @@
+{
+  "status": "CI18_CPU_PASS",
+  "suites_passed": 18,
+  "source_count": 600,
+  "summary": "output\\ci\\20261024-195046-695-f99a9bb6\\summary.json",
+  "report": "output\\ci\\20261024-195046-695-f99a9bb6\\regression.json",
+  "evidence": "output\\reset26-ci18-current600-v3-evidence.zip",
+  "evidence_sha256": "91889287a6748f7887695231a3360bd31302f62c4fc0b2f3c845eb7f795f3f7e",
+  "scope": "Exact600 V3 includes heat/fetch/clear-delivery/extended-role fixes. Predates extra Hold tutorial achievement and its new CPU case (601 V4). Full regression and rendered UI remain open.",
+  "whole_plan_completed": false
+}

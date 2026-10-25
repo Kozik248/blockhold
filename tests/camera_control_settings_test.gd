@@ -1,5 +1,5 @@
 extends "res://tests/rts_camera_test.gd"
-const Settings = preload("res://scripts/settings_manager.gd")
+const Settings = preload("res://scripts/system/settings_manager.gd")
 func _motion(rig: RTSCameraController) -> float:
 	rig._target_pitch = deg_to_rad(-45.0)
 	rig._orbiting = true

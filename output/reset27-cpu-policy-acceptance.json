@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "python_cpu_tests": 20,
+  "native_gpu_registry_exclusions": 115,
+  "gpu_suites_started": 0,
+  "evidence": "output\\reset27-cpu-policy-evidence.zip",
+  "evidence_sha256": "ea7dd108e7d1135281697bcff9d96a54795c6be7278a94fc869d78a08c884bec",
+  "scope": "Misclassified GPU alias and unsupported computed GPU registries rejected before snapshot preparation/test start. Prepared296 CPU manifest verifies against literal native runner registry."
+}

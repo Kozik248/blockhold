@@ -1,0 +1,15 @@
+{
+  "status": "UID_CPU_PASS",
+  "source_count": 601,
+  "auxiliary_metadata_count": 550,
+  "scene_script_uid_references": 7,
+  "python_cpu_tests": 13,
+  "actual_menu_checks": 32,
+  "gpu_run": false,
+  "uid_warning_count": 0,
+  "objectdb_exit_warning_observed": true,
+  "scope": "UID/icon fingerprints unchanged through cold headless editor import and real menu Start/Save/Menu/Load/Restart. This is not a general memory-leak or GPU/release acceptance.",
+  "whole_plan_completed": false,
+  "evidence": "output\\reset27-cpu-snapshot-uid-evidence.zip",
+  "evidence_sha256": "321b8a2fa1a3eb2964bb332f045342b3cd4f396a07730f51cd48b9d26520d831"
+}

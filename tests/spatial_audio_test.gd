@@ -2,10 +2,10 @@ extends SceneTree
 ## --headless --path . --script res://tests/spatial_audio_test.gd
 ## Próby limitów używają prawdziwego czasu; integracja korzysta ze scen gry.
 
-const Manager = preload("res://scripts/audio_manager.gd")
+const Manager = preload("res://scripts/system/audio_manager.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 var checks := 0
 var failures := 0
 var finished := false

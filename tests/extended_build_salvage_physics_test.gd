@@ -1,9 +1,9 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Data = preload("res://tests/economy_extensions_test.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const E = preload("res://scripts/economy_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void:
@@ -55,7 +55,7 @@ func _run() -> void:
 	_check(await _until(func(): return world.get_voxel_material(target) == C.BlockType.AIR),"native deconstruction removes the complete paid object")
 	var salvaged := world.serialize()
 	var refunds: Array = salvaged.debris.filter(func(item: Dictionary): return item.material_id == 33)
-	_check(refunds.size() == 1 and refunds[0].resource_id != original_id and refunds[0].resource_type == 6,"salvage produces one new correct-group material without resurrecting spent identity")
+	_check(refunds.size() == 1 and refunds[0].resource_id != original_id and refunds[0].resource_type == E.stack_group_for_material(33),"salvage produces one new correct-group material without resurrecting spent identity")
 	_check(world.deserialize(salvaged) == OK,"activation-budget-free extended salvage survives checkpoint")
 	world.get_debris_pool().activations_per_frame = world.get_debris_pool().DEFAULT_ACTIVATIONS_PER_FRAME
 	_check(await _until(func(): return world.get_warehouse().material_count(33 as C.BlockType) == 1),"restored salvage is physically hauled back into storage")

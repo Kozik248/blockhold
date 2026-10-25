@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "origin": "installed_reference_evidence_index",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "installation_root": "D:\\SteamLibrary\\steamapps\\common\\Castle Story",
+  "assembly_sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
+  "sources_currently_match": true,
+  "report_count": 18,
+  "source_count": 67,
+  "reports": [
+    {
+      "id": "recipes",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-direct-recipes.json",
+      "report_sha256": "2bd959287a4fd2025b5d467d2c7006a602c69400208644c1ba6b3d88a8d69bc5",
+      "origin": "installed_build_static_default",
+      "runtime_observed": false,
+      "subject_count": 31,
+      "subjects": [
+        "AlchemistHat",
+        "AlchemistPouch",
+        "ArtificerHat",
+        "BearTrap",
+        "Bomb",
+        "Bow",
+        "Cap",
+        "CaptureWard",
+        "Cog",
+        "CrossbowMorion",
+        "CrossbowPouch",
+        "CrossbowWeapon",
+        "ExplosiveBarrel",
+        "FabricPile",
+        "FireFly",
+        "GlassIngot",
+        "HealingWard",
+        "Helmet",
+        "IronIngot",
+        "KettleHat",
+        "LanternWard",
+        "Planks",
+        "Poleaxe",
+        "PylonWard",
+        "Quiver",
+        "RopeBallot",
+        "Sachel",
+        "SentinelWard",
+        "Shield",
+        "Staff",
+        "Sword"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "plant-work",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-plant-work.json",
+      "report_sha256": "cd79715af776f5b21732cd2312175d03f54aac3e61aa9d5ca0a3046543332a28",
+      "origin": "installed_build_static_semantics",
+      "runtime_observed": false,
+      "subject_count": 3,
+      "subjects": [
+        "plant_harvest",
+        "crafting_work",
+        "animation_wait"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "bundles",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-recipe-bundles.json",
+      "report_sha256": "73ff33dd7c62093f8769182f37f98c41770d976591ddc841eec5ab7820d1ae5d",
+      "origin": "installed_build_static_menus_and_bundles",
+      "runtime_observed": false,
+      "subject_count": 6,
+      "subjects": [
+        "AlchemistKit",
+        "ArbalistKit",
+        "ArcherKit",
+        "ArtificerKit",
+        "HalberdierKit",
+        "KnightKit"
+      ],
+      "source_count": 2
+    },
+    {
+      "id": "modes",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-mode-presets.json",
+      "report_sha256": "49f853b90006c30719a8d811b9f1d44378b9dd6dd0a88694fec80480b9714078",
+      "origin": "installed_literal_mode_configuration",
+      "runtime_observed": false,
+      "subject_count": 2,
+      "subjects": [
+        "conquest",
+        "invasion"
+      ],
+      "source_count": 20,
+      "preset_count": 18
+    },
+    {
+      "id": "characters",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-character-prefabs.json",
+      "report_sha256": "0bda989454fb3b10b3a13e531d2539fcc073ebb424bb85e05dc6a04004b714d3",
+      "origin": "installed_serialized_character_prefabs",
+      "runtime_observed": false,
+      "subject_count": 5,
+      "subjects": [
+        "Biftron",
+        "Bricktron",
+        "Corruptron",
+        "Magitron",
+        "Minitron"
+      ],
+      "source_count": 41
+    },
+    {
+      "id": "gear",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-expanded-gear-prefabs.json",
+      "report_sha256": "e9ee11026b77c668d5aee7988abbfac1861652df7e4cc943ef925c213dcc9a61",
+      "origin": "installed_serialized_gear_templates",
+      "runtime_observed": false,
+      "subject_count": 23,
+      "subjects": [
+        "fy_AlchemistBackpack",
+        "fy_AlchemistHat",
+        "fy_ArbalistHat",
+        "fy_ArbalistPouch",
+        "fy_ArbalistWeapon",
+        "fy_ArcherCapProp",
+        "fy_ArtificerHat",
+        "fy_ArtificerPouch",
+        "fy_ArtificerWeapon",
+        "fy_AxeProp",
+        "fy_BiftronFistProp",
+        "fy_BowProp",
+        "fy_CorruptronClawProp",
+        "fy_HalberdierHelmet",
+        "fy_HalberdierWeapon",
+        "fy_HammerProp",
+        "fy_KnightHelmetProp",
+        "fy_MinitronHandletProp",
+        "fy_PickaxeProp",
+        "fy_QuiverProp",
+        "fy_ShieldProp",
+        "fy_SwordProp",
+        "fy_WarlockBlast"
+      ],
+      "source_count": 41
+    },
+    {
+      "id": "statistics",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-semantic-statistics.json",
+      "report_sha256": "c325fb507b23792216104209e9229f6111ca3bf2bfdf679efae4dc1d7493188b",
+      "origin": "installed_serialized_semantic_statistics",
+      "runtime_observed": false,
+      "subject_count": 23,
+      "subjects": [
+        "fy_AlchemistBackpack",
+        "fy_AlchemistHat",
+        "fy_ArbalistHat",
+        "fy_ArbalistPouch",
+        "fy_ArbalistWeapon",
+        "fy_ArcherCapProp",
+        "fy_ArtificerHat",
+        "fy_ArtificerPouch",
+        "fy_ArtificerWeapon",
+        "fy_AxeProp",
+        "fy_BiftronFistProp",
+        "fy_BowProp",
+        "fy_CorruptronClawProp",
+        "fy_HalberdierHelmet",
+        "fy_HalberdierWeapon",
+        "fy_HammerProp",
+        "fy_KnightHelmetProp",
+        "fy_MinitronHandletProp",
+        "fy_PickaxeProp",
+        "fy_QuiverProp",
+        "fy_ShieldProp",
+        "fy_SwordProp",
+        "fy_WarlockBlast"
+      ],
+      "source_count": 41
+    },
+    {
+      "id": "combat-timing",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-combat-timing.json",
+      "report_sha256": "437e0b8cceffb3de15d848334bc29ea148d13d5d792de27d3b93c50dadd2f238",
+      "origin": "installed_combat_clock_metadata",
+      "runtime_observed": false,
+      "subject_count": 6,
+      "subjects": [
+        "Brix.Game.AI.Nodes.AttackInfo::NextFrame",
+        "Brix.Game.AI.Nodes.AttackInfo::Strike",
+        "Brix.Game.AI.Nodes.CombatNodes::<AttackLoop>m__3",
+        "Brix.Game.AI.Profession::get_AttackSpeedLevelMultiplier",
+        "Brix.Game.AI.Profession::get_RandomizedAttackCooldown",
+        "Brix.Game.AI.Profession::set_CharacterLevel"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "projectile-rules",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-projectile-rules.json",
+      "report_sha256": "35b7bcc2f784ae28ec980a320a30cada274ab87b62641fc54ff5be345fac08d3",
+      "origin": "installed_projectile_availability_metadata",
+      "runtime_observed": false,
+      "subject_count": 5,
+      "subjects": [
+        "Brix.Game.AI.ProjectileWeapon::HasAmmo",
+        "Brix.Game.AI.ProjectileWeapon::HasEnoughStamina",
+        "Brix.Game.AI.ProjectileWeapon::HasThrowableUnit",
+        "Brix.Game.AI.ProjectileWeapon::IsAvailableFor",
+        "Brix.Game.AI.ProjectileWeapon::get_AmmoCountGetter"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "structures",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-structure-prefabs.json",
+      "report_sha256": "80b09fae800ad817d4ff66559fd59cc0395c55ed05d9b070aa4f94bf6527471e",
+      "origin": "installed_serialized_structure_prefabs",
+      "runtime_observed": false,
+      "subject_count": 37,
+      "subjects": [
+        "Altar",
+        "BanishingWard",
+        "Baril",
+        "BearTrap",
+        "CaptureWard",
+        "Catapulte",
+        "Chest",
+        "ChoppingBlock",
+        "CrystalPatch",
+        "DoubleWindow",
+        "Forge",
+        "Furnace",
+        "HealingWard",
+        "HeavyDoor",
+        "KnightStatue",
+        "Lab",
+        "LanternWall",
+        "LanternWard",
+        "Loom",
+        "MachineShop",
+        "PaintingBig",
+        "PaintingSmall",
+        "PaintingTall",
+        "PaintingWide",
+        "Palette",
+        "Porte",
+        "PumpkinPatch",
+        "PylonGround",
+        "PylonWall",
+        "PylonWard",
+        "SentinelWard",
+        "ShakyDoor",
+        "SingleToolrack",
+        "SoulWard",
+        "Toolrack",
+        "Window",
+        "Workbench"
+      ],
+      "source_count": 41
+    },
+    {
+      "id": "damage-rules",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-damage-rules.json",
+      "report_sha256": "50f3ac3b2bda807acec19cd543ce0e6e8880eb663495966da9881c12ff468ab5",
+      "origin": "installed_damage_and_regeneration_metadata",
+      "runtime_observed": false,
+      "subject_count": 10,
+      "subjects": [
+        ".SerializableTimestamp::Reset",
+        ".SerializableTimestamp::get_Delta",
+        ".SerializableTimestamp::get_Timestamp",
+        "Brix.Game.AI.Damage.BricktronDamageReceiver::Heal",
+        "Brix.Game.AI.Damage.DamageReceiver::ApplyResistances",
+        "Brix.Game.AI.Damage.DamageReceiver::BrixFixedUpdate",
+        "Brix.Game.AI.Damage.DamageReceiver::get_EffectiveRegenPerSecond",
+        "Brix.Game.AI.Damage.DamageReceiver::get_RegenPerSecond",
+        "Brix.Game.AI.Damage.DamageReceiver::set_CurrentHP",
+        "Brix.Game.AI.Damage.ObjectDamageReceiver::Heal"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "blueprint-capacities",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-blueprint-capacities.json",
+      "report_sha256": "02575891aa2c758b1e9d78fddf0d308f20ac18e9f07576af58f67abcece008d2",
+      "origin": "installed_serialized_blueprint_capacities",
+      "runtime_observed": false,
+      "subject_count": 35,
+      "subjects": [
+        "Altar",
+        "BanishingWard",
+        "Barrel",
+        "BearTrap",
+        "CaptureWard",
+        "Catapult",
+        "Chest",
+        "ChoppingBlock",
+        "Door",
+        "DoubleWindow",
+        "Forge",
+        "Furnace",
+        "HealingWard",
+        "HeavyDoor",
+        "KnightStatue",
+        "Lab",
+        "LanternWall",
+        "LanternWard",
+        "Loom",
+        "MachineShop",
+        "PaintingBig",
+        "PaintingSmall",
+        "PaintingTall",
+        "PaintingWide",
+        "Pallet",
+        "PylonGround",
+        "PylonWall",
+        "PylonWard",
+        "SentinelWard",
+        "ShakyDoor",
+        "SingleToolrack",
+        "SoulWard",
+        "Toolrack",
+        "Window",
+        "Workbench"
+      ],
+      "source_count": 41
+    },
+    {
+      "id": "blueprint-lifecycle",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-blueprint-lifecycle.json",
+      "report_sha256": "ca8d669624c094ee006f0d09f97dbb98a2ac90028f7242c976e550db231b97d6",
+      "origin": "installed_blueprint_lifecycle_metadata",
+      "runtime_observed": false,
+      "subject_count": 9,
+      "subjects": [
+        "Brix.Game.Components.Blueprint::MorphToObject",
+        "Brix.Game.Components.Blueprint::OnReceivedNewItem",
+        "Brix.Game.Components.Blueprint::OnRequested",
+        "Brix.Game.Semantique.Recepteur::<Wipe>m__6",
+        "Brix.Game.Semantique.Recepteur::<Wipe>m__7",
+        "Brix.Game.Semantique.Recepteur::AddTo",
+        "Brix.Game.Semantique.Recepteur::IsFull",
+        "Brix.Game.Semantique.Recepteur::OnDestroy",
+        "Brix.Game.Semantique.Recepteur::Wipe"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "resource-descriptors",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-resource-descriptors.json",
+      "report_sha256": "e3c10beee134f2889b2528dea31a116c98bdf0f6224d7af06e1b37d13ad30574",
+      "origin": "installed_serialized_resource_descriptors",
+      "runtime_observed": false,
+      "subject_count": 16,
+      "subjects": [
+        "Cog",
+        "Fabric",
+        "GlassIngot",
+        "IronIngot",
+        "PurifiedBrimstone",
+        "RawFiber",
+        "RawGlass",
+        "RawIron",
+        "RawOrangeCrystal",
+        "RawStone",
+        "Rope",
+        "Stone_Brick",
+        "Stone_DoubleBrick",
+        "Wood_DoublePlank_AA",
+        "Wood_SingleLog",
+        "Wood_SinglePlank"
+      ],
+      "source_count": 43
+    },
+    {
+      "id": "behavior-waiter",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-behavior-waiter.json",
+      "report_sha256": "50662fb6a2cc617e96aef3d033c2151a41630b61f2d20f9604d80cecd2a72e76",
+      "origin": "installed_behavior_waiter_metadata",
+      "runtime_observed": false,
+      "subject_count": 8,
+      "subjects": [
+        ".TickWaitNode::Request",
+        ".TickWaitNode::Spawn",
+        ".TickWaitNodeRun::Init",
+        ".TickWaitNodeRun::IsDelayed",
+        ".TickWaitNodeRun::Request",
+        ".TickWaitNodeRun::Tick",
+        "Motus.Behavior.Node::WaitForTicks",
+        "Motus.Behavior.Waiter::Make"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "projectile-parameters",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-projectile-parameters.json",
+      "report_sha256": "77e5c4482471e30268496385db554889342765f43cbc9df7be04513ca06c970c",
+      "origin": "installed_projectile_range_stamina_metadata",
+      "runtime_observed": false,
+      "subject_count": 5,
+      "subjects": [
+        "Brix.Game.AI.Damage.BricktronDamageReceiver::set_CurrentStamina",
+        "Brix.Game.AI.ProjectileWeapon::IsFarEnough",
+        "Brix.Game.AI.ProjectileWeapon::IsInRangeToShoot",
+        "Brix.Game.AI.ProjectileWeapon::SpendStamina",
+        "Brix.Utils.Locomotion.Vector3LocoExtension::Flatten"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "projectile-firing",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-projectile-firing.json",
+      "report_sha256": "aa3e641081899f43e78889c87886411e2961693989a43d09f1a0d40aff3445b3",
+      "origin": "installed_projectile_firing_metadata",
+      "runtime_observed": false,
+      "subject_count": 4,
+      "subjects": [
+        "Brix.Game.AI.ProjectileWeapon::Fire",
+        "Brix.Game.AI.ProjectileWeapon::TryThrowBullet",
+        "Brix.Game.AI.ProjectileWeapon::get_AmmoCountGetter",
+        "Brix.Game.AI.ProjectileWeapon::set_AmmoCountGetter"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "projectile-motion",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-projectile-motion.json",
+      "report_sha256": "ec3bb3d5cc0e51f84cbe6fbcb4a71327d5499f267361925da8775bd8d92909c3",
+      "origin": "installed_projectile_motion_metadata",
+      "runtime_observed": false,
+      "subject_count": 7,
+      "subjects": [
+        "Brix.Game.AI.KinematicProjectile::GetVelocity",
+        "Brix.Game.AI.KinematicProjectile::Move",
+        "Brix.Game.AI.KinematicProjectile::Update",
+        "Brix.Utils.ProjectilePhysics::.cctor",
+        "Brix.Utils.ProjectilePhysics::ComputeNextPosition",
+        "Brix.Utils.ProjectilePhysics::ComputeNextVelocity",
+        "Brix.Utils.ProjectilePhysics::ComputeVelocity"
+      ],
+      "source_count": 1
+    }
+  ],
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\AmplifyOcclusion.dll",
+      "sha256": "718b74f021768e0152ea9cdae36ac889eeb62bf52eabf5f89874ceb5e90f49c3"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\ArabicSupport.dll",
+      "sha256": "64e4226ed624172ce7654aa9ee5946d48219084bb02cbf49c5d76898409ead23"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp.dll",
+      "sha256": "c084c2eb86444146c8c5937f26ebf126648a9bf5b0c43f202532f69f803515fe"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-UnityScript-firstpass.dll",
+      "sha256": "c98c63405656a27a0e675d88f173ed80dd88206825c61b64a8d8deaa078b7209"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-UnityScript.dll",
+      "sha256": "ac19409978f4680d2e56d14d499fa11448d098b590e42d939b844d6895db88fa"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.Compiler.dll",
+      "sha256": "24e13b4ddad5ed9324d1ae33dce75d90522b2d42c1b516ebae3e6446b54a191c"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.Parser.dll",
+      "sha256": "4b1a94a0cf6d4cb9dcefd79c1e4265f78b19bf193547eff4fedf355793060b09"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.PatternMatching.dll",
+      "sha256": "f660e1857f7d5eebf22bf0ba84427f1ccdac4064da75491dff7a1976bc0d4949"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.Useful.dll",
+      "sha256": "311d07db8e74b51305e53fc11876788d66ec26214a1f08c9e48ce305953f0484"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Boo.Lang.dll",
+      "sha256": "8d842f1bf1d5919b1f798f548f028d9f8d7a191f28d41962b926909b6ee2b29a"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+      "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Cinemachine.dll",
+      "sha256": "e23cb840b15db0a8b62a13577befba538c715e45ac0ac5bf95c443d279891403"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Mono.CSharp.dll",
+      "sha256": "6593824a3d827c5eb30f5242d5d98009f6b8cb24863cd77c580b13b8f73c0b8c"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Mono.Nat.dll",
+      "sha256": "e2cfb932c18240bd35158b77e0328baa9c4443b2776119e5c154584259af6bad"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Mono.Posix.dll",
+      "sha256": "e3bc9fb4f0f4e59c1e4772a9238d6ee9e34a30e7dbb77c4f684d996e72028a66"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Mono.Security.dll",
+      "sha256": "a4de21fee2576a013011f32b5bd1307e173df78f7ef86c957650373965fbb1df"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\MoonSharp.Interpreter.dll",
+      "sha256": "a52f74ce71ed86481b2b9c3b36db7672642219c97f8c4084e61d575c474b52d9"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\MouseLibWin.dll",
+      "sha256": "9df1bac22ac41f68caa412e08ff999949be33c12acb225622a7f906dde87e2c0"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Newtonsoft.Json.dll",
+      "sha256": "1ae51d4cb7329d8959f225b6c0ea136cb3bf803ab5831d63f41d77d1601a8099"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\ProMouseDll.dll",
+      "sha256": "d44b86aa87efae4a27f21f0f35ff51b416c9a21e59cc47dfc0ad23b4b4b93390"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Rewired_Core.dll",
+      "sha256": "d1f90f269f48a9632214f1d6782def2a1dffb3acf1460f89e4840441aabb5832"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Rewired_Windows_Lib.dll",
+      "sha256": "6e9ca1b517899dc748413bac9355c9c9d21378c44f90ee8ca600c653ce2b2c9a"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Smooth.Foundations.dll",
+      "sha256": "bfd1e04a25a8b4712c145054305bce8063eed473eb3dc05e0be89c5f858696cc"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Configuration.dll",
+      "sha256": "042f6782894fd0455e487e2d992fc7d97a3846b66d9648ef4c90cea0ff010897"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Core.dll",
+      "sha256": "f0c701dc96b4a85d2bece567490497aad5cfcbe363c5a968cb7ab0b67ad54566"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Runtime.Serialization.dll",
+      "sha256": "5b5a460cba37588b51100e34c7659381bdb49cd55340ae45734fd7bf84a3a756"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Security.dll",
+      "sha256": "1e2a55f5d5ed19eeb6b5b181caf01489c49198451d26992f398f324add9c6985"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Xml.Linq.dll",
+      "sha256": "0d2e938bef6145d25844a96ba89c9ad87070e11d6d6faf3dc06bd497e2a00a47"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.Xml.dll",
+      "sha256": "a8e97e02e4595d83efe16e859da3dc5f4f4a0ff49797ab253a8d93b5363f1d6d"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\System.dll",
+      "sha256": "c4f48e99942c487143a9a79454fe273caabe95299296ab09ac2c5ac96d633620"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityEngine.Networking.dll",
+      "sha256": "9a96ba34de7fd32e73d23ca743fec4c3431130ff1ee12e115e13262e2b1660ba"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityEngine.UI.dll",
+      "sha256": "7d8093c850bd6d034796770c01489e00ab610bf95ad73484df605d89c53a15df"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityEngine.dll",
+      "sha256": "5a74bc0330adee35a358238c29e33de90ad4c819af98fcee3324bd70c654a750"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityScript.Lang.dll",
+      "sha256": "dabd84a520cfc995366f04198aaa11e4a1d1597536737e017e655cd6563da37d"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\UnityScript.dll",
+      "sha256": "fb41b9a15f4e04b923336f83ac76b97d582d549ddc22ce7c514e53334463d8e3"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\brix-common.dll",
+      "sha256": "8bb8deb92589364ad24802042884815d7a2184eb469b5f284a1ebd2beb6c8277"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\log4net.dll",
+      "sha256": "a0571306197004fb8376d7ae66be8b38330131354be43331ce987ffe77547061"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\mscorlib.dll",
+      "sha256": "eaee6db64b0447b909844e53fbdd07e789131f42db5bcde00143cc4d31a102d8"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\globalgamemanagers.assets",
+      "sha256": "623e6c84a5952b385969f5c44a2f7f8b2655ee362d615c8e09d67fe047a6c82a"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level15",
+      "sha256": "254688a619833a03aa0f32e969aa150c79a7df8b0e94e6136ddc5a9abd168ee8"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level17",
+      "sha256": "8b04009b451f38452a28363f60372732896a2c6ff3c7d0d2fbd3a4a3f75fc10d"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level5",
+      "sha256": "874c5de8f4d43bf3db32714bb5aa0802e16e68d3b748f6874e72a90b60c6f2ca"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level6",
+      "sha256": "14fd6049ac476eeb4654755d01f403affccc644b0a6ea89b27765d2cbc9ccbca"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level7",
+      "sha256": "70cf68582ba20ecd3a17a5ba08176aeaec2d832b1496bc32035d38e80879d368"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level9",
+      "sha256": "2b3e64a9ecb5de2b5c8381a468faa193163553d5b716f3265e15fb3902f4b9fe"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\COOPEasy.json",
+      "sha256": "49e0414f4871d9565b47db01db969ce65db59531d1c12e1f11943f0337cb92e7"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\COOPHard.json",
+      "sha256": "ad60ac071d2cb5679475075ddfb569045b622b4cb257f64b5d9091df8f18c093"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\COOPLightsOut.json",
+      "sha256": "32e23a6cebb15b89d51eeaa20be32f519975ffbd44e6513d65022728980f36cf"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\COOPNormal.json",
+      "sha256": "6dd734057f2a6b9cfb5b4c652afff5b6bedf1f23f295d9c3d10dc62d1cb5c13c"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\Easy.json",
+      "sha256": "7af3fa7fcee4890da01a5acaee7750774884b92d28f64d431996d6ddf7f122d4"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\Hard.json",
+      "sha256": "a8f8ff3cf740c0357cc97c21e732e0a347a5b76da9998ff10e1219b05f878a8c"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\LightsOut.json",
+      "sha256": "9b97b77f1edf447998a7127213bf00714699a4a3f9f0b5cf0de5f68d63f3555b"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\Normal.json",
+      "sha256": "37c76c7e3039f334cf56d3ebced3b6f1fca1a30a5bae0c39bf6c92e3d78b4ed3"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\PVE.json",
+      "sha256": "13567751892da90207b86a5e7c0122b7d7982d62e0d515f08d852269c4c101ab"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\Versus.json",
+      "sha256": "f0c57578f3ec9a2e22f8b89de4f98e5e81a27876236f42c9603d032c4ae1caf0"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\config.lua",
+      "sha256": "eca7af5ab973fda7e46769dab4d002fa9b6b92462fe523912b476469523286e2"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\invasion\\Presets\\invasion_coopeasy_44e20b88-f5d4-45f9-a63a-c2af9d528443.json",
+      "sha256": "de1805ce416999210e202d6765b48867e31ebbf75d644cfe7cb5651cb40eb52e"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\invasion\\Presets\\invasion_coophard_141ae0e5-cd73-4638-90e2-cfc35576bb50.json",
+      "sha256": "513b5a154273ddd89d9d9b213629f6338915c976836817aaa8df19a850bb0b49"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\invasion\\Presets\\invasion_cooplightsout_ed2b0fde-111d-4da2-8cf5-87cd1d9d14df.json",
+      "sha256": "0697f162c8fa19915620d892cc3352a0f3889c3dfc7b503bbc1c8c0e70ce58f8"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\invasion\\Presets\\invasion_coopnormal_7f54c7f0-e6b4-4299-b0fd-574b418420ef.json",
+      "sha256": "2bfe4ba109bb1aac135f2e42bb9a0749dcbe949a8a1602447d6418ff0647660c"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\invasion\\Presets\\invasion_easy_64bdddd8-3194-4aa7-a1da-f65c7c491ca5.json",
+      "sha256": "851c5e912e8b5dc94655553d34ca893d87ce2026ef204c8dfc1b4360c30518fa"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\invasion\\Presets\\invasion_hard_201badec-a51a-4130-b5ea-c1cccdfbd343.json",
+      "sha256": "7eede3b98aab97a2409f4a0deb5b67af6fb5566f3cc8dfb6fd8b05457c86278e"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\invasion\\Presets\\invasion_lightsout_493ff46c-b1ba-4c7e-8ed9-5b4a72b4bac2.json",
+      "sha256": "b1b23ce69235284793ed73b8c6d1f1b4d8be90d5099c63aee49d90d6e0cffa5c"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\invasion\\Presets\\invasion_normal_99b9fbc1-d1f6-4cf4-b345-811adac37c8d.json",
+      "sha256": "5f628b3c966a03d001c830b95b20a7bb0cfa894749fb0fe2b96a3b18a613c44c"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\invasion\\config.lua",
+      "sha256": "a0e236d5208cb2c8f838b4e78a01ca3b1074c4f81e9e647d48451b4f6efaded7"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_Operable.lua",
+      "sha256": "7804cadd243999c170a0c1ef5726ed2693b25f6b85a6303e6e50247f2a3cbeda"
+    }
+  ],
+  "notes": [
+    "This index links static facts/formulas to source fingerprints; it never fills runtime observations or gameplay parameters.",
+    "No asset extraction, game code execution, account statistics or user saves are accessed.",
+    "Subject counts have different domains and must not be added as unique game entities."
+  ]
+}

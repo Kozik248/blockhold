@@ -1,0 +1,21 @@
+{
+  "scope": "Eight focused CPU suites; full GPU and long natural matches are separate.",
+  "passed": true,
+  "engine_version": "4.7.2.stable.steam.ed1daf0bf",
+  "selected": [
+    "economy_catalog_test.gd",
+    "prefab_catalog_test.gd",
+    "game_command_test.gd",
+    "unit_order_test.gd",
+    "wave_director_test.gd",
+    "game_session_test.gd",
+    "save_entities_test.gd",
+    "tutorial_progress_test.gd"
+  ],
+  "report": "D:\\GoDot\\blockhold\\output\\ci\\20261023-145516-318-1853613f\\regression.json",
+  "runner_exit_code": 0,
+  "source_count": 570,
+  "wrapper_sha256": "BA4A5CDF0E87AF0452E22A8FA9E6B749919493A41535C98597138BFF77FF564B",
+  "user_data_isolation": "CI import profile and regression per-suite profiles; original environment restored in finally.",
+  "whole_plan_completed": false
+}

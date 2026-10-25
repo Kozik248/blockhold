@@ -1,0 +1,14 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\melee-hostile-route-green-cpu-reset27",
+  "main_unchanged": true,
+  "diagnostic": "diagnostics\\melee-hostile-transit-v2.gd",
+  "diagnostic_sha256": "4bf481323fb78d5bd83610ff3c9554d65a38012e9268e6ccb8aa3b32a367a6c3",
+  "changed_runtime_paths": [
+    "scripts/ai/worker_ai.gd",
+    "scripts/ai/worker_melee_combat.gd",
+    "scripts/ai/worker_targeting.gd",
+    "scripts/ai/worker_traffic.gd",
+    "scripts/world/voxel_pathfinder.gd"
+  ],
+  "scope": "Independent planned-route safety fix, not proof of cause of Training defeat. Candidate only until native checks finish."
+}

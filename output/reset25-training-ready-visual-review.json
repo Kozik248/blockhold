@@ -1,0 +1,8 @@
+{
+  "status": "VIEWED_CANDIDATE_ONLY",
+  "report": ".godot/training-profile-ready-reset25/output/reset25-training-ready-gpu.json",
+  "source_manifest": "output/reset25-training-ready-prepared.json",
+  "image_sha256": "ccda869404563e40a34330ddfd74a3fbc68c8ebc8302cd9204f636f315437f49",
+  "observation": "Actual1280x720 scale1.5 nativeGPU: selectedTrening, full15minute/waves1,2,3/90s description inside scrollcard; lower actions require normal scrolling. Main592 unchanged. Not a world/battle composition.",
+  "main_promotion_pending": true
+}

@@ -1,0 +1,260 @@
+{
+  "status": "CPU_FULL_HAS_FAILURES",
+  "source_count": 600,
+  "suites": 295,
+  "passed": 283,
+  "failed": 12,
+  "gpu_run": false,
+  "scope": "Immutable current600 CPU snapshot only; not whole-plan, rendered UI, release or later changed-source acceptance.",
+  "failed_results": [
+    {
+      "test": "anvil_production_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 187.61,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: missing anvil construction ingot creates actual furnace dependency"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-212013-091\\anvil_production_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-212013-091\\anvil_production_physics_test\\engine.log",
+      "test_sha256": "D2B45CBD517A10D0816508BD183D1C11C355A7AD04D0DB08264AE1C215C5B5B3",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "escrow_exit_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 8.32,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: escrow exit lifecycle (30 checks,2 failures).",
+        "FAIL: scene exit never activates orphan refund into departed Debris root",
+        "FAIL: detached retained scene preserves original escrow until it can safely resume"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-220140-433\\escrow_exit_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-220140-433\\escrow_exit_physics_test\\engine.log",
+      "test_sha256": "B8EA70AD74779E9864B1A75D79D4E85F38FFCA0701C7D509DAC8C8A4180F8DEE",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "fetch_access_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 25.37,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: changed fetch contact (15 checks,1 failures).",
+        "FAIL: native fetch replans changed contact and withdraws original reserved second ingredient"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-220208-223\\fetch_access_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-220208-223\\fetch_access_physics_test\\engine.log",
+      "test_sha256": "2A1A7489D41EAF929A51F451BAA7045F36DD31B6A14F38101880BD2BC54C92E3",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "furnace_lifecycle_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 105.16,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: native deliveries reach paid partial heat pause"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-221429-875\\furnace_lifecycle_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-221429-875\\furnace_lifecycle_physics_test\\engine.log",
+      "test_sha256": "118B9CA2188C2AEAD854382E12E66BD9C32D4330EFE2A620674B9FD4B3DF2550",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "furnace_production_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 147.71,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: delivered real fuel starts a paid partial heat unit"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-221623-702\\furnace_production_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-221623-702\\furnace_production_physics_test\\engine.log",
+      "test_sha256": "F5C356442CED303399C783663665DD2F4534716869A56C9FB77D79FD454A0262",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "halberdier_production_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 126.53,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: ordinary dependency planner smelts raw ore and paid fuel for missing cap ingot"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-222441-965\\halberdier_production_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-222441-965\\halberdier_production_physics_test\\engine.log",
+      "test_sha256": "A3C7205C34DF4419B705AD613E14CD26F95C2D2004395B25DB0FE73813359B52",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "halberdier_rack_dependency_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 126.06,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: ordinary dependency planner smelts raw ore and paid fuel for missing cap ingot"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-222650-637\\halberdier_rack_dependency_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-222650-637\\halberdier_rack_dependency_physics_test\\engine.log",
+      "test_sha256": "6724395C3354383187D5908E6B9B78503FD4D64F65E51B3A0282CF514769632C",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "heat_dependency_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 103.83,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: automatic dependency reaches a real paid partial burn intent"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-222858-673\\heat_dependency_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-222858-673\\heat_dependency_physics_test\\engine.log",
+      "test_sha256": "9EA300D3EF076F2421CA40E8155BCE5728BC06BDFF9D34C38CE66BD18089ADE5",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "heat_recipe_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 103.82,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: native deliveries start one paid partial fuel unit"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-223053-815\\heat_recipe_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-223053-815\\heat_recipe_physics_test\\engine.log",
+      "test_sha256": "57269AD840A654011AAB075962DDEA3706FC58BF35C41165EECAD760BF164996",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "idle_pickup_stand_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 5.03,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: occupied pickup stand (25 checks, 2 failures).",
+        "FAIL: actual paid pickup routes cargo to the available clear delivery stand",
+        "FAIL: actual cargo route does not enter the unnecessarily occupied work stand"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-223339-173\\idle_pickup_stand_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-223339-173\\idle_pickup_stand_test\\engine.log",
+      "test_sha256": "69B2237FF559DF6092382A872DCBC97AEA4F25945F9FBB976A782073B509B5FE",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "laboratory_raw_chain_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 194.4,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: missing construction glass starts an automatic paid furnace batch"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-224035-946\\laboratory_raw_chain_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-224035-946\\laboratory_raw_chain_physics_test\\engine.log",
+      "test_sha256": "C81C5BFEB6926B2DCB4603DBE918E7C9FDB86BA6B866B6C56A545C2335880C0E",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "production_progress_physics_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 125.92,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: actual automatic heat reaches a partly paid burn"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-231628-363\\production_progress_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-231628-363\\production_progress_physics_test\\engine.log",
+      "test_sha256": "5ED78643A487C43F9E238605573CE22F0C6A072B30A0D325EDE2E8543816D42B",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    }
+  ],
+  "report": ".godot\\coherent-current-cpu-reset26\\output\\reset26-current-cpu-full-headless.json",
+  "evidence": "output\\reset26-current-full-cpu-evidence.zip",
+  "evidence_sha256": "8a51fd63d565f3347627ded9ea6c37720462bbbc435f67f85c3456c0454bb457",
+  "whole_plan_completed": false
+}

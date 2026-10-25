@@ -1,4 +1,5 @@
 extends SceneTree
+const C = preload("res://scripts/economy/block_catalog.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 var checks := 0
 var failures := 0
@@ -82,12 +83,12 @@ func _run() -> void:
 		return
 	var marker := world.get_task_markers()[0]
 	var card := hud.get_marker_card(marker.get_instance_id())
-	_check(marker.task_type == TaskMarker3D.TaskType.CLEANUP and card.task_name == "Zbieranie" and card.filter_buttons.size() == 5,
-		"cleanup card exposes five resource types")
+	_check(marker.task_type == TaskMarker3D.TaskType.CLEANUP and card.task_name == "Zbieranie" and card.filter_buttons.size() == C.Economy.group_count(),
+		"cleanup card exposes all registered resource types")
 	await _click(card.filter_buttons[4])
-	_check(marker.material_filter == 15, "actual sword checkbox changes expanded resource mask")
+	_check(marker.material_filter == (C.Economy.all_group_mask() & ~(1 << 4)), "actual sword checkbox changes expanded resource mask")
 	await _click(card.filter_buttons[2])
-	_check(marker.material_filter == 11, "actual log checkbox retains other filter choices")
+	_check(marker.material_filter == (C.Economy.all_group_mask() & ~(1 << 4) & ~(1 << 2)), "actual log checkbox retains other filter choices")
 	await _click(card.activity_button)
 	_check(not marker.work_enabled, "actual cleanup pause changes zone activity")
 	await _click(card.inspect_button)
@@ -98,7 +99,7 @@ func _run() -> void:
 	_check(manager.save_game(world) == OK and manager.load_game(world) == OK, "cleanup survives actual compressed file round trip")
 	marker = world.resolve_entity(id) as TaskMarker3D
 	card = hud.get_marker_card(marker.get_instance_id())
-	_check(marker.material_filter == 11 and not marker.work_enabled and not card.filter_buttons[4].button_pressed,
+	_check(marker.material_filter == (C.Economy.all_group_mask() & ~(1 << 4) & ~(1 << 2)) and not marker.work_enabled and not card.filter_buttons[4].button_pressed,
 		"loaded resource controls match saved mask and pause")
 	await _click(card.activity_button)
 	_check(marker.work_enabled, "loaded cleanup resumes through real button")

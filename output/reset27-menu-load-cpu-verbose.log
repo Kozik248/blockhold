@@ -1,0 +1,207 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://tests/invasion_profile_flow_test.gd remapped: res://tests/invasion_profile_flow_test.gd
+Loading resource: res://scenes/tree.tscn remapped: res://scenes/tree.tscn
+Loading resource: res://scripts/world/tree_entity.gd remapped: res://scripts/world/tree_entity.gd
+Completed load for: 'res://scripts/world/tree_entity.gd' remapped 'res://scripts/world/tree_entity.gd' at thread -1
+Completed load for: 'res://scenes/tree.tscn' remapped 'res://scenes/tree.tscn' at thread -1
+Loading resource: res://scenes/fiber_plant.tscn remapped: res://scenes/fiber_plant.tscn
+Completed load for: 'res://scenes/fiber_plant.tscn' remapped 'res://scenes/fiber_plant.tscn' at thread -1
+Loading resource: res://scenes/task_marker.tscn remapped: res://scenes/task_marker.tscn
+Loading resource: res://scripts/ai/task_marker.gd remapped: res://scripts/ai/task_marker.gd
+Loading resource: res://scenes/selection_ring.tscn remapped: res://scenes/selection_ring.tscn
+Completed load for: 'res://scenes/selection_ring.tscn' remapped 'res://scenes/selection_ring.tscn' at thread -1
+Completed load for: 'res://scripts/ai/task_marker.gd' remapped 'res://scripts/ai/task_marker.gd' at thread -1
+Completed load for: 'res://scenes/task_marker.tscn' remapped 'res://scenes/task_marker.tscn' at thread -1
+Loading resource: res://scenes/voxel_dust.tscn remapped: res://scenes/voxel_dust.tscn
+Loading resource: res://scripts/world/voxel_dust.gd remapped: res://scripts/world/voxel_dust.gd
+Completed load for: 'res://scripts/world/voxel_dust.gd' remapped 'res://scripts/world/voxel_dust.gd' at thread -1
+Completed load for: 'res://scenes/voxel_dust.tscn' remapped 'res://scenes/voxel_dust.tscn' at thread -1
+Loading resource: res://scenes/enemy.tscn remapped: res://scenes/enemy.tscn
+Completed load for: 'res://scenes/enemy.tscn' remapped 'res://scenes/enemy.tscn' at thread -1
+Loading resource: res://scenes/settings_menu.tscn remapped: res://scenes/settings_menu.tscn
+Loading resource: res://scripts/ui/settings_menu.gd remapped: res://scripts/ui/settings_menu.gd
+Completed load for: 'res://scripts/ui/settings_menu.gd' remapped 'res://scripts/ui/settings_menu.gd' at thread -1
+Completed load for: 'res://scenes/settings_menu.tscn' remapped 'res://scenes/settings_menu.tscn' at thread -1
+Loading resource: res://scenes/loading_screen.tscn remapped: res://scenes/loading_screen.tscn
+Loading resource: res://scripts/ui/loading_spinner.gd remapped: res://scripts/ui/loading_spinner.gd
+Completed load for: 'res://scripts/ui/loading_spinner.gd' remapped 'res://scripts/ui/loading_spinner.gd' at thread -1
+Completed load for: 'res://scenes/loading_screen.tscn' remapped 'res://scenes/loading_screen.tscn' at thread -1
+Completed load for: 'res://tests/invasion_profile_flow_test.gd' remapped 'res://tests/invasion_profile_flow_test.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://scenes/block_catalog.tscn remapped: res://scenes/block_catalog.tscn
+Loading resource: res://scenes/blocks/small_block.tscn remapped: res://scenes/blocks/small_block.tscn
+Loading resource: res://scripts/economy/block_definition.gd remapped: res://scripts/economy/block_definition.gd
+Completed load for: 'res://scripts/economy/block_definition.gd' remapped 'res://scripts/economy/block_definition.gd' at thread -1
+Completed load for: 'res://scenes/blocks/small_block.tscn' remapped 'res://scenes/blocks/small_block.tscn' at thread -1
+Loading resource: res://scenes/blocks/brick.tscn remapped: res://scenes/blocks/brick.tscn
+Completed load for: 'res://scenes/blocks/brick.tscn' remapped 'res://scenes/blocks/brick.tscn' at thread -1
+Loading resource: res://scenes/blocks/stairs.tscn remapped: res://scenes/blocks/stairs.tscn
+Completed load for: 'res://scenes/blocks/stairs.tscn' remapped 'res://scenes/blocks/stairs.tscn' at thread -1
+Loading resource: res://scenes/blocks/stockpile.tscn remapped: res://scenes/blocks/stockpile.tscn
+Completed load for: 'res://scenes/blocks/stockpile.tscn' remapped 'res://scenes/blocks/stockpile.tscn' at thread -1
+Loading resource: res://scenes/blocks/weapon_rack.tscn remapped: res://scenes/blocks/weapon_rack.tscn
+Completed load for: 'res://scenes/blocks/weapon_rack.tscn' remapped 'res://scenes/blocks/weapon_rack.tscn' at thread -1
+Loading resource: res://scenes/blocks/chopping_block.tscn remapped: res://scenes/blocks/chopping_block.tscn
+Completed load for: 'res://scenes/blocks/chopping_block.tscn' remapped 'res://scenes/blocks/chopping_block.tscn' at thread -1
+Loading resource: res://scenes/blocks/forge.tscn remapped: res://scenes/blocks/forge.tscn
+Completed load for: 'res://scenes/blocks/forge.tscn' remapped 'res://scenes/blocks/forge.tscn' at thread -1
+Loading resource: res://scenes/blocks/gate.tscn remapped: res://scenes/blocks/gate.tscn
+Completed load for: 'res://scenes/blocks/gate.tscn' remapped 'res://scenes/blocks/gate.tscn' at thread -1
+Loading resource: res://scenes/blocks/gate_open.tscn remapped: res://scenes/blocks/gate_open.tscn
+Completed load for: 'res://scenes/blocks/gate_open.tscn' remapped 'res://scenes/blocks/gate_open.tscn' at thread -1
+Loading resource: res://scenes/blocks/loom.tscn remapped: res://scenes/blocks/loom.tscn
+Completed load for: 'res://scenes/blocks/loom.tscn' remapped 'res://scenes/blocks/loom.tscn' at thread -1
+Loading resource: res://scenes/blocks/workbench.tscn remapped: res://scenes/blocks/workbench.tscn
+Completed load for: 'res://scenes/blocks/workbench.tscn' remapped 'res://scenes/blocks/workbench.tscn' at thread -1
+Loading resource: res://scenes/blocks/furnace.tscn remapped: res://scenes/blocks/furnace.tscn
+Completed load for: 'res://scenes/blocks/furnace.tscn' remapped 'res://scenes/blocks/furnace.tscn' at thread -1
+Loading resource: res://scenes/blocks/anvil.tscn remapped: res://scenes/blocks/anvil.tscn
+Completed load for: 'res://scenes/blocks/anvil.tscn' remapped 'res://scenes/blocks/anvil.tscn' at thread -1
+Loading resource: res://scenes/blocks/machine_shop.tscn remapped: res://scenes/blocks/machine_shop.tscn
+Completed load for: 'res://scenes/blocks/machine_shop.tscn' remapped 'res://scenes/blocks/machine_shop.tscn' at thread -1
+Loading resource: res://scenes/blocks/rope_bridge.tscn remapped: res://scenes/blocks/rope_bridge.tscn
+Completed load for: 'res://scenes/blocks/rope_bridge.tscn' remapped 'res://scenes/blocks/rope_bridge.tscn' at thread -1
+Loading resource: res://scenes/blocks/laboratory.tscn remapped: res://scenes/blocks/laboratory.tscn
+Completed load for: 'res://scenes/blocks/laboratory.tscn' remapped 'res://scenes/blocks/laboratory.tscn' at thread -1
+Completed load for: 'res://scenes/block_catalog.tscn' remapped 'res://scenes/block_catalog.tscn' at thread -1
+Loading resource: res://scripts/system/settings_manager.gd remapped: res://scripts/system/settings_manager.gd
+Completed load for: 'res://scripts/system/settings_manager.gd' remapped 'res://scripts/system/settings_manager.gd' at thread -1
+Loading resource: res://scripts/system/save_manager.gd remapped: res://scripts/system/save_manager.gd
+Completed load for: 'res://scripts/system/save_manager.gd' remapped 'res://scripts/system/save_manager.gd' at thread -1
+Loading resource: res://scenes/audio_manager.tscn remapped: res://scenes/audio_manager.tscn
+Completed load for: 'res://scenes/audio_manager.tscn' remapped 'res://scenes/audio_manager.tscn' at thread -1
+Loading resource: res://scripts/system/music_director.gd remapped: res://scripts/system/music_director.gd
+Loading resource: res://audio/menu.wav remapped: res://audio/menu.wav
+Loading resource: res://.godot/imported/menu.wav-7e84cf5001069c49f10557347fc70303.sample remapped: res://.godot/imported/menu.wav-7e84cf5001069c49f10557347fc70303.sample
+Completed load for: 'res://audio/menu.wav' remapped 'res://audio/menu.wav' at thread -1
+Loading resource: res://audio/settlement.wav remapped: res://audio/settlement.wav
+Loading resource: res://.godot/imported/settlement.wav-fdf5500fb41f806bc3eddfb9832d58d1.sample remapped: res://.godot/imported/settlement.wav-fdf5500fb41f806bc3eddfb9832d58d1.sample
+Completed load for: 'res://audio/settlement.wav' remapped 'res://audio/settlement.wav' at thread -1
+Loading resource: res://audio/invasion.wav remapped: res://audio/invasion.wav
+Loading resource: res://.godot/imported/invasion.wav-93b0f25bac0c8dbaff1930a839a53bea.sample remapped: res://.godot/imported/invasion.wav-93b0f25bac0c8dbaff1930a839a53bea.sample
+Completed load for: 'res://audio/invasion.wav' remapped 'res://audio/invasion.wav' at thread -1
+Loading resource: res://audio/victory.wav remapped: res://audio/victory.wav
+Loading resource: res://.godot/imported/victory.wav-da420982e37bfc82d9712a3c0c9ca4aa.sample remapped: res://.godot/imported/victory.wav-da420982e37bfc82d9712a3c0c9ca4aa.sample
+Completed load for: 'res://audio/victory.wav' remapped 'res://audio/victory.wav' at thread -1
+Loading resource: res://audio/defeat.wav remapped: res://audio/defeat.wav
+Loading resource: res://.godot/imported/defeat.wav-fe08c8a15ef35f9003e30f6d7aa18117.sample remapped: res://.godot/imported/defeat.wav-fe08c8a15ef35f9003e30f6d7aa18117.sample
+Completed load for: 'res://audio/defeat.wav' remapped 'res://audio/defeat.wav' at thread -1
+Completed load for: 'res://scripts/system/music_director.gd' remapped 'res://scripts/system/music_director.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://scenes/main_menu.tscn remapped: res://scenes/main_menu.tscn
+WARNING: res://scenes/main_menu.tscn:3 - ext_resource, invalid UID: uid://cmg3dp51r3jdp - using text path instead: res://scripts/ui/main_menu.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/invasion_profile_flow_test.gd:41)
+Completed load for: 'res://scenes/main_menu.tscn' remapped 'res://scenes/main_menu.tscn' at thread -1
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+WARNING: res://scenes/main.tscn:3 - ext_resource, invalid UID: uid://bv2vttmwxq7x0 - using text path instead: res://scripts/world/voxel_world_manager.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] start_game (res://scripts/ui/main_menu.gd:220)
+       [1] run (res://tests/invasion_profile_flow_test.gd:63)
+WARNING: res://scenes/main.tscn:4 - ext_resource, invalid UID: uid://d1fdctpx8ltlb - using text path instead: res://scripts/world/structural_integrity_manager.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] start_game (res://scripts/ui/main_menu.gd:220)
+       [1] run (res://tests/invasion_profile_flow_test.gd:63)
+WARNING: res://scenes/main.tscn:5 - ext_resource, invalid UID: uid://dyb5bgoxjb61n - using text path instead: res://scripts/world/voxel_pathfinder.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] start_game (res://scripts/ui/main_menu.gd:220)
+       [1] run (res://tests/invasion_profile_flow_test.gd:63)
+WARNING: res://scenes/main.tscn:6 - ext_resource, invalid UID: uid://dd7h2oq5tj0y - using text path instead: res://scripts/ai/worker_ai.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] start_game (res://scripts/ui/main_menu.gd:220)
+       [1] run (res://tests/invasion_profile_flow_test.gd:63)
+WARNING: res://scenes/main.tscn:7 - ext_resource, invalid UID: uid://klf72nco0hj1 - using text path instead: res://scripts/ai/task_manager.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] start_game (res://scripts/ui/main_menu.gd:220)
+       [1] run (res://tests/invasion_profile_flow_test.gd:63)
+WARNING: res://scenes/main.tscn:8 - ext_resource, invalid UID: uid://h2nc5mck44ub - using text path instead: res://scripts/economy/warehouse_inventory.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] start_game (res://scripts/ui/main_menu.gd:220)
+       [1] run (res://tests/invasion_profile_flow_test.gd:63)
+Loading resource: res://scripts/ui/main_hud.gd remapped: res://scripts/ui/main_hud.gd
+Loading resource: res://scenes/block_icon_studio.tscn remapped: res://scenes/block_icon_studio.tscn
+Loading resource: res://scripts/system/icon_studio.gd remapped: res://scripts/system/icon_studio.gd
+Completed load for: 'res://scripts/system/icon_studio.gd' remapped 'res://scripts/system/icon_studio.gd' at thread -1
+Completed load for: 'res://scenes/block_icon_studio.tscn' remapped 'res://scenes/block_icon_studio.tscn' at thread -1
+Loading resource: res://scenes/task_card.tscn remapped: res://scenes/task_card.tscn
+Loading resource: res://scripts/ui/task_card.gd remapped: res://scripts/ui/task_card.gd
+Completed load for: 'res://scripts/ui/task_card.gd' remapped 'res://scripts/ui/task_card.gd' at thread -1
+Completed load for: 'res://scenes/task_card.tscn' remapped 'res://scenes/task_card.tscn' at thread -1
+Completed load for: 'res://scripts/ui/main_hud.gd' remapped 'res://scripts/ui/main_hud.gd' at thread -1
+Loading resource: res://scripts/system/player_controller.gd remapped: res://scripts/system/player_controller.gd
+Completed load for: 'res://scripts/system/player_controller.gd' remapped 'res://scripts/system/player_controller.gd' at thread -1
+Loading resource: res://scripts/world/island_lighting.gd remapped: res://scripts/world/island_lighting.gd
+Loading resource: res://scripts/world/void_fog.gdshader remapped: res://scripts/world/void_fog.gdshader
+Completed load for: 'res://scripts/world/void_fog.gdshader' remapped 'res://scripts/world/void_fog.gdshader' at thread -1
+Completed load for: 'res://scripts/world/island_lighting.gd' remapped 'res://scripts/world/island_lighting.gd' at thread -1
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://scenes/worker.tscn remapped: res://scenes/worker.tscn
+Completed load for: 'res://scenes/worker.tscn' remapped 'res://scenes/worker.tscn' at thread -1
+Loading resource: res://scenes/main_menu.tscn remapped: res://scenes/main_menu.tscn
+WARNING: res://scenes/main_menu.tscn:3 - ext_resource, invalid UID: uid://cmg3dp51r3jdp - using text path instead: res://scripts/ui/main_menu.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _change_scene (res://scripts/system/game_flow_manager.gd:381)
+       [1] return_to_menu (res://scripts/system/game_flow_manager.gd:342)
+       [2] run (res://tests/invasion_profile_flow_test.gd:98)
+       [3] await_world (res://tests/invasion_profile_flow_test.gd:27)
+Completed load for: 'res://scenes/main_menu.tscn' remapped 'res://scenes/main_menu.tscn' at thread -1
+Loading resource: res://scenes/main.tscn remapped: res://scenes/main.tscn
+WARNING: res://scenes/main.tscn:3 - ext_resource, invalid UID: uid://bv2vttmwxq7x0 - using text path instead: res://scripts/world/voxel_world_manager.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] request_load_game (res://scripts/system/save_manager.gd:278)
+       [1] load_game (res://scripts/ui/main_menu.gd:249)
+       [2] run (res://tests/invasion_profile_flow_test.gd:106)
+WARNING: res://scenes/main.tscn:4 - ext_resource, invalid UID: uid://d1fdctpx8ltlb - using text path instead: res://scripts/world/structural_integrity_manager.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] request_load_game (res://scripts/system/save_manager.gd:278)
+       [1] load_game (res://scripts/ui/main_menu.gd:249)
+       [2] run (res://tests/invasion_profile_flow_test.gd:106)
+WARNING: res://scenes/main.tscn:5 - ext_resource, invalid UID: uid://dyb5bgoxjb61n - using text path instead: res://scripts/world/voxel_pathfinder.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] request_load_game (res://scripts/system/save_manager.gd:278)
+       [1] load_game (res://scripts/ui/main_menu.gd:249)
+       [2] run (res://tests/invasion_profile_flow_test.gd:106)
+WARNING: res://scenes/main.tscn:6 - ext_resource, invalid UID: uid://dd7h2oq5tj0y - using text path instead: res://scripts/ai/worker_ai.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] request_load_game (res://scripts/system/save_manager.gd:278)
+       [1] load_game (res://scripts/ui/main_menu.gd:249)
+       [2] run (res://tests/invasion_profile_flow_test.gd:106)
+WARNING: res://scenes/main.tscn:7 - ext_resource, invalid UID: uid://klf72nco0hj1 - using text path instead: res://scripts/ai/task_manager.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] request_load_game (res://scripts/system/save_manager.gd:278)
+       [1] load_game (res://scripts/ui/main_menu.gd:249)
+       [2] run (res://tests/invasion_profile_flow_test.gd:106)
+WARNING: res://scenes/main.tscn:8 - ext_resource, invalid UID: uid://h2nc5mck44ub - using text path instead: res://scripts/economy/warehouse_inventory.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] request_load_game (res://scripts/system/save_manager.gd:278)
+       [1] load_game (res://scripts/ui/main_menu.gd:249)
+       [2] run (res://tests/invasion_profile_flow_test.gd:106)
+Completed load for: 'res://scenes/main.tscn' remapped 'res://scenes/main.tscn' at thread -1
+Loading resource: res://scenes/worker.tscn remapped: res://scenes/worker.tscn
+Completed load for: 'res://scenes/worker.tscn' remapped 'res://scenes/worker.tscn' at thread -1
+PASS: CPU training menu/save/restart flow (32 checks,0 failures).
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"

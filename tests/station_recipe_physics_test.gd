@@ -1,10 +1,10 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Recipes = preload("res://tests/station_recipe_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const E = preload("res://scripts/economy_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
-const Balance = preload("res://scripts/material_balance.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
+const Balance = preload("res://scripts/economy/material_balance.gd")
 var checks := 0
 var failures := 0
 var world: VoxelWorldManager
@@ -57,7 +57,7 @@ func _run() -> void:
 	var task := tasks.find_intent(intent.id)
 	_check(task.requirements.size() == 10 and task.requirements.all(func(value: int): return value == 32), "worker must deliver the selected recipe's ten ingredients")
 	_check(tasks._production_total(34) == 1 and tasks._production_total(33) == 0 and tasks._dependency_supply().get(34,0) == 1, "forecast credits the selected output only")
-	var balance := Balance.capture(tasks,preload("res://scripts/work_diagnostics.gd").capture(tasks))
+	var balance := Balance.capture(tasks,preload("res://scripts/ui/work_diagnostics.gd").capture(tasks))
 	_check(balance.any(func(row: Dictionary): return row.material_id == 34 and row.ordered == 1) and balance.any(func(row: Dictionary): return row.material_id == 32 and row.required == 10) and balance.all(func(row: Dictionary): return row.material_id != 33 or row.ordered == 0), "material ledger shows ten inputs and one chosen product without crediting default rope")
 	if DisplayServer.get_name() != "headless":
 		root.size = Vector2i(1280,720)

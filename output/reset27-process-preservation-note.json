@@ -1,0 +1,5 @@
+{
+  "automatic_review_rejection": "Stopping saved queue36160 and verifier81088 was rejected because the user required preservation of running CPU processes. The rejected command did not execute.",
+  "safe_alternative": "All existing processes preserved. New queue27464 holds a verified read-only handle to old queue36160 and waits for natural termination plus complete old CPU295 before any new run.",
+  "no_existing_process_stopped": true
+}

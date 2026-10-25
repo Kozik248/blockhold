@@ -1,7 +1,7 @@
 extends SceneTree
-const Session = preload("res://scripts/game_session.gd")
-const Rules = preload("res://scripts/mode_rules.gd")
-const Flow = preload("res://scripts/game_flow_manager.gd")
+const Session = preload("res://scripts/system/game_session.gd")
+const Rules = preload("res://scripts/system/mode_rules.gd")
+const Flow = preload("res://scripts/system/game_flow_manager.gd")
 const TEST_SAVE := "user://game-session-test.sav"
 var checks := 0
 var failures := 0

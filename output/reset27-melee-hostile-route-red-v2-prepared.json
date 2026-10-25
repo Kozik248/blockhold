@@ -1,0 +1,7 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\melee-hostile-route-red-cpu-reset27",
+  "diagnostic": "diagnostics/melee-hostile-transit-v2.gd",
+  "diagnostic_sha256": "4bf481323fb78d5bd83610ff3c9554d65a38012e9268e6ccb8aa3b32a367a6c3",
+  "main_source_count": 601,
+  "harness_fix": "Use required four-argument fixture _register_block; previous parse failure preserved, no contract was executed."
+}

@@ -1,0 +1,164 @@
+--- old/_find_approach
++++ current/_find_approach
+@@ -1,4 +1,4 @@
+-func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1), allow_idle_yield: bool = true) -> Vector3i:
++func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1), allow_idle_yield := true) -> Vector3i:
+ 	var candidates: Array[Vector3i] = []
+ 	if task.type == TaskManager.TaskType.DECONSTRUCT and not _tasks.deconstruction_target_matches(task):
+ 		return Vector3i(-1, -1, -1)
+@@ -64,10 +64,10 @@
+ 	if not allow_idle_yield:
+ 		# An unstarted input reservation cannot rely on a peer leaving a
+ 		# one-exit transit cell after this courier has entered its only exit.
+-		for peer:WorkerAI in _world.get_workers():
+-			if peer==self or peer.state==State.FALLING:continue
++		for peer: WorkerAI in _world.get_workers():
++			if peer == self or peer.state == State.FALLING: continue
+ 			route_blockers.append(peer.current_cell)
+-			if not peer._at_anchor:route_blockers.append(peer._segment_to)
++			if not peer._at_anchor: route_blockers.append(peer._segment_to)
+ 	for cell in candidates:
+ 		if task.type == TaskManager.TaskType.MINE:
+ 			var marker := _tasks.get_marker_for_task(task)
+@@ -81,8 +81,8 @@
+ 		if not _world.worker_traffic.stand_available(self, cell): continue
+ 		free_stand_found = true
+ 		polling_metrics.path_queries += 1
+-		var route: Array[Vector3i] = _pathfinder.find_path(start,cell) if allow_idle_yield \
+-			else _pathfinder.find_path_avoiding_cells(start,cell,route_blockers)
++		var route: Array[Vector3i] = _pathfinder.find_path(start, cell) if allow_idle_yield \
++			else _pathfinder.find_path_avoiding_cells(start, cell, route_blockers)
+ 		if route.is_empty():
+ 			continue
+ 		route_found = true
+--- old/_sync_equipment_health
++++ current/_sync_equipment_health
+@@ -9,4 +9,3 @@
+ 	if previous != max_health:
+ 		_feedback.update_health(health,max_health)
+ 		health_changed.emit(health,max_health)
+-
+--- old/deserialize
++++ current/deserialize
+@@ -10,7 +10,7 @@
+ 	_segment_to = current_cell
+ 	max_health = maxf(1.0, float(data.get("max_health", max_health)))
+ 	health = clampf(float(data.get("health", max_health)), 0.0, max_health)
+-	role = int(data.get("role",0)) as Role
++	role = int(data.get("role", 0)) as Role
+ 	equipment_resource_id = int(data.get("equipment_resource_id", 0)) if WorkerRole.is_military(role) and health > 0 else 0
+ 	_equipment_loadout = data.get("equipment_loadout",{}).duplicate(true) if WorkerRole.is_military(role) and health > 0 else {}
+ 	if WorkerRole.is_military(role) and health > 0: get_equipment_resource_id()
+@@ -31,7 +31,6 @@
+ 	if not BlockCatalog.is_resource_material(carried_material):
+ 		carried_material = Catalog.BlockType.AIR
+ 	carried_resource_id = int(data.get("carried_resource_id", 0)) if carried_material > Catalog.BlockType.AIR else 0
+-	_ranged_remaining = float(data.get("ranged_cooldown_remaining",0.0))
+ 	if carried_material > Catalog.BlockType.AIR:
+ 		get_carried_resource_id()
+ 	_restored_cargo_pending = carried_material > Catalog.BlockType.AIR
+@@ -39,6 +38,7 @@
+ 		_show_carried_resource()
+ 	_apply_role_visual()
+ 	visible = health > 0
++	_ranged_remaining = float(data.get("ranged_cooldown_remaining", 0.0))
+ 	state = State.GUARDING if WorkerRole.is_military(role) else State.IDLE
+ 	if health == 0:
+ 		state = State.DEAD
+--- old/command_hold_position
++++ current/command_hold_position
+@@ -1,5 +1,6 @@
+ func command_hold_position() -> bool:
+-	if not WorkerRole.is_military(role) or not command_stop(): return false
++	if not WorkerRole.is_military(role) or not command_stop():
++		return false
+ 	unit_order = Orders.create(Orders.Kind.HOLD, _planning_start())
+ 	status_changed.emit("Trzymaj pozycję: walczę w zasięgu, bez pościgu.")
+ 	return true
+--- old/_find_build_pickup
++++ current/_find_build_pickup
+@@ -3,7 +3,7 @@
+ 	if resource == null:
+ 		return Vector3i(-1, -1, -1)
+ 	if _tasks.is_build_resource_loose(task.id):
+-		return _find_approach(_build_pickup_task(task.id, resource), Vector3i(-1,-1,-1), false)
++		return _find_approach(_build_pickup_task(task.id, resource))
+ 	var cell: Vector3i = _tasks.get_build_resource_cell(task.id)
+ 	var start := _planning_start()
+ 	return _world.get_warehouse().get_access_cell(cell, start, resource, Catalog.BlockType.AIR, self)
+--- old/_tick_brain
++++ current/_tick_brain
+@@ -81,7 +81,7 @@
+ 				abort_task("Miejsce pracy stało się niedostępne.")
+ 				return
+ 			if current_task.has("heat_state"):
+-				_tick_craft_heat(delta)
++				CraftingExecution.tick_craft_heat(self, delta)
+ 				return
+ 			var total_units := _craft_unit_total()
+ 			if total_units > 0:
+--- old/abort_task
++++ current/abort_task
+@@ -35,7 +35,7 @@
+ 	_knight_target = null
+ 	_knight_scan_time = 0.0
+ 	_combat_time = 0.0
+-	state = State.GUARDING if WorkerRole.is_military(role) else (State.FLEEING if was_fleeing else State.IDLE)
++	state = State.GUARDING if role == Role.KNIGHT else (State.FLEEING if was_fleeing else State.IDLE)
+ 	_flee_retry_time = 0.5
+ 	_poll_time = 0.5
+ 	last_interrupt_reason = reason
+--- old/_fetch_build_resource
++++ current/_fetch_build_resource
+@@ -13,11 +13,11 @@
+ 		if not inventory.can_access_from(depot, current_cell, _tasks.get_build_resource(current_task.id)):
+ 			abort_task("Brak dostępu do surowca w magazynie.")
+ 			return
+-	# Sprawdzamy ponownie dojście zanim usuniemy fizyczny surowiec ze sterty.
+-	# Prefer a presently clear delivery stand before requesting idle courtesy.
+-	# A boxed idle resident must not hide an equally reachable free work site.
+-	var approach := _find_approach(current_task, Vector3i(-1,-1,-1), false)
+-	if approach.x < 0: approach = _find_approach(current_task)
++	# Prefer a clear delivery stand before asking an idle resident to yield.
++	# Keep the physical input in its original owner until a route is available.
++	var approach := _find_approach(current_task, Vector3i(-1, -1, -1), false)
++	if approach.x < 0:
++		approach = _find_approach(current_task)
+ 	if approach.x < 0:
+ 		abort_task("Brak drogi od materiału do miejsca pracy.")
+ 		return
+--- old/_begin_segment
++++ current/_begin_segment
+@@ -15,20 +15,8 @@
+ 		_traffic_retry = 0.2
+ 		if _traffic_waited >= 0.5 and not _path.is_empty():
+ 			_traffic_waited = 0.0
+-			# A pickup contact can become occupied after its ingredients were
+-			# reserved. Recheck this same input at the existing blocked retry
+-			# cadence, keeping the task and delivered escrow intact.
+-			if state == State.FETCHING_RESOURCE and _traffic_resume_goal.x < 0 \
+-					and not current_task.is_empty() and not _pathfinder._ordinary_pending:
+-				var pickup := _find_build_pickup(current_task)
+-				if pickup.x >= 0 and pickup != _build_pickup:
+-					var replacement: Array[Vector3i] = _pathfinder.find_path(current_cell, pickup)
+-					if not replacement.is_empty():
+-						_build_pickup = pickup
+-						_traffic_waiting = false
+-						_traffic_retry = 0.0
+-						_follow_traffic_route(replacement)
+-						return not _at_anchor
++			if CraftingExecution.retry_occupied_pickup(self):
++				return not _at_anchor
+ 			var detour: Array[Vector3i] = _world.worker_traffic.detour(self, _path.back(), next_cell)
+ 			if detour.size() > 1:
+ 				_path = detour
+--- old/_physics_process
++++ current/_physics_process
+@@ -1,5 +1,6 @@
+ func _physics_process(delta: float) -> void:
+-	if not get_tree().paused and is_alive(): _ranged_remaining = maxf(0.0,_ranged_remaining-delta)
++	if not get_tree().paused and is_alive():
++		_ranged_remaining = maxf(0.0, _ranged_remaining - delta)
+ 	_traffic_retry = maxf(0.0, _traffic_retry - delta)
+ 	if _traffic_waiting: _traffic_waited += delta
+ 	if not is_alive() or delta <= 0.0 or not is_instance_valid(_world) or not is_instance_valid(_pathfinder):

@@ -1,0 +1,29 @@
+{
+  "at_utc": "2026-10-24T07:10:40.548415+00:00",
+  "scope": "rotation-capture private600 observed result, no main change",
+  "outcome": "DEFEAT",
+  "game_seconds": 846.033333332893,
+  "waves": 1,
+  "spawned": 6,
+  "killed": 3,
+  "limitations": [
+    "Private600 exact rejected-route captures, not productionfix.",
+    "Observed forward route contains enemy cell and backward route contains peer cell; no anchor-only root cause established."
+  ],
+  "evidence": "output\\reset25-rotation-capture-complete-evidence.zip",
+  "evidence_sha256": "7f9e2876fe522aa7798e6343854fac36e1b8e209654dad05439ae33ef9f82a9e",
+  "files_sha256": {
+    ".godot\\rotation-rejection-capture-reset25\\output\\army-rotation-live-movement.json": "8b9a652b9746f0637cd317fcd903e0aacce9eeb19e9640ccae2b522fcd38c550",
+    ".godot\\rotation-rejection-capture-reset25\\output\\controller-result-v2.json": "9e04b5fef9d3b40437473c158a07f569754a968b83942ea0f3d40976861f166c",
+    ".godot\\rotation-rejection-capture-reset25\\output\\import-v2.log": "c674b053e2f1a826d77bc2021dde24feadbdf2f849ad7cb259ead32b7b57d3d6",
+    ".godot\\rotation-rejection-capture-reset25\\output\\natural-army-rotation600.json": "d65bc6bfe4a69d15c7649402b00a7a3ff0e35d3421cf18e5f9e7906939028d06",
+    ".godot\\rotation-rejection-capture-reset25\\output\\natural-invasion-final.var": "6b028b43cc0a10cd9d0207247670178d37638587927a75e69acf2c9f3af3a5dc",
+    ".godot\\rotation-rejection-capture-reset25\\output\\natural-invasion-progress.json": "2524c0c4333beb6e55965711c5957f644d85c9f3f4ceecd1cae8c542ef290e0c",
+    ".godot\\rotation-rejection-capture-reset25\\output\\playtest-v2.log": "be4caea9ed0f72d8a1a32116d050e0c26cdff189b4e3965c6b652429a798d8c6",
+    ".godot\\rotation-rejection-capture-reset25\\output\\rotation-gates.jsonl": "7429a9c5509a0ff726fc2643099701366178a8229e9e923e8a72b136ee173de6",
+    ".godot\\rotation-rejection-capture-reset25\\output\\wounded-before-retreat.var": "76acf01a5b538b0c32a59086c01afe8b9c1037d9a6863ba798205379dd775974",
+    ".godot\\rotation-rejection-capture-reset25\\diagnostics\\natural-army-rotation600.gd": "25883d35d6343923b13c94fc63018b49647f65e4494b8c55b01fd74547b31ca2",
+    ".godot\\rotation-rejection-capture-reset25\\diagnostics\\natural-focus3.gd": "db779b920fd1f53960934a6b900650a7df15992892bedaee4d31a4b7e2b68fdc"
+  },
+  "whole_plan_completed": false
+}

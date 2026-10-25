@@ -1,0 +1,24 @@
+name: Focused Windows CPU regression
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blockhold-fast-cpu-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fast-cpu:
+    runs-on: [self-hosted, Windows, X64, blockhold]
+    timeout-minutes: 30
+    steps:
+      - name: Check out the requested revision
+        uses: actions/checkout@v7
+        with:
+          path: blockhold-ci
+          persist-credentials: false
+          set-safe-directory: false
+      - name: Run focused CPU validation
+        shell: pwsh
+        working-directory: blockhold-ci
+        run: |
+          ./tools/run_fast_ci.ps1 -Godot $env:GODOT_BIN

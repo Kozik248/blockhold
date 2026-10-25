@@ -3,10 +3,10 @@ extends SceneTree
 ## --headless --path . --script res://tests/deconstruction_test.gd
 
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const I = preload("res://scripts/structural_integrity_manager.gd")
-const T = preload("res://scripts/task_manager.gd")
-const Mesher = preload("res://scripts/voxel_chunk_mesher.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
+const T = preload("res://scripts/ai/task_manager.gd")
+const Mesher = preload("res://scripts/world/voxel_chunk_mesher.gd")
 const ANCHOR := Vector3i(8, 1, 8)
 const DT := 1.0 / 60.0
 var checks := 0
@@ -316,7 +316,7 @@ func _test_save_restore() -> void:
 	var intent_id: int = original_tasks[0].intent_id
 	var target_id: int = world.get_construction_id(ANCHOR)
 	var data := world.serialize()
-	_check(preload("res://scripts/save_state_validator.gd").validate(data) == OK, "a pending deconstruction does not corrupt the world save")
+	_check(preload("res://scripts/system/save_state_validator.gd").validate(data) == OK, "a pending deconstruction does not corrupt the world save")
 	_check(world.deserialize(data) == OK, "save restores structure and persistent demolition intent without runtime reservations")
 	for worker: WorkerAI in world.get_workers(false):
 		worker.set_physics_process(false)

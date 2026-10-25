@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const P = preload("res://scripts/production_policy.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const P = preload("res://scripts/economy/production_policy.gd")
 const STATION := Vector3i(9, 1, 5)
 const PLATE := Vector3i(2, 0, 2)
 const TEST_SAVE := "user://economy-rules-test.sav"
@@ -33,7 +33,7 @@ func _run() -> void:
 	var second := Fixture.extra_worker(world, Vector3i(4, 0, 3))
 	var actor_ids: Array[int] = [world.get_entity_id(first), world.get_entity_id(second)]
 	world.get_node("VoxelPathfinder")._ordinary_pending = true
-	_check(world.execute_game_command(world.make_game_command(preload("res://scripts/game_command.gd").Kind.MOVE,
+	_check(world.execute_game_command(world.make_game_command(preload("res://scripts/system/game_command.gd").Kind.MOVE,
 		actor_ids, Vector3i(10, 0, 10))).accepted == 2, "file fixture includes pending formation during incomplete graph")
 	var selection: Array[WorkerAI] = [first, second]
 	world.selection_groups.store(4, selection)
@@ -53,7 +53,7 @@ func _run() -> void:
 	_check(read.data.world.stockpile_filters[0].material_key == "wood_plank"
 		and read.data.world.production_policies[0].cell is Vector3i,
 		"actual Variant codec preserves semantic keys and typed cell coordinates")
-	var command_before := world.make_world_command(preload("res://scripts/game_command.gd").Kind.SET_STOCKPILE_FILTER,
+	var command_before := world.make_world_command(preload("res://scripts/system/game_command.gd").Kind.SET_STOCKPILE_FILTER,
 		PLATE, {"material_key": "ore", "max_count": 4})
 	tasks.set_production_policy(STATION, P.Mode.MANUAL, 1, false)
 	tasks.edit_intent(intent_id, false, true)

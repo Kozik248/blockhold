@@ -1,0 +1,14 @@
+{
+  "utc": "2026-10-20T20:47:07.283633+00:00",
+  "primary_used_percent": 91,
+  "remaining_percent": 9,
+  "primary_resets_at": 1792540399,
+  "main_source_count": 514,
+  "last_acceptance_report": "output\\resume-2026-10-20-reset15-gpu-lock-acceptance.json",
+  "plan_completed": false,
+  "note": "Quota cutoff:91% used/9% remaining, primary resetsAt1792540399. Main remains accepted514; no Machine/Bridge/Ammo/SourceCoherence promotion. Machine518 fullGPU89PASS; fullCPU154/257 completed,153PASS and genuine parallel_economy_physics_test.gd failure (3/8 swords at unchanged180s post-Load deadline), root cause UNCONFIRMED. Original evidence preserved. CPU session20543 continues frozen; session14167 queues ONE unchanged-source replay after fullCPU, only if it remains the sole failure. Do not duplicate retry, waive failure, relax assertions or claim full pass. Pipeline160 stopped needs_inspection accepted[]. Bridge522 coherent12CPU+8GPU PASS and26-check pointer proofv3PASS. Ammo525 coherent15CPU+6GPU PASS. SourceCoherence525 three controlled exit casesv2PASS. All four private main guards/docs prepared but UNEXECUTED. Next reset first inspect fullCPU/replay proof and diagnose before any promotion; Machine guard/snapshot still strictly reject raw fullCPU failure. Source roots frozen; preserve all reports.",
+  "active_regression_sessions": {
+    "reset15_machine_full_cpu": 20543,
+    "reset15_machine_bounded_unchanged_replay_waiter": 14167
+  }
+}

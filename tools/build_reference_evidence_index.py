@@ -18,6 +18,18 @@ SPECS=[
  ('blueprint-capacities','m0-installed-blueprint-capacities.json','installed_serialized_blueprint_capacities','blueprints','object_name','runtime_observed'),
  ('blueprint-lifecycle','m0-installed-blueprint-lifecycle.json','installed_blueprint_lifecycle_metadata','methods',None,'runtime_observed'),
  ('resource-descriptors','m0-installed-resource-descriptors.json','installed_serialized_resource_descriptors','resources','object_name','runtime_observed'),
+ ('behavior-waiter','m0-installed-behavior-waiter.json','installed_behavior_waiter_metadata','methods',None,'runtime_observed'),
+ ('projectile-parameters','m0-installed-projectile-parameters.json','installed_projectile_range_stamina_metadata','methods',None,'runtime_observed'),
+ ('projectile-firing','m0-installed-projectile-firing.json','installed_projectile_firing_metadata','methods',None,'runtime_observed'),
+ ('projectile-motion','m0-installed-projectile-motion.json','installed_projectile_motion_metadata','methods',None,'runtime_observed'),
+ ('physics-settings','m0-installed-physics-settings.json','installed_serialized_physics_settings','settings','object_type','runtime_observed'),
+ ('projectile-contact','m0-installed-projectile-contact.json','installed_projectile_contact_metadata','methods',None,'runtime_observed'),
+ ('projectile-damage','m0-installed-projectile-damage.json','installed_projectile_damage_metadata','methods',None,'runtime_observed'),
+ ('projectile-ammo','m0-installed-projectile-ammo.json','installed_projectile_ammo_bridge_metadata','methods',None,'runtime_observed'),
+ ('projectile-resolution','m0-installed-projectile-resolution.json','installed_projectile_resolution_metadata','methods',None,'runtime_observed'),
+ ('factory-keys','m0-installed-factory-keys.json','installed_static_factory_asset_keys','keys','symbol','runtime_observed'),
+ ('template-links','m0-installed-template-links.json','installed_serialized_factory_template_links','links','static_symbol','runtime_observed'),
+ ('furnace-fuel','m0-installed-furnace-fuel.json','installed_furnace_fuel_method_local_metadata','methods',None,'runtime_observed'),
 ]
 SHA=re.compile(r'^[0-9a-f]{64}$')
 def unique_object(pairs):

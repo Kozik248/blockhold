@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const I = preload("res://scripts/structural_integrity_manager.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")

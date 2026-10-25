@@ -1,0 +1,17 @@
+{
+  "status": "PASS_STATIC_ONLY",
+  "links": 162,
+  "factory_groups": 3,
+  "scene_bindings": 6,
+  "clone_templates": 148,
+  "peek_templates": 14,
+  "unresolved_selected_keys": 0,
+  "linked_recipes": 23,
+  "python_cpu_tests": 514,
+  "index_reports": 26,
+  "installed_source_files": 70,
+  "evidence": "output\\reset27-reference-final-links-evidence.zip",
+  "evidence_sha256": "8d047d3e8729ed254ee47eabc54c73220b9307888144fe47050e0f233380b1dc",
+  "runtime_observed": false,
+  "whole_plan_completed": false
+}

@@ -1,5 +1,5 @@
 extends SceneTree
-const Settings = preload("res://scripts/settings_manager.gd")
+const Settings = preload("res://scripts/system/settings_manager.gd")
 var checks := 0
 var failures := 0
 var manager: Node

@@ -1,0 +1,8 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\archipelago-reset19",
+  "baseline_parent_acceptance": "output/resume-2026-10-22-reset18-map-start-validator-acceptance.json",
+  "baseline_generator_sha256": "834f752328ce273814f34ccdf00b0d43ae630e29650d1869ca2496e49054f99f",
+  "baseline_capture_sha256": "9ce377938e3d02b7b0dbd07bcbdf93bf059b874d74b1000bb23254f22ab4d856",
+  "scope": "Independent M7 prototype generator only; preserve20 exact legacy voxel/anchor/base/tree/fiber signatures. Rebase onto accepted loose-input fix before main integration.",
+  "applied": false
+}

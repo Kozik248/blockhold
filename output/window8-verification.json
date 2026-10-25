@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-10-18T18:23:46.479541+00:00",
+  "main_source_count": 447,
+  "main_source_matches_final_integration": true,
+  "reference_tests": 348,
+  "reference_source_count": 42,
+  "reference_sources_still_match": true,
+  "prototype_records": 45,
+  "prototype_source_fingerprints_match": true,
+  "checked_new_documents": [
+    "HALBERDIER_LOADOUTS.md",
+    "COMPACT_UNIT_HUD.md",
+    "REFERENCE_FACTS.md",
+    "REFERENCE_PHYSICS_SETTINGS.md",
+    "REFERENCE_PROJECTILE_MOTION.md",
+    "REFERENCE_PROJECTILE_FIRING.md",
+    "REFERENCE_PROJECTILE_PARAMETERS.md",
+    "REFERENCE_BEHAVIOR_WAITER.md"
+  ],
+  "missing_local_links": [],
+  "archive_sha256": {
+    "reset8-before-promotions.zip": "ac5c58a578c33592d86285e98cb083f27f8d965378be40d17f0116c90f076bde",
+    "reset8-applied-sources.zip": "34dc1d965c6b1de456548f10f17c23e7a7956ac571da337bd0b3c9b2584902f3",
+    "reset8-baseline-logs.zip": "693bf888711eee77bb1b90617c1f818fa876c7a0d0ad83b31a893ecf8c54fd6e",
+    "reset8-main-integration-evidence.zip": "670384824922463fa507069b5cba48e3d6b6a8c061faf780aa0fc35a139d15b7",
+    "reset8-role-candidate-evidence.zip": "a4acd523f75c3016ef2c8d40179da4a3f10a7572899701dd8ce05df2c9b61538",
+    "reset8-hud-candidate-evidence.zip": "fe380bc50d197ff74e9e4594ffd5970bbbc4df9adecc664239091d1370c1c155",
+    "reset8-reference-final-evidence.zip": "5d75430dc8d0f90ca2e552d0ed20339ca63c3e4d66be57b8a34ab5caa3eacfdd"
+  },
+  "plan_completed": false,
+  "notes": [
+    "Main current source verification is separate from mixed298-profile latest acceptance.",
+    "19 static reports68 installed sources and236 domain entries do not assert runtime equivalence."
+  ]
+}

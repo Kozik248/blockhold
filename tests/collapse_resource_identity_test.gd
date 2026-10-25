@@ -1,6 +1,6 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const COLUMN := Vector3i(8, 1, 8)
 const FORGE := Vector3i(8, 2, 8)
 const BRICK := Vector3i(8, 3, 8)

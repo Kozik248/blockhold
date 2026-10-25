@@ -1,0 +1,11 @@
+# Widoczny postęp opłaconego wypalania
+
+Kolejka pokazuje ukończone etapy ciepła i procent aktualnego wypalania. Osobny ciepły wskaźnik ma własne miejsce obok przycisków; długie nazwy i stan wstrzymanej polityki nie ucinają postępu. Podpowiedź rozróżnia ukończone etapy od paliwa już zużytego, łącznie z aktualnie płonącą sztuką. Odczyt UI nie przyspiesza zegara, nie pobiera paliwa i nie zmienia zleceń.
+
+Partia automatycznie produkująca składnik jest oznaczona jako Składnik. Nie ma własnych przycisków pauzy/usunięcia/priorytetu, ponieważ steruje nią rzeczywiste zapotrzebowanie. Podpowiedź kieruje do zlecenia produkcji, widoku Automatyzacja, planu budowli albo stojaka. Właściwe zlecenia i polityki zachowują przyciski. Nazwa widoku Partie produkcji obejmuje ręczne zlecenia oraz ich automatyczne składniki.
+
+Wstrzymana polityka pokazuje opłacony postęp również po usunięciu bieżącego zadania wykonawczego i po Save/Load. Wznowienie korzysta z tego samego stanu paliwa; nie dodano nowych reguł spalania, parametrów referencji ani formatu zapisu.
+
+Bazowy spójny kandydat12CPU+9GPU i dodatkowe profile zapasów oraz katalogu prefabów PASS na513 źródłach przy identycznym kodzie produkcji. Dwie późniejsze różnice testowe poprawiają licznik prefabów11->12 i przenoszą stock_probe z rzeczywistego Cog221 do odrębnego testowego32; zachowano wszystkie88 kontroli. To23 aktualne profile na trzech jawnie powiązanych snapshotach. Następnie4CPU+3GPU głównej integracji PASS. Natywne testy obejmują częściowy prawdziwy wytop, odczyt, rzeczywiste pauzy/wznowienia właściciela w czterech skalach, aktywną i wstrzymaną politykę oraz zakończenie z tych samych fizycznych składników. Geometryczne asercje i inspekcja obrazów sprawdzają rzeczywiście widoczny wskaźnik. Starsze nietrafione fixture i niewidoczny pierwszy zrzut polityki zachowano; aktualna akceptacja wskazuje końcowe wyniki i dwie różnice fixture.
+
+Nie wykonywano pełnej macierzy343 zwykłych profili ani2 długich benchmarków po tej zmianie UI. Katalog prototypu78 z poprzedniego etapu nadal odpowiada wszystkim wskazanym w nim hashom; nie eksportowano go ponownie bez zmiany jego danych. [Odbiór](output/resume-2026-10-20-reset14-production-progress-acceptance.json). Cały plan pozostaje otwarty.

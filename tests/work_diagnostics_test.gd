@@ -1,8 +1,8 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const D = preload("res://scripts/work_diagnostics.gd")
-const Help = preload("res://scripts/first_game_help.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const D = preload("res://scripts/ui/work_diagnostics.gd")
+const Help = preload("res://scripts/ui/first_game_help.gd")
 const FORGE := Vector3i(9, 1, 8)
 const PLATE := Vector3i(2, 0, 2)
 var checks := 0

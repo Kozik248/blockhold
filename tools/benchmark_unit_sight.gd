@@ -1,8 +1,8 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Vision = preload("res://scripts/unit_line_of_sight.gd")
-const Previous = preload("res://scripts/contact_visibility.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const Vision = preload("res://scripts/combat/unit_line_of_sight.gd")
+const Previous = preload("res://scripts/system/contact_visibility.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 var failures := 0
 func _initialize() -> void: call_deferred("_run")
 func _run() -> void:
@@ -57,7 +57,7 @@ func _run() -> void:
 			if answer != expected[index]: failures += 1
 		passes.append({"mode":mode,"microseconds":Time.get_ticks_usec()-begin,"queries":rays.size(),"visible":visible})
 	var fingerprints: Dictionary = {}
-	for path: String in ["res://tools/benchmark_unit_sight.gd","res://scripts/unit_line_of_sight.gd","res://scripts/contact_visibility.gd","res://scripts/voxel_world_manager.gd","res://scripts/block_catalog.gd","res://tests/task_marker_fixture.gd"]: fingerprints[path] = FileAccess.get_sha256(path)
+	for path: String in ["res://tools/benchmark_unit_sight.gd","res://scripts/combat/unit_line_of_sight.gd","res://scripts/system/contact_visibility.gd","res://scripts/world/voxel_world_manager.gd","res://scripts/economy/block_catalog.gd","res://tests/task_marker_fixture.gd"]: fingerprints[path] = FileAccess.get_sha256(path)
 	var report := {"stage":"bounded logical sight query benchmark","renderer":DisplayServer.get_name(),"query_count":rays.size(),"maximum_sampled_range":sight_range,"arena_cells":arena,"seed":602616,"order":"ABBA","passes":passes,"answer_mismatches":failures,"sampled_supercover_cell_visits":metrics.cells,"sampled_supercover_unique_anchor_tests":metrics.anchors,"old_bounding_grid_candidate_volume_upper_bound":bounding_volume,"source_sha256":fingerprints,"notes":["Actual logical world boxes, open gate and terrain wall; no physics mesh raycasts or pathfinding.","The old bounding-grid volume is an upper bound; its early-exit visited-cell count was not instrumented.","Isolated query timings during concurrent CPU/GPU regression; not full-game FPS, AI throughput or a hardware-independent guarantee.","Both algorithms must agree for every sampled finite non-grid-boundary ray; separate oracle tests cover exact grid contacts."]}
 	var file := FileAccess.open("res://output/unit-sight-query-metrics%s.json" % ("" if sight_range == 8.0 else "-32"),FileAccess.WRITE)
 	file.store_string(JSON.stringify(report,"  "))

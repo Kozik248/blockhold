@@ -1,0 +1,36 @@
+{
+  "verified_at_utc": "2026-10-18T23:22:28.790971+00:00",
+  "main_source_count": 464,
+  "main_sources_match_integration": true,
+  "main_integrated_profiles_passed": 10,
+  "latest_main_profiles_passed": 306,
+  "latest_main_snapshots_mixed": true,
+  "current_full_308_suite_run": false,
+  "baseline_standard_profiles_passed": 301,
+  "long_suites_repeated": false,
+  "reference_tests": 446,
+  "reference_source_count": 51,
+  "reference_sources_match": true,
+  "prototype_records": 45,
+  "prototype_sources_match": true,
+  "checked_documents": [
+    "PROJECTILE_LIFECYCLE.md",
+    "PROJECTILE_CANDIDATE.md",
+    "SEGMENT_CONTACTS.md",
+    "REFERENCE_PROJECTILE_AMMO.md",
+    "REFERENCE_PROJECTILE_RESOLUTION.md",
+    "REFERENCE_FACTS.md"
+  ],
+  "missing_local_links": [],
+  "archives_sha256": {
+    "output/reset9-before-projectiles-sources.zip": "f4c1d127f08e2fe5b08ae64ddac7bd19a5e5ee592d87068346859a8ea24a867f",
+    "output/reset9-projectile-final-sources.zip": "84f15d8a4121ecf231c62df6c0ed3a382c5887681d4b44c05d907180bd0969fe",
+    "output/reset9-projectile-final-evidence.zip": "7cc04931f92aba91205d824b346309cc467b8d3d89dceaaf1e5d0e4d406b5f2c",
+    "output/reset9-main-projectile-evidence.zip": "f716b17056fd0730ca7c63c515e4cc68097534b080564d6982c7f303d7f08afe",
+    "output/reset9-reference-resolution-evidence.zip": "f1489ba29f115c7702eac23eec2e48ba780ea4e1ba6887cd722df7aaf0178ec7"
+  },
+  "whole_plan_complete": false,
+  "prototype_source_count": 23,
+  "window_stopped_used_percent": 91,
+  "private_benchmark_passed": false
+}

@@ -1,0 +1,17 @@
+{
+  "at_utc": "2026-10-24T06:05:34.131645+00:00",
+  "accepted": true,
+  "scope": "Actual main592 native42-check Hold UI capture byte-identical to explicitly viewed final candidate frame",
+  "image": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-080214-536\\hold_position_render_test\\artifacts\\hold-position-ui.png",
+  "sha256": "faa93f0ee5b66b7a3483261d3bad581ffb361e1f7d6b1ffcf72bb5e29eab024f",
+  "candidate_visual_review": "output/reset25-hold-candidate-visual-review.json",
+  "exact_visual_identity": true,
+  "acceptance_sha256": "67ca1d70ee0b05240a539219128e097a8859afd26852fec5a173d0e2e30db2dc",
+  "observations": [
+    "All six actions visible in two-row grid, including selected Trzymaj pozycję; no button clipped",
+    "Actual selected knight inspector now reads Trzyma pozycję after ordinary periodic refresh",
+    "Top status explicitly says fight in range without pursuit; underlying palette/minimap/task controls retain fit",
+    "Image review is UI-only; this frame is not a clear-body combat composition"
+  ],
+  "all_four_actual_supported_scales_verified": true
+}

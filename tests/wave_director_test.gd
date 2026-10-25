@@ -1,5 +1,5 @@
 extends SceneTree
-const Director = preload("res://scripts/wave_director.gd")
+const Director = preload("res://scripts/combat/wave_director.gd")
 var checks := 0
 var failures := 0
 var next_id := 10

@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Cmd = preload("res://scripts/game_command.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")
@@ -23,9 +23,9 @@ func _run() -> void:
 	_check(world.execute_game_command(command).reason == "duplicate", "activity replay cannot toggle again")
 	_check(marker.get_assigned_worker_count() == 1 and worker.assigned_marker() == marker, "pause retains crew assignment")
 	_check(marker.get_next_subtask(worker.get_instance_id()) == Vector3i(-1, -1, -1), "paused flag issues no new excavation claim")
-	_check(preload("res://scripts/first_game_help.gd").worker_reason(worker).contains("wstrzymana"), "help identifies paused quarry")
+	_check(preload("res://scripts/ui/first_game_help.gd").worker_reason(worker).contains("wstrzymana"), "help identifies paused quarry")
 	var next_id: int = world._entity_registry.next_id
-	_check(preload("res://scripts/work_diagnostics.gd").marker_reason(worker, {}).contains("wstrzymana")
+	_check(preload("res://scripts/ui/work_diagnostics.gd").marker_reason(worker, {}).contains("wstrzymana")
 		and world._entity_registry.next_id == next_id, "paused quarry diagnosis is accurate without work planning or new identity")
 	for value: Variant in [0, 1, "false", null]:
 		var bad := command.duplicate(true)

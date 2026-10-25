@@ -1,11 +1,11 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Headless regression suite: run with --headless --path . --script res://tests/voxel_poc_test.gd
 ## Checks topology and exposed geometry independently of the demonstration scene.
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const World = preload("res://scripts/voxel_world_manager.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const World = preload("res://scripts/world/voxel_world_manager.gd")
 const SIZE_X: int = Integrity.SIZE_X
 const SIZE_Y: int = Integrity.SIZE_Y
 const SIZE_Z: int = Integrity.SIZE_Z

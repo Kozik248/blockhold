@@ -1,0 +1,15 @@
+# Odcinek i pierwszy kontakt
+
+Pierwszy przyrost pod pociski M5 dodaje `segment_geometry.gd` oraz `UnitLineOfSight.first_contact`. Widoczność automatycznego wyboru celu używa wspólnego przejścia supercover; rzeczywiste zaznaczanie jednostek używa wspólnej kapsuły na skończonym odcinku kamery. Jednostki nadal mają collision_layer=0. Nie dodano darmowego uzbrojenia, ataków dystansowych ani parametrów Castle Story.
+
+`first_contact(world,start,finish)` przyjmuje współrzędne lokalne świata. Zwraca osobno `valid`, `hit`, `t`, `point`, `anchor`, `box_index`. Trafienie ma t w domkniętym [0,1]; początek wewnątrz bryły daje0. Brak kontaktu ma t=-1, a nieprawidłowe wejście dodatkowo valid=false. Końce muszą znajdować się wewnątrz siatki128×64×128; obcinanie lotu wychodzącego poza świat pozostaje kolejnym zadaniem. Zapytanie nie alokuje ID, nie zadaje obrażeń i nie zapisuje stanu.
+
+Najbliższy kontakt porównuje wszystkie przecięte rzeczywiste AABB deduplikowanych kotwic. Bryła z komórki końcowej nie może zasłonić bliższej po drodze. Remisy porządkuje kotwica x/y/z i indeks bryły. Otwarte bramy pozostawiają wolny środek, lecz słupki i belka nadal zatrzymują odcinek. Geometria logiczna działa niezależnie od przesyłania meshy do GPU. Złożoność przejścia zależy od przeciętych komórek, a nie objętości całego prostopadłościanu.
+
+Kapsuła zwraca parametr odcinka po pełnej transformacji odwrotnej, bez normalizacji lokalnego kierunku. Czysta geometria obsługuje niejednorodną skalę afiniczną; fizyczna kapsuła Jolt wymaga skali obsługiwanej przez silnik i jej test używa skali jednorodnej. Osobne testy obejmują styczną, końce, start wewnątrz, sferę, punkt bez ruchu, odrzucenie NaN/INF i osobliwych transformacji. Zaznaczanie zachowuje dotychczasowy fizyczny raycast przeszkód oraz wybór najbliższej jednostki.
+
+Pierwszy odbiór: [7 CPU PASS](output/reset9-segment-cpu.json) oraz [6 GPU PASS](output/reset9-segment-gpu.json), wspólne451 źródeł, source_changed=false. Nowy test czysty ma4428 asercji, w tym1200 porównań kapsuły z niezależną minimalizacją odległości oraz1600 porównań najbliższego kontaktu z wyczerpującą wyrocznią AABB Godota. Test natywny ma54 asercje CPU i55 GPU: cztery obroty bramy, cienkie słupki, pierwszy kontakt, Save/Load, transformację świata i rzeczywisty wybór kapsuł poza maskami. [Obraz](output/segment-contact.png) pokazuje odcinek kończący się na belce. Pełna regresja224CPU/77GPU jest osobnym trwającym przebiegiem; dwa długie zestawy jeszcze nie były ponawiane.
+
+W pierwszym przebiegu wyrocznia wykryła rozbieżność zaokrąglenia końca AABB. Kod używa teraz `box.end` zgodnego z real_t Vector3 Godota. Fixture natywny poprawiono tak, by czytał Jolt w fizyce; nie ukryto błędów silnika ani nie osłabiono asercji. Wczesne raporty zachowano.
+
+To zapytanie prostego odcinka. Pełny lot zakrzywiony, łączenie najbliższego trafienia terenu i jednostek, polityka frakcji, opłacona amunicja, aktywny pocisk i jego Save/Load pozostają otwarte. Moduł nie deklaruje pełnego CCD zakrzywionej trajektorii ani ukończenia M5.

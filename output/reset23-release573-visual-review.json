@@ -1,0 +1,6 @@
+{
+  "accepted": true,
+  "image": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset22-windows573-v1\\evidence\\normal-boot\\frame00000011.png",
+  "sha256": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+  "review": "Viewed actual normal release573 frame11: readable0.1.0-dev, seed input, Sandbox/map selectors, Start, slots/autosave, Load, Settings and Quit. Scrollbar available at native1280x800. No instrumentation in this ordinary startup."
+}

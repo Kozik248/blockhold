@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Could not preload resource script "res://scripts/projectile_contacts.gd".
+   at: GDScript::reload (res://tests/projectile_contact_batch_test.gd:2)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/projectile_contacts.gd".
+   at: GDScript::reload (res://tests/projectile_contact_batch_test.gd:2)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "snapshot" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/projectile_contact_batch_test.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "actual" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/projectile_contact_batch_test.gd:19)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "empty" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/projectile_contact_batch_test.gd:51)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/projectile_contacts.gd".
+   at: GDScript::reload (res://tests/projectile_contact_batch_test.gd:58)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "snapshot" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/projectile_contact_batch_test.gd:68)
+ERROR: Failed to load script "res://tests/projectile_contact_batch_test.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

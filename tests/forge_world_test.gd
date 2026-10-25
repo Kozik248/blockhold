@@ -1,7 +1,7 @@
 extends SceneTree
 ## World transactions: full Forge collision, exact salvage and rack inventory.
-const I = preload("res://scripts/structural_integrity_manager.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
 const FORGE := Vector3i(7, 1, 7)
 const RACK := Vector3i(5, 1, 8)

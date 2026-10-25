@@ -1,0 +1,12 @@
+{
+  "status": "FIX_IMPLEMENTED_RERUN_PENDING",
+  "cause": "WorldCommandExecutor dispatches HOLD_POSITION to WorkerAI.command_hold_position, which was absent after refactoring. WorkerOrdersExecution still handles HOLD, and WorkerHoldCombat is present. Missing public command method aborts both reported tests; accepted dictionary error is downstream.",
+  "change": "Restore military-only command_hold_position using ordinary STOP to complete committed step, then saved HOLD anchored to planning_start. Preserve existing extracted order executor and combat module.",
+  "source_report": "output/ci/20261024-185648-979-d11bfc6a/regression.json",
+  "changed_file": "scripts\\ai\\worker_ai.gd",
+  "before_sha256": "130dec4782119dc126a2d07aba16a438591cd1b7929f3e9011e6988da38068af",
+  "after_sha256": "ebf55acaa257609660ba831e088a612772e6260265410c75fd48a322d9b5a1ca",
+  "backup": "output\\hold-command-fix-20261024-190323-before.zip",
+  "tests_run": false,
+  "test_sources_changed": false
+}

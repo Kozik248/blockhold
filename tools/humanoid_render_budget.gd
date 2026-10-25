@@ -1,5 +1,5 @@
 extends SceneTree
-const Rig = preload("res://scripts/humanoid_visual_rig.gd")
+const Rig = preload("res://scripts/system/humanoid_visual_rig.gd")
 func _initialize() -> void: call_deferred("_run")
 func _run() -> void:
 	root.size = Vector2i(1280,800)
@@ -87,7 +87,7 @@ func _run() -> void:
 	var report := {"godot":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"viewport":[root.size.x,root.size.y],"cpu":OS.get_processor_name(),"materials":"Shared role material in both cases; controlled geometry/animation comparison","order":"capsule,rig,rig,capsule","cases":cases,
 		"measurement_docs":"https://docs.godotengine.org/en/stable/classes/class_renderingserver.html#class-renderingserver-method-viewport-get-measured-render-time-gpu",
 		"scope":"Standalone render and animation; other project checks may run concurrently on CPU; excludes navigation, Jolt, AI, world meshes and save logic."}
-	report.source_sha256 = {"res://scripts/humanoid_visual_rig.gd":FileAccess.get_sha256("res://scripts/humanoid_visual_rig.gd"),"res://tools/humanoid_render_budget.gd":FileAccess.get_sha256("res://tools/humanoid_render_budget.gd"),"res://project.godot":FileAccess.get_sha256("res://project.godot")}
+	report.source_sha256 = {"res://scripts/system/humanoid_visual_rig.gd":FileAccess.get_sha256("res://scripts/system/humanoid_visual_rig.gd"),"res://tools/humanoid_render_budget.gd":FileAccess.get_sha256("res://tools/humanoid_render_budget.gd"),"res://project.godot":FileAccess.get_sha256("res://project.godot")}
 	var file := FileAccess.open("res://output/humanoid-render-metrics.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(report,"  "))
 	file.close()

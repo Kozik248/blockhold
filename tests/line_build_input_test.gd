@@ -2,8 +2,8 @@ extends SceneTree
 ## GPU input regression: omit --headless; use --audio-driver Dummy.
 ## Sends real viewport press/motion/release events through GUI and player queues.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 const START := Vector3i(20, 4, 20)
 
 class PhysicsDriver extends Node:

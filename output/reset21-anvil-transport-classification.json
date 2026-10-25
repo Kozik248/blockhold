@@ -1,0 +1,27 @@
+{
+  "frozen_runtime": 566,
+  "ordinary_native_replays": [
+    {
+      "attempt": 1,
+      "passed": true,
+      "stored_ore": 60,
+      "archive": "output/reset21-anvil-frozen566-trace-1.zip"
+    },
+    {
+      "attempt": 2,
+      "passed": false,
+      "stored_ore": 59,
+      "carried_ore": 1,
+      "carried_original_resource_id": 43,
+      "archive": "output/reset21-anvil-frozen566-trace-2.zip"
+    }
+  ],
+  "actual_failure": "Stored-only intermediate count excludes original ore43 carried by civilian32 for rack sword dependency. Furnace task22 records logical_id43 withdrawn, no consumption yet. Fuel remains12.",
+  "changed_game_code": false,
+  "corrected_test": "Counts unconsumed physical IDs in debris, civilian cargo and delivered input escrow; excludes reservation tokens and consumed inputs. Exact required60ore12fuel and final91raw contract retained.",
+  "captured_state_proof": "5 checks PASS including read-only repeat inspection",
+  "proof_log": ".godot/anvil-conservation-reset21/output/anvil-captured-transport-proof.log",
+  "consistent_failure_archive": "output\\reset21-anvil-transport-root-cause-v2.zip",
+  "archive_sha256": "c804ff2baf9015417b440bd2bf905aa1e37a921909187038b1e5e01555522b3b",
+  "supersedes": "Root-cause archive withoutv2 included attempt1 log while snapshot was attempt2; usev2 or exact attempt2 archive. Initial full386 failure archivev2 is valid."
+}

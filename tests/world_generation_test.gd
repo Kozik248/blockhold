@@ -1,9 +1,9 @@
 extends SceneTree
 ## Real background terrain/meshing, paused UI, main-thread uploads and teardown.
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const World = preload("res://scripts/voxel_world_manager.gd")
-const Nav = preload("res://scripts/voxel_pathfinder.gd")
-const Flow = preload("res://scripts/game_flow_manager.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const World = preload("res://scripts/world/voxel_world_manager.gd")
+const Nav = preload("res://scripts/world/voxel_pathfinder.gd")
+const Flow = preload("res://scripts/system/game_flow_manager.gd")
 var checks := 0
 var failures := 0
 var capture := false
@@ -84,8 +84,19 @@ func _run() -> void:
 		"background arrays become main-thread render chunks")
 	var reference := World.new()
 	reference.generate_island(12345)
-	_check(world.voxels == reference.voxels and world.island_anchors == reference.island_anchors,
-		"async terrain and ore match the synchronous seed exactly")
+	var original_terrain: PackedByteArray = world.voxels.duplicate()
+	var added_outcrops_supported := true
+	for id in range(original_terrain.size()):
+		if original_terrain[id] in [BlockCatalog.BlockType.FUEL_CRYSTAL, BlockCatalog.BlockType.ORANGE_CRYSTAL]:
+			added_outcrops_supported = added_outcrops_supported and reference.voxels[id] == BlockCatalog.BlockType.AIR
+			added_outcrops_supported = added_outcrops_supported and reference.get_voxel_material(Integrity.cell_of(id) - Vector3i.UP) == BlockCatalog.BlockType.DIRT
+			original_terrain[id] = BlockCatalog.BlockType.AIR
+	_check(added_outcrops_supported and original_terrain == reference.voxels and world.island_anchors == reference.island_anchors,
+		"async terrain and ore match the synchronous seed exactly beneath explicit new fuel and orange outcrops")
+	_check(world.voxels.count(BlockCatalog.BlockType.FUEL_CRYSTAL) >= 7,
+		"actual asynchronous new game installs finite mineable fuel for both furnace products")
+	_check(world.voxels.count(BlockCatalog.BlockType.ORANGE_CRYSTAL) >= 30,
+		"actual asynchronous new game installs finite mineable orange crystal for the backpack")
 	reference.free()
 	var tree_mask: Array[Vector3i] = []
 	var trees_valid := true

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Real input dispatch + physics ray occlusion for the Summon tool.
 
-const Tasks = preload("res://scripts/task_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
 var _checks := 0
 var _failures := 0
 var _completed := false

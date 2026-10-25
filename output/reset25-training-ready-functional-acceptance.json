@@ -1,0 +1,276 @@
+{
+  "status": "CANDIDATE_FUNCTIONAL_PASS_MAIN_NOT_PROMOTED",
+  "at_utc": "2026-10-24T07:12:07.164258+00:00",
+  "source_count": 595,
+  "source_manifest": "output\\reset25-training-ready-prepared.json",
+  "actual_cpu_suites_passed": 7,
+  "actual_gpu_suites_passed": 1,
+  "gpu_checks": 27,
+  "whole_plan_completed": false,
+  "main_promotion_pending": true,
+  "main_source_count": 592,
+  "harness_failure_preserved": "Original selected7 list contains nonexistent save_slot_summary_test.gd; onlyfirst2 completedPASS, NOT7/7. Correct realexisting5 coupled suites passed separately on same exact595. No failure suppressed or originalreportrewritten.",
+  "pending": "Actual registered-profile natural CPU/GPU parties and later main focused verification/complete inventory before integration.",
+  "evidence": "output\\reset25-training-ready-functional-evidence.zip",
+  "evidence_sha256": "154e15a523c558b9f2eb4f6b2a0baebfc568eca4648f2fd28a41cd3496656b53",
+  "parts": [
+    {
+      "report": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\output\\reset25-training-ready-headless-parts\\001-invasion_profile_world_test.json",
+      "sha256": "880b2db0e5485273456f7cd134e372d7eb27a619a8e92d69d7c4cd9f98f3232a",
+      "test": "invasion_profile_world_test.gd",
+      "passed": true,
+      "evidence_sha256": {
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-402\\invasion_profile_world_test\\test.log": "1a2227f22ef606472aa4391f9398751b31a964c8f9fcc9f6e06063f8bc862118",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-402\\invasion_profile_world_test\\engine.log": "35ad802080efeee740c49a3994f8e4a440bf3f034986ce63cfd957b26209bae7",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-402\\invasion_profile_world_test\\artifacts\\invasion-profile-menu.png": "ccda869404563e40a34330ddfd74a3fbc68c8ebc8302cd9204f636f315437f49"
+      },
+      "result": {
+        "test": "invasion_profile_world_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 45.13,
+        "renderer": "headless",
+        "summary": [
+          "PASS: profiled world save contract (17 checks,0 failures)."
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-402\\invasion_profile_world_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-402\\invasion_profile_world_test\\engine.log",
+        "test_sha256": "4EC6626E7FC6F2B3A57F8EB5304AAD4A2BA2D5363A917EBD1FB5BD1CE14FFACB",
+        "png_artifacts": [
+          {
+            "name": "invasion-profile-menu.png",
+            "bytes": 79337,
+            "sha256": "CCDA869404563E40A34330DDFD74A3FBC68C8EBC8302CD9204F636F315437F49",
+            "snapshot": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-402\\invasion_profile_world_test\\artifacts\\invasion-profile-menu.png"
+          }
+        ],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      }
+    },
+    {
+      "report": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\output\\reset25-training-ready-headless-parts\\002-invasion_profile_values_test.json",
+      "sha256": "8a0910e2f89290ed673d4bed44a568d2f60447dc663747b28a8c0bfb99a37e71",
+      "test": "invasion_profile_values_test.gd",
+      "passed": true,
+      "evidence_sha256": {
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090847-046\\invasion_profile_values_test\\test.log": "2cf0069797d89a6a162303a78a18884a35eab858ca3930957789550603f8399d",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090847-046\\invasion_profile_values_test\\engine.log": "ba20f04bb3109cec874095000c57093efe0fb126f8d6b111186c122ee5f663ad"
+      },
+      "result": {
+        "test": "invasion_profile_values_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 3.4,
+        "renderer": "headless",
+        "summary": [
+          "PASS: registered invasion profile values (36 checks,0 failures)."
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090847-046\\invasion_profile_values_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090847-046\\invasion_profile_values_test\\engine.log",
+        "test_sha256": "83F3616BA820FAEB6B26AE8AC6F24AF8BDEDDA24B17AB0F24DEADBE9BCEEC38B",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      }
+    },
+    {
+      "report": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\output\\reset25-training-ready-coupled-headless-parts\\001-save_slot_details_test.json",
+      "sha256": "80767a0b4b4b7ff909f57ec1bfef4dccd2a338c96e2a7b218897c3b8d529c965",
+      "test": "save_slot_details_test.gd",
+      "passed": true,
+      "evidence_sha256": {
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090830-459\\save_slot_details_test\\test.log": "b4be08b9f8611ff55203d60e9a2da986df9ee3d57a3fc7c64e599b332ae129f5",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090830-459\\save_slot_details_test\\engine.log": "32e3a084557f95452291668f7a7915e4e6aadc261ec2fe0500ff0d253982c6a7"
+      },
+      "result": {
+        "test": "save_slot_details_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 10.61,
+        "renderer": "headless",
+        "summary": [
+          "PASS: save slot details (17 checks, 0 failures)."
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090830-459\\save_slot_details_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090830-459\\save_slot_details_test\\engine.log",
+        "test_sha256": "0916B29DBC01CEB1DFD3391653C4116EA6E9C42F5864F5FB32F521BCEEB52FA8",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      }
+    },
+    {
+      "report": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\output\\reset25-training-ready-coupled-headless-parts\\002-wave_director_test.json",
+      "sha256": "370c7d21d3a360b4d51f3e551d938147b7ba5e76a36981eaa0429f806137d6e5",
+      "test": "wave_director_test.gd",
+      "passed": true,
+      "evidence_sha256": {
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090843-586\\wave_director_test\\test.log": "f1a161ea32f9c90e47fd43a560ca9c294ed2101b6141ef5d16454bafc8b77b7c",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090843-586\\wave_director_test\\engine.log": "793c029f9f04aba2b8cb3adaeb4866d474414455c1d208f4008a11a39576df88"
+      },
+      "result": {
+        "test": "wave_director_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 3.29,
+        "renderer": "headless",
+        "summary": [
+          "PASS: wave director (33 checks, 0 failures)."
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090843-586\\wave_director_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090843-586\\wave_director_test\\engine.log",
+        "test_sha256": "50560F3952E43091FC09664BB0281B683848AFA6EA702151C648C36113F91185",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      }
+    },
+    {
+      "report": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\output\\reset25-training-ready-coupled-headless-parts\\003-game_session_test.json",
+      "sha256": "4a43a8a2119042c2f2611590a3d3153367e40bcbb102f35a458cf8d7fd30bdb4",
+      "test": "game_session_test.gd",
+      "passed": true,
+      "evidence_sha256": {
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090849-514\\game_session_test\\test.log": "48630d9d8ad3a0c5a91070638359e9819861d3cc8d976ae0417141301c173d0a",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090849-514\\game_session_test\\engine.log": "cd8d3e6c2dc301a7321e6aeb24cfa26997959b71c041cc6f814019afa1cc3f6e"
+      },
+      "result": {
+        "test": "game_session_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 117.12,
+        "renderer": "headless",
+        "summary": [
+          "PASS: game session (50 checks, 0 failures)."
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090849-514\\game_session_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090849-514\\game_session_test\\engine.log",
+        "test_sha256": "1FBB600D323441A373F48DF4F37958C4DE1CEB1CE6CC1E277E05DC5589BEA19A",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      }
+    },
+    {
+      "report": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\output\\reset25-training-ready-coupled-headless-parts\\004-invasion_preparation_save_test.json",
+      "sha256": "7d7cceaf8ac299d3d91c84bf71dc3a295141a47d387ca857c3a16ef03dc8a052",
+      "test": "invasion_preparation_save_test.gd",
+      "passed": true,
+      "evidence_sha256": {
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-091049-021\\invasion_preparation_save_test\\test.log": "8d90d741283c12a615f31143b58a386635f6832840bc4f3088acb9a977c42ec0",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-091049-021\\invasion_preparation_save_test\\engine.log": "2c922fee377544e8e1375f7afc8221798d9bdfdfc801579373f9d11ecb3c4bca"
+      },
+      "result": {
+        "test": "invasion_preparation_save_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 32.67,
+        "renderer": "headless",
+        "summary": [
+          "PASS: authored preparation save bound (11 checks,0 failures)."
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-091049-021\\invasion_preparation_save_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-091049-021\\invasion_preparation_save_test\\engine.log",
+        "test_sha256": "6196CF7ACE89215D28B7D1E0EE9792ED1D7C53F2C479D96CFFDFE234D7CE2948",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      }
+    },
+    {
+      "report": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\output\\reset25-training-ready-coupled-headless-parts\\005-save_entities_test.json",
+      "sha256": "b61d9f9373e790630ed6c220d633cfdc9be1cbb785dc1127ac1cbebcf6ad206f",
+      "test": "save_entities_test.gd",
+      "passed": true,
+      "evidence_sha256": {
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-091123-713\\save_entities_test\\test.log": "446416944c8f66322d96870fd0a9345ef9c449d1dbdb5fc9048732d5786bd95b",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-091123-713\\save_entities_test\\engine.log": "680505fd31ad896a7b96d4535806e169925fa311622aba879953a73949984680"
+      },
+      "result": {
+        "test": "save_entities_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 5.13,
+        "renderer": "headless",
+        "summary": [
+          "PASS: save entity checkpoints (34 checks, 0 failures)."
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-091123-713\\save_entities_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-091123-713\\save_entities_test\\engine.log",
+        "test_sha256": "8FFA6DEEEDDB298745105404E40E4D5181C99CC6C3EB5B121220C226F3641C79",
+        "png_artifacts": [],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      }
+    },
+    {
+      "report": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\output\\reset25-training-ready-gpu-parts\\001-invasion_profile_input_test.json",
+      "sha256": "9cbb3ab2eb4da935f5bda546df71c54ee14ceb8f317fcd0333c594ce0ea0b26a",
+      "test": "invasion_profile_input_test.gd",
+      "passed": true,
+      "evidence_sha256": {
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-403\\invasion_profile_input_test\\test.log": "238ab300d43fb08d0fa31d4a4752e2b43df69a718d4d69c05187cfec9aa2d37f",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-403\\invasion_profile_input_test\\engine.log": "c273ced0470b296e237e0d1db52ec828387ad953d1f1e6c0c8ecfa471048fa50",
+        "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-403\\invasion_profile_input_test\\artifacts\\invasion-profile-menu.png": "ccda869404563e40a34330ddfd74a3fbc68c8ebc8302cd9204f636f315437f49"
+      },
+      "result": {
+        "test": "invasion_profile_input_test.gd",
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "terminated_on_script_error": false,
+        "live_script_error_detected": false,
+        "seconds": 56.99,
+        "renderer": "gpu",
+        "summary": [
+          "PASS: selectable invasion profile UI (27 checks,0 failures)."
+        ],
+        "script_errors": [],
+        "log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-403\\invasion_profile_input_test\\test.log",
+        "engine_log": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-403\\invasion_profile_input_test\\engine.log",
+        "test_sha256": "A267FE371E6035BBC595E18A9406E13E43A6A22B66A2A729657C8A68451F6EF2",
+        "png_artifacts": [
+          {
+            "name": "invasion-profile-menu.png",
+            "bytes": 79337,
+            "sha256": "CCDA869404563E40A34330DDFD74A3FBC68C8EBC8302CD9204F636F315437F49",
+            "snapshot": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25\\.godot\\regression\\20261024-090759-403\\invasion_profile_input_test\\artifacts\\invasion-profile-menu.png"
+          }
+        ],
+        "removed_pngs": [],
+        "artifact_capture_errors": []
+      }
+    }
+  ],
+  "visual_review": "output/reset25-training-ready-visual-review.json",
+  "source_archive": "output/reset25-training-ready595-wip-sources.zip"
+}

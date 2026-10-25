@@ -1,12 +1,12 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Integration checks for reservations, autonomous mining and physical transport.
 ## Run: --headless --path . --script res://tests/logistics_poc_test.gd
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const ORE := Vector3i(9, 1, 5)
 const WAREHOUSE := Vector3i(2, 0, 2)
 const DT := 1.0 / 60.0

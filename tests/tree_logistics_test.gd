@@ -1,10 +1,10 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## CHOP_TREE: własność rezerwacji, praca z boku, przerwania i zachowanie drewna.
 ## --headless --path . --script res://tests/tree_logistics_test.gd
 
-const I = preload("res://scripts/structural_integrity_manager.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
 const TREE_CELL := Vector3i(6, 0, 5)
 const START := Vector3i(3, 0, 5)

@@ -1,9 +1,9 @@
 extends SceneTree
 ## Multi-ingredient receipts, refunds and physical sword allocation.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
 const INVALID := Vector3i(-1, -1, -1)
 const STATION := Vector3i(9, 1, 8)
 const TARGET := Vector3i(7, 1, 7)

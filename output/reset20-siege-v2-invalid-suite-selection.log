@@ -1,0 +1,5 @@
+Exception: D:\GoDot\blockhold\.godot\siege-layout-v2-reset20\tests\run_regression.ps1:120
+Line |
+ 120 |  … f ($name -notin $allTests.Name) { throw "Unknown test suite: $name" }
+     |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Unknown test suite: worker_traffic_goal_physics_test.gd

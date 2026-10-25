@@ -1,6 +1,6 @@
 extends SceneTree
-const E = preload("res://scripts/economy_catalog.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void:
@@ -12,7 +12,7 @@ func _check(ok: bool, text: String) -> void:
 		printerr("FAIL: " + text)
 func _run() -> void:
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(E.SOURCE))
-	_check(E.valid(raw) and E.load_data(raw), "independent JSON catalog loads five resources and two recipes")
+	_check(E.valid(raw) and E.load_data(raw), "independent JSON catalog loads core, fiber and workbench resources with seven recipes")
 	for pair: Array in [["stone", 2, 0], ["ore", 3, 1], ["wood_log", 5, 2], ["wood_plank", 6, 3], ["sword", 7, 4]]:
 		_check(E.material_for_key(pair[0]) == pair[1] and E.key_for_material(pair[1]) == pair[0]
 			and E.stack_group_for_material(pair[1]) == pair[2], "material bridge retains legacy ID/group: %s" % pair[0])

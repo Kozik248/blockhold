@@ -1,0 +1,7 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\natural-army-rotation600-v2-reset24",
+  "source_checkpoint": "D:\\GoDot\\blockhold\\.godot\\natural-focus3-600-reset24\\output\\natural-focus3-army.var",
+  "source_checkpoint_sha256": "8af7c52a58eea120b7f63dc74a1e7492aa43c6c0589bca50b6b46b3e00f742a2",
+  "diagnostic_sha256": "a6e6bab247eb4f16a07e8a943bc9ab9617989f95e94746801f48817b325415f7",
+  "scope": "PRIVATE600 same actually earned checkpoint, ordinary wounded Move using actor planning-start (supports already committed safe step), no anchor-only strategy restriction. Read-only live anchor/HP/order trace. No runtime/stats/resource changes."
+}

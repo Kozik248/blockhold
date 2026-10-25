@@ -1,5 +1,5 @@
 extends "res://tests/station_recipe_physics_test.gd"
-const Indicator = preload("res://scripts/unit_health_indicator.gd")
+const Indicator = preload("res://scripts/ui/unit_health_indicator.gd")
 func _run() -> void:
  var scene := Fixture.create(self,true)
  current_scene = scene

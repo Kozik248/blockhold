@@ -1,0 +1,33 @@
+{
+  "status": "IMPLEMENTED_NOT_TESTED_CURRENT_TREE",
+  "at_utc": "2026-10-24T18:27:31.276741+00:00",
+  "scope": "Optional authored Training adapted to current script subdirectories and extracted WorldSaveSerializer; preserves WorldCommandExecutor and current refactoring. Standard300/60/2,4,6 unchanged.",
+  "tests_run": false,
+  "reason": "User explicitly requested implementation without tests for now. Previous candidate evidence is historical and does not validate this adapted tree.",
+  "backup": "output\\training-integration-20261024-182731-before.zip",
+  "before_sha256": {
+    "scripts/system/mode_rules.gd": "d860f8990aa7943ff7ba68e38e5e4fa76fe9c880be1c2c2d10a8b68e16554f5a",
+    "scripts/system/game_session.gd": "194d5f37d9ccf83d66b741baa697fcd3822576b489d23af8ee3711c75ea60da8",
+    "scripts/combat/wave_director.gd": "c7c71c4a74b05c9884793833f9f8ebbff7dfa1302d20b1125d217c78f6fb2497",
+    "scripts/ui/main_menu.gd": "67aea188b8ed52ea03ba3e953d49ebe7cd3cfada5cf174b268d4751cbba129a0",
+    "scripts/system/save_manager.gd": "09b754352e2b65b7e9685275f3d154e363fc8c6d4f02f84cd7a91f9385a69d0b",
+    "scripts/ui/save_options_row.gd": "f32926ff1ca525650f53a68c10748ddd06cdea7acbbb3b60e9e677d5d7119a3a",
+    "scripts/system/save_state_validator.gd": "23e22d4700e6caf9b39dd63fc18caeabd764529acf26d705e1aea17ecd99a7d9",
+    "scripts/system/game_flow_manager.gd": "c1b3da2b8fe234f7886d0e97f3a455c3eb643499cc5bf4c07815640217fbe102",
+    "scripts/world/voxel_world_manager.gd": "5446c25ab25eac8e64e34ba7eae824dd66728dc65ccba3ae575ae961214f6bfb",
+    "scripts/world/world_save_serializer.gd": "507145c106951dea1280dc78ff88593c526ab6068f2746dbefd4ecf57d904e26"
+  },
+  "after_sha256": {
+    "scripts/system/mode_rules.gd": "e05f5c6f17e186e666a5361e34c0774275711669065e611c7f5c75cb388c6af5",
+    "scripts/system/game_session.gd": "371e1c1425282cc4a81c79adf0e884c5619dc4e08722f7a6ec8947e4aad9de49",
+    "scripts/combat/wave_director.gd": "810c09e511be3ea19ff50a8aff59809fb73d02fc04927e2211a26208332f25e8",
+    "scripts/ui/main_menu.gd": "d9837c5d60106a4c208035a547bb98b2bb0b1096fd715fdf188dace37bbf889e",
+    "scripts/system/save_manager.gd": "eab0c2d3a9194e46388d79abdc28148b86f13088fd46423f2c3fc5e77af5d7c0",
+    "scripts/ui/save_options_row.gd": "f7d5aeadfcbb47c73338c84aafe9acec125939fa818fc1a9211bfbcafa1875a5",
+    "scripts/system/save_state_validator.gd": "5ea6a0f7e5932d9ed2bdbe6597de4279f829ec771a8a59a88a26f533df1c5fa0",
+    "scripts/system/game_flow_manager.gd": "62308d5e2570ea1daa684b6f0e90da072daa20621b3aa616d93bc4e97605f2ed",
+    "scripts/world/voxel_world_manager.gd": "61d7f8a603cdaf4491c4135aed32441dd7db354ba15d3bd190c6e987c2c7e8b9",
+    "scripts/world/world_save_serializer.gd": "9dde6b334fb3d0cacc16860af2ad8f7b9f340aaa5176b52c5ad20c1856fa86a4"
+  },
+  "whole_plan_completed": false
+}

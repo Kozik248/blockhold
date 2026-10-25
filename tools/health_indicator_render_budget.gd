@@ -1,6 +1,6 @@
 extends SceneTree
-const Indicator = preload("res://scripts/unit_health_indicator.gd")
-const Rig = preload("res://scripts/humanoid_visual_rig.gd")
+const Indicator = preload("res://scripts/ui/unit_health_indicator.gd")
+const Rig = preload("res://scripts/system/humanoid_visual_rig.gd")
 func _initialize() -> void: call_deferred("_run")
 func _run() -> void:
 	root.size = Vector2i(1280,800)
@@ -106,7 +106,7 @@ func _run() -> void:
 	var report := {"godot":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"viewport":[root.size.x,root.size.y],"cpu":OS.get_processor_name(),"materials":"Shared body palette; shared immutable 64x8 texture/material/quad for equal bar pixels. Hidden/visible comparison with identical articulated units","order":"hidden,visible,visible,hidden","cases":cases,
 		"measurement_docs":"https://docs.godotengine.org/en/stable/classes/class_renderingserver.html#class-renderingserver-method-viewport-get-measured-render-time-gpu",
 		"scope":"Standalone rendering/animation,128 unchanged health API calls per frame as a stress check; other CPU checks may run concurrently. Excludes navigation,Jolt,AI,world meshes and saves. No full-game FPS claim."}
-	report.source_sha256 = {"res://scripts/humanoid_visual_rig.gd":FileAccess.get_sha256("res://scripts/humanoid_visual_rig.gd"),"res://scripts/unit_health_indicator.gd":FileAccess.get_sha256("res://scripts/unit_health_indicator.gd"),"res://tools/health_indicator_render_budget.gd":FileAccess.get_sha256("res://tools/health_indicator_render_budget.gd"),"res://project.godot":FileAccess.get_sha256("res://project.godot")}
+	report.source_sha256 = {"res://scripts/system/humanoid_visual_rig.gd":FileAccess.get_sha256("res://scripts/system/humanoid_visual_rig.gd"),"res://scripts/ui/unit_health_indicator.gd":FileAccess.get_sha256("res://scripts/ui/unit_health_indicator.gd"),"res://tools/health_indicator_render_budget.gd":FileAccess.get_sha256("res://tools/health_indicator_render_budget.gd"),"res://project.godot":FileAccess.get_sha256("res://project.godot")}
 	var file := FileAccess.open("res://output/health-indicator-render-metrics.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(report,"  "))
 	file.close()

@@ -1,5 +1,5 @@
 extends "res://tests/blueprint_library_input_test.gd"
-const Shape = preload("res://scripts/voxel_build_shape.gd")
+const Shape = preload("res://scripts/system/voxel_build_shape.gd")
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
 	var scene := Fixture.create(self)

@@ -1,0 +1,7 @@
+{
+  "old_controller_sha256": "71abb4b2eb357b838cdc2ca2ff91ec1988eb54d5853619a3aec18f317f7e20d9",
+  "new_controller_sha256": "44e1b567875e6155a039c79afbbd5c984df01ff56a6e0212714437e03a163dc1",
+  "exact_old_controller": "D:\\GoDot\\blockhold\\.godot\\checkpoint-controller-before-atomic-reset23.py",
+  "recovery_supervisor_pid": 87488,
+  "scope": "Full573 CPU stopped after114 committed parts while115th passed part could not atomically replace report due Windows WinError5. Keep all parts/old identity, resume byte-identical old controller; new controller retries only transient Windows replacement errors with bounded20 attempts, preserving atomic old document."
+}

@@ -1,0 +1,24 @@
+{
+  "origin": "nativeCPUandGPUcandidatefailure",
+  "stage": "heat cancellation exposed pre-existing generic vertical refund placement",
+  "spent_fuel_ids": [
+    37
+  ],
+  "unburned_fuel_returned": 4,
+  "cold_stone_total": 10,
+  "cold_stone_stored": 5,
+  "cold_stone_sleeping_unreachable": 5,
+  "unreachable_heights": [
+    3.117864,
+    3.497662,
+    3.87726,
+    4.256934,
+    4.636683
+  ],
+  "material_loss_observed": false,
+  "identity_duplication_observed": false,
+  "recovery_contract_failed": true,
+  "fix_required": "place refunded escrow bodies on nearby accessible free supports instead of a vertical column; preserve all original IDs, order-independent bounded placement and fallback for cramped worlds",
+  "evidence": "output/reset12-heat-refund-tower-red-evidence.zip",
+  "main_unchanged": true
+}

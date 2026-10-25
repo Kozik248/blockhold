@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-10-24T00:39:16.421083+00:00",
+  "accepted": true,
+  "image": "output/escrow-live-refund.png",
+  "sha256": "634bce313f8250acd370a51914a593401a8f01df3265d87fde1e4ade08b252fe",
+  "width": 1280,
+  "height": 720,
+  "candidate_image_identical": true,
+  "review": "Actual main native frame inspected: flat engineering fixture, Carpenter, stockpile and refunded log visible, HUD fits1280x720, no Pause overlay. Worker was intentionally removed in live-world refund case; no character/art improvement claim. Identity and detach/readd ownership proven by30CPU31GPU assertions, not inferred from photo.",
+  "source_count": 581,
+  "functional_acceptance": "output/resume-2026-10-24-reset24-escrow-exit-acceptance.json"
+}

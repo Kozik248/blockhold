@@ -2,9 +2,9 @@ extends SceneTree
 ## Pure mesher regression: analytical exposed area, chunk seams, clockwise
 ## winding, palette, special geometry and a real WorkerThreadPool task.
 
-const Mesher = preload("res://scripts/voxel_chunk_mesher.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Blocks = preload("res://scripts/block_catalog.gd")
+const Mesher = preload("res://scripts/world/voxel_chunk_mesher.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Blocks = preload("res://scripts/economy/block_catalog.gd")
 var _checks := 0
 var _failures := 0
 var _special: Dictionary = {}

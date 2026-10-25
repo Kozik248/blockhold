@@ -1,0 +1,74 @@
+[
+  {
+    "mine_results": [
+      {
+        "actor_cell": "(70, 48, 65)",
+        "pending": false,
+        "removed": true,
+        "target": "(70, 48, 64)"
+      },
+      {
+        "actor_cell": "(70, 48, 66)",
+        "pending": false,
+        "removed": true,
+        "target": "(70, 48, 65)"
+      },
+      {
+        "actor_cell": "(70, 47, 64)",
+        "pending": false,
+        "removed": true,
+        "target": "(70, 47, 65)"
+      }
+    ],
+    "physical_stones": 1,
+    "plan": {
+      "first_stand": "(71, 48, 64)",
+      "lower_stand": "(70, 47, 64)",
+      "steps": 10,
+      "targets": [
+        "(70, 48, 64)",
+        "(70, 48, 65)",
+        "(70, 47, 65)"
+      ]
+    },
+    "seed": 424242,
+    "speed": 1.5,
+    "time_scale": 1.0
+  },
+  {
+    "mine_results": [
+      {
+        "actor_cell": "(67, 48, 56)",
+        "pending": false,
+        "removed": true,
+        "target": "(67, 48, 55)"
+      },
+      {
+        "actor_cell": "(67, 47, 55)",
+        "pending": false,
+        "removed": true,
+        "target": "(68, 48, 55)"
+      },
+      {
+        "actor_cell": "(67, 47, 55)",
+        "pending": false,
+        "removed": true,
+        "target": "(68, 47, 55)"
+      }
+    ],
+    "physical_stones": 1,
+    "plan": {
+      "first_stand": "(67, 48, 54)",
+      "lower_stand": "(67, 47, 55)",
+      "steps": 14,
+      "targets": [
+        "(67, 48, 55)",
+        "(68, 48, 55)",
+        "(68, 47, 55)"
+      ]
+    },
+    "seed": 76543,
+    "speed": 1.5,
+    "time_scale": 1.0
+  }
+]

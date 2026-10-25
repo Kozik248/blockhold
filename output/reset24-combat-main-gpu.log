@@ -1,0 +1,3 @@
+Waiting for the shared GPU regression desktop lock...
+PASS [1/2] combat_approach_render_test.gd (37,84s)
+PASS [2/2] combat_prefab_geometry_render_test.gd (25,81s)

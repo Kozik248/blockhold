@@ -1,0 +1,24 @@
+{
+  "created_at_utc": "2026-10-18T18:26:40.653500+00:00",
+  "stage": "Next M5 projectile increment, not implemented by this inventory",
+  "main_source_count": 447,
+  "reference_reports": 19,
+  "installed_source_count": 68,
+  "named_static_entries": 236,
+  "source_sha256": {
+    "scripts/worker_ai.gd": "c9c0e0f184cbcee4e723ffccd31885a8caa8fe77e07e568b940e785c538cb147",
+    "scripts/worker_melee_combat.gd": "01adb579f297513e16068a90fbdd5cea6276dc723da55d97d561b7fa40855baf",
+    "scripts/worker_role.gd": "524efadf95ee79a322a985ced90511e9aa107a030d46a9862e544d5037f67098",
+    "scripts/equipment_catalog.gd": "a3e437c9249f00569af677c0cc744ccfc723ae3761ea87f2d6702176b3f5b49b",
+    "scripts/equipment_loadout.gd": "c54f84dd32a42cd4f59c390be6539d70992190eacf040cb0d18145154515b2a6",
+    "scripts/weapon_rack.gd": "06defcb238d47585069c4cb73980c9578b3dafcee30758edbb82def6d2214aec",
+    "scripts/unit_line_of_sight.gd": "12a676e5e9442d895d3d0df361d5361e2d9e7792081cdd5a4d8d3af7cf94057b",
+    "scripts/combat_rules.gd": "785f4911083d5b5f3a8cac3fe6672da2e2e12518c9bda17229e7109a9f7d4e68",
+    "scripts/player_controller.gd": "b10bf9cab3a4fb16d8b736b99ea6234474f587f05781fa881bc22ad308db6215",
+    "scripts/voxel_world_manager.gd": "2b7123c4c7312681a4e87dc00e0fd2cadb0200edcdd61d64065179124f8b4aa3",
+    "scripts/save_state_validator.gd": "0d5f785609f1471486d962037b6628ff5f146e44e190cb0399befed306df9e22",
+    "scripts/game_command.gd": "37c7073f7753f09e3c34fc3c30f3a8f1befb2f346a6967fd72caaa934270c9de"
+  },
+  "plan_completed": false,
+  "activation_of_unmeasured_reference_parameters": false
+}

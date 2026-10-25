@@ -2,7 +2,7 @@ extends SceneTree
 ## Selection filtering and real CharacterBody/Jolt direct-order integration.
 ## --headless --path . --script res://tests/rts_selection_test.gd
 
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 var checks := 0
 var failures := 0

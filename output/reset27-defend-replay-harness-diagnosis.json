@@ -1,0 +1,9 @@
+{
+  "old_root": "D:\\GoDot\\blockhold\\.godot\\training-earned-defend-replay-cpu-reset27",
+  "old_controller_preserved": true,
+  "cause": "Replay issued Defend after successful pause; VoxelWorldManager.can_issue_orders rejects paused state. Guard checks failed before waves.",
+  "corrected_order": "Normal Resume, verify can_issue_orders, then ordinary group Defend.",
+  "gameplay_code_changed": false,
+  "old_log": "output/playtest.log",
+  "source_guard": "scripts/world/voxel_world_manager.gd:2670"
+}

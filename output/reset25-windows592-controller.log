@@ -1,0 +1,6 @@
+START standalone three-profile release592
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\.godot\build_reset25_windows592.py", line 14, in <module>
+    p=subprocess.run(cmd,cwd=R,stdout=open(R/'output/reset25-windows592-build-runner.log','w'),stderr=subprocess.STDOUT);assert p.returncode==0,'Release failed; inspect preserved build artifacts'
+                                                                                                                                ^^^^^^^^^^^^^^^
+AssertionError: Release failed; inspect preserved build artifacts

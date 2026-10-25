@@ -1,0 +1,7 @@
+{
+  "checked_at_utc": "2026-10-19T08:35:15.485034+00:00",
+  "exit_code": 1,
+  "test_sha256": "1badb6067b224eec1fa8264d5a16b14172551500f4b0fe11d1afb4f7a532dea0",
+  "task_manager_sha256": "4a4b8468e2a64988b05ef95d65e0c48b8064cc6111e14d4665d0e92a1ebe85bd",
+  "frozen_matrix_sources_modified": false
+}

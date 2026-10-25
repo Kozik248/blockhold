@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Help = preload("res://scripts/first_game_help.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Help = preload("res://scripts/ui/first_game_help.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void:
@@ -164,7 +164,7 @@ func _riser() -> void:
 	worker.reset_to(Vector3i(3, 0, 8))
 	worker.command_assign_marker(marker)
 	var in_air := await _until(func(): return worker.is_moving and not worker._at_anchor \
-		and preload("res://scripts/agent_locomotion.gd").support_cell(worker, world) == Vector3i(-1, -1, -1))
+		and preload("res://scripts/ai/agent_locomotion.gd").support_cell(worker, world) == Vector3i(-1, -1, -1))
 	_check(in_air, "native forester enters physically controlled unsupported part of a riser")
 	if in_air:
 		var task_id: int = worker.current_task.id

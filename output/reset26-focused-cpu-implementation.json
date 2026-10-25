@@ -1,0 +1,221 @@
+{
+  "status": "FOCUSED_CPU_PASS_FULL_CPU_AND_NATURAL_PENDING",
+  "at_utc": "2026-10-24T19:19:19.551252+00:00",
+  "source_count": 600,
+  "current_manifest": "output\\reset26-current-cpu-full-prepared.json",
+  "source_archive": "output\\reset26-current600-sources.zip",
+  "source_archive_sha256": "e0948ca38a0e693ec009428326ccffafe1bd916bb464c8afccf562bf532d72fb",
+  "unique_cpu_suites_passed": 10,
+  "gpu_tests_run": 0,
+  "scope_limits": [
+    "Eight-suite snapshot predates added menu-flow test and Help-only text/observation change; current Help has separate27-check CPU PASS.",
+    "Menu flow20checks passed in report containing earlier unchanged red Help result; this report overallFAIL is preserved, only successful menu row is attributed.",
+    "Component CPU results do not equal closed coherent295 suite or current rendered UI acceptance.",
+    "Current natural fresh CPU Training still running on snapshot before Help-only update; no outcome claimed."
+  ],
+  "evidence": "output\\reset26-focused-cpu-evidence.zip",
+  "evidence_sha256": "cf40d5ade9420876693d464dd9495faecdc4026259515664da65fac39a51a89c",
+  "rows": [
+    {
+      "test": "archer_projectile_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 79.1,
+      "renderer": "headless",
+      "summary": [
+        "PASS: Archer projectile physics (161 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\archer_projectile_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\archer_projectile_physics_test\\engine.log",
+      "test_sha256": "7EFE7D9030BF17A50EE39C01E52E31FC55401240E2F628C70CB54AEFCE71324C",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "game_session_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 123.48,
+      "renderer": "headless",
+      "summary": [
+        "PASS: game session (50 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\game_session_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\game_session_test\\engine.log",
+      "test_sha256": "7914AE84E09F6E1A78D4FF6D30217833A6776FE22F288F058EC690126D4E0D13",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "hold_position_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 19.38,
+      "renderer": "headless",
+      "summary": [
+        "PASS: hold position paid contact (25 checks,0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\hold_position_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\hold_position_physics_test\\engine.log",
+      "test_sha256": "C838C19A2C61929F3588AC618DFC71C012914F4B828B04B88CE305C44BC1B9A6",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "hold_ranged_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 30.87,
+      "renderer": "headless",
+      "summary": [
+        "PASS: hold ranged physical round (19 checks,0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\hold_ranged_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\hold_ranged_physics_test\\engine.log",
+      "test_sha256": "C00C7B5EA17143D9BAA78F29B806D3CA1A4C3F0474E703E82E040B47988EAF78",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "invasion_preparation_save_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 38.74,
+      "renderer": "headless",
+      "summary": [
+        "PASS: authored preparation save bound (11 checks,0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\invasion_preparation_save_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\invasion_preparation_save_test\\engine.log",
+      "test_sha256": "E3709525110253B0DF0A6AA84A2BA0C673B9F3D7D6344EEAEDE6386E85773D09",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "invasion_profile_values_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 2.62,
+      "renderer": "headless",
+      "summary": [
+        "PASS: registered invasion profile values (36 checks,0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\invasion_profile_values_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\invasion_profile_values_test\\engine.log",
+      "test_sha256": "2FB5E94320C90A7256EF084B0A17E2E93F5AEEEE1ACFF309924BF56611491DB3",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "invasion_profile_world_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 39.92,
+      "renderer": "headless",
+      "summary": [
+        "PASS: profiled world save contract (17 checks,0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\invasion_profile_world_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\invasion_profile_world_test\\engine.log",
+      "test_sha256": "28CA45889654D74E4A57FE48A0C9FACBADC91E67ECA7B3A66392CEA7151698B9",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "save_slot_details_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 8.27,
+      "renderer": "headless",
+      "summary": [
+        "PASS: save slot details (17 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\save_slot_details_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-210846-664\\save_slot_details_test\\engine.log",
+      "test_sha256": "FDE68066B5891FC040CF49BDE7D2F8CF795EDD886D58C10B5FECCF23E07E858E",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "invasion_profile_flow_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 26.07,
+      "renderer": "headless",
+      "summary": [
+        "PASS: CPU training menu/save/restart flow (20 checks,0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-211530-407\\invasion_profile_flow_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-211530-407\\invasion_profile_flow_test\\engine.log",
+      "test_sha256": "4E622C319C609A80AC158D19500F9FDF234936E8D4E20F0DE952313FBC5CA8E0",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "first_game_help_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 4.41,
+      "renderer": "headless",
+      "summary": [
+        "PASS: first game help (27 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-211636-545\\first_game_help_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-211636-545\\first_game_help_test\\engine.log",
+      "test_sha256": "2B275126A630044E790D485C2D6328AAA0F693C09529A93EBF9FFA21350A822F",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    }
+  ],
+  "whole_plan_completed": false
+}

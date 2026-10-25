@@ -3,11 +3,13 @@ param(
     [ValidateSet('headless', 'gpu', 'long', 'all')][string]$Group = 'headless',
     [string[]]$Test = @(),
     [int]$TimeoutSeconds = 900,
+    [int]$GpuLockTimeoutSeconds = 900,
     [string]$Report = 'output/regression-current.json'
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'regression_artifacts.ps1')
+. (Join-Path $PSScriptRoot 'regression_gpu_lock.ps1')
 if ($TimeoutSeconds -le 0) { throw 'TimeoutSeconds must be positive.' }
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $engineCommand = Get-Command $Godot -ErrorAction Stop
@@ -68,7 +70,51 @@ $gpuTests += 'equipment_health_bonus_render_test.gd'
 $gpuTests += 'unit_line_of_sight_render_test.gd'
 $gpuTests += 'music_director_render_test.gd'
 $gpuTests += 'rack_loadout_inspector_render_test.gd'
+$gpuTests += 'halberdier_loadout_render_test.gd'
+$gpuTests += 'compact_unit_hud_render_test.gd'
+$gpuTests += 'segment_contact_render_test.gd'
+$gpuTests += 'archer_projectile_render_test.gd'
+$gpuTests += 'fiber_production_render_test.gd'
+$gpuTests += 'workbench_production_render_test.gd'
+$gpuTests += 'workbench_fiber_chain_render_test.gd'
+$gpuTests += 'stock_summary_render_test.gd'
+$gpuTests += 'heat_recipe_render_test.gd'
+$gpuTests += 'world_seed_render_test.gd'
+$gpuTests += 'save_preferences_render_test.gd'
+$gpuTests += 'escrow_exit_render_test.gd'
+$gpuTests += 'fetch_access_render_test.gd'
+$gpuTests += 'combat_approach_render_test.gd'
+$gpuTests += 'combat_group_contact_render_test.gd'
+$gpuTests += 'hold_position_render_test.gd'
 $longTests = @('large_world_test.gd', 'extreme_performance_test.gd')
+$gpuTests += 'refund_recovery_render_test.gd'
+$gpuTests += 'furnace_production_render_test.gd'
+$gpuTests += 'halberdier_production_render_test.gd'
+$gpuTests += 'anvil_production_render_test.gd'
+$gpuTests += 'production_progress_render_test.gd'
+$gpuTests += 'machine_shop_render_test.gd'
+$gpuTests += 'laboratory_render_test.gd'
+$gpuTests += 'save_slot_details_render_test.gd'
+$gpuTests += 'save_preview_render_test.gd'
+$gpuTests += 'menu_scroll_render_test.gd'
+$gpuTests += 'laboratory_raw_chain_render_test.gd'
+$gpuTests += 'rope_bridge_render_test.gd'
+$gpuTests += 'ammunition_capacity_render_test.gd'
+$gpuTests += 'natural_start_render_test.gd'
+$gpuTests += 'natural_buried_stone_render_test.gd'
+$longTests += 'natural_economy_twenty_seed_test.gd'
+$longTests += 'natural_archipelago_twenty_seed_test.gd'
+$gpuTests += 'loose_resource_reachability_render_test.gd'
+$gpuTests += 'idle_pickup_stand_render_test.gd'
+$gpuTests += 'map_layout_render_test.gd'
+$gpuTests += 'map_layout_economy_render_test.gd'
+$gpuTests += 'siege_map_render_test.gd'
+$gpuTests += 'siege_map_economy_render_test.gd'
+$gpuTests += 'menu_version_render_test.gd'
+$gpuTests += 'construction_loose_resource_render_test.gd'
+$gpuTests += 'defend_occupied_anchor_render_test.gd'
+$longTests += 'natural_first_defender_test.gd'
+$gpuTests += 'natural_first_defender_render_test.gd'
 $allTests = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*_test.gd' | Sort-Object Name)
 $selected = @($allTests | Where-Object {
     $name = $_.Name
@@ -84,6 +130,9 @@ if ($selected.Count -eq 0) { throw 'No matching test suites.' }
 foreach ($name in $Test) {
     if ($name -notin $allTests.Name) { throw "Unknown test suite: $name" }
 }
+$usesGpu = $Group -eq 'gpu' -or @($selected | Where-Object { $_.Name -in $gpuTests }).Count -gt 0
+$gpuDesktopLock = Enter-RegressionGpuDesktopLock -Required $usesGpu -TimeoutSeconds $GpuLockTimeoutSeconds
+try {
 $runId = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $runDir = Join-Path $projectRoot ".godot/regression/$runId"
 New-Item -ItemType Directory -Path $runDir -Force | Out-Null
@@ -95,7 +144,7 @@ $workingChanges = @(& git -C $projectRoot status --short)
 function Get-RegressionSourceHashes {
     $sourceDirs = @('scripts', 'scenes', 'data', 'tests', 'audio') | ForEach-Object { Join-Path $projectRoot $_ } | Where-Object { Test-Path -LiteralPath $_ -PathType Container }
     $sourceFiles = @(Get-ChildItem -LiteralPath $sourceDirs -File -Recurse |
-        Where-Object { $_.Extension -in @('.gd', '.tscn', '.json', '.ps1', '.wav') })
+        Where-Object { $_.Extension -in @('.gd', '.tscn', '.json', '.ps1', '.wav', '.gdshader', '.gdshaderinc') })
     $sourceFiles += Get-Item -LiteralPath (Join-Path $projectRoot 'project.godot')
     $hashes = [ordered]@{}
     foreach ($sourceFile in $sourceFiles | Sort-Object FullName) {
@@ -200,17 +249,28 @@ foreach ($suite in $selected) {
     $reportData = [ordered]@{
         run_id = $runId; source_commit = $revision; working_changes = $workingChanges; engine_version = $version
         group = $Group; timeout_seconds = $TimeoutSeconds; selected = $selected.Count
+        gpu_desktop_lock = [ordered]@{ required = $gpuDesktopLock.required; name = $gpuDesktopLock.name; acquired = $gpuDesktopLock.acquired; wait_seconds = $gpuDesktopLock.wait_seconds; acquired_at_utc = $gpuDesktopLock.acquired_at_utc }
         completed = $results.Count; passed = @($results | Where-Object passed).Count
         failed = @($results | Where-Object { -not $_.passed }).Count
         user_data_isolation = 'Separate APPDATA/LOCALAPPDATA per suite'
         prior_png_snapshot = $priorPngSnapshot
         artifact_preservation = 'Pre-run PNG copies plus observed per-suite PNG snapshots and SHA256; tests may replace root outputs'
         source_sha256 = $sourceHashes; source_changed = $sourceChanged; source_changed_files = $sourceChangedFiles
+        run_passed = $(if ($null -eq $sourceChanged) { $null } else { -not $sourceChanged -and @($results | Where-Object { -not $_.passed }).Count -eq 0 })
         results = @($results.ToArray())
     }
     $reportData | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $reportPath -Encoding UTF8
     Write-Host ('{0} [{1}/{2}] {3} ({4}s)' -f $(if ($passed) { 'PASS' } else { 'FAIL' }),
         $results.Count, $selected.Count, $suite.Name, [Math]::Round($clock.Elapsed.TotalSeconds, 2))
 }
+if ($sourceChanged -eq $true) {
+    Write-Host ('FAIL: regression source snapshot changed in {0} file(s); see source_changed_files in the report.' -f $sourceChangedFiles.Count)
+    exit 2
+}
 if (@($results | Where-Object { -not $_.passed }).Count -gt 0) { exit 1 }
 exit 0
+
+} finally {
+    Exit-RegressionGpuDesktopLock -State $gpuDesktopLock
+}
+

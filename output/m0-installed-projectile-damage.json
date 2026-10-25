@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "origin": "installed_projectile_damage_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.AI.AttackTemplate::.cctor": {
+      "rva": 642124,
+      "facts": {
+        "initial_static_templates": [
+          {
+            "field": "ThrownRock",
+            "base_damage": 20.0,
+            "damage_type_id": 1,
+            "ForceFactor": 1.0,
+            "Reaction": {
+              "condition": "CombatRules.StoneKnockback",
+              "true": 4,
+              "false": 1
+            },
+            "Lift": 0.25
+          },
+          {
+            "field": "Arrow",
+            "base_damage": 20.0,
+            "damage_type_id": 1,
+            "ForceFactor": 4.0,
+            "Reaction": 1,
+            "Lift": 0.0
+          },
+          {
+            "field": "Bolt",
+            "base_damage": 45.0,
+            "damage_type_id": 1,
+            "ForceFactor": 4.0,
+            "Reaction": 1,
+            "Lift": 0.0
+          },
+          {
+            "field": "WarlockBlast",
+            "base_damage": 60.0,
+            "damage_type_id": 4,
+            "ForceFactor": 4.0,
+            "Reaction": 1,
+            "Lift": 0.0
+          },
+          {
+            "field": "ArtificerShot",
+            "base_damage": 30.0,
+            "damage_type_id": 4,
+            "ForceFactor": 4.0,
+            "Reaction": 1,
+            "Lift": 0.0
+          },
+          {
+            "field": "MagicProjectile",
+            "base_damage": 12.0,
+            "damage_type_id": 4,
+            "ForceFactor": 4.0,
+            "Reaction": 6,
+            "Lift": 0.0
+          },
+          {
+            "field": "ThrownUnit",
+            "base_damage": 80.0,
+            "damage_type_id": 2,
+            "ForceFactor": 0.800000011920929,
+            "Reaction": 4,
+            "Lift": 0.25
+          },
+          {
+            "field": "AlchemistBomb",
+            "base_damage": 20.0,
+            "damage_type_id": 2,
+            "ForceFactor": 3.0,
+            "Reaction": 1,
+            "Lift": 0.25
+          },
+          {
+            "field": "DefaultMelee",
+            "base_damage": 5.0,
+            "damage_type_id": 0,
+            "ForceFactor": 1.0,
+            "Reaction": 1,
+            "Lift": 1.0
+          }
+        ],
+        "runtime_template_mutations_not_scanned": true,
+        "final_runtime_HP_damage": null
+      }
+    },
+    "Brix.Game.AI.ProjectileAttack::Set": {
+      "rva": 653516,
+      "facts": {
+        "assignments": {
+          "projectile": "argument1",
+          "origin": "argument2",
+          "attack": "argument3"
+        },
+        "return": "self",
+        "new_object_allocated_in_body": false
+      }
+    },
+    "Brix.Game.AI.ProjectileAttack::get_DamageValue": {
+      "rva": 653596,
+      "facts": {
+        "expression": "self.attack.damage",
+        "weapon_Power_read_in_body": false
+      }
+    },
+    "Brix.Game.AI.ProjectileAttack::get_Force": {
+      "rva": 653564,
+      "facts": {
+        "expression": "self.projectile.GetImpactVector() * self.attack.ForceFactor",
+        "force_not_scaled_by_damage_value": true
+      }
+    },
+    "Brix.Game.AI.ProjectileAttack::get_Attacker": {
+      "rva": 653612,
+      "facts": {
+        "source_field": "self.origin"
+      }
+    },
+    "Brix.Game.AI.ProjectileAttack::Apply": {
+      "rva": 653620,
+      "facts": {
+        "gate": "NetworkServer.active AND receiver reference is non-null",
+        "damage_argument_expression": "float(FloorToInt((self.attack.damage * receiver.ProjectileMultiplier) * CombatRules.ArrowDamageMultiplier))",
+        "multiplication_order_preserved": true,
+        "ReceiveAttack_other_arguments": [
+          "template.type",
+          "template.Reaction",
+          "projectile.transform.position",
+          "GetForce()",
+          "template.Lift",
+          "GetAttacker()"
+        ],
+        "ReceiveAttack_return_discarded": true,
+        "raid_notification_after_ReceiveAttack": "OnHit(origin) only when target Labor project is RaidProject",
+        "ReceiveAttack_internals_verified": false,
+        "runtime_multipliers_and_HP_loss": null
+      }
+    },
+    "Brix.Game.Rules.CombatRules::get_ArrowDamageMultiplier": {
+      "rva": 1263028,
+      "facts": {
+        "source_field": "CombatRules.<ArrowDamageMultiplier>k__BackingField",
+        "runtime_value": null
+      }
+    },
+    "Brix.Game.AI.Damage.DamageReceiver::get_ProjectileMultiplier": {
+      "rva": 1163164,
+      "facts": {
+        "source_field": "DamageReceiver._projectileMultiplier",
+        "runtime_value": null
+      }
+    }
+  },
+  "notes": [
+    "Only closed checked metadata paths, call signatures and locators are exported. No game code or delegates are executed.",
+    "The static constructor establishes nine initial template records. Later template writes and runtime global/receiver multiplier values have not been scanned or measured.",
+    "ProjectileAttack.Apply sends FloorToInt((template.damage * receiver.ProjectileMultiplier) * CombatRules.ArrowDamageMultiplier), converted back to float, to ReceiveAttack. This precedes the receiver damage/resistance/health pipeline and is not final HP loss.",
+    "Weapon Power is not read by get_DamageValue. No Power-to-HP mapping, ammo recovery, projectile cost, runtime cadence or semantic game version is inferred.",
+    "Default prototype damage, content and user saves remain unchanged."
+  ],
+  "runtime_shot_or_HP_loss_observed": false
+}

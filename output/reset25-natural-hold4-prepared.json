@@ -1,0 +1,8 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\natural-hold4-600-reset25",
+  "candidate": "output/reset25-hold-ready-prepared.json",
+  "source_checkpoint": "D:\\GoDot\\blockhold\\.godot\\natural-adaptive4-600-reset24\\output\\natural-adaptive4-army.var",
+  "source_checkpoint_sha256": "02c271500a59ec2b18ca6954112091ad6603c02a10cbbab12070b7576eee70b4",
+  "helper_sha256": "1612fa632bbbab8fa46180a885c3745a539df6e37fc128d2cf5a6dcc1492a620",
+  "scope": "PRIVATE600 earned4army, new Hold stance after ordinary distinct Move; no stats/resources/clock grants, no claimed victory"
+}

@@ -1,9 +1,9 @@
 extends SceneTree
 ## Rotated stair topology, committed metadata and capsule-safe movement phases.
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Pathfinder = preload("res://scripts/voxel_pathfinder.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Pathfinder = preload("res://scripts/world/voxel_pathfinder.gd")
 const STAIR := Vector3i(8, 2, 8)
 const RADIUS := 0.28
 const HEIGHT := 1.7

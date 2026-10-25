@@ -2,7 +2,7 @@ extends SceneTree
 ## Real TaskMarker/Worker/Save lifecycle, independent of the graphics backend.
 
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const CardScene = preload("res://scenes/task_card.tscn")
 var checks := 0
 var failures := 0

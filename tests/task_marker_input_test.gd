@@ -1,7 +1,7 @@
 extends SceneTree
 ## GPU/real-input verification: omit --headless, use --audio-driver Dummy.
 
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const FIRST := Vector3i(20, 4, 23)
 const SECOND := Vector3i(29, 4, 23)

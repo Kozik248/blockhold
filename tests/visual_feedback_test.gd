@@ -1,11 +1,11 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## --headless --path . --script res://tests/visual_feedback_test.gd
 ## Wariant renderowany: pomiń --headless i dodaj -- --capture.
 
-const Worker = preload("res://scripts/worker_ai.gd")
-const Dust = preload("res://scripts/voxel_dust.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
+const Dust = preload("res://scripts/world/voxel_dust.gd")
 var _checks := 0
 var _failures := 0
 var _capture := false

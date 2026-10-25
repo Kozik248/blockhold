@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "origin": "installed_projectile_ammo_bridge_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.AI.ProjectileWeapon::set_AmmoCountGetter": {
+      "rva": 653884,
+      "facts": {
+        "own_field_assignment": "AmmoCount = requested_value",
+        "own_assignment_precedes_optional_parent_callback": true,
+        "own_assignment_clamped": false,
+        "optional_parent_callback_internals_not_interpreted": true,
+        "runtime_ammo_observed": false,
+        "parent_callback_target": {
+          "flat_metadata_name": ".<>c__AnonStorey0::<>m__0",
+          "rva": 655584,
+          "signature": "2001011298a0"
+        },
+        "callback_body_verified_in_same_report": true
+      }
+    },
+    ".<>c__AnonStorey0::<>m__0": {
+      "rva": 655584,
+      "facts": {
+        "operation": "CharacterState argument1.set_AmmoCount(captured requested value)",
+        "delegate_executed": false,
+        "resource_inventory_mutation_in_this_body": false
+      }
+    },
+    ".CharacterState::set_AmmoCount": {
+      "rva": 641116,
+      "facts": {
+        "ordered_operations": [
+          "set_NetworkammoCount(requested value)",
+          "read current updateId after the ammo setter call",
+          "set_NetworkupdateId(read updateId + 1)"
+        ],
+        "clamp_in_this_body": false,
+        "network_setter_internals_verified": false,
+        "physical_arrow_or_quiver_transfer_verified": false
+      }
+    },
+    ".CharacterState::get_AmmoCount": {
+      "rva": 641108,
+      "facts": {
+        "source_field": "CharacterState.ammoCount",
+        "runtime_value": null
+      }
+    }
+  },
+  "notes": [
+    "The anonymous callback is selected by exact signature and RVA and anchored to the verified ldftn target in ProjectileWeapon.set_AmmoCountGetter. Flat anonymous type names alone are ambiguous.",
+    "The delegate is never executed. Its body forwards the captured requested integer to CharacterState.set_AmmoCount, which calls the ammo network setter before reading/incrementing the update counter.",
+    "CharacterState.ammoCount is a state field. Network setter internals, inventory ownership, physical ammunition, quiver capacity, refill and sentinel semantics remain unverified.",
+    "No claim of infinite ammunition or one transported resource per counter decrement is made. Default prototype content and balance remain unchanged."
+  ],
+  "runtime_inventory_or_refill_observed": false
+}

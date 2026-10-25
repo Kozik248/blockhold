@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Command = preload("res://scripts/game_command.gd")
-const I = preload("res://scripts/structural_integrity_manager.gd")
+const Command = preload("res://scripts/system/game_command.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
 var _checks := 0
 var _failures := 0
 

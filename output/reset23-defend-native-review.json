@@ -1,0 +1,6 @@
+{
+  "accepted": true,
+  "image": "D:\\GoDot\\blockhold\\.godot\\defend-occupied-anchor-green-reset23\\output\\defend-occupied-anchor.png",
+  "sha256": "0105914e5fcdc3bca95e2f8529ec8cdd0176b0c451250d0b6b2a675f01a79736",
+  "review": "Viewed native three capsules: green friendly on guard point, blue paid defender in actual IN_COMBAT and red damaged hostile beside it. HUD reports real combat/100HP; no pause overlay. Controlled14-check red fails to hit,20CPU/21GPU green hits and resumes original guard after release."
+}

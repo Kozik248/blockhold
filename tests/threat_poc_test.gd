@@ -1,8 +1,8 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Integracja oblężenia, obrażeń kryształu i przerwań pracy.
-const I = preload("res://scripts/structural_integrity_manager.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
 const DT := 0.05
 var checks := 0
 var failures := 0

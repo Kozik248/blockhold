@@ -1,0 +1,23 @@
+{
+  "at_utc": "2026-10-23T19:30:47.129337+00:00",
+  "scope": "Actual earned285.7167s checkpoint; normal300s preparation, unchanged accepted573 runtime; parallel ore mining and immediate guard of each paid reinforcement. Failed strategy remains failed.",
+  "checks": 34,
+  "failures": 1,
+  "script_errors": false,
+  "paid_sword_ids": [
+    248,
+    476
+  ],
+  "second_paid_knight_game_seconds": 362.533333333332,
+  "outcome": "DEFEAT",
+  "end_game_seconds": 406.249999999959,
+  "spawned": 2,
+  "defeated": 1,
+  "three_knights_completed": false,
+  "observation": "Second paid knight stayed DIRECT_MOVE at34,40,63 while guard point was occupied; health100->60->dead without observed combat state. Hypothesis: DEFEND does not acquire targets until it reaches its requested point. Controlled red fixture pending; no causal claim yet.",
+  "evidence_archive": {
+    "path": "output\\reset23-parallel-defender-evidence.zip",
+    "sha256": "564746791985350d6a77ddbac82b4c5cf1600b3a404a82fd11c2dfbba6a080d6"
+  },
+  "whole_plan_completed": false
+}

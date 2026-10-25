@@ -1,9 +1,9 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Data = preload("res://tests/economy_extensions_test.gd")
-const E = preload("res://scripts/economy_catalog.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Diagnostics = preload("res://scripts/work_diagnostics.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Diagnostics = preload("res://scripts/ui/work_diagnostics.gd")
 var checks := 0
 var failures := 0
 func _check(condition: bool, text: String) -> void:

@@ -1,0 +1,74 @@
+PASS [1/1] ammunition_capacity_render_test.gd (40,01s)
+CHECKPOINT gpu 1/106 ammunition_capacity_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+FAIL [1/1] anvil_production_render_test.gd (300,32s)
+CHECKPOINT gpu 2/106 anvil_production_render_test.gd FAIL
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] archer_projectile_render_test.gd (80,05s)
+CHECKPOINT gpu 3/106 archer_projectile_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] art_render_test.gd (27,25s)
+CHECKPOINT gpu 4/106 art_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] audio_settings_render_test.gd (8,49s)
+CHECKPOINT gpu 5/106 audio_settings_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] automatic_targeting_input_test.gd (11,29s)
+CHECKPOINT gpu 6/106 automatic_targeting_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] block_icon_render_test.gd (11,01s)
+CHECKPOINT gpu 7/106 block_icon_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_history_input_test.gd (11,51s)
+CHECKPOINT gpu 8/106 blueprint_history_input_test.gd PASS
+PASS [1/1] blueprint_library_input_test.gd (11,93s)
+CHECKPOINT gpu 9/106 blueprint_library_input_test.gd PASS
+PASS [1/1] blueprint_move_input_test.gd (11,05s)
+CHECKPOINT gpu 10/106 blueprint_move_input_test.gd PASS
+PASS [1/1] build_access_diagnostics_render_test.gd (13,42s)
+CHECKPOINT gpu 11/106 build_access_diagnostics_render_test.gd PASS
+PASS [1/1] build_shapes_input_test.gd (11,02s)
+CHECKPOINT gpu 12/106 build_shapes_input_test.gd PASS
+PASS [1/1] camera_control_settings_render_test.gd (6,74s)
+CHECKPOINT gpu 13/106 camera_control_settings_render_test.gd PASS
+PASS [1/1] camera_keybindings_render_test.gd (7,74s)
+CHECKPOINT gpu 14/106 camera_keybindings_render_test.gd PASS
+PASS [1/1] castle_build_render_test.gd (475,81s)
+CHECKPOINT gpu 15/106 castle_build_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] chop_area_input_test.gd (9,39s)
+CHECKPOINT gpu 16/106 chop_area_input_test.gd PASS
+PASS [1/1] cleanup_zone_input_test.gd (11,71s)
+CHECKPOINT gpu 17/106 cleanup_zone_input_test.gd PASS
+PASS [1/1] combat_animation_render_test.gd (9,6s)
+CHECKPOINT gpu 18/106 combat_animation_render_test.gd PASS
+PASS [1/1] combat_hostility_render_test.gd (19,99s)
+CHECKPOINT gpu 19/106 combat_hostility_render_test.gd PASS
+PASS [1/1] combat_prefab_geometry_render_test.gd (26,22s)
+CHECKPOINT gpu 20/106 combat_prefab_geometry_render_test.gd PASS
+PASS [1/1] compact_unit_hud_render_test.gd (11,15s)
+CHECKPOINT gpu 21/106 compact_unit_hud_render_test.gd PASS
+PASS [1/1] craft_batches_input_test.gd (9,13s)
+CHECKPOINT gpu 22/106 craft_batches_input_test.gd PASS
+PASS [1/1] deconstruct_input_test.gd (10,32s)
+CHECKPOINT gpu 23/106 deconstruct_input_test.gd PASS
+PASS [1/1] economy_dependency_extension_render_test.gd (22,05s)
+CHECKPOINT gpu 24/106 economy_dependency_extension_render_test.gd PASS
+PASS [1/1] economy_extension_render_test.gd (24,66s)
+CHECKPOINT gpu 25/106 economy_extension_render_test.gd PASS
+PASS [1/1] equipment_health_bonus_render_test.gd (56,36s)
+CHECKPOINT gpu 26/106 equipment_health_bonus_render_test.gd PASS
+PASS [1/1] equipment_loadout_render_test.gd (35,61s)
+CHECKPOINT gpu 27/106 equipment_loadout_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] equipping_animation_render_test.gd (11,12s)
+CHECKPOINT gpu 28/106 equipping_animation_render_test.gd PASS
+PASS [1/1] extended_build_salvage_render_test.gd (21,44s)
+CHECKPOINT gpu 29/106 extended_build_salvage_render_test.gd PASS
+PASS [1/1] fiber_production_render_test.gd (95,85s)
+CHECKPOINT gpu 30/106 fiber_production_render_test.gd PASS
+PASS [1/1] first_game_help_input_test.gd (10,45s)
+CHECKPOINT gpu 31/106 first_game_help_input_test.gd PASS
+PASS [1/1] flat_walk_profile_render_test.gd (26,55s)
+CHECKPOINT gpu 32/106 flat_walk_profile_render_test.gd PASS
+PASS [1/1] forestry_zone_input_test.gd (13,37s)

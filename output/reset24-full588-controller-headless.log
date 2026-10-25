@@ -1,0 +1,580 @@
+PASS [1/1] agent_gravity_test.gd (34,54s)
+CHECKPOINT headless 1/290 agent_gravity_test.gd PASS
+PASS [1/1] ai_polling_test.gd (5,79s)
+CHECKPOINT headless 2/290 ai_polling_test.gd PASS
+PASS [1/1] ammunition_capacity_physics_test.gd (31,3s)
+CHECKPOINT headless 3/290 ammunition_capacity_physics_test.gd PASS
+PASS [1/1] ammunition_capacity_test.gd (2,43s)
+CHECKPOINT headless 4/290 ammunition_capacity_test.gd PASS
+PASS [1/1] anvil_production_catalog_test.gd (2,53s)
+CHECKPOINT headless 5/290 anvil_production_catalog_test.gd PASS
+PASS [1/1] anvil_production_physics_test.gd (224,41s)
+CHECKPOINT headless 6/290 anvil_production_physics_test.gd PASS
+PASS [1/1] archer_projectile_physics_test.gd (77,59s)
+CHECKPOINT headless 7/290 archer_projectile_physics_test.gd PASS
+PASS [1/1] async_chunks_test.gd (361,51s)
+CHECKPOINT headless 8/290 async_chunks_test.gd PASS
+PASS [1/1] audio_settings_test.gd (2,44s)
+CHECKPOINT headless 9/290 audio_settings_test.gd PASS
+PASS [1/1] auto_crafting_test.gd (14,61s)
+CHECKPOINT headless 10/290 auto_crafting_test.gd PASS
+PASS [1/1] automatic_targeting_physics_test.gd (8,84s)
+CHECKPOINT headless 11/290 automatic_targeting_physics_test.gd PASS
+PASS [1/1] automatic_targeting_test.gd (8,2s)
+CHECKPOINT headless 12/290 automatic_targeting_test.gd PASS
+PASS [1/1] block_catalog_test.gd (2,72s)
+CHECKPOINT headless 13/290 block_catalog_test.gd PASS
+PASS [1/1] block_type_enum_test.gd (2,82s)
+CHECKPOINT headless 14/290 block_type_enum_test.gd PASS
+PASS [1/1] blueprint_history_physics_test.gd (8,13s)
+CHECKPOINT headless 15/290 blueprint_history_physics_test.gd PASS
+PASS [1/1] blueprint_history_test.gd (5,15s)
+CHECKPOINT headless 16/290 blueprint_history_test.gd PASS
+PASS [1/1] blueprint_library_physics_test.gd (11,36s)
+CHECKPOINT headless 17/290 blueprint_library_physics_test.gd PASS
+PASS [1/1] blueprint_library_test.gd (5,23s)
+CHECKPOINT headless 18/290 blueprint_library_test.gd PASS
+PASS [1/1] blueprint_move_physics_test.gd (9,68s)
+CHECKPOINT headless 19/290 blueprint_move_physics_test.gd PASS
+PASS [1/1] blueprint_move_test.gd (4,39s)
+CHECKPOINT headless 20/290 blueprint_move_test.gd PASS
+PASS [1/1] build_access_diagnostics_test.gd (6,91s)
+CHECKPOINT headless 21/290 build_access_diagnostics_test.gd PASS
+PASS [1/1] build_face_reach_test.gd (4,5s)
+CHECKPOINT headless 22/290 build_face_reach_test.gd PASS
+PASS [1/1] build_peer_exit_test.gd (4,32s)
+CHECKPOINT headless 23/290 build_peer_exit_test.gd PASS
+PASS [1/1] build_shapes_physics_test.gd (20,3s)
+CHECKPOINT headless 24/290 build_shapes_physics_test.gd PASS
+PASS [1/1] build_shapes_test.gd (3,55s)
+CHECKPOINT headless 25/290 build_shapes_test.gd PASS
+PASS [1/1] building_poc_test.gd (14,24s)
+CHECKPOINT headless 26/290 building_poc_test.gd PASS
+PASS [1/1] building_tools_test.gd (22,6s)
+CHECKPOINT headless 27/290 building_tools_test.gd PASS
+PASS [1/1] camera_control_settings_test.gd (3,31s)
+CHECKPOINT headless 28/290 camera_control_settings_test.gd PASS
+PASS [1/1] camera_keybindings_test.gd (3,58s)
+CHECKPOINT headless 29/290 camera_keybindings_test.gd PASS
+PASS [1/1] cargo_identity_test.gd (9,14s)
+CHECKPOINT headless 30/290 cargo_identity_test.gd PASS
+PASS [1/1] castle_build_physics_test.gd (557,23s)
+CHECKPOINT headless 31/290 castle_build_physics_test.gd PASS
+PASS [1/1] chop_area_physics_test.gd (16,29s)
+CHECKPOINT headless 32/290 chop_area_physics_test.gd PASS
+PASS [1/1] chop_area_test.gd (4,86s)
+CHECKPOINT headless 33/290 chop_area_test.gd PASS
+PASS [1/1] chop_command_test.gd (6,53s)
+CHECKPOINT headless 34/290 chop_command_test.gd PASS
+PASS [1/1] chunk_performance_test.gd (24,06s)
+CHECKPOINT headless 35/290 chunk_performance_test.gd PASS
+PASS [1/1] cleanup_zone_physics_test.gd (17,87s)
+CHECKPOINT headless 36/290 cleanup_zone_physics_test.gd PASS
+PASS [1/1] cleanup_zone_test.gd (10,98s)
+CHECKPOINT headless 37/290 cleanup_zone_test.gd PASS
+PASS [1/1] collapse_resource_identity_test.gd (8,34s)
+CHECKPOINT headless 38/290 collapse_resource_identity_test.gd PASS
+PASS [1/1] combat_animation_test.gd (6,17s)
+CHECKPOINT headless 39/290 combat_animation_test.gd PASS
+PASS [1/1] combat_approach_physics_test.gd (35,66s)
+CHECKPOINT headless 40/290 combat_approach_physics_test.gd PASS
+PASS [1/1] combat_audio_test.gd (4,39s)
+CHECKPOINT headless 41/290 combat_audio_test.gd PASS
+PASS [1/1] combat_group_contact_physics_test.gd (37,07s)
+CHECKPOINT headless 42/290 combat_group_contact_physics_test.gd PASS
+PASS [1/1] combat_hostility_test.gd (15,9s)
+CHECKPOINT headless 43/290 combat_hostility_test.gd PASS
+PASS [1/1] combat_poc_test.gd (10,71s)
+CHECKPOINT headless 44/290 combat_poc_test.gd PASS
+PASS [1/1] combat_prefab_geometry_test.gd (21,48s)
+CHECKPOINT headless 45/290 combat_prefab_geometry_test.gd PASS
+PASS [1/1] construction_identity_test.gd (5,68s)
+CHECKPOINT headless 46/290 construction_identity_test.gd PASS
+PASS [1/1] construction_loose_resource_physics_test.gd (118,67s)
+CHECKPOINT headless 47/290 construction_loose_resource_physics_test.gd PASS
+PASS [1/1] construction_order_test.gd (3,83s)
+CHECKPOINT headless 48/290 construction_order_test.gd PASS
+PASS [1/1] craft_batches_physics_test.gd (48,74s)
+CHECKPOINT headless 49/290 craft_batches_physics_test.gd PASS
+PASS [1/1] craft_batches_test.gd (4,86s)
+CHECKPOINT headless 50/290 craft_batches_test.gd PASS
+PASS [1/1] craft_inventory_test.gd (6,61s)
+CHECKPOINT headless 51/290 craft_inventory_test.gd PASS
+PASS [1/1] crafting_poc_test.gd (21,43s)
+CHECKPOINT headless 52/290 crafting_poc_test.gd PASS
+PASS [1/1] crystal_identity_test.gd (10,77s)
+CHECKPOINT headless 53/290 crystal_identity_test.gd PASS
+PASS [1/1] debris_pool_test.gd (5,41s)
+CHECKPOINT headless 54/290 debris_pool_test.gd PASS
+PASS [1/1] deconstruction_test.gd (20,49s)
+CHECKPOINT headless 55/290 deconstruction_test.gd PASS
+PASS [1/1] defend_idle_polling_test.gd (9,99s)
+CHECKPOINT headless 56/290 defend_idle_polling_test.gd PASS
+PASS [1/1] defend_occupied_anchor_physics_test.gd (13,44s)
+CHECKPOINT headless 57/290 defend_occupied_anchor_physics_test.gd PASS
+PASS [1/1] deferred_resource_identity_test.gd (63,44s)
+CHECKPOINT headless 58/290 deferred_resource_identity_test.gd PASS
+PASS [1/1] developer_mode_test.gd (22,85s)
+CHECKPOINT headless 59/290 developer_mode_test.gd PASS
+PASS [1/1] economy_catalog_test.gd (2,91s)
+CHECKPOINT headless 60/290 economy_catalog_test.gd PASS
+PASS [1/1] economy_command_test.gd (4,13s)
+CHECKPOINT headless 61/290 economy_command_test.gd PASS
+PASS [1/1] economy_dependency_extension_physics_test.gd (14,04s)
+CHECKPOINT headless 62/290 economy_dependency_extension_physics_test.gd PASS
+PASS [1/1] economy_dependency_extensions_test.gd (3,65s)
+CHECKPOINT headless 63/290 economy_dependency_extensions_test.gd PASS
+PASS [1/1] economy_extension_physics_test.gd (16s)
+CHECKPOINT headless 64/290 economy_extension_physics_test.gd PASS
+PASS [1/1] economy_extensions_test.gd (2,72s)
+CHECKPOINT headless 65/290 economy_extensions_test.gd PASS
+PASS [1/1] economy_migration_test.gd (6,34s)
+CHECKPOINT headless 66/290 economy_migration_test.gd PASS
+PASS [1/1] economy_rules_file_test.gd (9,13s)
+CHECKPOINT headless 67/290 economy_rules_file_test.gd PASS
+PASS [1/1] equipment_catalog_test.gd (2,44s)
+CHECKPOINT headless 68/290 equipment_catalog_test.gd PASS
+PASS [1/1] equipment_health_bonus_test.gd (54,98s)
+CHECKPOINT headless 69/290 equipment_health_bonus_test.gd PASS
+PASS [1/1] equipment_health_values_test.gd (3,17s)
+CHECKPOINT headless 70/290 equipment_health_values_test.gd PASS
+PASS [1/1] equipment_identity_physics_test.gd (27,95s)
+CHECKPOINT headless 71/290 equipment_identity_physics_test.gd PASS
+PASS [1/1] equipment_identity_test.gd (8,57s)
+CHECKPOINT headless 72/290 equipment_identity_test.gd PASS
+PASS [1/1] equipment_loadout_physics_test.gd (31,47s)
+CHECKPOINT headless 73/290 equipment_loadout_physics_test.gd PASS
+PASS [1/1] equipment_loadout_test.gd (5,14s)
+CHECKPOINT headless 74/290 equipment_loadout_test.gd PASS
+PASS [1/1] equipment_slot_visuals_test.gd (3,56s)
+CHECKPOINT headless 75/290 equipment_slot_visuals_test.gd PASS
+PASS [1/1] equipping_animation_test.gd (5,74s)
+CHECKPOINT headless 76/290 equipping_animation_test.gd PASS
+PASS [1/1] escrow_exit_physics_test.gd (6,16s)
+CHECKPOINT headless 77/290 escrow_exit_physics_test.gd PASS
+PASS [1/1] extended_build_salvage_physics_test.gd (13,3s)
+CHECKPOINT headless 78/290 extended_build_salvage_physics_test.gd PASS
+PASS [1/1] fetch_access_physics_test.gd (12,35s)
+CHECKPOINT headless 79/290 fetch_access_physics_test.gd PASS
+PASS [1/1] fiber_forestry_pool_test.gd (10,88s)
+CHECKPOINT headless 80/290 fiber_forestry_pool_test.gd PASS
+PASS [1/1] fiber_generation_test.gd (13,2s)
+CHECKPOINT headless 81/290 fiber_generation_test.gd PASS
+PASS [1/1] fiber_production_catalog_test.gd (2,53s)
+CHECKPOINT headless 82/290 fiber_production_catalog_test.gd PASS
+PASS [1/1] fiber_production_physics_test.gd (78,25s)
+CHECKPOINT headless 83/290 fiber_production_physics_test.gd PASS
+PASS [1/1] first_game_help_test.gd (4,14s)
+CHECKPOINT headless 84/290 first_game_help_test.gd PASS
+PASS [1/1] first_party_physics_test.gd (150,03s)
+CHECKPOINT headless 85/290 first_party_physics_test.gd PASS
+PASS [1/1] flat_walk_profile_test.gd (17,37s)
+CHECKPOINT headless 86/290 flat_walk_profile_test.gd PASS
+PASS [1/1] floating_island_test.gd (202,35s)
+CHECKPOINT headless 87/290 floating_island_test.gd PASS
+PASS [1/1] forestry_single_claim_test.gd (4,48s)
+CHECKPOINT headless 88/290 forestry_single_claim_test.gd PASS
+PASS [1/1] forestry_zone_physics_test.gd (21,74s)
+CHECKPOINT headless 89/290 forestry_zone_physics_test.gd PASS
+PASS [1/1] forestry_zone_test.gd (6,43s)
+CHECKPOINT headless 90/290 forestry_zone_test.gd PASS
+PASS [1/1] forge_inventory_test.gd (8,08s)
+CHECKPOINT headless 91/290 forge_inventory_test.gd PASS
+PASS [1/1] forge_physics_test.gd (14,77s)
+CHECKPOINT headless 92/290 forge_physics_test.gd PASS
+PASS [1/1] forge_worker_test.gd (8,92s)
+CHECKPOINT headless 93/290 forge_worker_test.gd PASS
+PASS [1/1] forge_world_test.gd (5,4s)
+CHECKPOINT headless 94/290 forge_world_test.gd PASS
+PASS [1/1] fractional_unit_health_test.gd (13,75s)
+CHECKPOINT headless 95/290 fractional_unit_health_test.gd PASS
+PASS [1/1] functional_logistics_test.gd (6,98s)
+CHECKPOINT headless 96/290 functional_logistics_test.gd PASS
+PASS [1/1] furnace_fuel_generation_test.gd (27,11s)
+CHECKPOINT headless 97/290 furnace_fuel_generation_test.gd PASS
+PASS [1/1] furnace_lifecycle_physics_test.gd (40,92s)
+CHECKPOINT headless 98/290 furnace_lifecycle_physics_test.gd PASS
+PASS [1/1] furnace_production_catalog_test.gd (2,72s)
+CHECKPOINT headless 99/290 furnace_production_catalog_test.gd PASS
+PASS [1/1] furnace_production_physics_test.gd (177,96s)
+CHECKPOINT headless 100/290 furnace_production_physics_test.gd PASS
+PASS [1/1] game_command_test.gd (5,87s)
+CHECKPOINT headless 101/290 game_command_test.gd PASS
+PASS [1/1] game_flow_test.gd (58,71s)
+CHECKPOINT headless 102/290 game_flow_test.gd PASS
+PASS [1/1] game_session_test.gd (110,31s)
+CHECKPOINT headless 103/290 game_session_test.gd PASS
+PASS [1/1] gate_physics_test.gd (24,53s)
+CHECKPOINT headless 104/290 gate_physics_test.gd PASS
+PASS [1/1] gate_test.gd (5,88s)
+CHECKPOINT headless 105/290 gate_test.gd PASS
+PASS [1/1] group_destinations_physics_test.gd (37,49s)
+CHECKPOINT headless 106/290 group_destinations_physics_test.gd PASS
+PASS [1/1] group_destinations_test.gd (4,29s)
+CHECKPOINT headless 107/290 group_destinations_test.gd PASS
+PASS [1/1] group_navigation_wait_physics_test.gd (16,72s)
+CHECKPOINT headless 108/290 group_navigation_wait_physics_test.gd PASS
+PASS [1/1] group_navigation_wait_test.gd (12s)
+CHECKPOINT headless 109/290 group_navigation_wait_test.gd PASS
+PASS [1/1] halberdier_loadout_physics_test.gd (22,78s)
+CHECKPOINT headless 110/290 halberdier_loadout_physics_test.gd PASS
+PASS [1/1] halberdier_production_catalog_test.gd (4,01s)
+CHECKPOINT headless 111/290 halberdier_production_catalog_test.gd PASS
+PASS [1/1] halberdier_production_physics_test.gd (28,2s)
+CHECKPOINT headless 112/290 halberdier_production_physics_test.gd PASS
+PASS [1/1] halberdier_rack_dependency_physics_test.gd (27,32s)
+CHECKPOINT headless 113/290 halberdier_rack_dependency_physics_test.gd PASS
+PASS [1/1] heat_dependency_physics_test.gd (62,96s)
+CHECKPOINT headless 114/290 heat_dependency_physics_test.gd PASS
+PASS [1/1] heat_process_test.gd (2,73s)
+CHECKPOINT headless 115/290 heat_process_test.gd PASS
+PASS [1/1] heat_recipe_catalog_test.gd (2,91s)
+CHECKPOINT headless 116/290 heat_recipe_catalog_test.gd PASS
+PASS [1/1] heat_recipe_physics_test.gd (93,07s)
+CHECKPOINT headless 117/290 heat_recipe_physics_test.gd PASS
+PASS [1/1] humanoid_rig_test.gd (5,13s)
+CHECKPOINT headless 118/290 humanoid_rig_test.gd PASS
+PASS [1/1] idle_pickup_stand_test.gd (4,48s)
+CHECKPOINT headless 119/290 idle_pickup_stand_test.gd PASS
+PASS [1/1] intent_priority_physics_test.gd (11,44s)
+CHECKPOINT headless 120/290 intent_priority_physics_test.gd PASS
+PASS [1/1] intent_priority_test.gd (5,33s)
+CHECKPOINT headless 121/290 intent_priority_test.gd PASS
+PASS [1/1] invasion_preparation_save_test.gd (36,45s)
+CHECKPOINT headless 122/290 invasion_preparation_save_test.gd PASS
+PASS [1/1] invasion_waves_test.gd (115,24s)
+CHECKPOINT headless 123/290 invasion_waves_test.gd PASS
+PASS [1/1] laboratory_catalog_test.gd (2,52s)
+CHECKPOINT headless 124/290 laboratory_catalog_test.gd PASS
+PASS [1/1] laboratory_physics_test.gd (187,45s)
+CHECKPOINT headless 125/290 laboratory_physics_test.gd PASS
+PASS [1/1] laboratory_raw_chain_physics_test.gd (202,37s)
+CHECKPOINT headless 126/290 laboratory_raw_chain_physics_test.gd PASS
+PASS [1/1] large_construction_receipt_test.gd (82,27s)
+CHECKPOINT headless 127/290 large_construction_receipt_test.gd PASS
+PASS [1/1] large_navigation_test.gd (9,87s)
+CHECKPOINT headless 128/290 large_navigation_test.gd PASS
+PASS [1/1] large_recipe_inputs_physics_test.gd (38,88s)
+CHECKPOINT headless 129/290 large_recipe_inputs_physics_test.gd PASS
+PASS [1/1] legacy_world_migration_test.gd (6,99s)
+CHECKPOINT headless 130/290 legacy_world_migration_test.gd PASS
+PASS [1/1] line_building_test.gd (13,95s)
+CHECKPOINT headless 131/290 line_building_test.gd PASS
+PASS [1/1] logistics_poc_test.gd (12,41s)
+CHECKPOINT headless 132/290 logistics_poc_test.gd PASS
+PASS [1/1] loose_resource_reachability_test.gd (4,39s)
+CHECKPOINT headless 133/290 loose_resource_reachability_test.gd PASS
+PASS [1/1] machine_shop_catalog_test.gd (2,52s)
+CHECKPOINT headless 134/290 machine_shop_catalog_test.gd PASS
+PASS [1/1] machine_shop_physics_test.gd (94,27s)
+CHECKPOINT headless 135/290 machine_shop_physics_test.gd PASS
+PASS [1/1] map_layout_generation_test.gd (67,99s)
+CHECKPOINT headless 136/290 map_layout_generation_test.gd PASS
+PASS [1/1] map_layout_session_test.gd (82,53s)
+CHECKPOINT headless 137/290 map_layout_session_test.gd PASS
+PASS [1/1] map_layout_startup_physics_test.gd (459,67s)
+CHECKPOINT headless 138/290 map_layout_startup_physics_test.gd PASS
+PASS [1/1] map_start_validator_test.gd (5,62s)
+CHECKPOINT headless 139/290 map_start_validator_test.gd PASS
+PASS [1/1] marker_activity_physics_test.gd (10,27s)
+CHECKPOINT headless 140/290 marker_activity_physics_test.gd PASS
+PASS [1/1] marker_activity_test.gd (7,79s)
+CHECKPOINT headless 141/290 marker_activity_test.gd PASS
+PASS [1/1] marker_command_test.gd (3,47s)
+CHECKPOINT headless 142/290 marker_command_test.gd PASS
+PASS [1/1] marker_crew_checkpoint_physics_test.gd (15,18s)
+CHECKPOINT headless 143/290 marker_crew_checkpoint_physics_test.gd PASS
+PASS [1/1] marker_crew_checkpoint_test.gd (13,87s)
+CHECKPOINT headless 144/290 marker_crew_checkpoint_test.gd PASS
+PASS [1/1] marker_filter_physics_test.gd (9,13s)
+CHECKPOINT headless 145/290 marker_filter_physics_test.gd PASS
+PASS [1/1] marker_filter_test.gd (8,93s)
+CHECKPOINT headless 146/290 marker_filter_test.gd PASS
+PASS [1/1] marker_navigation_wait_physics_test.gd (17,38s)
+CHECKPOINT headless 147/290 marker_navigation_wait_physics_test.gd PASS
+PASS [1/1] marker_navigation_wait_test.gd (5,7s)
+CHECKPOINT headless 148/290 marker_navigation_wait_test.gd PASS
+PASS [1/1] marker_staffing_physics_test.gd (12,47s)
+CHECKPOINT headless 149/290 marker_staffing_physics_test.gd PASS
+PASS [1/1] marker_staffing_test.gd (8,47s)
+CHECKPOINT headless 150/290 marker_staffing_test.gd PASS
+PASS [1/1] marker_worker_limit_physics_test.gd (7,61s)
+CHECKPOINT headless 151/290 marker_worker_limit_physics_test.gd PASS
+PASS [1/1] marker_worker_limit_test.gd (6,08s)
+CHECKPOINT headless 152/290 marker_worker_limit_test.gd PASS
+PASS [1/1] material_balance_test.gd (3,84s)
+CHECKPOINT headless 153/290 material_balance_test.gd PASS
+PASS [1/1] menu_version_test.gd (3,36s)
+CHECKPOINT headless 154/290 menu_version_test.gd PASS
+PASS [1/1] monumental_island_test.gd (37,02s)
+CHECKPOINT headless 155/290 monumental_island_test.gd PASS
+PASS [1/1] monumental_loading_test.gd (20,79s)
+CHECKPOINT headless 156/290 monumental_loading_test.gd PASS
+PASS [1/1] multistorey_build_physics_test.gd (44,24s)
+CHECKPOINT headless 157/290 multistorey_build_physics_test.gd PASS
+PASS [1/1] music_director_test.gd (4,66s)
+CHECKPOINT headless 158/290 music_director_test.gd PASS
+PASS [1/1] natural_startup_physics_test.gd (395,41s)
+CHECKPOINT headless 159/290 natural_startup_physics_test.gd PASS
+PASS [1/1] navigation_poc_test.gd (18,21s)
+CHECKPOINT headless 160/290 navigation_poc_test.gd PASS
+PASS [1/1] navigation_slicing_test.gd (6,06s)
+CHECKPOINT headless 161/290 navigation_slicing_test.gd PASS
+PASS [1/1] new_ui_test.gd (3,92s)
+CHECKPOINT headless 162/290 new_ui_test.gd PASS
+PASS [1/1] orange_crystal_generation_test.gd (26,36s)
+CHECKPOINT headless 163/290 orange_crystal_generation_test.gd PASS
+PASS [1/1] overhang_building_test.gd (15,9s)
+CHECKPOINT headless 164/290 overhang_building_test.gd PASS
+PASS [1/1] parallel_economy_physics_test.gd (109,38s)
+CHECKPOINT headless 165/290 parallel_economy_physics_test.gd PASS
+PASS [1/1] population_physics_test.gd (17,38s)
+CHECKPOINT headless 166/290 population_physics_test.gd PASS
+PASS [1/1] prefab_catalog_test.gd (2,73s)
+CHECKPOINT headless 167/290 prefab_catalog_test.gd PASS
+PASS [1/1] prefab_preview_test.gd (5,33s)
+CHECKPOINT headless 168/290 prefab_preview_test.gd PASS
+PASS [1/1] prefab_world_test.gd (13,41s)
+CHECKPOINT headless 169/290 prefab_world_test.gd PASS
+PASS [1/1] production_dependency_pause_test.gd (4,11s)
+CHECKPOINT headless 170/290 production_dependency_pause_test.gd PASS
+PASS [1/1] production_policy_pause_physics_test.gd (78,45s)
+CHECKPOINT headless 171/290 production_policy_pause_physics_test.gd PASS
+PASS [1/1] production_policy_physics_test.gd (112,11s)
+CHECKPOINT headless 172/290 production_policy_physics_test.gd PASS
+PASS [1/1] production_policy_test.gd (7,07s)
+CHECKPOINT headless 173/290 production_policy_test.gd PASS
+PASS [1/1] production_progress_physics_test.gd (62,27s)
+CHECKPOINT headless 174/290 production_progress_physics_test.gd PASS
+PASS [1/1] production_progress_test.gd (3s)
+CHECKPOINT headless 175/290 production_progress_test.gd PASS
+PASS [1/1] production_queue_hints_test.gd (3,92s)
+CHECKPOINT headless 176/290 production_queue_hints_test.gd PASS
+PASS [1/1] production_queue_physics_test.gd (76,19s)
+CHECKPOINT headless 177/290 production_queue_physics_test.gd PASS
+PASS [1/1] production_queue_test.gd (4,2s)
+CHECKPOINT headless 178/290 production_queue_test.gd PASS
+PASS [1/1] projectile_contact_batch_test.gd (5,39s)
+CHECKPOINT headless 179/290 projectile_contact_batch_test.gd PASS
+PASS [1/1] projectile_contacts_test.gd (2,34s)
+CHECKPOINT headless 180/290 projectile_contacts_test.gd PASS
+PASS [1/1] projectile_context_test.gd (2,43s)
+CHECKPOINT headless 181/290 projectile_context_test.gd PASS
+PASS [1/1] projectile_mesh_contacts_test.gd (2,24s)
+CHECKPOINT headless 182/290 projectile_mesh_contacts_test.gd PASS
+PASS [1/1] projectile_profile_test.gd (2,43s)
+CHECKPOINT headless 183/290 projectile_profile_test.gd PASS
+PASS [1/1] quarry_spiral_test.gd (30,74s)
+CHECKPOINT headless 184/290 quarry_spiral_test.gd PASS
+PASS [1/1] rack_loadout_inspector_test.gd (5,49s)
+CHECKPOINT headless 185/290 rack_loadout_inspector_test.gd PASS
+PASS [1/1] rearm_command_test.gd (10,4s)
+CHECKPOINT headless 186/290 rearm_command_test.gd PASS
+PASS [1/1] recipe_bundle_catalog_test.gd (2,34s)
+CHECKPOINT headless 187/290 recipe_bundle_catalog_test.gd PASS
+PASS [1/1] recipe_bundle_physics_test.gd (32,27s)
+CHECKPOINT headless 188/290 recipe_bundle_physics_test.gd PASS
+PASS [1/1] recipe_bundle_test.gd (4,47s)
+CHECKPOINT headless 189/290 recipe_bundle_test.gd PASS
+PASS [1/1] recipe_policy_physics_test.gd (13,37s)
+CHECKPOINT headless 190/290 recipe_policy_physics_test.gd PASS
+PASS [1/1] recipe_policy_test.gd (7,43s)
+CHECKPOINT headless 191/290 recipe_policy_test.gd PASS
+PASS [1/1] recipe_work_units_physics_test.gd (15,12s)
+CHECKPOINT headless 192/290 recipe_work_units_physics_test.gd PASS
+PASS [1/1] recipe_work_units_test.gd (14,39s)
+CHECKPOINT headless 193/290 recipe_work_units_test.gd PASS
+PASS [1/1] reference_catalog_test.gd (2,62s)
+CHECKPOINT headless 194/290 reference_catalog_test.gd PASS
+PASS [1/1] refund_placement_test.gd (3,46s)
+CHECKPOINT headless 195/290 refund_placement_test.gd PASS
+PASS [1/1] refund_recovery_physics_test.gd (19,29s)
+CHECKPOINT headless 196/290 refund_recovery_physics_test.gd PASS
+PASS [1/1] required_support_test.gd (42,83s)
+CHECKPOINT headless 197/290 required_support_test.gd PASS
+PASS [1/1] resource_identity_test.gd (6,42s)
+CHECKPOINT headless 198/290 resource_identity_test.gd PASS
+PASS [1/1] resource_types_test.gd (6,61s)
+CHECKPOINT headless 199/290 resource_types_test.gd PASS
+PASS [1/1] rope_bridge_catalog_test.gd (2,53s)
+CHECKPOINT headless 200/290 rope_bridge_catalog_test.gd PASS
+PASS [1/1] rope_bridge_physics_test.gd (46,83s)
+CHECKPOINT headless 201/290 rope_bridge_physics_test.gd PASS
+PASS [1/1] rts_camera_test.gd (14,58s)
+CHECKPOINT headless 202/290 rts_camera_test.gd PASS
+PASS [1/1] rts_selection_test.gd (7,62s)
+CHECKPOINT headless 203/290 rts_selection_test.gd PASS
+PASS [1/1] save_entities_test.gd (4,75s)
+CHECKPOINT headless 204/290 save_entities_test.gd PASS
+PASS [1/1] save_load_test.gd (55,19s)
+CHECKPOINT headless 205/290 save_load_test.gd PASS
+PASS [1/1] save_load_ui_test.gd (84,26s)
+CHECKPOINT headless 206/290 save_load_ui_test.gd PASS
+PASS [1/1] save_preferences_test.gd (4,47s)
+CHECKPOINT headless 207/290 save_preferences_test.gd PASS
+PASS [1/1] save_preview_test.gd (12,64s)
+CHECKPOINT headless 208/290 save_preview_test.gd PASS
+PASS [1/1] save_recovery_test.gd (23,86s)
+CHECKPOINT headless 209/290 save_recovery_test.gd PASS
+PASS [1/1] save_slot_details_test.gd (7,16s)
+CHECKPOINT headless 210/290 save_slot_details_test.gd PASS
+PASS [1/1] save_slots_test.gd (16,62s)
+CHECKPOINT headless 211/290 save_slots_test.gd PASS
+PASS [1/1] second_recipe_build_physics_test.gd (15,58s)
+CHECKPOINT headless 212/290 second_recipe_build_physics_test.gd PASS
+PASS [1/1] segment_contact_physics_test.gd (8,26s)
+CHECKPOINT headless 213/290 segment_contact_physics_test.gd PASS
+PASS [1/1] segment_geometry_test.gd (2,53s)
+CHECKPOINT headless 214/290 segment_geometry_test.gd PASS
+PASS [1/1] selection_groups_test.gd (6,88s)
+CHECKPOINT headless 215/290 selection_groups_test.gd PASS
+PASS [1/1] server_chunk_test.gd (53,04s)
+CHECKPOINT headless 216/290 server_chunk_test.gd PASS
+PASS [1/1] session_rng_test.gd (4,85s)
+CHECKPOINT headless 217/290 session_rng_test.gd PASS
+PASS [1/1] settings_manager_test.gd (35,24s)
+CHECKPOINT headless 218/290 settings_manager_test.gd PASS
+PASS [1/1] settings_ui_test.gd (37,35s)
+CHECKPOINT headless 219/290 settings_ui_test.gd PASS
+PASS [1/1] side_build_menu_test.gd (3,63s)
+CHECKPOINT headless 220/290 side_build_menu_test.gd PASS
+PASS [1/1] siege_map_generation_test.gd (62,54s)
+CHECKPOINT headless 221/290 siege_map_generation_test.gd PASS
+PASS [1/1] siege_map_session_test.gd (65,44s)
+CHECKPOINT headless 222/290 siege_map_session_test.gd PASS
+PASS [1/1] siege_map_startup_physics_test.gd (364,84s)
+CHECKPOINT headless 223/290 siege_map_startup_physics_test.gd PASS
+PASS [1/1] siege_pathfinder_test.gd (2,42s)
+CHECKPOINT headless 224/290 siege_pathfinder_test.gd PASS
+PASS [1/1] spatial_audio_mix_test.gd (5,21s)
+CHECKPOINT headless 225/290 spatial_audio_mix_test.gd PASS
+PASS [1/1] spatial_audio_test.gd (6,69s)
+CHECKPOINT headless 226/290 spatial_audio_test.gd PASS
+PASS [1/1] stair_chain_physics_test.gd (27,87s)
+CHECKPOINT headless 227/290 stair_chain_physics_test.gd PASS
+PASS [1/1] stair_navigation_test.gd (8,81s)
+CHECKPOINT headless 228/290 stair_navigation_test.gd PASS
+PASS [1/1] start_balance_test.gd (151,97s)
+CHECKPOINT headless 229/290 start_balance_test.gd PASS
+PASS [1/1] station_recipe_catalog_test.gd (2,25s)
+CHECKPOINT headless 230/290 station_recipe_catalog_test.gd PASS
+PASS [1/1] station_recipe_physics_test.gd (16,51s)
+CHECKPOINT headless 231/290 station_recipe_physics_test.gd PASS
+PASS [1/1] stockpile_filter_physics_test.gd (19,82s)
+CHECKPOINT headless 232/290 stockpile_filter_physics_test.gd PASS
+PASS [1/1] stockpile_filter_test.gd (6,68s)
+CHECKPOINT headless 233/290 stockpile_filter_test.gd PASS
+PASS [1/1] stockpile_integration_test.gd (10,4s)
+CHECKPOINT headless 234/290 stockpile_integration_test.gd PASS
+PASS [1/1] stockpile_navigation_test.gd (2,98s)
+CHECKPOINT headless 235/290 stockpile_navigation_test.gd PASS
+PASS [1/1] stockpile_reroute_test.gd (7,63s)
+CHECKPOINT headless 236/290 stockpile_reroute_test.gd PASS
+PASS [1/1] stone_excavation_return_test.gd (23,17s)
+CHECKPOINT headless 237/290 stone_excavation_return_test.gd PASS
+PASS [1/1] summon_crystal_test.gd (6,13s)
+CHECKPOINT headless 238/290 summon_crystal_test.gd PASS
+PASS [1/1] summon_jobs_test.gd (5,11s)
+CHECKPOINT headless 239/290 summon_jobs_test.gd PASS
+PASS [1/1] summon_ui_test.gd (3,45s)
+CHECKPOINT headless 240/290 summon_ui_test.gd PASS
+PASS [1/1] task_cards_test.gd (7,61s)
+CHECKPOINT headless 241/290 task_cards_test.gd PASS
+PASS [1/1] task_intent_actions_test.gd (42,14s)
+CHECKPOINT headless 242/290 task_intent_actions_test.gd PASS
+PASS [1/1] task_intent_physics_test.gd (60,82s)
+CHECKPOINT headless 243/290 task_intent_physics_test.gd PASS
+PASS [1/1] task_intent_test.gd (10,77s)
+CHECKPOINT headless 244/290 task_intent_test.gd PASS
+PASS [1/1] task_marker_assignment_test.gd (4,95s)
+CHECKPOINT headless 245/290 task_marker_assignment_test.gd PASS
+PASS [1/1] task_marker_test.gd (8,35s)
+CHECKPOINT headless 246/290 task_marker_test.gd PASS
+PASS [1/1] task_marker_worker_test.gd (28,39s)
+CHECKPOINT headless 247/290 task_marker_worker_test.gd PASS
+PASS [1/1] threat_poc_test.gd (6,87s)
+CHECKPOINT headless 248/290 threat_poc_test.gd PASS
+PASS [1/1] tree_logistics_test.gd (5,58s)
+CHECKPOINT headless 249/290 tree_logistics_test.gd PASS
+PASS [1/1] tunnel_physics_test.gd (15,04s)
+CHECKPOINT headless 250/290 tunnel_physics_test.gd PASS
+PASS [1/1] tunnel_test.gd (6,69s)
+CHECKPOINT headless 251/290 tunnel_test.gd PASS
+PASS [1/1] tutorial_progress_test.gd (27,8s)
+CHECKPOINT headless 252/290 tutorial_progress_test.gd PASS
+PASS [1/1] typed_unit_damage_test.gd (11,22s)
+CHECKPOINT headless 253/290 typed_unit_damage_test.gd PASS
+PASS [1/1] ui_scale_settings_test.gd (3,17s)
+CHECKPOINT headless 254/290 ui_scale_settings_test.gd PASS
+PASS [1/1] unit_death_animation_test.gd (4,09s)
+CHECKPOINT headless 255/290 unit_death_animation_test.gd PASS
+PASS [1/1] unit_health_indicator_test.gd (3,91s)
+CHECKPOINT headless 256/290 unit_health_indicator_test.gd PASS
+PASS [1/1] unit_line_of_sight_physics_test.gd (9,84s)
+CHECKPOINT headless 257/290 unit_line_of_sight_physics_test.gd PASS
+PASS [1/1] unit_line_of_sight_test.gd (2,24s)
+CHECKPOINT headless 258/290 unit_line_of_sight_test.gd PASS
+PASS [1/1] unit_order_physics_test.gd (52,42s)
+CHECKPOINT headless 259/290 unit_order_physics_test.gd PASS
+PASS [1/1] unit_order_test.gd (6,32s)
+CHECKPOINT headless 260/290 unit_order_test.gd PASS
+PASS [1/1] unit_regeneration_physics_test.gd (10,86s)
+CHECKPOINT headless 261/290 unit_regeneration_physics_test.gd PASS
+PASS [1/1] unit_regeneration_test.gd (2,26s)
+CHECKPOINT headless 262/290 unit_regeneration_test.gd PASS
+PASS [1/1] unit_selection_details_test.gd (3,91s)
+CHECKPOINT headless 263/290 unit_selection_details_test.gd PASS
+PASS [1/1] unreachable_path_cache_test.gd (2,53s)
+CHECKPOINT headless 264/290 unreachable_path_cache_test.gd PASS
+PASS [1/1] visual_feedback_test.gd (6,97s)
+CHECKPOINT headless 265/290 visual_feedback_test.gd PASS
+PASS [1/1] voxel_chunk_mesher_test.gd (6,03s)
+CHECKPOINT headless 266/290 voxel_chunk_mesher_test.gd PASS
+PASS [1/1] voxel_integrity_job_test.gd (2,52s)
+CHECKPOINT headless 267/290 voxel_integrity_job_test.gd PASS
+PASS [1/1] voxel_poc_test.gd (26,23s)
+CHECKPOINT headless 268/290 voxel_poc_test.gd PASS
+PASS [1/1] warehouse_occupied_delivery_physics_test.gd (21,95s)
+CHECKPOINT headless 269/290 warehouse_occupied_delivery_physics_test.gd PASS
+PASS [1/1] warehouse_stack_test.gd (8,64s)
+CHECKPOINT headless 270/290 warehouse_stack_test.gd PASS
+PASS [1/1] wave_director_test.gd (2,06s)
+CHECKPOINT headless 271/290 wave_director_test.gd PASS
+PASS [1/1] work_diagnostics_physics_test.gd (27,97s)
+CHECKPOINT headless 272/290 work_diagnostics_physics_test.gd PASS
+PASS [1/1] work_diagnostics_test.gd (4,01s)
+CHECKPOINT headless 273/290 work_diagnostics_test.gd PASS
+PASS [1/1] workbench_fiber_chain_physics_test.gd (54,38s)
+CHECKPOINT headless 274/290 workbench_fiber_chain_physics_test.gd PASS
+PASS [1/1] workbench_production_catalog_test.gd (2,15s)
+CHECKPOINT headless 275/290 workbench_production_catalog_test.gd PASS
+PASS [1/1] workbench_production_physics_test.gd (22,34s)
+CHECKPOINT headless 276/290 workbench_production_physics_test.gd PASS
+PASS [1/1] worker_fail_safes_test.gd (18,43s)
+CHECKPOINT headless 277/290 worker_fail_safes_test.gd PASS
+PASS [1/1] worker_role_test.gd (2,06s)
+CHECKPOINT headless 278/290 worker_role_test.gd PASS
+PASS [1/1] worker_traffic_cycle_physics_test.gd (4,56s)
+CHECKPOINT headless 279/290 worker_traffic_cycle_physics_test.gd PASS
+PASS [1/1] worker_traffic_goal_test.gd (2,99s)
+CHECKPOINT headless 280/290 worker_traffic_goal_test.gd PASS
+PASS [1/1] worker_traffic_haul_physics_test.gd (9,65s)
+CHECKPOINT headless 281/290 worker_traffic_haul_physics_test.gd PASS
+PASS [1/1] worker_traffic_physics_test.gd (9,66s)
+CHECKPOINT headless 282/290 worker_traffic_physics_test.gd PASS
+PASS [1/1] worker_traffic_return_physics_test.gd (12,99s)
+CHECKPOINT headless 283/290 worker_traffic_return_physics_test.gd PASS
+PASS [1/1] worker_traffic_siding_physics_test.gd (7,17s)
+CHECKPOINT headless 284/290 worker_traffic_siding_physics_test.gd PASS
+PASS [1/1] worker_traffic_stairs_physics_test.gd (16,05s)
+CHECKPOINT headless 285/290 worker_traffic_stairs_physics_test.gd PASS
+PASS [1/1] worker_traffic_test.gd (2,71s)
+CHECKPOINT headless 286/290 worker_traffic_test.gd PASS
+PASS [1/1] world_generation_test.gd (20,06s)
+CHECKPOINT headless 287/290 world_generation_test.gd PASS
+PASS [1/1] world_minimap_test.gd (12,15s)
+CHECKPOINT headless 288/290 world_minimap_test.gd PASS
+PASS [1/1] world_seed_input_test.gd (2,06s)
+CHECKPOINT headless 289/290 world_seed_input_test.gd PASS
+PASS [1/1] world_seed_session_test.gd (65,3s)
+CHECKPOINT headless 290/290 world_seed_session_test.gd PASS

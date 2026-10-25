@@ -1,0 +1,34 @@
+{
+  "contacts": [
+    {
+      "cell": "(10, 0, 6)",
+      "id": 2,
+      "in_melee": true,
+      "moving": false,
+      "path": [],
+      "position": "(2.499797, 1.000877, -1.5)",
+      "state": 9
+    },
+    {
+      "cell": "(10, 0, 8)",
+      "id": 5,
+      "in_melee": true,
+      "moving": false,
+      "path": [],
+      "position": "(2.499934, 1.000877, 0.500001)",
+      "state": 8
+    },
+    {
+      "cell": "(9, 0, 7)",
+      "id": 6,
+      "in_melee": true,
+      "moving": false,
+      "path": [],
+      "position": "(1.49989, 1.000877, -0.5)",
+      "state": 9
+    }
+  ],
+  "dummy_max_health": 1000.0,
+  "enemy_cell": "(10, 0, 7)",
+  "enemy_health": 950.0
+}

@@ -1,0 +1,16 @@
+{
+  "at_utc": "2026-10-24T01:52:52.205034+00:00",
+  "accepted": true,
+  "scope": "Actual normal Windows588 PCK startup frame11 explicitly viewed at native1280x800",
+  "frame": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset24-windows588-v1\\evidence\\normal-boot\\frame00000011.png",
+    "sha256": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3"
+  },
+  "observations": [
+    "BLOCKHOLD and application0.1.0-dev visible",
+    "Seed, mode, island, Start, slot/autosave, Load, Options and Quit fit centered panel",
+    "No error screen or test instrumentation visible"
+  ],
+  "acceptance_sha256": "f54ec078821a56e51514ed7a6ff0978d43c6e4a34432c69a0b8a63223bf09fae",
+  "historical_misdated_proof_preserved": "output\\resume-2026-10-23-reset24-windows588-release-acceptance.json"
+}

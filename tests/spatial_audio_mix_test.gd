@@ -2,7 +2,7 @@ extends SceneTree
 ## Godot DSP integration: listener, stereo panning, limiter and pause.
 ## --headless --audio-driver Dummy --path . --script res://tests/spatial_audio_mix_test.gd
 
-const Manager = preload("res://scripts/audio_manager.gd")
+const Manager = preload("res://scripts/system/audio_manager.gd")
 var checks := 0
 var failures := 0
 var audio: Node

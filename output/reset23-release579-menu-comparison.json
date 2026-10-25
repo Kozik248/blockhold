@@ -1,0 +1,7 @@
+{
+  "image": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset23-windows579-v1\\evidence\\normal-boot\\frame00000011.png",
+  "sha256": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+  "exact_same_png_as_prior_reviewed_menu": true,
+  "prior_menu_proof": "output/reset23-release575-menu-comparison.json",
+  "scope": "Ordinary actual579 menu startup. Gameplay first-defender frame separately viewed and accepted."
+}

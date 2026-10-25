@@ -1,0 +1,74 @@
+{
+  "actual_pickup": "(5, 0, 11)",
+  "alternative": "(5, 0, 11)",
+  "first_pickup": "(4, 0, 12)",
+  "holder_cell": "(4, 0, 12)",
+  "moving": true,
+  "ore_id": 7,
+  "picked": true,
+  "plank_id": 8,
+  "task": {
+    "automatic": false,
+    "consumed": false,
+    "delivered": [
+      3
+    ],
+    "delivered_positions": [
+      "(8.5, 1.5, 9.5)"
+    ],
+    "delivered_resource_ids": [
+      7
+    ],
+    "dependencies": [],
+    "dependency_of": -1,
+    "id": 1,
+    "input_index": 1,
+    "inputs": [
+      {
+        "logical_id": 7,
+        "loose": false,
+        "material": 3,
+        "token": -2,
+        "withdrawn": true
+      },
+      {
+        "logical_id": 8,
+        "loose": false,
+        "material": 6,
+        "token": -3,
+        "withdrawn": true
+      }
+    ],
+    "intent_active": true,
+    "intent_id": 9,
+    "intent_material": 0,
+    "intent_priority": 0,
+    "intent_target_id": 4,
+    "loose_build_resource": false,
+    "owner_id": 110209533984,
+    "recipe_key": "forge.sword",
+    "required_material": 6,
+    "requirements": [
+      3,
+      6
+    ],
+    "resource_withdrawn": true,
+    "state": 1,
+    "station_id": 14,
+    "station_state": {
+      "construction_id": 4,
+      "id": 14,
+      "material": 2,
+      "materials": [
+        2,
+        2
+      ],
+      "rotation": 0
+    },
+    "target_cell": "(8, 1, 9)",
+    "type": 5,
+    "work_seconds": 0.0
+  },
+  "traffic_waiting": false,
+  "worker_cell": "(5, 0, 11)"
+}

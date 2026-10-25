@@ -1,0 +1,37 @@
+extends "res://tests/fiber_production_physics_test.gd"
+const TABLE := Vector3i(6,1,8)
+const OVEN := Vector3i(8,1,8)
+func burning() -> Dictionary:
+ for task:Dictionary in world.get_task_manager().tasks:
+  if task.has("heat_dependency") and task.has("heat_state") and task.heat_state.burning_fuel_id > 0 and task.heat_state.burn_elapsed > 0.1:return task
+ return {}
+func run() -> void:
+ var scene := Fixture.create(self,true)
+ current_scene = scene
+ world = scene.get_node("VoxelWorldManager")
+ world._register_block(TABLE,C.BlockType.WORKBENCH,0,C.BlockType.WOOD_PLANK)
+ world._register_block(OVEN,C.BlockType.FURNACE,0,C.BlockType.STONE)
+ for x in [2,4,6,8,10,12,14]:world._register_block(Vector3i(x,0,12),C.BlockType.STOCKPILE,0,C.BlockType.WOOD_PLANK)
+ Fixture.sync(world)
+ freeze_workers(true)
+ for material:int in [3,3,3,3,3,3,3,3,3,3,214,214]:check(world.deposit_resource(material as C.BlockType) != null,"actual raw fuel and ore fund dependent production")
+ check(world.execute_game_command(world.make_world_command(Cmd.Kind.CRAFT,TABLE,{"batches":1,"recipe_key":"workbench.kettle_hat"})).accepted == 1,"normal downstream cap job creates stable owner")
+ freeze_workers(false)
+ var started := await until(func():return not burning().is_empty(),120.0)
+ check(started,"actual automatic heat reaches a partly paid burn")
+ if not started:printerr("PROGRESS TRACE ",world.get_task_manager().tasks);scene.free();quit(1);return
+ freeze_workers(true)
+ var task := burning()
+ var panel := scene.get_node("MainHUD").production_queue_panel
+ panel.show()
+ panel.policy_view = false
+ panel.refresh(world.get_task_manager())
+ var row:Control = panel._row_nodes[int(task.intent_id)]
+ check(not row.get_node("Pause").visible and not row.get_node("Cancel").visible and not row.get_node("Priority").visible,"automatic heat row never offers independent controls that its owner rejects")
+ check(world.get_task_manager().edit_intent(int(task.intent_id),false) == false,"existing simulation rightly refuses editing automatic child independently")
+ var before := world.serialize()
+ for iteration in range(20):panel.refresh(world.get_task_manager())
+ check(world.serialize() == before,"queue refresh does not spend fuel, allocate identities or edit intents")
+ scene.free()
+ print("%s: paid production progress (%d checks, %d failures)."%["PASS" if failures == 0 else "FAIL",checks,failures])
+ quit(0 if failures == 0 else 1)

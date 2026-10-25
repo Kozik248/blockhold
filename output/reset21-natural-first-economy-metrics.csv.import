@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://d0tsu2moump68"
+
+[deps]
+
+files=["res://output/reset21-natural-first-economy-metrics.seed.translation", "res://output/reset21-natural-first-economy-metrics.elapsed.translation", "res://output/reset21-natural-first-economy-metrics.stone.translation", "res://output/reset21-natural-first-economy-metrics.mine.translation", "res://output/reset21-natural-first-economy-metrics.station.translation", "res://output/reset21-natural-first-economy-metrics.logs.translation", "res://output/reset21-natural-first-economy-metrics.planks.translation"]
+
+source_file="res://output/reset21-natural-first-economy-metrics.csv"
+dest_files=["res://output/reset21-natural-first-economy-metrics.seed.translation", "res://output/reset21-natural-first-economy-metrics.elapsed.translation", "res://output/reset21-natural-first-economy-metrics.stone.translation", "res://output/reset21-natural-first-economy-metrics.mine.translation", "res://output/reset21-natural-first-economy-metrics.station.translation", "res://output/reset21-natural-first-economy-metrics.logs.translation", "res://output/reset21-natural-first-economy-metrics.planks.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

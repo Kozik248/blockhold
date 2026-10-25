@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-10-23T14:37:13.126030+00:00",
+  "source_count": 574,
+  "source_changed": false,
+  "test_passed": false,
+  "checks": 79,
+  "failures": 1,
+  "first_defender_completed": false,
+  "guard_order_executed": false,
+  "outcome": "DEFEAT",
+  "match_end_game_seconds": 388.683333333309,
+  "crystal_health": 0,
+  "total_spawned": 2,
+  "total_defeated": 0,
+  "placement": {
+    "carpenter": "(33, 41, 62)",
+    "forge": "(33, 41, 64)",
+    "rack": "(34, 41, 64)"
+  },
+  "diagnosis": "Saved state restored successfully. Every civilian _find_approach for pending Forge BUILD at33,41,64 returns(-1,-1,-1), including clear-approach query. Adjacent rack34,41,64 is built. No conclusion about efficacy of crystal guard order: first knight not reached, guard never executed. New separated-site strategy is an authored candidate, not reference fact.",
+  "access_proof": ".godot\\natural-invasion-guard-reset22\\output\\natural-guard-station-access.json",
+  "evidence_archive": {
+    "path": "output\\reset22-natural-invasion-guard-sources-and-evidence.zip",
+    "sha256": "3eb2b281489de7c4669c249d4daf46c2609755d32f7e586ab37d582a8c7be488"
+  },
+  "whole_plan_completed": false
+}

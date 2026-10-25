@@ -1,0 +1,23 @@
+{
+  "interrupted_after_first_suite": true,
+  "resume_completed_two_actual_engine_suites": true,
+  "first_suite_not_repeated": true,
+  "changed_log_rejected": true,
+  "changed_source_rejected_before_launch": true,
+  "complete_resume_reuses_both_parts": true,
+  "controller_sha256": "71abb4b2eb357b838cdc2ca2ff91ec1988eb54d5853619a3aec18f317f7e20d9",
+  "report": ".godot\\coherent-validation-reset18\\output\\reset18-controller-smoke-headless.json",
+  "no_source_mutation_remaining": true,
+  "concurrent_group_locks": {
+    "headless": {
+      "duplicate_rejected_before_suite_launch": true,
+      "stderr": "FAIL: checkpointed regression: Checkpoint controller already active for this group",
+      "existing_report": ".godot\\coherent-validation-reset18\\output\\reset18-current538-full-headless.json"
+    },
+    "gpu": {
+      "duplicate_rejected_before_suite_launch": true,
+      "stderr": "FAIL: checkpointed regression: Checkpoint controller already active for this group",
+      "existing_report": ".godot\\coherent-validation-reset18\\output\\reset18-current538-full-gpu.json"
+    }
+  }
+}

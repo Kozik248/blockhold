@@ -1,5 +1,5 @@
 extends SceneTree
-const Rng = preload("res://scripts/session_rng.gd")
+const Rng = preload("res://scripts/system/session_rng.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 var _checks := 0
 var _failures := 0

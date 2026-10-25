@@ -1,0 +1,9 @@
+{
+  "accepted": true,
+  "image": "D:\\GoDot\\blockhold\\.godot\\version-label-reset21\\output\\menu-version.png",
+  "image_sha256": "72ae327c02c895482ad6cd49a72afbb2f60226c7002ae1795f3dcb9570b9ec2f",
+  "main_menu_sha256": "9ef493f1623f5fd9baaf70d725db30cecb43828d3b1e9efafb96d0f86ad3ffcd",
+  "project_sha256": "5f30e79ce3ed109af6b9043fde481d29632a701756a32e3db50cfcfaba3550e4",
+  "version": "0.1.0-dev",
+  "review": "Native1.5 UI screenshot: version legible below subtitle inside bounded scrolling card. Actual menu-scroll native tests verify final actions remain reachable across four scales and minimum viewport."
+}

@@ -3,8 +3,8 @@ extends SceneTree
 ## Omit --headless; optional -- --capture exports output/deconstruction.png.
 
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const I = preload("res://scripts/structural_integrity_manager.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
 const BRICK := Vector3i(7, 1, 10)
 const FORGE := Vector3i(11, 1, 10)
 const NATURAL := Vector3i(5, 1, 10)

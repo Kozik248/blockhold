@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "origin": "installed_serialized_physics_settings",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\globalgamemanagers",
+    "sha256": "4af8519996d58912af7392a321c7d60b2d2cf3f8b1827efd76c3f4533121e081"
+  },
+  "reader_versions": {
+    "UnityPy": "1.25.4"
+  },
+  "settings": [
+    {
+      "object_type": "PhysicsManager",
+      "class_id": 55,
+      "path_id": 10,
+      "serialized_project_default_gravity": {
+        "x": 0.0,
+        "y": -9.8100004196167,
+        "z": 0.0
+      },
+      "runtime_gravity": null,
+      "runtime_overrides_observed": false
+    }
+  ],
+  "notes": [
+    "Only the serialized gravity vector and object locator are exported; no assets are copied and no game methods are executed.",
+    "This is the stored project default, not an observed runtime Physics.gravity value. Game initialization or mode logic can override it before ProjectilePhysics snapshots its Y component.",
+    "Float32 values are preserved without rounding to a convenient decimal. Prototype physics and default balance are unchanged."
+  ]
+}

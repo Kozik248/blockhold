@@ -1,0 +1,22 @@
+{
+  "scope": "Nine focused CPU suites including real Jolt occupied-guard defense; full GPU and long natural matches are separate.",
+  "passed": true,
+  "engine_version": "4.7.2.stable.steam.ed1daf0bf",
+  "selected": [
+    "economy_catalog_test.gd",
+    "prefab_catalog_test.gd",
+    "game_command_test.gd",
+    "unit_order_test.gd",
+    "wave_director_test.gd",
+    "game_session_test.gd",
+    "save_entities_test.gd",
+    "tutorial_progress_test.gd",
+    "defend_occupied_anchor_physics_test.gd"
+  ],
+  "report": "D:\\GoDot\\blockhold\\output\\ci\\20261023-211010-035-05be783d\\regression.json",
+  "runner_exit_code": 0,
+  "source_count": 579,
+  "wrapper_sha256": "CB5DE52231A9B16DFAFDE1641E59CBD760A53DAD61D5EF9E1E21C39B4043B656",
+  "user_data_isolation": "CI import profile and regression per-suite profiles; original environment restored in finally.",
+  "whole_plan_completed": false
+}

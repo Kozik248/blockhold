@@ -1,0 +1,2997 @@
+{
+	"checked_on": "2026-10-12",
+	"engine": "4.7.2-stable (steam)",
+	"historical_facts": [
+		{
+			"id": "H-STOCKPILE",
+			"locator": "IMPROVEMENTS / Stockpile costs",
+			"source_id": "CS-110",
+			"subject": "stockpile",
+			"values": {
+				"build_cost": {
+					"plank": 1.0
+				}
+			}
+		},
+		{
+			"id": "H-TOOLRACK",
+			"locator": "IMPROVEMENTS / Toolrack costs",
+			"source_id": "CS-110",
+			"subject": "toolrack",
+			"values": {
+				"build_cost": {
+					"plank": 3.0
+				}
+			}
+		},
+		{
+			"id": "H-SIGHT",
+			"locator": "IMPROVEMENTS / Line of sight",
+			"source_id": "CS-110",
+			"subject": "visibility",
+			"values": {
+				"distance_voxels": 50.0
+			}
+		},
+		{
+			"id": "H-STAIRS",
+			"locator": "NEW STUFF / stairs type bricks",
+			"source_id": "CS-110",
+			"subject": "stairs_family",
+			"values": {
+				"new_variants": 6.0
+			}
+		},
+		{
+			"id": "H-CLASSES",
+			"locator": "IMPROVEMENTS / Bricktron class list",
+			"source_id": "CS-110",
+			"subject": "military_classes",
+			"values": {
+				"names": [
+					"Knight",
+					"Archer",
+					"Halberdier",
+					"Arbalist",
+					"Artificer",
+					"Alchemist"
+				]
+			}
+		},
+		{
+			"id": "H-RICKETY",
+			"locator": "FULL CHANGELOGS / Rickety door",
+			"source_id": "CS-1110",
+			"subject": "rickety_door",
+			"values": {
+				"build_cost": {
+					"plank": 3.0
+				},
+				"hp_relative_to_regular": 0.5
+			}
+		},
+		{
+			"id": "H-REINFORCED",
+			"locator": "FULL CHANGELOGS / Reinforced door",
+			"source_id": "CS-1110",
+			"subject": "reinforced_door",
+			"values": {
+				"build_cost": {
+					"iron_ingot": 3.0,
+					"plank": 3.0
+				},
+				"hp_relative_to_regular": 2.0
+			}
+		},
+		{
+			"id": "H-CATAPULT",
+			"locator": "Automatic loading, firing and aiming paragraphs",
+			"source_id": "CS-117",
+			"subject": "catapult",
+			"values": {
+				"automatic_stockpiled_barrel_loading": true,
+				"worker_required_to_aim": false,
+				"worker_required_to_fire": false
+			}
+		},
+		{
+			"id": "H-LIBRARY",
+			"locator": "FULL CHANGELOGS / Blueprint Library",
+			"source_id": "CS-119",
+			"subject": "blueprint_library",
+			"values": {
+				"save_share_subscribe": true
+			}
+		},
+		{
+			"id": "H-DECOR-MENU",
+			"locator": "Added decorative blocks to the pie menu",
+			"source_id": "CS-1110A",
+			"subject": "decorations",
+			"values": {
+				"in_pie_menu": true
+			}
+		}
+	],
+	"records": [
+		{
+			"acceptance": "Obróć cztery razy; sprawdź obrys, kolizję, koszt, dostęp i odzysk po rozbiórce/odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/small_block.tscn",
+					"res://scripts/block_definition.gd"
+				],
+				"values": {
+					"build_cost": [
+						2
+					],
+					"byte_id": 2,
+					"dimensions": [
+						1,
+						1,
+						1
+					],
+					"functional": false,
+					"geometry": [
+						{
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"size": [
+								1.0,
+								1.0,
+								1.0
+							]
+						}
+					],
+					"hp_model": null,
+					"navigation_obstacle": false,
+					"rotations": 4
+				}
+			},
+			"id": "BH-BLOCK-2",
+			"kind": "block",
+			"name": "Mały Klocek",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Obróć cztery razy; sprawdź obrys, kolizję, koszt, dostęp i odzysk po rozbiórce/odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/brick.tscn",
+					"res://scripts/block_definition.gd"
+				],
+				"values": {
+					"build_cost": [
+						2
+					],
+					"byte_id": 9,
+					"dimensions": [
+						2,
+						1,
+						1
+					],
+					"functional": false,
+					"geometry": [
+						{
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"size": [
+								2.0,
+								1.0,
+								1.0
+							]
+						}
+					],
+					"hp_model": null,
+					"navigation_obstacle": false,
+					"rotations": 4
+				}
+			},
+			"id": "BH-BLOCK-9",
+			"kind": "block",
+			"name": "Duży Klocek (Cegła)",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Obróć cztery razy; sprawdź obrys, kolizję, koszt, dostęp i odzysk po rozbiórce/odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/stockpile.tscn",
+					"res://scripts/block_definition.gd"
+				],
+				"values": {
+					"build_cost": [
+						6
+					],
+					"byte_id": 10,
+					"dimensions": [
+						1,
+						1,
+						1
+					],
+					"functional": true,
+					"geometry": [
+						{
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"size": [
+								1.0,
+								0.150000005960464,
+								1.0
+							]
+						}
+					],
+					"hp_model": null,
+					"navigation_obstacle": false,
+					"rotations": 4
+				}
+			},
+			"id": "BH-BLOCK-10",
+			"kind": "block",
+			"name": "Magazyn",
+			"reference": {
+				"historical_facts": [
+					"H-STOCKPILE"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Obróć cztery razy; sprawdź obrys, kolizję, koszt, dostęp i odzysk po rozbiórce/odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/stairs.tscn",
+					"res://scripts/block_definition.gd"
+				],
+				"values": {
+					"build_cost": [
+						6
+					],
+					"byte_id": 11,
+					"dimensions": [
+						1,
+						1,
+						1
+					],
+					"functional": false,
+					"geometry": [
+						{
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"size": [
+								1.0,
+								0.5,
+								1.0
+							]
+						},
+						{
+							"position": [
+								0.0,
+								0.5,
+								0.0
+							],
+							"size": [
+								1.0,
+								0.5,
+								0.5
+							]
+						}
+					],
+					"hp_model": null,
+					"navigation_obstacle": false,
+					"rotations": 4
+				}
+			},
+			"id": "BH-BLOCK-11",
+			"kind": "block",
+			"name": "Schody",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Obróć cztery razy; sprawdź obrys, kolizję, koszt, dostęp i odzysk po rozbiórce/odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/weapon_rack.tscn",
+					"res://scripts/block_definition.gd"
+				],
+				"values": {
+					"build_cost": [
+						6
+					],
+					"byte_id": 12,
+					"dimensions": [
+						1,
+						1,
+						1
+					],
+					"functional": true,
+					"geometry": [
+						{
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"size": [
+								1.0,
+								1.0,
+								1.0
+							]
+						}
+					],
+					"hp_model": null,
+					"navigation_obstacle": false,
+					"rotations": 4
+				}
+			},
+			"id": "BH-BLOCK-12",
+			"kind": "block",
+			"name": "Stojak na Broń",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Obróć cztery razy; sprawdź obrys, kolizję, koszt, dostęp i odzysk po rozbiórce/odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/chopping_block.tscn",
+					"res://scripts/block_definition.gd"
+				],
+				"values": {
+					"build_cost": [
+						2
+					],
+					"byte_id": 13,
+					"dimensions": [
+						1,
+						1,
+						1
+					],
+					"functional": true,
+					"geometry": [
+						{
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"size": [
+								1.0,
+								1.0,
+								1.0
+							]
+						}
+					],
+					"hp_model": null,
+					"navigation_obstacle": true,
+					"rotations": 4
+				}
+			},
+			"id": "BH-BLOCK-13",
+			"kind": "block",
+			"name": "Pień Cieśli",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Dostarcz składniki; zmierz czas, policz wynik i zwrot po anulowaniu oraz odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/chopping_block.tscn",
+					"res://scripts/economy_catalog.gd",
+					"res://data/economy_catalog.json"
+				],
+				"values": {
+					"inputs": [
+						5
+					],
+					"output_byte_id": 6,
+					"output_count": 2,
+					"recipe_key": "carpentry.planks",
+					"seconds": 2.0,
+					"station_byte_id": 13,
+					"work_units": null
+				}
+			},
+			"id": "BH-RECIPE-13",
+			"kind": "recipe",
+			"name": "1 kłoda → 2 deski",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"cancellation": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"inputs": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"outputs": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"production_modes": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"seconds": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"station": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Obróć cztery razy; sprawdź obrys, kolizję, koszt, dostęp i odzysk po rozbiórce/odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/forge.tscn",
+					"res://scripts/block_definition.gd"
+				],
+				"values": {
+					"build_cost": [
+						2,
+						2
+					],
+					"byte_id": 14,
+					"dimensions": [
+						1,
+						1,
+						1
+					],
+					"functional": true,
+					"geometry": [
+						{
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"size": [
+								1.0,
+								1.0,
+								1.0
+							]
+						}
+					],
+					"hp_model": null,
+					"navigation_obstacle": true,
+					"rotations": 4
+				}
+			},
+			"id": "BH-BLOCK-14",
+			"kind": "block",
+			"name": "Kuźnia",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Dostarcz składniki; zmierz czas, policz wynik i zwrot po anulowaniu oraz odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/forge.tscn",
+					"res://scripts/economy_catalog.gd",
+					"res://data/economy_catalog.json"
+				],
+				"values": {
+					"inputs": [
+						3,
+						6
+					],
+					"output_byte_id": 7,
+					"output_count": 1,
+					"recipe_key": "forge.sword",
+					"seconds": 2.0,
+					"station_byte_id": 14,
+					"work_units": null
+				}
+			},
+			"id": "BH-RECIPE-14",
+			"kind": "recipe",
+			"name": "1 ruda + 1 deska → 1 miecz",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"cancellation": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"inputs": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"outputs": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"production_modes": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"seconds": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"station": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Obróć cztery razy; sprawdź obrys, kolizję, koszt, dostęp i odzysk po rozbiórce/odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/blocks/gate.tscn",
+					"res://scripts/block_definition.gd"
+				],
+				"values": {
+					"build_cost": [
+						6,
+						6,
+						6
+					],
+					"byte_id": 240,
+					"dimensions": [
+						1,
+						2,
+						1
+					],
+					"functional": true,
+					"geometry": [
+						{
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"size": [
+								0.150000005960464,
+								2.0,
+								1.0
+							]
+						},
+						{
+							"position": [
+								0.850000023841858,
+								0.0,
+								0.0
+							],
+							"size": [
+								0.149999976158142,
+								2.0,
+								1.0
+							]
+						},
+						{
+							"position": [
+								0.0,
+								1.79999995231628,
+								0.0
+							],
+							"size": [
+								1.0,
+								0.200000047683716,
+								1.0
+							]
+						},
+						{
+							"position": [
+								0.150000005960464,
+								0.0,
+								0.420000016689301
+							],
+							"size": [
+								0.700000047683716,
+								1.79999995231628,
+								0.159999966621399
+							]
+						}
+					],
+					"hp_model": null,
+					"navigation_obstacle": false,
+					"rotations": 4
+				}
+			},
+			"id": "BH-BLOCK-240",
+			"kind": "block",
+			"name": "Brama drewniana",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Policz źródło/drop, transport, stos i zwrot po śmierci, pełnym magazynie oraz odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scripts/block_catalog.gd",
+					"res://scripts/warehouse_inventory.gd",
+					"res://scripts/economy_catalog.gd",
+					"res://data/economy_catalog.json"
+				],
+				"values": {
+					"byte_id": 1,
+					"normal_economy": false,
+					"resource_key": "stone",
+					"shape_size": [
+						0.400000005960464,
+						0.400000005960464,
+						0.400000005960464
+					],
+					"stack_count": 4
+				}
+			},
+			"id": "BH-RESOURCE-1",
+			"kind": "resource",
+			"name": "Ziemia — zgodność dawnych zapisów",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"carry_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"death_return": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"drop_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"source": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"stack_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Policz źródło/drop, transport, stos i zwrot po śmierci, pełnym magazynie oraz odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scripts/block_catalog.gd",
+					"res://scripts/warehouse_inventory.gd",
+					"res://scripts/economy_catalog.gd",
+					"res://data/economy_catalog.json"
+				],
+				"values": {
+					"byte_id": 2,
+					"normal_economy": true,
+					"resource_key": "stone",
+					"shape_size": [
+						0.400000005960464,
+						0.400000005960464,
+						0.400000005960464
+					],
+					"stack_count": 4
+				}
+			},
+			"id": "BH-RESOURCE-2",
+			"kind": "resource",
+			"name": "Kamień",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"carry_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"death_return": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"drop_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"source": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"stack_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Policz źródło/drop, transport, stos i zwrot po śmierci, pełnym magazynie oraz odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scripts/block_catalog.gd",
+					"res://scripts/warehouse_inventory.gd",
+					"res://scripts/economy_catalog.gd",
+					"res://data/economy_catalog.json"
+				],
+				"values": {
+					"byte_id": 3,
+					"normal_economy": true,
+					"resource_key": "ore",
+					"shape_size": [
+						0.400000005960464,
+						0.400000005960464,
+						0.400000005960464
+					],
+					"stack_count": 4
+				}
+			},
+			"id": "BH-RESOURCE-3",
+			"kind": "resource",
+			"name": "Ruda",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"carry_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"death_return": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"drop_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"source": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"stack_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Policz źródło/drop, transport, stos i zwrot po śmierci, pełnym magazynie oraz odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scripts/block_catalog.gd",
+					"res://scripts/warehouse_inventory.gd",
+					"res://scripts/economy_catalog.gd",
+					"res://data/economy_catalog.json"
+				],
+				"values": {
+					"byte_id": 4,
+					"normal_economy": false,
+					"resource_key": "ore",
+					"shape_size": [
+						0.400000005960464,
+						0.400000005960464,
+						0.400000005960464
+					],
+					"stack_count": 4
+				}
+			},
+			"id": "BH-RESOURCE-4",
+			"kind": "resource",
+			"name": "Historyczny złoty blok",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"carry_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"death_return": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"drop_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"source": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"stack_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Policz źródło/drop, transport, stos i zwrot po śmierci, pełnym magazynie oraz odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scripts/block_catalog.gd",
+					"res://scripts/warehouse_inventory.gd",
+					"res://scripts/economy_catalog.gd",
+					"res://data/economy_catalog.json"
+				],
+				"values": {
+					"byte_id": 5,
+					"normal_economy": true,
+					"resource_key": "wood_log",
+					"shape_size": [
+						0.379999995231628,
+						0.239999994635582,
+						0.379999995231628
+					],
+					"stack_count": 4
+				}
+			},
+			"id": "BH-RESOURCE-5",
+			"kind": "resource",
+			"name": "Kłoda",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"carry_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"death_return": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"drop_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"source": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"stack_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Policz źródło/drop, transport, stos i zwrot po śmierci, pełnym magazynie oraz odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scripts/block_catalog.gd",
+					"res://scripts/warehouse_inventory.gd",
+					"res://scripts/economy_catalog.gd",
+					"res://data/economy_catalog.json"
+				],
+				"values": {
+					"byte_id": 6,
+					"normal_economy": true,
+					"resource_key": "wood_plank",
+					"shape_size": [
+						0.379999995231628,
+						0.119999997317791,
+						0.379999995231628
+					],
+					"stack_count": 4
+				}
+			},
+			"id": "BH-RESOURCE-6",
+			"kind": "resource",
+			"name": "Deska",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"carry_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"death_return": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"drop_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"source": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"stack_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Policz źródło/drop, transport, stos i zwrot po śmierci, pełnym magazynie oraz odczycie.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scripts/block_catalog.gd",
+					"res://scripts/warehouse_inventory.gd",
+					"res://scripts/economy_catalog.gd",
+					"res://data/economy_catalog.json"
+				],
+				"values": {
+					"byte_id": 7,
+					"normal_economy": true,
+					"resource_key": "sword",
+					"shape_size": [
+						0.379999995231628,
+						0.119999997317791,
+						0.379999995231628
+					],
+					"stack_count": 4
+				}
+			},
+			"id": "BH-RESOURCE-7",
+			"kind": "resource",
+			"name": "Miecz",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"carry_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"death_return": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"drop_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"source": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"stack_count": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Zmierz marsz, rolę i starcie; sprawdź koszt wyposażenia i powrót do pracy.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/worker.tscn",
+					"res://scripts/worker_ai.gd",
+					"res://scripts/equipment_catalog.gd",
+					"res://data/equipment_catalog.json"
+				],
+				"values": {
+					"armor_model": null,
+					"attack_seconds": null,
+					"damage": null,
+					"equipment_item": "",
+					"equipment_key": "",
+					"equipment_quantity": 0,
+					"max_health": 100.0,
+					"move_speed": 1.5,
+					"sense_radius": null
+				}
+			},
+			"id": "BH-CIVILIAN",
+			"kind": "unit",
+			"name": "Cywil",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"ammo": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"armor": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"range": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"regeneration": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Zmierz marsz, rolę i starcie; sprawdź koszt wyposażenia i powrót do pracy.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/worker.tscn",
+					"res://scripts/worker_ai.gd",
+					"res://scripts/equipment_catalog.gd",
+					"res://data/equipment_catalog.json"
+				],
+				"values": {
+					"armor_model": null,
+					"attack_seconds": 1.5,
+					"damage": 25,
+					"equipment_item": "sword",
+					"equipment_key": "knight.sword",
+					"equipment_quantity": 1,
+					"max_health": 100.0,
+					"move_speed": 1.5,
+					"sense_radius": 8.0
+				}
+			},
+			"id": "BH-KNIGHT",
+			"kind": "unit",
+			"name": "Rycerz",
+			"reference": {
+				"historical_facts": [
+					"H-CLASSES"
+				],
+				"measurements": {
+					"ammo": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"armor": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"range": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"regeneration": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Zmierz ruch, starcie, przebicie muru i atak Kryształu.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scenes/enemy.tscn",
+					"res://scripts/enemy_ai.gd"
+				],
+				"values": {
+					"crystal_damage": 10,
+					"crystal_seconds": 1.0,
+					"max_health": 80.0,
+					"melee_damage": 20,
+					"melee_seconds": 1.5,
+					"move_speed": 1.2,
+					"wall_seconds": 2.0
+				}
+			},
+			"id": "BH-ENEMY",
+			"kind": "enemy",
+			"name": "Przeciwnik prototypu",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"building_damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"loot": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"targeting": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Policz koszt przywołania, zmierz rytuał i ratunek po utracie cywilów; sprawdź przejęcie i wynik.",
+			"blockhold": {
+				"origin": "runtime_configuration_read",
+				"source_paths": [
+					"res://scripts/home_crystal.gd"
+				],
+				"values": {
+					"emergency_seconds": 15.0,
+					"max_health": 100,
+					"summon_seconds": 3.0
+				}
+			},
+			"id": "BH-CRYSTAL",
+			"kind": "crystal",
+			"name": "Kryształ prototypu — domyślne ustawienia skryptu",
+			"reference": {
+				"historical_facts": [],
+				"measurements": {
+					"capture": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"energy": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"population_limit": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"summon_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"summon_seconds": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"related_prototype": "BH-KNIGHT",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-KNIGHT",
+			"kind": "unit",
+			"name": "Knight",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [
+					"H-CLASSES"
+				],
+				"measurements": {
+					"ammo": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"armor": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"range": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"regeneration": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-ARCHER",
+			"kind": "unit",
+			"name": "Archer",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [
+					"H-CLASSES"
+				],
+				"measurements": {
+					"ammo": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"armor": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"range": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"regeneration": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-HALBERDIER",
+			"kind": "unit",
+			"name": "Halberdier",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [
+					"H-CLASSES"
+				],
+				"measurements": {
+					"ammo": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"armor": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"range": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"regeneration": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-ARBALIST",
+			"kind": "unit",
+			"name": "Arbalist",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [
+					"H-CLASSES"
+				],
+				"measurements": {
+					"ammo": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"armor": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"range": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"regeneration": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-ARTIFICER",
+			"kind": "unit",
+			"name": "Artificer",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [
+					"H-CLASSES"
+				],
+				"measurements": {
+					"ammo": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"armor": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"range": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"regeneration": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-ALCHEMIST",
+			"kind": "unit",
+			"name": "Alchemist",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [
+					"H-CLASSES"
+				],
+				"measurements": {
+					"ammo": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"armor": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"range": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"regeneration": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-BIFTRON",
+			"kind": "enemy",
+			"name": "Biftron",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [],
+				"measurements": {
+					"building_damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"loot": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"targeting": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-WARLOCK",
+			"kind": "enemy",
+			"name": "Warlock",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [],
+				"measurements": {
+					"building_damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"cadence": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"damage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"loot": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"speed": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"targeting": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"related_prototype": "BH-BLOCK-240",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-RICKETY",
+			"kind": "block",
+			"name": "Rickety door",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [
+					"H-RICKETY"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-REINFORCED",
+			"kind": "block",
+			"name": "Reinforced door",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [
+					"H-REINFORCED"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-FLUTED",
+			"kind": "block",
+			"name": "Fluted column",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-ROUND",
+			"kind": "block",
+			"name": "Round column",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-SQUARE",
+			"kind": "block",
+			"name": "Square column",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-PILLAR",
+			"kind": "block",
+			"name": "Stone pillar",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-STATUE",
+			"kind": "block",
+			"name": "Knight Statue",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [
+					"H-DECOR-MENU"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-WINDOW",
+			"kind": "block",
+			"name": "Window",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [
+					"H-DECOR-MENU"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-LONG-WINDOW",
+			"kind": "block",
+			"name": "Long Window",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [
+					"H-DECOR-MENU"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-PAINTINGS",
+			"kind": "block",
+			"name": "Paintings",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [
+					"H-DECOR-MENU"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-OUTER-STAIR",
+			"kind": "block",
+			"name": "Outwards corner stair",
+			"reference": {
+				"existence_source": "CS-1110",
+				"historical_facts": [],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-STAIR-FAMILY",
+			"kind": "block",
+			"name": "Stairs family; individual variants to inventory",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [
+					"H-STAIRS"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-TOOLRACK",
+			"kind": "block",
+			"name": "Toolrack",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [
+					"H-TOOLRACK"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-CATAPULT",
+			"kind": "block",
+			"name": "Catapult",
+			"reference": {
+				"existence_source": "CS-117",
+				"historical_facts": [
+					"H-CATAPULT"
+				],
+				"measurements": {
+					"build_cost": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"dimensions": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"geometry": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"hp": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"salvage": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"support": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"worker_access": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-SIGHT",
+			"kind": "system",
+			"name": "Visibility",
+			"reference": {
+				"existence_source": "CS-110",
+				"historical_facts": [
+					"H-SIGHT"
+				],
+				"measurements": {
+					"behavior": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"input": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"parameters": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"save_load": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		},
+		{
+			"acceptance": "Na referencji 1.1.10a uzupełnij każde pole pomiaru; następnie odtwórz zachowanie i zapis/odczyt w Blockhold.",
+			"blockhold": {
+				"origin": "reference_inventory",
+				"source_paths": [],
+				"values": {}
+			},
+			"id": "CS-LIBRARY",
+			"kind": "system",
+			"name": "Blueprint Library",
+			"reference": {
+				"existence_source": "CS-119",
+				"historical_facts": [
+					"H-LIBRARY"
+				],
+				"measurements": {
+					"behavior": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"input": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"parameters": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					},
+					"save_load": {
+						"evidence": [],
+						"status": "do_pomiaru",
+						"value": null
+					}
+				},
+				"target_version": "1.1.10a"
+			}
+		}
+	],
+	"schema_version": 1,
+	"scope": "Katalog aktualnego prototypu i wybranych nazw potwierdzonych w komunikatach; pełny katalog referencji nadal otwarty.",
+	"source_sha256": {
+		"res://data/castle_story_reference.json": "43ae020252e669fd284ff859985a3d22b0a32dd3489ac3139a45ff73f2a6a5ff",
+		"res://data/economy_catalog.json": "293e46afa14c3b8411fb519d0f270121d0b91edb05f627163bf20d90aeadc919",
+		"res://data/equipment_catalog.json": "d77bd54f2c4a37c6b864456cad6c491b3fb74b80a9a48515b4060d9e2c2f1525",
+		"res://scenes/block_catalog.tscn": "7125e04e1764c43e8baa5d2ec87b0068d03923eaf9445e70a6b0916955528a20",
+		"res://scenes/blocks/brick.tscn": "212bd3ab44d5ccf8acbe9120188e38d70f711a92916ec946cfb15ba9b29b5aaa",
+		"res://scenes/blocks/chopping_block.tscn": "db2572d1fa008a38d2a111a4b3f637159d68ce4741ae67cd40669c1ef71f4e06",
+		"res://scenes/blocks/forge.tscn": "c46ffa0646a9219cb22c551f6f79e3d3fb575709087af03ea992ef8bb3e5856b",
+		"res://scenes/blocks/gate.tscn": "87d2ab8a6db192552c3ae9465281258a1db5452e21fd6d4081ec6f7885344de2",
+		"res://scenes/blocks/small_block.tscn": "ebf35830501f3f291e733cb0be2498a8c01fcb3893540b40a1bd25e776901554",
+		"res://scenes/blocks/stairs.tscn": "cce6ef6868fc202014eab327183dc0325f8f50f6d1110f0345054bbcad20588d",
+		"res://scenes/blocks/stockpile.tscn": "479dac47360c3831bc3a8bcd154a8819e89caf623a7ca64cf40a3fcfbaa2515b",
+		"res://scenes/blocks/weapon_rack.tscn": "fc9676979211b13718c0f563d39119e9e05848008440be96c674648fb9237ace",
+		"res://scenes/enemy.tscn": "d0a83c8b941c8d04203a4a789e46a29a1797d421e3ecdb7fb93d506e50291fa3",
+		"res://scenes/worker.tscn": "454cfdaea6996934ec8efff1da247110590affa01bb286cfb22bea1541c4ffda",
+		"res://scripts/block_catalog.gd": "f7fab2f162e409cd461ec242b999d58c67cd99bed1a3e61743f1bc846bab79fa",
+		"res://scripts/block_definition.gd": "6d853abac22335dc51b67b8f859d2369cedf0223f29ca4949c21d4f1382eed66",
+		"res://scripts/economy_catalog.gd": "c55d51a8a688880b2289857952690c66777e91cfc57a93368a8871f88a1b765d",
+		"res://scripts/enemy_ai.gd": "ec00fefde18f659234fe044b6835d271ea2c14bd149f2d1ac499e693f629d034",
+		"res://scripts/equipment_catalog.gd": "60564ef99e308a9fb594b0ca98cf7eb3a0123cf039714035f408c2bbf5d6ffd5",
+		"res://scripts/home_crystal.gd": "50e93e875d5d6f077752c23234bb004f43cdc1b3891893280e6c7eff27e854ed",
+		"res://scripts/reference_catalog.gd": "2af953c9c0bc1b30f4dda339fed69f4638344943965c9dde96def610e97a136f",
+		"res://scripts/warehouse_inventory.gd": "aa4e01693a5219204a680ab9d558fd442ab6ba905fd82824f402162afbd08668",
+		"res://scripts/worker_ai.gd": "daecda9267a285206f20cae244381e19c72d0c16ecf1db29a1387a0f6da7ebf8"
+	},
+	"sources": [
+		{
+			"article": "The 1.1 update is out! :D (And 40% SALE!)",
+			"id": "CS-110",
+			"origin": "official_announcement",
+			"published_on": "2017-12-15",
+			"url": "https://store.steampowered.com/news/posts/?appids=227860&enddate=1516389381",
+			"version": "1.1"
+		},
+		{
+			"article": "The Catapult Update is now live! (Update 1.1.7)",
+			"id": "CS-117",
+			"origin": "official_announcement",
+			"published_on": "2018-07-05",
+			"url": "https://store.steampowered.com/news/posts/?appgroupname=Castle+Story&appids=227860&enddate=1537203357",
+			"version": "1.1.7"
+		},
+		{
+			"article": "Update 1.1.9 - The Blueprint Library!",
+			"id": "CS-119",
+			"origin": "official_announcement",
+			"published_on": "2018-09-17",
+			"url": "https://steamcommunity.com/app/227860/announcements/",
+			"version": "1.1.9"
+		},
+		{
+			"article": "New Update! Decorations, Doors & WINTER BIOME! 1.1.10",
+			"id": "CS-1110",
+			"origin": "official_announcement",
+			"published_on": "2018-12-13",
+			"url": "https://steamcommunity.com/app/227860/announcements/",
+			"version": "1.1.10"
+		},
+		{
+			"article": "Hotfix 1.1.10a",
+			"id": "CS-1110A",
+			"origin": "official_announcement",
+			"published_on": "2018-12-21",
+			"url": "https://steamcommunity.com/app/227860/announcements/",
+			"version": "1.1.10a"
+		}
+	],
+	"target_version": "1.1.10a"
+}

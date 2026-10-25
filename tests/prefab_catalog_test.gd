@@ -1,7 +1,7 @@
 extends SceneTree
 ## Scene authoring, cache isolation and invalid definitions fail-closed.
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Definition = preload("res://scripts/block_definition.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Definition = preload("res://scripts/economy/block_definition.gd")
 const CUSTOM_WALL: Catalog.BlockType = 42 as Catalog.BlockType
 const CUSTOM_STATION: Catalog.BlockType = 45 as Catalog.BlockType
 const CUSTOM_PBR: Catalog.BlockType = 46 as Catalog.BlockType
@@ -43,7 +43,7 @@ func _run() -> void:
 
 
 func _defaults() -> void:
-	_check(Catalog.buildable_ids().size() == 8, "autoload exposes eight authored types and hides open gate state")
+	_check(Catalog.buildable_ids().size() == 15, "autoload exposes fifteen authored types including Loom, Workbench, Furnace and Anvil and hides open gate state")
 	for id: Catalog.BlockType in Catalog.buildable_ids():
 		_check(Catalog.get_scene(id) != null, "every buildable ID retains its PackedScene")
 		var instance := Catalog.get_scene(id).instantiate()

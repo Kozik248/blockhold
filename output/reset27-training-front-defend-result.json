@@ -1,0 +1,35 @@
+{
+  "status": "NATURAL_REGISTERED_TRAINING_CPU_VICTORY",
+  "outcome": "VICTORY",
+  "checks": 175,
+  "failures": 0,
+  "actual_spawned": 6,
+  "actual_defeated": 6,
+  "completed_waves": 3,
+  "crystal_health": 100,
+  "game_seconds": 1325.68333333246,
+  "paid_army_sword_ids": [
+    246,
+    254,
+    255,
+    265
+  ],
+  "front_guard_goal": "(39, 40, 63)",
+  "front_defenders_verified": {
+    "215": 254,
+    "216": 255,
+    "217": 265,
+    "218": 246
+  },
+  "controller": {
+    "exit_code": 0,
+    "wall_seconds": 1396.188000000082,
+    "renderer": "headless",
+    "main_sources_and_uid_metadata_verified": true,
+    "scope": "Fresh registered Training CPU on exact current601 gameplay, real economy and mid/end Load. Strategy uses ordinary Defend on open forward ground instead of static Hold near workshops; no gameplay stats/rules modified. Not an isolated causal comparison, benchmark, GPU or Standard victory claim."
+  },
+  "scope": "Fresh registered Training CPU on exact current601 gameplay, real economy and mid/end Load. Strategy uses ordinary Defend on open forward ground instead of static Hold near workshops; no gameplay stats/rules modified. Not an isolated causal comparison, benchmark, GPU or Standard victory claim.",
+  "evidence": "output\\reset27-training-front-defend-evidence.zip",
+  "evidence_sha256": "173bcda2eda85fb056c7cbcd1565134ccdfca51838d53ad8b6da3087035dc531",
+  "whole_plan_completed": false
+}

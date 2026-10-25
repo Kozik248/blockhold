@@ -1,0 +1,26 @@
+{
+  "stage": "Latest verified reset8 main profiles after both promotions",
+  "passed": 298,
+  "failed": 0,
+  "mixed_source_snapshots": true,
+  "source_count_distribution": {
+    "442": 284,
+    "446": 4,
+    "447": 10
+  },
+  "current_source_count": 447,
+  "current_main_report": "output/resume-2026-10-18-reset8-post-hud.json",
+  "full_earlier_baseline_report": "output/reset8-baseline-acceptance.json",
+  "reports": [
+    "output/resume-2026-10-18-reset8-full-cpu.json",
+    "output/resume-2026-10-18-reset8-full-gpu.json",
+    "output/resume-2026-10-18-reset8-post-role.json",
+    "output/resume-2026-10-18-reset8-post-hud.json"
+  ],
+  "notes": [
+    "298 newest main test/renderer profiles PASS across442/446/447-source snapshots.",
+    "Current catalog300 =222CPU+76GPU+2long; this is NOT a full current447-source rerun.",
+    "Two long suites were not repeated.",
+    "Candidate48 melee-role and20 HUD profiles have separate coherent source acceptance; they are not counted as main profiles."
+  ]
+}

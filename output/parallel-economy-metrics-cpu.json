@@ -3,7 +3,7 @@
 	"checks": 31,
 	"failure_diagnostic": [],
 	"forges": 4,
-	"load_at_wall_ms": 31519,
+	"load_at_wall_ms": 14029,
 	"max_active": 12,
 	"max_moving": 12,
 	"max_working": 2,
@@ -18,7 +18,7 @@
 	},
 	"renderer": "headless",
 	"time_scale": 4.0,
-	"wall_ms": 129717,
+	"wall_ms": 112077,
 	"workers": 24,
 	"workers_diagnostic": [
 		{

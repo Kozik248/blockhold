@@ -1,6 +1,6 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const PLATE := Vector3i(5, 1, 3) # A normal palette is placed above the terrain.
 var checks := 0
 var failures := 0

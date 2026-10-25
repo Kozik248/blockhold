@@ -1,0 +1,10 @@
+{
+  "scope": "Actual paid knight detours around stationary STOP civilian and eventually deals cooldown damage. No production edit or claimed routing fix.",
+  "source_count": 589,
+  "native_checks": 21,
+  "passed": true,
+  "initial_invalid_damage_timing": "Contact reached on exact first frame, plain damage check premature; preserved in reset25-detour-first-contact-timing-evidence.zip. Only fixture now waits normal cooldown.",
+  "evidence_archive_sha256": "6be9932caf96a82b06fb599c2eea7560f614942dfda481b67c86dd6e7607d91a",
+  "main_source_count": 588,
+  "whole_plan_completed": false
+}

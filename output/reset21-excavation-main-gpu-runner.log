@@ -1,0 +1,3 @@
+Waiting for the shared GPU regression desktop lock...
+PASS [1/2] map_layout_economy_render_test.gd (97,74s)
+PASS [2/2] natural_buried_stone_render_test.gd (83,51s)

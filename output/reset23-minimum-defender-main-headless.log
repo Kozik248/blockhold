@@ -1,0 +1,5 @@
+PASS [1/5] defend_idle_polling_test.gd (8,1s)
+PASS [2/5] defend_occupied_anchor_physics_test.gd (12,84s)
+PASS [3/5] first_game_help_test.gd (3,45s)
+PASS [4/5] natural_first_defender_test.gd (278,27s)
+PASS [5/5] reference_catalog_test.gd (2,9s)

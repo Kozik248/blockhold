@@ -1,9 +1,9 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Data = preload("res://tests/economy_extensions_test.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const E = preload("res://scripts/economy_catalog.gd")
-const D = preload("res://scripts/work_diagnostics.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
+const D = preload("res://scripts/ui/work_diagnostics.gd")
 var Balance: GDScript
 var checks := 0
 var failures := 0
@@ -36,12 +36,12 @@ func _click(button: Button) -> void:
 		root.push_input(event,true)
 	await process_frame
 func _run() -> void:
-	if not FileAccess.file_exists("res://scripts/material_balance.gd"):
+	if not FileAccess.file_exists("res://scripts/economy/material_balance.gd"):
 		_check(false,"material demand view has an implementation")
 		print("FAIL: material balance (1 check, 1 failure).")
 		quit(1)
 		return
-	Balance = load("res://scripts/material_balance.gd")
+	Balance = load("res://scripts/economy/material_balance.gd")
 	var scene := Fixture.create(self)
 	current_scene = scene
 	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
@@ -101,27 +101,41 @@ func _run() -> void:
 		_key(popup,KEY_ENTER)
 		await process_frame
 		await process_frame
-		_check(panel.materials_view and panel.rows.get_child_count() == 7,"normal material view shows all registered resource names")
+		_check(panel.materials_view and panel.rows.get_child_count() == mini(panel.PAGE_SIZE,E.group_count()),"normal material view bounds the first page of registered resources")
+		var shown: Dictionary = {}
+		for page_index in range(ceili(E.group_count()/float(panel.PAGE_SIZE))):
+			for item: Control in panel.rows.get_children():
+				var material_id := int(String(item.name).trim_prefix("Material"))
+				_check(not shown.has(material_id) and item.tooltip_text.begins_with(E.name_for_material(material_id)),"every registered material is named once with its full tooltip across native pages")
+				shown[material_id] = true
+			if not panel.forward.disabled:await _click(panel.forward)
+		_check(shown.size() == E.group_count(),"native paging reaches every registered semantic resource")
+		while panel.page > 0:await _click(panel.back)
 		if panel.rows.has_node("Material33"):
 			_check(panel.rows.get_node("Material33/Top/Title").text.contains("testowa lina") and panel.rows.get_node("Material33/Detail").text.contains("zamówione 2"),"visible rows separate physical shortage from ordered output")
 		_check(panel.get_global_rect().end.x <= root.size.x and panel.get_global_rect().end.y <= root.size.y,"material view fits the 720p viewport")
 		var large := Data.extended()
-		for index in range(22):
-			large.resources.append({"key":"display_%d" % index,"name":"Długi testowy materiał do sprawdzania widoku i braku %d" % index,"legacy_id":50+index,"aliases":[50+index],"stack_group":7+index,"kind":"raw","collider_size":[0.3,0.2,0.3]})
+		for index in range(32-large.resources.size()):
+			large.resources.append({"key":"display_%d" % index,"name":"Długi testowy materiał do sprawdzania widoku i braku %d" % index,"legacy_id":50+index,"aliases":[50+index],"stack_group":large.resources.size(),"kind":"raw","collider_size":[0.3,0.2,0.3]})
 		_check(E.load_data(large),"larger installed catalogue preserves all existing semantic materials")
 		panel.refresh(manager)
-		_check(panel.rows.get_child_count() == 20 and not panel.forward.disabled,"material view bounds first page of 29 registered resources")
+		_check(panel.rows.get_child_count() == 20 and not panel.forward.disabled,"material view bounds first page of the registered resources")
 		await _click(panel.forward)
-		_check(panel.page == 1 and panel.rows.get_child_count() == 9 and panel.forward.disabled,"real Next button exposes remaining material page")
-		var long_row := panel.rows.get_child(0) as Control
-		_check(long_row.get_node("Top/Shortfall").get_global_rect().end.x <= panel.get_global_rect().end.x and long_row.tooltip_text.contains("Długi testowy materiał"),"long names retain visible shortfall and complete name in tooltip")
+		_check(panel.page == 1 and panel.rows.get_child_count() == large.resources.size()-20 and panel.forward.disabled,"real Next button exposes remaining material page")
+		var long_names := 0
+		for long_row: Control in panel.rows.get_children():
+			if long_row.tooltip_text.contains("Długi testowy materiał"):
+				long_names += 1
+				_check(long_row.get_node("Top/Shortfall").get_global_rect().end.x <= panel.get_global_rect().end.x,"long names retain visible shortfall and complete name in tooltip")
+		_check(long_names > 0,"second material page exposes actual long-name fixture rows")
 		await _click(panel.back)
 		_check(panel.page == 0 and panel.rows.get_child_count() == 20,"real Back button restores material first page")
 		_check(E.load_data(Data.extended()),"restoring catalogue removes obsolete display resources")
 		panel.refresh(manager)
 		await process_frame
 		await process_frame
-		_check(panel.rows.get_child_count() == 7,"catalogue reload refreshes material rows without stale entries")
+		_check(panel.rows.get_child_count() == mini(panel.PAGE_SIZE,E.group_count()),"catalogue reload refreshes bounded material rows without stale entries")
+		while not panel.rows.has_node("Material33") and not panel.forward.disabled:await _click(panel.forward)
 		if panel.rows.has_node("Material33"):
 			var scroll := panel.rows.get_parent() as ScrollContainer
 			scroll.scroll_vertical = 10000

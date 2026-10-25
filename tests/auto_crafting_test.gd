@@ -2,10 +2,10 @@ extends SceneTree
 ## Real world fixtures cover dependency allocation and physical recipe outputs.
 ## --headless --path . --script res://tests/auto_crafting_test.gd
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
 const INVALID := Vector3i(-1, -1, -1)
 const STOCKPILE := Vector3i(2, 0, 2)

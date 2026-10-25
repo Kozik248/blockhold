@@ -1,10 +1,10 @@
 extends SceneTree
 ## Duże transakcje A*: budżety, bezpieczne przerwania i odroczony cache oblężeń.
 
-const Pathfinder = preload("res://scripts/voxel_pathfinder.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Pathfinder = preload("res://scripts/world/voxel_pathfinder.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 var _checks := 0
 var _failures := 0
 

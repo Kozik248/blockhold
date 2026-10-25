@@ -3,11 +3,11 @@ extends SceneTree
 ## contacts: the capsule must be moved by CharacterBody3D.move_and_slide().
 ## --headless --path . --script res://tests/agent_gravity_test.gd
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
-const Enemy = preload("res://scripts/enemy_ai.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
+const Enemy = preload("res://scripts/ai/enemy_ai.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
 const PILLAR := Vector3i(5, 6, 5)
 const BASE := Vector3i(5, 1, 5)
 const LANDING := Vector3i(5, 0, 5)

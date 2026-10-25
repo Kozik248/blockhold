@@ -1,10 +1,10 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Recipes = preload("res://tests/station_recipe_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const E = preload("res://scripts/economy_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
-const P = preload("res://scripts/production_policy.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
+const P = preload("res://scripts/economy/production_policy.gd")
 var checks := 0
 var failures := 0
 var world: VoxelWorldManager

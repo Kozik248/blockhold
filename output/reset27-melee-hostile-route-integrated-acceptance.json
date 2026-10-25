@@ -1,0 +1,25 @@
+{
+  "status": "INTEGRATED_FOCUSED_CPU_PASS",
+  "sources": 602,
+  "metadata": 551,
+  "new_test": "tests/melee_hostile_transit_physics_test.gd",
+  "cpu_suites": 4,
+  "prior_candidate_related_suites": 6,
+  "original_red_checks": 28,
+  "original_red_failures": 1,
+  "new_test_checks": 30,
+  "main_source_guard_passed": true,
+  "changes": [
+    "scripts/ai/worker_ai.gd",
+    "scripts/ai/worker_melee_combat.gd",
+    "scripts/ai/worker_targeting.gd",
+    "scripts/ai/worker_traffic.gd",
+    "scripts/world/voxel_pathfinder.gd"
+  ],
+  "backup": "output\\reset27-before-melee-hostile-route-fix.zip",
+  "evidence": "output\\reset27-melee-hostile-route-v2-evidence.zip",
+  "evidence_sha256": "ae452fab5dcb6292bbe42e41a88184a6d3d1678dfbfb4b606c8b7f8a7317ee58",
+  "scope": "Melee target current and committed endpoint excluded from approach planning and friendly detours; occupied-stockpile first neighbor also excluded. No damage, range, save schema or reference parameters changed. No proof of natural defeat cause. Existing full601 remains running and is not acceptance of latest602.",
+  "gpu_enabled": false,
+  "whole_plan_completed": false
+}

@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="Script" path="res://scripts/tree_entity.gd" id="1_tree"]
+[ext_resource type="Script" path="res://scripts/world/tree_entity.gd" id="1_tree"]
 
 [sub_resource type="StandardMaterial3D" id="Material_bark"]
 albedo_color = Color(0.3, 0.16, 0.065, 1)

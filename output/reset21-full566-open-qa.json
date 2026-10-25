@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-10-23T09:31:41.324266+00:00",
+  "frozen_source_count": 566,
+  "full_acceptance": false,
+  "failing_test": "anvil_production_render_test.gd",
+  "failure": "remaining raw inputs exactly fund six further ingots",
+  "timed_out": false,
+  "script_errors": [],
+  "archive": "D:\\GoDot\\blockhold\\output\\reset21-full566-anvil-failure-v2.zip",
+  "archive_sha256": "88175c6fd37ac9a67e86d28e3839c033f89fd289fecc478db96b36180576b5e8",
+  "diagnosis": "Independent native trace runs unchanged assertions and captures physical materials/workers/tasks at intermediate checkpoint. Failure retained; cause not yet established."
+}

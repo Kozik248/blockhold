@@ -1,8 +1,8 @@
 extends SceneTree
-const E = preload("res://scripts/economy_catalog.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void:

@@ -1,6 +1,6 @@
 # Indeks dowodów zainstalowanej referencji
 
-Raporty: 14; unikalne sprawdzone pliki źródłowe: 67.
+Raporty: 26; unikalne sprawdzone pliki źródłowe: 70.
 Wersja gry i wyniki runtime pozostają niepotwierdzone. Liczniki dziedzin nie są sumą unikalnych przedmiotów.
 
 | Zakres | Liczba wpisów | Raport |
@@ -19,6 +19,18 @@ Wersja gry i wyniki runtime pozostają niepotwierdzone. Liczniki dziedzin nie s�
 | blueprint-capacities | 35 | [m0-installed-blueprint-capacities.json](m0-installed-blueprint-capacities.json) |
 | blueprint-lifecycle | 9 | [m0-installed-blueprint-lifecycle.json](m0-installed-blueprint-lifecycle.json) |
 | resource-descriptors | 16 | [m0-installed-resource-descriptors.json](m0-installed-resource-descriptors.json) |
+| behavior-waiter | 8 | [m0-installed-behavior-waiter.json](m0-installed-behavior-waiter.json) |
+| projectile-parameters | 5 | [m0-installed-projectile-parameters.json](m0-installed-projectile-parameters.json) |
+| projectile-firing | 4 | [m0-installed-projectile-firing.json](m0-installed-projectile-firing.json) |
+| projectile-motion | 7 | [m0-installed-projectile-motion.json](m0-installed-projectile-motion.json) |
+| physics-settings | 1 | [m0-installed-physics-settings.json](m0-installed-physics-settings.json) |
+| projectile-contact | 12 | [m0-installed-projectile-contact.json](m0-installed-projectile-contact.json) |
+| projectile-damage | 8 | [m0-installed-projectile-damage.json](m0-installed-projectile-damage.json) |
+| projectile-ammo | 4 | [m0-installed-projectile-ammo.json](m0-installed-projectile-ammo.json) |
+| projectile-resolution | 6 | [m0-installed-projectile-resolution.json](m0-installed-projectile-resolution.json) |
+| factory-keys | 162 | [m0-installed-factory-keys.json](m0-installed-factory-keys.json) |
+| template-links | 162 | [m0-installed-template-links.json](m0-installed-template-links.json) |
+| furnace-fuel | 6 | [m0-installed-furnace-fuel.json](m0-installed-furnace-fuel.json) |
 
 SHA-256 Assembly-CSharp-firstpass.dll: `6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31`.
 

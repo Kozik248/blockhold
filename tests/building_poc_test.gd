@@ -2,10 +2,10 @@ extends SceneTree
 ## Regression checks for blueprints, physical stock and autonomous construction.
 ## Run: --headless --path . --script res://tests/building_poc_test.gd
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const TARGET := Vector3i(7, 1, 7)
 const ORE := Vector3i(9, 1, 5)
 const DT := 1.0 / 60.0

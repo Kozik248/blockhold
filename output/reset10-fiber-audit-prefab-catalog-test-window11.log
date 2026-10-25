@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+FAIL: autoload exposes eight authored types and hides open gate state
+ERROR: BlockCatalog: Duplicate block ID 42: 
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] rebuild_registry (res://scripts/block_catalog.gd:110)
+       [1] _validation (res://tests/prefab_catalog_test.gd:263)
+       [2] _run (res://tests/prefab_catalog_test.gd:39)
+FAIL: prefab catalogue (120 checks).

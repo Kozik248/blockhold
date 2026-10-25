@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "fixture_sha256": "f4c0801620801d425968ab1d952a20915ba1538b1b146209b1c269279debc84e",
+  "economy_catalog_sha256": "cee00f7c83bd301901e4bb711275ca6c0fe640530f84112aac8c77b10b3de146",
+  "report": ".godot\\production-progress-reset14\\output\\reset14-stock-fixture-final-gpu.json",
+  "probe_fixture_id": 32,
+  "real_cog_id_preserved": 221,
+  "gpu_runner_serialized_after_parent_matrix": true,
+  "source_maps_normalized": true
+}

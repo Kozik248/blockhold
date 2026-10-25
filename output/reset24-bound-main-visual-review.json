@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-10-24T01:02:12.104773+00:00",
+  "accepted": true,
+  "source_count": 584,
+  "acceptance_sha256": "6b6fd4731afebb392b421e5724028796a25402757c3851da68e9cbed6f2d5275",
+  "image": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-025538-469\\fetch_access_render_test\\artifacts\\fetch-access.png",
+  "sha256": "1db1bb32cc6185bd08dfb88c4107e6fa3224d8c5b85d6b92d214b7d8e982f18f",
+  "review": "Actual main584 native fetch/SaveLoad run generated this frame. Exact PNG bytes match explicitly viewed main583 two-civilian/plank/held-contact fixture; same1280x720 fitting HUD and no Pause overlay. Validator change retains default300 and is exercised by this native loaded paid-resource scene. No claim of natural victory or new visual design.",
+  "identical_to_explicitly_viewed": "output/reset24-fetch-main-visual-review.json",
+  "gpu_report": "output/reset24-bound-main-gpu.json",
+  "gpu_report_sha256": "71257b13b9597d5ca18cb37dabca672aa3fa1786fb7ee9a0003780b683413987"
+}

@@ -1,10 +1,10 @@
 extends SceneTree
 ## Real Jolt settling plus the same pickup/deposit/reservation API used by workers.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
-const Debris = preload("res://scripts/debris_block.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
+const Debris = preload("res://scripts/economy/debris_block.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
 const DT := 1.0 / 60.0
 const STOCKPILE := Vector3i(2, 0, 2)
 const MATERIALS: Array[Catalog.BlockType] = [Catalog.BlockType.STONE, Catalog.BlockType.ORE, Catalog.BlockType.WOOD_LOG]

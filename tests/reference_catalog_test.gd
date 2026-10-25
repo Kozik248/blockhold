@@ -1,6 +1,6 @@
 extends SceneTree
-const Catalog = preload("res://scripts/reference_catalog.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/system/reference_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 var checks := 0
 var failures := 0
 
@@ -16,7 +16,7 @@ func _check(ok: bool, message: String) -> void:
 func _run() -> void:
 	var data := Catalog.build()
 	_check(Catalog.validate(data), "extracted catalogue satisfies provenance schema")
-	_check(data.records.size() == 45, "current prototype including gate and named reference inventory covered")
+	_check(data.records.size() == 92, "current prototype including Loom and Workbench products and named reference inventory covered")
 	var records := {}
 	for record: Dictionary in data.records:
 		records[record.id] = record
@@ -29,7 +29,13 @@ func _run() -> void:
 				"prefab record includes footprint and physical geometry")
 		if record.id.begins_with("BH-RECIPE-"):
 			recipes += 1
-	_check(blocks == C.BUILDABLE_IDS.size() and recipes == 2, "every active prefab and recipe has a record")
+	_check(blocks == C.BUILDABLE_IDS.size() and recipes == 20, "every active prefab and recipe has a record")
+	for pair: Array in [["BH-RECIPE-200", "loom.fabric", 210], ["BH-RECIPE-200-loom.rope", "loom.rope", 209]]:
+		var values: Dictionary = records.get(pair[0], {}).get("blockhold", {}).get("values", {})
+		_check(values.get("recipe_key") == pair[1] and values.get("inputs") == [208,208,208,208,208,208,208,208,208,208] and values.get("output_byte_id") == pair[2] and values.get("output_count") == 1 and values.get("work_units") == 10 and values.get("seconds", -1) == null, "both Loom products retain quantities and work units without invented seconds")
+	for material: int in [208,209,210]:
+		var values: Dictionary = records.get("BH-RESOURCE-%d" % material, {}).get("blockhold", {}).get("values", {})
+		_check(values.get("byte_id") == material and values.get("resource_key") == C.Economy.key_for_material(material) and values.get("normal_economy") == true, "new canonical resource appears in prototype inventory without reference measurements")
 	_check(records["BH-BLOCK-14"].blockhold.values.build_cost == [2, 2], "forge receipt comes from the actual scene catalogue")
 	_check(records["BH-RECIPE-13"].blockhold.values.inputs == [5]
 		and records["BH-RECIPE-13"].blockhold.values.output_byte_id == 6, "plank recipe reads actual material byte IDs")
@@ -37,7 +43,7 @@ func _run() -> void:
 		and records["BH-RESOURCE-5"].blockhold.values.normal_economy, "legacy resource compatibility is distinguished from normal economy")
 	_check(records["BH-RESOURCE-5"].blockhold.values.stack_count == WarehouseInventory.MAX_STACK_SIZE,
 		"stock capacity reads the implementation constant")
-	_check(data.source_sha256["res://scripts/block_catalog.gd"] == FileAccess.get_sha256("res://scripts/block_catalog.gd"),
+	_check(data.source_sha256["res://scripts/economy/block_catalog.gd"] == FileAccess.get_sha256("res://scripts/economy/block_catalog.gd"),
 		"artifact carries a fingerprint of the configuration source")
 	_check(data.records == Catalog.build().records, "repeated extraction preserves record IDs and values")
 	_check(records["CS-KNIGHT"].blockhold.related_prototype == "BH-KNIGHT"

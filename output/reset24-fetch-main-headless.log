@@ -1,0 +1,3 @@
+PASS [1/3] escrow_exit_physics_test.gd (7,37s)
+PASS [2/3] fetch_access_physics_test.gd (13,02s)
+PASS [3/3] reference_catalog_test.gd (2,83s)

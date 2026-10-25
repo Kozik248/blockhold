@@ -1,10 +1,20 @@
 extends SceneTree
 ## Real bodies, typed capacity, exact stacking, reservation compaction and Jolt.
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const PLATE := Vector3i(2, 0, 2)
 const OTHER := Vector3i(4, 0, 2)
 const DT := 1.0 / 60.0
+class CountingWarehouse extends WarehouseInventory:
+	var pickup_queries := 0
+	var pickup_body_queries: Dictionary = {}
+	func _pickup_cost(body: Node3D, from_cell: Vector3i) -> float:
+		if from_cell != INVALID_CELL:
+			pickup_queries += 1
+			var id := body.get_instance_id()
+			pickup_body_queries[id] = int(pickup_body_queries.get(id,0))+1
+		return super._pickup_cost(body,from_cell)
+
 var checks := 0
 var failures := 0
 var sections := 0
@@ -22,9 +32,11 @@ func _run() -> void:
 	_test_delivery_race()
 	_test_no_storage_keeps_physical_cargo()
 	_test_transport_credit()
+	_test_incomplete_batch_preflight()
+	_test_batch_path_query_reuse()
 	_test_building_cannot_intersect_stock()
 	await _test_jolt_stability()
-	_check(sections == 12, "every stack test section reached completion")
+	_check(sections == 14, "every stack test section reached completion")
 	print("%s: warehouse stacks (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)
 
@@ -36,11 +48,12 @@ func _check(ok: bool, description: String) -> void:
 		printerr("FAIL: " + description)
 
 
-func _fixture() -> Node:
+func _fixture(count_pickups: bool = false) -> Node:
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	var world: Node = scene.get_node("VoxelWorldManager")
 	world.preset = 3
 	world.enable_controls = false
+	if count_pickups: world.get_node("WarehouseMarker").set_script(CountingWarehouse)
 	root.add_child(scene)
 	world.set_physics_process(false)
 	world.get_warehouse().set_physics_process(false)
@@ -266,4 +279,77 @@ func _test_jolt_stability() -> void:
 	_check(world.get_warehouse().get_stack(cell).current_count == 4, "Jolt simulation preserves all four stored references")
 	scene.queue_free()
 	await process_frame
+	sections += 1
+
+func _test_incomplete_batch_preflight() -> void:
+	var scene := _fixture(true)
+	var world: Node = scene.get_node("VoxelWorldManager")
+	var inv: CountingWarehouse = world.get_warehouse()
+	_add_plate(world,OTHER)
+	var first: Node3D = world.deposit_resource(Catalog.BlockType.ORE,PLATE)
+	var second: Node3D = world.deposit_resource(Catalog.BlockType.ORE,PLATE)
+	_check(first != null and second != null,"batch preflight uses two actual stored ores")
+	var before_token := inv._next_batch_token
+	var from_cell := Vector3i(6,0,6)
+	inv.pickup_queries = 0
+	_check(inv.reserve_batch(900,[Catalog.BlockType.ORE,Catalog.BlockType.WOOD_PLANK],from_cell).is_empty(),"missing second input rejects whole batch")
+	_check(inv.pickup_queries == 0,"missing second input performs no path search for the first input")
+	_check(inv._reservations.is_empty() and inv._next_batch_token == before_token and inv.total_count() == 2,"failed preflight preserves tokens and both physical input IDs")
+	inv.pickup_queries = 0
+	_check(inv.reserve_batch(901,[Catalog.BlockType.ORE,Catalog.BlockType.ORE,Catalog.BlockType.ORE],from_cell).is_empty() and inv.pickup_queries == 0,"repeated material shortage is counted before route search")
+	_check(inv.reserve(902,from_cell,Catalog.BlockType.ORE),"another job owns one actual ore")
+	inv.pickup_queries = 0
+	_check(inv.reserve_batch(903,[Catalog.BlockType.ORE,Catalog.BlockType.ORE],from_cell).is_empty() and inv.pickup_queries == 0 and inv.has_reservation(902),"other task reservations are excluded without disturbing their owner")
+	inv.pickup_queries = 0
+	_check(inv.reserve_batch(902,[Catalog.BlockType.ORE],from_cell) == [902] and inv.pickup_queries == 0,"single existing reservation stays idempotent")
+	inv.release(902)
+	first.sleeping = false
+	inv.pickup_queries = 0
+	var awake_tokens := inv.reserve_batch(904,[Catalog.BlockType.ORE,Catalog.BlockType.ORE],from_cell)
+	_check(awake_tokens.is_empty() and inv.pickup_queries == 0,"awake body does not count as pickable input")
+	first.sleeping = true
+	_check(world.deposit_resource(Catalog.BlockType.WOOD_PLANK,OTHER) != null,"real second material completes the batch")
+	inv.pickup_queries = 0
+	var tokens := inv.reserve_batch(905,[Catalog.BlockType.ORE,Catalog.BlockType.WOOD_PLANK],from_cell)
+	_check(tokens.size() == 2 and tokens[0] != tokens[1] and inv.pickup_queries > 0,"complete batch still uses real route selection and unique reservations")
+	_check(inv.total_count() == 3 and world.get_node("Debris").get_child_count() == 3,"preflight creates or removes no resource bodies")
+	inv.release_batch(tokens)
+	_check(inv._reservations.is_empty() and inv.total_count() == 3,"ordinary batch release preserves every physical body")
+	scene.free()
+	sections += 1
+
+func _test_batch_path_query_reuse() -> void:
+	var scene := _fixture(true)
+	var world: Node = scene.get_node("VoxelWorldManager")
+	var inv: CountingWarehouse = world.get_warehouse()
+	var distant := Vector3i(10,0,4)
+	_add_plate(world,distant)
+	var near: Array[Node3D] = []
+	var far: Array[Node3D] = []
+	for i in range(2):
+		near.append(world.deposit_resource(Catalog.BlockType.ORE,PLATE))
+		far.append(world.deposit_resource(Catalog.BlockType.ORE,distant))
+	inv.pickup_queries = 0
+	inv.pickup_body_queries.clear()
+	var tokens := inv.reserve_batch(910,[Catalog.BlockType.ORE,Catalog.BlockType.ORE,Catalog.BlockType.ORE],Vector3i(3,0,2))
+	_check(tokens.size() == 3 and inv.get_reserved_resource(tokens[0]) == near[0] and inv.get_reserved_resource(tokens[1]) == near[1] and inv.get_reserved_resource(tokens[2]) == far[0],"complete repeated batch preserves actual nearest-body and stable tie ordering")
+	_check(inv.pickup_queries == 4 and inv.pickup_body_queries.size() == 4 and inv.pickup_body_queries.values().all(func(count:int):return count == 1),"one complete batch queries each real candidate body only once")
+	inv.release_batch(tokens)
+	inv.pickup_queries = 0
+	inv.pickup_body_queries.clear()
+	tokens = inv.reserve_batch(911,[Catalog.BlockType.ORE,Catalog.BlockType.ORE,Catalog.BlockType.ORE],Vector3i(8,0,4))
+	_check(tokens.size() == 3 and inv.get_reserved_resource(tokens[0]) == far[0] and inv.get_reserved_resource(tokens[1]) == far[1] and inv.get_reserved_resource(tokens[2]) == near[0],"next invocation recomputes costs for changed worker origin")
+	_check(inv.pickup_queries == 4 and inv.pickup_body_queries.values().all(func(count:int):return count == 1),"each invocation has an independent finite body-cost map")
+	inv.release_batch(tokens)
+	for direction: Vector3i in [Vector3i.LEFT,Vector3i.RIGHT,Vector3i.FORWARD,Vector3i.BACK]:
+		world.voxels[preload("res://scripts/world/structural_integrity_manager.gd").index_of(distant+direction+Vector3i.UP)] = Catalog.BlockType.STONE
+	world._rebuild_static()
+	world.get_node("VoxelPathfinder").rebuild(world.voxels)
+	inv.pickup_queries = 0
+	inv.pickup_body_queries.clear()
+	tokens = inv.reserve_batch(912,[Catalog.BlockType.ORE,Catalog.BlockType.ORE,Catalog.BlockType.ORE,Catalog.BlockType.ORE],Vector3i(8,0,4))
+	_check(tokens.is_empty() and inv._reservations.is_empty(),"a new graph obstruction cannot reuse earlier finite costs or partially reserve an unreachable full batch")
+	_check(inv.pickup_queries == 4 and inv.pickup_body_queries.values().all(func(count:int):return count == 1),"unreachable costs are reused only inside that same atomic attempt")
+	_check(inv.total_count() == 4 and world.get_node("Debris").get_child_count() == 4,"route reuse never consumes or duplicates any physical input")
+	scene.free()
 	sections += 1

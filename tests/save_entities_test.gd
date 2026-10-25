@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Entity checkpoints deliberately omit tasks, Node references and combat targets.
 const DT := 1.0 / 60.0
 var checks := 0

@@ -2,10 +2,10 @@ extends SceneTree
 ## --headless --path . --script res://tests/line_building_test.gd
 ## Six-face line topology, footprint spacing and mutation-free chained planning.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Line = preload("res://scripts/voxel_build_line.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Line = preload("res://scripts/system/voxel_build_line.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
 const ANCHOR := Vector3i(20, 4, 20)
 var checks := 0
 var failures := 0

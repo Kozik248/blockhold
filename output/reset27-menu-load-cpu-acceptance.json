@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "cpu_suites": 1,
+  "gpu_run": false,
+  "production_code_unchanged": true,
+  "changed": [
+    "tests/invasion_profile_flow_test.gd"
+  ],
+  "report": ".godot\\menu-load-cpu-reset27\\output\\reset27-menu-load-cpu-headless.json",
+  "evidence": "output\\reset27-menu-load-cpu-evidence.zip",
+  "evidence_sha256": "e54e76235ff01e1f07a16d7b7538e13dc19efdba1e7c1f691008096d5cc5a362",
+  "scope": "Real MainMenu Load from default Sandbox restores saved Training profile and exact worker IDs; subsequent Restart preserves profile/layout/seed. No UI pixel claim.",
+  "whole_plan_completed": false
+}

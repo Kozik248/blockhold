@@ -1,0 +1,28 @@
+PASS [1/1] game_command_test.gd (6,92s)
+CHECKPOINT headless 1/14 game_command_test.gd PASS
+PASS [1/1] unit_order_test.gd (8,41s)
+CHECKPOINT headless 2/14 unit_order_test.gd PASS
+PASS [1/1] unit_order_physics_test.gd (53,46s)
+CHECKPOINT headless 3/14 unit_order_physics_test.gd PASS
+PASS [1/1] automatic_targeting_test.gd (11,47s)
+CHECKPOINT headless 4/14 automatic_targeting_test.gd PASS
+PASS [1/1] automatic_targeting_physics_test.gd (9,61s)
+CHECKPOINT headless 5/14 automatic_targeting_physics_test.gd PASS
+PASS [1/1] save_entities_test.gd (6,46s)
+CHECKPOINT headless 6/14 save_entities_test.gd PASS
+PASS [1/1] save_load_test.gd (70,17s)
+CHECKPOINT headless 7/14 save_load_test.gd PASS
+PASS [1/1] equipment_loadout_test.gd (5,72s)
+CHECKPOINT headless 8/14 equipment_loadout_test.gd PASS
+PASS [1/1] equipment_loadout_physics_test.gd (40,28s)
+CHECKPOINT headless 9/14 equipment_loadout_physics_test.gd PASS
+PASS [1/1] group_destinations_test.gd (6,46s)
+CHECKPOINT headless 10/14 group_destinations_test.gd PASS
+PASS [1/1] group_destinations_physics_test.gd (40,46s)
+CHECKPOINT headless 11/14 group_destinations_physics_test.gd PASS
+PASS [1/1] group_navigation_wait_test.gd (13,25s)
+CHECKPOINT headless 12/14 group_navigation_wait_test.gd PASS
+PASS [1/1] group_navigation_wait_physics_test.gd (18,79s)
+CHECKPOINT headless 13/14 group_navigation_wait_physics_test.gd PASS
+PASS [1/1] combat_group_contact_physics_test.gd (38,45s)
+CHECKPOINT headless 14/14 combat_group_contact_physics_test.gd PASS

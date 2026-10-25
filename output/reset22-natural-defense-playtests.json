@@ -1,0 +1,96 @@
+{
+  "recorded_at_utc": "2026-10-23T14:51:30.933198+00:00",
+  "rows": [
+    {
+      "scenario": "one_knight_default",
+      "source_count": 572,
+      "seed": 12345,
+      "layout": "siege.v1",
+      "checks": 108,
+      "failures": 0,
+      "first_knight_created": true,
+      "first_knight_game_seconds": 327.000000000031,
+      "guard_order_game_seconds": null,
+      "reinforcements_complete": false,
+      "outcome": "DEFEAT",
+      "end_game_seconds": 397.183333333301,
+      "spawned": 2,
+      "defeated": 1,
+      "crystal_health": 0,
+      "canonical": ".godot\\natural-invasion-v2-reset21\\output\\natural_invasion_playtest_test.json"
+    },
+    {
+      "scenario": "late_reinforcements",
+      "source_count": 573,
+      "seed": 12345,
+      "layout": "siege.v1",
+      "checks": 128,
+      "failures": 1,
+      "first_knight_created": true,
+      "first_knight_game_seconds": 326.983333333365,
+      "guard_order_game_seconds": null,
+      "reinforcements_complete": false,
+      "outcome": "DEFEAT",
+      "end_game_seconds": 397.166666666634,
+      "spawned": 2,
+      "defeated": 1,
+      "crystal_health": 0,
+      "canonical": ".godot\\natural-invasion-army3-reset21\\output\\natural_invasion_three_knights_test.json"
+    },
+    {
+      "scenario": "guard_unreachable_forge",
+      "source_count": 574,
+      "seed": 12345,
+      "layout": "siege.v1",
+      "checks": 79,
+      "failures": 1,
+      "first_knight_created": false,
+      "first_knight_game_seconds": null,
+      "guard_order_game_seconds": null,
+      "reinforcements_complete": false,
+      "outcome": "DEFEAT",
+      "end_game_seconds": 388.683333333309,
+      "spawned": 2,
+      "defeated": 0,
+      "crystal_health": 0,
+      "canonical": ".godot\\natural-invasion-guard-reset22\\output\\natural_invasion_crystal_guard_test.json"
+    },
+    {
+      "scenario": "open_stations_and_guard",
+      "source_count": 575,
+      "seed": 12345,
+      "layout": "siege.v1",
+      "checks": 133,
+      "failures": 1,
+      "first_knight_created": true,
+      "first_knight_game_seconds": 285.716666666735,
+      "guard_order_game_seconds": 285.716666666735,
+      "reinforcements_complete": false,
+      "outcome": "DEFEAT",
+      "end_game_seconds": 392.249999999972,
+      "spawned": 2,
+      "defeated": 0,
+      "crystal_health": 0,
+      "canonical": ".godot\\natural-invasion-open-guard-reset22\\output\\natural_invasion_open_contacts_guard_test.json"
+    }
+  ],
+  "units": "Actual session seconds, not wall time or Castle Story reference measurements",
+  "defaults": {
+    "preparation": 300,
+    "break": 60,
+    "waves": [
+      2,
+      4,
+      6
+    ],
+    "time_scale": 1,
+    "civilian_speed": 1.5,
+    "initial_civilians": 4
+  },
+  "limitations": [
+    "One selected seed/layout, independent physical runs; no isolated causal inference from timing differences.",
+    "PASS means scenario assertions pass, never an implied match victory. Failed requirements remain failed.",
+    "No material/actor/health injection, accelerated clock or wave skipping.",
+    "Whole plan open."
+  ]
+}

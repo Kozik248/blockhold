@@ -1,0 +1,740 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+SCRIPT ERROR: Parse Error: Used space character for indentation instead of tab as used before in the file.
+   at: GDScript::reload (res://scripts/block_catalog.gd:749)
+ERROR: Failed to load script "res://scripts/block_catalog.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not parse global class "BlockCatalog" from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/block_definition.gd:11)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:11)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:11)
+SCRIPT ERROR: Parse Error: Argument 1 of annotation "@export_range" isn't a constant expression.
+   at: GDScript::reload (res://scripts/block_definition.gd:11)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:57)
+SCRIPT ERROR: Parse Error: Assigned value for constant "RESOURCE_TO_MATERIAL" isn't a constant expression.
+   at: GDScript::reload (res://scripts/block_definition.gd:57)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "RESOURCE_TO_MATERIAL" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/block_definition.gd:57)
+SCRIPT ERROR: Parse Error: Could not parse global class "BlockCatalog" from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/block_definition.gd:208)
+SCRIPT ERROR: Parse Error: Could not parse global class "BlockCatalog" from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/block_definition.gd:221)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/block_definition.gd:80)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:81)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:82)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:82)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:97)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:97)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:98)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:98)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:99)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:101)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:101)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:102)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:103)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:103)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:104)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:104)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:106)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:108)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:108)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:108)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:113)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:139)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:139)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:141)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:146)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:147)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:149)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:151)
+SCRIPT ERROR: Parse Error: Invalid index type "int" for a base of type "Dictionary[Variant, int]".
+   at: GDScript::reload (res://scripts/block_definition.gd:183)
+SCRIPT ERROR: Parse Error: Could not parse global class "BlockCatalog" from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/block_definition.gd:209)
+SCRIPT ERROR: Parse Error: Could not parse global class "BlockCatalog" from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/block_definition.gd:215)
+SCRIPT ERROR: Parse Error: Could not parse global class "BlockCatalog" from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/block_definition.gd:222)
+SCRIPT ERROR: Parse Error: Could not resolve class "BlockCatalog", because of a parser error.
+   at: GDScript::reload (res://scripts/block_definition.gd:227)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "material" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/block_definition.gd:227)
+SCRIPT ERROR: Parse Error: Could not parse global class "BlockCatalog" from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/block_definition.gd:229)
+ERROR: Failed to load script "res://scripts/block_definition.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:4)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:707)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:718)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:176)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:178)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "maximum_materials" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/save_state_validator.gd:178)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:242)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:245)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:245)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:245)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:246)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:246)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:258)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:295)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:316)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:318)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:324)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:337)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:436)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:437)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:452)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:484)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:513)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "output" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/save_state_validator.gd:513)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:514)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:514)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:516)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:517)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:545)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:548)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:551)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:556)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:564)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:564)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:575)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:576)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:584)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:598)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:599)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:599)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:599)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:600)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:704)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:704)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:704)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:708)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/save_state_validator.gd:711)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "total" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/save_state_validator.gd:719)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/tree_entity.gd:5)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/tree_entity.gd:9)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/tree_entity.gd:9)
+SCRIPT ERROR: Parse Error: Assigned value for constant "WOOD_MATERIAL" isn't a constant expression.
+   at: GDScript::reload (res://scripts/tree_entity.gd:9)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/tree_entity.gd:14)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/tree_entity.gd:15)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/tree_entity.gd:15)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/tree_entity.gd:56)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/tree_entity.gd:60)
+ERROR: Failed to load script "res://scripts/tree_entity.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:20)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:53)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:86)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:93)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:95)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:95)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:97)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "canonical" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/task_marker.gd:97)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:98)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:102)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:103)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:104)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:242)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "material_id".
+   at: GDScript::reload (res://scripts/task_marker.gd:266)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:451)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:464)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:499)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:506)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:525)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:541)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:594)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:594)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:595)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/task_marker.gd:613)
+ERROR: Failed to load script "res://scripts/task_marker.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:46)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1688)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1728)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2374)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2379)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2427)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2545)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2556)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2556)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2562)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2581)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2588)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2616)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2705)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2726)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2863)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2863)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2908)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2965)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2965)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3087)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3144)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3144)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3230)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3230)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3401)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3727)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4134)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4146)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4152)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:276)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:277)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "material_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:277)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "block_material" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:280)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:339)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:450)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:455)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "_resource_type".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:483)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:516)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:544)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:631)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:631)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:635)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:643)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:679)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "create_stored_resource".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:679)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:681)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:734)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:837)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:838)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:839)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:884)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:891)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:892)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:893)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:899)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:899)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:905)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:910)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:912)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:917)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:919)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:923)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:924)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:928)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:931)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:931)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:971)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:974)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1029)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1044)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1095)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1115)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1117)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1117)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1148)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1149)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1150)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1150)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1194)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1246)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1398)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1421)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1424)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1490)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1493)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1511)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1511)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "required" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1512)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1595)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1611)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1613)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "block_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1613)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1614)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1620)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1646)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "available_count".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1674)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1676)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1676)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1676)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1676)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1677)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1689)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:1693)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2072)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2083)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2099)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2421)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2422)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "deposit_resource".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2431)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "block_type" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2445)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2446)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2449)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "placement" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2455)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2477)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "material" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2527)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2537)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2568)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2570)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "required" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2590)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "required" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2617)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2684)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2684)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2698)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "block_type" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2698)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2710)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2710)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "selected_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2710)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "allowed" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2713)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "accepted" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2716)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2731)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2731)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "selected_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2731)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2761)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2764)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2765)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2773)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2784)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2850)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2872)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2874)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2874)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2888)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "placement" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2888)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2890)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2921)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "required" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2921)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2927)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "consume_resources".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2940)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2942)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2944)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2944)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2948)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2949)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2950)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2951)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2960)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2987)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2988)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:2994)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3003)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3004)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3039)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "preview" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3039)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3043)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "color" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3088)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3139)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3139)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3145)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3145)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3153)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3155)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3156)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3157)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3157)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3158)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3173)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3179)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3182)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "station_id" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3200)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "output" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3202)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "count" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3203)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3204)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3206)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "resources_ready".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3212)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3219)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3222)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3222)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3223)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3239)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3246)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3413)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3534)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "harvest_material".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3564)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3564)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3607)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3625)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3638)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3643)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3647)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3651)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "block_type" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3651)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3705)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "block_type" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3707)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3709)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3712)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3712)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "transform" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3729)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "local_origin" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3730)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "local_direction" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3731)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "first" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3745)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "last" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3746)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3843)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3846)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3864)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4025)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4026)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4135)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4135)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "block_type" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4147)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4149)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4168)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4168)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4200)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4212)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "scene" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4212)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4215)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4216)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/block_catalog.gd".
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:4250)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+   at: GDScript::reload (res://scripts/voxel_world_manager.gd:3749)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/save_manager.gd:0)
+ERROR: Failed to load script "res://scripts/save_manager.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

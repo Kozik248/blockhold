@@ -1,5 +1,5 @@
 extends SceneTree
-const Catalog = preload("res://scripts/reference_catalog.gd")
+const Catalog = preload("res://scripts/system/reference_catalog.gd")
 func _initialize() -> void: call_deferred("_run")
 func _run() -> void:
  var name := "reference-catalog"

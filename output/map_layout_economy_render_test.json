@@ -1,0 +1,98 @@
+{
+  "active": {
+    "carpenter": "(62, 49, 63)",
+    "completed": true,
+    "elapsed_game_seconds": 32.5499999999994,
+    "logs": 2,
+    "map_layout": "archipelago.v1",
+    "mine_results": [
+      {
+        "actor_cell": "(66, 48, 67)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(67, 48, 67)"
+      },
+      {
+        "actor_cell": "(67, 47, 67)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(66, 48, 67)"
+      },
+      {
+        "actor_cell": "(67, 47, 67)",
+        "carried_material": 0,
+        "material_before": 2,
+        "target": "(66, 47, 67)"
+      }
+    ],
+    "planks": 2,
+    "seed": 424242,
+    "stage": "first_plank_batch_complete",
+    "stone_access": "excavation_required",
+    "stone_before_build": 1,
+    "time_scale": 1.0,
+    "tree_cell": "(61, 48, 64)"
+  },
+  "checks": 80,
+  "failures": 0,
+  "producer": "res://tests/map_layout_economy_render_test.gd",
+  "rows": [
+    {
+      "carpenter": "(63, 41, 63)",
+      "completed": true,
+      "elapsed_game_seconds": 14.8833333333337,
+      "logs": 2,
+      "map_layout": "archipelago.v1",
+      "mine_results": [
+        {
+          "actor_cell": "(60, 40, 63)",
+          "carried_material": 0,
+          "material_before": 2,
+          "target": "(59, 41, 63)"
+        }
+      ],
+      "planks": 2,
+      "seed": 12345,
+      "stage": "first_plank_batch_complete",
+      "stone_access": "direct",
+      "stone_before_build": 1,
+      "time_scale": 1.0,
+      "tree_cell": "(64, 40, 63)"
+    },
+    {
+      "carpenter": "(62, 49, 63)",
+      "completed": true,
+      "elapsed_game_seconds": 32.5499999999994,
+      "logs": 2,
+      "map_layout": "archipelago.v1",
+      "mine_results": [
+        {
+          "actor_cell": "(66, 48, 67)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(67, 48, 67)"
+        },
+        {
+          "actor_cell": "(67, 47, 67)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(66, 48, 67)"
+        },
+        {
+          "actor_cell": "(67, 47, 67)",
+          "carried_material": 0,
+          "material_before": 2,
+          "target": "(66, 47, 67)"
+        }
+      ],
+      "planks": 2,
+      "seed": 424242,
+      "stage": "first_plank_batch_complete",
+      "stone_access": "excavation_required",
+      "stone_before_build": 1,
+      "time_scale": 1.0,
+      "tree_cell": "(61, 48, 64)"
+    }
+  ],
+  "time_scale": 1.0
+}

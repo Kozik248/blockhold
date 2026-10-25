@@ -1,0 +1,21 @@
+{
+  "at_utc": "2026-10-24T05:42:07.628537+00:00",
+  "scope": "PRIVATE600 earned4army replay; normal Move/Stop and visible Attack within3m home, no grants",
+  "outcome": "DEFEAT",
+  "elapsed_game_seconds": 1007.83333333275,
+  "completed_waves": 2,
+  "total_defeated": 6,
+  "total_spawned": 12,
+  "source_checkpoint_sha256": "02c271500a59ec2b18ca6954112091ad6603c02a10cbbab12070b7576eee70b4",
+  "source_checkpoint_unchanged": true,
+  "evidence_archive_sha256": "7f268ba3fe1a28022dbe28a9881a7d4c6a30dfc9251d8d2714bf80fa22225b7c",
+  "observations": [
+    "Home-line strategy completed first and second waves then lost third;6/12 actual enemies defeated.",
+    "Independent tactical trial differs in commands and timings, not an isolated comparison of preparation/balance."
+  ],
+  "limitations": [
+    "Uses actual earned checkpoint from prior fresh natural4army run, not a fresh independent start.",
+    "No production600 change; no natural victory or whole-plan completion."
+  ],
+  "whole_plan_completed": false
+}

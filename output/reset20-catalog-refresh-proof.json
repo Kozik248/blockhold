@@ -1,0 +1,9 @@
+{
+  "source_inputs_verified": 30,
+  "records": 92,
+  "all_record_values_equal_previous": true,
+  "catalog": "output/reference-catalog-reset20-pickup-routes.json",
+  "catalog_sha256": "e0b0f6a864cfb91e69dc31267071e42b062720e88d9db9c2c7b32dde200a8a4e",
+  "changed_source_input": "res://scripts/worker_ai.gd",
+  "reference_measurements_changed": false
+}

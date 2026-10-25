@@ -2,11 +2,11 @@ extends SceneTree
 ## Independent terrain, structural support and surface-entity regression checks.
 ## --headless --path . --script res://tests/floating_island_test.gd
 
-const World = preload("res://scripts/voxel_world_manager.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Debris = preload("res://scripts/debris_block.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
+const World = preload("res://scripts/world/voxel_world_manager.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Debris = preload("res://scripts/economy/debris_block.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const SIZE_X := Integrity.SIZE_X
 const SIZE_Y := Integrity.SIZE_Y
 const SIZE_Z := Integrity.SIZE_Z

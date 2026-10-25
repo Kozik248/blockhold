@@ -1,0 +1,33 @@
+{
+  "created_at_utc": "2026-10-24T01:26:42.384612+00:00",
+  "accepted": true,
+  "acceptance_sha256": "489dd7e2823077711455ecd7239bb3cac3436f29d42027b498a45b75b5439e3c",
+  "source_count": 586,
+  "images": {
+    "combat-approaches.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-031638-180\\combat_approach_render_test\\artifacts\\combat-approaches.png",
+      "sha256": "c5160fa6d428b61e219b94d33bb63ce4db636e2ea96a617b9e1b05051b161622",
+      "identical_to_explicitly_viewed_candidate": false
+    },
+    "escrow-live-refund.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-031638-180\\escrow_exit_render_test\\artifacts\\escrow-live-refund.png",
+      "sha256": "fe48514498a3dc58fa9b6a3e6f166a7d0c938ddb11089eede574cc97c1811534",
+      "identical_to_explicitly_viewed_candidate": true
+    },
+    "fetch-access.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-031638-180\\fetch_access_render_test\\artifacts\\fetch-access.png",
+      "sha256": "69a287acaff55e922fa0ed2d440eeccafc95b6254f286fd6da646a8fc368f7bc",
+      "identical_to_explicitly_viewed_candidate": true
+    },
+    "automatic-warehouse-guidance.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-031638-180\\first_game_help_input_test\\artifacts\\automatic-warehouse-guidance.png",
+      "sha256": "de5a00575120c348464a49f687c3a0e084e531ab59310c080bac74c6a907dfb8",
+      "identical_to_explicitly_viewed_candidate": true
+    }
+  },
+  "review": "All4 candidate native frames explicitly inspected. Main combat frame differed in tiny render details and was explicitly inspected separately:3full blue equipped knights and red hostile at center, no Pause overlay or actor/HUD overlap. Main warehouse/fetch/refund PNGs are byte-identical to reviewed candidate images. Warehouse text readable, navigation/selection/Projects accessible; other image ownership is established by actual native assertions, not inferred from pixels. Correct world.to_global camera centers resolve old rejected crop.",
+  "resolved_historical_visual_rejection": "output/reset24-combat-native-crop-rejection.json",
+  "candidate_review": "output/reset24-guide-camera-candidate-visual-review.json",
+  "gpu_report": "output/reset24-guide-camera-main-gpu.json",
+  "gpu_report_sha256": "494c7f2b471c36e56b8a36325a7e061ff9af6d076ed96615f7ab574e45d1046a"
+}

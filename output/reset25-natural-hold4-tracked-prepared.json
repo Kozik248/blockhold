@@ -1,0 +1,7 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\natural-hold4-tracked-reset25",
+  "candidate": "output/reset25-hold-validated-ui-prepared.json",
+  "scope": "PRIVATE600 read-only earned4army continuation; normal Move and Hold on reached/committed final step; synchronize repeat initial formation orders and record maximum actual held army/paid IDs. No victory or production pacing claim.",
+  "helper_sha256": "46d0235e663fb540a8e93f720f5b9f1fa203be0e84330de27315cc3e19b2a42b",
+  "source_checkpoint_sha256": "02c271500a59ec2b18ca6954112091ad6603c02a10cbbab12070b7576eee70b4"
+}

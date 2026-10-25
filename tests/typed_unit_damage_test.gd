@@ -1,7 +1,7 @@
 extends "res://tests/station_recipe_physics_test.gd"
-const Damage = preload("res://scripts/unit_damage_profile.gd")
+const Damage = preload("res://scripts/combat/unit_damage_profile.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 func _run() -> void:
 	var scene := Fixture.create(self,true)
 	current_scene = scene

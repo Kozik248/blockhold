@@ -39,7 +39,7 @@ func _run() -> void:
 	# Flat landings are required both after the gate beam and above the stair.
 	for z in range(1,19):
 		for x in range(1,19):
-			world.voxels[preload("res://scripts/structural_integrity_manager.gd").index_of(Vector3i(x,0,z))] = C.BlockType.DIRT
+			world.voxels[preload("res://scripts/world/structural_integrity_manager.gd").index_of(Vector3i(x,0,z))] = C.BlockType.DIRT
 	for z in [1, 3, 5, 7]:
 		for x in [2, 4, 6, 8, 10, 12, 14, 16]:
 			world._register_block(Vector3i(x, 0, z), C.BlockType.STOCKPILE, 0, C.BlockType.WOOD_PLANK)

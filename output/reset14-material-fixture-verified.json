@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "fixture_sha256": "cd2c0d4c9f699147dfccae1dacabab8780ea83143b776e20be42f3e72f26efcf",
+  "economy_catalog_sha256": "cee00f7c83bd301901e4bb711275ca6c0fe640530f84112aac8c77b10b3de146",
+  "material_balance_script_sha256": "7bff33c5bc30f5d1bed4f94c6f60b18fee0e69da11aeb902b0585db82443eb08",
+  "reports": [
+    ".godot\\production-progress-reset14\\output\\reset14-production-progress-fixture-final-headless.json",
+    ".godot\\production-progress-reset14\\output\\reset14-production-progress-fixture-final-gpu.json"
+  ],
+  "native_pagination_covers_all_registered_resources": true
+}

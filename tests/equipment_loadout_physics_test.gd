@@ -1,10 +1,10 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Data = preload("res://tests/equipment_loadout_fixture.gd")
-const Equipment = preload("res://scripts/equipment_catalog.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Equipment = preload("res://scripts/economy/equipment_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 var checks := 0
 var failures := 0
 var publication_errors := 0
@@ -81,7 +81,7 @@ func _run() -> void:
 	worker._feedback.reset_pose()
 	_check(worker.health == 100 and worker.max_health == 100 and worker.get_damage_profile().resistances.is_empty(),"extra gear grants no invented free HP or resistance")
 	_check(publication_errors == 0,"synchronous rack observers see valid exclusive ownership")
-	var details := preload("res://scripts/unit_selection_details.gd").capture([worker])
+	var details := preload("res://scripts/ui/unit_selection_details.gd").capture([worker])
 	_check("Tarcza testowa" in details.tooltip and "Hełm testowy" in details.tooltip,"inspector identifies every physically owned extra item")
 	checkpoint = world.serialize()
 	var worn_index: int = checkpoint.workers.find_custom(func(record: Dictionary): return record.entity_id == knight_id)
@@ -124,7 +124,7 @@ func _run() -> void:
 	world._feedback_budget = 20
 	var death_next: int = world._entity_registry.next_id
 	worker.take_damage(10000)
-	var ghosts := world.get_node("Effects").get_children().filter(func(child): return child.get_script() == preload("res://scripts/unit_death_visual.gd"))
+	var ghosts := world.get_node("Effects").get_children().filter(func(child): return child.get_script() == preload("res://scripts/combat/unit_death_visual.gd"))
 	_check(ghosts.size() == 1 and ghosts[0].has_node("WornHead") and ghosts[0].get_node("WornHead").visible,"death copy keeps worn helmet after logical ownership has been dropped")
 	_check(world._entity_registry.next_id == death_next and ghosts[0].find_children("*","CollisionObject3D",true,false).is_empty(),"copied slot visuals have no persistent IDs or physical bodies")
 	var dead := world.serialize()

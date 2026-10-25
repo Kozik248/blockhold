@@ -1,11 +1,11 @@
 extends SceneTree
 ## Scene-authored build previews, material isolation and registry-driven HUD.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Definition = preload("res://scripts/block_definition.gd")
-const Controller = preload("res://scripts/player_controller.gd")
-const Hud = preload("res://scripts/main_hud.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Definition = preload("res://scripts/economy/block_definition.gd")
+const Controller = preload("res://scripts/system/player_controller.gd")
+const Hud = preload("res://scripts/ui/main_hud.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 const UNKNOWN_BLOCK: Catalog.BlockType = 255 as Catalog.BlockType
 const CUSTOM_ID: Catalog.BlockType = 42 as Catalog.BlockType
 const ANCHOR := Vector3i(12, 5, 12)
@@ -81,6 +81,12 @@ func _test_preview_selection() -> void:
 			"ID %d previews its authored scene with visible meshes" % block_id)
 		_check(_safe_preview(player._preview), "ID %d contains no live behavior or physics" % block_id)
 		for rotation in range(4):
+			var contacts:Array[Vector3i] = []
+			for offset:Vector3i in Catalog.required_support_cells(block_id,rotation):
+				var contact := ANCHOR+offset
+				_check(world.get_voxel_material(contact) == Catalog.BlockType.AIR and world.get_voxel_material(contact+Vector3i.DOWN) != Catalog.BlockType.AIR,"preview receives separate grounded explicit contact")
+				world._register_block(contact,Catalog.BlockType.STONE,0,Catalog.BlockType.STONE)
+				contacts.append(contact)
 			player.block_rotation = rotation
 			player._show_build_preview(ANCHOR)
 			_check(player._preview.visible and player._preview_valid,
@@ -93,6 +99,10 @@ func _test_preview_selection() -> void:
 				_check(visual.material_override == player._valid_material
 					and visual.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
 					"all authored submeshes use a non-shadowing hologram")
+			if not contacts.is_empty():
+				for contact:Vector3i in contacts:world.request_remove_voxel(contact)
+				world._physics_process(0.0)
+				world._clear_debris()
 		player.select_block(block_id)
 		_check(player._preview.get_instance_id() == instance_id, "selecting the same prefab retains its preview")
 		player._show_build_preview(ANCHOR + Vector3i.DOWN)

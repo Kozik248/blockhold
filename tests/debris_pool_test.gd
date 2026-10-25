@@ -1,8 +1,8 @@
 extends SceneTree
 ## Fixed capacity, no body churn, physics budgets and logical storage custody.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 const PLATE := Vector3i(2, 0, 2)
 var checks := 0
 var failures := 0

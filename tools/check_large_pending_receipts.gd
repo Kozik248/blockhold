@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")
@@ -45,7 +45,7 @@ func _run() -> void:
 	check(released.debris.size() == 52 and released.debris.all(func(item: Dictionary): return item.resource_id in staged.pending_resource_ids[target]), "structural release keeps every original queued identity")
 	check(released.debris.all(func(item: Dictionary): return absf(item.position.x-center.x) <= 0.23 and absf(item.position.z-center.z) <= 0.23), "large structural release also uses compact support-cell columns")
 	var hashes := {}
-	for path: String in ["res://scripts/economy_catalog.gd","res://scripts/block_definition.gd","res://scripts/save_state_validator.gd","res://scripts/voxel_world_manager.gd","res://tools/check_large_pending_receipts.gd"]:
+	for path: String in ["res://scripts/economy/economy_catalog.gd","res://scripts/economy/block_definition.gd","res://scripts/system/save_state_validator.gd","res://scripts/world/voxel_world_manager.gd","res://tools/check_large_pending_receipts.gd"]:
 		hashes[path] = FileAccess.get_sha256(path)
 	var report := {"schema_version":1,"checks":checks,"failures":failures,"passed":failures == 0,"scope":"synthetic 52-material structural queue; native payment/deconstruction tested separately","source_sha256":hashes}
 	var out := FileAccess.open("res://output/m4-large-pending-receipts.json",FileAccess.WRITE)

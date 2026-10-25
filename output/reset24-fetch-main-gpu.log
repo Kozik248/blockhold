@@ -1,0 +1,3 @@
+Waiting for the shared GPU regression desktop lock...
+PASS [1/2] fetch_access_render_test.gd (15,48s)
+PASS [2/2] worker_traffic_return_render_test.gd (16,7s)

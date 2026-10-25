@@ -1,10 +1,10 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Structural BFS extraction, snapshot isolation and background lifecycle.
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Job = preload("res://scripts/voxel_integrity_job.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Job = preload("res://scripts/world/voxel_integrity_job.gd")
 var _checks := 0
 var _failures := 0
 

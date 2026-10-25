@@ -1,0 +1,10 @@
+{
+  "image": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset20-windows566-v1\\evidence\\normal-boot\\frame00000011.png",
+    "sha256": "6d96bbb6c97215fda579b7ba9cc98a213b51eee48f54a0c36e9a49263994e371"
+  },
+  "visually_reviewed": true,
+  "menu_legible_and_contained": true,
+  "release_manifest_sha256": "6efe747704d278c55fef6a01856832abbe7af780da43e3583ff228c57737bb69",
+  "scope": "Ordinary release566 normal menu screenshot; not an entire-game victory proof."
+}

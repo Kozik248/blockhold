@@ -1,9 +1,9 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Rules = preload("res://scripts/mode_rules.gd")
-const Director = preload("res://scripts/wave_director.gd")
-const Session = preload("res://scripts/game_session.gd")
-const Flow = preload("res://scripts/game_flow_manager.gd")
+const Rules = preload("res://scripts/system/mode_rules.gd")
+const Director = preload("res://scripts/combat/wave_director.gd")
+const Session = preload("res://scripts/system/game_session.gd")
+const Flow = preload("res://scripts/system/game_flow_manager.gd")
 var checks := 0
 var failures := 0
 

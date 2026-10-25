@@ -1,8 +1,8 @@
 extends SceneTree
 ## Real WorkerThreadPool integration: revision races, boundaries, physics custody,
 ## save/load while a chunk is rebuilding, and disposal of unfinished jobs.
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const TARGET := Vector3i(15, 1, 8)
 const NEXT := Vector3i(16, 1, 8)
 var checks := 0

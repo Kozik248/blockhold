@@ -1,0 +1,3 @@
+PASS [1/3] idle_pickup_stand_render_test.gd (107,81s)
+PASS [2/3] siege_map_economy_render_test.gd (128,52s)
+PASS [3/3] siege_map_render_test.gd (27,9s)

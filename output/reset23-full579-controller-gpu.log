@@ -1,0 +1,234 @@
+PASS [1/1] ammunition_capacity_render_test.gd (39,79s)
+CHECKPOINT gpu 1/110 ammunition_capacity_render_test.gd PASS
+PASS [1/1] anvil_production_render_test.gd (298,71s)
+CHECKPOINT gpu 2/110 anvil_production_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] archer_projectile_render_test.gd (80,52s)
+CHECKPOINT gpu 3/110 archer_projectile_render_test.gd PASS
+PASS [1/1] art_render_test.gd (21,43s)
+CHECKPOINT gpu 4/110 art_render_test.gd PASS
+PASS [1/1] audio_settings_render_test.gd (7,97s)
+CHECKPOINT gpu 5/110 audio_settings_render_test.gd PASS
+PASS [1/1] automatic_targeting_input_test.gd (9,12s)
+CHECKPOINT gpu 6/110 automatic_targeting_input_test.gd PASS
+PASS [1/1] block_icon_render_test.gd (8,01s)
+CHECKPOINT gpu 7/110 block_icon_render_test.gd PASS
+PASS [1/1] blueprint_history_input_test.gd (10,24s)
+CHECKPOINT gpu 8/110 blueprint_history_input_test.gd PASS
+PASS [1/1] blueprint_library_input_test.gd (11,21s)
+CHECKPOINT gpu 9/110 blueprint_library_input_test.gd PASS
+PASS [1/1] blueprint_move_input_test.gd (9,64s)
+CHECKPOINT gpu 10/110 blueprint_move_input_test.gd PASS
+PASS [1/1] build_access_diagnostics_render_test.gd (11,66s)
+CHECKPOINT gpu 11/110 build_access_diagnostics_render_test.gd PASS
+PASS [1/1] build_shapes_input_test.gd (11,97s)
+CHECKPOINT gpu 12/110 build_shapes_input_test.gd PASS
+PASS [1/1] camera_control_settings_render_test.gd (7,57s)
+CHECKPOINT gpu 13/110 camera_control_settings_render_test.gd PASS
+PASS [1/1] camera_keybindings_render_test.gd (7,6s)
+CHECKPOINT gpu 14/110 camera_keybindings_render_test.gd PASS
+PASS [1/1] castle_build_render_test.gd (521,21s)
+CHECKPOINT gpu 15/110 castle_build_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] chop_area_input_test.gd (9,67s)
+CHECKPOINT gpu 16/110 chop_area_input_test.gd PASS
+PASS [1/1] cleanup_zone_input_test.gd (13,62s)
+CHECKPOINT gpu 17/110 cleanup_zone_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] combat_animation_render_test.gd (9,97s)
+CHECKPOINT gpu 18/110 combat_animation_render_test.gd PASS
+PASS [1/1] combat_hostility_render_test.gd (22,36s)
+CHECKPOINT gpu 19/110 combat_hostility_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] combat_prefab_geometry_render_test.gd (28,96s)
+CHECKPOINT gpu 20/110 combat_prefab_geometry_render_test.gd PASS
+PASS [1/1] compact_unit_hud_render_test.gd (11,79s)
+CHECKPOINT gpu 21/110 compact_unit_hud_render_test.gd PASS
+PASS [1/1] construction_loose_resource_render_test.gd (122,21s)
+CHECKPOINT gpu 22/110 construction_loose_resource_render_test.gd PASS
+PASS [1/1] craft_batches_input_test.gd (8,69s)
+CHECKPOINT gpu 23/110 craft_batches_input_test.gd PASS
+PASS [1/1] deconstruct_input_test.gd (10,2s)
+CHECKPOINT gpu 24/110 deconstruct_input_test.gd PASS
+PASS [1/1] defend_occupied_anchor_render_test.gd (18,06s)
+CHECKPOINT gpu 25/110 defend_occupied_anchor_render_test.gd PASS
+PASS [1/1] economy_dependency_extension_render_test.gd (21,89s)
+CHECKPOINT gpu 26/110 economy_dependency_extension_render_test.gd PASS
+PASS [1/1] economy_extension_render_test.gd (23,82s)
+CHECKPOINT gpu 27/110 economy_extension_render_test.gd PASS
+PASS [1/1] equipment_health_bonus_render_test.gd (54,6s)
+CHECKPOINT gpu 28/110 equipment_health_bonus_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] equipment_loadout_render_test.gd (34,76s)
+CHECKPOINT gpu 29/110 equipment_loadout_render_test.gd PASS
+PASS [1/1] equipping_animation_render_test.gd (11,01s)
+CHECKPOINT gpu 30/110 equipping_animation_render_test.gd PASS
+PASS [1/1] extended_build_salvage_render_test.gd (21,34s)
+CHECKPOINT gpu 31/110 extended_build_salvage_render_test.gd PASS
+PASS [1/1] fiber_production_render_test.gd (95,98s)
+CHECKPOINT gpu 32/110 fiber_production_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] first_game_help_input_test.gd (12,24s)
+CHECKPOINT gpu 33/110 first_game_help_input_test.gd PASS
+PASS [1/1] flat_walk_profile_render_test.gd (26,86s)
+CHECKPOINT gpu 34/110 flat_walk_profile_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] forestry_zone_input_test.gd (11,94s)
+CHECKPOINT gpu 35/110 forestry_zone_input_test.gd PASS
+PASS [1/1] furnace_production_render_test.gd (238,4s)
+CHECKPOINT gpu 36/110 furnace_production_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] gate_input_test.gd (11,55s)
+CHECKPOINT gpu 37/110 gate_input_test.gd PASS
+PASS [1/1] halberdier_loadout_render_test.gd (26,58s)
+CHECKPOINT gpu 38/110 halberdier_loadout_render_test.gd PASS
+PASS [1/1] halberdier_production_render_test.gd (38,39s)
+CHECKPOINT gpu 39/110 halberdier_production_render_test.gd PASS
+PASS [1/1] heat_recipe_render_test.gd (121,75s)
+CHECKPOINT gpu 40/110 heat_recipe_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] humanoid_rig_render_test.gd (10,29s)
+CHECKPOINT gpu 41/110 humanoid_rig_render_test.gd PASS
+PASS [1/1] idle_pickup_stand_render_test.gd (113,76s)
+CHECKPOINT gpu 42/110 idle_pickup_stand_render_test.gd PASS
+PASS [1/1] laboratory_raw_chain_render_test.gd (259,07s)
+CHECKPOINT gpu 43/110 laboratory_raw_chain_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] laboratory_render_test.gd (253,69s)
+CHECKPOINT gpu 44/110 laboratory_render_test.gd PASS
+PASS [1/1] large_construction_receipt_render_test.gd (115,86s)
+CHECKPOINT gpu 45/110 large_construction_receipt_render_test.gd PASS
+PASS [1/1] large_recipe_inputs_render_test.gd (65,99s)
+CHECKPOINT gpu 46/110 large_recipe_inputs_render_test.gd PASS
+PASS [1/1] line_build_input_test.gd (11,66s)
+CHECKPOINT gpu 47/110 line_build_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] loose_resource_reachability_render_test.gd (43,85s)
+CHECKPOINT gpu 48/110 loose_resource_reachability_render_test.gd PASS
+PASS [1/1] machine_shop_render_test.gd (116,02s)
+CHECKPOINT gpu 49/110 machine_shop_render_test.gd PASS
+PASS [1/1] manual_queue_input_test.gd (9,49s)
+CHECKPOINT gpu 50/110 manual_queue_input_test.gd PASS
+PASS [1/1] map_layout_economy_render_test.gd (113,56s)
+CHECKPOINT gpu 51/110 map_layout_economy_render_test.gd PASS
+PASS [1/1] map_layout_render_test.gd (35,13s)
+CHECKPOINT gpu 52/110 map_layout_render_test.gd PASS
+PASS [1/1] marker_activity_input_test.gd (12,27s)
+CHECKPOINT gpu 53/110 marker_activity_input_test.gd PASS
+PASS [1/1] marker_filter_input_test.gd (12,06s)
+CHECKPOINT gpu 54/110 marker_filter_input_test.gd PASS
+PASS [1/1] marker_staffing_input_test.gd (12,37s)
+CHECKPOINT gpu 55/110 marker_staffing_input_test.gd PASS
+PASS [1/1] marker_worker_limit_input_test.gd (11,92s)
+CHECKPOINT gpu 56/110 marker_worker_limit_input_test.gd PASS
+PASS [1/1] material_balance_render_test.gd (9,37s)
+CHECKPOINT gpu 57/110 material_balance_render_test.gd PASS
+PASS [1/1] menu_scroll_render_test.gd (24,51s)
+CHECKPOINT gpu 58/110 menu_scroll_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] menu_version_render_test.gd (7,15s)
+CHECKPOINT gpu 59/110 menu_version_render_test.gd PASS
+PASS [1/1] multistorey_build_render_test.gd (60,54s)
+CHECKPOINT gpu 60/110 multistorey_build_render_test.gd PASS
+PASS [1/1] music_director_render_test.gd (10,4s)
+CHECKPOINT gpu 61/110 music_director_render_test.gd PASS
+PASS [1/1] natural_buried_stone_render_test.gd (84,93s)
+CHECKPOINT gpu 62/110 natural_buried_stone_render_test.gd PASS
+PASS [1/1] natural_first_defender_render_test.gd (324,29s)
+CHECKPOINT gpu 63/110 natural_first_defender_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] natural_start_render_test.gd (32,14s)
+CHECKPOINT gpu 64/110 natural_start_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] production_policy_input_test.gd (9,18s)
+CHECKPOINT gpu 65/110 production_policy_input_test.gd PASS
+PASS [1/1] production_progress_render_test.gd (124s)
+CHECKPOINT gpu 66/110 production_progress_render_test.gd PASS
+PASS [1/1] production_queue_input_test.gd (8,46s)
+CHECKPOINT gpu 67/110 production_queue_input_test.gd PASS
+PASS [1/1] quarry_spiral_render_test.gd (8,31s)
+CHECKPOINT gpu 68/110 quarry_spiral_render_test.gd PASS
+PASS [1/1] rack_loadout_inspector_render_test.gd (11,26s)
+CHECKPOINT gpu 69/110 rack_loadout_inspector_render_test.gd PASS
+PASS [1/1] recipe_bundle_input_test.gd (10,15s)
+CHECKPOINT gpu 70/110 recipe_bundle_input_test.gd PASS
+PASS [1/1] recipe_bundle_render_test.gd (46,53s)
+CHECKPOINT gpu 71/110 recipe_bundle_render_test.gd PASS
+PASS [1/1] recipe_policy_render_test.gd (21,12s)
+CHECKPOINT gpu 72/110 recipe_policy_render_test.gd PASS
+PASS [1/1] recipe_work_units_input_test.gd (9,74s)
+CHECKPOINT gpu 73/110 recipe_work_units_input_test.gd PASS
+PASS [1/1] recipe_work_units_render_test.gd (23,64s)
+CHECKPOINT gpu 74/110 recipe_work_units_render_test.gd PASS
+PASS [1/1] refund_recovery_render_test.gd (28,49s)
+CHECKPOINT gpu 75/110 refund_recovery_render_test.gd PASS
+PASS [1/1] required_support_render_test.gd (55,52s)
+CHECKPOINT gpu 76/110 required_support_render_test.gd PASS
+PASS [1/1] rope_bridge_render_test.gd (63,05s)
+CHECKPOINT gpu 77/110 rope_bridge_render_test.gd PASS
+PASS [1/1] rts_selection_input_test.gd (10,26s)
+CHECKPOINT gpu 78/110 rts_selection_input_test.gd PASS
+PASS [1/1] save_preferences_render_test.gd (13,93s)
+CHECKPOINT gpu 79/110 save_preferences_render_test.gd PASS
+PASS [1/1] save_preview_render_test.gd (17,36s)
+CHECKPOINT gpu 80/110 save_preview_render_test.gd PASS
+PASS [1/1] save_slot_details_render_test.gd (18,65s)
+CHECKPOINT gpu 81/110 save_slot_details_render_test.gd PASS
+PASS [1/1] save_slots_input_test.gd (10,99s)
+CHECKPOINT gpu 82/110 save_slots_input_test.gd PASS
+PASS [1/1] second_recipe_build_render_test.gd (23,65s)
+CHECKPOINT gpu 83/110 second_recipe_build_render_test.gd PASS
+PASS [1/1] segment_contact_render_test.gd (13,3s)
+CHECKPOINT gpu 84/110 segment_contact_render_test.gd PASS
+PASS [1/1] selection_groups_input_test.gd (9,14s)
+CHECKPOINT gpu 85/110 selection_groups_input_test.gd PASS
+PASS [1/1] siege_map_economy_render_test.gd (116,33s)
+CHECKPOINT gpu 86/110 siege_map_economy_render_test.gd PASS
+PASS [1/1] siege_map_render_test.gd (30,06s)
+CHECKPOINT gpu 87/110 siege_map_render_test.gd PASS
+PASS [1/1] station_recipe_input_test.gd (10,32s)
+CHECKPOINT gpu 88/110 station_recipe_input_test.gd PASS
+PASS [1/1] station_recipe_render_test.gd (24,28s)
+CHECKPOINT gpu 89/110 station_recipe_render_test.gd PASS
+PASS [1/1] stock_summary_render_test.gd (10,63s)
+CHECKPOINT gpu 90/110 stock_summary_render_test.gd PASS
+PASS [1/1] stockpile_filter_input_test.gd (8,27s)
+CHECKPOINT gpu 91/110 stockpile_filter_input_test.gd PASS
+PASS [1/1] task_cards_input_test.gd (8,05s)
+CHECKPOINT gpu 92/110 task_cards_input_test.gd PASS
+PASS [1/1] task_marker_input_test.gd (10,12s)
+CHECKPOINT gpu 93/110 task_marker_input_test.gd PASS
+PASS [1/1] tunnel_input_test.gd (11,6s)
+CHECKPOINT gpu 94/110 tunnel_input_test.gd PASS
+PASS [1/1] typed_unit_damage_render_test.gd (16,68s)
+CHECKPOINT gpu 95/110 typed_unit_damage_render_test.gd PASS
+PASS [1/1] ui_scale_settings_render_test.gd (28,22s)
+CHECKPOINT gpu 96/110 ui_scale_settings_render_test.gd PASS
+PASS [1/1] unit_death_animation_render_test.gd (9,05s)
+CHECKPOINT gpu 97/110 unit_death_animation_render_test.gd PASS
+PASS [1/1] unit_health_indicator_render_test.gd (9,31s)
+CHECKPOINT gpu 98/110 unit_health_indicator_render_test.gd PASS
+PASS [1/1] unit_line_of_sight_render_test.gd (15,77s)
+CHECKPOINT gpu 99/110 unit_line_of_sight_render_test.gd PASS
+PASS [1/1] unit_order_input_test.gd (8,07s)
+CHECKPOINT gpu 100/110 unit_order_input_test.gd PASS
+PASS [1/1] unit_regeneration_render_test.gd (15,96s)
+CHECKPOINT gpu 101/110 unit_regeneration_render_test.gd PASS
+PASS [1/1] unit_selection_details_render_test.gd (8,04s)
+CHECKPOINT gpu 102/110 unit_selection_details_render_test.gd PASS
+PASS [1/1] warehouse_occupied_delivery_render_test.gd (26,9s)
+CHECKPOINT gpu 103/110 warehouse_occupied_delivery_render_test.gd PASS
+PASS [1/1] warehouse_stack_render_test.gd (9s)
+CHECKPOINT gpu 104/110 warehouse_stack_render_test.gd PASS
+PASS [1/1] work_diagnostics_input_test.gd (8,76s)
+CHECKPOINT gpu 105/110 work_diagnostics_input_test.gd PASS
+PASS [1/1] workbench_fiber_chain_render_test.gd (77,16s)
+CHECKPOINT gpu 106/110 workbench_fiber_chain_render_test.gd PASS
+PASS [1/1] workbench_production_render_test.gd (33,82s)
+CHECKPOINT gpu 107/110 workbench_production_render_test.gd PASS
+PASS [1/1] worker_traffic_return_render_test.gd (18,39s)
+CHECKPOINT gpu 108/110 worker_traffic_return_render_test.gd PASS
+PASS [1/1] world_minimap_render_test.gd (46,62s)
+CHECKPOINT gpu 109/110 world_minimap_render_test.gd PASS
+PASS [1/1] world_seed_render_test.gd (29,99s)
+CHECKPOINT gpu 110/110 world_seed_render_test.gd PASS

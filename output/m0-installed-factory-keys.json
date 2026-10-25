@@ -1,0 +1,2334 @@
+{
+  "schema_version": 1,
+  "origin": "installed_static_factory_asset_keys",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+      "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+    }
+  ],
+  "methods": {
+    "Brix.External.Factories.BuildResources::.cctor": {
+      "rva": 621088,
+      "signature": "000001",
+      "facts": {
+        "keys": [
+          {
+            "symbol": "Brix.External.Factories.BuildResources::IronIngot",
+            "factory": "BuildResources",
+            "name": "IronIngot",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 12
+          },
+          {
+            "symbol": "Brix.External.Factories.BuildResources::GlassIngot",
+            "factory": "BuildResources",
+            "name": "GlassIngot",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 32
+          },
+          {
+            "symbol": "Brix.External.Factories.BuildResources::Fabric",
+            "factory": "BuildResources",
+            "name": "Fabric",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 52
+          },
+          {
+            "symbol": "Brix.External.Factories.BuildResources::Rope",
+            "factory": "BuildResources",
+            "name": "Rope",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 72
+          },
+          {
+            "symbol": "Brix.External.Factories.BuildResources::PurifiedBrimstone",
+            "factory": "BuildResources",
+            "name": "PurifiedBrimstone",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 92
+          },
+          {
+            "symbol": "Brix.External.Factories.BuildResources::Terracotta",
+            "factory": "BuildResources",
+            "name": "Terracotta",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 112
+          },
+          {
+            "symbol": "Brix.External.Factories.BuildResources::Cog",
+            "factory": "BuildResources",
+            "name": "Cog",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 132
+          },
+          {
+            "symbol": "Brix.External.Factories.BuildResources::Bomb",
+            "factory": "BuildResources",
+            "name": "Bomb",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 152
+          },
+          {
+            "symbol": "Brix.External.Factories.BuildResources::Pumpkin",
+            "factory": "BuildResources",
+            "name": "Pumpkin",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 172
+          },
+          {
+            "symbol": "Brix.External.Factories.BuildResources::Crystal",
+            "factory": "BuildResources",
+            "name": "Crystal",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 192
+          }
+        ],
+        "runtime_asset_resolved": false,
+        "prefab_or_material_equivalence_verified": false
+      }
+    },
+    "Brix.External.Factories.Accessories::.cctor": {
+      "rva": 619692,
+      "signature": "000001",
+      "facts": {
+        "keys": [
+          {
+            "symbol": "Brix.External.Factories.Accessories::Bonnet",
+            "factory": "Accessories",
+            "name": "Bonnet",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 12
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Bow",
+            "factory": "Accessories",
+            "name": "Bow",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 32
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldBow",
+            "factory": "Accessories",
+            "name": "HeldBow",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 52
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Cap",
+            "factory": "Accessories",
+            "name": "Cap",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 72
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldCap",
+            "factory": "Accessories",
+            "name": "HeldCap",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 92
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Helmet",
+            "factory": "Accessories",
+            "name": "Helmet",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 112
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldHelmet",
+            "factory": "Accessories",
+            "name": "HeldHelmet",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 132
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Pick",
+            "factory": "Accessories",
+            "name": "Pick",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 152
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Quiver",
+            "factory": "Accessories",
+            "name": "Quiver",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 172
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldQuiver",
+            "factory": "Accessories",
+            "name": "HeldQuiver",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 192
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Shield",
+            "factory": "Accessories",
+            "name": "Shield",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 212
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldShield",
+            "factory": "Accessories",
+            "name": "HeldShield",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 232
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Sword",
+            "factory": "Accessories",
+            "name": "Sword",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 252
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldSword",
+            "factory": "Accessories",
+            "name": "HeldSword",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 272
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::MinitronHandlet",
+            "factory": "Accessories",
+            "name": "MinitronHandlet",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 292
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::CorruptronClaw",
+            "factory": "Accessories",
+            "name": "CorruptronClaw",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 312
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::BiftronFist",
+            "factory": "Accessories",
+            "name": "BiftronFist",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 332
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::BearTrapShoes",
+            "factory": "Accessories",
+            "name": "BearTrapShoes",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 352
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Bag",
+            "factory": "Accessories",
+            "name": "Bag",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 372
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Scarf",
+            "factory": "Accessories",
+            "name": "Scarf",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 392
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldBarrel",
+            "factory": "Accessories",
+            "name": "HeldBarrel",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 412
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldLog",
+            "factory": "Accessories",
+            "name": "HeldLog",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 432
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldBrick",
+            "factory": "Accessories",
+            "name": "HeldBrick",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 452
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldPlank",
+            "factory": "Accessories",
+            "name": "HeldPlank",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 472
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldPlank2",
+            "factory": "Accessories",
+            "name": "HeldPlank2",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 492
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldPlank3",
+            "factory": "Accessories",
+            "name": "HeldPlank3",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 512
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldWard",
+            "factory": "Accessories",
+            "name": "HeldWard",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 532
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldIron3",
+            "factory": "Accessories",
+            "name": "HeldIron3",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 552
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldGlass3",
+            "factory": "Accessories",
+            "name": "HeldGlass3",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 572
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldGlass1",
+            "factory": "Accessories",
+            "name": "HeldGlass1",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 592
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldIron2",
+            "factory": "Accessories",
+            "name": "HeldIron2",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 612
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldGlass2",
+            "factory": "Accessories",
+            "name": "HeldGlass2",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 632
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Axe",
+            "factory": "Accessories",
+            "name": "Axe",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 652
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldBanishingWard",
+            "factory": "Accessories",
+            "name": "HeldBanishingWard",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 672
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Poleaxe",
+            "factory": "Accessories",
+            "name": "Poleaxe",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 692
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldPoleaxe",
+            "factory": "Accessories",
+            "name": "HeldPoleaxe",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 712
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldBackpack",
+            "factory": "Accessories",
+            "name": "HeldBackpack",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 732
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Backpack",
+            "factory": "Accessories",
+            "name": "Backpack",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 752
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldBonnet",
+            "factory": "Accessories",
+            "name": "HeldBonnet",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 772
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldIron1",
+            "factory": "Accessories",
+            "name": "HeldIron1",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 792
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Hammer",
+            "factory": "Accessories",
+            "name": "Hammer",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 812
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Pouch",
+            "factory": "Accessories",
+            "name": "Pouch",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 832
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldPouch",
+            "factory": "Accessories",
+            "name": "HeldPouch",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 852
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldCrossbow",
+            "factory": "Accessories",
+            "name": "HeldCrossbow",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 872
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldKepi",
+            "factory": "Accessories",
+            "name": "HeldKepi",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 892
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Kepi",
+            "factory": "Accessories",
+            "name": "Kepi",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 912
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Crossbow",
+            "factory": "Accessories",
+            "name": "Crossbow",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 932
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Staff",
+            "factory": "Accessories",
+            "name": "Staff",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 952
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldStaff",
+            "factory": "Accessories",
+            "name": "HeldStaff",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 972
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::Sachel",
+            "factory": "Accessories",
+            "name": "Sachel",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 992
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldSachel",
+            "factory": "Accessories",
+            "name": "HeldSachel",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1012
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::ArtificerHat",
+            "factory": "Accessories",
+            "name": "ArtificerHat",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1032
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldArtificerHat",
+            "factory": "Accessories",
+            "name": "HeldArtificerHat",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1052
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldPylonWard",
+            "factory": "Accessories",
+            "name": "HeldPylonWard",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1072
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldSoulWard",
+            "factory": "Accessories",
+            "name": "HeldSoulWard",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1092
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldLanternWard",
+            "factory": "Accessories",
+            "name": "HeldLanternWard",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1112
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldHealingWard",
+            "factory": "Accessories",
+            "name": "HeldHealingWard",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1132
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldSentinelWard",
+            "factory": "Accessories",
+            "name": "HeldSentinelWard",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1152
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldCaptureWard",
+            "factory": "Accessories",
+            "name": "HeldCaptureWard",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1172
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldBlueCrystalChunck",
+            "factory": "Accessories",
+            "name": "HeldBlueCrystalChunck",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1192
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldCog",
+            "factory": "Accessories",
+            "name": "HeldCog",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1212
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldFabric",
+            "factory": "Accessories",
+            "name": "HeldFabric",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1232
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldRope",
+            "factory": "Accessories",
+            "name": "HeldRope",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1252
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldBearTrap",
+            "factory": "Accessories",
+            "name": "HeldBearTrap",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1272
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::WarlockBlast",
+            "factory": "Accessories",
+            "name": "WarlockBlast",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1292
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::KettleHat",
+            "factory": "Accessories",
+            "name": "KettleHat",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1312
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldKettleHat",
+            "factory": "Accessories",
+            "name": "HeldKettleHat",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1332
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldPumpkin",
+            "factory": "Accessories",
+            "name": "HeldPumpkin",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1352
+          },
+          {
+            "symbol": "Brix.External.Factories.Accessories::HeldCrystal",
+            "factory": "Accessories",
+            "name": "HeldCrystal",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1372
+          }
+        ],
+        "runtime_asset_resolved": false,
+        "prefab_or_material_equivalence_verified": false
+      }
+    },
+    "Brix.External.Factories.Blocks::.cctor": {
+      "rva": 621500,
+      "signature": "000001",
+      "facts": {
+        "keys": [
+          {
+            "symbol": "Brix.External.Factories.Blocks::RopeBridgePlank",
+            "factory": "Blocks",
+            "name": "RopeBridgePlank",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 12
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Brace1",
+            "factory": "Blocks",
+            "name": "Stone_Brace1",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 32
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Mine_Staircase_Block",
+            "factory": "Blocks",
+            "name": "Mine_Staircase_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 52
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Brick",
+            "factory": "Blocks",
+            "name": "Stone_Brick",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 72
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Brick_Round",
+            "factory": "Blocks",
+            "name": "Stone_Brick_Round",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 92
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column_Base",
+            "factory": "Blocks",
+            "name": "Stone_Column_Base",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 112
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column_Middle",
+            "factory": "Blocks",
+            "name": "Stone_Column_Middle",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 132
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column_Top",
+            "factory": "Blocks",
+            "name": "Stone_Column_Top",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 152
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_DoubleBrick",
+            "factory": "Blocks",
+            "name": "Stone_DoubleBrick",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 172
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_DoubleBrick_RoundL",
+            "factory": "Blocks",
+            "name": "Stone_DoubleBrick_RoundL",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 192
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_DoubleBrick_RoundLR",
+            "factory": "Blocks",
+            "name": "Stone_DoubleBrick_RoundLR",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 212
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_DoubleBrick_RoundR",
+            "factory": "Blocks",
+            "name": "Stone_DoubleBrick_RoundR",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 232
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Arch",
+            "factory": "Blocks",
+            "name": "Stone_Arch",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 252
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Staircase",
+            "factory": "Blocks",
+            "name": "Stone_Staircase",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 272
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_AllSides",
+            "factory": "Blocks",
+            "name": "Stone_BeamPlug_AllSides",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 292
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_Corner",
+            "factory": "Blocks",
+            "name": "Stone_BeamPlug_Corner",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 312
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_TwoSides",
+            "factory": "Blocks",
+            "name": "Stone_BeamPlug_TwoSides",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 332
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_OneSide",
+            "factory": "Blocks",
+            "name": "Stone_BeamPlug_OneSide",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 352
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_ThreeSides",
+            "factory": "Blocks",
+            "name": "Stone_BeamPlug_ThreeSides",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 372
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Parapet3",
+            "factory": "Blocks",
+            "name": "Stone_Parapet3",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 392
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Parapet2",
+            "factory": "Blocks",
+            "name": "Stone_Parapet2",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 412
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Merlon",
+            "factory": "Blocks",
+            "name": "Stone_Merlon",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 432
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_MerlonCorner",
+            "factory": "Blocks",
+            "name": "Stone_MerlonCorner",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 452
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Parapet1",
+            "factory": "Blocks",
+            "name": "Stone_Parapet1",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 472
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Brace2",
+            "factory": "Blocks",
+            "name": "Stone_Brace2",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 492
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Mine_Staircase",
+            "factory": "Blocks",
+            "name": "Mine_Staircase",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 512
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Clay_Brick",
+            "factory": "Blocks",
+            "name": "Clay_Brick",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 532
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Hedge_Block",
+            "factory": "Blocks",
+            "name": "Hedge_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 552
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_MerlonInverseCorner",
+            "factory": "Blocks",
+            "name": "Stone_MerlonInverseCorner",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 572
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_MerlonDouble",
+            "factory": "Blocks",
+            "name": "Stone_MerlonDouble",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 592
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_StairSpiralLeft",
+            "factory": "Blocks",
+            "name": "Stone_StairSpiralLeft",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 612
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_StairSpiralRight",
+            "factory": "Blocks",
+            "name": "Stone_StairSpiralRight",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 632
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_StairCornerLeft",
+            "factory": "Blocks",
+            "name": "Stone_StairCornerLeft",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 652
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_StairCornerRight",
+            "factory": "Blocks",
+            "name": "Stone_StairCornerRight",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 672
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_StairCornerSingle",
+            "factory": "Blocks",
+            "name": "Stone_StairCornerSingle",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 692
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_StairSingle",
+            "factory": "Blocks",
+            "name": "Stone_StairSingle",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 712
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_InvertStairCornerSingle",
+            "factory": "Blocks",
+            "name": "Stone_InvertStairCornerSingle",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 732
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column2_Base",
+            "factory": "Blocks",
+            "name": "Stone_Column2_Base",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 752
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column2_Middle",
+            "factory": "Blocks",
+            "name": "Stone_Column2_Middle",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 772
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column2_Top",
+            "factory": "Blocks",
+            "name": "Stone_Column2_Top",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 792
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column3_Base",
+            "factory": "Blocks",
+            "name": "Stone_Column3_Base",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 812
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column3_Middle",
+            "factory": "Blocks",
+            "name": "Stone_Column3_Middle",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 832
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column3_Top",
+            "factory": "Blocks",
+            "name": "Stone_Column3_Top",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 852
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column4_Base",
+            "factory": "Blocks",
+            "name": "Stone_Column4_Base",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 872
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column4_Middle",
+            "factory": "Blocks",
+            "name": "Stone_Column4_Middle",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 892
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column4_Top",
+            "factory": "Blocks",
+            "name": "Stone_Column4_Top",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 912
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column5_Base",
+            "factory": "Blocks",
+            "name": "Stone_Column5_Base",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 932
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column5_Middle",
+            "factory": "Blocks",
+            "name": "Stone_Column5_Middle",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 952
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Stone_Column5_Top",
+            "factory": "Blocks",
+            "name": "Stone_Column5_Top",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 972
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Sable_Block",
+            "factory": "Blocks",
+            "name": "Sable_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 992
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Grass_Block",
+            "factory": "Blocks",
+            "name": "Grass_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1012
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Rock_Block",
+            "factory": "Blocks",
+            "name": "Rock_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1032
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Dirt_Block",
+            "factory": "Blocks",
+            "name": "Dirt_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1052
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Crystal_BlueBlock",
+            "factory": "Blocks",
+            "name": "Crystal_BlueBlock",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1072
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Crystal_OrangeBlock",
+            "factory": "Blocks",
+            "name": "Crystal_OrangeBlock",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1092
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Iron_Block",
+            "factory": "Blocks",
+            "name": "Iron_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1112
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Crystal_BlueCrustBlock",
+            "factory": "Blocks",
+            "name": "Crystal_BlueCrustBlock",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1132
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Crystal_OrangeCrustBlock",
+            "factory": "Blocks",
+            "name": "Crystal_OrangeCrustBlock",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1152
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::IronCrust_Block",
+            "factory": "Blocks",
+            "name": "IronCrust_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1172
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::ThickGrass_Block",
+            "factory": "Blocks",
+            "name": "ThickGrass_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1192
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Clover_Block",
+            "factory": "Blocks",
+            "name": "Clover_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1212
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Pavement_Block",
+            "factory": "Blocks",
+            "name": "Pavement_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1232
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Snow_Block",
+            "factory": "Blocks",
+            "name": "Snow_Block",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1252
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Beam",
+            "factory": "Blocks",
+            "name": "Wood_Beam",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1272
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_DoublePlank_AA",
+            "factory": "Blocks",
+            "name": "Wood_DoublePlank_AA",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1292
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_DoubleLog_AA",
+            "factory": "Blocks",
+            "name": "Wood_DoubleLog_AA",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1312
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_SingleLog",
+            "factory": "Blocks",
+            "name": "Wood_SingleLog",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1332
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Stump",
+            "factory": "Blocks",
+            "name": "Wood_Stump",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1352
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_TopA",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_TopA",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1372
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_TopB",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_TopB",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1392
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_BotA",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_BotA",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1412
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_BotB",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_BotB",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1432
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_MidA",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_MidA",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1452
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_MidB",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_MidB",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1472
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionA",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_JunctionA",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1492
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionB",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_JunctionB",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1512
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionC",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_JunctionC",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1532
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionD",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_JunctionD",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1552
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionE",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_JunctionE",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1572
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionF",
+            "factory": "Blocks",
+            "name": "Wood_Ramp_JunctionF",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1592
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_SinglePlank",
+            "factory": "Blocks",
+            "name": "Wood_SinglePlank",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1612
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_Brace",
+            "factory": "Blocks",
+            "name": "Wood_Brace",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1632
+          },
+          {
+            "symbol": "Brix.External.Factories.Blocks::Wood_VerticalBeam",
+            "factory": "Blocks",
+            "name": "Wood_VerticalBeam",
+            "constructor_signature": "2002010e0e",
+            "initializer_offset": 1652
+          }
+        ],
+        "runtime_asset_resolved": false,
+        "prefab_or_material_equivalence_verified": false
+      }
+    },
+    ".AssetKey::.ctor": {
+      "rva": 632326,
+      "signature": "2002010e0e",
+      "facts": {
+        "argument1_stored_in": "AssetKey.Factory",
+        "argument2_stored_in": "AssetKey.Name",
+        "string_normalization_in_body": false,
+        "runtime_asset_loaded": false
+      }
+    }
+  },
+  "keys": [
+    {
+      "symbol": "Brix.External.Factories.BuildResources::IronIngot",
+      "factory": "BuildResources",
+      "name": "IronIngot",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 12
+    },
+    {
+      "symbol": "Brix.External.Factories.BuildResources::GlassIngot",
+      "factory": "BuildResources",
+      "name": "GlassIngot",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 32
+    },
+    {
+      "symbol": "Brix.External.Factories.BuildResources::Fabric",
+      "factory": "BuildResources",
+      "name": "Fabric",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 52
+    },
+    {
+      "symbol": "Brix.External.Factories.BuildResources::Rope",
+      "factory": "BuildResources",
+      "name": "Rope",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 72
+    },
+    {
+      "symbol": "Brix.External.Factories.BuildResources::PurifiedBrimstone",
+      "factory": "BuildResources",
+      "name": "PurifiedBrimstone",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 92
+    },
+    {
+      "symbol": "Brix.External.Factories.BuildResources::Terracotta",
+      "factory": "BuildResources",
+      "name": "Terracotta",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 112
+    },
+    {
+      "symbol": "Brix.External.Factories.BuildResources::Cog",
+      "factory": "BuildResources",
+      "name": "Cog",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 132
+    },
+    {
+      "symbol": "Brix.External.Factories.BuildResources::Bomb",
+      "factory": "BuildResources",
+      "name": "Bomb",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 152
+    },
+    {
+      "symbol": "Brix.External.Factories.BuildResources::Pumpkin",
+      "factory": "BuildResources",
+      "name": "Pumpkin",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 172
+    },
+    {
+      "symbol": "Brix.External.Factories.BuildResources::Crystal",
+      "factory": "BuildResources",
+      "name": "Crystal",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 192
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Bonnet",
+      "factory": "Accessories",
+      "name": "Bonnet",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 12
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Bow",
+      "factory": "Accessories",
+      "name": "Bow",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 32
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldBow",
+      "factory": "Accessories",
+      "name": "HeldBow",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 52
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Cap",
+      "factory": "Accessories",
+      "name": "Cap",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 72
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldCap",
+      "factory": "Accessories",
+      "name": "HeldCap",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 92
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Helmet",
+      "factory": "Accessories",
+      "name": "Helmet",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 112
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldHelmet",
+      "factory": "Accessories",
+      "name": "HeldHelmet",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 132
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Pick",
+      "factory": "Accessories",
+      "name": "Pick",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 152
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Quiver",
+      "factory": "Accessories",
+      "name": "Quiver",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 172
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldQuiver",
+      "factory": "Accessories",
+      "name": "HeldQuiver",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 192
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Shield",
+      "factory": "Accessories",
+      "name": "Shield",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 212
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldShield",
+      "factory": "Accessories",
+      "name": "HeldShield",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 232
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Sword",
+      "factory": "Accessories",
+      "name": "Sword",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 252
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldSword",
+      "factory": "Accessories",
+      "name": "HeldSword",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 272
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::MinitronHandlet",
+      "factory": "Accessories",
+      "name": "MinitronHandlet",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 292
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::CorruptronClaw",
+      "factory": "Accessories",
+      "name": "CorruptronClaw",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 312
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::BiftronFist",
+      "factory": "Accessories",
+      "name": "BiftronFist",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 332
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::BearTrapShoes",
+      "factory": "Accessories",
+      "name": "BearTrapShoes",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 352
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Bag",
+      "factory": "Accessories",
+      "name": "Bag",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 372
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Scarf",
+      "factory": "Accessories",
+      "name": "Scarf",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 392
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldBarrel",
+      "factory": "Accessories",
+      "name": "HeldBarrel",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 412
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldLog",
+      "factory": "Accessories",
+      "name": "HeldLog",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 432
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldBrick",
+      "factory": "Accessories",
+      "name": "HeldBrick",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 452
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldPlank",
+      "factory": "Accessories",
+      "name": "HeldPlank",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 472
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldPlank2",
+      "factory": "Accessories",
+      "name": "HeldPlank2",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 492
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldPlank3",
+      "factory": "Accessories",
+      "name": "HeldPlank3",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 512
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldWard",
+      "factory": "Accessories",
+      "name": "HeldWard",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 532
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldIron3",
+      "factory": "Accessories",
+      "name": "HeldIron3",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 552
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldGlass3",
+      "factory": "Accessories",
+      "name": "HeldGlass3",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 572
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldGlass1",
+      "factory": "Accessories",
+      "name": "HeldGlass1",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 592
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldIron2",
+      "factory": "Accessories",
+      "name": "HeldIron2",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 612
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldGlass2",
+      "factory": "Accessories",
+      "name": "HeldGlass2",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 632
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Axe",
+      "factory": "Accessories",
+      "name": "Axe",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 652
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldBanishingWard",
+      "factory": "Accessories",
+      "name": "HeldBanishingWard",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 672
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Poleaxe",
+      "factory": "Accessories",
+      "name": "Poleaxe",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 692
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldPoleaxe",
+      "factory": "Accessories",
+      "name": "HeldPoleaxe",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 712
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldBackpack",
+      "factory": "Accessories",
+      "name": "HeldBackpack",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 732
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Backpack",
+      "factory": "Accessories",
+      "name": "Backpack",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 752
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldBonnet",
+      "factory": "Accessories",
+      "name": "HeldBonnet",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 772
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldIron1",
+      "factory": "Accessories",
+      "name": "HeldIron1",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 792
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Hammer",
+      "factory": "Accessories",
+      "name": "Hammer",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 812
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Pouch",
+      "factory": "Accessories",
+      "name": "Pouch",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 832
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldPouch",
+      "factory": "Accessories",
+      "name": "HeldPouch",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 852
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldCrossbow",
+      "factory": "Accessories",
+      "name": "HeldCrossbow",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 872
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldKepi",
+      "factory": "Accessories",
+      "name": "HeldKepi",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 892
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Kepi",
+      "factory": "Accessories",
+      "name": "Kepi",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 912
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Crossbow",
+      "factory": "Accessories",
+      "name": "Crossbow",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 932
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Staff",
+      "factory": "Accessories",
+      "name": "Staff",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 952
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldStaff",
+      "factory": "Accessories",
+      "name": "HeldStaff",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 972
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::Sachel",
+      "factory": "Accessories",
+      "name": "Sachel",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 992
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldSachel",
+      "factory": "Accessories",
+      "name": "HeldSachel",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1012
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::ArtificerHat",
+      "factory": "Accessories",
+      "name": "ArtificerHat",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1032
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldArtificerHat",
+      "factory": "Accessories",
+      "name": "HeldArtificerHat",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1052
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldPylonWard",
+      "factory": "Accessories",
+      "name": "HeldPylonWard",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1072
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldSoulWard",
+      "factory": "Accessories",
+      "name": "HeldSoulWard",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1092
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldLanternWard",
+      "factory": "Accessories",
+      "name": "HeldLanternWard",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1112
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldHealingWard",
+      "factory": "Accessories",
+      "name": "HeldHealingWard",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1132
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldSentinelWard",
+      "factory": "Accessories",
+      "name": "HeldSentinelWard",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1152
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldCaptureWard",
+      "factory": "Accessories",
+      "name": "HeldCaptureWard",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1172
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldBlueCrystalChunck",
+      "factory": "Accessories",
+      "name": "HeldBlueCrystalChunck",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1192
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldCog",
+      "factory": "Accessories",
+      "name": "HeldCog",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1212
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldFabric",
+      "factory": "Accessories",
+      "name": "HeldFabric",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1232
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldRope",
+      "factory": "Accessories",
+      "name": "HeldRope",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1252
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldBearTrap",
+      "factory": "Accessories",
+      "name": "HeldBearTrap",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1272
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::WarlockBlast",
+      "factory": "Accessories",
+      "name": "WarlockBlast",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1292
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::KettleHat",
+      "factory": "Accessories",
+      "name": "KettleHat",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1312
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldKettleHat",
+      "factory": "Accessories",
+      "name": "HeldKettleHat",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1332
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldPumpkin",
+      "factory": "Accessories",
+      "name": "HeldPumpkin",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1352
+    },
+    {
+      "symbol": "Brix.External.Factories.Accessories::HeldCrystal",
+      "factory": "Accessories",
+      "name": "HeldCrystal",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1372
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::RopeBridgePlank",
+      "factory": "Blocks",
+      "name": "RopeBridgePlank",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 12
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Brace1",
+      "factory": "Blocks",
+      "name": "Stone_Brace1",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 32
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Mine_Staircase_Block",
+      "factory": "Blocks",
+      "name": "Mine_Staircase_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 52
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Brick",
+      "factory": "Blocks",
+      "name": "Stone_Brick",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 72
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Brick_Round",
+      "factory": "Blocks",
+      "name": "Stone_Brick_Round",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 92
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column_Base",
+      "factory": "Blocks",
+      "name": "Stone_Column_Base",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 112
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column_Middle",
+      "factory": "Blocks",
+      "name": "Stone_Column_Middle",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 132
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column_Top",
+      "factory": "Blocks",
+      "name": "Stone_Column_Top",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 152
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_DoubleBrick",
+      "factory": "Blocks",
+      "name": "Stone_DoubleBrick",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 172
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_DoubleBrick_RoundL",
+      "factory": "Blocks",
+      "name": "Stone_DoubleBrick_RoundL",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 192
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_DoubleBrick_RoundLR",
+      "factory": "Blocks",
+      "name": "Stone_DoubleBrick_RoundLR",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 212
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_DoubleBrick_RoundR",
+      "factory": "Blocks",
+      "name": "Stone_DoubleBrick_RoundR",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 232
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Arch",
+      "factory": "Blocks",
+      "name": "Stone_Arch",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 252
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Staircase",
+      "factory": "Blocks",
+      "name": "Stone_Staircase",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 272
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_AllSides",
+      "factory": "Blocks",
+      "name": "Stone_BeamPlug_AllSides",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 292
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_Corner",
+      "factory": "Blocks",
+      "name": "Stone_BeamPlug_Corner",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 312
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_TwoSides",
+      "factory": "Blocks",
+      "name": "Stone_BeamPlug_TwoSides",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 332
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_OneSide",
+      "factory": "Blocks",
+      "name": "Stone_BeamPlug_OneSide",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 352
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_BeamPlug_ThreeSides",
+      "factory": "Blocks",
+      "name": "Stone_BeamPlug_ThreeSides",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 372
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Parapet3",
+      "factory": "Blocks",
+      "name": "Stone_Parapet3",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 392
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Parapet2",
+      "factory": "Blocks",
+      "name": "Stone_Parapet2",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 412
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Merlon",
+      "factory": "Blocks",
+      "name": "Stone_Merlon",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 432
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_MerlonCorner",
+      "factory": "Blocks",
+      "name": "Stone_MerlonCorner",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 452
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Parapet1",
+      "factory": "Blocks",
+      "name": "Stone_Parapet1",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 472
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Brace2",
+      "factory": "Blocks",
+      "name": "Stone_Brace2",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 492
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Mine_Staircase",
+      "factory": "Blocks",
+      "name": "Mine_Staircase",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 512
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Clay_Brick",
+      "factory": "Blocks",
+      "name": "Clay_Brick",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 532
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Hedge_Block",
+      "factory": "Blocks",
+      "name": "Hedge_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 552
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_MerlonInverseCorner",
+      "factory": "Blocks",
+      "name": "Stone_MerlonInverseCorner",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 572
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_MerlonDouble",
+      "factory": "Blocks",
+      "name": "Stone_MerlonDouble",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 592
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_StairSpiralLeft",
+      "factory": "Blocks",
+      "name": "Stone_StairSpiralLeft",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 612
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_StairSpiralRight",
+      "factory": "Blocks",
+      "name": "Stone_StairSpiralRight",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 632
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_StairCornerLeft",
+      "factory": "Blocks",
+      "name": "Stone_StairCornerLeft",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 652
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_StairCornerRight",
+      "factory": "Blocks",
+      "name": "Stone_StairCornerRight",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 672
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_StairCornerSingle",
+      "factory": "Blocks",
+      "name": "Stone_StairCornerSingle",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 692
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_StairSingle",
+      "factory": "Blocks",
+      "name": "Stone_StairSingle",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 712
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_InvertStairCornerSingle",
+      "factory": "Blocks",
+      "name": "Stone_InvertStairCornerSingle",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 732
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column2_Base",
+      "factory": "Blocks",
+      "name": "Stone_Column2_Base",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 752
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column2_Middle",
+      "factory": "Blocks",
+      "name": "Stone_Column2_Middle",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 772
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column2_Top",
+      "factory": "Blocks",
+      "name": "Stone_Column2_Top",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 792
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column3_Base",
+      "factory": "Blocks",
+      "name": "Stone_Column3_Base",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 812
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column3_Middle",
+      "factory": "Blocks",
+      "name": "Stone_Column3_Middle",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 832
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column3_Top",
+      "factory": "Blocks",
+      "name": "Stone_Column3_Top",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 852
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column4_Base",
+      "factory": "Blocks",
+      "name": "Stone_Column4_Base",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 872
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column4_Middle",
+      "factory": "Blocks",
+      "name": "Stone_Column4_Middle",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 892
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column4_Top",
+      "factory": "Blocks",
+      "name": "Stone_Column4_Top",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 912
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column5_Base",
+      "factory": "Blocks",
+      "name": "Stone_Column5_Base",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 932
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column5_Middle",
+      "factory": "Blocks",
+      "name": "Stone_Column5_Middle",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 952
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Stone_Column5_Top",
+      "factory": "Blocks",
+      "name": "Stone_Column5_Top",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 972
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Sable_Block",
+      "factory": "Blocks",
+      "name": "Sable_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 992
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Grass_Block",
+      "factory": "Blocks",
+      "name": "Grass_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1012
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Rock_Block",
+      "factory": "Blocks",
+      "name": "Rock_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1032
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Dirt_Block",
+      "factory": "Blocks",
+      "name": "Dirt_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1052
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Crystal_BlueBlock",
+      "factory": "Blocks",
+      "name": "Crystal_BlueBlock",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1072
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Crystal_OrangeBlock",
+      "factory": "Blocks",
+      "name": "Crystal_OrangeBlock",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1092
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Iron_Block",
+      "factory": "Blocks",
+      "name": "Iron_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1112
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Crystal_BlueCrustBlock",
+      "factory": "Blocks",
+      "name": "Crystal_BlueCrustBlock",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1132
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Crystal_OrangeCrustBlock",
+      "factory": "Blocks",
+      "name": "Crystal_OrangeCrustBlock",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1152
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::IronCrust_Block",
+      "factory": "Blocks",
+      "name": "IronCrust_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1172
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::ThickGrass_Block",
+      "factory": "Blocks",
+      "name": "ThickGrass_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1192
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Clover_Block",
+      "factory": "Blocks",
+      "name": "Clover_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1212
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Pavement_Block",
+      "factory": "Blocks",
+      "name": "Pavement_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1232
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Snow_Block",
+      "factory": "Blocks",
+      "name": "Snow_Block",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1252
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Beam",
+      "factory": "Blocks",
+      "name": "Wood_Beam",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1272
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_DoublePlank_AA",
+      "factory": "Blocks",
+      "name": "Wood_DoublePlank_AA",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1292
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_DoubleLog_AA",
+      "factory": "Blocks",
+      "name": "Wood_DoubleLog_AA",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1312
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_SingleLog",
+      "factory": "Blocks",
+      "name": "Wood_SingleLog",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1332
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Stump",
+      "factory": "Blocks",
+      "name": "Wood_Stump",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1352
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_TopA",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_TopA",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1372
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_TopB",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_TopB",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1392
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_BotA",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_BotA",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1412
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_BotB",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_BotB",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1432
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_MidA",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_MidA",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1452
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_MidB",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_MidB",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1472
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionA",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_JunctionA",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1492
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionB",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_JunctionB",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1512
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionC",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_JunctionC",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1532
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionD",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_JunctionD",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1552
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionE",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_JunctionE",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1572
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Ramp_JunctionF",
+      "factory": "Blocks",
+      "name": "Wood_Ramp_JunctionF",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1592
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_SinglePlank",
+      "factory": "Blocks",
+      "name": "Wood_SinglePlank",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1612
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_Brace",
+      "factory": "Blocks",
+      "name": "Wood_Brace",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1632
+    },
+    {
+      "symbol": "Brix.External.Factories.Blocks::Wood_VerticalBeam",
+      "factory": "Blocks",
+      "name": "Wood_VerticalBeam",
+      "constructor_signature": "2002010e0e",
+      "initializer_offset": 1652
+    }
+  ],
+  "key_count": 162,
+  "notes": [
+    "No game assemblies executed or assets copied.",
+    "AssetKey strings are static constructor values, not proof of a resolved prefab, item quantity, runtime override or material interchangeability.",
+    "Gameplay catalogs are unchanged."
+  ]
+}

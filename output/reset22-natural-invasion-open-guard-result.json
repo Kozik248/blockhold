@@ -1,0 +1,40 @@
+{
+  "recorded_at_utc": "2026-10-23T14:48:55.785345+00:00",
+  "source_count": 575,
+  "source_changed": false,
+  "game_code_changed": false,
+  "test_passed": false,
+  "checks": 133,
+  "failures": 1,
+  "outcome": "DEFEAT",
+  "first_defender_completed": true,
+  "first_defender_game_seconds": 285.716666666735,
+  "guard_order_executed": true,
+  "guard_order_game_seconds": 285.716666666735,
+  "guard_cell": "(33, 40, 63)",
+  "extra_army_completed": false,
+  "natural_match_end_game_seconds": 392.249999999972,
+  "total_spawned": 2,
+  "total_defeated": 0,
+  "crystal_health": 0,
+  "peak_observed_knights": 1,
+  "before_guard_checkpoint": {
+    "path": ".godot\\natural-invasion-open-guard-reset22\\output\\natural-defender-before-guard.var",
+    "sha256": "b0c6ba75d7e9d26df46bb70eb525b9e97bdb6dbf99c03e16f80d41e0cfd666f4"
+  },
+  "summaries": [
+    "FAIL: natural Invasion three-knight playtest (133 checks,1 failures; outcome=DEFEAT; first_defender=true)",
+    "FAIL: seed 12345 actual Forge and transport supply next paid rack sword"
+  ],
+  "evidence_archive": {
+    "path": "output\\reset22-natural-invasion-open-guard-sources-and-evidence.zip",
+    "sha256": "e07abc6bdc27903e685c47f675ce61159797655cefd69279a6a3080d8204dac4"
+  },
+  "limitations": [
+    "Exact575 test-only private strategy. All non-test game files equal old accepted570; no main source patch.",
+    "Three-cell station separation avoided prior inaccessible Forge in this run. First guard order actually executed before preparation300 expired, but one knight died and no reinforcements were ready before defeat.",
+    "Seed12345/default300+60,waves2/4/6/time1/speed1.5 unchanged. Physical scheduling varies between independent runs; differences are not an isolated causal comparison of guard orders.",
+    "Saved actual paid pre-guard state supports future paired strategy experiments without free materials or altered clocks. Whole plan open."
+  ],
+  "whole_plan_completed": false
+}

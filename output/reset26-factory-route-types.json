@@ -1,0 +1,1473 @@
+{
+  "Assembly-CSharp-firstpass.dll": {
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
+    "types": [
+      {
+        "type": "UnityEngine.PostProcessing.MaterialFactory",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "Get",
+            "signature": "200112650e"
+          },
+          {
+            "name": "Dispose",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "UnityEngine.PostProcessing.RenderTextureFactory",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "Get",
+            "signature": "200112711271"
+          },
+          {
+            "name": "Get",
+            "signature": "20081271080808116d1180d11180c91180cd0e"
+          },
+          {
+            "name": "Release",
+            "signature": "2001011271"
+          },
+          {
+            "name": "ReleaseAll",
+            "signature": "200001"
+          },
+          {
+            "name": "Dispose",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "AdjectivesFactory.Adjectives",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Game.Factories.BlueprintAssetKeyResolver",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "Resolve",
+            "signature": "0001128819128819"
+          },
+          {
+            "name": "<Resolve>m__0",
+            "signature": "000112a14c128b15"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Game.Factories.BlueprintVolumeFactoryPostProcessor",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "PostProcess",
+            "signature": "200101128815"
+          },
+          {
+            "name": "ReplaceVolume",
+            "signature": "20010112a7b4"
+          },
+          {
+            "name": "ConfigureAntiVolumeData",
+            "signature": "0002011288191512090115118a050211a80c11a80c"
+          },
+          {
+            "name": "<PostProcess>m__0",
+            "signature": "000112a7b4128b15"
+          },
+          {
+            "name": "<PostProcess>m__1",
+            "signature": "00010212a7b4"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Game.Factories.FreeBlocksFactoryPostProcessor",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "PostProcess",
+            "signature": "200101128815"
+          },
+          {
+            "name": "ReplaceVolume",
+            "signature": "20010112a7b4"
+          },
+          {
+            "name": "<PostProcess>m__0",
+            "signature": "000112a7b4128b15"
+          },
+          {
+            "name": "<PostProcess>m__1",
+            "signature": "00010212a7b4"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Game.Factories.PlacedBlockFactoryAssetCreator",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "Awake",
+            "signature": "200001"
+          },
+          {
+            "name": "CreatePlacedBlock",
+            "signature": "2001011293a0"
+          },
+          {
+            "name": "ToPlacedBlockAssetKey",
+            "signature": "2001128819128819"
+          },
+          {
+            "name": "CreatePlacedBlockInFactory",
+            "signature": "2004011293a0128819128819128819"
+          },
+          {
+            "name": "ConfigureComponents",
+            "signature": "0005011281d91293a01288191281d9128819"
+          },
+          {
+            "name": "GetOrCreateFactory",
+            "signature": "0001128815128819"
+          },
+          {
+            "name": "ConfigureVolumeData",
+            "signature": "0003011293a0128819128819"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "FindChildren",
+            "signature": "200001"
+          },
+          {
+            "name": "OnRequested",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": ".AssetKeyOverride",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "get_KeyOverride",
+            "signature": "2000128819"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Lua.ILuaDriverDescribable",
+        "methods": [
+          {
+            "name": "GetUnityObject",
+            "signature": "2000128091"
+          },
+          {
+            "name": "GetTarget",
+            "signature": "20020212b384101c"
+          },
+          {
+            "name": "CachedGetComponent",
+            "signature": "3001001e00"
+          },
+          {
+            "name": "TargetIsNullOrReleased",
+            "signature": "200002"
+          },
+          {
+            "name": "get_UserTable",
+            "signature": "200015127d021c1c"
+          },
+          {
+            "name": "set_UserTable",
+            "signature": "20010115127d021c1c"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Lua.LuaAssetKey",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "RegisterClass",
+            "signature": "0001011287fd"
+          },
+          {
+            "name": "New",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "__eq",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Lua.LuaDriver",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "get_UserTable",
+            "signature": "200015127d021c1c"
+          },
+          {
+            "name": "set_UserTable",
+            "signature": "20010115127d021c1c"
+          },
+          {
+            "name": "GetTarget",
+            "signature": "20020212b384101c"
+          },
+          {
+            "name": "TargetIsNullOrReleased",
+            "signature": "200002"
+          },
+          {
+            "name": "GetUnityObject",
+            "signature": "2000128091"
+          },
+          {
+            "name": "RegisterClass",
+            "signature": "0001011287fd"
+          },
+          {
+            "name": "Awake",
+            "signature": "200001"
+          },
+          {
+            "name": "Start",
+            "signature": "200001"
+          },
+          {
+            "name": "Initialize",
+            "signature": "200001"
+          },
+          {
+            "name": "ResetComponent",
+            "signature": "200001"
+          },
+          {
+            "name": "CachedGetComponent",
+            "signature": "3001001e00"
+          },
+          {
+            "name": "CachedGetComponent",
+            "signature": "20011c128129"
+          },
+          {
+            "name": "ToString",
+            "signature": "20000e"
+          },
+          {
+            "name": "OnDestroy",
+            "signature": "200001"
+          },
+          {
+            "name": "Finalize",
+            "signature": "200001"
+          },
+          {
+            "name": "OnGameObjectBeforeReleased",
+            "signature": "0001011281d9"
+          },
+          {
+            "name": "InvokeTypeDestroy",
+            "signature": "200001"
+          },
+          {
+            "name": "GetMaterial",
+            "signature": "20001265"
+          },
+          {
+            "name": "SetMaterial",
+            "signature": "2001011265"
+          },
+          {
+            "name": "SetMesh",
+            "signature": "2001011279"
+          },
+          {
+            "name": "Remove",
+            "signature": "200001"
+          },
+          {
+            "name": "get_lua_selection",
+            "signature": "2000118809"
+          },
+          {
+            "name": "get_lua_hover",
+            "signature": "2000118809"
+          },
+          {
+            "name": "get_lua_isInDanger",
+            "signature": "2000118809"
+          },
+          {
+            "name": "get_lua_IsActive",
+            "signature": "2000118809"
+          },
+          {
+            "name": "get_lua_activeSelf",
+            "signature": "2000118809"
+          },
+          {
+            "name": "set_lua_activeSelf",
+            "signature": "200101118809"
+          },
+          {
+            "name": "get_lua_type",
+            "signature": "2000118809"
+          },
+          {
+            "name": "get_lua_name",
+            "signature": "2000118809"
+          },
+          {
+            "name": "set_lua_name",
+            "signature": "200101118809"
+          },
+          {
+            "name": "get_lua_driverTag",
+            "signature": "2000118809"
+          },
+          {
+            "name": "_Remove",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "_SetMaterial",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "_GetMaterial",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "_SetMesh",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          },
+          {
+            "name": "<RegisterClass>m__0",
+            "signature": "00021c118809128129"
+          },
+          {
+            "name": "<RegisterClass>m__1",
+            "signature": "00021188091287fd1280ad"
+          },
+          {
+            "name": "<RegisterClass>m__2",
+            "signature": "00021c118809128129"
+          },
+          {
+            "name": "<RegisterClass>m__3",
+            "signature": "00021188091287fd1281d9"
+          },
+          {
+            "name": "<RegisterClass>m__4",
+            "signature": "0002011288191281d9"
+          },
+          {
+            "name": "<Awake>m__5",
+            "signature": "200001"
+          },
+          {
+            "name": "<Start>m__6",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Lua.LuaDriverTag",
+        "methods": []
+      },
+      {
+        "type": "Brix.Lua.LuaDriverDescriptor",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200101128129"
+          },
+          {
+            "name": "get_Name",
+            "signature": "20000e"
+          },
+          {
+            "name": "get_Type",
+            "signature": "2000128129"
+          },
+          {
+            "name": "Index",
+            "signature": "20041188091287fd128db911880902"
+          },
+          {
+            "name": "SetIndex",
+            "signature": "2005021287fd128db911880911880902"
+          },
+          {
+            "name": "AsString",
+            "signature": "20010e128db9"
+          },
+          {
+            "name": "MetaIndex",
+            "signature": "20031188091287fd128db90e"
+          },
+          {
+            "name": "IsTypeCompatible",
+            "signature": "200202128129128db9"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Lua.LuaDriverHQ",
+        "methods": [
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          },
+          {
+            "name": "get_AllStatics",
+            "signature": "000015127d020e12b470"
+          },
+          {
+            "name": "get_AllInfos",
+            "signature": "000015127d020e1d12b384"
+          },
+          {
+            "name": "get_AllDrivableComponents",
+            "signature": "000015120901128129"
+          },
+          {
+            "name": "SceneManager_activeSceneChanged",
+            "signature": "0002011181e11181e1"
+          },
+          {
+            "name": "InitInfoList",
+            "signature": "000001"
+          },
+          {
+            "name": "CompileFactoryDrivers",
+            "signature": "000001"
+          },
+          {
+            "name": "AddInfo",
+            "signature": "0002010e12b384"
+          },
+          {
+            "name": "GetInfos",
+            "signature": "0002020e101d12b384"
+          },
+          {
+            "name": "GetAllDrivableComponentOf",
+            "signature": "00021d1280ad1281d902"
+          },
+          {
+            "name": "AddNewDriver",
+            "signature": "00020112b3a402"
+          },
+          {
+            "name": "RemoveDriver",
+            "signature": "00010112b3a4"
+          },
+          {
+            "name": "GetStaticDriver",
+            "signature": "000112b4700e"
+          },
+          {
+            "name": "<InitInfoList>m__0",
+            "signature": "00011281291281b9"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Lua.LuaFactory",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "RegisterClass",
+            "signature": "0001011287fd"
+          },
+          {
+            "name": "CreateItemFrom",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "InstantiateFromCLR",
+            "signature": "000412b3a412881912a8a8118095118241"
+          },
+          {
+            "name": "NetworkInstantiate",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "PlaceObject",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "PlaceBlock",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "PlaceBlueprint",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "Explosion",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "<RegisterClass>m__0",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "<RegisterClass>m__1",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "<RegisterClass>m__2",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "<RegisterClass>m__3",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "<RegisterClass>m__4",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "<RegisterClass>m__5",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "<RegisterClass>m__6",
+            "signature": "00021188091188cd1188c9"
+          },
+          {
+            "name": "<CreateItemFrom>m__7",
+            "signature": "00010212ab00"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Network.FactoryRegistrator",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "RegisterFactories",
+            "signature": "200001"
+          },
+          {
+            "name": "RegisterFactory",
+            "signature": "000101128815"
+          },
+          {
+            "name": "RegisterHandlerForTemplate",
+            "signature": "000101128819"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          },
+          {
+            "name": "<RegisterFactories>m__0",
+            "signature": "000101128815"
+          },
+          {
+            "name": "<RegisterFactory>m__1",
+            "signature": "0001128819128b15"
+          },
+          {
+            "name": "<RegisterHandlerForTemplate>m__2",
+            "signature": "0001011281d9"
+          }
+        ]
+      },
+      {
+        "type": ".FactoryTemplateReference",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "OnAfterEnable",
+            "signature": "200001"
+          },
+          {
+            "name": "OnBeforeDisable",
+            "signature": "200001"
+          },
+          {
+            "name": "Enable",
+            "signature": "200001"
+          },
+          {
+            "name": "Disable",
+            "signature": "200001"
+          },
+          {
+            "name": "AutoAdjustSizes",
+            "signature": "200001"
+          },
+          {
+            "name": "OkDialogOpen",
+            "signature": "200001"
+          },
+          {
+            "name": "OkDialogClose",
+            "signature": "200001"
+          },
+          {
+            "name": "<OkDialogOpen>m__0",
+            "signature": "000001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Utils.Factories.FactoryLoader",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "get_FactoryScenesNames",
+            "signature": "2000151281b1010e"
+          },
+          {
+            "name": "get_FactoryScenesLoaded",
+            "signature": "2000151281b1011181e1"
+          },
+          {
+            "name": "EditorForcedLoad",
+            "signature": "200001"
+          },
+          {
+            "name": "Awake",
+            "signature": "200001"
+          },
+          {
+            "name": "Start",
+            "signature": "200001"
+          },
+          {
+            "name": "WaitForFactoriesLoaded",
+            "signature": "2000128249"
+          },
+          {
+            "name": "UnloadScene",
+            "signature": "0001010e"
+          },
+          {
+            "name": "PostProcessFactories",
+            "signature": "000101128d11"
+          },
+          {
+            "name": "OnFirstFactoryCreated",
+            "signature": "200101128815"
+          },
+          {
+            "name": "OnFactoryCreated",
+            "signature": "200101128815"
+          },
+          {
+            "name": "IsThereALivingFactoryLeftInScene",
+            "signature": "2001021181e1"
+          },
+          {
+            "name": "OnDestroy",
+            "signature": "200001"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          },
+          {
+            "name": "<Awake>m__0",
+            "signature": "200101128815"
+          },
+          {
+            "name": "<Awake>m__1",
+            "signature": "200001"
+          },
+          {
+            "name": "<IsThereALivingFactoryLeftInScene>m__2",
+            "signature": "0001021281d9"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Utils.Factories.FactoryParser",
+        "methods": [
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          },
+          {
+            "name": "OnFactoriesLoaded",
+            "signature": "000001"
+          },
+          {
+            "name": "<OnFactoriesLoaded>m__0",
+            "signature": "00010112810d"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Utils.Factories.FactorySignalInvoker",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": "OnFactoriesLoaded",
+            "signature": "200001"
+          },
+          {
+            "name": "OnFactoriesReady",
+            "signature": "200001"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Utils.IO.DynamicFactoryContractCreator",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200101128129"
+          },
+          {
+            "name": "CreateObjectContract",
+            "signature": "2001129009128129"
+          }
+        ]
+      }
+    ]
+  },
+  "Brix.Core.dll": {
+    "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2",
+    "types": [
+      {
+        "type": "Brix.Network.Util.JsonFactory",
+        "methods": [
+          {
+            "name": "CreateInstance",
+            "signature": "20021c0e128349"
+          },
+          {
+            "name": "RegisterClass",
+            "signature": "2001011280b9"
+          },
+          {
+            "name": "CanCreate",
+            "signature": "2001021280b9"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.IAssetKeyResolver",
+        "methods": [
+          {
+            "name": "ResolveAssetKey",
+            "signature": "20010e128139"
+          },
+          {
+            "name": "ResolveAssetKey",
+            "signature": "20011c128349"
+          }
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.AssetKeyResolver",
+        "methods": [
+          {
+            "name": "ResolveAssetKey",
+            "signature": "20010e128139"
+          },
+          {
+            "name": "ResolveAssetKey",
+            "signature": "20011c128349"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.IGameObjectFactory",
+        "methods": [
+          {
+            "name": "Spawn",
+            "signature": "20021281391c128349"
+          }
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.DefaultGameObjectFactory",
+        "methods": [
+          {
+            "name": "Spawn",
+            "signature": "20021281391c128349"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.PooledGameObjectFactory",
+        "methods": [
+          {
+            "name": "Spawn",
+            "signature": "20021281391c128349"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.AssetKeyConverter",
+        "methods": [
+          {
+            "name": "CanConvert",
+            "signature": "2001021280b9"
+          },
+          {
+            "name": "WriteJson",
+            "signature": "2003011283451c128341"
+          },
+          {
+            "name": "ReadJson",
+            "signature": "20041c12833d1280b91c128341"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.AssetBundleFactory",
+        "methods": [
+          {
+            "name": "Preload",
+            "signature": "200001"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.Factory",
+        "methods": [
+          {
+            "name": "get_Templates",
+            "signature": "2000151280e501128800"
+          },
+          {
+            "name": "GetTemplate",
+            "signature": "20011288000e"
+          },
+          {
+            "name": "GetTemplate",
+            "signature": "2001128800128f6c"
+          },
+          {
+            "name": "GetOrCreateAsset",
+            "signature": "20011281390e"
+          },
+          {
+            "name": "GetOrCreateAsset",
+            "signature": "3001011281390e"
+          },
+          {
+            "name": "CreateAsset",
+            "signature": "3001011281390e"
+          },
+          {
+            "name": "AddAsset",
+            "signature": "300101128f6c128139"
+          },
+          {
+            "name": "ResetTemplateCache",
+            "signature": "200001"
+          },
+          {
+            "name": "AddMissingFactoryTemplates",
+            "signature": "200001"
+          },
+          {
+            "name": "Awake",
+            "signature": "200001"
+          },
+          {
+            "name": "CheckForInvalidNesting",
+            "signature": "200001"
+          },
+          {
+            "name": "RegisterFactory",
+            "signature": "200001"
+          },
+          {
+            "name": "Preload",
+            "signature": "200001"
+          },
+          {
+            "name": "PreloadTemplate",
+            "signature": "200101128800"
+          },
+          {
+            "name": "MoveTemplateToFactory",
+            "signature": "2001011287c4"
+          },
+          {
+            "name": "AddOrUpdateTemplate",
+            "signature": "200101128800"
+          },
+          {
+            "name": "DestroyTemplate",
+            "signature": "200101128800"
+          },
+          {
+            "name": "CacheTemplates",
+            "signature": "200001"
+          },
+          {
+            "name": "AddTemplateToCache",
+            "signature": "200101128800"
+          },
+          {
+            "name": "OnDestroy",
+            "signature": "200001"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "3001041e00128f6c1180951180ad151280c90212880002"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "2004128139128f6c1180951180ad151280c90212880002"
+          },
+          {
+            "name": "OnGameObjectInstantiated",
+            "signature": "200301128f6c02128139"
+          },
+          {
+            "name": "InitializeGO",
+            "signature": "200101128139"
+          },
+          {
+            "name": "ReparentToDefault",
+            "signature": "200101128145"
+          },
+          {
+            "name": "GetIsSpawnedActiveDelegate",
+            "signature": "0001151280c9021288000202"
+          },
+          {
+            "name": "GetFactories",
+            "signature": "0000151280c1011287c4"
+          },
+          {
+            "name": "GetFactories_Editor",
+            "signature": "0000151280c1011287c4"
+          },
+          {
+            "name": "GetFactory",
+            "signature": "00011287c40e"
+          },
+          {
+            "name": "GetFactory",
+            "signature": "00011287c4128f6c"
+          },
+          {
+            "name": "get_AssetKeys",
+            "signature": "2000151280c101128f6c"
+          },
+          {
+            "name": "GetFactory_Editor",
+            "signature": "0001151280c1011287c4128f6c"
+          },
+          {
+            "name": "TryPeek_Editor",
+            "signature": "0001128800128f6c"
+          },
+          {
+            "name": "GetOrCreateFactory",
+            "signature": "00011287c40e"
+          },
+          {
+            "name": "Exist",
+            "signature": "000102128f6c"
+          },
+          {
+            "name": "Peek",
+            "signature": "0001128139128f6c"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "0001128139128f6c"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "0002128139128f6c02"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "0003128139128f6c1180951180ad"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "0004128139128f6c1180951180ad02"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "1001011e00128f6c"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "1001021e00128f6c02"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "1001031e00128f6c1180951180ad"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "1001041e00128f6c1180951180ad02"
+          },
+          {
+            "name": "_Instantiate",
+            "signature": "3001031e00128f6c1180951180ad"
+          },
+          {
+            "name": "_Instantiate",
+            "signature": "2003128139128f6c1180951180ad"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          },
+          {
+            "name": "<Preload>b__23_1",
+            "signature": "2002011287d01287c4"
+          },
+          {
+            "name": "<MoveTemplateToFactory>b__25_0",
+            "signature": "200102128800"
+          },
+          {
+            "name": "<CacheTemplates>b__28_0",
+            "signature": "2002011288001287c4"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.AssetKeyExtenderMethods",
+        "methods": [
+          {
+            "name": "IsNullOrInvalid",
+            "signature": "000102128f6c"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.AssetKeyHolder",
+        "methods": [
+          {
+            "name": "get_AssetKey",
+            "signature": "2000128f6c"
+          },
+          {
+            "name": "set_AssetKey",
+            "signature": "200101128f6c"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.IFactoryPostProcessor",
+        "methods": [
+          {
+            "name": "PostProcess",
+            "signature": "2001011287c4"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.FactoryException",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "2001010e"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.FactoryImprint",
+        "methods": [
+          {
+            "name": "get_Registered",
+            "signature": "200002"
+          },
+          {
+            "name": "set_Registered",
+            "signature": "20010102"
+          },
+          {
+            "name": "get_Timestamp",
+            "signature": "20000c"
+          },
+          {
+            "name": "set_Timestamp",
+            "signature": "2001010c"
+          },
+          {
+            "name": "get_AssetKey",
+            "signature": "2000128f6c"
+          },
+          {
+            "name": "set_AssetKey",
+            "signature": "200101128f6c"
+          },
+          {
+            "name": "PeekId",
+            "signature": "20000e"
+          },
+          {
+            "name": "get_Id",
+            "signature": "20000e"
+          },
+          {
+            "name": "set_Id",
+            "signature": "2001010e"
+          },
+          {
+            "name": "GenerateNewId",
+            "signature": "200001"
+          },
+          {
+            "name": "Awake",
+            "signature": "200001"
+          },
+          {
+            "name": "OnDestroy",
+            "signature": "200001"
+          },
+          {
+            "name": "OnApplicationQuit",
+            "signature": "200001"
+          },
+          {
+            "name": "RegisterId",
+            "signature": "200001"
+          },
+          {
+            "name": "UnregisterId",
+            "signature": "200001"
+          },
+          {
+            "name": "OnRequested",
+            "signature": "200001"
+          },
+          {
+            "name": "ResetComponent",
+            "signature": "200001"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.FactorylessImprint",
+        "methods": [
+          {
+            "name": "get_Id",
+            "signature": "20000e"
+          },
+          {
+            "name": "set_Id",
+            "signature": "2001010e"
+          },
+          {
+            "name": "get_Registered",
+            "signature": "200002"
+          },
+          {
+            "name": "set_Registered",
+            "signature": "20010102"
+          },
+          {
+            "name": "Start",
+            "signature": "200001"
+          },
+          {
+            "name": "OnDestroy",
+            "signature": "200001"
+          },
+          {
+            "name": "OnApplicationQuit",
+            "signature": "200001"
+          },
+          {
+            "name": "RegisterId",
+            "signature": "200001"
+          },
+          {
+            "name": "UnregisterId",
+            "signature": "200001"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.FactoryRegistrator",
+        "methods": [
+          {
+            "name": "RegisterAllFactories",
+            "signature": "000001"
+          },
+          {
+            "name": "RegisterFactories",
+            "signature": "200001"
+          },
+          {
+            "name": "RegisterFactory",
+            "signature": "0001011287c4"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.FactorySettings",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.External.Factories.Templates.FactoryTemplate",
+        "methods": [
+          {
+            "name": "Preload",
+            "signature": "200001"
+          },
+          {
+            "name": "Instantiate",
+            "signature": "20021281391180951180ad"
+          },
+          {
+            "name": "get_AssetKey",
+            "signature": "2000128f6c"
+          },
+          {
+            "name": "set_AssetKey",
+            "signature": "200101128f6c"
+          },
+          {
+            "name": "get_AssetId",
+            "signature": "20001183e5"
+          },
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          }
+        ]
+      },
+      {
+        "type": "Brix.Core.JoueurFactory",
+        "methods": [
+          {
+            "name": ".ctor",
+            "signature": "200001"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          }
+        ]
+      },
+      {
+        "type": ".AssetKey",
+        "methods": [
+          {
+            "name": "Equals",
+            "signature": "200102128f6c"
+          },
+          {
+            "name": "GetHashCode",
+            "signature": "200008"
+          },
+          {
+            "name": ".ctor",
+            "signature": "2002010e0e"
+          },
+          {
+            "name": ".ctor",
+            "signature": "2001010e"
+          },
+          {
+            "name": "ToString",
+            "signature": "20000e"
+          },
+          {
+            "name": "IsNullOrEmpty",
+            "signature": "000102128f6c"
+          },
+          {
+            "name": "Equals",
+            "signature": "2001021c"
+          },
+          {
+            "name": "op_Equality",
+            "signature": "000202128f6c128f6c"
+          },
+          {
+            "name": "op_Inequality",
+            "signature": "000202128f6c128f6c"
+          },
+          {
+            "name": "get_AssetId",
+            "signature": "20001183e5"
+          },
+          {
+            "name": "AssetKeyFromId",
+            "signature": "0001128f6c1183e5"
+          },
+          {
+            "name": "IsEmpty",
+            "signature": "200002"
+          },
+          {
+            "name": "get_Siblings",
+            "signature": "2000151280c101128f6c"
+          },
+          {
+            "name": "get_SiblingsExcludingSelf",
+            "signature": "2000151280c101128f6c"
+          },
+          {
+            "name": ".cctor",
+            "signature": "000001"
+          }
+        ]
+      }
+    ]
+  },
+  "Assembly-CSharp.dll": {
+    "sha256": "c084c2eb86444146c8c5937f26ebf126648a9bf5b0c43f202532f69f803515fe",
+    "types": []
+  }
+}

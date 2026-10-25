@@ -1,8 +1,8 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Data = preload("res://tests/equipment_loadout_fixture.gd")
-const Equipment = preload("res://scripts/equipment_catalog.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const Equipment = preload("res://scripts/economy/equipment_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")

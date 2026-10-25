@@ -1,0 +1,11 @@
+{
+  "status": "CURRENT_CONFIGURATION_CPU_PASS",
+  "checks": 47,
+  "record_count": 92,
+  "source_files_hashed": 30,
+  "records_unchanged_after_script_path_mapping": true,
+  "historical_facts_unchanged": true,
+  "catalog": "output/reference-catalog-reset26-current601.json",
+  "report": "output/cpu-reference-catalog-current601-20261024.json",
+  "scope": "Current runtime configuration/provenance read only. No new Castle Story measurements, GPU or whole-plan acceptance."
+}

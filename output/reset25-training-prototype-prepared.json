@@ -1,0 +1,10 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\training-first-scenario-reset25",
+  "base_source_count": 592,
+  "base_acceptance": "output/resume-2026-10-24-reset25-hold-position-acceptance.json",
+  "runtime_override_sha256": {
+    "scripts/mode_rules.gd": "3aac0260479b77a3a0ffce13f663cf7f8dbe0cb8bc2eee920a485495a20d1815"
+  },
+  "helper_sha256": "3f8cef36e500584c82d28e2dd70e2555f6883a3e00f59bf29602986d9c5ff4ff",
+  "scope": "PRIVATE unshipped authored training900prep/90break/waves1,2,3, fresh natural siege12345, ordinary mined/crafted4army and newHold, actual midSaveLoad/endresult. No standard victory/reference-pacing claim. Prototype measures viability before optional profile implementation."
+}

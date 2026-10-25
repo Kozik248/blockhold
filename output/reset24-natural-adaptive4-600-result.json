@@ -1,0 +1,106 @@
+{
+  "at_utc": "2026-10-24T01:52:19.422778+00:00",
+  "scope": "PRIVATE600 natural ordinary-command trial; main300 unchanged",
+  "checks": 176,
+  "failures": 1,
+  "script_errors": false,
+  "engine_errors": false,
+  "metrics": {
+    "army_target": 4,
+    "army_target_achieved": true,
+    "carpenter": "(32, 41, 63)",
+    "completed": true,
+    "completed_waves": 1,
+    "crystal_health": 0,
+    "default_break": 60.0,
+    "default_preparation": 600.0,
+    "default_wave_counts": [
+      2,
+      4,
+      6
+    ],
+    "elapsed_game_seconds": 852.149999999554,
+    "extra_army_completed": true,
+    "failure": "all three ordinary default waves are actually defeated without debug grants",
+    "first_defender_completed": true,
+    "first_defender_game_seconds": 271.033333333416,
+    "first_plank_game_seconds": 48.6999999999985,
+    "focus_commands": 5,
+    "forge": "(35, 41, 63)",
+    "fourth_ore_target": "(30, 40, 66)",
+    "group_guard_cells": [
+      "(34, 40, 63)",
+      "(33, 40, 64)",
+      "(33, 40, 62)"
+    ],
+    "initial_remaining_log_ids": [
+      220,
+      222
+    ],
+    "last_reinforcement_time": 442.683333333259,
+    "logs": 2,
+    "map_layout": "siege.v1",
+    "mid_army_load_completed": true,
+    "original_actor_ids": [
+      218,
+      215,
+      216,
+      217
+    ],
+    "outcome": "DEFEAT",
+    "paid_army_sword_ids": [
+      246,
+      254,
+      255,
+      265
+    ],
+    "parallel_mine_targets": [
+      "(36, 40, 61)",
+      "(30, 40, 65)"
+    ],
+    "planks": 2,
+    "production_strategy": "ordinary_rack_demand_without_duplicate_manual_sword_or_plank_batches",
+    "rack": "(32, 41, 66)",
+    "reinforcements_ready_at": 628.399999999757,
+    "reinforcements_started_at": 271.033333333416,
+    "remaining_original_logs": 1,
+    "second_tree_id": 79,
+    "seed": 12345,
+    "stage": "three_knights_no_extra_walls_defense",
+    "startup_clock": {
+      "default_preparation": 600.0,
+      "elapsed_game_seconds": 0.233333333333333,
+      "phase": 0,
+      "preparation_remaining": 599.766666666667
+    },
+    "stockpiles": [
+      {
+        "cell": "(30, 41, 58)",
+        "material_key": "ore",
+        "max_count": 1
+      },
+      {
+        "cell": "(34, 41, 69)",
+        "material_key": "wood_plank",
+        "max_count": 1
+      }
+    ],
+    "stone_access": "excavation_required",
+    "stone_before_build": 1,
+    "sword_resource_id": 246,
+    "three_army_ready_at": 442.683333333259,
+    "time_scale": 1.0,
+    "total_defeated": 4,
+    "total_spawned": 6,
+    "tree_cell": "(31, 40, 63)",
+    "wall_seconds": 914.105
+  },
+  "evidence_archive": {
+    "path": "output/reset24-natural-adaptive4-600-evidence.zip",
+    "sha256": "d09638a97680f007b6d2440d8ed2d6e9e05116f4b50dd606ac6ac90f52ae9f9f"
+  },
+  "whole_plan_completed": false,
+  "limitations": [
+    "Four naturally paid swords and exact mid-army Load actually achieved at628.40s, after first wave begins; strategy loses second wave. Not a victory or proof default300 is balanced."
+  ]
+}

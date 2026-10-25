@@ -2,34 +2,39 @@
   "schema_version": 1,
   "automation_id": "kontynuuj-blockhold-po-resetach-limitu",
   "project": "D:\\GoDot\\blockhold",
-  "last_observed_primary_resets_at": 1792235947,
-  "last_started_primary_resets_at": 1792235947,
-  "last_observed_used_percent": 28,
+  "last_observed_primary_resets_at": 1792894231,
+  "last_started_primary_resets_at": 1792894231,
+  "last_observed_used_percent": 91,
   "stop_when_remaining_below_percent": 10,
-  "current_window_work_active": true,
-  "stopped_below_remaining_threshold": false,
-  "stopped_at_utc": "2026-10-16T23:54:17.585122+02:00",
+  "current_window_work_active": false,
+  "stopped_below_remaining_threshold": true,
+  "stopped_at_utc": "2026-10-24T23:18:41.351937+00:00",
   "plan_completed": false,
-  "last_acceptance_report": "output/resume-2026-10-17-reset7-acceptance.json",
+  "last_acceptance_report": "output\\resume-2026-10-24-reset25-windows592-release-acceptance.json",
   "note": "Recurring resume authorized by user on 2026-10-15; do not start parallel work while an active goal is already implementing.",
-  "resumed_at_utc": "2026-10-17T06:19:26.8991389Z",
-  "last_completed_stage": "Main rack inspector, original music director/settings and owned equipment slot visuals verified14PASS/437sources after44candidatePASS and289fullbaselinePASS",
-  "active_regression_sessions": {},
-  "active_regression_prefix": "resume-2026-10-17-reset7",
-  "next_stage_patch": ".godot/health_indicator_stage_patch.py",
-  "next_stage_note": "Reset7 three stages APPLIED and VERIFIED14main CPU/GPU profiles on437 identical source files, clean second import. All tests finished; no active sessions. Full previous423-source baseline289PASS, combined437candidate44PASS, runner7+4, six deterministic PCM testsPASS. Current296suite catalog:220CPU74GPU2long; consolidated294 mixes snapshots and is NOT full current rerun. Applied sources/evidence ZIPs saved. NEVER replay any stage patch. M0 behavior tick investigation ongoing privately: .godot/behavior-tick-entrypoints-reset7.json, behavior-tick-cil-reset7.json, waiter-make-cil-reset7.json, tickwait-node-cil-reset7.json, tickwait-run-cil-reset7.json, tickwait-delay-cil-reset7.json. Node.WaitForTicks -> correct Waiter.Make signature000112c00050a808 -> TickWaitNode.Request/Spawn -> TickWaitNodeRun.Request/Tick/IsDelayed; Init still to check before deriving count semantics. Existing M0 stable report228tests30hashes, index14/67. No timing/default balancing changed. Continue within ordinary usage; weekly limit98%lastobserved. Preserve automation and user saves, no agents/chats/push/publish.",
+  "resumed_at_utc": "2026-10-24T21:10:55.0178063Z",
+  "last_completed_stage": "Standalone Windows592 allthreeprofiles actualCPU/GPU SaveLoad/restart and12normalstartupframes PASS",
+  "active_regression_sessions": {
+    "headless": 57920,
+    "gpu": null,
+    "verifier": 16892
+  },
+  "active_regression_prefix": "reset24-current588-full",
+  "next_stage_patch": null,
+  "next_stage_note": "output/reset27-cpu-only-resume-guide.md",
   "full_gpu_result": {
-    "passed": 72,
+    "passed": 77,
     "failed": 0,
     "source_changed": false,
-    "report": "output/resume-2026-10-17-reset7-full-gpu.json"
+    "source_count": 451,
+    "report": "output/resume-2026-10-18-reset9-full-gpu.json"
   },
-  "checkpoint_utc": "2026-10-17T07:50:56.574164+00:00",
-  "next_stage_patch_applied": true,
-  "last_full_acceptance_report": "output/reset7-baseline-acceptance.json",
-  "last_reference_tests": "output/m0-blueprint-disposal-tests.json",
+  "checkpoint_utc": "2026-10-24T23:18:41.351937+00:00",
+  "next_stage_patch_applied": false,
+  "last_full_acceptance_report": "output\\resume-2026-10-24-reset24-coherent588-full-acceptance.json",
+  "last_reference_tests": "output/m0-furnace-fuel-tests.json",
   "full_cpu_reference_retry": "output/resume-2026-10-15-reset3-reference-retry.json",
-  "last_window_checkpoint": "output/window6-checkpoint.json",
+  "last_window_checkpoint": "output/window25-final-checkpoint.json",
   "equipping_stage_patch_applied": true,
   "harness_patch_applied": true,
   "reference_artifact_isolation_patch_applied": true,
@@ -61,5 +66,962 @@
   "reset7_combined_applied": true,
   "prepared_reset7_candidate_acceptance": "output/reset7-combined-candidate-acceptance.json",
   "prepared_reset7_source_archive": "output/reset7-combined-prepared-sources.zip",
-  "prepared_reset7_evidence_archive": "output/reset7-combined-candidate-evidence.zip"
+  "prepared_reset7_evidence_archive": "output/reset7-combined-candidate-evidence.zip",
+  "prepared_role_root": "D:\\GoDot\\blockhold\\.godot\\role-lifecycle-verification-reset8",
+  "prepared_role_manifest": "output/reset8-role-prepared.json",
+  "prepared_role_applied": true,
+  "prepared_role_cpu_report": ".godot/role-lifecycle-verification-reset8/output/reset8-role-final-cpu-v2.json",
+  "prepared_role_source_archive": "output/reset8-role-prepared-sources.zip",
+  "prepared_role_gpu_report": ".godot/role-lifecycle-verification-reset8/output/reset8-role-final-gpu.json",
+  "prepared_role_candidate_acceptance": "output/reset8-role-candidate-acceptance.json",
+  "prepared_role_candidate_evidence": "output/reset8-role-candidate-evidence.zip",
+  "prepared_role_patch": ".godot/apply_reset8_roles.py",
+  "prepared_hud_root": "D:\\GoDot\\blockhold\\.godot\\hud-layout-verification-reset8",
+  "prepared_hud_manifest": "output/reset8-hud-prepared.json",
+  "prepared_hud_applied": true,
+  "prepared_hud_candidate_acceptance": "output/reset8-hud-candidate-acceptance.json",
+  "prepared_hud_candidate_evidence": "output/reset8-hud-candidate-evidence.zip",
+  "prepared_hud_patch": ".godot/apply_reset8_hud.py",
+  "last_reference_evidence": "output/reset12-furnace-fuel-evidence.zip",
+  "last_reference_facts_catalog": "output/reference-facts-reset12-furnace-fuel.json",
+  "last_prototype_catalog": "output/reference-catalog-reset26-current601.json",
+  "next_stage_design": "output/reset21-final-resume-guide.md",
+  "next_stage_inventory": "output/reset21-final-resume-guide.md",
+  "stop_reason": "remaining_5h_limit_9_percent_below_10",
+  "prepared_projectile_root": "D:\\GoDot\\blockhold\\.godot\\projectile-verification-reset9",
+  "prepared_projectile_applied": true,
+  "prepared_projectile_cpu_report": ".godot/projectile-verification-reset9/output/reset9-projectile-edges-cpu-fixed.json",
+  "prepared_projectile_source_archive": "output/reset9-projectile-final-sources.zip",
+  "prepared_projectile_cpu_evidence": "output/reset9-projectile-candidate-cpu-evidence.zip",
+  "prepared_projectile_candidate_acceptance": "output/reset9-projectile-candidate-acceptance.json",
+  "prepared_projectile_candidate_evidence": "output/reset9-projectile-recovery-evidence.zip",
+  "prepared_projectile_patch": ".godot/apply_reset9_projectiles.py",
+  "last_benchmark_report": "PROJECTILE_BENCHMARK.md",
+  "last_benchmark_evidence": "output/reset10-projectile-baseline-evidence.zip",
+  "prepared_projectile_performance_root": "D:\\GoDot\\blockhold\\.godot\\projectile-performance-reset10",
+  "prepared_projectile_performance_applied": true,
+  "prepared_projectile_performance_patch": ".godot/apply_reset10_projectile_performance.py",
+  "prepared_fiber_production_root": "D:\\GoDot\\blockhold\\.godot\\fiber-production-reset10",
+  "prepared_fiber_production_manifest": "output/reset10-fiber-production-prepared.json",
+  "prepared_fiber_production_applied": true,
+  "prepared_fiber_draft_checkpoint": "output/reset10-fiber-draft-checkpoint.json",
+  "prepared_fiber_draft_archive": "output/reset10-fiber-draft-before-ui-fix.zip",
+  "goal_resume_note": "Existing unfinished goal preserved. After confirmed next reset continue authorized CPU-only work; do not duplicate goal. Inspect full601 terminal result then prepared602/297CPU; new Training601 victory175/0 archived. All running CPU processes preserved.",
+  "prepared_fiber_single_claim_helper": ".godot/apply_fiber_single_claim_reset11.py",
+  "prepared_fiber_single_claim_helper_applied": true,
+  "pending_fiber_stack_group_tests": [
+    "tests/economy_dependency_extension_physics_test.gd",
+    "tests/extended_build_salvage_physics_test.gd"
+  ],
+  "finished_fiber_v2_gpu": {
+    "report": ".godot/fiber-production-reset10/output/reset11-fiber-full-v2-gpu.json",
+    "completed": 79,
+    "passed": 77,
+    "failed": 2,
+    "source_changed": false,
+    "source_count": 475,
+    "failures": [
+      "economy_dependency_extension_render_test.gd",
+      "extended_build_salvage_render_test.gd"
+    ],
+    "session_terminal": 76924
+  },
+  "pending_fiber_catalog_tests": [
+    "tests/economy_dependency_extension_physics_test.gd",
+    "tests/extended_build_salvage_physics_test.gd",
+    "tests/marker_filter_test.gd"
+  ],
+  "planned_final_fiber_matrix": {
+    "headless": 235,
+    "gpu": 79,
+    "long_repeated": false
+  },
+  "finished_fiber_v2": {
+    "headless": {
+      "selected": 234,
+      "completed": 234,
+      "passed": 230,
+      "failed": 4,
+      "source_changed": false
+    },
+    "gpu": {
+      "selected": 79,
+      "completed": 79,
+      "passed": 77,
+      "failed": 2,
+      "source_changed": false
+    }
+  },
+  "fiber_v2_complete_evidence": "output/reset11-fiber-v2-complete-evidence.zip",
+  "fiber_v3_focused_profiles_passed": 10,
+  "prepared_fiber_source_archive": "output/reset11-fiber-v3-sources.zip",
+  "resume_guide": "output/reset27-cpu-only-resume-guide.md",
+  "main_source_count": 602,
+  "main_fiber_promotion_pending": false,
+  "window_cutoff_prepared": true,
+  "last_fiber_v3_matrix_snapshot": {
+    "headless": {
+      "selected": 235,
+      "completed": 75,
+      "passed": 75,
+      "failed": 0,
+      "source_changed": null
+    },
+    "gpu": {
+      "selected": 79,
+      "completed": 57,
+      "passed": 57,
+      "failed": 0,
+      "source_changed": null
+    }
+  },
+  "window_quota_objective_satisfied": true,
+  "reset_confirmed_from": {
+    "previous_resets_at": 1792819335,
+    "previous_used_percent": 91,
+    "new_used_percent": 0
+  },
+  "fiber_v3_full_profiles_passed": 314,
+  "prepared_workbench_production_root": "D:\\GoDot\\blockhold\\.godot\\workbench-production-reset12",
+  "prepared_workbench_manifest": "output/reset12-workbench-prepared.json",
+  "prepared_workbench_applied": true,
+  "prepared_stock_summary_root": "D:\\GoDot\\blockhold\\.godot\\stock-summary-reset12",
+  "prepared_stock_summary_manifest": "output/reset12-stock-summary-prepared.json",
+  "prepared_stock_summary_applied": true,
+  "prepared_stock_summary_candidate_profiles_passed": 9,
+  "prepared_heat_processing_root": "D:\\GoDot\\blockhold\\.godot\\heat-processing-reset12",
+  "prepared_heat_processing_manifest": "output/reset12-heat-processing-prepared.json",
+  "prepared_heat_processing_applied": false,
+  "prepared_heat_wiring_checkpoint": "output/reset12-heat-wiring-checkpoint.json",
+  "prepared_heat_normal_furnace_implemented": false,
+  "workbench_finished_gpu": {
+    "completed": 81,
+    "passed": 81,
+    "failed": 0,
+    "source_changed": false,
+    "errors": 0,
+    "exit_leak_warnings": 3
+  },
+  "prepared_heat_native_wiring_passed": true,
+  "prepared_heat_current_source_archive": "output/reset12-heat-wiring-v6-sources.zip",
+  "workbench_main_integration_pending": false,
+  "prepared_heat_shared_regressions_passed": 5,
+  "prepared_refund_root": "D:\\GoDot\\blockhold\\.godot\\refund-recovery-reset13",
+  "prepared_refund_manifest": "output/reset13-refund-prepared.json",
+  "prepared_refund_applied": true,
+  "prepared_furnace_root": "D:\\GoDot\\blockhold\\.godot\\heat-processing-reset12",
+  "prepared_furnace_manifest": "output/reset13-furnace-prepared.json",
+  "prepared_furnace_applied": true,
+  "prepared_furnace_source_count": 501,
+  "prepared_halberdier_root": "D:\\GoDot\\blockhold\\.godot\\halberdier-production-reset13",
+  "prepared_halberdier_manifest": "output/reset13-halberdier-prepared.json",
+  "prepared_halberdier_applied": true,
+  "automatic_heat_save_gap_found": true,
+  "automatic_heat_save_gap_fix_verified": true,
+  "prepared_halberdier_source_count": 505,
+  "prepared_furnace_full_pending": false,
+  "prepared_halberdier_full_pending": false,
+  "prepared_halberdier_source_archive": "output/reset13-halberdier-final-v7-sources.zip",
+  "automatic_heat_priority_fix_verified": true,
+  "automatic_heat_priority_red_report": ".godot/halberdier-production-reset13/output/reset13-heat-priority-red.json",
+  "combined_main_guard": ".godot/apply_reset13_furnace_class_combined.py",
+  "main_integration_helper": ".godot/run_main_reset13_checks.py",
+  "prepared_guidance_root": "D:\\GoDot\\blockhold\\.godot\\production-guidance-reset14",
+  "prepared_guidance_manifest": "output/reset14-guidance-prepared.json",
+  "prepared_guidance_applied": true,
+  "prepared_anvil_root": "D:\\GoDot\\blockhold\\.godot\\anvil-production-reset14",
+  "prepared_anvil_manifest": "output/reset14-anvil-prepared.json",
+  "prepared_anvil_applied": true,
+  "prepared_anvil_source_count": 509,
+  "prepared_anvil_native_pending": false,
+  "prepared_anvil_native_verified": true,
+  "prepared_production_progress_root": "D:\\GoDot\\blockhold\\.godot\\production-progress-reset14",
+  "prepared_production_progress_manifest": "output/reset14-production-progress-prepared.json",
+  "prepared_production_progress_applied": true,
+  "prepared_production_progress_source_count": 513,
+  "prepared_production_progress_native_verified": true,
+  "prepared_anvil_full_profiles_latest_passed": 340,
+  "prepared_anvil_fixture_only_delta": [
+    "tests/block_icon_render_test.gd",
+    "tests/material_balance_test.gd",
+    "tests/prefab_catalog_test.gd",
+    "tests/stock_summary_render_test.gd"
+  ],
+  "prepared_gpu_lock_applied": true,
+  "prepared_machine_shop_root": "D:\\GoDot\\blockhold\\.godot\\machine-shop-reset15",
+  "prepared_machine_shop_manifest": "output/reset15-machine-shop-prepared.json",
+  "prepared_machine_shop_applied": true,
+  "prepared_machine_shop_source_count": 518,
+  "prepared_rope_bridge_root": "D:\\GoDot\\blockhold\\.godot\\rope-bridge-reset15",
+  "prepared_rope_bridge_manifest": "output/reset15-rope-bridge-prepared.json",
+  "prepared_rope_bridge_applied": true,
+  "prepared_rope_bridge_source_count": 522,
+  "prepared_ammunition_capacity_root": "D:\\GoDot\\blockhold\\.godot\\ammunition-capacity-reset15",
+  "prepared_ammunition_capacity_manifest": "output/reset15-ammunition-capacity-prepared.json",
+  "prepared_ammunition_capacity_applied": true,
+  "prepared_ammunition_capacity_source_count": 525,
+  "prepared_ammunition_capacity_native_verified_cpu": true,
+  "prepared_ammunition_capacity_frozen_cpu_profiles_passed": 15,
+  "prepared_source_coherence_root": "D:\\GoDot\\blockhold\\.godot\\source-coherence-reset15",
+  "prepared_source_coherence_manifest": "output/reset15-source-coherence-prepared.json",
+  "prepared_source_coherence_applied": true,
+  "prepared_source_coherence_candidate_verified": true,
+  "prepared_rope_bridge_native_verified": true,
+  "prepared_rope_bridge_focused_profiles_passed": 20,
+  "prepared_rope_bridge_external_pointer_passed": true,
+  "prepared_ammunition_capacity_frozen_profiles_passed": 21,
+  "prepared_ammunition_capacity_native_verified": true,
+  "reset15_pipeline_status": {
+    "phase": "five_stages_accepted_laboratory_pending",
+    "accepted": [
+      "machine-shop",
+      "rope-bridge",
+      "ammunition-capacity",
+      "source-coherence",
+      "route-cache"
+    ],
+    "main_mutations": true
+  },
+  "reset15_machine_full_cpu_checkpoint": {
+    "selected": 257,
+    "completed": 154,
+    "passed": 153,
+    "failed": 1,
+    "source_changed": null,
+    "failure": "parallel_economy_physics_test.gd",
+    "root_cause_confirmed": false
+  },
+  "reset15_parallel_first_failure_archive": "output/reset15-machine-parallel-first-failure.zip",
+  "reset15_parallel_queued_replay_proof": "output/reset15-machine-parallel-replay-proof.json",
+  "reset16_warehouse_preflight_proof": "output/reset16-warehouse-batch-preflight-proof.json",
+  "active_goal_created_at": 1792819380,
+  "previous_goal_usage": {
+    "tokens_used": 551362,
+    "elapsed_seconds": 4809,
+    "completion_scope": "Previous usage window only; whole plan open."
+  },
+  "prepared_laboratory_root": "D:\\GoDot\\blockhold\\.godot\\laboratory-reset16",
+  "prepared_laboratory_manifest": "output/reset16-laboratory-prepared.json",
+  "prepared_laboratory_applied": true,
+  "prepared_laboratory_source_count": 530,
+  "prepared_laboratory_catalog_generation_profiles_passed": 13,
+  "prepared_route_cache_root": "D:\\GoDot\\blockhold\\.godot\\warehouse-route-cache-reset16",
+  "prepared_route_cache_manifest": "output/reset16-route-cache-prepared.json",
+  "prepared_route_cache_applied": true,
+  "prepared_route_cache_source_count": 525,
+  "working_tree_source_count": 592,
+  "main_integration_pending": null,
+  "prepared_laboratory_visual_review": "Native image inspected: original stone table/teal vessels, correct scale and visible two paid product counts; GTX1650/D3D12 output. No source change required.",
+  "prepared_laboratory_latest_matrix": {
+    "accepted": true,
+    "acceptance": "output/resume-2026-10-21-reset16-laboratory-acceptance.json",
+    "candidate_headless_passed": 24,
+    "candidate_gpu_passed": 6,
+    "main_profiles_passed": 11
+  },
+  "current_validation_reports": {
+    "historical_cpu530": {
+      "report": ".godot/laboratory-reset16/output/reset17-laboratory-full-v1-headless.json",
+      "selected": 264,
+      "completed": 264,
+      "passed": 261,
+      "failed": 3,
+      "source_changed": false,
+      "run_passed": false,
+      "failures": [
+        "building_tools_test.gd",
+        "prefab_preview_test.gd",
+        "worker_role_test.gd"
+      ]
+    },
+    "historical_gpu532": {
+      "report": "output/reset17-save-details-full-gpu.json",
+      "selected": 93,
+      "completed": 93,
+      "passed": 92,
+      "failed": 1,
+      "source_changed": false,
+      "run_passed": false,
+      "failures": [
+        "economy_extension_render_test.gd"
+      ]
+    },
+    "current_cpu538": {
+      "report": ".godot/coherent-validation-reset17/output/reset17-current538-full-headless.json",
+      "selected": 267,
+      "completed": 7,
+      "passed": 7,
+      "failed": 0,
+      "source_changed": null,
+      "run_passed": null,
+      "failures": []
+    },
+    "current_gpu538": {
+      "report": ".godot/coherent-validation-reset17/output/reset17-current538-full-gpu.json",
+      "selected": 96,
+      "completed": 3,
+      "passed": 3,
+      "failed": 0,
+      "source_changed": null,
+      "run_passed": null,
+      "failures": []
+    },
+    "completed_frozen538": {
+      "source_count": 538,
+      "headless": {
+        "selected": 267,
+        "completed": 267,
+        "passed": 267,
+        "failed": 0,
+        "source_changed": false,
+        "run_passed": true
+      },
+      "gpu": {
+        "selected": 96,
+        "completed": 96,
+        "passed": 96,
+        "failed": 0,
+        "source_changed": false,
+        "run_passed": true
+      },
+      "acceptance": "output\\resume-2026-10-22-reset18-coherent538-full-acceptance.json"
+    },
+    "completed_frozen553": {
+      "source_count": 553,
+      "headless": {
+        "selected": 273,
+        "completed": 273,
+        "passed": 273,
+        "failed": 0,
+        "source_changed": false,
+        "run_passed": true
+      },
+      "gpu": {
+        "selected": 101,
+        "completed": 101,
+        "passed": 101,
+        "failed": 0,
+        "source_changed": false,
+        "run_passed": true
+      },
+      "acceptance": "output\\resume-2026-10-23-reset20-coherent553-full-acceptance.json"
+    },
+    "window21_partial570_at_stop": {
+      "headless": {
+        "report": ".godot\\version-label-reset21\\output\\reset21-current570-full-headless.json",
+        "selected": 282,
+        "completed": 129,
+        "passed": 129,
+        "failed": 0,
+        "source_changed": null,
+        "run_passed": null,
+        "failures": []
+      },
+      "gpu": {
+        "report": ".godot\\version-label-reset21\\output\\reset21-current570-full-gpu.json",
+        "selected": 107,
+        "completed": 86,
+        "passed": 84,
+        "failed": 2,
+        "source_changed": null,
+        "run_passed": null,
+        "failures": [
+          {
+            "test": "save_slot_details_render_test.gd",
+            "summary": [
+              "FAIL: save slot details UI (45 checks, 5 failures).",
+              "FAIL: real Details click opens validated selected checkpoint",
+              "FAIL: real confirm click persists entered fixture name and refreshes selected label",
+              "FAIL: real Escape closes only slot information and preserves current pause state",
+              "FAIL: long label cannot push slot actions outside menu",
+              "FAIL: autosave information remains read-only"
+            ],
+            "log": "D:\\GoDot\\blockhold\\.godot\\version-label-reset21\\.godot\\regression\\20261023-133204-435\\save_slot_details_render_test\\test.log"
+          },
+          {
+            "test": "save_slots_input_test.gd",
+            "summary": [
+              "FAIL: save slots input (14 checks, 1 failures).",
+              "FAIL: title actions fit 1280 by 720"
+            ],
+            "log": "D:\\GoDot\\blockhold\\.godot\\version-label-reset21\\.godot\\regression\\20261023-133223-381\\save_slots_input_test\\test.log"
+          }
+        ]
+      }
+    },
+    "running_frozen570_reset22": {
+      "manifest": "output/reset22-coherent570-prepared.json",
+      "headless": ".godot/coherent-validation-reset22/output/reset22-current570-full-headless.json",
+      "gpu": ".godot/coherent-validation-reset22/output/reset22-current570-full-gpu.json"
+    },
+    "completed_frozen570_reset22": {
+      "source_count": 570,
+      "headless": {
+        "selected": 282,
+        "completed": 282,
+        "passed": 282,
+        "failed": 0,
+        "run_passed": true,
+        "source_changed": false
+      },
+      "gpu": {
+        "selected": 107,
+        "completed": 107,
+        "passed": 107,
+        "failed": 0,
+        "run_passed": true,
+        "source_changed": false
+      },
+      "acceptance": "output\\resume-2026-10-23-reset22-coherent570-full-acceptance.json"
+    },
+    "running_frozen573_reset22": {
+      "manifest": "output/reset22-coherent573-prepared.json",
+      "headless": ".godot/coherent-validation573-reset22/output/reset22-current573-full-headless.json",
+      "gpu": ".godot/coherent-validation573-reset22/output/reset22-current573-full-gpu.json"
+    },
+    "completed_frozen573_reset22": {
+      "source_count": 573,
+      "headless": {
+        "selected": 283,
+        "completed": 283,
+        "passed": 283,
+        "failed": 0,
+        "run_passed": true,
+        "source_changed": false
+      },
+      "gpu": {
+        "selected": 108,
+        "completed": 108,
+        "passed": 108,
+        "failed": 0,
+        "run_passed": true,
+        "source_changed": false
+      },
+      "acceptance": "output\\resume-2026-10-23-reset22-coherent573-full-acceptance.json"
+    },
+    "running_frozen579_reset23": {
+      "manifest": "output/reset23-coherent579-prepared.json",
+      "headless": ".godot/coherent-validation579-reset23/output/reset23-current579-full-headless.json",
+      "gpu": ".godot/coherent-validation579-reset23/output/reset23-current579-full-gpu.json"
+    },
+    "window24_pending579_snapshot": {
+      "headless": {
+        "report": ".godot/coherent-validation579-reset23/output/reset23-current579-full-headless.json",
+        "selected": 285,
+        "completed": 153,
+        "passed": 153,
+        "failed": 0,
+        "run_passed": null,
+        "source_changed": null
+      },
+      "gpu": {
+        "report": ".godot/coherent-validation579-reset23/output/reset23-current579-full-gpu.json",
+        "selected": 110,
+        "completed": 70,
+        "passed": 70,
+        "failed": 0,
+        "run_passed": null,
+        "source_changed": null
+      }
+    },
+    "completed_frozen579_reset23": {
+      "source_count": 579,
+      "headless": {
+        "selected": 285,
+        "completed": 285,
+        "passed": 285,
+        "failed": 0,
+        "run_passed": true,
+        "source_changed": false
+      },
+      "gpu": {
+        "selected": 110,
+        "completed": 110,
+        "passed": 110,
+        "failed": 0,
+        "run_passed": true,
+        "source_changed": false
+      },
+      "acceptance": "output\\resume-2026-10-23-reset23-coherent579-full-acceptance.json"
+    },
+    "running_frozen588_reset24": {
+      "manifest": "output/reset24-coherent588-prepared.json",
+      "headless": ".godot/coherent-validation588-reset24/output/reset24-current588-full-headless.json",
+      "gpu": ".godot/coherent-validation588-reset24/output/reset24-current588-full-gpu.json"
+    },
+    "completed_frozen588_reset24": {
+      "source_count": 588,
+      "headless": {
+        "selected": 290,
+        "completed": 290,
+        "passed": 290,
+        "failed": 0,
+        "run_passed": true,
+        "source_changed": false
+      },
+      "gpu": {
+        "selected": 114,
+        "completed": 114,
+        "passed": 114,
+        "failed": 0,
+        "run_passed": true,
+        "source_changed": false
+      },
+      "acceptance": "output\\resume-2026-10-24-reset24-coherent588-full-acceptance.json"
+    }
+  },
+  "pending_worker_role_fixture": null,
+  "current_source_archive": "output\\reset27-current602-melee-integrated-sources.zip",
+  "historical_full_results_archive": "output/reset17-historical-full-results.zip",
+  "last_window_goal_status": "complete_bounded_window25_only",
+  "last_window_goal_usage": {
+    "tokens_used": 476263,
+    "elapsed_seconds": 6730,
+    "scope": "Bounded window25 quota goal only; whole plan remains open."
+  },
+  "checkpoint_controller": "tools/run_checkpointed_regression.py",
+  "checkpoint_controller_proof": "output/reset18-checkpoint-controller-proof.json",
+  "prepared_save_preferences_root": "D:\\GoDot\\blockhold\\.godot\\save-preferences-rebased-reset18",
+  "prepared_save_preferences_applied": true,
+  "prepared_world_seed_root": "D:\\GoDot\\blockhold\\.godot\\world-seed-reset18",
+  "prepared_world_seed_manifest": "output/reset18-world-seed-prepared.json",
+  "prepared_world_seed_applied": true,
+  "prepared_save_preferences_manifest": "output\\reset18-preferences-rebased-prepared.json",
+  "release_toolchain": "output/reset18-release-toolchain-prepared.json",
+  "release_builder": "tools/build_windows_release.py",
+  "release_build_manifest": "output\\builds\\windows\\reset25-windows592-v2\\build-manifest.json",
+  "release_bundle": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset25-windows592-v2\\reset25-windows592-v2.zip",
+  "prepared_map_start_survey": "output/reset18-map-start-survey-prepared.json",
+  "prepared_map_start_validator": "output\\reset18-map-start-validator-prepared.json",
+  "current_working_source_manifest": "output/reset27-current602-melee-integrated-prepared.json",
+  "prepared_map_start_validator_applied": true,
+  "prepared_natural_economy_twenty": "output\\reset18-natural-economy-twenty-prepared.json",
+  "window18_started_primary_resets_at_original": 1792705614,
+  "window18_horizon_adjustment_note": "Provider changed resetsAt during this same active goal; final horizon recorded to prevent duplicate resumption before a real reset.",
+  "natural_economy_long20_status": "20single_and20arch_pass_exact568",
+  "prepared_loose_resource_reachability": "output\\reset19-loose-resource-prepared.json",
+  "prepared_loose_resource_reachability_v2": "output/reset19-loose-resource-v2-prepared.json",
+  "prepared_loose_resource_reachability_applied": true,
+  "prepared_idle_pickup_stand": "output/reset19-idle-pickup-stand-prepared.json",
+  "prepared_archipelago_v2": "output/reset19-archipelago-v2-prepared.json",
+  "prepared_idle_pickup_route": "output/reset19-idle-pickup-route-prepared.json",
+  "wait_reason": null,
+  "prepared_idle_pickup_route_applied": true,
+  "prepared_siege_layout": "output/reset20-siege-prepared.json",
+  "prepared_archipelago_applied": true,
+  "prepared_siege_layout_applied": true,
+  "last_window_label": "window25",
+  "prepared_excavation_return": "output/reset21-excavation-return-prepared.json",
+  "prepared_version_label": "output/reset21-menu-version-prepared.json",
+  "prepared_anvil_conservation": "output/reset21-anvil-conservation-prepared.json",
+  "last_first_economy_metrics": "output/reset21-natural-first-economy-metrics.json",
+  "current_full_manifest": "output/reset24-coherent588-prepared.json",
+  "last_natural_defender_report": "output\\resume-2026-10-23-reset21-natural-defender-playtest-acceptance.json",
+  "last_natural_invasion_report": "output\\resume-2026-10-23-reset21-natural-invasion-playtest-acceptance.json",
+  "natural_invasion_observed_outcome": "DEFEAT_one_knight",
+  "prepared_invasion_army3": "output/reset21-natural-invasion-army3-prepared.json",
+  "last_army3_result": "output/reset21-natural-invasion-army3-result.json",
+  "last_full570_verification": "output/reset21-coherent570-full-verification.json",
+  "prepared_save_scroll": "output/reset22-save-scroll-v4-prepared.json",
+  "prepared_defender_guide": "output/reset22-defender-guide-coalesced-prepared.json",
+  "prepared_crystal_guard": "output/reset22-natural-invasion-guard-prepared.json",
+  "prepared_crystal_guard_open": "output/reset22-natural-invasion-open-guard-prepared.json",
+  "last_crystal_guard_result": "output/reset22-natural-invasion-guard-result.json",
+  "window22_reset_horizon_note": "Provider adjusted resetsAt by2seconds within same active window; not a second reset.",
+  "last_ci_acceptance_report": "output\\reset27-ci20-current601-v1-acceptance.json",
+  "last_natural_open_guard_result": "output/reset22-natural-invasion-open-guard-result.json",
+  "prepared_paid_defender_replay": "output/reset22-paid-defender-supply-replay-v2-prepared.json",
+  "window23_experiments": {
+    "natural_regression_v2_controller": 74244,
+    "defend_green_controller": 58872,
+    "paid_guardfix_replay_controller": 82748,
+    "fresh_preparation600_v2_controller": 32692
+  },
+  "prepared_current575_full": "output/reset23-coherent575-prepared.json",
+  "window23_full575_starter_pid": null,
+  "last_checkpoint_tool_acceptance": "output/resume-2026-10-23-reset23-checkpoint-atomic-acceptance.json",
+  "window23_latest_private_candidates": {
+    "idle_polling576": "output/reset23-defend-idle-green-prepared.json",
+    "minimum_demand579": "output/reset23-natural-defender-demand-v3-prepared.json",
+    "minimum_demand_controller_pid": 61412,
+    "manual_fetch_restore_controller_pid": 20708
+  },
+  "last_main_visual_review": "output/reset25-hold-main-visual-review.json",
+  "prepared_current579_full": "output/reset23-coherent579-prepared.json",
+  "window23_full579_starter_pid": 21396,
+  "skipped_unstarted575_full": {
+    "at_utc": "2026-10-23T22:54:19.039088+02:00",
+    "reason": "Main579 accepted before queue575 started; validate current579 immediately after old573 closure instead. No launched suite discarded. Frozen575 and canonical source/probe proof preserved."
+  },
+  "window24_experiments": {
+    "escrow_finalizer": 68548,
+    "full579_starter": 87640,
+    "manual_traffic_result": "output/reset24-manual-live-traffic-result.json",
+    "early_ore_result": "output/reset24-natural-early-ore-result.json",
+    "fetch_contact_red_controller": 83636,
+    "fetch_finalizer": 64244,
+    "preparation_bound_finalizer": 82888,
+    "combat_green_controller": 86980,
+    "combat_coupled_controller": 49276,
+    "focus3_300_controller": 45172,
+    "focus3_600_controller": 60248,
+    "combat_finalizer": 66516,
+    "guide_camera_final_controller": 75100,
+    "focus3_300_v2_controller": 88360,
+    "focus3_600_v2_controller": 64696,
+    "guide_camera_finalizer": 21828,
+    "contact_pre586_controller": 45872,
+    "contact_positive_gpu_controller": 74728,
+    "rotation600_controller": 31040
+  },
+  "prepared_current588_full": "output/reset24-coherent588-prepared.json",
+  "window24_full588_starter_script": ".godot/start_reset24_full588.py",
+  "release_normal_visual_review": "output/reset25-windows592-normal-visual-review.json",
+  "last_natural_adaptive4_result": "output/reset24-natural-adaptive4-600-result.json",
+  "last_natural_rotation_result": "output/reset24-natural-rotation600-v2-result.json",
+  "window24_full588_starter_pid": 17476,
+  "window25_experiments": {
+    "rotation_gates_controller": 8880,
+    "hold_line4_controller": 66032,
+    "long_natural_controller": 57236,
+    "long_natural_manifest": "output/reset25-current588-natural-long-prepared.json",
+    "rotation_capture_controller": 62644,
+    "natural_hold4_controller": 5292,
+    "tracked_natural_hold4_controller": 4912,
+    "natural_reinforce_controller": 34636,
+    "natural_reinforce_manifest": "output/reset25-natural-hold-reinforce-prepared.json",
+    "training_prototype_controller": 68944,
+    "training_prototype_manifest": "output/reset25-training-prototype-prepared.json"
+  },
+  "window25_full588_starter_pid": 86064,
+  "window25_hold_candidate": {
+    "manifest": "output\\reset25-hold-validated-ui-prepared.json",
+    "root": ".godot\\hold-position-validated-ui-reset25",
+    "source_count": 592,
+    "cpu_controller": 69688,
+    "gpu_controller": 26864,
+    "main_applied": true,
+    "design": "HOLD_POSITION.md",
+    "known_old_ui_failures_preserved": true,
+    "candidate_cpu_passed": 2,
+    "candidate_gpu_passed": 1,
+    "visual_review": "output/reset25-hold-candidate-visual-review.json",
+    "finalizer": 18892,
+    "accepted": "output/resume-2026-10-24-reset25-hold-position-acceptance.json"
+  },
+  "prepared_current592_full": "output/reset25-coherent592-prepared.json",
+  "window25_full592_starter_script": ".godot/start_reset25_full592.py",
+  "window25_full592_starter_pid": 73204,
+  "window25_builder_cold_import": {
+    "failed_v1": "output/builds/windows/reset25-windows592-v1",
+    "corrected_v2_controller": 60000,
+    "invalid_real_script_proof": "output/reset25-cold-import-invalid-proof.json"
+  },
+  "last_long_natural_acceptance_report": "output\\resume-2026-10-24-reset25-frozen588-natural-long-acceptance.json",
+  "last_builder_acceptance_report": "output/resume-2026-10-24-reset25-cold-import-acceptance.json",
+  "last_natural_hold_result": "output/reset25-natural-hold4-tracked-result.json",
+  "window25_training_wip": {
+    "status": "WIP_NOT_PROMOTED",
+    "root": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25",
+    "source_count": 595,
+    "main_source_count": 592,
+    "main_unchanged": true,
+    "changed_from_main": [
+      "scripts/game_flow_manager.gd",
+      "scripts/game_session.gd",
+      "scripts/main_menu.gd",
+      "scripts/mode_rules.gd",
+      "scripts/save_manager.gd",
+      "scripts/save_options_row.gd",
+      "scripts/save_state_validator.gd",
+      "scripts/voxel_world_manager.gd",
+      "scripts/wave_director.gd",
+      "tests/invasion_profile_input_test.gd",
+      "tests/invasion_profile_values_test.gd",
+      "tests/invasion_profile_world_test.gd",
+      "tests/run_regression.ps1"
+    ],
+    "manifest": "output\\reset25-training-ready-prepared.json",
+    "archive": "output\\reset25-training-ready595-wip-sources.zip",
+    "archive_sha256": "495814af763ca839b5e25bda98924783df18b88dc70c67936d346629d037031b",
+    "prototype_result": "output/reset25-training-prototype-result.json",
+    "core_world_cpu_report": ".godot/training-profile-world-green-reset25/output/reset25-training-world-green-headless.json",
+    "ui_prelabel_gpu_report": ".godot/training-profile-ui-green-v2-reset25/output/reset25-training-ui-green-v2-gpu.json",
+    "ui_prelabel_visual_review": "Viewed actual native1280x720 scale1.5 image0ce83675a776769fbdbe657b7bb24bf3b069c459ac05fba4785ed8eb80d78b0f: Training chooser/description fully visible inside scroll card. Lower actions intentionally reachable by scroll.",
+    "registered_natural_pending": [
+      "output/reset25-training-registered-natural-headless-prepared.json",
+      "output/reset25-training-registered-natural-gpu-prepared.json"
+    ],
+    "promotion_requirements": [
+      "Finalready CPU/GPU normal menu/verified slot Details/restart",
+      "Registered natural CPU/GPU actual6kills/3waves/VICTORY and mid/endSaveLoad",
+      "Check actual engine errors, source hashes, visual provenance and unchanged main before promotion",
+      "Focused coupled main CPU/GPU and current full-regression queue after any promotion"
+    ],
+    "reference_parameter_claim": false,
+    "ready_visual_review": "output/reset25-training-ready-visual-review.json",
+    "functional_acceptance": "output\\reset25-training-ready-functional-acceptance.json"
+  },
+  "window25_training_controllers": {
+    "ready_cpu": 61016,
+    "ready_gpu": 40184,
+    "coupled_cpu": 66960,
+    "registered_natural_cpu": 72892,
+    "registered_natural_gpu": 82452,
+    "registered_natural_verifier": 1648
+  },
+  "window25_probe_complete_results": [
+    "output/reset25-reinforce-complete-result.json",
+    "output/reset25-rotation-capture-complete-result.json"
+  ],
+  "window25_training_registered_expected_result": "output/reset25-training-registered-natural-result.json",
+  "window25_training_registered_verifier": 1648,
+  "latest_unpromoted_training_hud": {
+    "manifest": "output\\reset25-training-ready-hud-prepared.json",
+    "archive": "output\\reset25-training-ready-hud595-wip-sources.zip",
+    "archive_sha256": "596c531a0b7066b6adf54946d97d71e942ff8ab0f788feb6c1196133bf653c15",
+    "source_count": 595,
+    "new_delta": "Live ThreatStatus adds Invasion / Trening; nativeUItest adds actual visiblelabel and actualworldPNG. LatestCPU/GPU pending; prior ready5957CPU1GPU fully accepted onlyasprivatecandidate.",
+    "cpu_controller": 4840,
+    "gpu_controller": 16480,
+    "expected_reports": [
+      ".godot/training-profile-ready-hud-reset25/output/reset25-training-ready-hud-headless.json",
+      ".godot/training-profile-ready-hud-reset25/output/reset25-training-ready-hud-gpu.json"
+    ],
+    "visual_review_pending": true
+  },
+  "window25_final588_snapshot": {
+    "headless": {
+      "selected": 290,
+      "completed": 173,
+      "passed": 173,
+      "failed": 0,
+      "run_passed": null,
+      "source_changed": null
+    },
+    "gpu": {
+      "selected": 114,
+      "completed": 114,
+      "passed": 114,
+      "failed": 0,
+      "run_passed": true,
+      "source_changed": false
+    }
+  },
+  "window25_training_registered_observation": "output\\reset25-training-registered-natural-result.json",
+  "last_implementation_report": "output/training-current-integration-no-tests.json",
+  "testing_temporarily_disabled_by_user": false,
+  "testing_preference_note": "Latest user instruction: continue implementation, CPU tests only. Do not start GPU/render suites, GPU smoke or GPU natural runs.",
+  "current_main_validation_pending": true,
+  "current_main_matches_previous592_acceptance": false,
+  "allowed_test_groups": [
+    "headless"
+  ],
+  "gpu_testing_disabled_by_user": true,
+  "hold_repair_cpu_report": "output/cpu-hold-repair-20261024.json",
+  "last_cpu_focused_implementation": "output\\reset26-focused-cpu-implementation.json",
+  "current_cpu_full": {
+    "controller": 40164,
+    "manifest": "output\\reset26-current-cpu-full-prepared.json",
+    "root": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26",
+    "suites": 295,
+    "expected_report": ".godot/coherent-current-cpu-reset26/output/reset26-current-cpu-full-headless.json",
+    "gpu_enabled": false,
+    "verifier": 28628,
+    "known_failure": "anvil_production_physics_test.gd"
+  },
+  "current_natural_training_cpu": {
+    "controller": 80588,
+    "manifest": "output/reset26-training-current-cpu-prepared.json",
+    "root": ".godot/training-current-cpu-reset26",
+    "gpu_enabled": false,
+    "result": "output\\reset26-training-natural-cpu-result.json",
+    "completed": true
+  },
+  "fast_cpu_ci_suite_count": 20,
+  "fast_cpu_ci_running_session": null,
+  "fast_cpu_ci_wrapper_sha256": "0335ae1601e13ed15494774666d516580d6cc5c71fe1030037838d5627fa51c7",
+  "current_heat_candidate": {
+    "controller": 69696,
+    "manifest": "output/reset26-heat-refactor-cpu-prepared.json",
+    "root": ".godot/heat-refactor-fix-cpu-reset26",
+    "main_integrated": true,
+    "acceptance": "output\\reset26-heat-refactor-cpu-acceptance.json"
+  },
+  "last_cpu_implementation_acceptance": "output/reset27-melee-hostile-route-integrated-acceptance.json",
+  "queued_current_cpu_v2": {
+    "queue_controller": 33656,
+    "manifest": "output\\reset26-current-cpu-v2-prepared.json",
+    "root": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-v2-reset26",
+    "cpu_suites": 295,
+    "gpu_enabled": false,
+    "parent_acceptance": "output/reset26-heat-refactor-cpu-acceptance.json",
+    "verifier": 39636,
+    "superseded_without_start": true
+  },
+  "last_natural_training_cpu_result": "output/reset27-training-front-defend-result.json",
+  "last_completed_implementation_stage": "Training integrated; refactor Hold, ranged cooldown, heat lifecycle, pickup access and military abort corrected; Hold tutorial achievement persisted. Current601 V4 fast CPU CI19 PASS. Full CPU validation pending.",
+  "automation_cpu_only_updated": true,
+  "queued_current_cpu_v3": {
+    "manifest": "output\\reset26-current-cpu-v3-prepared.json",
+    "root": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-v3-reset26",
+    "cpu_suites": 295,
+    "gpu_enabled": false,
+    "queue": 7888,
+    "verifier": 61412,
+    "superseded_without_start": true
+  },
+  "queued_current_cpu_v4": {
+    "manifest": "output\\reset26-current-cpu-v4-prepared.json",
+    "root": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-v4-reset26",
+    "cpu_suites": 296,
+    "gpu_enabled": false,
+    "queue": 36160,
+    "verifier": 81088
+  },
+  "last_reference_reader_tests": "output/reset26-reference-readers-cpu-result.json",
+  "current_extended_menu_load_cpu": {
+    "controller": 18428,
+    "manifest": "output/reset26-training-menu-load-cpu-prepared.json",
+    "main_unchanged": true,
+    "completed": true,
+    "report": ".godot/training-menu-load-cpu-reset26/output/reset26-training-menu-load-cpu-headless.json"
+  },
+  "prepared_current_cpu_reset27": {
+    "manifest": "output\\reset27-current-cpu-v1-prepared.json",
+    "root": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-v1-reset27",
+    "cpu_suites": 296,
+    "gpu_enabled": false,
+    "started": false,
+    "note": "Prepared only. Existing V4 queue/verifier and frozen V1 processes preserved. V4 queue will naturally detect superseded sources after V1 finishes; inspect terminal process state before scheduling new full run.",
+    "superseded_prepared_only": true
+  },
+  "prepared_current_cpu_v2_reset27": {
+    "manifest": "output\\reset27-current-cpu-v2-prepared.json",
+    "root": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-v2-reset27",
+    "cpu_suites": 296,
+    "gpu_enabled": false,
+    "started": false,
+    "note": "Prepared only; existing processes preserved. Inspect natural termination of previous queue before scheduling.",
+    "superseded_prepared_only": true
+  },
+  "current_post_refactor_chains_cpu": {
+    "controller": 22876,
+    "root": "D:\\GoDot\\blockhold\\.godot\\post-refactor-chains-cpu-reset27",
+    "manifest": "output/reset27-post-refactor-chains-cpu-prepared.json",
+    "gpu_enabled": false,
+    "completed": true,
+    "acceptance": "output/reset27-post-refactor-chains-cpu-acceptance.json"
+  },
+  "current_uid_menu_cpu": {
+    "controller": 55500,
+    "root": "D:\\GoDot\\blockhold\\.godot\\uid-preserved-menu-cpu-reset27",
+    "manifest": ".godot\\uid-preserved-menu-cpu-reset27\\output\\snapshot-manifest.json",
+    "gpu_enabled": false,
+    "completed": true
+  },
+  "prepared_current_cpu_v3_reset27": {
+    "root": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-v3-reset27",
+    "manifest": "output\\reset27-current-cpu-v3-prepared.json",
+    "cpu_suites": 296,
+    "auxiliary_metadata_count": 550,
+    "started": true,
+    "gpu_enabled": false,
+    "queue": 27464,
+    "controller": 84084,
+    "verifier": 63500
+  },
+  "last_uid_snapshot_acceptance": "output/reset27-cpu-snapshot-uid-acceptance.json",
+  "current_natural_training_cpu_reset27": {
+    "controller": 71472,
+    "manifest": "output/reset27-training-current-cpu-prepared.json",
+    "root": "D:\\GoDot\\blockhold\\.godot\\training-current-cpu-reset27",
+    "gpu_enabled": false,
+    "completed": true,
+    "outcome": "DEFEAT",
+    "result": "output\\reset27-training-natural-cpu-defeat-result.json"
+  },
+  "latest_menu_cycles_cpu_acceptance": "output/reset27-menu-cycles-cpu-acceptance.json",
+  "latest_cpu_policy_acceptance": "output/reset27-cpu-policy-acceptance.json",
+  "latest_static_reference_acceptance": "output/reset27-reference-final-links-acceptance.json",
+  "goal_last_observed_status": "active",
+  "current_completed_implementation_stage": "Escrow guard restored; real Training menu Load/Restart test extended; CPU20, production6, menu104, snapshotUID and CPU-only policy guard20 verified with distinct scopes.",
+  "latest_current_full_cpu_verification": "output\\reset26-current-full-cpu-verification.json",
+  "last_successful_natural_training_cpu_result": "output\\reset27-training-front-defend-result.json",
+  "latest_natural_training_cpu_attempt": "output/reset27-training-front-defend-result.json",
+  "current_training_defend_replay_cpu": {
+    "controller": 78344,
+    "root": "D:\\GoDot\\blockhold\\.godot\\training-earned-defend-replay-cpu-reset27",
+    "manifest": "output/reset27-training-earned-defend-replay-prepared.json",
+    "gpu_enabled": false,
+    "harness_invalid_command_during_pause": true,
+    "completed": true
+  },
+  "current_training_defend_replay_v2_cpu": {
+    "controller": 79132,
+    "root": "D:\\GoDot\\blockhold\\.godot\\training-earned-defend-replay-v2-cpu-reset27",
+    "manifest": "output/reset27-training-earned-defend-replay-v2-prepared.json",
+    "gpu_enabled": false,
+    "completed": true,
+    "outcome": "DEFEAT"
+  },
+  "current_training_front_defend_cpu": {
+    "controller": 77928,
+    "verifier": 76932,
+    "root": "D:\\GoDot\\blockhold\\.godot\\training-front-defend-cpu-reset27",
+    "manifest": "output/reset27-training-front-defend-prepared.json",
+    "gpu_enabled": false,
+    "completed": true,
+    "actual_native_result": "output/training-front-defend.json",
+    "corrected_verifier": 14884,
+    "corrected_verifier_script": ".godot\\verify_reset27_training_front_defend_v2_cpu.py",
+    "original_verifier_preserved": true,
+    "result": "output\\reset27-training-front-defend-result.json",
+    "outcome": "VICTORY",
+    "corrected_verifier_completed": true
+  },
+  "current_melee_hostile_route_red_cpu": {
+    "controller": 19932,
+    "root": "D:\\GoDot\\blockhold\\.godot\\melee-hostile-route-red-cpu-reset27",
+    "manifest": "output/reset27-melee-hostile-route-red-prepared.json",
+    "gpu_enabled": false
+  },
+  "current_melee_route_candidate": {
+    "controller": 40096,
+    "root": "D:\\GoDot\\blockhold\\.godot\\melee-hostile-route-green-cpu-reset27",
+    "manifest": "output\\reset27-melee-hostile-route-green-prepared.json",
+    "main_integrated": false,
+    "gpu_enabled": false,
+    "completed": true,
+    "acceptance": "output/reset27-melee-hostile-route-v1-acceptance.json"
+  },
+  "current_melee_route_candidate_v2": {
+    "controller": 30800,
+    "root": "D:\\GoDot\\blockhold\\.godot\\melee-hostile-route-v2-cpu-reset27",
+    "manifest": "output\\reset27-melee-hostile-route-v2-with-test-uid-prepared.json",
+    "main_integrated": true,
+    "gpu_enabled": false,
+    "import_error_preserved": "New test generated one UID; all550 previous metadata and602 sources unchanged; separate manifest records551 metadata",
+    "completed": true,
+    "acceptance": "output/reset27-melee-hostile-route-integrated-acceptance.json"
+  },
+  "automation_hourly_reset_check_updated": true,
+  "latest_defend_replay_result": "output/reset27-earned-defend-replays-result.json",
+  "prepared_current602_full_cpu": {
+    "root": "D:\\GoDot\\blockhold\\.godot\\coherent-current602-cpu-reset27",
+    "manifest": "output\\reset27-current602-full-cpu-prepared.json",
+    "cpu_suites": 297,
+    "metadata": 551,
+    "started": false,
+    "gpu_enabled": false,
+    "note": "Prepared only; no controller/queue started. Preserve live601 run; inspect terminal state before scheduling602."
+  },
+  "last_successful_natural_training_cpu_source_count": 601,
+  "current_full601_observation": {
+    "completed": 124,
+    "selected": 296,
+    "passed_so_far": 124,
+    "scope": "Partial snapshot only; not terminal and not latest602 acceptance",
+    "hold_position_and_hold_ranged": "both passed in current601 full CPU"
+  }
 }

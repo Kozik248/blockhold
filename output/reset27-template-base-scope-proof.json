@@ -1,0 +1,19 @@
+{
+  "source": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+  "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2",
+  "types": [
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "type_definition_rid": 511,
+      "base_definition_rid": 512,
+      "base_defined_in_same_core_assembly": true
+    },
+    {
+      "type": "Brix.External.Factories.Templates.PeekTemplate",
+      "type_definition_rid": 513,
+      "base_definition_rid": 512,
+      "base_defined_in_same_core_assembly": true
+    }
+  ],
+  "runtime_observed": false
+}

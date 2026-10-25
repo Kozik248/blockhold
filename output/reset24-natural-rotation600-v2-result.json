@@ -1,0 +1,68 @@
+{
+  "at_utc": "2026-10-24T01:52:19.493778+00:00",
+  "scope": "PRIVATE600 natural ordinary-command trial; main300 unchanged",
+  "checks": 23,
+  "failures": 1,
+  "script_errors": false,
+  "engine_errors": false,
+  "metrics": {
+    "completed_waves": 1,
+    "crystal_health": 0,
+    "default_break": 60.0,
+    "default_preparation": 600.0,
+    "default_wave_counts": [
+      2,
+      4,
+      6
+    ],
+    "elapsed_game_seconds": 845.999999999559,
+    "extra_army_completed": true,
+    "failure": "all three ordinary default waves are actually defeated without debug grants",
+    "first_defender_completed": true,
+    "first_defender_game_seconds": 442.649999999926,
+    "focus_commands": 4,
+    "group_guard_cells": [
+      "(33, 40, 62)",
+      "(33, 40, 63)"
+    ],
+    "loaded_game_seconds": 442.649999999926,
+    "map_layout": "siege.v1",
+    "mid_army_load_completed": true,
+    "original_actor_ids": [
+      215,
+      216,
+      217,
+      218
+    ],
+    "outcome": "DEFEAT",
+    "paid_army_sword_ids": [
+      254,
+      255,
+      246
+    ],
+    "seed": 12345,
+    "source_checkpoint": "D:/GoDot/blockhold/.godot/natural-focus3-600-reset24/output/natural-focus3-army.var",
+    "source_checkpoint_sha256": "8af7c52a58eea120b7f63dc74a1e7492aa43c6c0589bca50b6b46b3e00f742a2",
+    "stage": "three_knights_no_extra_walls_defense",
+    "startup_clock": {
+      "default_preparation": 600.0,
+      "elapsed_game_seconds": 442.649999999926,
+      "origin": "actual_earned_private600_army_checkpoint",
+      "phase": 0,
+      "preparation_remaining": 157.350000000234
+    },
+    "total_defeated": 3,
+    "total_spawned": 6,
+    "wall_seconds": 446.571
+  },
+  "evidence_archive": {
+    "path": "output/reset24-natural-rotation600-v2-evidence.zip",
+    "sha256": "608620cebd99c208e66f64abf9a51518968c4aa8f6bf0e28553138078601be4b"
+  },
+  "whole_plan_completed": false,
+  "retreat_commands_observed": 0,
+  "source_checkpoint_unchanged": true,
+  "limitations": [
+    "No retreat issued even with planning-start relaxation: this does not establish ineffective executed withdrawals or a production routing defect. Live movement log retained for diagnosis."
+  ]
+}

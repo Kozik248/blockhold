@@ -2,11 +2,11 @@ extends SceneTree
 ## Compressed persistence uses value DTOs, never live task/object references.
 ## Run: Godot --headless --path . --script res://tests/save_load_test.gd
 
-const I = preload("res://scripts/structural_integrity_manager.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const UNKNOWN_BLOCK: C.BlockType = 255 as C.BlockType
-const W = preload("res://scripts/worker_ai.gd")
-const T = preload("res://scripts/task_manager.gd")
+const W = preload("res://scripts/ai/worker_ai.gd")
+const T = preload("res://scripts/ai/task_manager.gd")
 const SAVE_PATH := "res://.godot/save-load-test.sav"
 const PLATE := Vector3i(2, 0, 2)
 const ORE_PLATE := Vector3i(4, 0, 2)

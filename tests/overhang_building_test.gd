@@ -2,10 +2,10 @@ extends SceneTree
 ## Multi-cell bridges: planning, bottom-up work, atomic invalidation and six-face BFS.
 ## --headless --path . --script res://tests/overhang_building_test.gd
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const ANCHOR := Vector3i(8, 2, 8)
 const DT := 1.0 / 60.0
 var checks := 0

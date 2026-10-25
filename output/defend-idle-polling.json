@@ -1,0 +1,11 @@
+{
+  "checks": 7,
+  "failures": 0,
+  "maximum_scans": 9,
+  "paid_sword_id": 5,
+  "physics_seconds": 4,
+  "physics_ticks": 240,
+  "physics_ticks_per_second": 60,
+  "same_guard": true,
+  "target_scans": 7
+}

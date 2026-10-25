@@ -1,0 +1,58 @@
+[
+  {
+    "anchors": 20,
+    "base": "(64, 40, 62)",
+    "fiber": 24,
+    "island_footprints": [
+      810,
+      1690,
+      803,
+      796,
+      814
+    ],
+    "seed": 1,
+    "trees": 289
+  },
+  {
+    "anchors": 20,
+    "base": "(63, 36, 65)",
+    "fiber": 24,
+    "island_footprints": [
+      804,
+      829,
+      819,
+      800,
+      1635
+    ],
+    "seed": 2,
+    "trees": 298
+  },
+  {
+    "anchors": 20,
+    "base": "(63, 48, 63)",
+    "fiber": 24,
+    "island_footprints": [
+      815,
+      811,
+      1654,
+      824,
+      824
+    ],
+    "seed": 424242,
+    "trees": 290
+  },
+  {
+    "anchors": 20,
+    "base": "(65, 40, 65)",
+    "fiber": 24,
+    "island_footprints": [
+      823,
+      1704,
+      811,
+      817,
+      829
+    ],
+    "seed": 2147483647,
+    "trees": 257
+  }
+]

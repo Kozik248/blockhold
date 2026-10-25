@@ -2,11 +2,11 @@ extends SceneTree
 ## Integration of editor-defined prefabs with build occupancy, A*, recipes and saves.
 ## --headless --path . --script res://tests/prefab_world_test.gd
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Definition = preload("res://scripts/block_definition.gd")
-const I = preload("res://scripts/structural_integrity_manager.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Mesher = preload("res://scripts/voxel_chunk_mesher.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Definition = preload("res://scripts/economy/block_definition.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Mesher = preload("res://scripts/world/voxel_chunk_mesher.gd")
 const CUSTOM_STATION: Catalog.BlockType = Catalog.BlockType.CUSTOM
 const CUSTOM_BRICK: Catalog.BlockType = 16 as Catalog.BlockType
 const ALTERNATIVE_STATION: Catalog.BlockType = 17 as Catalog.BlockType
@@ -228,14 +228,14 @@ func _test_build_and_persistence() -> void:
 	_check(no_duplicate_geometry, "functional prefab is excluded from chunk visual geometry")
 	_check(world.place_blueprint(PROJECT, CUSTOM_BRICK), "saved structural blueprint retains its authored footprint")
 	var saved: Dictionary = world.serialize()
-	_check(preload("res://scripts/save_state_validator.gd").validate(saved) == OK,
+	_check(preload("res://scripts/system/save_state_validator.gd").validate(saved) == OK,
 		"custom scene IDs and workstation data are accepted by save validation")
 	_check(saved.block_states[0].get("footprint_dimensions") == Vector3i.ONE \
 			and saved.blueprint_states[0].get("footprint_dimensions") == Vector3i(2, 1, 1),
 		"save pins both completed and planned prefab footprints to their block IDs")
 	var changed_footprint: Dictionary = saved.duplicate(true)
 	changed_footprint.block_states[0].footprint_dimensions = Vector3i(2, 1, 1)
-	_check(preload("res://scripts/save_state_validator.gd").validate(changed_footprint) == ERR_FILE_CORRUPT,
+	_check(preload("res://scripts/system/save_state_validator.gd").validate(changed_footprint) == ERR_FILE_CORRUPT,
 		"save rejects a changed completed-prefab footprint before checking voxel coverage")
 	var unchanged_entity_id := entity.get_instance_id() if entity != null else 0
 	_check(world.deserialize(changed_footprint) == ERR_FILE_CORRUPT \
@@ -244,19 +244,19 @@ func _test_build_and_persistence() -> void:
 		"rejected footprint mismatch preserves current entities and voxel buffers")
 	changed_footprint = saved.duplicate(true)
 	changed_footprint.blueprint_states[0].footprint_dimensions = Vector3i.ONE
-	_check(preload("res://scripts/save_state_validator.gd").validate(changed_footprint) == ERR_FILE_CORRUPT,
+	_check(preload("res://scripts/system/save_state_validator.gd").validate(changed_footprint) == ERR_FILE_CORRUPT,
 		"save also rejects a changed planned-prefab footprint")
 	changed_footprint.blueprint_states[0].footprint_dimensions = Vector3(2, 1, 1)
-	_check(preload("res://scripts/save_state_validator.gd").validate(changed_footprint) == ERR_FILE_CORRUPT,
+	_check(preload("res://scripts/system/save_state_validator.gd").validate(changed_footprint) == ERR_FILE_CORRUPT,
 		"footprint metadata must use the integer grid dimensions type")
 	var legacy: Dictionary = saved.duplicate(true)
 	for record: Dictionary in legacy.block_states + legacy.blueprint_states:
 		record.erase("footprint_dimensions")
-	_check(preload("res://scripts/save_state_validator.gd").validate(legacy) == OK,
+	_check(preload("res://scripts/system/save_state_validator.gd").validate(legacy) == OK,
 		"legacy save records without footprint metadata remain accepted")
 	var invalid: Dictionary = saved.duplicate(true)
 	invalid.voxels[I.index_of(Vector3i(13, 1, 13))] = UNKNOWN_BLOCK
-	_check(preload("res://scripts/save_state_validator.gd").validate(invalid) != OK,
+	_check(preload("res://scripts/system/save_state_validator.gd").validate(invalid) != OK,
 		"unknown prefab ID fails validation before mutating the live world")
 	var old_entity_id := entity.get_instance_id() if entity != null else 0
 	_check(world.deserialize(saved) == OK, "custom functional prefab world survives load")

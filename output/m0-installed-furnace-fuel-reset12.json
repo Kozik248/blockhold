@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "origin": "installed_furnace_fuel_method_local_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.Components.Recipe::HeatFrom": {
+      "rva": 969476,
+      "facts": {
+        "fuel_adjective": "orangeCrystal",
+        "consumes_via": "Recipe.ConsumeFrom",
+        "heat_decrement_per_success": 1,
+        "missing_fuel_returns": false,
+        "elapsed_seconds": null
+      }
+    },
+    "Brix.Game.Components.Recipe::ConsumeFrom": {
+      "rva": 969440,
+      "facts": {
+        "lookup": "Recepteur.FirstObjectOf",
+        "selected_objects_per_success": 1,
+        "release": "Recipe.ReleaseAndTryUnspawn",
+        "physical_resource_unit_equivalence_observed": false
+      }
+    },
+    "Brix.Game.Components.Recipe::get_NeedsHeat": {
+      "rva": 968600,
+      "facts": {
+        "predicate": "remaining_heat > 0"
+      }
+    },
+    "Brix.Game.Components.CraftingInstructions::<CookRecipeNode>m__3": {
+      "rva": 953340,
+      "facts": {
+        "duration_getter": "GeneralRules.get_BrimstoneBurnTimeMs",
+        "forwarded_to": "CraftingInstructions.Process",
+        "runtime_duration_ms": null
+      }
+    },
+    "Brix.Game.Components.CraftingInstructions::Process": {
+      "rva": 952932,
+      "facts": {
+        "same_argument_forwarded_to_station_and_wait": true,
+        "wait_unit": "milliseconds",
+        "runtime_elapsed_seconds": null
+      }
+    },
+    "Brix.Game.Components.Furnace::OnProcess": {
+      "rva": 963272,
+      "facts": {
+        "effect_duration": "integer milliseconds / 1000",
+        "gameplay_fuel_or_work_processed_by_method": false
+      }
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Static method-local facts only; no game method was executed.",
+    "One selected object is not a verified resource quantity or inventory identity.",
+    "CookRecipeNode delegate construction and rule initialization/runtime overrides remain separate checks.",
+    "No numeric burn duration or complete furnace recipe execution was observed."
+  ],
+  "whole_cook_loop_callback_binding_verified": false
+}

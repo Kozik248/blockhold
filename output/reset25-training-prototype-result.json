@@ -1,0 +1,40 @@
+{
+  "status": "OBSERVED_PRIVATE_VICTORY",
+  "main_source_count": 592,
+  "main_unchanged": true,
+  "scope": "Private GLOBAL-override viability prototype only; NOT registered-profile acceptance, NOT standard Invasion victory, NOT Castle Story parameters. Final registered CPU/GPU repeats still required.",
+  "outcome": "VICTORY",
+  "checks": 179,
+  "failures": 0,
+  "game_seconds": 1345.34999999911,
+  "wall_seconds": 1415.7660000000615,
+  "killed": 6,
+  "spawned": 6,
+  "waves": 3,
+  "crystal_health": 100,
+  "actual_held_max": 4,
+  "actual_gear_ids": {
+    "215": 254,
+    "216": 255,
+    "217": 265,
+    "218": 246
+  },
+  "normal_mid_save_load": true,
+  "evidence": "output\\reset25-training-prototype-evidence.zip",
+  "evidence_sha256": "374586386ad184d1d356b6c028b72e361ce454d11a97016ff99732bc313c925d",
+  "files_sha256": {
+    "output\\reset25-training-prototype-prepared.json": "41620dc0cc472e8a1bf68bd84a7213a15e041bfc86434e10c33f30319ca16468",
+    ".godot\\run_reset25_training_prototype.py": "046e7e033cc63651ff4c7c239549668f9a2f4f2c8facfd56ade201cb87e6682f",
+    ".godot\\training-first-scenario-reset25\\scripts\\mode_rules.gd": "3aac0260479b77a3a0ffce13f663cf7f8dbe0cb8bc2eee920a485495a20d1815",
+    ".godot\\training-first-scenario-reset25\\diagnostics\\training-first-scenario.gd": "3f8cef36e500584c82d28e2dd70e2555f6883a3e00f59bf29602986d9c5ff4ff",
+    ".godot\\training-first-scenario-reset25\\output\\controller-result.json": "d93059cac5fd895bd37e11b9cf5af3adf8de08db7df92595f310acd8ba659e0e",
+    ".godot\\training-first-scenario-reset25\\output\\import.log": "0e4a908a40d8eee43e333093ac7bce4af7056f4e385aee7052bb36e0fe70147c",
+    ".godot\\training-first-scenario-reset25\\output\\natural-adaptive4-army.var": "8113505fc6e041ef77686ae62c6e8de992590f4cd17cfabe3dafca7976a33a4f",
+    ".godot\\training-first-scenario-reset25\\output\\natural-army-health.json": "6c4010aebefa0bf7d10110fe1d2fbb00fd93c48b04ea55e0727dd295db9d3644",
+    ".godot\\training-first-scenario-reset25\\output\\natural-invasion-final.var": "694c23fb961214418f6dcc639c07c2b78d356b4572ca29c0ac7a4781124ed3a3",
+    ".godot\\training-first-scenario-reset25\\output\\natural-invasion-progress.json": "26bbedc2fd1bf6e06a6a30e71cf31d8672e60d561cf0ba1daf230e10df593ec8",
+    ".godot\\training-first-scenario-reset25\\output\\natural-minimum-invasion-first-paid.var": "0ce27c86bc3225aec78c8954a6156d5ac6821bfdef55ebf24e2a8e60d75a2b06",
+    ".godot\\training-first-scenario-reset25\\output\\playtest.log": "343a59d94c0cbc84ee7836f30de54f536658052ee6167f3685ce1c9610bbbf17",
+    ".godot\\training-first-scenario-reset25\\output\\training-first-scenario.json": "73c28ca6b951ccaa741223382da164b08bac997131a2f6355b9199f9632a9e7a"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "scope": "Private controller accidentally retained old escaped root; failed loading nonexistent diagnostic before gameplay. Old trace unchanged; overwritten old controller logs preserved and restored from existing accepted evidence archive. Corrected path explicitly before relaunch.",
+  "archive": "D:\\GoDot\\blockhold\\output\\reset23-controller-path-error.zip",
+  "at": "2026-10-23T19:20:19.062997+00:00"
+}

@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Could not preload resource script "res://scripts/projectile_contacts.gd".
+   at: GDScript::reload (res://scripts/projectile_runtime.gd:4)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/projectile_contacts.gd".
+   at: GDScript::reload (res://scripts/projectile_runtime.gd:4)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/projectile_contacts.gd".
+   at: GDScript::reload (res://scripts/projectile_runtime.gd:90)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "hit" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/projectile_runtime.gd:115)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/projectile_contacts.gd".
+   at: GDScript::reload (res://tests/projectile_runtime_reference.gd:4)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/projectile_contacts.gd".
+   at: GDScript::reload (res://tests/projectile_runtime_reference.gd:87)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "hit" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/projectile_runtime_reference.gd:121)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://tests/projectile_context_test.gd:0)
+ERROR: Failed to load script "res://tests/projectile_context_test.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: setup (res://tests/projectile_context_test.gd:66)
+   GDScript backtrace (most recent call first):
+       [0] setup (res://tests/projectile_context_test.gd:66)
+       [1] replacement (res://tests/projectile_context_test.gd:71)
+       [2] run (res://tests/projectile_context_test.gd:107)
+SCRIPT ERROR: Invalid access to property or key 'world' on a base object of type 'Dictionary'.
+   at: replacement (res://tests/projectile_context_test.gd:72)
+   GDScript backtrace (most recent call first):
+       [0] replacement (res://tests/projectile_context_test.gd:72)
+       [1] run (res://tests/projectile_context_test.gd:107)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: setup (res://tests/projectile_context_test.gd:66)
+   GDScript backtrace (most recent call first):
+       [0] setup (res://tests/projectile_context_test.gd:66)
+       [1] replacement (res://tests/projectile_context_test.gd:71)
+       [2] run (res://tests/projectile_context_test.gd:108)
+SCRIPT ERROR: Invalid access to property or key 'world' on a base object of type 'Dictionary'.
+   at: replacement (res://tests/projectile_context_test.gd:72)
+   GDScript backtrace (most recent call first):
+       [0] replacement (res://tests/projectile_context_test.gd:72)
+       [1] run (res://tests/projectile_context_test.gd:108)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: setup (res://tests/projectile_context_test.gd:66)
+   GDScript backtrace (most recent call first):
+       [0] setup (res://tests/projectile_context_test.gd:66)
+       [1] mutation (res://tests/projectile_context_test.gd:90)
+       [2] run (res://tests/projectile_context_test.gd:109)
+SCRIPT ERROR: Invalid access to property or key 'world' on a base object of type 'Dictionary'.
+   at: mutation (res://tests/projectile_context_test.gd:91)
+   GDScript backtrace (most recent call first):
+       [0] mutation (res://tests/projectile_context_test.gd:91)
+       [1] run (res://tests/projectile_context_test.gd:109)
+PASS: projectile context (0 checks, 0 failures); original=false.

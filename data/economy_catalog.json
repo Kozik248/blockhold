@@ -1,14 +1,890 @@
 {
   "version": 1,
   "resources": [
-	{"key": "stone", "name": "kamień", "legacy_id": 2, "aliases": [1, 2], "stack_group": 0, "kind": "raw", "collider_size": [0.4, 0.4, 0.4]},
-	{"key": "ore", "name": "ruda", "legacy_id": 3, "aliases": [3, 4], "stack_group": 1, "kind": "raw", "collider_size": [0.4, 0.4, 0.4]},
-	{"key": "wood_log", "name": "kłoda", "legacy_id": 5, "aliases": [5], "stack_group": 2, "kind": "raw", "collider_size": [0.38, 0.24, 0.38]},
-	{"key": "wood_plank", "name": "deska", "legacy_id": 6, "aliases": [6], "stack_group": 3, "kind": "processed", "collider_size": [0.38, 0.12, 0.38]},
-	{"key": "sword", "name": "miecz", "legacy_id": 7, "aliases": [7], "stack_group": 4, "kind": "equipment", "collider_size": [0.38, 0.12, 0.38]}
+	{
+	  "key": "stone",
+	  "name": "kamień",
+	  "legacy_id": 2,
+	  "aliases": [
+		1,
+		2
+	  ],
+	  "stack_group": 0,
+	  "kind": "raw",
+	  "collider_size": [
+		0.4,
+		0.4,
+		0.4
+	  ]
+	},
+	{
+	  "key": "ore",
+	  "name": "ruda",
+	  "legacy_id": 3,
+	  "aliases": [
+		3,
+		4
+	  ],
+	  "stack_group": 1,
+	  "kind": "raw",
+	  "collider_size": [
+		0.4,
+		0.4,
+		0.4
+	  ]
+	},
+	{
+	  "key": "wood_log",
+	  "name": "kłoda",
+	  "legacy_id": 5,
+	  "aliases": [
+		5
+	  ],
+	  "stack_group": 2,
+	  "kind": "raw",
+	  "collider_size": [
+		0.38,
+		0.24,
+		0.38
+	  ]
+	},
+	{
+	  "key": "wood_plank",
+	  "name": "deska",
+	  "legacy_id": 6,
+	  "aliases": [
+		6
+	  ],
+	  "stack_group": 3,
+	  "kind": "processed",
+	  "collider_size": [
+		0.38,
+		0.12,
+		0.38
+	  ]
+	},
+	{
+	  "key": "sword",
+	  "name": "miecz",
+	  "legacy_id": 7,
+	  "aliases": [
+		7
+	  ],
+	  "stack_group": 4,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.38,
+		0.12,
+		0.38
+	  ]
+	},
+	{
+	  "key": "plant_fiber",
+	  "name": "włókna roślinne",
+	  "legacy_id": 208,
+	  "aliases": [
+		208
+	  ],
+	  "stack_group": 5,
+	  "kind": "raw",
+	  "collider_size": [
+		0.25,
+		0.18,
+		0.25
+	  ]
+	},
+	{
+	  "key": "rope",
+	  "name": "lina",
+	  "legacy_id": 209,
+	  "aliases": [
+		209
+	  ],
+	  "stack_group": 6,
+	  "kind": "processed",
+	  "collider_size": [
+		0.3,
+		0.15,
+		0.3
+	  ]
+	},
+	{
+	  "key": "fabric",
+	  "name": "tkanina",
+	  "legacy_id": 210,
+	  "aliases": [
+		210
+	  ],
+	  "stack_group": 7,
+	  "kind": "processed",
+	  "collider_size": [
+		0.34,
+		0.1,
+		0.34
+	  ]
+	},
+	{
+	  "key": "bow",
+	  "name": "łuk",
+	  "legacy_id": 211,
+	  "aliases": [
+		211
+	  ],
+	  "stack_group": 8,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.32,
+		0.08,
+		0.55
+	  ]
+	},
+	{
+	  "key": "quiver",
+	  "name": "kołczan",
+	  "legacy_id": 212,
+	  "aliases": [
+		212
+	  ],
+	  "stack_group": 9,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.18,
+		0.18,
+		0.4
+	  ]
+	},
+	{
+	  "key": "cap",
+	  "name": "czapka",
+	  "legacy_id": 213,
+	  "aliases": [
+		213
+	  ],
+	  "stack_group": 10,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.28,
+		0.15,
+		0.28
+	  ]
+	},
+	{
+	  "key": "fuel_crystal",
+	  "name": "kryształ opałowy",
+	  "legacy_id": 214,
+	  "aliases": [
+		214
+	  ],
+	  "stack_group": 11,
+	  "kind": "raw",
+	  "collider_size": [
+		0.28,
+		0.4,
+		0.24
+	  ]
+	},
+	{
+	  "key": "iron_ingot",
+	  "name": "sztabka żelaza",
+	  "legacy_id": 215,
+	  "aliases": [
+		215
+	  ],
+	  "stack_group": 12,
+	  "kind": "processed",
+	  "collider_size": [
+		0.4,
+		0.18,
+		0.24
+	  ]
+	},
+	{
+	  "key": "glass_ingot",
+	  "name": "sztabka szkła",
+	  "legacy_id": 216,
+	  "aliases": [
+		216
+	  ],
+	  "stack_group": 13,
+	  "kind": "processed",
+	  "collider_size": [
+		0.4,
+		0.18,
+		0.24
+	  ]
+	},
+	{
+	  "key": "poleaxe",
+	  "name": "halabarda",
+	  "legacy_id": 217,
+	  "aliases": [
+		217
+	  ],
+	  "stack_group": 14,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.78,
+		0.22,
+		0.26
+	  ]
+	},
+	{
+	  "key": "kettle_hat",
+	  "name": "kapalin",
+	  "legacy_id": 218,
+	  "aliases": [
+		218
+	  ],
+	  "stack_group": 15,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.38,
+		0.24,
+		0.38
+	  ]
+	},
+	{
+	  "key": "shield",
+	  "name": "tarcza",
+	  "legacy_id": 219,
+	  "aliases": [
+		219
+	  ],
+	  "stack_group": 16,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.38,
+		0.14,
+		0.46
+	  ]
+	},
+	{
+	  "key": "helmet",
+	  "name": "hełm",
+	  "legacy_id": 220,
+	  "aliases": [
+		220
+	  ],
+	  "stack_group": 17,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.38,
+		0.3,
+		0.38
+	  ]
+	},
+	{
+	  "key": "cog",
+	  "name": "koło zębate",
+	  "legacy_id": 221,
+	  "aliases": [
+		221
+	  ],
+	  "stack_group": 18,
+	  "kind": "processed",
+	  "collider_size": [
+		0.34,
+		0.14,
+		0.34
+	  ]
+	},
+	{
+	  "key": "crossbow",
+	  "name": "kusza",
+	  "legacy_id": 222,
+	  "aliases": [
+		222
+	  ],
+	  "stack_group": 19,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.42,
+		0.12,
+		0.52
+	  ]
+	},
+	{
+	  "key": "crossbow_pouch",
+	  "name": "zasobnik kusznika",
+	  "legacy_id": 223,
+	  "aliases": [
+		223
+	  ],
+	  "stack_group": 20,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.3,
+		0.24,
+		0.22
+	  ]
+	},
+	{
+	  "key": "crossbow_kepi",
+	  "name": "czapka kusznika",
+	  "legacy_id": 224,
+	  "aliases": [
+		224
+	  ],
+	  "stack_group": 21,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.34,
+		0.26,
+		0.34
+	  ]
+	},
+	{
+	  "key": "orange_crystal",
+	  "name": "kryształ pomarańczowy",
+	  "legacy_id": 225,
+	  "aliases": [
+		225
+	  ],
+	  "stack_group": 22,
+	  "kind": "raw",
+	  "collider_size": [
+		0.3,
+		0.36,
+		0.3
+	  ]
+	},
+	{
+	  "key": "alchemist_backpack",
+	  "name": "plecak alchemika",
+	  "legacy_id": 226,
+	  "aliases": [
+		226
+	  ],
+	  "stack_group": 23,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.34,
+		0.38,
+		0.24
+	  ]
+	},
+	{
+	  "key": "alchemist_bonnet",
+	  "name": "czepek alchemika",
+	  "legacy_id": 227,
+	  "aliases": [
+		227
+	  ],
+	  "stack_group": 24,
+	  "kind": "equipment",
+	  "collider_size": [
+		0.34,
+		0.28,
+		0.34
+	  ]
+	}
   ],
   "recipes": [
-	{"key": "carpentry.planks", "version": 1, "station_block": 13, "station_scene": "res://scenes/blocks/chopping_block.tscn", "inputs": [{"resource": "wood_log", "quantity": 1}], "outputs": [{"resource": "wood_plank", "quantity": 2}], "work_seconds": 2.0},
-	{"key": "forge.sword", "version": 1, "station_block": 14, "station_scene": "res://scenes/blocks/forge.tscn", "inputs": [{"resource": "ore", "quantity": 1}, {"resource": "wood_plank", "quantity": 1}], "outputs": [{"resource": "sword", "quantity": 1}], "work_seconds": 2.0}
+	{
+	  "key": "carpentry.planks",
+	  "version": 1,
+	  "station_block": 13,
+	  "station_scene": "res://scenes/blocks/chopping_block.tscn",
+	  "inputs": [
+		{
+		  "resource": "wood_log",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "wood_plank",
+		  "quantity": 2
+		}
+	  ],
+	  "work_seconds": 2.0
+	},
+	{
+	  "key": "forge.sword",
+	  "version": 1,
+	  "station_block": 14,
+	  "station_scene": "res://scenes/blocks/forge.tscn",
+	  "inputs": [
+		{
+		  "resource": "ore",
+		  "quantity": 1
+		},
+		{
+		  "resource": "wood_plank",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "sword",
+		  "quantity": 1
+		}
+	  ],
+	  "work_seconds": 2.0
+	},
+	{
+	  "key": "loom.fabric",
+	  "version": 2,
+	  "station_block": 200,
+	  "station_scene": "res://scenes/blocks/loom.tscn",
+	  "inputs": [
+		{
+		  "resource": "plant_fiber",
+		  "quantity": 10
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "fabric",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "loom.rope",
+	  "version": 2,
+	  "station_block": 200,
+	  "station_scene": "res://scenes/blocks/loom.tscn",
+	  "inputs": [
+		{
+		  "resource": "plant_fiber",
+		  "quantity": 10
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "rope",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "workbench.bow",
+	  "version": 2,
+	  "station_block": 201,
+	  "station_scene": "res://scenes/blocks/workbench.tscn",
+	  "inputs": [
+		{
+		  "resource": "wood_plank",
+		  "quantity": 1
+		},
+		{
+		  "resource": "rope",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "bow",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "workbench.quiver",
+	  "version": 2,
+	  "station_block": 201,
+	  "station_scene": "res://scenes/blocks/workbench.tscn",
+	  "inputs": [
+		{
+		  "resource": "wood_plank",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "quiver",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "workbench.cap",
+	  "version": 2,
+	  "station_block": 201,
+	  "station_scene": "res://scenes/blocks/workbench.tscn",
+	  "inputs": [
+		{
+		  "resource": "fabric",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "cap",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "furnace.iron_ingot",
+	  "version": 3,
+	  "station_block": 202,
+	  "station_scene": "res://scenes/blocks/furnace.tscn",
+	  "inputs": [
+		{
+		  "resource": "ore",
+		  "quantity": 10
+		},
+		{
+		  "resource": "fuel_crystal",
+		  "quantity": 2
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "iron_ingot",
+		  "quantity": 1
+		}
+	  ],
+	  "processing": {
+		"kind": "heat",
+		"fuel_resource": "fuel_crystal",
+		"units": 2,
+		"seconds_per_unit": 2.0
+	  }
+	},
+	{
+	  "key": "furnace.glass_ingot",
+	  "version": 3,
+	  "station_block": 202,
+	  "station_scene": "res://scenes/blocks/furnace.tscn",
+	  "inputs": [
+		{
+		  "resource": "stone",
+		  "quantity": 10
+		},
+		{
+		  "resource": "fuel_crystal",
+		  "quantity": 5
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "glass_ingot",
+		  "quantity": 1
+		}
+	  ],
+	  "processing": {
+		"kind": "heat",
+		"fuel_resource": "fuel_crystal",
+		"units": 5,
+		"seconds_per_unit": 2.0
+	  }
+	},
+	{
+	  "key": "workbench.poleaxe",
+	  "version": 2,
+	  "station_block": 201,
+	  "station_scene": "res://scenes/blocks/workbench.tscn",
+	  "inputs": [
+		{
+		  "resource": "wood_plank",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "poleaxe",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "workbench.kettle_hat",
+	  "version": 2,
+	  "station_block": 201,
+	  "station_scene": "res://scenes/blocks/workbench.tscn",
+	  "inputs": [
+		{
+		  "resource": "iron_ingot",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "kettle_hat",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "anvil.sword",
+	  "version": 2,
+	  "station_block": 203,
+	  "station_scene": "res://scenes/blocks/anvil.tscn",
+	  "inputs": [
+		{
+		  "resource": "iron_ingot",
+		  "quantity": 2
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "sword",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "anvil.shield",
+	  "version": 2,
+	  "station_block": 203,
+	  "station_scene": "res://scenes/blocks/anvil.tscn",
+	  "inputs": [
+		{
+		  "resource": "iron_ingot",
+		  "quantity": 2
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "shield",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "anvil.helmet",
+	  "version": 2,
+	  "station_block": 203,
+	  "station_scene": "res://scenes/blocks/anvil.tscn",
+	  "inputs": [
+		{
+		  "resource": "iron_ingot",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "helmet",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "anvil.cog",
+	  "version": 2,
+	  "station_block": 203,
+	  "station_scene": "res://scenes/blocks/anvil.tscn",
+	  "inputs": [
+		{
+		  "resource": "iron_ingot",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "cog",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 6
+	},
+	{
+	  "key": "machine_shop.crossbow",
+	  "version": 2,
+	  "station_block": 204,
+	  "station_scene": "res://scenes/blocks/machine_shop.tscn",
+	  "inputs": [
+		{
+		  "resource": "cog",
+		  "quantity": 2
+		},
+		{
+		  "resource": "rope",
+		  "quantity": 1
+		},
+		{
+		  "resource": "iron_ingot",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "crossbow",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "machine_shop.crossbow_pouch",
+	  "version": 2,
+	  "station_block": 204,
+	  "station_scene": "res://scenes/blocks/machine_shop.tscn",
+	  "inputs": [
+		{
+		  "resource": "iron_ingot",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "crossbow_pouch",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "machine_shop.crossbow_kepi",
+	  "version": 2,
+	  "station_block": 204,
+	  "station_scene": "res://scenes/blocks/machine_shop.tscn",
+	  "inputs": [
+		{
+		  "resource": "fabric",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "crossbow_kepi",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	},
+	{
+	  "key": "laboratory.backpack",
+	  "version": 2,
+	  "station_block": 206,
+	  "station_scene": "res://scenes/blocks/laboratory.tscn",
+	  "inputs": [
+		{
+		  "resource": "fabric",
+		  "quantity": 2
+		},
+		{
+		  "resource": "glass_ingot",
+		  "quantity": 3
+		},
+		{
+		  "resource": "orange_crystal",
+		  "quantity": 30
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "alchemist_backpack",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 21
+	},
+	{
+	  "key": "laboratory.bonnet",
+	  "version": 2,
+	  "station_block": 206,
+	  "station_scene": "res://scenes/blocks/laboratory.tscn",
+	  "inputs": [
+		{
+		  "resource": "fabric",
+		  "quantity": 1
+		}
+	  ],
+	  "outputs": [
+		{
+		  "resource": "alchemist_bonnet",
+		  "quantity": 1
+		}
+	  ],
+	  "work_units": 10
+	}
+  ],
+  "bundles": [
+	{
+	  "key": "workbench.archer_kit",
+	  "name": "Łuk, kołczan i czapka",
+	  "recipes": [
+		{
+		  "recipe_key": "workbench.bow",
+		  "batches": 1
+		},
+		{
+		  "recipe_key": "workbench.quiver",
+		  "batches": 1
+		},
+		{
+		  "recipe_key": "workbench.cap",
+		  "batches": 1
+		}
+	  ]
+	},
+	{
+	  "key": "workbench.halberdier_kit",
+	  "name": "Halabarda i kapalin",
+	  "recipes": [
+		{
+		  "recipe_key": "workbench.poleaxe",
+		  "batches": 1
+		},
+		{
+		  "recipe_key": "workbench.kettle_hat",
+		  "batches": 1
+		}
+	  ]
+	},
+	{
+	  "key": "anvil.knight_kit",
+	  "name": "Miecz, tarcza i hełm",
+	  "recipes": [
+		{
+		  "recipe_key": "anvil.sword",
+		  "batches": 1
+		},
+		{
+		  "recipe_key": "anvil.shield",
+		  "batches": 1
+		},
+		{
+		  "recipe_key": "anvil.helmet",
+		  "batches": 1
+		}
+	  ]
+	},
+	{
+	  "key": "machine_shop.arbalist_kit",
+	  "name": "Kusza, zasobnik i czapka",
+	  "recipes": [
+		{
+		  "recipe_key": "machine_shop.crossbow",
+		  "batches": 1
+		},
+		{
+		  "recipe_key": "machine_shop.crossbow_pouch",
+		  "batches": 1
+		},
+		{
+		  "recipe_key": "machine_shop.crossbow_kepi",
+		  "batches": 1
+		}
+	  ]
+	},
+	{
+	  "key": "laboratory.alchemist_kit",
+	  "name": "Plecak i czepek alchemika",
+	  "recipes": [
+		{
+		  "recipe_key": "laboratory.backpack",
+		  "batches": 1
+		},
+		{
+		  "recipe_key": "laboratory.bonnet",
+		  "batches": 1
+		}
+	  ]
+	}
   ]
 }

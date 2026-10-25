@@ -1,0 +1,7 @@
+{
+  "original_test_sha256": "7f88236d3105fce8bda43bd188f0ccc7611743249231065fe51ca89d73e45ee5",
+  "probe_sha256": "cdbc2b71e9dbf1ed31665bedfa50720d277a1d2128b050f6607560cb8603c4b3",
+  "simulation_requirements_changed": false,
+  "changes": "Read-only wall/frame/progress diagnostics and failure world snapshot; unchanged deadlines and expected eight real swords.",
+  "root": "D:\\GoDot\\blockhold\\.godot\\machine-shop-reset15"
+}

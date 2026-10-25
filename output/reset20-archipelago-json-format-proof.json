@@ -1,0 +1,9 @@
+{
+  "difference": "data/economy_catalog.json",
+  "candidate_sha256": "193b8aaafdf6d68f5b6c761e658af1171f85b42fc5963a192b0603445aa3b98e",
+  "main_sha256": "3b67d10a913c0c453efb852f49dba5d5b52b206e27baf7edc9c119a86b80ccf9",
+  "canonical_json_identical": true,
+  "other_source_files_byte_identical": 560,
+  "format_change_preserved": true,
+  "origin": "Concurrent workspace formatting observed before both main suites started; preserved, not overwritten."
+}

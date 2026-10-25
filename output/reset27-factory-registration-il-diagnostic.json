@@ -1,0 +1,1188 @@
+{
+  "source": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+  "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2",
+  "runtime_observed": false,
+  "methods": {
+    "GetTemplate/20011288000e": [
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 12
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 13
+      },
+      {
+        "op": "ldfld",
+        "value": "Brix.External.Factories.Factory::cachedTemplates",
+        "offset": 14
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 19
+      },
+      {
+        "op": "ldloca.s",
+        "value": "local(0x0000)",
+        "offset": 20
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151280a1020e128800::TryGetValue",
+        "offset": 22
+      },
+      {
+        "op": "brfalse.s",
+        "value": 38,
+        "offset": 27
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 29
+      },
+      {
+        "op": "ldnull",
+        "value": null,
+        "offset": 30
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Object::op_Equality",
+        "offset": 31
+      },
+      {
+        "op": "br.s",
+        "value": 39,
+        "offset": 36
+      },
+      {
+        "op": "ldc.i4.1",
+        "value": null,
+        "offset": 38
+      },
+      {
+        "op": "stloc.1",
+        "value": null,
+        "offset": 39
+      },
+      {
+        "op": "ldloc.1",
+        "value": null,
+        "offset": 40
+      },
+      {
+        "op": "brfalse.s",
+        "value": 71,
+        "offset": 41
+      },
+      {
+        "op": "ldstr",
+        "value": "Invalid assetKey '{0}.{1}'. The referenced FactoryTemplate was not found",
+        "offset": 43
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 48
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Component::get_gameObject",
+        "offset": 49
+      },
+      {
+        "op": "callvirt",
+        "value": "UnityEngine.Object::get_name",
+        "offset": 54
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 59
+      },
+      {
+        "op": "call",
+        "value": "System.String::Format",
+        "offset": 60
+      },
+      {
+        "op": "newobj",
+        "value": "System.ArgumentException::.ctor",
+        "offset": 65
+      },
+      {
+        "op": "throw",
+        "value": null,
+        "offset": 70
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 71
+      },
+      {
+        "op": "stloc.2",
+        "value": null,
+        "offset": 72
+      },
+      {
+        "op": "br.s",
+        "value": 75,
+        "offset": 73
+      },
+      {
+        "op": "ldloc.2",
+        "value": null,
+        "offset": 75
+      },
+      {
+        "op": "ret",
+        "value": null,
+        "offset": 76
+      }
+    ],
+    "GetTemplate/2001128800128f6c": [
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 12
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 13
+      },
+      {
+        "op": "ldfld",
+        "value": "Brix.External.Factories.Factory::cachedTemplates",
+        "offset": 14
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 19
+      },
+      {
+        "op": "ldfld",
+        "value": ".AssetKey::Name",
+        "offset": 20
+      },
+      {
+        "op": "ldloca.s",
+        "value": "local(0x0000)",
+        "offset": 25
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151280a1020e128800::TryGetValue",
+        "offset": 27
+      },
+      {
+        "op": "brfalse.s",
+        "value": 43,
+        "offset": 32
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 34
+      },
+      {
+        "op": "ldnull",
+        "value": null,
+        "offset": 35
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Object::op_Equality",
+        "offset": 36
+      },
+      {
+        "op": "br.s",
+        "value": 44,
+        "offset": 41
+      },
+      {
+        "op": "ldc.i4.1",
+        "value": null,
+        "offset": 43
+      },
+      {
+        "op": "stloc.1",
+        "value": null,
+        "offset": 44
+      },
+      {
+        "op": "ldloc.1",
+        "value": null,
+        "offset": 45
+      },
+      {
+        "op": "brfalse.s",
+        "value": 81,
+        "offset": 46
+      },
+      {
+        "op": "ldstr",
+        "value": "Invalid Template name '{0}'. The referenced FactoryTemplate was not found (AssetKey='{1}')",
+        "offset": 48
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 53
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Component::get_gameObject",
+        "offset": 54
+      },
+      {
+        "op": "callvirt",
+        "value": "UnityEngine.Object::get_name",
+        "offset": 59
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 64
+      },
+      {
+        "op": "callvirt",
+        "value": "System.Object::ToString",
+        "offset": 65
+      },
+      {
+        "op": "call",
+        "value": "System.String::Format",
+        "offset": 70
+      },
+      {
+        "op": "newobj",
+        "value": "System.ArgumentException::.ctor",
+        "offset": 75
+      },
+      {
+        "op": "throw",
+        "value": null,
+        "offset": 80
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 81
+      },
+      {
+        "op": "stloc.2",
+        "value": null,
+        "offset": 82
+      },
+      {
+        "op": "br.s",
+        "value": 85,
+        "offset": 83
+      },
+      {
+        "op": "ldloc.2",
+        "value": null,
+        "offset": 85
+      },
+      {
+        "op": "ret",
+        "value": null,
+        "offset": 86
+      }
+    ],
+    "Awake/200001": [
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 12
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 13
+      },
+      {
+        "op": "call",
+        "value": "Brix.External.Factories.Factory::CheckForInvalidNesting",
+        "offset": 14
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 19
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 20
+      },
+      {
+        "op": "callvirt",
+        "value": "Brix.External.Factories.Factory::Preload",
+        "offset": 21
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 26
+      },
+      {
+        "op": "ldsfld",
+        "value": "Brix.External.Factories.Factory::Factories",
+        "offset": 27
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 32
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Object::get_name",
+        "offset": 33
+      },
+      {
+        "op": "ldloca.s",
+        "value": "local(0x0000)",
+        "offset": 38
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151280a1020e1287c4::TryGetValue",
+        "offset": 40
+      },
+      {
+        "op": "ldc.i4.0",
+        "value": null,
+        "offset": 45
+      },
+      {
+        "op": "ceq",
+        "value": null,
+        "offset": 46
+      },
+      {
+        "op": "stloc.1",
+        "value": null,
+        "offset": 48
+      },
+      {
+        "op": "ldloc.1",
+        "value": null,
+        "offset": 49
+      },
+      {
+        "op": "brfalse.s",
+        "value": 65,
+        "offset": 50
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 52
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 53
+      },
+      {
+        "op": "stloc.0",
+        "value": null,
+        "offset": 54
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 55
+      },
+      {
+        "op": "call",
+        "value": "Brix.External.Factories.Factory::RegisterFactory",
+        "offset": 56
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 61
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 62
+      },
+      {
+        "op": "br.s",
+        "value": 98,
+        "offset": 63
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 65
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Application::get_isPlaying",
+        "offset": 66
+      },
+      {
+        "op": "stloc.2",
+        "value": null,
+        "offset": 71
+      },
+      {
+        "op": "ldloc.2",
+        "value": null,
+        "offset": 72
+      },
+      {
+        "op": "brfalse.s",
+        "value": 97,
+        "offset": 73
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 75
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 76
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 77
+      },
+      {
+        "op": "call",
+        "value": "Brix.External.Factories.Factory::MoveTemplateToFactory",
+        "offset": 78
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 83
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 84
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Component::get_gameObject",
+        "offset": 85
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Object::DestroyImmediate",
+        "offset": 90
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 95
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 96
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 97
+      },
+      {
+        "op": "ldsfld",
+        "value": "Brix.External.Factories.Factory::FactoryModifiedSignal",
+        "offset": 98
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 103
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151286d4011287c4::Invoke",
+        "offset": 104
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 109
+      },
+      {
+        "op": "ret",
+        "value": null,
+        "offset": 110
+      }
+    ],
+    "RegisterFactory/200001": [
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 1
+      },
+      {
+        "op": "ldsfld",
+        "value": "Brix.External.Factories.Factory::Factories",
+        "offset": 2
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 7
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Object::get_name",
+        "offset": 8
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 13
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151280a1020e1287c4::Add",
+        "offset": 14
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 19
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 20
+      },
+      {
+        "op": "call",
+        "value": "Brix.External.Factories.Factory::CacheTemplates",
+        "offset": 21
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 26
+      },
+      {
+        "op": "ldsfld",
+        "value": "Brix.External.Factories.Factory::FactoryCreatedSignal",
+        "offset": 27
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 32
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151286d4011287c4::Invoke",
+        "offset": 33
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 38
+      },
+      {
+        "op": "ret",
+        "value": null,
+        "offset": 39
+      }
+    ],
+    "AddOrUpdateTemplate/200101128800": [
+      {
+        "op": "newobj",
+        "value": ".<>c__DisplayClass26_0::.ctor",
+        "offset": 12
+      },
+      {
+        "op": "stloc.0",
+        "value": null,
+        "offset": 17
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 18
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 19
+      },
+      {
+        "op": "stfld",
+        "value": ".<>c__DisplayClass26_0::newTemplate",
+        "offset": 20
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 25
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 26
+      },
+      {
+        "op": "call",
+        "value": "Brix.External.Factories.Factory::get_Templates",
+        "offset": 27
+      },
+      {
+        "op": "call",
+        "value": "Smooth.Slinq.Slinqable::Slinq<0a01128800>",
+        "offset": 32
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 37
+      },
+      {
+        "op": "ldftn",
+        "value": ".<>c__DisplayClass26_0::<AddOrUpdateTemplate>b__0",
+        "offset": 38
+      },
+      {
+        "op": "newobj",
+        "value": "TypeSpec:151282c90212880002::.ctor",
+        "offset": 44
+      },
+      {
+        "op": "call",
+        "value": "Smooth.Slinq.Slinq::Where<0a021288001511826101128800>",
+        "offset": 49
+      },
+      {
+        "op": "stloc.3",
+        "value": null,
+        "offset": 54
+      },
+      {
+        "op": "ldloca.s",
+        "value": "local(0x0003)",
+        "offset": 55
+      },
+      {
+        "op": "call",
+        "value": "TypeSpec:1511819502128800151182c1021288001511826101128800::ToList",
+        "offset": 57
+      },
+      {
+        "op": "stloc.1",
+        "value": null,
+        "offset": 62
+      },
+      {
+        "op": "ldloc.1",
+        "value": null,
+        "offset": 63
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151280e501128800::get_Count",
+        "offset": 64
+      },
+      {
+        "op": "ldc.i4.1",
+        "value": null,
+        "offset": 69
+      },
+      {
+        "op": "cgt",
+        "value": null,
+        "offset": 70
+      },
+      {
+        "op": "stloc.s",
+        "value": "local(0x0004)",
+        "offset": 72
+      },
+      {
+        "op": "ldloc.s",
+        "value": "local(0x0004)",
+        "offset": 74
+      },
+      {
+        "op": "brfalse.s",
+        "value": 110,
+        "offset": 76
+      },
+      {
+        "op": "ldstr",
+        "value": "Two Factory Template with the name '",
+        "offset": 78
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 83
+      },
+      {
+        "op": "ldfld",
+        "value": ".<>c__DisplayClass26_0::newTemplate",
+        "offset": 84
+      },
+      {
+        "op": "callvirt",
+        "value": "UnityEngine.Object::get_name",
+        "offset": 89
+      },
+      {
+        "op": "ldstr",
+        "value": "' were found in the Factory. Only one can have the name.",
+        "offset": 94
+      },
+      {
+        "op": "call",
+        "value": "System.String::Concat",
+        "offset": 99
+      },
+      {
+        "op": "newobj",
+        "value": "Brix.External.Factories.FactoryException::.ctor",
+        "offset": 104
+      },
+      {
+        "op": "throw",
+        "value": null,
+        "offset": 109
+      },
+      {
+        "op": "ldloc.1",
+        "value": null,
+        "offset": 110
+      },
+      {
+        "op": "call",
+        "value": "Smooth.Slinq.Slinqable::Slinq<0a01128800>",
+        "offset": 111
+      },
+      {
+        "op": "stloc.s",
+        "value": "local(0x0005)",
+        "offset": 116
+      },
+      {
+        "op": "ldloca.s",
+        "value": "local(0x0005)",
+        "offset": 118
+      },
+      {
+        "op": "call",
+        "value": "TypeSpec:15118195021288001511826101128800::FirstOrDefault",
+        "offset": 120
+      },
+      {
+        "op": "stloc.2",
+        "value": null,
+        "offset": 125
+      },
+      {
+        "op": "ldloc.2",
+        "value": null,
+        "offset": 126
+      },
+      {
+        "op": "ldnull",
+        "value": null,
+        "offset": 127
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Object::op_Inequality",
+        "offset": 128
+      },
+      {
+        "op": "stloc.s",
+        "value": "local(0x0006)",
+        "offset": 133
+      },
+      {
+        "op": "ldloc.s",
+        "value": "local(0x0006)",
+        "offset": 135
+      },
+      {
+        "op": "brfalse.s",
+        "value": 147,
+        "offset": 137
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 139
+      },
+      {
+        "op": "ldloc.2",
+        "value": null,
+        "offset": 140
+      },
+      {
+        "op": "call",
+        "value": "Brix.External.Factories.Factory::DestroyTemplate",
+        "offset": 141
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 146
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 147
+      },
+      {
+        "op": "ldfld",
+        "value": ".<>c__DisplayClass26_0::newTemplate",
+        "offset": 148
+      },
+      {
+        "op": "callvirt",
+        "value": "UnityEngine.Component::get_transform",
+        "offset": 153
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 158
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Component::get_transform",
+        "offset": 159
+      },
+      {
+        "op": "callvirt",
+        "value": "UnityEngine.Transform::SetParent",
+        "offset": 164
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 169
+      },
+      {
+        "op": "ret",
+        "value": null,
+        "offset": 170
+      }
+    ],
+    "CacheTemplates/200001": [
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 12
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 13
+      },
+      {
+        "op": "ldfld",
+        "value": "Brix.External.Factories.Factory::_templates",
+        "offset": 14
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151280e501128800::get_Count",
+        "offset": 19
+      },
+      {
+        "op": "ldc.i4.0",
+        "value": null,
+        "offset": 24
+      },
+      {
+        "op": "ceq",
+        "value": null,
+        "offset": 25
+      },
+      {
+        "op": "stloc.0",
+        "value": null,
+        "offset": 27
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 28
+      },
+      {
+        "op": "brfalse.s",
+        "value": 65,
+        "offset": 29
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 31
+      },
+      {
+        "op": "ldc.i4.1",
+        "value": null,
+        "offset": 32
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Component::GetComponentsInChildren<0a01128800>",
+        "offset": 33
+      },
+      {
+        "op": "call",
+        "value": "Smooth.Slinq.Slinqable::Slinq<0a01128800>",
+        "offset": 38
+      },
+      {
+        "op": "stloc.1",
+        "value": null,
+        "offset": 43
+      },
+      {
+        "op": "ldloca.s",
+        "value": "local(0x0001)",
+        "offset": 44
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 46
+      },
+      {
+        "op": "ldftn",
+        "value": "Brix.External.Factories.Factory::<CacheTemplates>b__28_0",
+        "offset": 47
+      },
+      {
+        "op": "newobj",
+        "value": "TypeSpec:151283e9021288001287c4::.ctor",
+        "offset": 53
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 58
+      },
+      {
+        "op": "call",
+        "value": "TypeSpec:15118195021288001511826101128800::ForEach<0a011287c4>",
+        "offset": 59
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 64
+      },
+      {
+        "op": "ret",
+        "value": null,
+        "offset": 65
+      }
+    ],
+    "AddTemplateToCache/200101128800": [
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 12
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 13
+      },
+      {
+        "op": "ldfld",
+        "value": "Brix.External.Factories.Factory::_templates",
+        "offset": 14
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 19
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151280e501128800::Add",
+        "offset": 20
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 25
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 26
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 27
+      },
+      {
+        "op": "ldfld",
+        "value": "Brix.External.Factories.Factory::cachedTemplates",
+        "offset": 28
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 33
+      },
+      {
+        "op": "callvirt",
+        "value": "UnityEngine.Component::get_gameObject",
+        "offset": 34
+      },
+      {
+        "op": "callvirt",
+        "value": "UnityEngine.Object::get_name",
+        "offset": 39
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 44
+      },
+      {
+        "op": "callvirt",
+        "value": "TypeSpec:151280a1020e128800::Add",
+        "offset": 45
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 50
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 51
+      },
+      {
+        "op": "leave.s",
+        "value": 95,
+        "offset": 52
+      },
+      {
+        "op": "stloc.0",
+        "value": null,
+        "offset": 54
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 55
+      },
+      {
+        "op": "ldstr",
+        "value": "Loading of Factory '{0}' failed because of a multiple assets sharing the name '{1}'\n",
+        "offset": 56
+      },
+      {
+        "op": "ldloc.0",
+        "value": null,
+        "offset": 61
+      },
+      {
+        "op": "callvirt",
+        "value": "System.Exception::get_Message",
+        "offset": 62
+      },
+      {
+        "op": "call",
+        "value": "System.String::Concat",
+        "offset": 67
+      },
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 72
+      },
+      {
+        "op": "call",
+        "value": "UnityEngine.Object::get_name",
+        "offset": 73
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 78
+      },
+      {
+        "op": "callvirt",
+        "value": "UnityEngine.Object::get_name",
+        "offset": 79
+      },
+      {
+        "op": "call",
+        "value": "System.String::Format",
+        "offset": 84
+      },
+      {
+        "op": "newobj",
+        "value": "Brix.External.Factories.FactoryException::.ctor",
+        "offset": 89
+      },
+      {
+        "op": "throw",
+        "value": null,
+        "offset": 94
+      },
+      {
+        "op": "ret",
+        "value": null,
+        "offset": 95
+      }
+    ],
+    "<CacheTemplates>b__28_0/2002011288001287c4": [
+      {
+        "op": "ldarg.0",
+        "value": null,
+        "offset": 1
+      },
+      {
+        "op": "ldarg.1",
+        "value": null,
+        "offset": 2
+      },
+      {
+        "op": "call",
+        "value": "Brix.External.Factories.Factory::AddTemplateToCache",
+        "offset": 3
+      },
+      {
+        "op": "nop",
+        "value": null,
+        "offset": 8
+      },
+      {
+        "op": "ret",
+        "value": null,
+        "offset": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "at_utc": "2026-10-24T05:33:48.665649+00:00",
+  "scope": "Same V2 decisions, read-only gate logging, current588 private600",
+  "outcome": "DEFEAT",
+  "elapsed_game_seconds": 846.016666666226,
+  "total_defeated": 3,
+  "total_spawned": 6,
+  "gate_kinds": {
+    "tick": 53,
+    "route_search": 9,
+    "no_relief": 9
+  },
+  "route_counters": {
+    "blocker_reject": 168,
+    "distance_reject": 28809,
+    "points": 29133,
+    "route_reject": 156,
+    "stand_reject": 0,
+    "valid": 0
+  },
+  "retreat_commands": 0,
+  "observations": [
+    "Actual wounded actors passed melee/coherent graph/healthy relief gates and entered route search. No accepted escape route was found.",
+    "Candidate routes either failed length bound or contained blocked peer/enemy cells. This invalidates the earlier anchor-only conjecture for this strategy."
+  ],
+  "limitations": [
+    "No production defect established; exact rejected step ownership was not in this first log.",
+    "Logged sample counters are repeated searches, not unique routes or causal balance proof.",
+    "Private600 not shipped; main300 unchanged."
+  ],
+  "evidence_archive_sha256": "de1e3d33131a1eed7e38af74e5cf80171daf0db01239f5e8f43514ad52d2bfdb",
+  "whole_plan_completed": false
+}

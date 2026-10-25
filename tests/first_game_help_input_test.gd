@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Order = preload("res://scripts/unit_order.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Order = preload("res://scripts/combat/unit_order.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void:
@@ -18,13 +18,13 @@ func _click(button: Button) -> void:
 	var point := button.get_global_rect().get_center()
 	var motion := InputEventMouseMotion.new()
 	motion.position = point
-	Input.parse_input_event(motion)
+	root.push_input(motion,true)
 	for pressed: bool in [true, false]:
 		var event := InputEventMouseButton.new()
 		event.position = point
 		event.button_index = MOUSE_BUTTON_LEFT
 		event.pressed = pressed
-		Input.parse_input_event(event)
+		root.push_input(event,true)
 	await process_frame
 	await physics_frame
 	await process_frame
@@ -82,6 +82,62 @@ func _run() -> void:
 		await process_frame
 		await process_frame
 		_check(not panel.get_global_rect().intersects(hud.unit_orders_panel.get_global_rect()), "guide step %d leaves selection accessible at 720p" % index)
+	var settings := root.get_node("SettingsManager")
+	var original: Dictionary = settings.get_settings()
+	worker.role = WorkerAI.Role.CIVILIAN
+	worker.unit_order = Order.create()
+	controller.set_selected_workers([worker])
+	for resolution: Vector2i in [Vector2i(1280,720),Vector2i(1920,1080)]:
+		root.size = resolution
+		for factor: float in [0.75,1.0,1.25,1.5]:
+			var values := original.duplicate(true)
+			values.ui_scale = factor
+			_check(settings.apply_settings(values,false) == OK,"guide accepts supported UI scale")
+			controller.set_selected_workers([worker])
+			panel.step = 3
+			panel.refresh(world)
+			hud.refresh_general_cards()
+			for frame in range(8): await process_frame
+			_check(panel.instruction.text.contains("halabardnika") and panel.instruction.text.contains("kryształu opałowego"),"ordinary guide reveals paid alternate class chain")
+			_check(not panel.toggle.get_global_rect().intersects(hud.blueprint_library_button.get_global_rect()) and not panel._scroll.get_global_rect().intersects(hud.blueprint_library_button.get_global_rect()),"guide leaves Projects button and its title readable")
+			if panel.get_global_rect().intersects(hud.unit_orders_panel.get_global_rect()): print("GEOMETRY ",resolution,"/",factor," guide ",panel.get_global_rect()," orders ",hud.unit_orders_panel.get_global_rect()," scroll ",panel._scroll.get_global_rect())
+			_check(not panel.get_global_rect().intersects(hud.unit_orders_panel.get_global_rect()),"long equipment guidance leaves selected unit orders accessible")
+			_check(not panel.get_global_rect().intersects(scene.get_node("HUD/Panel").get_global_rect()),"scaled guide leaves status readable")
+			_check(root.get_visible_rect().encloses(panel.get_global_rect()),"equipment guidance stays in viewport")
+			_check(panel._scroll.get_global_rect().size.y > 20 and panel.next.get_global_rect().end.y <= panel.get_global_rect().end.y,"instructions can scroll while navigation stays reachable")
+			await _click(panel.next)
+			panel.refresh(world)
+			_check(panel.step == 4,"real next remains usable below long instructions")
+	# The measured first-knight warehouse sequence is longer than the old hint.
+	# Verify real navigation and bounded scrolling for that step at each scale.
+	for factor:float in [0.75,1.0,1.25,1.5]:
+		var values:Dictionary = settings.get_settings()
+		values.ui_scale = factor
+		settings.apply_settings(values,false)
+		root.size = Vector2i(1280,720)
+		panel.step = 1
+		panel.refresh(world)
+		hud.refresh_general_cards()
+		for frame in range(8):await process_frame
+		_check(root.get_visible_rect().encloses(panel.get_global_rect()),"first-knight warehouse instructions fit actual viewport at every scale")
+		_check(not panel.get_global_rect().intersects(hud.unit_orders_panel.get_global_rect()),"warehouse instructions preserve selected worker controls")
+		_check(panel._scroll.size.y>20 and panel.next.get_global_rect().end.y<=panel.get_global_rect().end.y,"warehouse text scrolls while navigation remains accessible")
+		await _click(panel.next)
+		panel.refresh(world)
+		_check(panel.step==2,"real Next reaches Forge guidance after long warehouse instructions")
+	settings.apply_settings(original,false)
+	root.size = Vector2i(1280,720)
+	panel.step = 1
+	panel.refresh(world)
+	hud.refresh_general_cards()
+	for frame in range(8): await process_frame
+	await RenderingServer.frame_post_draw
+	_check(root.get_texture().get_image().save_png("res://output/automatic-warehouse-guidance.png") == OK,"automatic warehouse sequence has an actual native artifact")
+	panel.step = 3
+	panel.refresh(world)
+	for frame in range(8): await process_frame
+	await RenderingServer.frame_post_draw
+	_check(root.get_texture().get_image().save_png("res://output/paid-equipment-guidance.png") == OK,"paid class guidance has a native rendered artifact")
 	scene.free()
 	await process_frame
 	print("%s: first game help input (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])

@@ -1,0 +1,13 @@
+{
+  "status": "CI19_CPU_PASS",
+  "at_utc": "2026-10-24T20:26:49.313438+00:00",
+  "source_count": 601,
+  "suites_passed": 19,
+  "renderer": "headless",
+  "report": "output\\ci\\20261024-200403-971-99abe385\\regression.json",
+  "evidence": "output\\reset26-ci19-current601-v4-evidence.zip",
+  "evidence_sha256": "2283ec729b7aebca7f32c9a0163567f62cc21bee53efde1eeb60bb3dc9810a39",
+  "wrapper_sha256": "2913A5B938718189222DCEAD969FFF9377AEBC74B4994F1F731CFB84AC9E8015",
+  "scope": "Current601 V4 fast CPU regression includes refactor repairs and persisted Hold tutorial progress. Not full296 CPU, long scenarios, GPU pixels or release acceptance.",
+  "whole_plan_completed": false
+}

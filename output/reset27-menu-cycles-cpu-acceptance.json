@@ -1,0 +1,35 @@
+{
+  "status": "CPU_CYCLES_PASS",
+  "checks": 104,
+  "cycles": [
+    {
+      "cycle": 1,
+      "nodes": 40,
+      "objects": 2213,
+      "orphans": 0,
+      "resources": 319,
+      "root_children": 5
+    },
+    {
+      "cycle": 2,
+      "nodes": 40,
+      "objects": 2213,
+      "orphans": 0,
+      "resources": 319,
+      "root_children": 5
+    },
+    {
+      "cycle": 3,
+      "nodes": 40,
+      "objects": 2213,
+      "orphans": 0,
+      "resources": 319,
+      "root_children": 5
+    }
+  ],
+  "gpu_run": false,
+  "evidence": "output\\reset27-menu-cycles-cpu-evidence.zip",
+  "evidence_sha256": "e0548ed1c8d3402a1812e48a66b26a6f8ee1b2eb248f19f6b661853ceaa565a6",
+  "scope": "Three real Start/Save/Menu/Load/Restart cycles on current601 v2. Stable observed node/object/resource counts; no allocator-memory, FPS, GPU or general leak acceptance. Separate single-flow ObjectDB exit warnings remain retained and their cause is unresolved.",
+  "whole_plan_completed": false
+}

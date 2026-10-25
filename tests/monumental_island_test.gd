@@ -3,9 +3,9 @@ extends SceneTree
 ## --headless --path . --script res://tests/monumental_island_test.gd
 ## --path . --audio-driver Dummy --script res://tests/monumental_island_test.gd -- --capture
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const World = preload("res://scripts/voxel_world_manager.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const World = preload("res://scripts/world/voxel_world_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const SEEDS := [1, 42, 12345, 20261010]
 const NONE := Vector3i(-1, -1, -1)
 

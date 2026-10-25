@@ -1,0 +1,72 @@
+{
+  "at_utc": "2026-10-24T00:37:27.250602+00:00",
+  "scope": "Fresh manual duplicate-production strategy on GPU with read-only live traffic fields; latest581 runtime includes separately proven scene-exit fix. Original V4 failed trace was not overwritten.",
+  "result": "PASS_one_observed_run",
+  "runner_report": ".godot\\manual-defender-traffic-reset24\\output\\manual-traffic.json",
+  "summary": [
+    "PASS: natural first defender (118 checks,0 failures)"
+  ],
+  "native_wall_seconds": 327.95,
+  "trace_samples": 163,
+  "longest_unchanged_fetch_signature_by_actor": {
+    "215": {
+      "sampled_seconds": 0.0,
+      "signature": [
+        4,
+        "(33, 40, 63)",
+        true,
+        false,
+        "(-1, -1, -1)",
+        0,
+        "(31, 40, 62)"
+      ],
+      "at_game_seconds": 24.4333333333332
+    },
+    "216": {
+      "sampled_seconds": 0.0,
+      "signature": [
+        4,
+        "(32, 40, 68)",
+        true,
+        false,
+        "(-1, -1, -1)",
+        0,
+        "(33, 40, 65)"
+      ],
+      "at_game_seconds": 164.100000000023
+    },
+    "219": {
+      "sampled_seconds": 0.0,
+      "signature": [
+        4,
+        "(36, 40, 69)",
+        true,
+        false,
+        "(-1, -1, -1)",
+        0,
+        "(29, 40, 58)"
+      ],
+      "at_game_seconds": 198.483333333383
+    },
+    "217": {
+      "sampled_seconds": 0.0,
+      "signature": [
+        4,
+        "(33, 40, 65)",
+        true,
+        false,
+        "(-1, -1, -1)",
+        0,
+        "(34, 40, 64)"
+      ],
+      "at_game_seconds": 246.483333333422
+    }
+  },
+  "original_failure_reproduced": false,
+  "original_stall_root_cause_proven": false,
+  "limitations": [
+    "Transient fields now recorded every2game seconds; sampled signature duration is not a continuous physical stationarity proof.",
+    "One successful observation does not establish that earlier manual second-input stall is fixed. No live-traffic behavior changed in this diagnostic.",
+    "Native image uses corrected degree camera; separate visual review required for visual claims."
+  ]
+}

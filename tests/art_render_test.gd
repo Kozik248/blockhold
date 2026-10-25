@@ -2,7 +2,7 @@ extends SceneTree
 ## GPU smoke: --path . --audio-driver Dummy --script res://tests/art_render_test.gd
 ## Stały seed zapewnia porównywalne kadry; headless sprawdza ustawienia bez PNG.
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 var _checks := 0
 var _failures := 0
 

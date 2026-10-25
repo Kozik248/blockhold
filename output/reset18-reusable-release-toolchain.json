@@ -1,0 +1,39 @@
+{
+  "engine": "D:\\GoDot\\blockhold\\.godot\\windows-release-toolchains\\12310c74bdda7dcd\\godot.windows.opt.tools.64.exe",
+  "engine_source": "D:\\SteamLibrary\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe",
+  "engine_sha256": "12310c74bdda7dcd43f28e971f33047dcecadd436b68169d61ce41009006df38",
+  "engine_version": "4.7.2.stable.steam.ed1daf0bf",
+  "templates": {
+    "version.txt": {
+      "source": "D:\\SteamLibrary\\steamapps\\common\\Godot Engine\\editor_data\\export_templates\\4.7.2.stable\\version.txt",
+      "sha256": "38885c88f75abbc797a1db7559719800279a00cfb9fa8b2e2868a7f6f84bad2e",
+      "size": 13
+    },
+    "windows_debug_x86_64.exe": {
+      "source": "D:\\SteamLibrary\\steamapps\\common\\Godot Engine\\editor_data\\export_templates\\4.7.2.stable\\windows_debug_x86_64.exe",
+      "sha256": "51498b72b3a237f882ebd7d1787f06a4bc1eaf0572daab93837adcfd3cfdc107",
+      "size": 103176704
+    },
+    "windows_debug_x86_64_console.exe": {
+      "source": "D:\\SteamLibrary\\steamapps\\common\\Godot Engine\\editor_data\\export_templates\\4.7.2.stable\\windows_debug_x86_64_console.exe",
+      "sha256": "5514c7645ee897a01f540d3cf22ede5badf92394521a08bfab66a54d7369e6e6",
+      "size": 188928
+    },
+    "windows_release_x86_64.exe": {
+      "source": "D:\\SteamLibrary\\steamapps\\common\\Godot Engine\\editor_data\\export_templates\\4.7.2.stable\\windows_release_x86_64.exe",
+      "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+      "size": 109268480
+    },
+    "windows_release_x86_64_console.exe": {
+      "source": "D:\\SteamLibrary\\steamapps\\common\\Godot Engine\\editor_data\\export_templates\\4.7.2.stable\\windows_release_x86_64_console.exe",
+      "sha256": "52bdcae9068e8d23b840e5c63b0c1798ffe2cb66144e5c4bc7af11fb8c8600df",
+      "size": 188928
+    }
+  },
+  "source_templates_version": "4.7.2.stable",
+  "self_contained_editor_settings_root": "D:\\GoDot\\blockhold\\.godot\\windows-release-toolchains\\12310c74bdda7dcd\\editor_data",
+  "existing_installation_unchanged": true,
+  "preparer_sha256": "f99ef43738d9b55af17968b006cb6b6d540e2d6c1523d125931b145a11628276",
+  "official_export_docs": "https://docs.godotengine.org/en/4.7/tutorials/export/exporting_projects.html",
+  "windows_docs": "https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_windows.html"
+}

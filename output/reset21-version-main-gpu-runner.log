@@ -1,0 +1,3 @@
+Waiting for the shared GPU regression desktop lock...
+PASS [1/2] menu_scroll_render_test.gd (21,03s)
+PASS [2/2] menu_version_render_test.gd (4,49s)

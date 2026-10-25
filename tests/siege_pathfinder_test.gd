@@ -1,10 +1,10 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Regresje oddzielnego grafu oblężniczego; zwykła nawigacja musi pozostać bez zmian.
 
-const Pathfinder = preload("res://scripts/voxel_pathfinder.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Pathfinder = preload("res://scripts/world/voxel_pathfinder.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 var _checks := 0
 var _failures := 0
 

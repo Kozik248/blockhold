@@ -1,0 +1,6 @@
+{
+  "real_invalid_script_rejected": true,
+  "no_retry_on_unrecognized_diagnostics": true,
+  "log_sha256": "d6c21d4a404555b048e00faf530b9c2d101ed89c66b380479559549b42a3d411",
+  "builder_sha256": "578190a4b58a94dd5f0c0627736ddb9136ea89d978c72a5c34adbacded9b9e01"
+}

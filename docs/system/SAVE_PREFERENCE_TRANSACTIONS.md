@@ -1,0 +1,11 @@
+# Trwałe ustawienia zapisów i obsługa awarii
+
+Zmiana slotu i autozapisu obowiązuje po skutecznym utrwaleniu. Awaria zachowuje wcześniejszy slot i faktyczną ścieżkę, nazwę, stan autozapisu oraz jego odliczanie. Trwająca transakcja zapisu odrzuca zmianę autozapisu. Kontrolki cofają nieskuteczny wybór, pokazują widoczny komunikat w pauzie lub menu i pozwalają ponowić operację po odzyskaniu dostępu do dysku. Udana próba usuwa poprzedni komunikat błędu.
+
+Preferencje powstają najpierw w pliku tymczasowym, przechodzą odczyt i porównanie ConfigFile, a potem są podmieniane przez rename. Nieudany zapis/podmiana nie zastępuje wcześniejszego poprawnego pliku. Nie zmieniono formatu świata ani kosztów/timingu symulacji. Rzeczywiste kontrolowane katalogi blokują osobno plik tymczasowy i docelowy; sprawdzono dokładne bajty starego cfg i checkpointu, pamięć, odliczanie, odczyt świeżego menedżera oraz udane ponowienie.
+
+Natywne sterowanie obejmuje osiem kombinacji menu/pauza×cztery skale, rzeczywisty klik autozapisu i naciśnięcie rozwijanego menu, przesunięcie na zamierzoną pozycję oraz zwolnienie. Asercje sprawdzają wybrany ID i pojedynczą próbę transakcji, faktyczne prostokąty komunikatów oraz przywrócone kontrolki. Początkowy syntetyczny pełny klik przy dolnej krawędzi mógł od razu wybrać pozycję pod kursorem; zachowano porażki i sondy, a poprawny gest zweryfikował67 kontroli przed rozszerzeniem testu. Pojedynczy wcześniejszy raport CPU ze zmienionym snapshotem zachowano jako nieodebrany. Weryfikacja geometrii znalazła także obcięcie komunikatu przy150%: przewijanie musi uwzględniać wewnętrzny margines panelu oraz całkowitą wartość scrollbara. Wspólna funkcja motywu koryguje ten obszar, a test sprawdza klienta po odjęciu marginesów, bez poluzowania asercji.
+
+Zmiany połączono jawnie z zaakceptowanym ziarnem542 przez jednoznaczne fragmenty czterech skryptów; wszystkie źródła ziarna i scena menu pozostały identyczne. Końcowy kandydat7CPU+6GPU i główna integracja7CPU+6GPU PASS przy tych samych544 źródłach. Katalog92 rekordów/30 wejściowych hashy zgodny. Pełna macierz538 trwa osobno; nie jest pełnym wynikiem aktualnego544. Dwa długie benchmarki nieponowione. Cały plan pozostaje otwarty.
+
+[Odbiór](output/resume-2026-10-22-reset18-preferences-acceptance.json).

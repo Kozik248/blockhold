@@ -2,10 +2,10 @@ extends SceneTree
 ## --headless --path . --log-file .godot/stockpile-integration.log --script res://tests/stockpile_integration_test.gd
 ## Physical stock, per-cell navigation masks and autonomous adjacent access.
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const DEPOT := Vector3i(2, 0, 2)
 const DT := 1.0 / 60.0
 

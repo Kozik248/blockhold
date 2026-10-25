@@ -1,0 +1,6 @@
+{
+  "accepted_functional_frame": true,
+  "image": "D:\\GoDot\\blockhold\\.godot\\natural-defender-demand-v3-reset23\\output\\natural_first_defender_render_test-paid.png",
+  "sha256": "6c17111aafdc07522fff24f454998c5ad0b2a178991770171521244c3aa86c97",
+  "review": "Viewed native paid blue knight/civilian and HUD3civilians1military, Sandbox04:40,100HP; original image low-angle0.75/-1.1 was clamped degrees and foliage partly hides bodies. Final test corrects camera to45/-65degrees; main final native image requires separate review. Original functional120CPU121GPU remains valid."
+}

@@ -1,0 +1,6 @@
+START standalone three-profile release575
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\.godot\build_reset23_guard_release.py", line 19, in <module>
+    assert m['application_version']==a['application_version']=='0.1.0-dev'
+                                     ~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'application_version'

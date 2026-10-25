@@ -3,11 +3,11 @@ extends SceneTree
 ## Baseline celowo tworzy/frees DebrisBlock tylko w tym benchmarku.
 ## Nie interpretuj pojedynczego shape_set_data jako pomiaru budowy BVH Jolta.
 
-const Debris = preload("res://scripts/debris_block.gd")
-const Pool = preload("res://scripts/debris_pool.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Pathfinder = preload("res://scripts/voxel_pathfinder.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Debris = preload("res://scripts/economy/debris_block.gd")
+const Pool = preload("res://scripts/economy/debris_pool.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Pathfinder = preload("res://scripts/world/voxel_pathfinder.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 const WAVE_SIZE := 120
 # Godot publikuje TIME_PHYSICS_PROCESS jako maksimum minionej sekundy.
 # Dwie pełne sekundy pustej fizyki usuwają peak poprzedniego scenariusza.
@@ -22,7 +22,7 @@ var _metrics: Dictionary = {}
 class ResourceHost extends Node3D:
 	# Use the production logical allocator without adding unrelated game systems
 	# to this isolated pooling measurement.
-	var registry = preload("res://scripts/entity_registry.gd").new()
+	var registry = preload("res://scripts/system/entity_registry.gd").new()
 	func reserve_resource_id(restored_id: int = 0) -> int:
 		if restored_id > 0:
 			registry.reserve_id(restored_id)

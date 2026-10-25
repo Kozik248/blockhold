@@ -1,0 +1,16 @@
+{
+	"enemies": 100,
+	"executor_max_usec": 117053,
+	"executor_p50_usec": 81429,
+	"executor_p95_usec": 107407,
+	"failures": 1,
+	"frames": 45,
+	"launched": 50,
+	"mode": "cpu",
+	"movement_and_command_dispatch_measured": false,
+	"resource_ids": 150,
+	"setup": "Real physical rack receipts and equip; fixture positioning bypasses courier movement; launch called directly in physics.",
+	"total_enemy_health": 7925.0,
+	"whole_battle_fps_claimed": false,
+	"workers": 50
+}

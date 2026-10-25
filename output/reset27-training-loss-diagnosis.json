@@ -1,0 +1,66 @@
+{
+  "observed_outcome": "DEFEAT",
+  "all_knights_dead_before_crystal_falls": true,
+  "last_health_sample": {
+    "actors": [
+      {
+        "cell": "(36, 40, 69)",
+        "goal": "(36, 40, 69)",
+        "health": 100.0,
+        "id": 480,
+        "moving": false,
+        "role": 0,
+        "state": 0,
+        "sword_id": 0,
+        "traffic_waiting": false
+      }
+    ],
+    "stage": "three_knights_no_extra_walls_defense",
+    "time": 1362.74999999909
+  },
+  "current_guard_cells": [
+    "(33, 40, 63)",
+    "(32, 40, 63)",
+    "(33, 40, 64)",
+    "(33, 40, 62)"
+  ],
+  "old599_guard_cells": [
+    "(33, 40, 63)",
+    "(33, 40, 62)",
+    "(33, 40, 64)",
+    "(34, 40, 63)"
+  ],
+  "current_army_ready_at": 675.066666666381,
+  "old599_army_ready_at": 633.033333333086,
+  "changed_runtime_paths_from_old599": [
+    "scripts/ai/worker_ai.gd",
+    "scripts/ai/worker_crafting_execution.gd",
+    "scripts/ui/first_game_help.gd"
+  ],
+  "same_combat_module_hashes": [
+    "scripts/ai/enemy_ai.gd",
+    "scripts/ai/worker_hold_combat.gd",
+    "scripts/ai/worker_melee_combat.gd",
+    "scripts/ai/worker_ranged_combat.gd",
+    "scripts/ai/worker_targeting.gd",
+    "scripts/combat/combat_rules.gd",
+    "scripts/combat/enemy_melee_combat.gd",
+    "scripts/combat/faction.gd",
+    "scripts/combat/projectile_contacts.gd",
+    "scripts/combat/projectile_mesh_contacts.gd",
+    "scripts/combat/projectile_profile.gd",
+    "scripts/combat/projectile_runtime.gd",
+    "scripts/combat/projectile_state.gd",
+    "scripts/combat/unit_damage_profile.gd",
+    "scripts/combat/unit_death_visual.gd",
+    "scripts/combat/unit_health_values.gd",
+    "scripts/combat/unit_line_of_sight.gd",
+    "scripts/combat/unit_order.gd",
+    "scripts/combat/unit_regeneration.gd",
+    "scripts/combat/wave_director.gd"
+  ],
+  "changed_combat_modules": [],
+  "interpretation": "A held formation can lack mutual support; formation and production timing differ between old victory and current defeat. These runs are not an isolated causal comparison. Corrected ordinary Defend continuation from actual675s earned checkpoint is being tested. No production combat/rules/stat changes justified or made.",
+  "rejected_hypothesis": "The final enemy did not merely bypass living knights: no knights remained in the final health sample.",
+  "whole_plan_completed": false
+}

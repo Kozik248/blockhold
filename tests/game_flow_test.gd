@@ -1,10 +1,10 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Real scene changes, GUI input and physics pause. -- --capture exports screens.
 
-const Flow = preload("res://scripts/game_flow_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Flow = preload("res://scripts/system/game_flow_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 var _checks := 0
 var _failures := 0
 var _capture := false

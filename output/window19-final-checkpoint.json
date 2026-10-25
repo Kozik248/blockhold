@@ -1,0 +1,101 @@
+{
+  "stopped_at_utc": "2026-10-22T23:56:56.697152+00:00",
+  "primary_used_percent": 91,
+  "primary_remaining_percent": 9,
+  "primary_resets_at": 1792725901,
+  "window_goal_created_at": 1792707910,
+  "main_source_count": 553,
+  "main_matches_last_acceptance": true,
+  "last_acceptance": "output\\resume-2026-10-23-reset19-loose-resource-acceptance.json",
+  "last_acceptance_sha256": "31266b996ac9dd5d186a118fa4ff723733753296f3b94ef15616e2b50ab73989",
+  "progress": {
+    "reset19-current553-full-headless": {
+      "selected": 273,
+      "completed": 98,
+      "passed": 98,
+      "failed": 0,
+      "source_changed": null,
+      "run_passed": null,
+      "report": ".godot\\loose-resource-reachability-v2-reset19\\output\\reset19-current553-full-headless.json"
+    },
+    "reset19-current553-full-gpu": {
+      "selected": 101,
+      "completed": 39,
+      "passed": 39,
+      "failed": 0,
+      "source_changed": null,
+      "run_passed": null,
+      "report": ".godot\\loose-resource-reachability-v2-reset19\\output\\reset19-current553-full-gpu.json"
+    },
+    "reset19-idle-route-focused-headless": {
+      "selected": 21,
+      "completed": 21,
+      "passed": 21,
+      "failed": 0,
+      "source_changed": false,
+      "run_passed": true,
+      "report": ".godot\\idle-pickup-route-reset19\\output\\reset19-idle-route-focused-headless.json"
+    },
+    "reset19-idle-route-focused-gpu": {
+      "selected": 6,
+      "completed": 6,
+      "passed": 6,
+      "failed": 0,
+      "source_changed": false,
+      "run_passed": true,
+      "report": ".godot\\idle-pickup-route-reset19\\output\\reset19-idle-route-focused-gpu.json"
+    },
+    "reset19-idle-route-focused-long": {
+      "selected": null,
+      "completed": null,
+      "passed": null,
+      "failed": null,
+      "source_changed": null,
+      "run_passed": null,
+      "report": ".godot\\idle-pickup-route-reset19\\output\\reset19-idle-route-focused-long.json"
+    },
+    "reset19-archipelago-v2-headless": {
+      "selected": 11,
+      "completed": 11,
+      "passed": 11,
+      "failed": 0,
+      "source_changed": false,
+      "run_passed": true,
+      "report": ".godot\\archipelago-reset19\\output\\reset19-archipelago-v2-headless.json"
+    },
+    "reset19-archipelago-v2-gpu": {
+      "selected": 5,
+      "completed": 5,
+      "passed": 5,
+      "failed": 0,
+      "source_changed": false,
+      "run_passed": true,
+      "report": ".godot\\archipelago-reset19\\output\\reset19-archipelago-v2-gpu.json"
+    }
+  },
+  "natural20_route_candidate": {
+    "rows": 15,
+    "completed_rows": 15,
+    "checks": 549,
+    "failures": 0,
+    "active_seed": 40479,
+    "active_stage": "carpenter",
+    "active_failure": null,
+    "file": ".godot\\idle-pickup-route-reset19\\output\\natural_economy_twenty_seed_test.json"
+  },
+  "route_unit_red_checks": 17,
+  "route_unit_red_failures": 2,
+  "route_unit_green_checks": 17,
+  "prototype_map558_all16_suites_passed": true,
+  "map_legacy20_parity": "output/reset19-map-layout-legacy20-parity.json",
+  "queued_core_finalizer": ".godot/finalize_reset19_idle_route.py",
+  "queued_map_rebase": ".godot/rebase_reset19_archipelago.py",
+  "queued_map_finalizer": ".godot/finalize_reset19_archipelago.py",
+  "queued_helpers_exit_on_inactive_window": true,
+  "background_tests_preserved": true,
+  "release_smoke_tool_parser_passed": true,
+  "release_rebuilt_this_window": false,
+  "whole_plan_completed": false,
+  "automation_retained": true,
+  "resume_guide": "output/reset19-live-resume-guide.md"
+}

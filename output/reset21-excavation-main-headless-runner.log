@@ -1,0 +1,3 @@
+PASS [1/3] map_start_validator_test.gd (5,83s)
+PASS [2/3] natural_startup_physics_test.gd (460,89s)
+PASS [3/3] stone_excavation_return_test.gd (25,88s)

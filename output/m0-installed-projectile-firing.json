@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "origin": "installed_projectile_firing_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.AI.ProjectileWeapon::Fire": {
+      "rva": 654288,
+      "facts": {
+        "dispatch_order": [
+          "TryThrowUnit",
+          "TryThrowThing",
+          "TryThrowBullet"
+        ],
+        "first_true_returns_assigned_attack_without_later_attempts": true,
+        "all_false_returns_null_after_diagnostic": true,
+        "runtime_shot_observed": false
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::TryThrowBullet": {
+      "rva": 655292,
+      "facts": {
+        "asset_predicate_true_returns_false_before_factory": true,
+        "positive_ammo_count_checked_in_this_method": false,
+        "factory": "Brix.Game.AI.KinematicProjectile::FireAt",
+        "true_path_calls_network_spawn_and_assigns_GetAttack_result": true,
+        "true_path_SpendStamina_call_count": 1,
+        "true_path_ammo_setter_argument": "AmmoCountGetter - 1",
+        "sentinel_exception_in_this_decrement": false,
+        "runtime_shot_or_ammo_observed": false
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::get_AmmoCountGetter": {
+      "rva": 653876,
+      "facts": {
+        "source_field": "AmmoCount",
+        "runtime_count_observed": false
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::set_AmmoCountGetter": {
+      "rva": 653884,
+      "facts": {
+        "own_field_assignment": "AmmoCount = requested_value",
+        "own_assignment_precedes_optional_parent_callback": true,
+        "own_assignment_clamped": false,
+        "optional_parent_callback_internals_not_interpreted": true,
+        "runtime_ammo_observed": false
+      }
+    }
+  },
+  "notes": [
+    "Only checked metadata dataflow and method locators are exported. No methods/delegates are executed and no assets are extracted.",
+    "Fire tries unit, then thing, then bullet; the first true attempt returns its assigned attack. A failed dispatch logs a bounded diagnostic and returns null.",
+    "The successful return path inside TryThrowBullet calls the projectile factory and network Spawn, assigns the GetAttack result, calls SpendStamina once and forwards AmmoCountGetter-1 to the setter. The getter and local field assignment are checked; optional parent callback internals remain uninterpreted.",
+    "No positive-ammo predicate exists in TryThrowBullet itself. This does not establish caller ordering, activation, successful runtime shots, initial/current counts, refill logistics, cadence or a complete firing contract. No default prototype parameters change."
+  ],
+  "runtime_weapon_activation_observed": false,
+  "runtime_ammo_observed": false
+}

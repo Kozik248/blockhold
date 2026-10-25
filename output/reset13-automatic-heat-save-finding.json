@@ -1,0 +1,12 @@
+{
+  "observed_at_utc": "2026-10-19T18:37:18.177277+00:00",
+  "red_report": ".godot\\halberdier-production-reset13\\output\\reset13-halberdier-native-v2-headless.json",
+  "symptoms": [
+    "automatic furnace dependency reached paid partial burn",
+    "Load preserved cold inputs and the one remaining fuel but no automatic heat receipt",
+    "parent cap stayed queued with insufficient fuel to restart a full heat recipe"
+  ],
+  "independent_fixture_issue": "built-rack command incorrectly used revision zero; must pin actual built target revision",
+  "main_affected": false,
+  "fix_required_before_furnace_promotion": true
+}

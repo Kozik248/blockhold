@@ -1,0 +1,7 @@
+{
+  "new_image": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset23-windows575-v1\\evidence\\normal-boot\\frame00000011.png",
+  "sha256": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+  "same_pixels_file_as_reviewed573": true,
+  "prior_review": "output/reset23-release573-visual-review.json",
+  "scope": "Actual ordinary uninstrumented release575 menu frame11; equality only if exact PNG hash. Not a combat screenshot."
+}

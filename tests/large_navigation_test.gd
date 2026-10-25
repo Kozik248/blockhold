@@ -1,9 +1,9 @@
 extends SceneTree
 ## Asymetryczne indeksy, nawigacja poza dawnym 16³ i lokalny cache oblężenia.
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Pathfinder = preload("res://scripts/voxel_pathfinder.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Pathfinder = preload("res://scripts/world/voxel_pathfinder.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 var _checks := 0
 var _failures := 0
 
@@ -302,7 +302,7 @@ func _benchmark() -> void:
 
 
 func _benchmark_world() -> void:
-	const World = preload("res://scripts/voxel_world_manager.gd")
+	const World = preload("res://scripts/world/voxel_world_manager.gd")
 	var world := World.new()
 	world.generate_on_ready = false
 	world.generate_island(12345)

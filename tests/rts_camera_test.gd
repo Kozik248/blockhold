@@ -1,7 +1,7 @@
 extends SceneTree
 ## --headless --path . --script res://tests/rts_camera_test.gd
 
-const Controller = preload("res://scripts/rts_camera_controller.gd")
+const Controller = preload("res://scripts/system/rts_camera_controller.gd")
 var checks := 0
 var failures := 0
 

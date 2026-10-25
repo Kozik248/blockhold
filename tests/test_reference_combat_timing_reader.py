@@ -94,3 +94,42 @@ class VariableIndexTests(unittest.TestCase):
     def test_noninteger_variables_rejected(self):
         for value in (True,0.0,None,'0'):
             with self.assertRaises(ValueError):reader.variable_index(value)
+
+class UserStringTokenTests(unittest.TestCase):
+    def make(self,value='checked literal',flag=0,missing=False):
+        from types import SimpleNamespace as S
+        item=S(value=value,flag=flag)
+        return S(net=S(user_strings=None if missing else S(get=lambda index:item))),S(table=0x70,rid=1)
+    def test_literal_is_data_not_a_callable(self):
+        pe,token=self.make();self.assertEqual(reader.user_string_value(pe,token),'checked literal')
+    def test_empty_and_unicode_values_are_supported(self):
+        for value in ('','żółw'):
+            pe,token=self.make(value,1);self.assertEqual(reader.user_string_value(pe,token),value)
+    def test_non_user_string_token_rejected(self):
+        pe,token=self.make();token.table=2
+        with self.assertRaises(ValueError):reader.user_string_value(pe,token)
+    def test_zero_negative_and_out_of_range_rid_rejected(self):
+        for rid in (0,-1,0x1000000):
+            pe,token=self.make();token.rid=rid
+            with self.assertRaises(ValueError):reader.user_string_value(pe,token)
+    def test_boolean_and_float_rid_rejected(self):
+        for rid in (True,1.0,None):
+            pe,token=self.make();token.rid=rid
+            with self.assertRaises(ValueError):reader.user_string_value(pe,token)
+    def test_missing_heap_rejected(self):
+        pe,token=self.make(missing=True)
+        with self.assertRaises(ValueError):reader.user_string_value(pe,token)
+    def test_missing_entry_rejected(self):
+        pe,token=self.make();pe.net.user_strings.get=lambda index:None
+        with self.assertRaises(ValueError):reader.user_string_value(pe,token)
+    def test_invalid_decoded_string_rejected(self):
+        for value in (None,b'bytes',1):
+            pe,token=self.make(value)
+            with self.assertRaises(ValueError):reader.user_string_value(pe,token)
+    def test_oversized_string_rejected(self):
+        pe,token=self.make('x'*65537)
+        with self.assertRaises(ValueError):reader.user_string_value(pe,token)
+    def test_missing_or_invalid_utf16_flag_rejected(self):
+        for flag in (None,2,True):
+            pe,token=self.make(flag=flag)
+            with self.assertRaises(ValueError):reader.user_string_value(pe,token)

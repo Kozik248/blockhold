@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-10-24T01:53:44.516901+00:00",
+  "source_count": 588,
+  "all_main_hashes_match": true,
+  "all_canonical_zip_hashes_match": true,
+  "all_prepared_full588_hashes_match": true,
+  "ci10_and_windows588_source_maps_identical": true,
+  "current_source_archive_sha256": "ef97e5dc09835312869c9159ca9093879b1577145aa3d12b3f869085cda84f79",
+  "whole_plan_completed": false
+}

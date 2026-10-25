@@ -1,0 +1,1100 @@
+[
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 89,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 90,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 91,
+    "game_object": 1
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 92,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 93,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 94,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 95,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 96,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 97,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 98,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 99,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 100,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 101,
+    "game_object": 1
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 102,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 103,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 104,
+    "game_object": 2
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 105,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 106,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 107,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 108,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 109,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 110,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 111,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 112,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 113,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 114,
+    "game_object": 2
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 115,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 116,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 117,
+    "game_object": 3
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 118,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 119,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 120,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 121,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 122,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 123,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 124,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 125,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 126,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 127,
+    "game_object": 3
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 128,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 129,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 130,
+    "game_object": 4
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 131,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 132,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 133,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 134,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 135,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 136,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 137,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 138,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 139,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 140,
+    "game_object": 4
+  },
+  {
+    "type": "Brix.External.Factories.Factory",
+    "assembly": "Brix.Core.dll",
+    "component": 141,
+    "game_object": 5
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 142,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 143,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 144,
+    "game_object": 6
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 145,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 146,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 147,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 148,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 149,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 150,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 151,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 152,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 153,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 154,
+    "game_object": 6
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 155,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 156,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 157,
+    "game_object": 7
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 158,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 159,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 160,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 161,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 162,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 163,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 164,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 165,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 166,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 167,
+    "game_object": 7
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 168,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 169,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 170,
+    "game_object": 8
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 171,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 172,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 173,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 174,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 175,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 176,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 177,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 178,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 179,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 180,
+    "game_object": 8
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 181,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 182,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 183,
+    "game_object": 9
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 184,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 185,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 186,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 187,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 188,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 189,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 190,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 191,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 192,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 193,
+    "game_object": 9
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 194,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 195,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 196,
+    "game_object": 10
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 197,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 198,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 199,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 200,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 201,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 202,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 203,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 204,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 205,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 206,
+    "game_object": 10
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 207,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 208,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 209,
+    "game_object": 11
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 210,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 211,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 212,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 213,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 214,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 215,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 216,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 217,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 218,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 219,
+    "game_object": 11
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 220,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 221,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 222,
+    "game_object": 12
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 223,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 224,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 225,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 226,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 227,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 228,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 229,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 230,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 231,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 232,
+    "game_object": 12
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 233,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 234,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 235,
+    "game_object": 13
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 236,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 237,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 238,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 239,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 240,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 241,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 242,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 243,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 244,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 245,
+    "game_object": 13
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 246,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 247,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 248,
+    "game_object": 14
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 249,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 250,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 251,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 252,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 253,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 254,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 255,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 256,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 257,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 258,
+    "game_object": 14
+  },
+  {
+    "type": "Brix.Game.Components.ValidatorComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 259,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.External.Factories.Templates.PeekTemplate",
+    "assembly": "Brix.Core.dll",
+    "component": 260,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Game.Network.RecepteurParentTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 261,
+    "game_object": 15
+  },
+  {
+    "type": "UnityEngine.Networking.NetworkIdentity",
+    "assembly": "UnityEngine.Networking.dll",
+    "component": 262,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Game.AI.Damage.SimpleDamageReceiver",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 263,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Engine.TerrainBlockInfoMeta",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 264,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Legacy.BlocLibre",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 265,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Game.Components.RigidbodyTracker",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 266,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Legacy.TagDebris",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 267,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Game.Components.Volumes.VolumeDataComponent",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 268,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Game.SignalHandler",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 269,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Game.Semantique.Apparence",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 270,
+    "game_object": 15
+  },
+  {
+    "type": "Brix.Game.Components.VoxelTransform",
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "component": 271,
+    "game_object": 15
+  }
+]

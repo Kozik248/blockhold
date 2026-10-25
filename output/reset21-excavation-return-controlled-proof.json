@@ -1,0 +1,105 @@
+{
+  "red_failures": 4,
+  "red_checks": 10,
+  "red_archive": "output/reset21-excavation-return-red.zip",
+  "green_preflight": {
+    "active": {
+      "checks": 10,
+      "plan": {
+        "first_stand": "(57, 44, 61)",
+        "lower_stand": "(57, 43, 62)",
+        "steps": 4,
+        "targets": [
+          "(57, 44, 62)",
+          "(56, 44, 62)",
+          "(56, 43, 62)"
+        ]
+      },
+      "seed": 77777,
+      "stage": "excavation_return_preflight"
+    },
+    "checks": 10,
+    "failures": 0,
+    "producer": "res://tests/stone_excavation_return_test.gd",
+    "rows": [],
+    "time_scale": 1.0
+  },
+  "actual77777_economy": {
+    "active": {
+      "carpenter": "(62, 45, 63)",
+      "completed": true,
+      "elapsed_game_seconds": 39.1333333333324,
+      "logs": 2,
+      "map_layout": "archipelago.v1",
+      "mine_results": [
+        {
+          "actor_cell": "(56, 44, 62)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(57, 44, 62)"
+        },
+        {
+          "actor_cell": "(55, 44, 62)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(56, 44, 62)"
+        },
+        {
+          "actor_cell": "(57, 43, 62)",
+          "carried_material": 0,
+          "material_before": 2,
+          "target": "(56, 43, 62)"
+        }
+      ],
+      "planks": 2,
+      "seed": 77777,
+      "stage": "first_plank_batch_complete",
+      "stone_access": "excavation_required",
+      "stone_before_build": 1,
+      "time_scale": 1.0,
+      "tree_cell": "(59, 44, 62)"
+    },
+    "checks": 43,
+    "failures": 0,
+    "producer": "res://diagnostics/archipelago77777-economy.gd",
+    "rows": [
+      {
+        "carpenter": "(62, 45, 63)",
+        "completed": true,
+        "elapsed_game_seconds": 39.1333333333324,
+        "logs": 2,
+        "map_layout": "archipelago.v1",
+        "mine_results": [
+          {
+            "actor_cell": "(56, 44, 62)",
+            "carried_material": 0,
+            "material_before": 1,
+            "target": "(57, 44, 62)"
+          },
+          {
+            "actor_cell": "(55, 44, 62)",
+            "carried_material": 0,
+            "material_before": 1,
+            "target": "(56, 44, 62)"
+          },
+          {
+            "actor_cell": "(57, 43, 62)",
+            "carried_material": 0,
+            "material_before": 2,
+            "target": "(56, 43, 62)"
+          }
+        ],
+        "planks": 2,
+        "seed": 77777,
+        "stage": "first_plank_batch_complete",
+        "stone_access": "excavation_required",
+        "stone_before_build": 1,
+        "time_scale": 1.0,
+        "tree_cell": "(59, 44, 62)"
+      }
+    ],
+    "time_scale": 1.0
+  },
+  "root": "D:\\GoDot\\blockhold\\.godot\\excavation-return-reset21",
+  "scope": "Private568; focused8CPU3GPU and two long20 cohorts pending. Ordinary three-mine excavation retains a route from return stand to all civilians after removing the two surface supports. No terrain generation/material/speed edits."
+}

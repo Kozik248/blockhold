@@ -1,0 +1,5 @@
+{
+  "wrapper_before_sha256": "ba4a5cdf0e87af0452e22a8fa9e6b749919493a41535c98597138bff77ff564b",
+  "wrapper_sha256": "cb5de52231a9b16dfafde1641e59cbd760a53dad61d5ef9e1e21c39b4043b656",
+  "scope": "Add actual paid occupied-guard physics regression to fast CPU CI8->9. Existing version/timeout/environment/strict report gates unchanged. Workflow remains manual and unpublished."
+}

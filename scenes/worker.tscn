@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://scripts/worker_ai.gd" id="1_worker"]
+[ext_resource type="Script" path="res://scripts/ai/worker_ai.gd" id="1_worker"]
 
 [sub_resource type="StandardMaterial3D" id="Material_worker"]
 albedo_color = Color(0.12, 0.7, 0.4, 1)

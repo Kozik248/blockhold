@@ -1,5 +1,5 @@
 extends "res://tests/camera_control_settings_test.gd"
-const Bindings = preload("res://scripts/camera_bindings.gd")
+const Bindings = preload("res://scripts/system/camera_bindings.gd")
 
 func _key_event(key: int, pressed: bool = true, ctrl: bool = false) -> void:
 	var event := InputEventKey.new()

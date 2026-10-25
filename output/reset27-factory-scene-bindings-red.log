@@ -1,0 +1,221 @@
+EEEEEEEEEEEEEEEEEE..............
+======================================================================
+ERROR: test_all_required_factories_have_actual_scene_indices (test_reference_template_links.SceneBindingsTest.test_all_required_factories_have_actual_scene_indices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 68, in test_all_required_factories_have_actual_scene_indices
+    rows=self.bind();self.assertEqual(len(rows),6);self.assertEqual([r['source_level'] for r in rows],[f'level{i}' for i in range(1,7)])
+         ^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_duplicate_scene_leaf_is_ambiguous (test_reference_template_links.SceneBindingsTest.test_duplicate_scene_leaf_is_ambiguous)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 74, in test_duplicate_scene_leaf_is_ambiguous
+    with self.assertRaises(ValueError):self.bind()
+                                       ^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_duplicate_scene_path_refused (test_reference_template_links.SceneBindingsTest.test_duplicate_scene_path_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 86, in test_duplicate_scene_path_refused
+    with self.assertRaises(ValueError):self.bind()
+                                       ^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_empty_or_nonlist_scene_map_refused (test_reference_template_links.SceneBindingsTest.test_empty_or_nonlist_scene_map_refused) (scenes=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 89, in test_empty_or_nonlist_scene_map_refused
+    with self.subTest(scenes=scenes),self.assertRaises(ValueError):self.bind({'m_Version':'5.6.5f1','scenes':scenes})
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_empty_or_nonlist_scene_map_refused (test_reference_template_links.SceneBindingsTest.test_empty_or_nonlist_scene_map_refused) (scenes=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 89, in test_empty_or_nonlist_scene_map_refused
+    with self.subTest(scenes=scenes),self.assertRaises(ValueError):self.bind({'m_Version':'5.6.5f1','scenes':scenes})
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_empty_or_nonlist_scene_map_refused (test_reference_template_links.SceneBindingsTest.test_empty_or_nonlist_scene_map_refused) (scenes={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 89, in test_empty_or_nonlist_scene_map_refused
+    with self.subTest(scenes=scenes),self.assertRaises(ValueError):self.bind({'m_Version':'5.6.5f1','scenes':scenes})
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_empty_or_nonlist_scene_map_refused (test_reference_template_links.SceneBindingsTest.test_empty_or_nonlist_scene_map_refused) (scenes='Assets/a.unity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 89, in test_empty_or_nonlist_scene_map_refused
+    with self.subTest(scenes=scenes),self.assertRaises(ValueError):self.bind({'m_Version':'5.6.5f1','scenes':scenes})
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_inserted_scene_shifts_indices_instead_of_using_fixed_levels (test_reference_template_links.SceneBindingsTest.test_inserted_scene_shifts_indices_instead_of_using_fixed_levels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 71, in test_inserted_scene_shifts_indices_instead_of_using_fixed_levels
+    self.scenes.insert(0,'Assets/Scenes/Intro.unity');self.assertEqual([r['source_level'] for r in self.bind()],[f'level{i}' for i in range(2,8)])
+                                                                                                   ^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_missing_factory_scene_refused (test_reference_template_links.SceneBindingsTest.test_missing_factory_scene_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 77, in test_missing_factory_scene_refused
+    with self.assertRaises(ValueError):self.bind()
+                                       ^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_scene_paths_require_inert_local_assets_names (test_reference_template_links.SceneBindingsTest.test_scene_paths_require_inert_local_assets_names) (value='../PropsFactory.unity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 83, in test_scene_paths_require_inert_local_assets_names
+    with self.subTest(value=value),self.assertRaises(ValueError):self.bind({'m_Version':'5.6.5f1','scenes':[value,*self.scenes]})
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_scene_paths_require_inert_local_assets_names (test_reference_template_links.SceneBindingsTest.test_scene_paths_require_inert_local_assets_names) (value='Assets/../PropsFactory.unity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 83, in test_scene_paths_require_inert_local_assets_names
+    with self.subTest(value=value),self.assertRaises(ValueError):self.bind({'m_Version':'5.6.5f1','scenes':[value,*self.scenes]})
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_scene_paths_require_inert_local_assets_names (test_reference_template_links.SceneBindingsTest.test_scene_paths_require_inert_local_assets_names) (value='C:/PropsFactory.unity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 83, in test_scene_paths_require_inert_local_assets_names
+    with self.subTest(value=value),self.assertRaises(ValueError):self.bind({'m_Version':'5.6.5f1','scenes':[value,*self.scenes]})
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_scene_paths_require_inert_local_assets_names (test_reference_template_links.SceneBindingsTest.test_scene_paths_require_inert_local_assets_names) (value='Assets/x\n.unity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 83, in test_scene_paths_require_inert_local_assets_names
+    with self.subTest(value=value),self.assertRaises(ValueError):self.bind({'m_Version':'5.6.5f1','scenes':[value,*self.scenes]})
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_scene_paths_require_inert_local_assets_names (test_reference_template_links.SceneBindingsTest.test_scene_paths_require_inert_local_assets_names) (value=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 83, in test_scene_paths_require_inert_local_assets_names
+    with self.subTest(value=value),self.assertRaises(ValueError):self.bind({'m_Version':'5.6.5f1','scenes':[value,*self.scenes]})
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_unsupported_unity_schema_refused (test_reference_template_links.SceneBindingsTest.test_unsupported_unity_schema_refused) (version='5.6.4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 80, in test_unsupported_unity_schema_refused
+    with self.subTest(version=version),self.assertRaises(ValueError):self.bind({'m_Version':version,'scenes':self.scenes})
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_unsupported_unity_schema_refused (test_reference_template_links.SceneBindingsTest.test_unsupported_unity_schema_refused) (version='2026')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 80, in test_unsupported_unity_schema_refused
+    with self.subTest(version=version),self.assertRaises(ValueError):self.bind({'m_Version':version,'scenes':self.scenes})
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_unsupported_unity_schema_refused (test_reference_template_links.SceneBindingsTest.test_unsupported_unity_schema_refused) (version=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 80, in test_unsupported_unity_schema_refused
+    with self.subTest(version=version),self.assertRaises(ValueError):self.bind({'m_Version':version,'scenes':self.scenes})
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+======================================================================
+ERROR: test_unsupported_unity_schema_refused (test_reference_template_links.SceneBindingsTest.test_unsupported_unity_schema_refused) (version=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 80, in test_unsupported_unity_schema_refused
+    with self.subTest(version=version),self.assertRaises(ValueError):self.bind({'m_Version':version,'scenes':self.scenes})
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in bind
+    return reader.factory_scene_bindings({'m_Version':'5.6.5f1','scenes':self.scenes} if settings is None else settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'factory_scene_bindings'
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.010s
+
+FAILED (errors=18)

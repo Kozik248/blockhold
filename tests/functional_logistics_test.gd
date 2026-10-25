@@ -1,12 +1,12 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Built stockpiles, physical bootstrap materials and shared reservation safety.
 ## Run with --headless --path . --script res://tests/functional_logistics_test.gd.
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const STOCKPILE: Catalog.BlockType = Catalog.BlockType.STOCKPILE
 const DT := 1.0 / 60.0
 const ORIGINAL_STOCKPILE := Vector3i(2, 0, 2)

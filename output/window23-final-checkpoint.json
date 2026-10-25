@@ -1,0 +1,38 @@
+{
+  "at_utc": "2026-10-23T21:14:13.069726+00:00",
+  "window": 23,
+  "primary_used_percent": 92,
+  "primary_resets_at": 1792801002,
+  "bounded_window_completed": true,
+  "whole_plan_completed": false,
+  "main_source_count": 579,
+  "source_hashes_verified": true,
+  "source_archive": "output/reset23-minimum-defender-final-sources.zip",
+  "source_archive_sha256": "30f7d808f1151c777c7bcb6cfaf91bf80be837ccdd7dc02cb163d88ba5a74eba",
+  "main_acceptance": "output/resume-2026-10-23-reset23-minimum-defender-acceptance.json",
+  "visual_acceptance": "output/reset23-minimum-defender-main-visual-review.json",
+  "windows_acceptance": "output/resume-2026-10-23-reset23-windows579-release-acceptance.json",
+  "ci_current579": "accepted",
+  "full_frozen573_at_stop": {
+    "headless": {
+      "report": ".godot/coherent-validation573-reset22/output/reset22-current573-full-headless.json",
+      "selected": 283,
+      "completed": 193,
+      "passed": 193,
+      "failed": 0,
+      "run_passed": null,
+      "source_changed": null
+    },
+    "gpu": {
+      "report": ".godot/coherent-validation573-reset22/output/reset22-current573-full-gpu.json",
+      "selected": 108,
+      "completed": 108,
+      "passed": 108,
+      "failed": 0,
+      "run_passed": true,
+      "source_changed": false
+    }
+  },
+  "full_current579": "Prepared 285 CPU + 110 GPU; requires actual reports before acceptance. Waiting starter exits when window inactive.",
+  "next_guide": "output/reset23-final-resume-guide.md"
+}

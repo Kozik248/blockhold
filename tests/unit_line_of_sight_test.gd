@@ -1,5 +1,5 @@
 extends SceneTree
-const Vision = preload("res://scripts/unit_line_of_sight.gd")
+const Vision = preload("res://scripts/combat/unit_line_of_sight.gd")
 class GeometryWorld extends Node3D:
 	var boxes: Dictionary = {}
 	func get_voxel_material(cell: Vector3i) -> int: return 2 if boxes.has(cell) else 0

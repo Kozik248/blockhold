@@ -1,5 +1,5 @@
 extends SceneTree
-const Health = preload("res://scripts/unit_health_values.gd")
+const Health = preload("res://scripts/combat/unit_health_values.gd")
 var checks := 0
 var failures := 0
 func _check(ok: bool, message: String) -> void:

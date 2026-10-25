@@ -1,0 +1,14 @@
+{
+  "checks": 20,
+  "facts": {
+    "blocker_cell": "(7, 0, 5)",
+    "defend_kind": 3,
+    "enemy_health_after": 55.0,
+    "enemy_health_before": 80.0,
+    "guard": "(7, 0, 5)",
+    "paid_sword_id": 5,
+    "worker_cell": "(8, 0, 5)",
+    "worker_state": 9
+  },
+  "failures": 0
+}

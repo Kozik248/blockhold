@@ -1,8 +1,8 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")
@@ -69,8 +69,8 @@ func _case(rotation: int) -> void:
 	enemy = world.resolve_entity(enemy_id) as EnemyAI
 	_check(worker != null and enemy != null and worker.health == worker_health-enemy.melee_damage
 		and enemy.health == enemy_health-worker.knight_damage and CombatRules.can_melee(worker,enemy),"restored original actors retain health and free portal contact")
-	if FileAccess.file_exists("res://scripts/contact_visibility.gd"):
-		var visibility: GDScript = load("res://scripts/contact_visibility.gd")
+	if FileAccess.file_exists("res://scripts/system/contact_visibility.gd"):
+		var visibility: GDScript = load("res://scripts/system/contact_visibility.gd")
 		var placement := C.placement_transform(C.BlockType.GATE_OPEN,rotation,gate)
 		_check(not visibility.clear_segment(world,placement*Vector3(0.075,0.85,-0.5),placement*Vector3(0.075,0.85,0.5)),"real frame post blocks an exact segment")
 		_check(not visibility.clear_segment(world,placement*Vector3(0.5,1.85,-0.5),placement*Vector3(0.5,1.85,0.5)),"real upper beam blocks a raised segment")

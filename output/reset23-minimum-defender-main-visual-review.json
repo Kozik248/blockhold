@@ -1,0 +1,14 @@
+{
+  "accepted": true,
+  "reviewed_at_utc": "2026-10-23T20:48:14.002249+00:00",
+  "image": "D:\\GoDot\\blockhold\\output\\natural_first_defender_render_test-paid.png",
+  "sha256": "10fe9472a42394b6e98df6036c685cdb4fd936b4da21f18b9129342f72f30c30",
+  "acceptance": "output/resume-2026-10-23-reset23-minimum-defender-acceptance.json",
+  "acceptance_sha256": "5f6ec66a88a0989bed39e259b2f66e42088f0eb46b837b509626026664998586",
+  "source_count": 579,
+  "worker_sha256": "0edfdb68a964c6770a2cc46be814406324ae95e6803775f8d9ea43c67e03d4f3",
+  "guide_sha256": "573db4c49a1b0530dfe22b4354e0b9d1c79b8707e812b835e15d6114780191da",
+  "natural_test_sha256": "7d39dad4d5f18166bfd52f4990a1f0650134f027b89a595ac6e0de7df7fc7c80",
+  "review": "Viewed exact main579 native45/-65degree frame: full paid blue knight with visible sword/shield on original natural terrain beside rack, original civilian and functional station visible; HUD3civilians1military,100HP,Sandbox04:40. Help collapsed via normal toggle, pause closed by normal Resume. Earlier low-angle image retained separately; no foliage hiding paid knight in accepted final view.",
+  "scope": "Natural Sandbox first-defender frame after exact paid equipment/four-ID SaveLoad; not Invasion victory."
+}

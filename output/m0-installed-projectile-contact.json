@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "origin": "installed_projectile_contact_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.AI.KinematicProjectile::InitBeforeSpawn": {
+      "rva": 644956,
+      "facts": {
+        "initial_assignments": {
+          "Attacker": "argument4 via network setter",
+          "Target": "argument5",
+          "aimOrigin": "argument2",
+          "FiredPosition": "argument1 via network setter",
+          "FiredVelocity": "argument3 via network setter"
+        },
+        "start_collision_true": "recompute argument3 via ComputeFiringVelocity and replace argument1 with start-hit point before setting transform and final network fields",
+        "archetype_template_fields_by_numeric_id": {
+          "0": "ThrownRock",
+          "1": "MagicProjectile",
+          "2": "Arrow",
+          "3": "Bolt",
+          "4": "WarlockBlast",
+          "5": "ArtificerShot",
+          "6": "AlchemistBomb"
+        },
+        "other_archetype_template": "Arrow",
+        "template_copy_call": "selected_template.CopyTo(ref self.Attack, self, argument4)",
+        "last_integer_argument_read_in_body": false,
+        "runtime_attack_values": null
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::FireAt": {
+      "rva": 644820,
+      "facts": {
+        "ordered_standard_path": [
+          "RequestComponent",
+          "ComputeFiringVelocity",
+          "GetInaccurateVelocity",
+          "InitBeforeSpawn",
+          "component.enabled = true",
+          "return component"
+        ],
+        "optional_editor_debug_between_velocity_and_inaccuracy": true,
+        "actual_shot_or_hit_observed": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::CheckCollisions": {
+      "rva": 646456,
+      "facts": {
+        "server_inactive_returns": false,
+        "travel_distance_expression": "GetVelocity().magnitude * delta",
+        "expected_collision_arguments": [
+          "current_position",
+          "velocity",
+          "0.0",
+          "travel_distance",
+          "1.0",
+          "LayerCollisionMask",
+          "cached predicate",
+          "self"
+        ],
+        "predicate": "KinematicProjectile.<CheckCollisions>m__0",
+        "nonnull_trajectory": "HandleCollision(trajectory.hit), then return true",
+        "null_trajectory_returns": false,
+        "ComputeExpectedCollision_internals_verified": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::AcceptCollision": {
+      "rva": 646040,
+      "facts": {
+        "priority_branch_gate": "IgnoreOtherCollisions AND Target is not IsNullOrReleased",
+        "priority_branch_matching_target_returns": true,
+        "priority_branch_other_hit": "Dot(Flatten(Target.position - hit.point), Flatten(FiredVelocity)) < 0",
+        "ordinary_branch_gate": "ArrowShootThroughAllies AND Attacker is not Unity-null",
+        "ordinary_branch_matching_target_returns": true,
+        "ordinary_branch_other_hit": "NOT IsAllied(Attacker, significant hit parent game object)",
+        "ordinary_branch_without_gate_returns": true,
+        "runtime_ArrowShootThroughAllies": null,
+        "runtime_IgnoreOtherCollisions": null
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::HandleCollision": {
+      "rva": 646596,
+      "facts": {
+        "origin_self_hit": "return before ProcessCollision, signals or destruction",
+        "ordered_other_hit": [
+          "ProcessCollision(hit)",
+          "ImpactSignal.Invoke(hit.point)",
+          "CallEventHitTarget()"
+        ],
+        "DestroyOnHit_true": "NetworkServer.UnSpawn(gameObject), then pooled Release unless already IsNullOrReleased",
+        "DestroyOnHit_false": "Deactivate()",
+        "damage_amount_or_recovery_observed": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::HittingItself": {
+      "rva": 646716,
+      "facts": {
+        "origin_source": "get_Origin()",
+        "origin_not_Unity_null": "hit.collider.transform.IsChildOf(origin.transform)",
+        "origin_Unity_null_returns": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::GetImpactVector": {
+      "rva": 645360,
+      "facts": {
+        "garnotteCollider_Unity_truth": "normalized Flatten(GetVelocity())",
+        "otherwise": "normalized GetVelocity()",
+        "impulse_magnitude_not_established": true
+      }
+    },
+    "Brix.Utils.ProjectilePhysics::ComputeFlightDuration": {
+      "rva": 2113800,
+      "facts": {
+        "expression": "Sqrt(displacement.Vector3.sqrMagnitude / initial_velocity.XZ.Vector2.sqrMagnitude)",
+        "displacement_includes_y": true,
+        "denominator_uses_only_initial_x_z": true,
+        "zero_denominator_guard_in_body": false,
+        "actual_flight_duration_observed": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::<CheckCollisions>m__0": {
+      "rva": 647780,
+      "facts": {
+        "operation": "argument1.AcceptCollision(argument0)",
+        "delegate_executed_by_reader": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::get_Origin": {
+      "rva": 644812,
+      "facts": {
+        "source_field": "KinematicProjectile.Attacker"
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::ProcessCollision": {
+      "rva": 647000,
+      "facts": {
+        "attack_target": "SignificantParent.Of(hit)",
+        "attacker_present": "RevealAttackerToTargets before Attack.Apply",
+        "Attack_Apply_called_after_attacker_gate": true,
+        "after_apply": "Explode if explosif; else TryStick if sticky; else Physicalize when absent or sticking failed",
+        "PlayArcherSound_after_collision_path": true,
+        "Attack_Apply_and_explosion_damage_internals_verified": false
+      }
+    },
+    "Brix.Game.AI.AttackTemplate::CopyTo": {
+      "rva": 642060,
+      "facts": {
+        "operation": "dereference ref Attack, call existingAttack.Set(projectile, attacker, selected_template), discard returned value",
+        "overload_selected_by_call_signature": true,
+        "allocation_or_damage_values_established": false
+      }
+    }
+  },
+  "notes": [
+    "Only closed checked control/dataflow, exact call overloads and method locators are exported. Game methods and delegates are never executed.",
+    "Initialization chooses a template by numeric archetype, then copies through the existing Attack reference. The last integer argument is not read in this body; no weapon Power-to-HP interpretation is made.",
+    "Collision acceptance depends on explicit flags, significant parents, target and affiliation. Current runtime flag values, ComputeExpectedCollision internals, Attack.Apply damage and recovery logistics remain unverified.",
+    "ComputeFlightDuration uses full three-dimensional displacement squared divided by horizontal initial velocity squared. No zero-denominator guard exists in this method; this is a static formula, not a measured trajectory.",
+    "No prototype balance, default class, ammo ownership or game save is changed by this reader."
+  ],
+  "runtime_shot_hit_damage_or_ammo_recovery_observed": false
+}

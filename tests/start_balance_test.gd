@@ -1,8 +1,8 @@
 extends SceneTree
 ## Real default-scene population/reset checks, not a separate mock generator.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 var _checks := 0
 var _failures := 0
 

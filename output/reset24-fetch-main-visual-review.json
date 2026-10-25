@@ -1,0 +1,11 @@
+{
+  "at_utc": "2026-10-24T00:58:56.068130+00:00",
+  "accepted": true,
+  "source_count": 583,
+  "acceptance_sha256": "993bce2de863bf823b2b5c454d4355c1e86f8ee147de16e6427c7737286ba2db",
+  "image": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-025426-785\\fetch_access_render_test\\artifacts\\fetch-access.png",
+  "sha256": "1db1bb32cc6185bd08dfb88c4107e6fa3224d8c5b85d6b92d214b7d8e982f18f",
+  "review": "Viewed actual main583 native capture: two original controlled civilians visible, moving worker carries the withdrawn plank, Forge/pallet engineering fixture and CRAFT HUD visible,1280x720 UI fits without Pause overlay. The stopped holder location, exact ore/plank IDs, owner and changed access are asserted in20 native checks; coordinate ownership is not inferred from pixels. No natural-gameplay or art-quality claim.",
+  "gpu_report": "output/reset24-fetch-main-gpu.json",
+  "gpu_report_sha256": "f1648c58c260234a56a80daf22164e2eb88e96197208355bb11420c63ebc450c"
+}

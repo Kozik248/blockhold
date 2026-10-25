@@ -1,0 +1,18 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\training-earned-defend-replay-v2-cpu-reset27",
+  "snapshot_manifest": ".godot\\training-earned-defend-replay-v2-cpu-reset27\\output\\snapshot-manifest.json",
+  "main_sources": 601,
+  "auxiliary_metadata": 550,
+  "diagnostic_sha256": {
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "diagnostics/training-first-scenario.gd": "6d7a8f2f94cc56334868a5ddfe334b309c964110e78c39342cbc89cece73289c",
+    "diagnostics/training-earned-defend-replay.gd": "a8f4ad294e105f8a77fa8afc08be0992309d9d309b68899d4740449fc505b4e3"
+  },
+  "input": "diagnostics\\input\\earned-army.var",
+  "input_sha256": "909f6e7c076216061588b4a852c65435ebc66ef691eb195b0190c9fb69d96722",
+  "source_failed_attempt": "output/reset27-training-natural-cpu-defeat-result.json",
+  "scope": "Strategy-only earned675s checkpoint continuation, ordinary Defend retained instead of conversion to Hold. Fresh-run victory and causal claims remain unproven.",
+  "harness_fix": "Resume before issuing ordinary Defend; old attempt incorrectly issued commands during pause and is retained."
+}

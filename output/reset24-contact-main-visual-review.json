@@ -1,0 +1,9 @@
+{
+  "accepted": true,
+  "at_utc": "2026-10-24T01:43:37.791888+00:00",
+  "acceptance_sha256": "a78fe4cb864198156434ff39b2a4ae34de6201f1336de7d8092efe2542eae9c6",
+  "source_count": 588,
+  "image": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-034039-922\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png",
+  "sha256": "ed38b14f946012a1fa5351ee4aa09aa54c18be151efbc0be555720581a3c08a7",
+  "review": "Explicitly viewed actual main588 native frame: all3 equipped blue knights surround red stationary1000HP engineering dummy, whole bodies above task HUD, no Pause overlay.37 native assertions include simultaneous melee, positive swords/Load and projected body points clear of HUD. Dummy value is test-only; production runtime unchanged from final586."
+}

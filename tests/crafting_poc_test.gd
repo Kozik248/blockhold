@@ -2,10 +2,10 @@ extends SceneTree
 ## Resource conservation, exclusive production and the first-warehouse bootstrap.
 ## --headless --path . --script res://tests/crafting_poc_test.gd
 
-const I = preload("res://scripts/structural_integrity_manager.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
 const STATION := Vector3i(6, 1, 5)

@@ -1,0 +1,46 @@
+{
+  "accepted_at_utc": "2026-10-23T20:23:55.584207+00:00",
+  "scope": "Real Windows CreateFileW reader without FILE_SHARE_DELETE; no fabricated IO exception. Old controller fails actual atomic replace; new controller succeeds after reader closes and bounded persistent lock fails preserving both documents.",
+  "old_controller_sha256": "71abb4b2eb357b838cdc2ca2ff91ec1988eb54d5853619a3aec18f317f7e20d9",
+  "new_controller_sha256": "44e1b567875e6155a039c79afbbd5c984df01ff56a6e0212714437e03a163dc1",
+  "old_failure": {
+    "type": "PermissionError",
+    "winerror": 5
+  },
+  "transient_success": {
+    "attempts": [
+      {
+        "success": false,
+        "winerror": 5
+      },
+      {
+        "success": false,
+        "winerror": 5
+      },
+      {
+        "success": false,
+        "winerror": 5
+      },
+      {
+        "success": true
+      }
+    ],
+    "elapsed_seconds": 0.15600000019185245,
+    "old_document_intact_while_reader_held": true,
+    "new_document_complete_after_release": true,
+    "temporary_removed_on_success": true
+  },
+  "persistent_lock": {
+    "attempts": 20,
+    "winerror": 5,
+    "elapsed_seconds": 3.6409999998286366,
+    "old_document_unchanged": true,
+    "temporary_new_document_preserved": true,
+    "bounded_failure": true
+  },
+  "whole_plan_completed": false,
+  "evidence_archive": {
+    "path": "output/reset23-checkpoint-atomic-evidence.zip",
+    "sha256": "1cbd282d3fe389d33d0377daa6909f1f16aa337c98ee9f7b50624c68afb76370"
+  }
+}

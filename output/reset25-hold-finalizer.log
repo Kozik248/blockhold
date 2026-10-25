@@ -1,0 +1,2 @@
+MAIN592 Hold integrated; verifying actual CPU/GPU ['scripts/game_command.gd', 'scripts/player_controller.gd', 'scripts/save_state_validator.gd', 'scripts/unit_order.gd', 'scripts/unit_orders_panel.gd', 'scripts/unit_selection_details.gd', 'scripts/voxel_world_manager.gd', 'scripts/worker_ai.gd', 'scripts/worker_hold_combat.gd', 'tests/hold_position_physics_test.gd', 'tests/hold_position_render_test.gd', 'tests/hold_ranged_physics_test.gd', 'tests/run_regression.ps1']
+ACCEPTED Hold592 functional; native main review pending

@@ -1,0 +1,87 @@
+{
+  "stopped_at_utc": "2026-10-19T19:34:02.823712+00:00",
+  "primary_resets_at": 1792450386,
+  "used_percent": 92,
+  "remaining_percent": 8,
+  "main_source_count": 483,
+  "main_mutated_this_window": false,
+  "plan_completed": false,
+  "prepared_refund_source_count": 486,
+  "prepared_furnace_source_count": 501,
+  "prepared_class_source_count": 505,
+  "reports_at_cutoff": {
+    ".godot\\refund-recovery-reset13\\output\\reset13-refund-full-v3-headless.json": {
+      "selected": 240,
+      "completed": 240,
+      "passed": 238,
+      "failed": 2,
+      "source_changed": false,
+      "failures": [
+        {
+          "test": "async_chunks_test.gd",
+          "timed_out": true,
+          "summary": []
+        },
+        {
+          "test": "castle_build_physics_test.gd",
+          "timed_out": true,
+          "summary": []
+        }
+      ]
+    },
+    ".godot\\refund-recovery-reset13\\output\\reset13-refund-full-v3-gpu.json": {
+      "selected": 83,
+      "completed": 83,
+      "passed": 82,
+      "failed": 1,
+      "source_changed": false,
+      "failures": [
+        {
+          "test": "castle_build_render_test.gd",
+          "timed_out": true,
+          "summary": []
+        }
+      ]
+    },
+    ".godot\\refund-recovery-reset13\\output\\reset13-refund-retry-headless.json": {
+      "selected": 2,
+      "completed": 1,
+      "passed": 1,
+      "failed": 0,
+      "source_changed": null,
+      "failures": []
+    },
+    ".godot\\refund-recovery-reset13\\output\\reset13-refund-retry-gpu.json": {
+      "selected": 1,
+      "completed": 1,
+      "passed": 1,
+      "failed": 0,
+      "source_changed": false,
+      "failures": []
+    },
+    ".godot\\heat-processing-reset12\\output\\reset13-furnace-full-v10-headless.json": {
+      "selected": 248,
+      "completed": 88,
+      "passed": 88,
+      "failed": 0,
+      "source_changed": null,
+      "failures": []
+    },
+    ".godot\\heat-processing-reset12\\output\\reset13-furnace-full-v10-gpu.json": {
+      "selected": 85,
+      "completed": 85,
+      "passed": 85,
+      "failed": 0,
+      "source_changed": false,
+      "failures": []
+    }
+  },
+  "active_or_waiting_native_sessions": {
+    "reset13_refund_cpu_retry_waiter": 30263,
+    "reset13_furnace_cpu": 81287,
+    "reset13_furnace_gpu": 35919,
+    "reset13_class_cpu_waiter": 43634,
+    "reset13_class_gpu_waiter": 42161
+  },
+  "next_guide": "output/reset13-live-resume-guide.md"
+}

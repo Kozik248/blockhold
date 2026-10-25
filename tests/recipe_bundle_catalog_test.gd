@@ -1,5 +1,5 @@
 extends SceneTree
-const E = preload("res://scripts/economy_catalog.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
 const Recipes = preload("res://tests/station_recipe_fixture.gd")
 var checks := 0
 var failures := 0

@@ -1,0 +1,50 @@
+{
+  "active": {
+    "carpenter": "(63, 37, 65)",
+    "completed": true,
+    "elapsed_game_seconds": 13.8166666666669,
+    "logs": 2,
+    "mine_results": [
+      {
+        "actor_cell": "(64, 36, 64)",
+        "carried_material": 0,
+        "material_before": 2,
+        "target": "(64, 37, 63)"
+      }
+    ],
+    "planks": 2,
+    "seed": 2,
+    "stage": "first_plank_batch_complete",
+    "stone_access": "direct",
+    "stone_before_build": 1,
+    "time_scale": 1.0,
+    "tree_cell": "(62, 36, 65)"
+  },
+  "checks": 35,
+  "failures": 0,
+  "producer": "res://tests/loose_resource_reachability_render_test.gd",
+  "rows": [
+    {
+      "carpenter": "(63, 37, 65)",
+      "completed": true,
+      "elapsed_game_seconds": 13.8166666666669,
+      "logs": 2,
+      "mine_results": [
+        {
+          "actor_cell": "(64, 36, 64)",
+          "carried_material": 0,
+          "material_before": 2,
+          "target": "(64, 37, 63)"
+        }
+      ],
+      "planks": 2,
+      "seed": 2,
+      "stage": "first_plank_batch_complete",
+      "stone_access": "direct",
+      "stone_before_build": 1,
+      "time_scale": 1.0,
+      "tree_cell": "(62, 36, 65)"
+    }
+  ],
+  "time_scale": 1.0
+}

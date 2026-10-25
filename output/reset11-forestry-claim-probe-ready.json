@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-10-19T08:23:57.482496+00:00",
+  "exit_code": 1,
+  "probe_sha256": "4061a46f17b45b102c500b687ff4c96593565699199c34561303dcd263635298",
+  "task_manager_sha256": "4a4b8468e2a64988b05ef95d65e0c48b8064cc6111e14d4665d0e92a1ebe85bd",
+  "command": [
+    "D:\\SteamLibrary\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe",
+    "--headless",
+    "--path",
+    "D:\\GoDot\\blockhold\\.godot\\fiber-production-reset10",
+    "--script",
+    "res://.godot/forestry_claim_probe.gd"
+  ],
+  "purpose": "eligible loose fiber during active harvest: one-claim invariant",
+  "frozen_matrix_sources_modified": false
+}

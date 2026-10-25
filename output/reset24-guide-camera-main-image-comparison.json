@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-10-24T01:26:07.561770+00:00",
+  "acceptance_sha256": "489dd7e2823077711455ecd7239bb3cac3436f29d42027b498a45b75b5439e3c",
+  "images": {
+    "combat-approaches.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-031638-180\\combat_approach_render_test\\artifacts\\combat-approaches.png",
+      "sha256": "c5160fa6d428b61e219b94d33bb63ce4db636e2ea96a617b9e1b05051b161622",
+      "identical_to_explicitly_viewed_candidate": false
+    },
+    "escrow-live-refund.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-031638-180\\escrow_exit_render_test\\artifacts\\escrow-live-refund.png",
+      "sha256": "fe48514498a3dc58fa9b6a3e6f166a7d0c938ddb11089eede574cc97c1811534",
+      "identical_to_explicitly_viewed_candidate": true
+    },
+    "fetch-access.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-031638-180\\fetch_access_render_test\\artifacts\\fetch-access.png",
+      "sha256": "69a287acaff55e922fa0ed2d440eeccafc95b6254f286fd6da646a8fc368f7bc",
+      "identical_to_explicitly_viewed_candidate": true
+    },
+    "automatic-warehouse-guidance.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-031638-180\\first_game_help_input_test\\artifacts\\automatic-warehouse-guidance.png",
+      "sha256": "de5a00575120c348464a49f687c3a0e084e531ab59310c080bac74c6a907dfb8",
+      "identical_to_explicitly_viewed_candidate": true
+    }
+  },
+  "need_explicit_review": [
+    "D:\\GoDot\\blockhold\\.godot\\regression\\20261024-031638-180\\combat_approach_render_test\\artifacts\\combat-approaches.png"
+  ]
+}

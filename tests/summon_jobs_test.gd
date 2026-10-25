@@ -1,10 +1,10 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Ore ownership, ritual timing and cancellation; Jolt has a separate full-chain suite.
-const Tasks = preload("res://scripts/task_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
 const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const DT := 1.0 / 60.0
 var _checks := 0
 var _failures := 0

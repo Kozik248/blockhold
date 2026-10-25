@@ -1,8 +1,8 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Definition = preload("res://scripts/block_definition.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Definition = preload("res://scripts/economy/block_definition.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 const CUSTOM: C.BlockType = 42 as C.BlockType
 var checks := 0
 var failures := 0

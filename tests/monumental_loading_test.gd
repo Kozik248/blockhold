@@ -1,7 +1,7 @@
 extends SceneTree
 ## Loading is a lifecycle boundary: cancelled jobs cannot resurrect an old map.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 var _checks := 0
 var _failures := 0
 var _ready_count := 0

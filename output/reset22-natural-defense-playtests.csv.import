@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bxrohdadob20u"
+
+[deps]
+
+files=["res://output/reset22-natural-defense-playtests.source.translation", "res://output/reset22-natural-defense-playtests.seed.translation", "res://output/reset22-natural-defense-playtests.layout.translation", "res://output/reset22-natural-defense-playtests.checks.translation", "res://output/reset22-natural-defense-playtests.failures.translation", "res://output/reset22-natural-defense-playtests.first.translation", "res://output/reset22-natural-defense-playtests.first.translation", "res://output/reset22-natural-defense-playtests.guard.translation", "res://output/reset22-natural-defense-playtests.reinforcements.translation", "res://output/reset22-natural-defense-playtests.outcome.translation", "res://output/reset22-natural-defense-playtests.end.translation", "res://output/reset22-natural-defense-playtests.spawned.translation", "res://output/reset22-natural-defense-playtests.defeated.translation", "res://output/reset22-natural-defense-playtests.crystal.translation", "res://output/reset22-natural-defense-playtests.canonical.translation"]
+
+source_file="res://output/reset22-natural-defense-playtests.csv"
+dest_files=["res://output/reset22-natural-defense-playtests.source.translation", "res://output/reset22-natural-defense-playtests.seed.translation", "res://output/reset22-natural-defense-playtests.layout.translation", "res://output/reset22-natural-defense-playtests.checks.translation", "res://output/reset22-natural-defense-playtests.failures.translation", "res://output/reset22-natural-defense-playtests.first.translation", "res://output/reset22-natural-defense-playtests.first.translation", "res://output/reset22-natural-defense-playtests.guard.translation", "res://output/reset22-natural-defense-playtests.reinforcements.translation", "res://output/reset22-natural-defense-playtests.outcome.translation", "res://output/reset22-natural-defense-playtests.end.translation", "res://output/reset22-natural-defense-playtests.spawned.translation", "res://output/reset22-natural-defense-playtests.defeated.translation", "res://output/reset22-natural-defense-playtests.crystal.translation", "res://output/reset22-natural-defense-playtests.canonical.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

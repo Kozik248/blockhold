@@ -1,0 +1,6 @@
+PASS [1/6] automatic_targeting_physics_test.gd (10,18s)
+PASS [2/6] game_command_test.gd (6,33s)
+PASS [3/6] hold_position_physics_test.gd (19,53s)
+PASS [4/6] hold_ranged_physics_test.gd (31,42s)
+PASS [5/6] reference_catalog_test.gd (2,99s)
+PASS [6/6] unit_order_test.gd (8,39s)

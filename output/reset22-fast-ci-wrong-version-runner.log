@@ -1,0 +1,5 @@
+Exception: D:\GoDot\blockhold\tools\run_fast_ci.ps1:31
+Line |
+  31 |          throw "Godot version mismatch. Expected $ExpectedEngineVersio …
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Godot version mismatch. Expected 0.0.invalid-test, got 4.7.2.stable.steam.ed1daf0bf. No suite started.

@@ -1,0 +1,113 @@
+{
+	"all_assertions_passed": true,
+	"cases": [
+		{
+			"actual_window_size": "(1280, 720)",
+			"card_rect": "[P: (678.0, 132.0), S: (540.0, 801.0)]",
+			"quit_rect": "[P: (710.0, 843.0), S: (476.0, 58.0)]",
+			"requested_resolution": "(1280, 720)",
+			"scroll_vertical": 0,
+			"ui_scale": 0.75,
+			"visible_rect": "[P: (0.0, 0.0), S: (1896.0, 1066.667)]"
+		},
+		{
+			"actual_window_size": "(1280, 720)",
+			"card_rect": "[P: (441.0, 12.0), S: (540.0, 776.0)]",
+			"quit_rect": "[P: (473.0, 698.0), S: (468.0, 58.0)]",
+			"requested_resolution": "(1280, 720)",
+			"scroll_vertical": 25,
+			"ui_scale": 1.0,
+			"visible_rect": "[P: (0.0, 0.0), S: (1422.0, 800.0)]"
+		},
+		{
+			"actual_window_size": "(1280, 720)",
+			"card_rect": "[P: (298.0, 12.0), S: (540.0, 616.0)]",
+			"quit_rect": "[P: (330.0, 538.0), S: (468.0, 58.0)]",
+			"requested_resolution": "(1280, 720)",
+			"scroll_vertical": 185,
+			"ui_scale": 1.25,
+			"visible_rect": "[P: (0.0, 0.0), S: (1137.6, 640.0)]"
+		},
+		{
+			"actual_window_size": "(1280, 720)",
+			"card_rect": "[P: (204.0, 12.0), S: (540.0, 509.3333)]",
+			"quit_rect": "[P: (236.0, 432.0), S: (468.0, 58.0)]",
+			"requested_resolution": "(1280, 720)",
+			"scroll_vertical": 291,
+			"ui_scale": 1.5,
+			"visible_rect": "[P: (0.0, 0.0), S: (948.0, 533.3333)]"
+		},
+		{
+			"actual_window_size": "(1872, 976)",
+			"card_rect": "[P: (752.0, 132.0), S: (540.0, 801.0)]",
+			"quit_rect": "[P: (784.0, 843.0), S: (476.0, 58.0)]",
+			"requested_resolution": "(1920, 1080)",
+			"scroll_vertical": 0,
+			"ui_scale": 0.75,
+			"visible_rect": "[P: (0.0, 0.0), S: (2045.333, 1066.667)]"
+		},
+		{
+			"actual_window_size": "(1872, 976)",
+			"card_rect": "[P: (497.0, 12.0), S: (540.0, 776.0)]",
+			"quit_rect": "[P: (529.0, 698.0), S: (468.0, 58.0)]",
+			"requested_resolution": "(1920, 1080)",
+			"scroll_vertical": 25,
+			"ui_scale": 1.0,
+			"visible_rect": "[P: (0.0, 0.0), S: (1534.0, 800.0)]"
+		},
+		{
+			"actual_window_size": "(1872, 976)",
+			"card_rect": "[P: (343.0, 12.0), S: (540.0, 616.0)]",
+			"quit_rect": "[P: (375.0, 538.0), S: (468.0, 58.0)]",
+			"requested_resolution": "(1920, 1080)",
+			"scroll_vertical": 185,
+			"ui_scale": 1.25,
+			"visible_rect": "[P: (0.0, 0.0), S: (1227.2, 640.0)]"
+		},
+		{
+			"actual_window_size": "(1872, 976)",
+			"card_rect": "[P: (241.0, 12.0), S: (540.0, 509.3333)]",
+			"quit_rect": "[P: (273.0, 432.0), S: (468.0, 58.0)]",
+			"requested_resolution": "(1920, 1080)",
+			"scroll_vertical": 291,
+			"ui_scale": 1.5,
+			"visible_rect": "[P: (0.0, 0.0), S: (1022.667, 533.3333)]"
+		},
+		{
+			"actual_window_size": "(640, 480)",
+			"card_rect": "[P: (583.0, 239.0), S: (540.0, 801.0)]",
+			"quit_rect": "[P: (615.0, 950.0), S: (476.0, 58.0)]",
+			"requested_resolution": "(640, 480)",
+			"scroll_vertical": 0,
+			"ui_scale": 0.75,
+			"visible_rect": "[P: (0.0, 0.0), S: (1706.667, 1280.0)]"
+		},
+		{
+			"actual_window_size": "(640, 480)",
+			"card_rect": "[P: (370.0, 79.0), S: (540.0, 801.0)]",
+			"quit_rect": "[P: (402.0, 790.0), S: (476.0, 58.0)]",
+			"requested_resolution": "(640, 480)",
+			"scroll_vertical": 0,
+			"ui_scale": 1.0,
+			"visible_rect": "[P: (0.0, 0.0), S: (1280.0, 960.0)]"
+		},
+		{
+			"actual_window_size": "(640, 480)",
+			"card_rect": "[P: (242.0, 12.0), S: (540.0, 744.0)]",
+			"quit_rect": "[P: (274.0, 666.0), S: (468.0, 58.0)]",
+			"requested_resolution": "(640, 480)",
+			"scroll_vertical": 57,
+			"ui_scale": 1.25,
+			"visible_rect": "[P: (0.0, 0.0), S: (1024.0, 768.0)]"
+		},
+		{
+			"actual_window_size": "(640, 480)",
+			"card_rect": "[P: (156.0, 12.0), S: (540.0, 616.0)]",
+			"quit_rect": "[P: (188.0, 538.0), S: (468.0, 58.0)]",
+			"requested_resolution": "(640, 480)",
+			"scroll_vertical": 185,
+			"ui_scale": 1.5,
+			"visible_rect": "[P: (0.0, 0.0), S: (853.3333, 640.0)]"
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+  "status": "HOLD_TUTORIAL_CPU_PASS_MAIN_APPLIED",
+  "source_count": 601,
+  "main_matches_tested_candidate": true,
+  "native_result": {
+    "test": "hold_tutorial_physics_test.gd",
+    "passed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "terminated_on_script_error": false,
+    "live_script_error_detected": false,
+    "seconds": 40.58,
+    "renderer": "headless",
+    "summary": [
+      "PASS: paid Hold tutorial progress (14 checks,0 failures)."
+    ],
+    "script_errors": [],
+    "log": "D:\\GoDot\\blockhold\\.godot\\hold-tutorial-cpu-green-reset26\\.godot\\regression\\20261024-215738-016\\hold_tutorial_physics_test\\test.log",
+    "engine_log": "D:\\GoDot\\blockhold\\.godot\\hold-tutorial-cpu-green-reset26\\.godot\\regression\\20261024-215738-016\\hold_tutorial_physics_test\\engine.log",
+    "test_sha256": "9F2DE6C5D2AA438495427DAB8E427AF507BFCD927B77241E85BA2310C63E089B",
+    "png_artifacts": [],
+    "removed_pngs": [],
+    "artifact_capture_errors": []
+  },
+  "feature": "Committed owned military Hold records the same persisted DEFENSE achievement as Defend. Demo, Stop and rejected civilian Hold grant no progress; normal SaveLoad keeps exact paid sword identity and Hold intention.",
+  "evidence": "output\\reset26-hold-tutorial-cpu-evidence.zip",
+  "evidence_sha256": "91284fe9903e67cfcffb1b9fa1886551198f48dc25d1b17d3b02929a8019b306",
+  "source_archive": "output\\reset26-current601-v4-sources.zip",
+  "source_archive_sha256": "05c602e0487a209784cc670299f64dd267ab9feff5601f615dd4e202aa1c1f2e",
+  "scope": "CPU/headless14checks only; current full regression, visual UI and release remain pending.",
+  "whole_plan_completed": false
+}

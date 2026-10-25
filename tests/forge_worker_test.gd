@@ -2,10 +2,10 @@ extends SceneTree
 ## Real worker routes, two-delivery ownership, interruption and finite equipment.
 ## --headless --path . --script res://tests/forge_worker_test.gd
 
-const I = preload("res://scripts/structural_integrity_manager.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const StockpileFixture = preload("res://tests/stockpile_fixture.gd")
 const FORGE := Vector3i(9, 1, 5)
 const PLATE := Vector3i(2, 0, 2)

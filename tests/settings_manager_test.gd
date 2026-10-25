@@ -7,7 +7,7 @@ var _test_path := TEST_PATH
 const INVALID_PATH := "res://.godot/settings-missing-parent-test/settings.cfg"
 const DEFAULTS := {"window_mode": 2, "resolution": Vector2i(1280, 800),
 	"vsync": 1, "anti_aliasing": 0, "shadow_quality": 2,
-	"ssao": true, "volumetric_fog": true, "master_volume": 1.0, "world_sfx_volume": 1.0, "music_volume": 0.6, "ui_scale": 1.0, "camera_invert_y": false, "camera_keys": preload("res://scripts/camera_bindings.gd").DEFAULTS}
+	"ssao": true, "volumetric_fog": true, "master_volume": 1.0, "world_sfx_volume": 1.0, "music_volume": 0.6, "ui_scale": 1.0, "camera_invert_y": false, "camera_keys": preload("res://scripts/system/camera_bindings.gd").DEFAULTS}
 var _checks := 0
 var _failures := 0
 var _manager: Node
@@ -77,7 +77,7 @@ func _run() -> void:
 	_check(not FileAccess.file_exists(_test_path), "missing config is not silently written at startup")
 	var preferences := {"window_mode": 2, "resolution": Vector2i(1920, 1080),
 		"vsync": 0, "anti_aliasing": 3, "shadow_quality": 0,
-		"ssao": false, "volumetric_fog": false, "master_volume": 1.0, "world_sfx_volume": 1.0, "music_volume": 0.6, "ui_scale": 1.0, "camera_invert_y": false, "camera_keys": preload("res://scripts/camera_bindings.gd").DEFAULTS}
+		"ssao": false, "volumetric_fog": false, "master_volume": 1.0, "world_sfx_volume": 1.0, "music_volume": 0.6, "ui_scale": 1.0, "camera_invert_y": false, "camera_keys": preload("res://scripts/system/camera_bindings.gd").DEFAULTS}
 	var signal_before := _applied_signals
 	_check(_manager.apply_settings(preferences) == OK, "Apply persists a complete valid configuration")
 	_check(_applied_signals == signal_before + 1, "successful Apply publishes exactly one settings snapshot")

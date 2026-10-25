@@ -1,11 +1,11 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Autonomous paid summoning and recovery with actual Jolt-settled resources.
 ## Optional -- --capture exercises the real HUD button and crystal raycast.
 
-const Tasks = preload("res://scripts/task_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 var _checks := 0
 var _failures := 0
 var _scene: Node

@@ -2,9 +2,9 @@ extends SceneTree
 ## Independent clockwise perimeter reference plus actual AStar/Jolt escape.
 ## --headless --path . --script res://tests/quarry_spiral_test.gd
 
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 var checks := 0
 var failures := 0
 var completed := false

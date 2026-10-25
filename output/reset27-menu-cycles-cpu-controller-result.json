@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "renderer": "headless",
+  "auxiliary_verified": true,
+  "native_log": "output\\reset27-menu-cycles-cpu-verbose.log"
+}

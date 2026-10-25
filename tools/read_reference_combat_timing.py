@@ -19,6 +19,17 @@ def type_token_row(pe,token):
         raise ValueError('Type metadata token is out of range')
     return table.rows[token.rid-1]
 
+def user_string_value(pe,token):
+    if token.table!=0x70 or type(token.rid) is not int or not 1<=token.rid<=0xffffff:
+        raise ValueError('Invalid CIL user-string token')
+    heap=getattr(pe.net,'user_strings',None)
+    if heap is None:raise ValueError('Missing CIL user-string heap')
+    try:item=heap.get(token.rid)
+    except (IndexError,ValueError,UnicodeError) as error:raise ValueError('Invalid CIL user-string entry') from error
+    if item is None or not isinstance(item.value,str) or len(item.value)>65536 or type(item.flag) is not int or item.flag not in (0,1):
+        raise ValueError('Malformed or oversized CIL user string')
+    return item.value
+
 def exact(rows,expected):
     if [(r['op'],r.get('value')) for r in rows]!=expected:raise ValueError('Unsupported cooldown dataflow')
 
@@ -82,14 +93,25 @@ CHECKS={PROF+'::get_RandomizedAttackCooldown':randomized,INFO+'::NextFrame':next
         'Brix.Game.AI.Nodes.CombatNodes::<AttackLoop>m__3':wait_ticks,INFO+'::Strike':strike,
         PROF+'::get_AttackSpeedLevelMultiplier':speed_multiplier,PROF+'::set_CharacterLevel':level_cooldown}
 
-def read_reference(installation: Path, checks=None, selectors=None):
+def select_method(candidates, selector):
+    if isinstance(selector,str):
+        return [method for method in candidates if method.Signature.value.hex()==selector]
+    if not isinstance(selector,dict) or set(selector)!={'signature','rva'}:
+        raise ValueError('Unsupported method selector')
+    signature=selector['signature'];rva=selector['rva']
+    if not isinstance(signature,str) or not signature or len(signature)>2048 or len(signature)%2 or any(c not in '0123456789abcdef' for c in signature) or type(rva) is not int or not 0<rva<=0xffffffff:
+        raise ValueError('Invalid anchored method selector')
+    return [method for method in candidates if method.Signature.value.hex()==signature and method.Rva==rva]
+
+def read_reference(installation: Path, checks=None, selectors=None, assembly_name="Assembly-CSharp-firstpass.dll"):
+    if assembly_name not in ("Assembly-CSharp-firstpass.dll","Brix.Core.dll"):raise ValueError("Unsupported metadata assembly")
     checks=CHECKS if checks is None else checks
     import dnfile
     from dncil.cil.body.reader import read_method_body_from_bytes
     from dncil.clr.token import Token
     from dncil.clr.local import Local
     from dncil.clr.argument import Argument
-    assembly=installation/'Castle Story_Data'/'Managed'/'Assembly-CSharp-firstpass.dll'
+    assembly=installation/'Castle Story_Data'/'Managed'/assembly_name
     before=hashlib.sha256(assembly.read_bytes()).hexdigest()
     pe=dnfile.dnPE(str(assembly));owners={};methods={}
     for typ in pe.net.mdtables.TypeDef.rows:
@@ -118,6 +140,7 @@ def read_reference(installation: Path, checks=None, selectors=None):
     def resolve(value):
         if isinstance(value,(Local,Argument)):return variable_index(value.index)
         if not isinstance(value,Token):return value
+        if value.table==0x70:return user_string_value(pe,value)
         if value.table in (1,2,27):return type_name(type_token_row(pe,value))
         row=row_for(value);owner=owners.get(id(row))
         if owner is None:
@@ -127,15 +150,16 @@ def read_reference(installation: Path, checks=None, selectors=None):
     facts={}
     for full,check in checks.items():
         candidates=methods.get(full,[])
-        if selectors and full in selectors:candidates=[m for m in candidates if m.Signature.value.hex()==selectors[full]]
+        if selectors and full in selectors:candidates=select_method(candidates,selectors[full])
         if len(candidates)!=1:raise ValueError('Missing or ambiguous method: '+full)
         method=candidates[0];rows=[]
         for ins in read_method_body_from_bytes(pe.get_data(method.Rva)).instructions:
             if ins.opcode.name=='nop':continue
             row={'op':ins.opcode.name,'value':resolve(ins.operand),'offset':ins.offset}
-            if isinstance(ins.operand,Token) and ins.opcode.name in ('call','callvirt'):
+            if isinstance(ins.operand,Token) and ins.opcode.name in ('call','callvirt','ldftn'):
                 member=row_for(ins.operand)
                 if hasattr(member,'Signature'):row['signature']=member.Signature.value.hex()
+                if ins.opcode.name=='ldftn' and hasattr(member,'Rva'):row['target_rva']=member.Rva
             rows.append(row)
         facts[full]={'rva':method.Rva,'facts':check(rows)}
     if hashlib.sha256(assembly.read_bytes()).hexdigest()!=before:raise ValueError('Assembly changed during metadata read')

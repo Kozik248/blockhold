@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "source_count": 601,
+  "cpu_suites": 3,
+  "gpu_run": false,
+  "changed": [
+    "scripts/ai/worker_ai.gd"
+  ],
+  "report": ".godot\\escrow-exit-cpu-reset27\\output\\reset27-escrow-exit-cpu-headless.json",
+  "evidence": "output\\reset27-escrow-exit-cpu-evidence.zip",
+  "evidence_sha256": "e0106158516f90c542b526e673be4180cff21b39dd4f192a81fa61a1fbc8a983",
+  "red_scope": "Frozen V1 native failure in identical exit function; other runtime differences retained.",
+  "whole_plan_completed": false
+}

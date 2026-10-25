@@ -5,9 +5,9 @@ extends SceneTree
 ## The asynchronous path snapshots once, dispatches four chunks and applies at
 ## most one completed chunk per process frame with precomputed collision faces.
 
-const Mesher = preload("res://scripts/voxel_chunk_mesher.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Blocks = preload("res://scripts/block_catalog.gd")
+const Mesher = preload("res://scripts/world/voxel_chunk_mesher.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Blocks = preload("res://scripts/economy/block_catalog.gd")
 const SAMPLES := 7
 const STARTS := [Vector3i(16, 16, 16), Vector3i(32, 16, 16),
 	Vector3i(16, 16, 32), Vector3i(32, 16, 32)]
@@ -177,7 +177,7 @@ func _report(label: String, values: Array[float]) -> void:
 func _profile_procedural_collision() -> void:
 	# Run the actual island generator as a data producer, without adding it to
 	# a SceneTree (no runtime units, renderer, meshes or physical bodies).
-	var generator: Node3D = load("res://scripts/voxel_world_manager.gd").new()
+	var generator: Node3D = load("res://scripts/world/voxel_world_manager.gd").new()
 	generator.generate_island(93177)
 	var data: PackedByteArray = generator.voxels.duplicate()
 	generator.free()

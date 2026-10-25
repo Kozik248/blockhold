@@ -3,10 +3,10 @@ extends SceneTree
 ## forced sleep, synthetic deposits or direct worker ticks: AI carries supplies.
 ## --headless --path . --script res://tests/forge_physics_test.gd
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
-const Tasks = preload("res://scripts/task_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
+const Tasks = preload("res://scripts/ai/task_manager.gd")
 const TREE := Vector3i(7, 0, 4)
 const ORE := Vector3i(9, 1, 5)
 const CHOPPING := Vector3i(6, 1, 7)

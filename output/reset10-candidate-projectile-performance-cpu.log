@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+WARNING: res://scenes/main.tscn:3 - ext_resource, invalid UID: uid://bv2vttmwxq7x0 - using text path instead: res://scripts/voxel_world_manager.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] create (res://tests/task_marker_fixture.gd:9)
+       [1] run (res://.godot/projectile_battle_lanes_reset10.gd:40)
+WARNING: res://scenes/main.tscn:4 - ext_resource, invalid UID: uid://d1fdctpx8ltlb - using text path instead: res://scripts/structural_integrity_manager.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] create (res://tests/task_marker_fixture.gd:9)
+       [1] run (res://.godot/projectile_battle_lanes_reset10.gd:40)
+WARNING: res://scenes/main.tscn:5 - ext_resource, invalid UID: uid://dyb5bgoxjb61n - using text path instead: res://scripts/voxel_pathfinder.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] create (res://tests/task_marker_fixture.gd:9)
+       [1] run (res://.godot/projectile_battle_lanes_reset10.gd:40)
+WARNING: res://scenes/main.tscn:6 - ext_resource, invalid UID: uid://dd7h2oq5tj0y - using text path instead: res://scripts/worker_ai.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] create (res://tests/task_marker_fixture.gd:9)
+       [1] run (res://.godot/projectile_battle_lanes_reset10.gd:40)
+WARNING: res://scenes/main.tscn:7 - ext_resource, invalid UID: uid://klf72nco0hj1 - using text path instead: res://scripts/task_manager.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] create (res://tests/task_marker_fixture.gd:9)
+       [1] run (res://.godot/projectile_battle_lanes_reset10.gd:40)
+WARNING: res://scenes/main.tscn:8 - ext_resource, invalid UID: uid://h2nc5mck44ub - using text path instead: res://scripts/warehouse_inventory.gd
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] create (res://tests/task_marker_fixture.gd:9)
+       [1] run (res://.godot/projectile_battle_lanes_reset10.gd:40)
+PASS: projectile execution benchmark50v100,50 paid shots,150 physical resources; excludes moving-AI FPS.

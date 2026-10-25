@@ -1,7 +1,7 @@
 extends "res://tests/station_recipe_physics_test.gd"
 const RackFixture = preload("res://tests/rack_fixture.gd")
 func _ghosts() -> Array:
- return world.get_node("Effects").get_children().filter(func(child): return child.name.begins_with("UnitDeathVisual") or child.get_script() == preload("res://scripts/unit_death_visual.gd"))
+ return world.get_node("Effects").get_children().filter(func(child): return child.name.begins_with("UnitDeathVisual") or child.get_script() == preload("res://scripts/combat/unit_death_visual.gd"))
 func _run() -> void:
  var scene := Fixture.create(self,true)
  current_scene = scene

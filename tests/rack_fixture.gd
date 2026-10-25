@@ -1,6 +1,6 @@
 extends RefCounted
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Setup for tests of combat/interrupts: supply a real sword through ownership APIs.
 ## Only movement is positioned explicitly; production still validates receipt and cost.
 

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Mid-step occupancy changes must preserve position, speed and cargo.
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const PLATE := Vector3i(8, 5, 8)
 const START := Vector3i(7, 4, 8)
 const DESTINATION := Vector3i(9, 4, 8)

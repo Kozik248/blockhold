@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3]
+[ext_resource type="Script" path="res://scripts/world/tree_entity.gd" id="1"]
+[sub_resource type="StandardMaterial3D" id="Leaves"]
+albedo_color = Color(0.24, 0.49, 0.22, 1)
+roughness = 0.95
+[sub_resource type="StandardMaterial3D" id="Fiber"]
+albedo_color = Color(0.86, 0.82, 0.62, 1)
+roughness = 1.0
+[sub_resource type="CylinderMesh" id="Stem"]
+top_radius = 0.02
+bottom_radius = 0.04
+height = 0.44
+radial_segments = 5
+material = SubResource("Leaves")
+[sub_resource type="SphereMesh" id="Leaf"]
+radius = 0.17
+height = 0.12
+radial_segments = 6
+rings = 3
+material = SubResource("Leaves")
+[sub_resource type="SphereMesh" id="Boll"]
+radius = 0.1
+height = 0.18
+radial_segments = 7
+rings = 4
+material = SubResource("Fiber")
+[sub_resource type="BoxShape3D" id="Pick"]
+size = Vector3(0.6, 0.65, 0.6)
+[node name="FiberPlant" type="Node3D"]
+script = ExtResource("1")
+harvest_kind = "fiber_plant"
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Stem")
+
+[node name="LeafLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.12, 0.24, 0)
+mesh = SubResource("Leaf")
+
+[node name="LeafRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.12, 0.31, 0)
+mesh = SubResource("Leaf")
+
+[node name="BollA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.08, 0.46, 0.02)
+mesh = SubResource("Boll")
+
+[node name="BollB" type="MeshInstance3D" parent="."]
+position = Vector3(0.08, 0.5, -0.04)
+mesh = SubResource("Boll")
+
+[node name="PickArea" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickArea"]
+position = Vector3(0, 0.325, 0)
+shape = SubResource("Pick")

@@ -1,6 +1,6 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=18 format=3]
 
-[ext_resource type="Script" path="res://scripts/block_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://scripts/economy/block_catalog.gd" id="1_catalog"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/small_block.tscn" id="2_block"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/brick.tscn" id="3_block"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/stairs.tscn" id="4_block"]
@@ -11,6 +11,20 @@
 [ext_resource type="PackedScene" path="res://scenes/blocks/gate.tscn" id="9_block"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/gate_open.tscn" id="10_block"]
 
+[ext_resource type="PackedScene" path="res://scenes/blocks/loom.tscn" id="11_loom"]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/workbench.tscn" id="12_workbench"]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/furnace.tscn" id="13_furnace"]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/anvil.tscn" id="14_anvil"]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/machine_shop.tscn" id="15_machine"]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/rope_bridge.tscn" id="16_bridge"]
+
+[ext_resource type="PackedScene" path="res://scenes/blocks/laboratory.tscn" id="17_laboratory"]
+
 [node name="BlockRegistry" type="Node"]
 script = ExtResource("1_catalog")
-block_scenes = Array[PackedScene]([ExtResource("2_block"), ExtResource("3_block"), ExtResource("4_block"), ExtResource("5_block"), ExtResource("6_block"), ExtResource("7_block"), ExtResource("8_block"), ExtResource("9_block"), ExtResource("10_block")])
+block_scenes = Array[PackedScene]([ExtResource("2_block"), ExtResource("3_block"), ExtResource("4_block"), ExtResource("5_block"), ExtResource("6_block"), ExtResource("7_block"), ExtResource("8_block"), ExtResource("9_block"), ExtResource("10_block"), ExtResource("11_loom"), ExtResource("12_workbench"), ExtResource("13_furnace"), ExtResource("14_anvil"), ExtResource("15_machine"), ExtResource("16_bridge"), ExtResource("17_laboratory")])

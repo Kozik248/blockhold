@@ -1,0 +1,25 @@
+{
+  "recorded_at_utc": "2026-10-23T10:18:39.834477+00:00",
+  "source_count": 566,
+  "groups": {
+    "headless": {
+      "selected": 280,
+      "completed": 108,
+      "passed": 108,
+      "failed": 0
+    },
+    "gpu": {
+      "selected": 106,
+      "completed": 32,
+      "passed": 31,
+      "failed": 1
+    }
+  },
+  "full_pass": false,
+  "reason": "Old controllers stopped after Anvil physical-transport fixture classification; current suite children may finish standalone parts. New full run covers frozen570 with corrected test and new features.",
+  "evidence_archive": {
+    "path": "output\\reset21-frozen566-partial-after-anvil-classification.zip",
+    "sha256": "3cfe29107d8f0250e9c871cd90c4a026469659cf67e3372640011ff85f19ff51"
+  },
+  "failure_classification": "output/reset21-anvil-transport-classification.json"
+}

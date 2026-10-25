@@ -1,8 +1,8 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Cmd = preload("res://scripts/game_command.gd")
-const Orders = preload("res://scripts/unit_order.gd")
-const Help = preload("res://scripts/first_game_help.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
+const Orders = preload("res://scripts/combat/unit_order.gd")
+const Help = preload("res://scripts/ui/first_game_help.gd")
 var checks := 0
 var failures := 0
 var closest := INF

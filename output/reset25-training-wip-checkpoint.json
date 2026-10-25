@@ -1,0 +1,40 @@
+{
+  "status": "WIP_NOT_PROMOTED",
+  "root": "D:\\GoDot\\blockhold\\.godot\\training-profile-ready-reset25",
+  "source_count": 595,
+  "main_source_count": 592,
+  "main_unchanged": true,
+  "changed_from_main": [
+    "scripts/game_flow_manager.gd",
+    "scripts/game_session.gd",
+    "scripts/main_menu.gd",
+    "scripts/mode_rules.gd",
+    "scripts/save_manager.gd",
+    "scripts/save_options_row.gd",
+    "scripts/save_state_validator.gd",
+    "scripts/voxel_world_manager.gd",
+    "scripts/wave_director.gd",
+    "tests/invasion_profile_input_test.gd",
+    "tests/invasion_profile_values_test.gd",
+    "tests/invasion_profile_world_test.gd",
+    "tests/run_regression.ps1"
+  ],
+  "manifest": "output\\reset25-training-ready-prepared.json",
+  "archive": "output\\reset25-training-ready595-wip-sources.zip",
+  "archive_sha256": "495814af763ca839b5e25bda98924783df18b88dc70c67936d346629d037031b",
+  "prototype_result": "output/reset25-training-prototype-result.json",
+  "core_world_cpu_report": ".godot/training-profile-world-green-reset25/output/reset25-training-world-green-headless.json",
+  "ui_prelabel_gpu_report": ".godot/training-profile-ui-green-v2-reset25/output/reset25-training-ui-green-v2-gpu.json",
+  "ui_prelabel_visual_review": "Viewed actual native1280x720 scale1.5 image0ce83675a776769fbdbe657b7bb24bf3b069c459ac05fba4785ed8eb80d78b0f: Training chooser/description fully visible inside scroll card. Lower actions intentionally reachable by scroll.",
+  "registered_natural_pending": [
+    "output/reset25-training-registered-natural-headless-prepared.json",
+    "output/reset25-training-registered-natural-gpu-prepared.json"
+  ],
+  "promotion_requirements": [
+    "Finalready CPU/GPU normal menu/verified slot Details/restart",
+    "Registered natural CPU/GPU actual6kills/3waves/VICTORY and mid/endSaveLoad",
+    "Check actual engine errors, source hashes, visual provenance and unchanged main before promotion",
+    "Focused coupled main CPU/GPU and current full-regression queue after any promotion"
+  ],
+  "reference_parameter_claim": false
+}

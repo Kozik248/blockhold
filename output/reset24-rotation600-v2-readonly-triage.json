@@ -1,0 +1,181 @@
+{
+  "at_utc": "2026-10-24T01:54:27.211004+00:00",
+  "scope": "Read-only postmortem of already completed rotationV2; no new simulation or production edit",
+  "movement_log_sha256": "3d45351843c9dc0f696f5a292812c26524039346287988d4143409a59bb6825d",
+  "movement_records": 398,
+  "retreat_commands_observed": 0,
+  "selected_frames": [
+    {
+      "game_seconds": 681.566666666375,
+      "actors": [
+        {
+          "id": 215,
+          "role": 1,
+          "health": 100.0,
+          "cell": "(35, 40, 64)",
+          "anchor": false,
+          "state": 8,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 4,
+            "target_id": 471,
+            "version": 1
+          }
+        },
+        {
+          "id": 216,
+          "role": 1,
+          "health": 40.0,
+          "cell": "(36, 41, 64)",
+          "anchor": true,
+          "state": 9,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 4,
+            "target_id": 471,
+            "version": 1
+          }
+        },
+        {
+          "id": 217,
+          "role": 0,
+          "health": 100.0,
+          "cell": "(30, 40, 57)",
+          "anchor": true,
+          "state": 0,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          }
+        },
+        {
+          "id": 218,
+          "role": 1,
+          "health": 100.0,
+          "cell": "(34, 40, 64)",
+          "anchor": true,
+          "state": 8,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 4,
+            "target_id": 471,
+            "version": 1
+          }
+        }
+      ]
+    },
+    {
+      "game_seconds": 687.66666666637,
+      "actors": [
+        {
+          "id": 215,
+          "role": 1,
+          "health": 40.0,
+          "cell": "(35, 40, 64)",
+          "anchor": false,
+          "state": 9,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 4,
+            "target_id": 472,
+            "version": 1
+          }
+        },
+        {
+          "id": 217,
+          "role": 0,
+          "health": 100.0,
+          "cell": "(30, 40, 57)",
+          "anchor": true,
+          "state": 0,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          }
+        },
+        {
+          "id": 218,
+          "role": 1,
+          "health": 100.0,
+          "cell": "(35, 41, 66)",
+          "anchor": false,
+          "state": 8,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 4,
+            "target_id": 472,
+            "version": 1
+          }
+        }
+      ]
+    },
+    {
+      "game_seconds": 831.01666666624,
+      "actors": [
+        {
+          "id": 215,
+          "role": 1,
+          "health": 20.0,
+          "cell": "(35, 41, 66)",
+          "anchor": false,
+          "state": 8,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 4,
+            "target_id": 475,
+            "version": 1
+          }
+        },
+        {
+          "id": 217,
+          "role": 0,
+          "health": 100.0,
+          "cell": "(32, 41, 67)",
+          "anchor": true,
+          "state": 0,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          }
+        },
+        {
+          "id": 218,
+          "role": 1,
+          "health": 40.0,
+          "cell": "(35, 40, 64)",
+          "anchor": false,
+          "state": 9,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 4,
+            "target_id": 475,
+            "version": 1
+          }
+        }
+      ]
+    }
+  ],
+  "observations": [
+    "At681.57 actor216 has40HP, anchortrue, ATTACK471, while215/218 have100HP and same ATTACK471. Thus anchor condition alone cannot explain this whole no-retreat trial.",
+    "At687.67 actor215 has40HP anchorfalse, ally218100HP; at831.02 actor21840HP while21520HP. These are sampled states, not exact micro decision events."
+  ],
+  "unmeasured_decision_gates": [
+    "Actual current visible focus target and CombatRules.can_melee(actor,target) at each micro tick",
+    "Coherent pathgraph ordinary_pending at micro tick",
+    "Relief ally squared global distance to current target",
+    "Available stand and route candidate counts, path length and blocker/physical enemy cells",
+    "Crystal-distance restriction of retreat candidates"
+  ],
+  "next_work": "Add read-only per-decision counters/reasons to private helper and replay exact earned checkpoint once; preserve semantics. Do not introduce production routing/health/balance changes without controlled failing contract.",
+  "limitations": [
+    "Sampled local cell/health cannot reconstruct global floating positions or graph at exact decision tick.",
+    "No claim that executed retreats fail; no retreat was issued.",
+    "No natural victory claim."
+  ]
+}

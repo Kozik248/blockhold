@@ -1,6 +1,6 @@
 extends SceneTree
-const E = preload("res://scripts/economy_catalog.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const Fixture = preload("res://tests/station_recipe_fixture.gd")
 const STATION = 46 as C.BlockType
 const PATH = "res://scenes/fixtures/test_loom.tscn"

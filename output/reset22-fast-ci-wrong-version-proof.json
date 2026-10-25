@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "version_guard_failed_before_tests": true,
+  "wrapper_sha256": "ba4a5cdf0e87af0452e22a8fa9e6b749919493a41535c98597138bff77ff564b",
+  "log": "output/reset22-fast-ci-wrong-version-proof.log"
+}

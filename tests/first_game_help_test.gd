@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Help = preload("res://scripts/first_game_help.gd")
-const Order = preload("res://scripts/unit_order.gd")
+const Help = preload("res://scripts/ui/first_game_help.gd")
+const Order = preload("res://scripts/combat/unit_order.gd")
 var checks := 0
 var failures := 0
 
@@ -70,6 +70,9 @@ func _run() -> void:
 	worker.unit_order = Order.create(Order.Kind.DEFEND, worker.current_cell)
 	entries = Help.steps(world)
 	_check(entries[3].done and entries[4].done, "live equipped defender satisfies equipment and defense observations")
+	worker.unit_order = Order.create(Order.Kind.HOLD, worker.current_cell)
+	_check(Help.steps(world)[4].done, "live military Hold also satisfies guide defense observation")
+	_check(Help.worker_reason(worker).contains("bez pościgu"), "held unit reason explicitly explains no pursuit")
 	worker.role = WorkerAI.Role.CIVILIAN
 	worker.unit_order = Order.create()
 	_check(not Help.steps(world)[4].done, "guide observations track current state instead of stale completion")

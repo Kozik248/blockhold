@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Cmd = preload("res://scripts/game_command.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")
@@ -137,7 +137,7 @@ func _test_global_queue() -> void:
 	_check(manager.claim_auto_marker(worker) == first, "equal priority tie selects stable entity ID rather than dictionary order")
 	worker.command_stop()
 	worker.role = WorkerAI.Role.KNIGHT
-	worker.unit_order = preload("res://scripts/unit_order.gd").create()
+	worker.unit_order = preload("res://scripts/combat/unit_order.gd").create()
 	_check(manager.claim_auto_marker(worker) == null, "military class cannot join automatic civilian crew")
 	worker.role = WorkerAI.Role.CIVILIAN
 	worker.state = WorkerAI.State.FALLING

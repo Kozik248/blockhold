@@ -1,0 +1,4 @@
+PASS [1/4] map_layout_economy_render_test.gd (97,32s)
+PASS [2/4] map_layout_render_test.gd (33,58s)
+PASS [3/4] menu_scroll_render_test.gd (21,54s)
+PASS [4/4] world_seed_render_test.gd (28,36s)

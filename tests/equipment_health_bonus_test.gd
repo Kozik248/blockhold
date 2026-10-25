@@ -1,10 +1,10 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Data = preload("res://tests/equipment_loadout_fixture.gd")
-const Equipment = preload("res://scripts/equipment_catalog.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Equipment = preload("res://scripts/economy/equipment_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 var checks := 0
 var failures := 0
 var publication_errors := 0
@@ -81,7 +81,7 @@ func _run() -> void:
 	_check(worker.get_equipment_loadout().items.map(func(item: Dictionary): return item.resource_id) == ids and rack._loadout_items.is_empty() and rack.charges == 0,"atomic equip transfers every original ID")
 	_check(worker.health == 445.25 and worker.max_health == 450 and worker._equipment_base_maximum == 100 and worker.get_damage_profile().resistances.is_empty(),"paid protection preserves missing HP; it does not grant percentage resistance")
 	_check(publication_errors == 0,"synchronous rack observers see valid exclusive ownership")
-	var details := preload("res://scripts/unit_selection_details.gd").capture([worker])
+	var details := preload("res://scripts/ui/unit_selection_details.gd").capture([worker])
 	_check("Tarcza testowa" in details.tooltip and "Hełm testowy" in details.tooltip,"inspector identifies every physically owned extra item")
 	checkpoint = world.serialize()
 	var worn_index: int = checkpoint.workers.find_custom(func(record: Dictionary): return record.entity_id == knight_id)
@@ -113,7 +113,7 @@ func _run() -> void:
 		worker.set_physics_process(false)
 		_check(worker.health == 445.25 and worker.max_health == 450 and worker._equipment_base_maximum == 100,"repeated load never compounds or heals bonus")
 
-	var protection_details := preload("res://scripts/unit_selection_details.gd").capture([worker])
+	var protection_details := preload("res://scripts/ui/unit_selection_details.gd").capture([worker])
 	_check("445.25/450" in protection_details.text and "Ochrona: +350" in protection_details.tooltip and "baza 100" in protection_details.tooltip,"inspector distinguishes paid protection maximum from base health")
 	worker.health = 0.125
 	worker._sync_equipment_health()
@@ -134,7 +134,7 @@ func _run() -> void:
 		await RenderingServer.frame_post_draw
 		_check(root.get_texture().get_image().save_png("res://output/equipment-health-bonus.png") == OK,"GPU captures physically paid multi-item knight")
 	world.get_debris_pool().activations_per_frame = 0
-	worker.take_typed_damage(400.0,preload("res://scripts/unit_damage_profile.gd").Kind.ABSOLUTE)
+	worker.take_typed_damage(400.0,preload("res://scripts/combat/unit_damage_profile.gd").Kind.ABSOLUTE)
 	_check(worker.command_return_work() and worker.health == 1.0 and worker.max_health == 100 and worker._equipment_base_maximum == 0.0,"removing badly damaged protection leaves one living HP and restores base maximum")
 	var returned := world.serialize()
 	for id: int in ids:

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Recovery after no-civilian save, queued world commands, safe file replacement.
 const PATH := "res://.godot/save-recovery-test.sav"
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 var checks := 0
 var failures := 0
 var manager: Node
@@ -86,7 +86,7 @@ func _test_resumed_dependency() -> void:
 	world.visual_feedback_enabled = false
 	world.preset = 3
 	root.add_child(scene)
-	var integrity = preload("res://scripts/structural_integrity_manager.gd")
+	var integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 	for z in range(1, 15):
 		for x in range(1, 15):
 			world.voxels[integrity.index_of(Vector3i(x, 0, z))] = Catalog.BlockType.STONE

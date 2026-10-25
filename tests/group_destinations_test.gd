@@ -1,9 +1,9 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Planner = preload("res://scripts/group_destinations.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
-const Order = preload("res://scripts/unit_order.gd")
+const Planner = preload("res://scripts/system/group_destinations.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
+const Order = preload("res://scripts/combat/unit_order.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")

@@ -1,0 +1,11 @@
+{
+  "at_utc": "2026-10-24T06:22:43.064520+00:00",
+  "accepted": true,
+  "scope": "Actual normal592 release frame11 byte-identical to explicitly viewed588 menu,0.1.0-dev; no new main-menu layout claim",
+  "frame": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset25-windows592-v2\\evidence\\normal-boot\\frame00000011.png",
+    "sha256": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3"
+  },
+  "acceptance_sha256": "88886f39a8fa800112d38843973aeec7f3ee4213bac9dea4e337058982e09d8b",
+  "previous_review": "output/reset24-windows588-normal-visual-review.json"
+}

@@ -53,7 +53,7 @@ func _run() -> void:
 	var task: Dictionary = tasks.tasks[0]
 	var intent_id: int = task.intent_id
 	_check(task.requirements.size() == 42 and task.requirements.count(32) == 40,"worker contract preserves every required ingredient")
-	var balance := Balance.capture(tasks,preload("res://scripts/work_diagnostics.gd").capture(tasks))
+	var balance := Balance.capture(tasks,preload("res://scripts/ui/work_diagnostics.gd").capture(tasks))
 	_check(balance.any(func(row: Dictionary): return row.material_id == 32 and row.required == 40),"material ledger accounts for all forty repeated inputs")
 	worker.autonomy_enabled = true
 	worker.move_speed = 8.0

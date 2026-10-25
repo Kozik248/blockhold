@@ -1,0 +1,13 @@
+# Piec i opłacone ciepło
+
+Wdrożono razem z fizycznym łańcuchem halabardnika w końcowym snapshotcie505. Pełny końcowy kandydat337 zwykłych profili PASS, wcześniejszy piec333PASS/501, główna integracja20CPU+8GPU PASS/505. Eksport69. [Odbiór](output/resume-2026-10-19-reset13-furnace-class-acceptance.json). Dwa długie benchmarki nieponowione.
+
+Nowa gra otrzymuje do24 wspartych, oddzielonych wychodni kryształu opałowego214 przy osiągalnym terenie. Oznacz złoże i przypisz ekipę lub Auto. Nie zmieniono poprzednich voxelów, bazy ani decyzji RNG drzew/włókien. Odczyt starszej mapy nie dopisuje paliwa. Każda wydobyta sztuka ma zwykłe fizyczne ID, transport i własną grupę stosu.
+
+Piec202 kosztuje4kamienie i ma autorską geometrię1m³. W jego zwykłym selektorze są10rudy+2kryształy→1sztabka żelaza215 oraz10kamieni+5kryształów→1sztabka szkła216. Ruda jako RawIron i kamień jako Stones to jawne mosty prototypu. Proporcje/work0/heat2lub5 pochodzą ze statycznych receptur. Jedno ID214 za jednostkę ciepła, czas2s/jednostkę i obecność operatora są decyzjami Blockhold; nie pomiarem runtime Castle Story. Sam getter czasu oraz plik gameplayTest.lua nie dowodzą aktywnej wartości.
+
+Paliwo jest pobierane atomowo dopiero z rzeczywiście dostarczonego escrow. Spalony ID nie wraca przy pauzie, śmierci operatora, rozbiórce, odczycie czy anulowaniu; pozostałe składniki zachowują własność. Ręczne receptury i polityki używają trwałego heat_state. Zależność automatyczna ma dodatkowo intencjęv5 z własnym ID i stabilnym właścicielem zapotrzebowania (intencja, polityka, blueprint lub stojak); po odczycie łączy się z nowym runtimezadaniem korzenia. Automatyczne ciepło zachowuje odziedziczony priorytet przy nadaniu trwałego ID i dalszych edycjach. Pauza zachowuje częściowy timer i opłacony ID; prawdziwe anulowanie usuwa popyt i zwraca tylko niezużyte materiały. Wszystkie formaty1–4 pozostają obsługiwane. Walidacja błędnego właściciela i rozłączności ID poprzedza teardown.
+
+Natywnie sprawdzono wydobycie14kamieni+10rudy+7paliwa, opłaconą budowę, obie fizyczne sztabki, częściowy odczyt, brak ręcznych uderzeń, brak paliwa, pełny magazyn i jednokrotny produkt, śmierć operatora, rozbiórkę, wszystkie cztery korzenie zależności, żywą pauzę i anulowanie rodzica. GUI działa przy4 skalach. Zachowano odkryty czerwony przypadek automatycznego ciepła: stary snapshot tracił opłacony etap i próbował nowej pełnej receptury przy jednym pozostałym paliwie. To zostało naprawione, nie zastąpione dodatkową sztuką paliwa.
+
+Koszt/kształty/cadencja są autorskie. Nie zamknięto M3/M5 ani całego planu; pełne parametry klas, inne materiały i zakresy pozostają otwarte.

@@ -1,0 +1,30 @@
+{
+  "status": "CPU_SEMANTIC_FAILURE_CONFIRMED",
+  "scope": "Frozen600 anvil test lacks actual partial burning construction dependency; no script error or timeout. Native trace tasks=[] after180s. Worker refactor omitted heat branch and heat-aware work completion.",
+  "row": {
+    "test": "anvil_production_physics_test.gd",
+    "passed": false,
+    "exit_code": 1,
+    "timed_out": false,
+    "terminated_on_script_error": false,
+    "live_script_error_detected": false,
+    "seconds": 187.61,
+    "renderer": "headless",
+    "summary": [
+      "FAIL: missing anvil construction ingot creates actual furnace dependency"
+    ],
+    "script_errors": [],
+    "log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-212013-091\\anvil_production_physics_test\\test.log",
+    "engine_log": "D:\\GoDot\\blockhold\\.godot\\coherent-current-cpu-reset26\\.godot\\regression\\20261024-212013-091\\anvil_production_physics_test\\engine.log",
+    "test_sha256": "D2B45CBD517A10D0816508BD183D1C11C355A7AD04D0DB08264AE1C215C5B5B3",
+    "png_artifacts": [],
+    "removed_pngs": [],
+    "artifact_capture_errors": []
+  },
+  "evidence": "output\\reset26-heat-refactor-red-evidence.zip",
+  "evidence_sha256": "1bf8c9ae8026c08c8ae93d9b52f9059235d806d6e128ccee6a285663bb6da192",
+  "candidate_manifest": "output/reset26-heat-refactor-cpu-prepared.json",
+  "candidate_controller": 69696,
+  "main_integrated": false,
+  "tests_weakened": false
+}

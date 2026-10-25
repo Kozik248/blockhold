@@ -1,6 +1,6 @@
 extends "res://tests/extended_build_salvage_physics_test.gd"
-const Balance = preload("res://scripts/material_balance.gd")
-const Diagnostics = preload("res://scripts/work_diagnostics.gd")
+const Balance = preload("res://scripts/economy/material_balance.gd")
+const Diagnostics = preload("res://scripts/ui/work_diagnostics.gd")
 func _balance(world: VoxelWorldManager, material: int) -> Dictionary:
 	var manager := world.get_node("TaskManager") as TaskManager
 	for row: Dictionary in Balance.capture(manager,Diagnostics.capture(manager)):
@@ -64,7 +64,7 @@ func _run() -> void:
 		_check(world.get_construction_id(target) == construction_id and world.get_block_state(target).materials == [33],"original construction receives exactly one extended payment")
 		_check(original_ids.all(func(id: int): return world.resolve_resource(id) == null),"original ingredient resources are consumed once")
 		var rope: Array = snapshot.debris.filter(func(item: Dictionary): return item.material_id == 33)
-		_check(rope.size() == 1 and rope[0].stored and rope[0].resource_type == 6,"one surplus remains under a real extended stock group")
+		_check(rope.size() == 1 and rope[0].stored and rope[0].resource_type == E.stack_group_for_material(33),"one surplus remains under a real extended stock group")
 		_check(snapshot.workers.all(func(item: Dictionary): return item.carried_material == 0)
 			and world.get_warehouse().total_count() == 1,"complete chain has no ingredient, escrow or cargo remainder")
 		_check(_balance(world,33).required == 0 and _balance(world,33).stored == 1 and _balance(world,33).ordered == 0,

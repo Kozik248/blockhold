@@ -1,0 +1,10 @@
+{
+  "retired_report": ".godot\\ammunition-capacity-reset15\\output\\reset15-ammunition-capacity-legacy-v2-headless.json",
+  "report_accepted_for_final_candidate": false,
+  "source_changed": true,
+  "changed_files": [
+    "tests/ammunition_capacity_physics_test.gd"
+  ],
+  "all_selected_test_sources_and_production_unchanged": true,
+  "reason": "The new native fixture was repaired while an unrelated legacy batch was running. Its global source coherence check correctly failed; preserve and repeat on the final frozen source map."
+}

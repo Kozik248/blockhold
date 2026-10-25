@@ -1,0 +1,8 @@
+{
+  "full_twenty_archipelago_economies_completed": false,
+  "runtime_unchanged_during_fixture_v3_to_v5": true,
+  "verified_runtime_scope": "15CPU6GPU +20single natural economies and2siege economies all PASS; targeted25-check delivery regression fixed2red failures.",
+  "separate_open_qa": "Long archipelago fixture selected an inoperable cliff site, then a cramped output area, then found no site under conservative preflight. All failed snapshots retained; improve fixture and validate20 after next checkpoint.",
+  "workflow_decision": "Accept the independently verified runtime and UI stages with explicit partial scope; preserve the additional failing long QA without claiming it passed or altering its assertions.",
+  "whole_plan_completed": false
+}

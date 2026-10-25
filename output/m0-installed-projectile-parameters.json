@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "origin": "installed_projectile_range_stamina_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Utils.Locomotion.Vector3LocoExtension::Flatten": {
+      "rva": 2106380,
+      "facts": {
+        "mapping": "(x, y, z) -> (x, 0, z)",
+        "selected_signature": "0001118095118095"
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::IsFarEnough": {
+      "rva": 654156,
+      "facts": {
+        "finite_values_predicate": "squared_3D_distance >= MinRange * MinRange",
+        "minimum_boundary_included": true,
+        "maximum_checked_here": false,
+        "runtime_range_observed": false
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::IsInRangeToShoot": {
+      "rva": 654212,
+      "facts": {
+        "finite_values_predicate": "MinRange <= horizontal_xz_distance <= MaxRange",
+        "both_boundaries_included": true,
+        "height_ignored_in_this_gate": true,
+        "line_of_sight_checked_here": false,
+        "runtime_hit_or_weapon_activation_observed": false
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::SpendStamina": {
+      "rva": 655452,
+      "facts": {
+        "receiver_required": true,
+        "setter_argument": "CurrentStamina - float(StaminaCost)",
+        "charge_count_per_method_call": 1,
+        "calls_per_successful_shot": null,
+        "runtime_stamina_observed": false
+      }
+    },
+    "Brix.Game.AI.Damage.BricktronDamageReceiver::set_CurrentStamina": {
+      "rva": 1160012,
+      "facts": {
+        "finite_increase_setter_argument": "min(request, MaxStamina)",
+        "finite_decrease_setter_argument": "max(request, 0)",
+        "equal_finite_request_does_nothing": true,
+        "increase_resets_existing_timestamp": "_lastStaminaHealing",
+        "decrease_resets_existing_timestamp": "_lastStaminaLostTimestamp",
+        "network_setter_internals_not_interpreted": true,
+        "runtime_stamina_observed": false
+      }
+    }
+  },
+  "notes": [
+    "Only bounded checked method dataflow and locators are exported. No game methods or delegates are executed.",
+    "IsFarEnough uses a 3D minimum-distance check, while IsInRangeToShoot uses the checked horizontal Flatten overload and inclusive minimum/maximum bounds. Their call ordering is not established.",
+    "SpendStamina forwards one subtraction to the checked setter if the receiver exists. Successful-shot call count, networking internals, actual resource/ammo logistics and elapsed timing remain unverified.",
+    "No default game balance, range, class activation or ammunition values are changed."
+  ],
+  "runtime_weapon_activation_observed": false,
+  "ammo_consumption_per_shot": null
+}

@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")
@@ -41,10 +41,12 @@ func _run() -> void:
 		_check(not marker.accepts_material(material), "empty mask excludes %d" % material)
 	marker.set_material_filter(8)
 	_check(marker.accepts_material(C.BlockType.FORGE) and not marker.accepts_material(C.BlockType.STONE), "other category covers structures separately from stone")
-	for value: Variant in [true, 1.5, -1, 32, "4", null]:
+	for value: Variant in [true, 1.5, -1, C.Economy.all_group_mask()+1, "4", null]:
 		var bad := _command(world, marker, 4)
 		bad.payload.mask = value
 		_check(not Cmd.valid(bad), "invalid mask rejects %s" % str(value))
+	var resource_only := _command(world, marker, 1 << C.Economy.stack_group_for_material(208))
+	_check(Cmd.valid(resource_only) and world.execute_game_command(resource_only).accepted == 0 and marker.material_filter == 8, "registered resource bit is valid in envelope but quarry rejects it before mutation")
 	var old := _command(world, marker, 4)
 	old.version = 12
 	_check(not Cmd.valid(old), "v12 cannot use new filter opcode")

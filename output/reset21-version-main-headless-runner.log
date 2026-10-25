@@ -1,0 +1,2 @@
+PASS [1/2] menu_version_test.gd (3,46s)
+PASS [2/2] world_seed_input_test.gd (2,8s)

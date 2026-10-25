@@ -1,0 +1,3 @@
+Waiting for the shared GPU regression desktop lock...
+PASS [1/2] save_slot_details_render_test.gd (16,89s)
+PASS [2/2] save_slots_input_test.gd (9,04s)

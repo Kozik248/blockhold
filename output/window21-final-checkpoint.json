@@ -1,0 +1,76 @@
+{
+  "at_utc": "2026-10-23T11:36:53.017081+00:00",
+  "window": "window21",
+  "primary_used_percent": 91,
+  "primary_resets_at": 1792765100,
+  "plan_completed": false,
+  "source_count": 570,
+  "all_main_source_hashes_match_release_acceptance": true,
+  "last_main_acceptance": "output\\resume-2026-10-23-reset21-windows570-release-acceptance.json",
+  "release_bundle": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset21-windows570-v1\\reset21-windows570-v1.zip",
+  "full570": {
+    "headless": {
+      "report": ".godot\\version-label-reset21\\output\\reset21-current570-full-headless.json",
+      "selected": 282,
+      "completed": 129,
+      "passed": 129,
+      "failed": 0,
+      "source_changed": null,
+      "run_passed": null,
+      "failures": []
+    },
+    "gpu": {
+      "report": ".godot\\version-label-reset21\\output\\reset21-current570-full-gpu.json",
+      "selected": 107,
+      "completed": 86,
+      "passed": 84,
+      "failed": 2,
+      "source_changed": null,
+      "run_passed": null,
+      "failures": [
+        {
+          "test": "save_slot_details_render_test.gd",
+          "summary": [
+            "FAIL: save slot details UI (45 checks, 5 failures).",
+            "FAIL: real Details click opens validated selected checkpoint",
+            "FAIL: real confirm click persists entered fixture name and refreshes selected label",
+            "FAIL: real Escape closes only slot information and preserves current pause state",
+            "FAIL: long label cannot push slot actions outside menu",
+            "FAIL: autosave information remains read-only"
+          ],
+          "log": "D:\\GoDot\\blockhold\\.godot\\version-label-reset21\\.godot\\regression\\20261023-133204-435\\save_slot_details_render_test\\test.log"
+        },
+        {
+          "test": "save_slots_input_test.gd",
+          "summary": [
+            "FAIL: save slots input (14 checks, 1 failures).",
+            "FAIL: title actions fit 1280 by 720"
+          ],
+          "log": "D:\\GoDot\\blockhold\\.godot\\version-label-reset21\\.godot\\regression\\20261023-133223-381\\save_slots_input_test\\test.log"
+        }
+      ]
+    }
+  },
+  "full570_verifier": {
+    "script": ".godot/verify_reset21_full570.py",
+    "pid": 83416,
+    "acceptance_requires_all_389_pass": true
+  },
+  "army3": {
+    "report": "output/reset21-natural-invasion-army3-result.json",
+    "passed": false,
+    "outcome": "DEFEAT",
+    "failures": [
+      [
+        "FAIL: natural Invasion three-knight playtest (128 checks,1 failures; outcome=DEFEAT; first_defender=true)",
+        "FAIL: seed 12345 actual Forge and transport supply next paid rack sword"
+      ]
+    ],
+    "evidence": {
+      "path": "output\\reset21-natural-invasion-army3-sources-and-evidence.zip",
+      "sha256": "c7715bb32579099a53c64f2fbb567596ce61d9ea7c71ebb77b4f755af2db0c72"
+    }
+  },
+  "next_priority": "Diagnose preserved full570 save_slot_details_render_test and save_slots_input_test failures. Do not rerun whole matrix or claim full PASS. Army3 did not obtain reinforcements before natural DEFEAT.",
+  "no_pending_delayed_main_patches": true
+}

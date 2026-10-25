@@ -1,0 +1,21 @@
+{
+  "legacy_seed_count": 20,
+  "all_row_fields_bit_exact": true,
+  "fields": [
+    "voxels_sha256",
+    "anchors",
+    "base",
+    "trees_sha256",
+    "fiber_sha256",
+    "solid_count",
+    "walkable_count"
+  ],
+  "before_archive": "output/reset19-legacy20-layout-baseline.zip",
+  "after_generator_sha256": "3316cdc7b05ca9bed4a0aff680b5243603885acb5e20d5d6dd71defdc59a4a51",
+  "authored_layout_sha256": "a56e32de64ef5b3c4da2b0c641f4f41f9251640b499ed7af79cc340f1a37b1fd",
+  "archive": {
+    "path": "output\\reset19-map-layout-legacy20-parity.zip",
+    "sha256": "08dc6a6dd7fda9362c8663dfa960ee447ea5b432ff2a700f5d0e323d02096134"
+  },
+  "whole_plan_completed": false
+}

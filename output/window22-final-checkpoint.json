@@ -1,0 +1,21 @@
+{
+  "at_utc": "2026-10-23T16:19:38.504676+00:00",
+  "window": 22,
+  "primary_used_percent": 94,
+  "primary_remaining_percent": 6,
+  "primary_resets_at": 1792783246,
+  "source_count": 573,
+  "source_hashes_verified": true,
+  "bundle_hash_verified": true,
+  "plan_completed": false,
+  "accepted": [
+    "output/resume-2026-10-23-reset22-save-scroll-acceptance.json",
+    "output/resume-2026-10-23-reset22-defender-guide-acceptance.json",
+    "output/resume-2026-10-23-reset22-fast-ci-local-acceptance.json",
+    "output/resume-2026-10-23-reset22-construction-resource-acceptance.json",
+    "output/resume-2026-10-23-reset22-windows573-release-acceptance.json"
+  ],
+  "full_current_regression": "Prepared391 snapshot573; not claimed PASS. Resume after confirmed reset.",
+  "historical_full570": "Frozen pre-clearance baseline running; last observed147/282CPU and107/107GPU PASS, not whole389 complete.",
+  "next_guide": "output/reset22-final-resume-guide.md"
+}

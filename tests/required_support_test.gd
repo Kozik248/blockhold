@@ -1,5 +1,5 @@
 extends "res://tests/flat_walk_profile_test.gd"
-const Job = preload("res://scripts/voxel_integrity_job.gd")
+const Job = preload("res://scripts/world/voxel_integrity_job.gd")
 
 func _deck() -> BlockDefinition:
 	var block := super._deck()

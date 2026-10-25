@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "origin": "installed_projectile_motion_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Utils.ProjectilePhysics::.cctor": {
+      "rva": 2115304,
+      "facts": {
+        "initial_G_source": "UnityEngine.Physics.gravity.y",
+        "initial_HalfG_expression": "G / 2.0",
+        "numeric_runtime_gravity": null,
+        "later_field_writes_not_scanned": true
+      }
+    },
+    "Brix.Utils.ProjectilePhysics::ComputeNextPosition": {
+      "rva": 2113884,
+      "facts": {
+        "ordered_operations": [
+          "velocity_ref.y += HalfG * delta",
+          "position += velocity_ref * delta",
+          "velocity_ref.y += HalfG * delta"
+        ],
+        "returns_updated_position": true,
+        "velocity_argument_mutated_by_reference": true,
+        "algebraic_reassociation_not_claimed_bitwise_equal": true,
+        "finite_delta_validation_in_this_method": false
+      }
+    },
+    "Brix.Utils.ProjectilePhysics::ComputeNextVelocity": {
+      "rva": 2113948,
+      "facts": {
+        "operation": "velocity_copy.y += G * delta",
+        "returns_updated_copy": true,
+        "velocity_input_mutated_by_reference": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::Update": {
+      "rva": 645848,
+      "facts": {
+        "origin_gate": "return when Unity Vector3.op_Equality(FiredPosition, Vector3.zero)",
+        "delta_source": "UnityEngine.Time.deltaTime",
+        "finite_delta_gate": "delta > 0",
+        "checks_StartMoving_and_DeleteIfOutOfBounds_before_custom_collision": true,
+        "custom_motion_gate": "rigidBody is Unity-null OR rigidBody.isKinematic",
+        "calls_CheckCollisions_before_Move_with_same_delta": true,
+        "collision_true_skips_Move": true,
+        "runtime_update_frequency": null
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::Move": {
+      "rva": 646780,
+      "facts": {
+        "Unity_null_self_returns": true,
+        "magic_route_gate": "Unity truth(magic) AND UseMagicProjectileComponent",
+        "magic_route": "magic.Move(delta), then return",
+        "standard_route": "GetVelocity -> ComputeNextPosition(current position, ref local velocity, delta) -> set_position",
+        "local_updated_velocity_used_for_orientation": true,
+        "collision_resolution_not_interpreted_here": true
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::GetVelocity": {
+      "rva": 645272,
+      "facts": {
+        "magic_route_gate": "Unity truth(magic) AND UseMagicProjectileComponent",
+        "magic_route": "magic.GetVelocity()",
+        "standard_route": "ComputeVelocity(FiredVelocity, current world position - FiredPosition)",
+        "runtime_velocity_observed": false
+      }
+    },
+    "Brix.Utils.ProjectilePhysics::ComputeVelocity": {
+      "rva": 2113972,
+      "facts": {
+        "duration_source": "ComputeFlightDuration(initial velocity, displacement)",
+        "positive_finite_duration": "ComputeNextVelocity(initial velocity, duration)",
+        "nonpositive_finite_duration": "return initial velocity",
+        "ComputeFlightDuration_internals_not_interpreted": true
+      }
+    }
+  },
+  "notes": [
+    "Only closed checked metadata control/dataflow and locators are exported. No game methods or delegates are executed.",
+    "Initialization reads Physics.gravity.y; no numeric gravity or later field mutation policy is inferred. The ordered two half-step writes are preserved instead of asserting bitwise equivalence after algebraic reassociation.",
+    "The finite delta Update gate uses Time.deltaTime and checks collisions before custom Move; non-kinematic rigid bodies use a different path. Origin comparison is the Unity operator, not a claimed exact-bit comparison.",
+    "Flight-duration reconstruction internals, magic movement, physical rigid-body motion, collision resolution, actual update cadence and successful runtime shots remain unverified. Default prototype motion and balance are unchanged."
+  ],
+  "numeric_runtime_gravity": null,
+  "runtime_trajectory_or_hit_observed": false
+}

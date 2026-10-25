@@ -1,0 +1,14 @@
+........F.....
+======================================================================
+FAIL: test_misclassified_gpu_alias_rejected_before_copy (test_prepare_cpu_snapshot.CpuSnapshotTest.test_misclassified_gpu_alias_rejected_before_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_prepare_cpu_snapshot.py", line 60, in test_misclassified_gpu_alias_rejected_before_copy
+    with self.assertRaisesRegex(ValueError,'GPU'):prepare_snapshot(self.root,baseline,self.target,['forbidden_render_test.gd'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.502s
+
+FAILED (failures=1)

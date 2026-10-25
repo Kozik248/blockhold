@@ -1,0 +1,62 @@
+[
+  {
+    "actual_window": [
+      1280,
+      720
+    ],
+    "logical_viewport": [
+      1896.0,
+      1066.66662597656
+    ],
+    "requested_window": [
+      1280,
+      720
+    ],
+    "scale": 0.75
+  },
+  {
+    "actual_window": [
+      1280,
+      720
+    ],
+    "logical_viewport": [
+      1422.0,
+      800.0
+    ],
+    "requested_window": [
+      1280,
+      720
+    ],
+    "scale": 1.0
+  },
+  {
+    "actual_window": [
+      1280,
+      720
+    ],
+    "logical_viewport": [
+      1137.59997558594,
+      640.0
+    ],
+    "requested_window": [
+      1280,
+      720
+    ],
+    "scale": 1.25
+  },
+  {
+    "actual_window": [
+      1280,
+      720
+    ],
+    "logical_viewport": [
+      948.0,
+      533.333312988281
+    ],
+    "requested_window": [
+      1280,
+      720
+    ],
+    "scale": 1.5
+  }
+]

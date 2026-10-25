@@ -1,6 +1,6 @@
 {
   "bus": "Music",
-  "frames": 20480,
+  "frames": 16384,
   "peak": 0.248695328831673,
   "players": 2,
   "source": "original_blockhold_offline_score"

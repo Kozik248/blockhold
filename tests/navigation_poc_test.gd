@@ -1,12 +1,12 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Headless checks of topology, local updates and movement interruption.
 ## Run: --headless --path . --script res://tests/navigation_poc_test.gd
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Pathfinder = preload("res://scripts/voxel_pathfinder.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Pathfinder = preload("res://scripts/world/voxel_pathfinder.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const VOLUME := Integrity.VOLUME
 const MAX_CELL := Integrity.DIMENSIONS - Vector3i.ONE
 

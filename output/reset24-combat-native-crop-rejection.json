@@ -1,0 +1,8 @@
+{
+  "at_utc": "2026-10-24T01:09:17.577736+00:00",
+  "accepted_visual_contact": false,
+  "functional_acceptance": "output/resume-2026-10-24-reset24-combat-approach-acceptance.json",
+  "image": "D:/GoDot/blockhold/.godot/regression/20261024-030534-088/combat_approach_render_test/artifacts/combat-approaches.png",
+  "sha256": "6ffe1437a29890d5127cb33686b8a84ce34f3331d0cee4b2d9053f6eec529aac",
+  "reason": "Viewed actual old frame: group is outside crop; fixture world translated(-8,0,-8), camera incorrectly used local coordinates as world. Functional34CPU35GPU and goal-count proof remain valid; native contact visual not accepted. Correct test cameras in separate final586 candidate before visual acceptance."
+}

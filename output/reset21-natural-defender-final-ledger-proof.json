@@ -1,0 +1,57 @@
+{
+  "canonical_acceptance": "output/resume-2026-10-23-reset21-natural-defender-playtest-acceptance.json",
+  "canonical_acceptance_sha256": "acd877c8ce74ca88539d60bd00c9112f2701fc7e8e0c49c47a2efeefdb406acd",
+  "final_ledger": {
+    "base_canonical_logs_planks_scope": "Original logs/planks fields in natural-first-defender.json describe first plank batch; use this final ledger for end-of-defender remaining items.",
+    "game_session": {
+      "elapsed_seconds": 342.516666666684,
+      "mode": 0,
+      "rules_version": 2,
+      "seed": 12345,
+      "status": 0,
+      "version": 2
+    },
+    "physical_debris_and_cargo_counts": {
+      "5": 1
+    },
+    "workers": [
+      {
+        "entity_id": 223,
+        "equipment_key": "knight.sword",
+        "equipment_resource_id": 249,
+        "explicit_equipment_loadout": {},
+        "health": 100,
+        "role": 1
+      },
+      {
+        "entity_id": 215,
+        "equipment_key": "",
+        "equipment_resource_id": 0,
+        "explicit_equipment_loadout": {},
+        "health": 100,
+        "role": 0
+      },
+      {
+        "entity_id": 216,
+        "equipment_key": "",
+        "equipment_resource_id": 0,
+        "explicit_equipment_loadout": {},
+        "health": 100,
+        "role": 0
+      },
+      {
+        "entity_id": 217,
+        "equipment_key": "",
+        "equipment_resource_id": 0,
+        "explicit_equipment_loadout": {},
+        "health": 100,
+        "role": 0
+      }
+    ]
+  },
+  "ledger_source_snapshot_sha256": "78778c6108882d56022fb30d2743d3ad9d9a376f00a5b7c65323efe940033c9e",
+  "rendered_snapshot": "output/reset21-natural-first-defender.png",
+  "image_sha256": "b81cc691d8cf4c0b9f27fbd2590baca3c20bd60317498c77cf0602bf1ca32bf6",
+  "visual_reviewed": true,
+  "visual_review": "Actual restored paid settlement and blue knight visible; Forge/rack/Carpenter and two real pallets. No image editing or fixture material injection."
+}

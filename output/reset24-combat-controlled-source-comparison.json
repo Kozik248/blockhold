@@ -1,0 +1,11 @@
+{
+  "controlled_runtime_changes": [
+    "scripts/worker_targeting.gd"
+  ],
+  "old_targeting_sha256": "f697e11815c55e3fc95abfa5ac52aa60d9adff59ad2d13920c23092cbb9e8f43",
+  "new_targeting_sha256": "d2b20c186d329da47d9ee69a7cddd7abcd87fba35e19bde8fb67e0f484d739dd",
+  "same_source_count": 586,
+  "same_fixture_sha256": "488902504aa416fd5f0a2ca4b920d455cee686a13fa2e361f7fa90f0125f18bc",
+  "red_source_hashes_rechecked": true,
+  "scope": "Only runtime targeting module differs between identical controlled red/green test projects; fixture, author stats/rules/economy, inventories and actor code are byte-identical."
+}

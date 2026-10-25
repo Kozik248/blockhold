@@ -1,10 +1,10 @@
 extends SceneTree
 ## Persistent ID contract: these numeric expectations describe existing saves,
 ## not gameplay magic numbers. Changing an enum must never silently renumber it.
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Definition = preload("res://scripts/block_definition.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Debris = preload("res://scripts/debris_block.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Definition = preload("res://scripts/economy/block_definition.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Debris = preload("res://scripts/economy/debris_block.gd")
 const PATH := "res://.godot/block-type-enum-test.sav"
 const CUSTOM_FIXTURE: Catalog.BlockType = 42 as Catalog.BlockType
 const LEGACY_BYTES := [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 42, 255]
@@ -51,6 +51,7 @@ func _run() -> void:
 		var prefab: Definition = Catalog.get_scene(block_type).instantiate()
 		_check(prefab.block_id == block_type, "existing numeric tscn identity binds to enum property")
 		prefab.free()
+	_check(Catalog.BlockType.LOOM == 200 and Catalog.BlockType.CUSTOM == 15 and Catalog.is_buildable(Catalog.BlockType.LOOM) and not Catalog.is_buildable(Catalog.BlockType.CUSTOM), "new Loom byte leaves the historical first custom prefab ID available")
 	_compressed_round_trip(encoded)
 	print("%s: block type enum persistence (%d checks, %d failures)." % [
 		"PASS" if failures == 0 else "FAIL", checks, failures])

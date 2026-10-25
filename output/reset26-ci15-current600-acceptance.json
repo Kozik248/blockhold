@@ -1,0 +1,13 @@
+{
+  "status": "FOCUSED_CI15_CPU_PASS",
+  "source_count": 600,
+  "suites_passed": 15,
+  "renderer": "headless",
+  "summary": "output\\ci\\20261024-192207-092-31620a05\\summary.json",
+  "report": "output\\ci\\20261024-192207-092-31620a05\\regression.json",
+  "evidence": "output\\reset26-ci15-current600-evidence.zip",
+  "evidence_sha256": "267f124edf5eca041e0ff1f278f6a07a1e99db9324f884bf2fa85eaac31e9db0",
+  "wrapper_sha256": "0335AE1601E13ED15494774666D516580D6CC5C71FE1030037838D5627FA51C7",
+  "scope": "Exact600 V1 source snapshot before candidate heat lifecycle restoration. Full295CPU already has known anvil failure. CI15 does not close full regression, current render/release, or whole plan.",
+  "whole_plan_completed": false
+}

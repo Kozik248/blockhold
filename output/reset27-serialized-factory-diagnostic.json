@@ -1,0 +1,3782 @@
+{
+  "source": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level5",
+  "sha256": "874c5de8f4d43bf3db32714bb5aa0802e16e68d3b748f6874e72a90b60c6f2ca",
+  "runtime_observed": false,
+  "records": [
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 546,
+      "game_object_path_id": 1,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 547
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 547,
+      "game_object_path_id": 1,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Sword"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 158
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 555,
+      "game_object_path_id": 1,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 571,
+      "game_object_path_id": 2,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 575,
+      "game_object_path_id": 3,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 576
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 576,
+      "game_object_path_id": 3,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Cog"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 296
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 579,
+      "game_object_path_id": 3,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 587,
+      "game_object_path_id": 4,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 596,
+      "game_object_path_id": 5,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 602,
+      "game_object_path_id": 6,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 6
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 607,
+      "game_object_path_id": 7,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 608
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 608,
+      "game_object_path_id": 7,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Bonnet"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 156
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 617,
+      "game_object_path_id": 7,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 626,
+      "game_object_path_id": 9,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 9
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 627
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 627,
+      "game_object_path_id": 9,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 9
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "KettleHat"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 302
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 635,
+      "game_object_path_id": 9,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 9
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 651,
+      "game_object_path_id": 11,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 11
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 667,
+      "game_object_path_id": 13,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 13
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 677,
+      "game_object_path_id": 14,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 14
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 678
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 678,
+      "game_object_path_id": 14,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 14
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Quiver"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 165
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 681,
+      "game_object_path_id": 14,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 14
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 687,
+      "game_object_path_id": 16,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 16
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 688
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 688,
+      "game_object_path_id": 16,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 16
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Backpack"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 287
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 691,
+      "game_object_path_id": 16,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 16
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 698,
+      "game_object_path_id": 18,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 18
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 699
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 699,
+      "game_object_path_id": 18,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 18
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Poleaxe"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 201
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 707,
+      "game_object_path_id": 18,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 18
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 718,
+      "game_object_path_id": 20,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 20
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 719
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 719,
+      "game_object_path_id": 20,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 20
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Poleaxe"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 212
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 722,
+      "game_object_path_id": 20,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 20
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 731,
+      "game_object_path_id": 22,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 22
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 736,
+      "game_object_path_id": 24,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 24
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 737
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 737,
+      "game_object_path_id": 24,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 24
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Kepi"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 251
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 740,
+      "game_object_path_id": 24,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 24
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 748,
+      "game_object_path_id": 26,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 26
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 754,
+      "game_object_path_id": 27,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 27
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 755
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 755,
+      "game_object_path_id": 27,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 27
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Crossbow"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 275
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 758,
+      "game_object_path_id": 27,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 27
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 764,
+      "game_object_path_id": 29,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 29
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 765
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 765,
+      "game_object_path_id": 29,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 29
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Helmet"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 160
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 768,
+      "game_object_path_id": 29,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 29
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 780,
+      "game_object_path_id": 30,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 30
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 790,
+      "game_object_path_id": 31,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 31
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 791
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 791,
+      "game_object_path_id": 31,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 31
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Pouch"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 276
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 794,
+      "game_object_path_id": 31,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 31
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 802,
+      "game_object_path_id": 32,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 32
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 803,
+      "game_object_path_id": 33,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 33
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 804
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 804,
+      "game_object_path_id": 33,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 33
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Bonnet"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 273
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 807,
+      "game_object_path_id": 33,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 33
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 820,
+      "game_object_path_id": 37,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 37
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 826,
+      "game_object_path_id": 44,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 44
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 827
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 827,
+      "game_object_path_id": 44,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 44
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Bomb"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 194
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 831,
+      "game_object_path_id": 44,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 44
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 838,
+      "game_object_path_id": 48,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 48
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 847,
+      "game_object_path_id": 49,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 49
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 848
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 848,
+      "game_object_path_id": 49,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 49
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Sachel"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 216
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 851,
+      "game_object_path_id": 49,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 49
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 857,
+      "game_object_path_id": 50,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 50
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 858
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 858,
+      "game_object_path_id": 50,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 50
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "ArtificerHat"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 247
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 867,
+      "game_object_path_id": 50,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 50
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 876,
+      "game_object_path_id": 51,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 51
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 877
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 877,
+      "game_object_path_id": 51,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 51
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Backpack"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 285
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 886,
+      "game_object_path_id": 51,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 51
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 898,
+      "game_object_path_id": 52,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 52
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 904,
+      "game_object_path_id": 53,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 53
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 905
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 905,
+      "game_object_path_id": 53,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 53
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Sachel"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 225
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 913,
+      "game_object_path_id": 53,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 53
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 926,
+      "game_object_path_id": 54,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 54
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 931,
+      "game_object_path_id": 55,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 55
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 941,
+      "game_object_path_id": 56,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 56
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 949,
+      "game_object_path_id": 57,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 57
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Factory",
+      "path_id": 953,
+      "game_object_path_id": 58,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 58
+        },
+        "m_Enabled": 0,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2519
+        },
+        "m_Name": "",
+        "InstantiatedObjectDefaultPath": "/Jeu/Accessories"
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 959,
+      "game_object_path_id": 59,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 59
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 966,
+      "game_object_path_id": 61,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 61
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 973,
+      "game_object_path_id": 64,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 64
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 974
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 974,
+      "game_object_path_id": 64,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 64
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Cap"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 246
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 982,
+      "game_object_path_id": 64,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 64
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 992,
+      "game_object_path_id": 65,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 65
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": [
+              {
+                "m_Target": {
+                  "m_FileID": 0,
+                  "m_PathID": 994
+                },
+                "m_MethodName": "LinkToVisual",
+                "m_Mode": 1,
+                "m_Arguments": {
+                  "m_ObjectArgument": {
+                    "m_FileID": 0,
+                    "m_PathID": 0
+                  },
+                  "m_ObjectArgumentAssemblyTypeName": "UnityEngine.Object, UnityEngine",
+                  "m_IntArgument": 0,
+                  "m_FloatArgument": 0.0,
+                  "m_StringArgument": "",
+                  "m_BoolArgument": 0
+                },
+                "m_CallState": 2
+              }
+            ]
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 993
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 993,
+      "game_object_path_id": 65,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 65
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Staff"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 179
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1006,
+      "game_object_path_id": 65,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 65
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1016,
+      "game_object_path_id": 66,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 66
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1017
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1017,
+      "game_object_path_id": 66,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 66
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Pouch"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 298
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1025,
+      "game_object_path_id": 66,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 66
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1035,
+      "game_object_path_id": 67,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 67
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1036
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1036,
+      "game_object_path_id": 67,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 67
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Bow"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 258
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1044,
+      "game_object_path_id": 67,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 67
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1058,
+      "game_object_path_id": 73,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 73
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Factory",
+      "path_id": 1065,
+      "game_object_path_id": 76,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 76
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2519
+        },
+        "m_Name": "",
+        "InstantiatedObjectDefaultPath": "/Jeu/UnclassedObjects"
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1068,
+      "game_object_path_id": 77,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 77
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1078,
+      "game_object_path_id": 78,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 78
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1083,
+      "game_object_path_id": 79,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 79
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1091,
+      "game_object_path_id": 81,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 81
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1098,
+      "game_object_path_id": 83,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 83
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1104,
+      "game_object_path_id": 84,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 84
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1105
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1105,
+      "game_object_path_id": 84,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 84
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Staff"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 229
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1108,
+      "game_object_path_id": 84,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 84
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1114,
+      "game_object_path_id": 85,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 85
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1115
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1115,
+      "game_object_path_id": 85,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 85
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Helmet"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 184
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1123,
+      "game_object_path_id": 85,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 85
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1135,
+      "game_object_path_id": 86,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 86
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1142,
+      "game_object_path_id": 88,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 88
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1143
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1143,
+      "game_object_path_id": 88,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 88
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Quiver"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 175
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1151,
+      "game_object_path_id": 88,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 88
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1161,
+      "game_object_path_id": 89,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 89
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1162
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1162,
+      "game_object_path_id": 89,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 89
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "ArtificerHat"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 185
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1165,
+      "game_object_path_id": 89,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 89
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1171,
+      "game_object_path_id": 90,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 90
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1172
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1172,
+      "game_object_path_id": 90,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 90
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Shield"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 295
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1180,
+      "game_object_path_id": 90,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 90
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1191,
+      "game_object_path_id": 92,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 92
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1192
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1192,
+      "game_object_path_id": 92,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 92
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Kepi"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 240
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1201,
+      "game_object_path_id": 92,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 92
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1211,
+      "game_object_path_id": 94,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 94
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1212
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1212,
+      "game_object_path_id": 94,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 94
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Crossbow"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 215
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1221,
+      "game_object_path_id": 94,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 94
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1237,
+      "game_object_path_id": 96,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 96
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1243,
+      "game_object_path_id": 97,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 97
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1250,
+      "game_object_path_id": 98,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 98
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1258,
+      "game_object_path_id": 106,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 106
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1270,
+      "game_object_path_id": 107,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 107
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1282,
+      "game_object_path_id": 108,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 108
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1292,
+      "game_object_path_id": 112,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 112
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1297,
+      "game_object_path_id": 114,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 114
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1307,
+      "game_object_path_id": 122,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 122
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1315,
+      "game_object_path_id": 123,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 123
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1321,
+      "game_object_path_id": 125,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 125
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1323,
+      "game_object_path_id": 126,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 126
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1324
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1324,
+      "game_object_path_id": 126,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 126
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Bow"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 303
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1327,
+      "game_object_path_id": 126,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 126
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1337,
+      "game_object_path_id": 130,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 130
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1344,
+      "game_object_path_id": 135,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 135
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1350,
+      "game_object_path_id": 136,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 136
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1351
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1351,
+      "game_object_path_id": 136,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 136
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Sword"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 204
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1354,
+      "game_object_path_id": 136,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 136
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1363,
+      "game_object_path_id": 140,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 140
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1369,
+      "game_object_path_id": 141,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 141
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1370
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1370,
+      "game_object_path_id": 141,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 141
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Shield"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 153
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1373,
+      "game_object_path_id": 141,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 141
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1385,
+      "game_object_path_id": 142,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 142
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1395,
+      "game_object_path_id": 143,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 143
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1396
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1396,
+      "game_object_path_id": 143,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 143
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "Cap"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 265
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1399,
+      "game_object_path_id": 143,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 143
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1407,
+      "game_object_path_id": 144,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 144
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1413,
+      "game_object_path_id": 145,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 145
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1417,
+      "game_object_path_id": 147,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 147
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestFromFactoryBatcher",
+      "path_id": 1423,
+      "game_object_path_id": 148,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 148
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1735
+        },
+        "m_Name": "",
+        "RequestComplete": {
+          "m_PersistentCalls": {
+            "m_Calls": []
+          },
+          "m_TypeName": "UnityEngine.Events.UnityEvent, UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        },
+        "children": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1424
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.Game.Factories.RequestOnInitialize",
+      "path_id": 1424,
+      "game_object_path_id": 148,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 148
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 306
+        },
+        "m_Name": "",
+        "key": {
+          "Factory": "Visuals",
+          "Name": "KettleHat"
+        },
+        "overrideMaterial": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "useOverrideMaterial": 0,
+        "at": {
+          "length": 1,
+          "first": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 174
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1427,
+      "game_object_path_id": 148,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 148
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1436,
+      "game_object_path_id": 149,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 149
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    },
+    {
+      "type": "Brix.External.Factories.Templates.CloneTemplate",
+      "path_id": 1449,
+      "game_object_path_id": 152,
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 152
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2493
+        },
+        "m_Name": "",
+        "SpawnInactive": 0
+      }
+    }
+  ]
+}

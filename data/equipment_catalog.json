@@ -1,6 +1,54 @@
 {
-  "version": 1,
+  "version": 4,
   "equipment": [
-    {"key": "knight.sword", "name": "Uzbrojenie rycerza", "item": "sword", "role": "knight", "legacy_role": 1, "quantity": 1}
-  ]
+    {
+      "key": "knight.sword",
+      "name": "Uzbrojenie rycerza",
+      "role": "knight",
+      "legacy_role": 1,
+      "items": [
+        {
+          "slot": "weapon",
+          "item": "sword"
+        }
+      ]
+    },
+    {
+      "key": "halberdier.poleaxe",
+      "name": "Uzbrojenie halabardnika",
+      "role": "halberdier",
+      "legacy_role": 3,
+      "items": [
+        {
+          "slot": "weapon",
+          "item": "poleaxe"
+        },
+        {
+          "slot": "head",
+          "item": "kettle_hat"
+        }
+      ]
+    },
+    {
+      "key": "knight.complete",
+      "name": "Pełny zestaw rycerza",
+      "role": "knight",
+      "legacy_role": 1,
+      "items": [
+        {
+          "slot": "weapon",
+          "item": "sword"
+        },
+        {
+          "slot": "off_hand",
+          "item": "shield"
+        },
+        {
+          "slot": "head",
+          "item": "helmet"
+        }
+      ]
+    }
+  ],
+  "item_health": {}
 }

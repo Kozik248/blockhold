@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-10-23T19:48:25.489754+00:00",
+  "scope": "Same actual earned285.7167s checkpoint and identical parallel-mining/guard strategy as prior failed406.25s case. Only gameplay WorkerAI changed; exact input and diagnostic strategy hashes checked. Independent physics scheduling, no timer/cost/health grants.",
+  "runtime_changed_files": [
+    "scripts/worker_ai.gd"
+  ],
+  "script_errors": false,
+  "checks": 39,
+  "failures": 1,
+  "completed_waves": 1,
+  "spawned": 6,
+  "defeated": 2,
+  "outcome": "DEFEAT",
+  "game_seconds": 542.583333333169,
+  "second_paid_knight_game_seconds": 362.533333333332,
+  "distinct_historical_paid_ids": [
+    248,
+    476
+  ],
+  "army_requirement_passed": false,
+  "failure": "distinct paid sword retained by original reinforcement",
+  "interpretation": "First wave actually cleared; second wave lost. Authored army contract rejected reuse of a historically recorded sword after its prior owner died; recycled equipment is not itself a duplication proof. No three-concurrent-knight success or full natural victory accepted. Controlled red/green separately proves DEFEND fix; timing/outcome differences are observations, not isolated causal estimates.",
+  "evidence_archive": {
+    "path": "output/reset23-paid-guardfix-replay-evidence.zip",
+    "sha256": "beb8e96e4154441a8b22d34ea20a254f8c1637049e7e9f3b0ae1ec02e64c1d1c"
+  },
+  "whole_plan_completed": false
+}

@@ -1,5 +1,5 @@
 extends "res://tests/station_recipe_physics_test.gd"
-const Audio = preload("res://scripts/audio_manager.gd")
+const Audio = preload("res://scripts/system/audio_manager.gd")
 const RackFixture = preload("res://tests/rack_fixture.gd")
 var events: Array[Dictionary] = []
 func _run() -> void:

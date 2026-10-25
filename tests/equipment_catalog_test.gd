@@ -1,9 +1,9 @@
 extends SceneTree
-const E = preload("res://scripts/equipment_catalog.gd")
+const E = preload("res://scripts/economy/equipment_catalog.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void:
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(E.SOURCE))
+	var data: Variant = {"version":1,"equipment":[{"key":"knight.sword","name":"Uzbrojenie rycerza","item":"sword","role":"knight","legacy_role":1,"quantity":1}]}
 	_check(E.valid(data) and E.load_data(data), "authored equipment definitions load independently of voxel catalog")
 	_check(E.key_for_role(1) == "knight.sword" and E.material_for(E.KNIGHT_KEY) == 7,
 		"current knight maps to the established sword bridge")
@@ -29,6 +29,9 @@ func _initialize() -> void:
 			11: bad.equipment = []
 		_check(not E.valid(bad) and not E.load_data(bad) and E.definition(E.KNIGHT_KEY).item == "sword",
 			"invalid equipment reload rejects atomically %d" % corruption)
+	var modern: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(E.SOURCE))
+	_check(E.valid(modern) and E.load_data(modern) and E.key_for_role(3) == "halberdier.poleaxe", "shipped modern catalog adds paid melee kit")
+	_check(E.items_for(E.KNIGHT_KEY) == [{"slot":"weapon","item":"sword"}], "modern default preserves exact historical sword payment")
 	print("%s: equipment catalog (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)
 func _check(ok: bool, text: String) -> void:

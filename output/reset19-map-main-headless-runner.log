@@ -1,0 +1,4 @@
+PASS [1/4] map_layout_generation_test.gd (68,78s)
+PASS [2/4] map_layout_session_test.gd (77,72s)
+PASS [3/4] save_recovery_test.gd (27,6s)
+PASS [4/4] world_generation_test.gd (22,49s)

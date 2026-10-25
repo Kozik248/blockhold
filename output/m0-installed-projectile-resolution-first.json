@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "origin": "installed_projectile_resolution_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.AI.ProjectileWeapon::.ctor": {
+      "rva": 653824,
+      "facts": {
+        "ordered_initial_field_writes": {
+          "Power": 50.0,
+          "PreferredAngle": 45.0,
+          "MinRange": 0.5,
+          "MaxRange": 80.0
+        },
+        "writes_precede_base_Weapon_constructor_call": true,
+        "AmmoCount_written_in_this_body": false,
+        "effective_values_after_base_or_deserialization_verified": false
+      }
+    },
+    "Brix.Game.AI.ProjectileWeapon::Awake": {
+      "rva": 653964,
+      "facts": {
+        "base_NetworkBrixComponent_Awake_called_first": true,
+        "Unity_null_Origin": "assign transform.parent",
+        "non_Unity_null_Origin": "leave Origin unchanged in this body",
+        "runtime_ammunition_initialized_here": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::Physicalize": {
+      "rva": 647692,
+      "facts": {
+        "ordered_operations": [
+          "enable garnotteCollider if Unity truth",
+          "if rigidBody is not Unity-null, set isKinematic=false then detectCollisions=true",
+          "call Deactivate"
+        ],
+        "inventory_or_resource_transfer_in_body": false,
+        "runtime_pickup_or_recovery_proved": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::Deactivate": {
+      "rva": 647616,
+      "facts": {
+        "destruction_enable_gate": "Unity truth(destruction) AND NetworkServer.active",
+        "projectile_Behaviour_disabled_after_gate": true,
+        "physical_body_or_object_destroyed_in_this_body": false
+      }
+    },
+    "Brix.Utils.ProjectilePhysics::ComputeExpectedCollision": {
+      "rva": 2115044,
+      "facts": {
+        "initial_accumulators": {
+          "traveledDistance": 0.0,
+          "flightDuration": 0.0
+        },
+        "finite_loop_gate": "traveledDistance < argument3 AND flightDuration <= argument4",
+        "ordered_iteration": [
+          "step = 1 / (current_velocity.magnitude + Abs(G))",
+          "ComputeNextPosition(current_position, ref current_velocity, step)",
+          "segment = next_position - current_position",
+          "accumulate segment.magnitude and step",
+          "construct Ray(current_position, segment / segment.magnitude)",
+          "advance current_position to next_position",
+          "call one Physics.Raycast per segment"
+        ],
+        "raycast_arguments": [
+          "constructed Ray",
+          "out hit",
+          "segment.magnitude",
+          "argument5 layer mask",
+          "literal query-trigger value 1"
+        ],
+        "finite_hit_acceptance": "Distance(initial argument0, hit.point) > argument2 AND (predicate is null OR predicate(hit, argument7))",
+        "rejected_hit": "continue next integration step; no second Raycast in the same segment",
+        "successful_result_fields": {
+          "hit": "ray hit",
+          "flightDuration": "accumulated full steps",
+          "traveledDistance": "accumulated full segment lengths",
+          "velocityAtImpact": "current velocity after full integration step"
+        },
+        "no_hit_result": "default CollisionTrajectory",
+        "last_step_clamped_to_distance_or_duration_budget": false,
+        "exact_hit_time_or_nearest_accepted_collider_in_segment_proved": false,
+        "explicit_finite_or_zero_denominator_guard_in_body": false
+      }
+    },
+    "Brix.Game.AI.KinematicProjectile::CheckCollisions": {
+      "rva": 646456,
+      "facts": {
+        "server_inactive_returns": false,
+        "travel_distance_expression": "GetVelocity().magnitude * delta",
+        "expected_collision_arguments": [
+          "current_position",
+          "velocity",
+          "0.0",
+          "travel_distance",
+          "1.0",
+          "LayerCollisionMask",
+          "cached predicate",
+          "self"
+        ],
+        "predicate": "KinematicProjectile.<CheckCollisions>m__0",
+        "nonnull_trajectory": "HandleCollision(trajectory.hit), then return true",
+        "null_trajectory_returns": false,
+        "ComputeExpectedCollision_internals_verified": false,
+        "verified_generic_collision_signature": "10010811c0004b1c1180951180950c0c0c081512896903118b091e00021e00"
+      }
+    }
+  },
+  "notes": [
+    "Only closed checked metadata paths, exact branch destinations and call overloads are exported. Game methods and delegates are not executed.",
+    "The generic ComputeExpectedCollision overload is tied to the actual CheckCollisions call signature. Each step uses 1/(velocity magnitude+Abs(G)) and one Raycast; budgets are tested before the next full step, not used to shorten a step.",
+    "A rejected ray hit continues at the next integration step; a nearest accepted collider behind it in the same segment is not proved. Result duration, distance and velocity are full-step values, not interpolated hit-time measurements.",
+    "Physicalize enables collision and dynamic Rigidbody mode and deactivates the projectile behaviour. This does not prove warehouse pickup, physical inventory resources or ammunition recovery.",
+    "Constructor Power50/PreferredAngle45/MinRange0.5/MaxRange80 are writes before the base constructor, not effective serialized prefab or runtime class parameters. Default prototype content and balance remain unchanged."
+  ],
+  "runtime_collision_or_inventory_recovery_observed": false
+}

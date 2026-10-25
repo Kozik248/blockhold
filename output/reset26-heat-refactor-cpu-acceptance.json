@@ -1,0 +1,85 @@
+{
+  "status": "HEAT_FIX_CPU_PASS_MAIN_APPLIED",
+  "at_utc": "2026-10-24T19:33:22.792934+00:00",
+  "cpu_suites_passed": 3,
+  "source_count": 600,
+  "changed_files": [
+    "scripts/ai/worker_ai.gd",
+    "scripts/ai/worker_crafting_execution.gd"
+  ],
+  "actual_native_rows": [
+    {
+      "test": "anvil_production_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 249.71,
+      "renderer": "headless",
+      "summary": [
+        "PASS: normal Anvil production (131 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\heat-refactor-fix-cpu-reset26\\.godot\\regression\\20261024-212620-231\\anvil_production_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\heat-refactor-fix-cpu-reset26\\.godot\\regression\\20261024-212620-231\\anvil_production_physics_test\\engine.log",
+      "test_sha256": "D2B45CBD517A10D0816508BD183D1C11C355A7AD04D0DB08264AE1C215C5B5B3",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "furnace_lifecycle_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 47.52,
+      "renderer": "headless",
+      "summary": [
+        "PASS: furnace interruptions and capacity (92 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\heat-refactor-fix-cpu-reset26\\.godot\\regression\\20261024-213032-584\\furnace_lifecycle_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\heat-refactor-fix-cpu-reset26\\.godot\\regression\\20261024-213032-584\\furnace_lifecycle_physics_test\\engine.log",
+      "test_sha256": "118B9CA2188C2AEAD854382E12E66BD9C32D4330EFE2A620674B9FD4B3DF2550",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    },
+    {
+      "test": "heat_dependency_physics_test.gd",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 71.86,
+      "renderer": "headless",
+      "summary": [
+        "PASS: durable automatic heat dependencies (107 checks, 0 failures)."
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\heat-refactor-fix-cpu-reset26\\.godot\\regression\\20261024-213122-842\\heat_dependency_physics_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\heat-refactor-fix-cpu-reset26\\.godot\\regression\\20261024-213122-842\\heat_dependency_physics_test\\engine.log",
+      "test_sha256": "9EA300D3EF076F2421CA40E8155BCE5728BC06BDFF9D34C38CE66BD18089ADE5",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    }
+  ],
+  "main_matches_tested_candidate": true,
+  "source_archive": "output\\reset26-current600-v2-sources.zip",
+  "source_archive_sha256": "36adeeb98c10edc8f04fc07e114635e64b3ee73fbfce4eb0861e405eebd1bf88",
+  "evidence": "output\\reset26-heat-refactor-cpu-evidence.zip",
+  "evidence_sha256": "9daad72b7bbf4f0e52362308ea2611d8ed8952999d7a1c8d7de930318df9d958",
+  "before_backup": "output\\reset26-before-heat-main-fix.zip",
+  "scope_limits": [
+    "Heat lifecycle restored inside extracted helper; no test weakened, physical fuel IDs/partial burn/SaveLoad remain required.",
+    "Old coherent600 fullCPU anvil failure is preserved; this correction does not turn the old run green.",
+    "CI15PASS predates this two-file correction. Current coherent full CPU and GPU/release acceptance remain open.",
+    "No GPU test or rendered review run."
+  ],
+  "whole_plan_completed": false
+}

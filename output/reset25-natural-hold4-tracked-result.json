@@ -1,0 +1,26 @@
+{
+  "at_utc": "2026-10-24T06:22:43.064520+00:00",
+  "scope": "PRIVATE600 actual earned4army continuation, normal Move/Hold, no health/resource/clock edits",
+  "outcome": "DEFEAT",
+  "elapsed_game_seconds": 1007.84999999941,
+  "completed_waves": 2,
+  "total_defeated": 8,
+  "total_spawned": 12,
+  "held_army_max": 4,
+  "held_issued_exact_equipment": {
+    "215": 254,
+    "216": 255,
+    "217": 265,
+    "218": 246
+  },
+  "source_checkpoint_unchanged": true,
+  "evidence_archive": {
+    "path": "output/reset25-natural-hold4-tracked-evidence.zip",
+    "sha256": "e0240a531d670c81e3b26069705031c978ee142892e086ee35aec0566823bed8"
+  },
+  "limitations": [
+    "Actual4Hold obtained; third wave lost8/12. No natural victory or main600 change.",
+    "Independent command strategies are observations, not isolated causal estimates. Existing normal emergency civilian spawning is not a paid population summon."
+  ],
+  "whole_plan_completed": false
+}

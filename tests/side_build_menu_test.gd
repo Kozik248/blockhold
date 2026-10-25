@@ -2,9 +2,9 @@ extends SceneTree
 ## --headless --path . --script res://tests/side_build_menu_test.gd
 ## Sidebar browsing, registered prefabs, responsive layout and real GUI input.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Definition = preload("res://scripts/block_definition.gd")
-const Hud = preload("res://scripts/main_hud.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Definition = preload("res://scripts/economy/block_definition.gd")
+const Hud = preload("res://scripts/ui/main_hud.gd")
 const CUSTOM_FIRST: Catalog.BlockType = 42 as Catalog.BlockType
 const CUSTOM_COUNT := 36
 const CATEGORIES := ["Kamień", "Drewno", "Funkcjonalne"]
@@ -131,12 +131,13 @@ func _test_browsing_and_registration() -> void:
 	_check(_selected_count(hud) == 1 and hud._block_buttons[Catalog.BlockType.FORGE].button_pressed
 		and blocks_emitted.size() == 2, "reopening restores the selected prefab without repeating its selection signal")
 	# Register after the HUD exists: opening a category must discover new scene definitions.
+	var initial_wood_count := Catalog.build_ids_in_category("Drewno").size()
 	for index in range(CUSTOM_COUNT):
 		var id: Catalog.BlockType = (int(CUSTOM_FIRST) + index) as Catalog.BlockType
 		_check(Catalog.register_scene(_custom_scene(id)), "custom prefab %d registers successfully" % id)
 	hud.open_category("Drewno")
 	await _layout_frames()
-	_check(hud._block_buttons.size() == CUSTOM_COUNT + 1 and hud._block_buttons.has(CUSTOM_FIRST),
+	_check(hud._block_buttons.size() == CUSTOM_COUNT + initial_wood_count and hud._block_buttons.has(CUSTOM_FIRST),
 		"opening the category discovers every newly registered custom prefab")
 	var custom := hud._block_buttons[CUSTOM_FIRST]
 	_check(custom.text.is_empty() and custom.tooltip_text.contains("Belka testowa 42")

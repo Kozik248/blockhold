@@ -1,0 +1,9 @@
+{
+  "status": "waiting_for_both_full_matrices",
+  "helper_version": 3,
+  "started_at_utc": "2026-10-20T05:05:20.121544+00:00",
+  "planned_fixture_only_delta": [
+    "tests/block_icon_render_test.gd",
+    "tests/material_balance_test.gd"
+  ]
+}

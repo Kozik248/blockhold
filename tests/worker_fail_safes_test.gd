@@ -1,9 +1,9 @@
 extends SceneTree
 ## Real Jolt regressions: natural settling, physical obstruction and body overlap.
 
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Worker = preload("res://scripts/worker_ai.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Worker = preload("res://scripts/ai/worker_ai.gd")
 const START := Vector3i(4, 0, 5)
 const DESTINATION := Vector3i(9, 0, 5)
 const MINE := Vector3i(10, 1, 5)

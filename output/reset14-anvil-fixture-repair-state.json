@@ -1,0 +1,25 @@
+{
+  "status": "fixture_retry_passed",
+  "helper_version": 5,
+  "latest_profiles_passed": 340,
+  "production_sources_identical": true,
+  "single_snapshot_full_final_verified": false,
+  "delta": [
+    "tests/block_icon_render_test.gd",
+    "tests/material_balance_test.gd",
+    "tests/prefab_catalog_test.gd",
+    "tests/stock_summary_render_test.gd"
+  ],
+  "preserved_original_failures": {
+    "headless": [
+      "prefab_catalog_test.gd"
+    ],
+    "gpu": [
+      "block_icon_render_test.gd",
+      "marker_filter_input_test.gd",
+      "material_balance_render_test.gd",
+      "stock_summary_render_test.gd"
+    ]
+  },
+  "finished_at_utc": "2026-10-20T18:59:07.411697+00:00"
+}

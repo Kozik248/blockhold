@@ -1,0 +1,1520 @@
+{
+	"enemies": 100,
+	"executor_max_usec": 112488,
+	"executor_p50_usec": 83148,
+	"executor_p95_usec": 108409,
+	"failures": 1,
+	"frames": 45,
+	"launch_records": [
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(3.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 9,
+			"source_faction": 1,
+			"source_id": 2,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(4.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 13,
+			"source_faction": 1,
+			"source_id": 10,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(5.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 17,
+			"source_faction": 1,
+			"source_id": 14,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(6.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 21,
+			"source_faction": 1,
+			"source_id": 18,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(7.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 25,
+			"source_faction": 1,
+			"source_id": 22,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(8.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 29,
+			"source_faction": 1,
+			"source_id": 26,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(9.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 33,
+			"source_faction": 1,
+			"source_id": 30,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(10.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 37,
+			"source_faction": 1,
+			"source_id": 34,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(11.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 41,
+			"source_faction": 1,
+			"source_id": 38,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(12.5, 1.85, 3.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 45,
+			"source_faction": 1,
+			"source_id": 42,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(3.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 49,
+			"source_faction": 1,
+			"source_id": 46,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(4.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 53,
+			"source_faction": 1,
+			"source_id": 50,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(5.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 57,
+			"source_faction": 1,
+			"source_id": 54,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(6.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 61,
+			"source_faction": 1,
+			"source_id": 58,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(7.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 65,
+			"source_faction": 1,
+			"source_id": 62,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(8.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 69,
+			"source_faction": 1,
+			"source_id": 66,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(9.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 73,
+			"source_faction": 1,
+			"source_id": 70,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(10.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 77,
+			"source_faction": 1,
+			"source_id": 74,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(11.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 81,
+			"source_faction": 1,
+			"source_id": 78,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(12.5, 1.85, 4.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 85,
+			"source_faction": 1,
+			"source_id": 82,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(3.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 89,
+			"source_faction": 1,
+			"source_id": 86,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(4.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 93,
+			"source_faction": 1,
+			"source_id": 90,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(5.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 97,
+			"source_faction": 1,
+			"source_id": 94,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(6.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 101,
+			"source_faction": 1,
+			"source_id": 98,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(7.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 105,
+			"source_faction": 1,
+			"source_id": 102,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(8.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 109,
+			"source_faction": 1,
+			"source_id": 106,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(9.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 113,
+			"source_faction": 1,
+			"source_id": 110,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(10.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 117,
+			"source_faction": 1,
+			"source_id": 114,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(11.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 121,
+			"source_faction": 1,
+			"source_id": 118,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(12.5, 1.85, 5.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 125,
+			"source_faction": 1,
+			"source_id": 122,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(3.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 129,
+			"source_faction": 1,
+			"source_id": 126,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(4.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 133,
+			"source_faction": 1,
+			"source_id": 130,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(5.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 137,
+			"source_faction": 1,
+			"source_id": 134,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(6.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 141,
+			"source_faction": 1,
+			"source_id": 138,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(7.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 145,
+			"source_faction": 1,
+			"source_id": 142,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(8.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 149,
+			"source_faction": 1,
+			"source_id": 146,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(9.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 153,
+			"source_faction": 1,
+			"source_id": 150,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(10.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 157,
+			"source_faction": 1,
+			"source_id": 154,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(11.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 161,
+			"source_faction": 1,
+			"source_id": 158,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(12.5, 1.85, 6.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 165,
+			"source_faction": 1,
+			"source_id": 162,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(3.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 169,
+			"source_faction": 1,
+			"source_id": 166,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(4.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 173,
+			"source_faction": 1,
+			"source_id": 170,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(5.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 177,
+			"source_faction": 1,
+			"source_id": 174,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(6.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 181,
+			"source_faction": 1,
+			"source_id": 178,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(7.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 185,
+			"source_faction": 1,
+			"source_id": 182,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(8.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 189,
+			"source_faction": 1,
+			"source_id": 186,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(9.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 193,
+			"source_faction": 1,
+			"source_id": 190,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(10.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 197,
+			"source_faction": 1,
+			"source_id": 194,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(11.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 201,
+			"source_faction": 1,
+			"source_id": 198,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"age": 0.0,
+			"material_id": 36,
+			"material_key": "fixture_arrow",
+			"position": "(12.5, 1.85, 7.5)",
+			"profile": {
+				"allow_ally_pass": true,
+				"cooldown": 0.5,
+				"damage": 7.5,
+				"damage_kind": 1,
+				"gravity_y": 0.0,
+				"lifetime": 4.0,
+				"max_range": 8.0,
+				"min_range": 0.0,
+				"speed": 8.0,
+				"version": 1
+			},
+			"resource_id": 205,
+			"source_faction": 1,
+			"source_id": 202,
+			"velocity": "(0.0, 0.0, 8.0)"
+		}
+	],
+	"launched": 50,
+	"mode": "cpu",
+	"movement_and_command_dispatch_measured": false,
+	"resource_ids": 150,
+	"settled": [
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(3.5, 1.85, 10.16666)",
+			"recovered_position": "(3.5, 1.89, 10.18)",
+			"resource_id": 169,
+			"source_id": 166,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(4.5, 1.85, 10.16666)",
+			"recovered_position": "(4.5, 1.89, 10.18)",
+			"resource_id": 173,
+			"source_id": 170,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(5.5, 1.85, 10.16666)",
+			"recovered_position": "(5.5, 1.89, 10.18)",
+			"resource_id": 177,
+			"source_id": 174,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(6.5, 1.85, 10.16666)",
+			"recovered_position": "(6.5, 1.89, 10.18)",
+			"resource_id": 181,
+			"source_id": 178,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(7.5, 1.85, 10.16666)",
+			"recovered_position": "(7.5, 1.89, 10.18)",
+			"resource_id": 185,
+			"source_id": 182,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(8.5, 1.85, 10.16666)",
+			"recovered_position": "(8.5, 1.89, 10.18)",
+			"resource_id": 189,
+			"source_id": 186,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(9.5, 1.85, 10.16666)",
+			"recovered_position": "(9.5, 1.89, 10.18)",
+			"resource_id": 193,
+			"source_id": 190,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(10.5, 1.85, 10.16666)",
+			"recovered_position": "(10.5, 1.89, 10.18)",
+			"resource_id": 197,
+			"source_id": 194,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(11.5, 1.85, 10.16666)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 201,
+			"source_id": 198,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(12.5, 1.85, 10.16666)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 205,
+			"source_id": 202,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(3.5, 1.85, 9.966663)",
+			"recovered_position": "(3.5, 1.89, 9.990001)",
+			"resource_id": 129,
+			"source_id": 126,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(4.5, 1.85, 9.966663)",
+			"recovered_position": "(4.5, 1.89, 9.990001)",
+			"resource_id": 133,
+			"source_id": 130,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(5.5, 1.85, 9.966663)",
+			"recovered_position": "(5.5, 1.89, 9.990001)",
+			"resource_id": 137,
+			"source_id": 134,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(6.5, 1.85, 9.966663)",
+			"recovered_position": "(6.5, 1.89, 9.990001)",
+			"resource_id": 141,
+			"source_id": 138,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(7.5, 1.85, 9.966663)",
+			"recovered_position": "(7.5, 1.89, 9.990001)",
+			"resource_id": 145,
+			"source_id": 142,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(8.5, 1.85, 9.966663)",
+			"recovered_position": "(8.5, 1.89, 9.990001)",
+			"resource_id": 149,
+			"source_id": 146,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(9.5, 1.85, 9.966663)",
+			"recovered_position": "(9.5, 1.89, 9.990001)",
+			"resource_id": 153,
+			"source_id": 150,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(10.5, 1.85, 9.966663)",
+			"recovered_position": "(10.5, 1.89, 9.990001)",
+			"resource_id": 157,
+			"source_id": 154,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(11.5, 1.85, 9.966663)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 161,
+			"source_id": 158,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(12.5, 1.85, 9.966663)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 165,
+			"source_id": 162,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(3.5, 1.85, 9.766663)",
+			"recovered_position": "(3.5, 1.89, 9.798446)",
+			"resource_id": 89,
+			"source_id": 86,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(4.5, 1.85, 9.766663)",
+			"recovered_position": "(4.5, 1.89, 9.798446)",
+			"resource_id": 93,
+			"source_id": 90,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(5.5, 1.85, 9.766663)",
+			"recovered_position": "(5.5, 1.89, 9.798446)",
+			"resource_id": 97,
+			"source_id": 94,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(6.5, 1.85, 9.766663)",
+			"recovered_position": "(6.5, 1.89, 9.798446)",
+			"resource_id": 101,
+			"source_id": 98,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(7.5, 1.85, 9.766663)",
+			"recovered_position": "(7.5, 1.89, 9.798446)",
+			"resource_id": 105,
+			"source_id": 102,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(8.5, 1.85, 9.766663)",
+			"recovered_position": "(8.5, 1.89, 9.798446)",
+			"resource_id": 109,
+			"source_id": 106,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(9.5, 1.85, 9.766663)",
+			"recovered_position": "(9.5, 1.89, 9.798445)",
+			"resource_id": 113,
+			"source_id": 110,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(10.5, 1.85, 9.766663)",
+			"recovered_position": "(10.5, 1.89, 9.798446)",
+			"resource_id": 117,
+			"source_id": 114,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(11.5, 1.85, 9.766663)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 121,
+			"source_id": 118,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(12.5, 1.85, 9.766663)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 125,
+			"source_id": 122,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(3.5, 1.85, 9.566662)",
+			"recovered_position": "(3.5, 1.89, 9.605563)",
+			"resource_id": 49,
+			"source_id": 46,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(4.5, 1.85, 9.566662)",
+			"recovered_position": "(4.5, 1.89, 9.605563)",
+			"resource_id": 53,
+			"source_id": 50,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(5.5, 1.85, 9.566662)",
+			"recovered_position": "(5.5, 1.89, 9.605563)",
+			"resource_id": 57,
+			"source_id": 54,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(6.5, 1.85, 9.566662)",
+			"recovered_position": "(6.5, 1.89, 9.605563)",
+			"resource_id": 61,
+			"source_id": 58,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(7.5, 1.85, 9.566662)",
+			"recovered_position": "(7.5, 1.89, 9.605563)",
+			"resource_id": 65,
+			"source_id": 62,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(8.5, 1.85, 9.566662)",
+			"recovered_position": "(8.5, 1.89, 9.605563)",
+			"resource_id": 69,
+			"source_id": 66,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(9.5, 1.85, 9.566662)",
+			"recovered_position": "(9.5, 1.89, 9.605562)",
+			"resource_id": 73,
+			"source_id": 70,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(10.5, 1.85, 9.566662)",
+			"recovered_position": "(10.5, 1.89, 9.605563)",
+			"resource_id": 77,
+			"source_id": 74,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(11.5, 1.85, 9.566662)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 81,
+			"source_id": 78,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(12.5, 1.85, 9.566662)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 85,
+			"source_id": 82,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(3.5, 1.85, 9.366661)",
+			"recovered_position": "(3.5, 1.89, 9.412563)",
+			"resource_id": 9,
+			"source_id": 2,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(4.5, 1.85, 9.366661)",
+			"recovered_position": "(4.5, 1.89, 9.412563)",
+			"resource_id": 13,
+			"source_id": 10,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(5.5, 1.85, 9.366661)",
+			"recovered_position": "(5.5, 1.89, 9.412563)",
+			"resource_id": 17,
+			"source_id": 14,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(6.5, 1.85, 9.366661)",
+			"recovered_position": "(6.5, 1.89, 9.412563)",
+			"resource_id": 21,
+			"source_id": 18,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(7.5, 1.85, 9.366661)",
+			"recovered_position": "(7.5, 1.89, 9.412563)",
+			"resource_id": 25,
+			"source_id": 22,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(8.5, 1.85, 9.366661)",
+			"recovered_position": "(8.5, 1.89, 9.412563)",
+			"resource_id": 29,
+			"source_id": 26,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(9.5, 1.85, 9.366661)",
+			"recovered_position": "(9.5, 1.89, 9.412562)",
+			"resource_id": 33,
+			"source_id": 30,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(10.5, 1.85, 9.366661)",
+			"recovered_position": "(10.5, 1.89, 9.412563)",
+			"resource_id": 37,
+			"source_id": 34,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(11.5, 1.85, 9.366661)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 41,
+			"source_id": 38,
+			"velocity": "(0.0, 0.0, 8.0)"
+		},
+		{
+			"allow_ally_pass": true,
+			"previous_position": "(12.5, 1.85, 9.366661)",
+			"recovered_position": "(inf, inf, inf)",
+			"resource_id": 45,
+			"source_id": 42,
+			"velocity": "(0.0, 0.0, 8.0)"
+		}
+	],
+	"setup": "Real physical rack receipts and equip; fixture positioning bypasses courier movement; launch called directly in physics.",
+	"total_enemy_health": 7925.0,
+	"whole_battle_fps_claimed": false,
+	"workers": 50
+}

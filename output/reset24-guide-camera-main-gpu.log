@@ -1,0 +1,5 @@
+Waiting for the shared GPU regression desktop lock...
+PASS [1/4] combat_approach_render_test.gd (37,57s)
+PASS [2/4] escrow_exit_render_test.gd (10,46s)
+PASS [3/4] fetch_access_render_test.gd (15,21s)
+PASS [4/4] first_game_help_input_test.gd (9,46s)

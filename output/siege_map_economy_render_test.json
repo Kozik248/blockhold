@@ -1,0 +1,110 @@
+{
+  "active": {
+    "carpenter": "(30, 41, 63)",
+    "completed": true,
+    "elapsed_game_seconds": 37.9666666666658,
+    "logs": 2,
+    "map_layout": "siege.v1",
+    "mine_results": [
+      {
+        "actor_cell": "(30, 40, 56)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(29, 40, 56)"
+      },
+      {
+        "actor_cell": "(30, 40, 55)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(30, 40, 56)"
+      },
+      {
+        "actor_cell": "(29, 39, 56)",
+        "carried_material": 0,
+        "material_before": 2,
+        "target": "(30, 39, 56)"
+      }
+    ],
+    "planks": 2,
+    "seed": 424242,
+    "stage": "first_plank_batch_complete",
+    "stone_access": "excavation_required",
+    "stone_before_build": 1,
+    "time_scale": 1.0,
+    "tree_cell": "(29, 40, 64)"
+  },
+  "checks": 88,
+  "failures": 0,
+  "producer": "res://tests/siege_map_economy_render_test.gd",
+  "rows": [
+    {
+      "carpenter": "(34, 41, 63)",
+      "completed": true,
+      "elapsed_game_seconds": 50.6333333333317,
+      "logs": 2,
+      "map_layout": "siege.v1",
+      "mine_results": [
+        {
+          "actor_cell": "(27, 40, 63)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(27, 40, 64)"
+        },
+        {
+          "actor_cell": "(27, 40, 62)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(27, 40, 63)"
+        },
+        {
+          "actor_cell": "(27, 39, 64)",
+          "carried_material": 0,
+          "material_before": 2,
+          "target": "(27, 39, 63)"
+        }
+      ],
+      "planks": 2,
+      "seed": 12345,
+      "stage": "first_plank_batch_complete",
+      "stone_access": "excavation_required",
+      "stone_before_build": 1,
+      "time_scale": 1.0,
+      "tree_cell": "(31, 40, 63)"
+    },
+    {
+      "carpenter": "(30, 41, 63)",
+      "completed": true,
+      "elapsed_game_seconds": 37.9666666666658,
+      "logs": 2,
+      "map_layout": "siege.v1",
+      "mine_results": [
+        {
+          "actor_cell": "(30, 40, 56)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(29, 40, 56)"
+        },
+        {
+          "actor_cell": "(30, 40, 55)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(30, 40, 56)"
+        },
+        {
+          "actor_cell": "(29, 39, 56)",
+          "carried_material": 0,
+          "material_before": 2,
+          "target": "(30, 39, 56)"
+        }
+      ],
+      "planks": 2,
+      "seed": 424242,
+      "stage": "first_plank_batch_complete",
+      "stone_access": "excavation_required",
+      "stone_before_build": 1,
+      "time_scale": 1.0,
+      "tree_cell": "(29, 40, 64)"
+    }
+  ],
+  "time_scale": 1.0
+}

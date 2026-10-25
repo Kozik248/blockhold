@@ -1,0 +1,49 @@
+{
+  "created_at_utc": "2026-10-21T07:15:45.505350+00:00",
+  "primary_used_percent": 92,
+  "primary_remaining_percent": 8,
+  "primary_resets_at": 1792575673,
+  "ordinary_usage_allowed": true,
+  "plan_completed": false,
+  "main_source_count": 525,
+  "last_acceptance_report": "output\\resume-2026-10-21-reset16-route-cache-acceptance.json",
+  "next_stage_note": "Main525 accepted: MachineShop, RopeBridge, optional paid ammunition, runner source coherence, per-call warehouse route cache. Laboratory530 remains private and NOT accepted: fresh v6 CPU23/24 PASS, world_generation_test failed async/synchronous seed equality beneath new outcrops; GPU6/6 PASS. Preserve failure archive; inspect terrain comparison and Orange generation before any fix, do not waive test. No regression processes remain. Next window diagnose, rerun a coherent source-bound candidate matrix, then guarded apply/main checks/export92/docs only if all pass. Whole plan open; current full352 and two long profiles were not repeated.",
+  "laboratory_latest_matrix": {
+    "headless": {
+      "report": ".godot\\laboratory-reset16\\output\\reset16-laboratory-final-v6-headless.json",
+      "passed": 23,
+      "failed": 1
+    },
+    "gpu": {
+      "report": ".godot\\laboratory-reset16\\output\\reset16-laboratory-final-v6-gpu.json",
+      "passed": 6,
+      "failed": 0
+    },
+    "accepted": false,
+    "failure_archive": "output\\reset16-laboratory-world-generation-first-failure.zip"
+  },
+  "failed_cases": [
+    {
+      "test": "world_generation_test.gd",
+      "passed": false,
+      "exit_code": 1,
+      "timed_out": false,
+      "terminated_on_script_error": false,
+      "live_script_error_detected": false,
+      "seconds": 19.04,
+      "renderer": "headless",
+      "summary": [
+        "FAIL: world generation (21 checks, 1 failures).",
+        "FAIL: async terrain and ore match the synchronous seed exactly beneath explicit new fuel outcrops"
+      ],
+      "script_errors": [],
+      "log": "D:\\GoDot\\blockhold\\.godot\\laboratory-reset16\\.godot\\regression\\20261021-085905-831\\world_generation_test\\test.log",
+      "engine_log": "D:\\GoDot\\blockhold\\.godot\\laboratory-reset16\\.godot\\regression\\20261021-085905-831\\world_generation_test\\engine.log",
+      "test_sha256": "1D40A58C78D4912790F711FB2AE7CF090A4580BE764E9FCF79502493237C7B8F",
+      "png_artifacts": [],
+      "removed_pngs": [],
+      "artifact_capture_errors": []
+    }
+  ],
+  "goal_at_cutoff": null
+}

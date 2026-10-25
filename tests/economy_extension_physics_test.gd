@@ -1,9 +1,9 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Data = preload("res://tests/economy_extensions_test.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const E = preload("res://scripts/economy_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const E = preload("res://scripts/economy/economy_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
 var checks := 0
 var failures := 0
 var world: VoxelWorldManager
@@ -54,7 +54,7 @@ func _run() -> void:
 	var original_ids: Array[int] = []
 	for index in range(3):
 		var body := world.deposit_resource(32 as C.BlockType,Vector3i(2,0,3))
-		_check(body != null and body.resource_type == 5,"physical new input stores in its independent stack group")
+		_check(body != null and body.resource_type == E.stack_group_for_material(32),"physical new input stores in its independent stack group")
 		if body != null: original_ids.append(body.resource_id)
 	var plank := world.deposit_resource(C.BlockType.WOOD_PLANK,Vector3i(5,0,3))
 	_check(plank != null,"real existing plank completes generic recipe payment")
@@ -85,14 +85,14 @@ func _run() -> void:
 	world.get_debris_pool().activations_per_frame = 0
 	world.spawn_debris(32 as C.BlockType,world.to_global(Vector3(13.5,1.5,13.5)))
 	var pending: Array = world.get_debris_pool().serialize_pending()
-	_check(pending.size() == 1 and pending[0].material_id == 32 and pending[0].resource_type == 5,"activation-free extended drop retains correct group and physical identity")
+	_check(pending.size() == 1 and pending[0].material_id == 32 and pending[0].resource_type == E.stack_group_for_material(32),"activation-free extended drop retains correct group and physical identity")
 	_check(world.deserialize(world.serialize()) == OK,"queued extended resource passes normal pool checkpoint")
 	_check(world.execute_game_command(world.make_world_command(Cmd.Kind.CLEANUP_AREA,Vector3i(12,0,12),{"end":Vector3i(15,0,15)})).accepted == 1,"normal cleanup command creates an extended resource zone")
 	var marker := world.get_task_markers()[0] as TaskMarker3D
 	_check(marker.accepts_material(32) and marker.accepts_material(33),"default cleanup includes both extra resource groups")
-	_check(world.execute_game_command(world.make_game_command(Cmd.Kind.SET_MARKER_FILTER,[],Vector3i.ZERO,world.get_entity_id(marker),marker.revision,{"mask":1 << 5})).accepted == 1,"normal filter command accepts extension group bit")
+	_check(world.execute_game_command(world.make_game_command(Cmd.Kind.SET_MARKER_FILTER,[],Vector3i.ZERO,world.get_entity_id(marker),marker.revision,{"mask":1 << E.stack_group_for_material(32)})).accepted == 1,"normal filter command accepts extension group bit")
 	_check(marker.accepts_material(32) and not marker.accepts_material(33),"extended cleanup mask chooses logical input without merging output group")
-	_check(world.deserialize(world.serialize()) == OK and world.get_task_markers()[0].material_filter == 1 << 5,"extended cleanup filter survives normal Save/Load")
+	_check(world.deserialize(world.serialize()) == OK and world.get_task_markers()[0].material_filter == 1 << E.stack_group_for_material(32),"extended cleanup filter survives normal Save/Load")
 	if DisplayServer.get_name() != "headless":
 		root.size = Vector2i(1280,720)
 		world.enable_controls = true
@@ -113,7 +113,7 @@ func _run() -> void:
 			print("FILTER TRACE: requested=",requested," clicks=",scene.get_node("PlayerController")._clicks," mode=",scene.get_node("PlayerController").mode," visible=",hud.stockpile_filter_panel.visible," point=",hud.stockpile_filter_panel.apply_button.get_global_rect()," can_orders=",world.can_issue_orders()," inputmode=",Input.mouse_mode)
 		_check(world.get_warehouse().stockpile_filters.get(Vector3i(8,0,3),{}).get("material_key","") == "test_rope","actual Apply button stores selected extended resource through normal command boundary")
 		var cards: Array = hud._marker_cards.values()
-		_check(not cards.is_empty() and cards[0].filter_buttons.size() == 7,"cleanup card renders extended groups in a wrapping filter row")
+		_check(not cards.is_empty() and cards[0].filter_buttons.size() == E.group_count(),"cleanup card renders extended groups in a wrapping filter row")
 		await process_frame
 		await process_frame
 		await RenderingServer.frame_post_draw

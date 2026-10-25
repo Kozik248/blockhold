@@ -1,6 +1,6 @@
 extends SceneTree
 ## Optional Forward+ preview of four frozen objects of each resource category.
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 var checks := 0
 var failures := 0
 

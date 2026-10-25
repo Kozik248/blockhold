@@ -1,8 +1,8 @@
 extends RefCounted
 ## Shared value-only fixture. Production actors still move through real Jolt.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 
 
 static func create(tree: SceneTree, physical: bool = false) -> Node3D:

@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "renderer": "headless",
+  "purpose": "Inspect two ObjectDB exit warnings from new actual menu Load path",
+  "native_log": "output\\reset27-menu-load-cpu-verbose.log"
+}

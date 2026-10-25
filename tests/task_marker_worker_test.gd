@@ -1,7 +1,7 @@
 extends SceneTree
 ## Real physics integration of a dedicated quarry worker and its physical loot.
 
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const TARGET := Vector3i(8, 1, 8)
 const PLATE := Vector3i(2, 0, 2)

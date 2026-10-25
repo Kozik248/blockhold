@@ -1,0 +1,11 @@
+{
+  "status": "PASS_STATIC_ONLY",
+  "links": 127,
+  "unresolved_keys": 35,
+  "linked_recipes": 22,
+  "python_cpu_tests": 501,
+  "evidence": "output\\reset27-reference-expanded-links-evidence.zip",
+  "evidence_sha256": "f497ab2c0b06e5bb861c4993544e0c3cd141873b136e099c581a0a613887e6b3",
+  "runtime_observed": false,
+  "whole_plan_completed": false
+}

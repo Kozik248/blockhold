@@ -1,0 +1,34 @@
+{
+  "at_utc": "2026-10-24T01:10:23.672124+00:00",
+  "scope": "PRIVATE600 preparation strategy attempting four paid knights via early3extraORE/second tree/ordinary focus commands. Four-knight target NOT achieved; not a four-knight battle balance trial.",
+  "checks": 139,
+  "failures": 2,
+  "script_errors": false,
+  "engine_errors": false,
+  "source_hashes_rechecked": true,
+  "first_knight_game_seconds": 285.216666666736,
+  "army_target": 4,
+  "army_target_achieved": false,
+  "failed_precondition": "Third early assigned ore miner did not finish within authored120wall-second wait; reinforcement procedure returned false. Only one knight present for first wave.",
+  "parallel_mine_targets": [
+    "(36, 40, 61)",
+    "(30, 40, 65)",
+    "(30, 41, 66)"
+  ],
+  "outcome": "DEFEAT",
+  "elapsed_game_seconds": 692.283333333032,
+  "total_spawned": 2,
+  "total_defeated": 0,
+  "completed_waves": 0,
+  "end_save_load_passed": true,
+  "default_main_preparation_unchanged": 300,
+  "evidence_archive": {
+    "path": "output/reset24-natural-four600-evidence.zip",
+    "sha256": "cba0261e314b1559c88f2fee5e941a6658a57399dfca81aa3f1cf0531a7d4662"
+  },
+  "limitations": [
+    "Failed macro prerequisite is not a judgment of600 preparation or four-knight combat balance. No author-rule change integrated.",
+    "Transient live state of the unfinished third mine was not captured in original progress trace; no unsupported root cause claimed.",
+    "Controlled group-intercept issue is separately proven on586; this older private584 runtime did not include that fix. Whole plan open."
+  ]
+}

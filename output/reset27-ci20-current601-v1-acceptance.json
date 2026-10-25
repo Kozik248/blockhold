@@ -1,0 +1,11 @@
+{
+  "status": "CI20_CPU_PASS",
+  "suites": 20,
+  "source_count": 601,
+  "report": "output\\ci\\20261024-211507-843-4f35bcea\\regression.json",
+  "evidence": "output\\reset27-ci20-current601-v1-evidence.zip",
+  "evidence_sha256": "3036b8d7991bee2942e49e880864c9a6018de15fc51c5d2a38cc46906b2aa406",
+  "gpu_run": false,
+  "whole_plan_completed": false,
+  "scope": "Current601 v1 including escrow guard, before prospective menu test extension; focused CPU only."
+}

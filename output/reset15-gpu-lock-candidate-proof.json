@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "cpu_runs_while_gpu_lock_held": true,
+  "busy_gpu_timeout_starts_no_suite": true,
+  "two_real_gpu_runners_serialized": true,
+  "gpu_suite_failure_releases_lock": true,
+  "concurrent_execution_order": [
+    "reset15-lock-concurrent-b",
+    "reset15-lock-concurrent-a"
+  ],
+  "reports": [
+    "output/reset15-lock-cpu-while-held.json",
+    "output/reset15-lock-concurrent-a.json",
+    "output/reset15-lock-concurrent-b.json",
+    "output/reset15-lock-test-timeout.json",
+    "output/reset15-lock-after-failure.json"
+  ],
+  "preserved_expected_failure": "output/reset15-lock-test-timeout.json",
+  "raw_logs_root": "D:\\GoDot\\blockhold\\.godot\\gpu-runner-serialization-reset15\\.godot\\lock-acceptance",
+  "previous_marker_failure_root_cause_confirmed": false
+}

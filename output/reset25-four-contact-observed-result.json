@@ -1,0 +1,35 @@
+{
+  "at_utc": "2026-10-24T06:22:43.064520+00:00",
+  "scope": "Runtime592 unchanged, private4paid contact fixture,47checksPASS. Four real capsules achieve simultaneous legal contacts within30s; observed clearances respect actual authored0.28+0.28 radii.",
+  "minimum_clearances": [
+    {
+      "authored_capsule_radius_sum": 0.560000002384186,
+      "id": 2,
+      "minimum_horizontal_clearance": 1.00003337860107
+    },
+    {
+      "authored_capsule_radius_sum": 0.560000002384186,
+      "id": 5,
+      "minimum_horizontal_clearance": 1.0
+    },
+    {
+      "authored_capsule_radius_sum": 0.560000002384186,
+      "id": 6,
+      "minimum_horizontal_clearance": 1.00000095367432
+    },
+    {
+      "authored_capsule_radius_sum": 0.560000002384186,
+      "id": 7,
+      "minimum_horizontal_clearance": 1.00007724761963
+    }
+  ],
+  "evidence_archive": {
+    "path": "output/reset25-four-contact-observed-evidence.zip",
+    "sha256": "1a69af798e94af914f0a9039c2dea3f3921b5fe7d6c5e1895efe77ada78c84be"
+  },
+  "limitations": [
+    "Initial15s trial failed only arrival bound, all clearance checks passed;30s and10000HP engineering dummy remove unsupported timing/lifespan confounds.",
+    "No production pathfinding/physics fix justified or integrated. Dummy stats are not shipped/reference values."
+  ],
+  "whole_plan_completed": false
+}

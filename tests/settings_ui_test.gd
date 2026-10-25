@@ -1,10 +1,10 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/block_catalog.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
 ## Real input, modal navigation, frozen simulation and persisted graphics choices.
 ## Writes only an isolated .godot config; -- --capture adds rendered screenshots.
 
-const Flow = preload("res://scripts/game_flow_manager.gd")
+const Flow = preload("res://scripts/system/game_flow_manager.gd")
 const TEST_PATH := "res://.godot/settings-ui-test.cfg"
 var _test_path := TEST_PATH
 var _checks := 0

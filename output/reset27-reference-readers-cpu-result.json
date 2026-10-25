@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "scope": "CPU Python reference readers, synthetic validation fixtures; no Castle Story execution",
+  "native_log": "output\\reset27-reference-readers-cpu.log",
+  "native_log_sha256": "0791cb1102b035ecb77ba2d9440095ace2c684eae4340da26eae830af4f23528",
+  "reader_sha256": "17c0eafe0d3814f90119bd7868154f9e67e456ec64740696a9a88e8b30e25671"
+}

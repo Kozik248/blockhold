@@ -1,7 +1,7 @@
 extends SceneTree
-const T = preload("res://scripts/tutorial_progress.gd")
+const T = preload("res://scripts/system/tutorial_progress.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void:

@@ -1,0 +1,11 @@
+{
+  "state": "started",
+  "controller": 84084,
+  "verifier": 63500,
+  "group": "headless",
+  "gpu": false,
+  "auxiliary_metadata_count": 550,
+  "previous_cpu_completed": 295,
+  "previous_queue_handle_terminal": true,
+  "no_existing_process_stopped": true
+}

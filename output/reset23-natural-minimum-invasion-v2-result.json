@@ -1,0 +1,34 @@
+{
+  "recorded_at_utc": "2026-10-23T21:06:34.546734+00:00",
+  "scope": "Fresh default Invasion siege12345,300s preparation/60sbreak/waves2,4,6, time1,speed1.5. Ordinary automatic rack demand and parallel ore; distinct group Defend cells. No direct debug spawn/items/stat/terrain grants. Normal game population mechanics retained.",
+  "checks": 146,
+  "failures": 1,
+  "script_errors": false,
+  "unexpected_engine_errors": false,
+  "first_paid_knight_game_seconds": 275.616666666745,
+  "remaining_original_logs_at_first_knight": 1,
+  "three_paid_knights_ready_at": 479.01666666656,
+  "three_knight_requirement_passed": true,
+  "live_paid_army_sword_ids": [
+    246,
+    256,
+    260
+  ],
+  "guard_cells": [
+    "(33, 40, 63)",
+    "(33, 40, 62)",
+    "(34, 40, 63)"
+  ],
+  "completed_waves": 1,
+  "total_spawned": 6,
+  "total_defeated": 4,
+  "outcome": "DEFEAT",
+  "end_game_seconds": 550.716666666494,
+  "failed_contract": "all three ordinary default waves are actually defeated without debug grants",
+  "evidence_archive": {
+    "path": "output/reset23-natural-minimum-invasion-v2-evidence.zip",
+    "sha256": "b28b3e5f7858e86037d360fb35cf8b02b7032af817c238c4baa17290d32f4f2e"
+  },
+  "interpretation": "Actual first defender and three-live-paid-knight setup achieved. One full wave cleared; wave2 lost with4of6issued enemies defeated. Exact victory assertion fails; do not count as M1 completed or general balance verdict. Next strategy can provision extra ore earlier while stations build; timings are samples, not reference facts.",
+  "whole_plan_completed": false
+}

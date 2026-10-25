@@ -1,0 +1,4 @@
+PASS [1/4] automatic_targeting_physics_test.gd (8,94s)
+PASS [2/4] defend_occupied_anchor_physics_test.gd (12,27s)
+PASS [3/4] reference_catalog_test.gd (2,8s)
+PASS [4/4] unit_order_physics_test.gd (52,68s)

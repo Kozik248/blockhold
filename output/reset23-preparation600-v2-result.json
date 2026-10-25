@@ -1,0 +1,28 @@
+{
+  "at_utc": "2026-10-23T19:45:16.654800+00:00",
+  "scope": "Private proposed600s preparation, not main default300 or Castle Story measurement. Fresh natural siege12345, time1, speed1.5, original four actors and ordinary paid economy.",
+  "checks": 136,
+  "failures": 1,
+  "script_errors": false,
+  "three_paid_knights_ready_at": 393.566666666637,
+  "completed_waves": 1,
+  "spawned": 6,
+  "defeated": 3,
+  "outcome": "DEFEAT",
+  "game_seconds": 847.866666666224,
+  "save_valid": false,
+  "save_rejection": "Experimental ModeRules600 also populates legacy spawner.spawn_interval=600; validator line363 permits only0.1..300. Read-only exact original rejects16, traced validator rejects16, caller bytes unchanged. NOT a demonstrated default300/death serialization bug.",
+  "read_only_spawner": {
+    "max_enemies": 8,
+    "seconds_remaining": 0.0,
+    "spawn_cell": "(118, 40, 69)",
+    "spawn_interval": 600.0,
+    "spawning_enabled": false
+  },
+  "evidence_archive": {
+    "path": "output/reset23-preparation600-v2-failed-evidence.zip",
+    "sha256": "14e22f7d536e26a31841d23b8be266e8da832ba3b92e698f6e415074a983c3f8"
+  },
+  "decision": "Do not integrate proposed preparation change: still defeat at wave2 and invalid experimental save. Keep default300; focus confirmed DEFEND defect.",
+  "whole_plan_completed": false
+}

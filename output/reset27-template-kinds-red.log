@@ -1,0 +1,107 @@
+..............F.....E...EEEEEEE
+======================================================================
+ERROR: test_peek_template_remains_a_distinct_template_kind (test_reference_template_links.TemplateLinksTest.test_peek_template_remains_a_distinct_template_kind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 63, in test_peek_template_remains_a_distinct_template_kind
+    row=self.run_links()[0];self.assertEqual(row['template_component_type'],'Brix.External.Factories.Templates.PeekTemplate');self.assertFalse(row['runtime_asset_resolved'])
+                                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'template_component_type'
+
+======================================================================
+ERROR: test_both_concrete_types_have_verified_common_base (test_reference_template_links.TemplateTypeProofTest.test_both_concrete_types_have_verified_common_base)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 72, in test_both_concrete_types_have_verified_common_base
+    def test_both_concrete_types_have_verified_common_base(self):self.assertEqual(self.verify(self.rows()),{row['type'] for row in self.rows()})
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 71, in verify
+    return reader.verify_template_type_bases(rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'verify_template_type_bases'
+
+======================================================================
+ERROR: test_incorrect_or_missing_base_refused (test_reference_template_links.TemplateTypeProofTest.test_incorrect_or_missing_base_refused) (base='UnityEngine.Object')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 76, in test_incorrect_or_missing_base_refused
+    with self.subTest(base=base),self.assertRaises(ValueError):self.verify(rows)
+                                                               ^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 71, in verify
+    return reader.verify_template_type_bases(rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'verify_template_type_bases'
+
+======================================================================
+ERROR: test_incorrect_or_missing_base_refused (test_reference_template_links.TemplateTypeProofTest.test_incorrect_or_missing_base_refused) (base=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 76, in test_incorrect_or_missing_base_refused
+    with self.subTest(base=base),self.assertRaises(ValueError):self.verify(rows)
+                                                               ^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 71, in verify
+    return reader.verify_template_type_bases(rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'verify_template_type_bases'
+
+======================================================================
+ERROR: test_incorrect_or_missing_base_refused (test_reference_template_links.TemplateTypeProofTest.test_incorrect_or_missing_base_refused) (base='Brix.External.Factories.Templates.CloneTemplate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 76, in test_incorrect_or_missing_base_refused
+    with self.subTest(base=base),self.assertRaises(ValueError):self.verify(rows)
+                                                               ^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 71, in verify
+    return reader.verify_template_type_bases(rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'verify_template_type_bases'
+
+======================================================================
+ERROR: test_missing_duplicate_or_foreign_types_refused (test_reference_template_links.TemplateTypeProofTest.test_missing_duplicate_or_foreign_types_refused) (rows=[{'type': 'Brix.External.Factories.Templates.CloneTemplate', 'base': 'Brix.External.Factories.Templates.FactoryTemplate'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 79, in test_missing_duplicate_or_foreign_types_refused
+    with self.subTest(rows=rows),self.assertRaises(ValueError):self.verify(rows)
+                                                               ^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 71, in verify
+    return reader.verify_template_type_bases(rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'verify_template_type_bases'
+
+======================================================================
+ERROR: test_missing_duplicate_or_foreign_types_refused (test_reference_template_links.TemplateTypeProofTest.test_missing_duplicate_or_foreign_types_refused) (rows=[{'type': 'Brix.External.Factories.Templates.CloneTemplate', 'base': 'Brix.External.Factories.Templates.FactoryTemplate'}, {'type': 'Brix.External.Factories.Templates.CloneTemplate', 'base': 'Brix.External.Factories.Templates.FactoryTemplate'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 79, in test_missing_duplicate_or_foreign_types_refused
+    with self.subTest(rows=rows),self.assertRaises(ValueError):self.verify(rows)
+                                                               ^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 71, in verify
+    return reader.verify_template_type_bases(rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'verify_template_type_bases'
+
+======================================================================
+ERROR: test_missing_duplicate_or_foreign_types_refused (test_reference_template_links.TemplateTypeProofTest.test_missing_duplicate_or_foreign_types_refused) (rows=[{'type': 'Brix.External.Factories.Templates.CloneTemplate', 'base': 'Brix.External.Factories.Templates.FactoryTemplate'}, {'type': 'Brix.External.Factories.Templates.PeekTemplate', 'base': 'Brix.External.Factories.Templates.FactoryTemplate'}, {'type': 'Foreign', 'base': 'Brix.External.Factories.Templates.FactoryTemplate'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 79, in test_missing_duplicate_or_foreign_types_refused
+    with self.subTest(rows=rows),self.assertRaises(ValueError):self.verify(rows)
+                                                               ^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 71, in verify
+    return reader.verify_template_type_bases(rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'read_reference_template_links' has no attribute 'verify_template_type_bases'
+
+======================================================================
+FAIL: test_foreign_component_is_not_a_template (test_reference_template_links.TemplateLinksTest.test_foreign_component_is_not_a_template)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tests\test_reference_template_links.py", line 66, in test_foreign_component_is_not_a_template
+    with self.assertRaises(ValueError):self.run_links()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.008s
+
+FAILED (failures=1, errors=8)

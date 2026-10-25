@@ -1,0 +1,3 @@
+PASS [1/3] idle_pickup_stand_render_test.gd (110,18s)
+PASS [2/3] loose_resource_reachability_render_test.gd (37,87s)
+PASS [3/3] worker_traffic_return_render_test.gd (15,83s)

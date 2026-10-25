@@ -3,8 +3,8 @@ extends RefCounted
 ## add real test pallets when their previous shared pallet cannot accept a type.
 ## This never changes production deposit semantics or the assertions under test.
 
-const Catalog = preload("res://scripts/block_catalog.gd")
-const Integrity = preload("res://scripts/structural_integrity_manager.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 const EXTRA_CELLS := [Vector3i(4, 0, 2), Vector3i(2, 0, 4),
 	Vector3i(4, 0, 4), Vector3i(6, 0, 2), Vector3i(6, 0, 4), Vector3i(2, 0, 6)]
 

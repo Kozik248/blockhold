@@ -1,9 +1,9 @@
 extends SceneTree
 ## Acceptance of actual multi-stage logistics; no mocked task ticks or teleports after setup.
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const I = preload("res://scripts/structural_integrity_manager.gd")
-const Cmd = preload("res://scripts/game_command.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const I = preload("res://scripts/world/structural_integrity_manager.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
 var checks := 0
 var failures := 0
 var max_active := 0
@@ -63,7 +63,7 @@ func _diagnostic() -> Array:
 			"target": str(worker.current_task.get("target_cell", Vector3i.ZERO)), "moving": worker.is_moving,
 			"at_anchor": worker._at_anchor, "goal": str(worker._path.back() if not worker._path.is_empty() else Vector3i(-1, -1, -1)),
 			"next": str(worker._path[worker._path_index] if not worker._path.is_empty() and worker._path_index < worker._path.size() else Vector3i(-1, -1, -1)),
-			"traffic_waiting": worker._traffic_waiting, "reason": preload("res://scripts/first_game_help.gd").worker_reason(worker)})
+			"traffic_waiting": worker._traffic_waiting, "reason": preload("res://scripts/ui/first_game_help.gd").worker_reason(worker)})
 	return workers
 func _run() -> void:
 	var scene := Fixture.create(self, true)

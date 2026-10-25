@@ -1,0 +1,71 @@
+{
+  "status": "PRIVATE_REGISTERED_OBSERVATION_PASS",
+  "scope": "Two actual registered-profile fresh natural parties with ordinary economy/paid4army/Hold and normal mid/endLoad; no main promotion, no Standard victory or reference parameter claim. Not timing/FPS benchmark. GPU simulation ran native renderer; no battle composition visual approval claimed.",
+  "results": [
+    {
+      "renderer": "headless",
+      "root": "D:\\GoDot\\blockhold\\.godot\\training-registered-natural-headless-reset25",
+      "outcome": "VICTORY",
+      "killed": 6,
+      "spawned": 6,
+      "waves": 3,
+      "game_seconds": 1344.86666666577,
+      "crystal_health": 100,
+      "held_max": 4,
+      "mid_load": true,
+      "standard_globals_unchanged_asserted": true,
+      "controller": {
+        "exit_code": 0,
+        "wall_seconds": 1409.625,
+        "scope": "PRIVATE REGISTERED Training900/90/1,2,3 fresh4army Hold, normal mid/endSaveLoad, no grants"
+      }
+    },
+    {
+      "renderer": "gpu",
+      "root": "D:\\GoDot\\blockhold\\.godot\\training-registered-natural-gpu-reset25",
+      "outcome": "VICTORY",
+      "killed": 6,
+      "spawned": 6,
+      "waves": 3,
+      "game_seconds": 1347.88333333244,
+      "crystal_health": 100,
+      "held_max": 4,
+      "mid_load": true,
+      "standard_globals_unchanged_asserted": true,
+      "controller": {
+        "exit_code": 0,
+        "wall_seconds": 1413.9539999999106,
+        "scope": "PRIVATE REGISTERED Training900/90/1,2,3 fresh4army Hold, normal mid/endSaveLoad, no grants"
+      }
+    }
+  ],
+  "evidence": "output\\reset25-training-registered-natural-evidence.zip",
+  "evidence_sha256": "72dcabc717592b8f0a0949083d482472a8a5feff5bbacf0959d64c1c07ed522a",
+  "files_sha256": {
+    "output\\reset25-training-registered-natural-headless-prepared.json": "2d58ecf90693751abb96b8e47d205890254bc2b6759116eac38cbdc69c9d41ef",
+    "output\\reset25-training-registered-natural-gpu-prepared.json": "3d2ece3af6038ae2e717358f4460de63a7a88218f148c1af3a460d9eb871e0a6",
+    ".godot\\verify_reset25_training_registered.py": "a96571628b366e1acece41dd2098d31beca3907f3e05bb4a25b9169f5153561a",
+    ".godot\\training-registered-natural-headless-reset25\\diagnostics\\training-first-scenario.gd": "57659807de10a80a27dd3eb25d85ca06c8b4af575e1b19377701a4f109e0eb12",
+    ".godot\\training-registered-natural-headless-reset25\\output\\controller-result.json": "6177f8dd9c81bdf5d7d019f711a79ebba083a2be226423ed1c84810ad7e0874d",
+    ".godot\\training-registered-natural-headless-reset25\\output\\import.log": "3c9f0770678592322aaf21f3470d48d3fe0a29b75e5c486a4f9add9b84926e66",
+    ".godot\\training-registered-natural-headless-reset25\\output\\natural-adaptive4-army.var": "b6e883b83897ad3813cb374c9ffa4042682aa8d8b6e10ad675e1f77efb4006a3",
+    ".godot\\training-registered-natural-headless-reset25\\output\\natural-army-health.json": "00301f3d904367f8e3982374214b8c0ca2d9c79b97ebef76bb8eb04739b6ac1f",
+    ".godot\\training-registered-natural-headless-reset25\\output\\natural-invasion-final.var": "9dd74ce3f22d3424d935555064ad9b45aa3f833932c69b5464386cc57f4d215c",
+    ".godot\\training-registered-natural-headless-reset25\\output\\natural-invasion-progress.json": "ccb64599ab7f724d3af74c919fccc6980d530f497d654e13e85622d1eaa14516",
+    ".godot\\training-registered-natural-headless-reset25\\output\\natural-minimum-invasion-first-paid.var": "84deae958c58c8392289bde80034285e1e1c577ecfe6df0f4447170bdf0d27fd",
+    ".godot\\training-registered-natural-headless-reset25\\output\\playtest.log": "cb70a6b2aed56528c0cfa7bac7cf99a789f28e50b939b9c8dadddd06a59850a0",
+    ".godot\\training-registered-natural-headless-reset25\\output\\training-first-scenario.json": "3a95b0f70bcefc7459eca2be99bf51888bcd81aebf605d79a68b50b9adb63ab7",
+    ".godot\\training-registered-natural-gpu-reset25\\diagnostics\\training-first-scenario.gd": "57659807de10a80a27dd3eb25d85ca06c8b4af575e1b19377701a4f109e0eb12",
+    ".godot\\training-registered-natural-gpu-reset25\\output\\controller-result.json": "5fefd7c65f3fbcabfc6c325b93dc7d4a36f3dd6585577395db87375a98b6422e",
+    ".godot\\training-registered-natural-gpu-reset25\\output\\import.log": "3c9f0770678592322aaf21f3470d48d3fe0a29b75e5c486a4f9add9b84926e66",
+    ".godot\\training-registered-natural-gpu-reset25\\output\\natural-adaptive4-army.var": "62eac7245b99fa489e010fcef1ec2fdc2511572b53885c9c2e8feadc8e28d8f8",
+    ".godot\\training-registered-natural-gpu-reset25\\output\\natural-army-health.json": "9aeacf724ef7bbdc5474c9cba10bcce79340dbceddbd50e5f249b56d4b7ef783",
+    ".godot\\training-registered-natural-gpu-reset25\\output\\natural-invasion-final.var": "827daeff74841208c59c9c4273fc2f769efb6f4017841c70f13f0e43fefba673",
+    ".godot\\training-registered-natural-gpu-reset25\\output\\natural-invasion-progress.json": "9a9be858dfaf8e2fe440b3d2d6fc1fd83cd51eea213ea59831debbca2a2017ac",
+    ".godot\\training-registered-natural-gpu-reset25\\output\\natural-minimum-invasion-first-paid.var": "c1aab7a5e7220971ef192101a2980cf95b307f5d7b1c108f10804897a0604cbd",
+    ".godot\\training-registered-natural-gpu-reset25\\output\\playtest.log": "bce106b826d39c7f8ff84f767ed27a14507e70545906eeb55f2c793a940c97a3",
+    ".godot\\training-registered-natural-gpu-reset25\\output\\training-first-scenario.json": "c2f4958af819c770492a90fbb1f038f92204066e447410e8d34be4b88570dbc8"
+  },
+  "whole_plan_completed": false,
+  "main_promotion_pending": true
+}

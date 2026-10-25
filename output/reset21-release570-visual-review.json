@@ -1,0 +1,8 @@
+{
+  "accepted": true,
+  "image": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset21-windows570-v1\\evidence\\normal-boot\\frame00000011.png",
+  "image_sha256": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+  "application_version": "0.1.0-dev",
+  "review": "Ordinary uninstrumented Windows release menu viewed: version legible and normal actions fit bounded scroll card.",
+  "build_manifest_sha256": "b575a3974be3a63061025dfa1ad16caebde1c1197796e723f413a40b0eca7e4d"
+}

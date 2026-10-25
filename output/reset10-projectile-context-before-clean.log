@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+FAIL: replacement never re-finishes restored original ID; epoch=true
+FAIL: replacement retains complete restored shot state; epoch=true
+FAIL: old iteration never overwrites restored visual; epoch=true
+FAIL: replacement never re-finishes restored original ID; epoch=false
+FAIL: replacement retains complete restored shot state; epoch=false
+FAIL: old iteration never overwrites restored visual; epoch=false
+FAIL: stale hit never damages actor after replacing context; epoch=false
+FAIL: following shot sees actor added by previous impact observer in same step
+FAIL: fresh nearest actor receives exactly one typed hit
+FAIL: projectile context (11 checks, 9 failures); original=true.

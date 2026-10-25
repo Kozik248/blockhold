@@ -1,0 +1,66 @@
+{
+  "window": 25,
+  "at_utc": "2026-10-24T07:15:09.706940+00:00",
+  "primary_resets_at": 1792837370,
+  "observed_used_percent": 91,
+  "remaining_percent": 9,
+  "window_objective_satisfied": true,
+  "whole_plan_completed": false,
+  "main_source_count": 592,
+  "main_manifest": "output/reset25-hold-validated-ui-prepared.json",
+  "main_source_archive": "output/reset25-hold592-sources.zip",
+  "main_acceptance": "output/resume-2026-10-24-reset25-hold-position-acceptance.json",
+  "windows_release_acceptance": "output/resume-2026-10-24-reset25-windows592-release-acceptance.json",
+  "ci12_acceptance": "output/resume-2026-10-24-reset25-ci12-current592-v2-acceptance.json",
+  "latest_unpromoted_candidate": {
+    "manifest": "output\\reset25-training-ready-hud-prepared.json",
+    "archive": "output\\reset25-training-ready-hud595-wip-sources.zip",
+    "archive_sha256": "596c531a0b7066b6adf54946d97d71e942ff8ab0f788feb6c1196133bf653c15",
+    "source_count": 595,
+    "new_delta": "Live ThreatStatus adds Invasion / Trening; nativeUItest adds actual visiblelabel and actualworldPNG. LatestCPU/GPU pending; prior ready5957CPU1GPU fully accepted onlyasprivatecandidate.",
+    "cpu_controller": 4840,
+    "gpu_controller": 16480,
+    "expected_reports": [
+      ".godot/training-profile-ready-hud-reset25/output/reset25-training-ready-hud-headless.json",
+      ".godot/training-profile-ready-hud-reset25/output/reset25-training-ready-hud-gpu.json"
+    ],
+    "visual_review_pending": true
+  },
+  "registered_natural_pending": {
+    "cpu_controller": 72892,
+    "gpu_controller": 82452,
+    "verifier": 1648,
+    "expected_result": "output/reset25-training-registered-natural-result.json",
+    "scope": "RegisteredtrainingfreshCPU/GPU, notprototypeglobaloverride; no automaticpromotion"
+  },
+  "frozen588": {
+    "headless": {
+      "selected": 290,
+      "completed": 173,
+      "passed": 173,
+      "failed": 0,
+      "run_passed": null,
+      "source_changed": null
+    },
+    "gpu": {
+      "selected": 114,
+      "completed": 114,
+      "passed": 114,
+      "failed": 0,
+      "run_passed": true,
+      "source_changed": false
+    }
+  },
+  "frozen588_cpu_controller": 57920,
+  "frozen588_verifier": 16892,
+  "queued592_starter": 73204,
+  "queued592_manifest": "output/reset25-coherent592-prepared.json",
+  "next_steps": [
+    "Check goal/quota/state/realreset, no duplicate work",
+    "Read active-resume-guide and thischeckpoint; check pendingHUDnative reports and explicitlyviewactualworldPNG beforecandidateacceptance",
+    "Check registerednaturalCPU/GPUactualoutcomes/evidence, neverclaimStandardvictory from Training",
+    "Retainmain592 untilallcandidateconditionsmet andmainfocusedverification; fullplanstillopen",
+    "If queued592starterexitedbecauseinactive, inspectexistingreports/PIDs beforestartingagain after588closure"
+  ],
+  "automation_retained": true
+}

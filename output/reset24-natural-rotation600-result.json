@@ -1,0 +1,19 @@
+{
+  "scope": "PRIVATE600 continuation of actual earned3-army checkpoint; initial rotation heuristic",
+  "checks": 23,
+  "failures": 1,
+  "outcome": "DEFEAT",
+  "elapsed_game_seconds": 845.999999999559,
+  "total_defeated": 3,
+  "total_spawned": 6,
+  "retreat_commands": 0,
+  "source_checkpoint_unchanged": true,
+  "evidence_archive": {
+    "path": "output/reset24-natural-rotation600-evidence.zip",
+    "sha256": "71de2a138a13f90cbf5890c74eb47d6fa05d9056695360f1ac1a88058184fe21"
+  },
+  "limitations": [
+    "No retreat Move was issued in this observed trial, so this is not evidence that effective wounded withdrawals fail. Initial helper required at_anchor before requesting Move; V2 uses normal planning-start/safe-step behavior and logs live state.",
+    "No health/resources/time rewrites, no victory claim and no main600 change."
+  ]
+}

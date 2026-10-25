@@ -1,9 +1,9 @@
 extends SceneTree
 ## Reservation and marker lifecycle tests; does not pretend claims are mining.
 
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 const TOP := Vector3i(8, 3, 8)
 var checks := 0
 var failures := 0

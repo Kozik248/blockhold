@@ -1,0 +1,118 @@
+[gd_scene load_steps=11 format=3]
+[ext_resource type="Script" path="res://scripts/economy/block_definition.gd" id="Definition"]
+[sub_resource type="BoxShape3D" id="Footprint"]
+size = Vector3(1, 1, 1)
+[sub_resource type="BoxShape3D" id="Collision"]
+size = Vector3(1, 1, 1)
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.48, 0.3, 0.16, 1)
+roughness = 0.9
+[sub_resource type="StandardMaterial3D" id="Cloth"]
+albedo_color = Color(0.84, 0.8, 0.61, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Base"]
+size = Vector3(1, 0.1, 1)
+material = SubResource("Wood")
+
+[sub_resource type="BoxMesh" id="Post"]
+size = Vector3(0.09, 0.86, 0.09)
+material = SubResource("Wood")
+
+[sub_resource type="BoxMesh" id="Roller"]
+size = Vector3(0.9, 0.08, 0.1)
+material = SubResource("Wood")
+
+[sub_resource type="BoxMesh" id="Weave"]
+size = Vector3(0.63, 0.62, 0.03)
+material = SubResource("Cloth")
+
+[sub_resource type="BoxMesh" id="Thread"]
+size = Vector3(0.012, 0.78, 0.035)
+material = SubResource("Wood")
+
+[node name="Loom" type="Node3D"]
+script = ExtResource("Definition")
+block_name = "Krosno"
+block_id = 200
+is_functional_entity = true
+build_resource_cost = {"wood_plank": 2}
+build_category = "Funkcjonalne"
+build_subcategory = "Rzemiosło"
+greedy_cube = false
+nav_obstacle = true
+craft_resource_inputs = {"plant_fiber": 10}
+craft_output_key = "fabric"
+craft_output_count = 1
+craft_seconds = 2.0
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 15
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Footprint")
+disabled = true
+metadata/footprint = true
+[node name="PhysicalCollision0" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5, 0.5, 0.5)
+shape = SubResource("Collision")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.05, 0.5)
+mesh = SubResource("Base")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(0.12, 0.5, 0.5)
+mesh = SubResource("Post")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(0.88, 0.5, 0.5)
+mesh = SubResource("Post")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.18, 0.5)
+mesh = SubResource("Roller")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.96, 0.5)
+mesh = SubResource("Roller")
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.53, 0.5)
+mesh = SubResource("Weave")
+
+[node name="Warp0" type="MeshInstance3D" parent="."]
+position = Vector3(0.24, 0.53, 0.475)
+mesh = SubResource("Thread")
+
+[node name="Warp1" type="MeshInstance3D" parent="."]
+position = Vector3(0.305, 0.53, 0.475)
+mesh = SubResource("Thread")
+
+[node name="Warp2" type="MeshInstance3D" parent="."]
+position = Vector3(0.37, 0.53, 0.475)
+mesh = SubResource("Thread")
+
+[node name="Warp3" type="MeshInstance3D" parent="."]
+position = Vector3(0.435, 0.53, 0.475)
+mesh = SubResource("Thread")
+
+[node name="Warp4" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.53, 0.475)
+mesh = SubResource("Thread")
+
+[node name="Warp5" type="MeshInstance3D" parent="."]
+position = Vector3(0.565, 0.53, 0.475)
+mesh = SubResource("Thread")
+
+[node name="Warp6" type="MeshInstance3D" parent="."]
+position = Vector3(0.63, 0.53, 0.475)
+mesh = SubResource("Thread")
+
+[node name="Warp7" type="MeshInstance3D" parent="."]
+position = Vector3(0.6950000000000001, 0.53, 0.475)
+mesh = SubResource("Thread")
+
+[node name="Warp8" type="MeshInstance3D" parent="."]
+position = Vector3(0.76, 0.53, 0.475)
+mesh = SubResource("Thread")

@@ -1,0 +1,10 @@
+PASS [1/8] economy_catalog_test.gd (2,71s)
+PASS [2/8] game_command_test.gd (6,05s)
+PASS [3/8] game_session_test.gd (110,66s)
+PASS [4/8] prefab_catalog_test.gd (2,52s)
+PASS [5/8] save_entities_test.gd (5,22s)
+PASS [6/8] tutorial_progress_test.gd (32,27s)
+PASS [7/8] unit_order_test.gd (6,97s)
+PASS [8/8] wave_director_test.gd (2,43s)
+CI_REPORT=D:\GoDot\blockhold\output\ci\20261023-145516-318-1853613f\regression.json
+PASS: focused CPU CI (8 suites).

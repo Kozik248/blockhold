@@ -1,0 +1,116 @@
+[gd_scene load_steps=11 format=3]
+[ext_resource type="Script" path="res://scripts/economy/block_definition.gd" id="Definition"]
+[sub_resource type="BoxShape3D" id="Footprint"]
+size = Vector3(3,1,1)
+[sub_resource type="BoxShape3D" id="DeckCollision"]
+size = Vector3(3,0.15,1)
+[sub_resource type="BoxShape3D" id="RailCollision"]
+size = Vector3(3,0.055,0.06)
+[sub_resource type="BoxShape3D" id="PostCollision"]
+size = Vector3(0.08,0.85,0.08)
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.48,0.29,0.14,1)
+roughness = 0.9
+[sub_resource type="StandardMaterial3D" id="Rope"]
+albedo_color = Color(0.76,0.64,0.38,1)
+roughness = 0.9
+[sub_resource type="BoxMesh" id="PlankMesh"]
+size = Vector3(0.26,0.15,0.94)
+material = SubResource("Wood")
+[sub_resource type="BoxMesh" id="PostMesh"]
+size = Vector3(0.08,0.85,0.08)
+material = SubResource("Wood")
+[sub_resource type="BoxMesh" id="RopeMesh"]
+size = Vector3(3,0.055,0.06)
+material = SubResource("Rope")
+[node name="RopeBridge" type="Node3D"]
+script = ExtResource("Definition")
+block_name = "Most linowy"
+block_id = 205
+build_resource_cost = {"wood_plank":3,"rope":2}
+build_category = "Drewno"
+build_subcategory = "Mosty"
+greedy_cube = false
+nav_obstacle = false
+walk_surface_height = 0.15
+required_support_cells = Array[Vector3i]([Vector3i(-1,0,0),Vector3i(3,0,0)])
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 15
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(1.5,0.5,0.5)
+shape = SubResource("Footprint")
+disabled = true
+metadata/footprint = true
+[node name="DeckCollision" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(1.5,0.075,0.5)
+shape = SubResource("DeckCollision")
+[node name="RailCollision0" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(1.5,0.8,0.04)
+shape = SubResource("RailCollision")
+[node name="Rope0" type="MeshInstance3D" parent="."]
+position = Vector3(1.5,0.8,0.04)
+mesh = SubResource("RopeMesh")
+[node name="PostCollision00" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.04,0.575,0.04)
+shape = SubResource("PostCollision")
+[node name="Post00" type="MeshInstance3D" parent="."]
+position = Vector3(0.04,0.575,0.04)
+mesh = SubResource("PostMesh")
+[node name="PostCollision01" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(2.96,0.575,0.04)
+shape = SubResource("PostCollision")
+[node name="Post01" type="MeshInstance3D" parent="."]
+position = Vector3(2.96,0.575,0.04)
+mesh = SubResource("PostMesh")
+[node name="RailCollision1" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(1.5,0.8,0.96)
+shape = SubResource("RailCollision")
+[node name="Rope1" type="MeshInstance3D" parent="."]
+position = Vector3(1.5,0.8,0.96)
+mesh = SubResource("RopeMesh")
+[node name="PostCollision10" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.04,0.575,0.96)
+shape = SubResource("PostCollision")
+[node name="Post10" type="MeshInstance3D" parent="."]
+position = Vector3(0.04,0.575,0.96)
+mesh = SubResource("PostMesh")
+[node name="PostCollision11" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(2.96,0.575,0.96)
+shape = SubResource("PostCollision")
+[node name="Post11" type="MeshInstance3D" parent="."]
+position = Vector3(2.96,0.575,0.96)
+mesh = SubResource("PostMesh")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0.13,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank1" type="MeshInstance3D" parent="."]
+position = Vector3(0.404,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank2" type="MeshInstance3D" parent="."]
+position = Vector3(0.678,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank3" type="MeshInstance3D" parent="."]
+position = Vector3(0.9520000000000001,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank4" type="MeshInstance3D" parent="."]
+position = Vector3(1.226,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank5" type="MeshInstance3D" parent="."]
+position = Vector3(1.5,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank6" type="MeshInstance3D" parent="."]
+position = Vector3(1.774,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank7" type="MeshInstance3D" parent="."]
+position = Vector3(2.048,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank8" type="MeshInstance3D" parent="."]
+position = Vector3(2.322,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank9" type="MeshInstance3D" parent="."]
+position = Vector3(2.596,0.075,0.5)
+mesh = SubResource("PlankMesh")
+[node name="Plank10" type="MeshInstance3D" parent="."]
+position = Vector3(2.87,0.075,0.5)
+mesh = SubResource("PlankMesh")

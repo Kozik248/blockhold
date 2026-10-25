@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")
@@ -32,7 +32,7 @@ func _run() -> void:
 	var result := world.execute_game_command(command)
 	var marker := world.resolve_entity(result.get("entity_id", 0)) as TaskMarker3D
 	_check(result.accepted == 1 and Cmd.valid(command) and marker.task_type == TaskMarker3D.TaskType.CLEANUP, "area command creates typed cleanup flag")
-	_check(marker.material_filter == 31 and marker.zone_resources().size() == 4 and outside not in marker.zone_resources(), "default resource filter includes five types and exact horizontal bounds")
+	_check(marker.material_filter == C.Economy.all_group_mask() and marker.zone_resources().size() == 4 and outside not in marker.zone_resources(), "default resource filter includes all registered types and exact horizontal bounds")
 	_check(marker.get_next_subtask(500) == TaskMarker3D.INVALID_CELL and marker._claims.is_empty(), "cleanup flag cannot produce terrain excavation through voxel adapter")
 	_check(world.execute_game_command(command).reason == "duplicate", "cleanup replay cannot duplicate zone")
 	marker.set_material_filter(1)
@@ -61,7 +61,7 @@ func _run() -> void:
 	_check(manager.get_marker_task(global_worker).is_empty(), "unassigned actor cannot claim cleanup task")
 	var snapshot := world.serialize()
 	var id: int = world.get_entity_id(marker)
-	for value: Variant in [true, 1.5, -1, 32, "31"]:
+	for value: Variant in [true, 1.5, -1, C.Economy.all_group_mask()+1, "31"]:
 		var bad := snapshot.duplicate(true)
 		bad.task_markers[0].material_filter = value
 		_check(world.deserialize(bad) != OK and world.resolve_entity(id) == marker, "bad resource-filter checkpoint rejects before teardown")
@@ -70,7 +70,7 @@ func _run() -> void:
 	_check(marker.task_type == TaskMarker3D.TaskType.CLEANUP and marker.material_filter == 2 and not marker.work_enabled and marker.get_assigned_worker_count() == 2, "load retains cleanup filter, pause and both explicit collectors without resource reservations")
 	var legacy := world.serialize()
 	legacy.task_markers[0].erase("material_filter")
-	_check(world.deserialize(legacy) == OK and world.resolve_entity(id).material_filter == 31, "missing cleanup filter defaults to all five resources")
+	_check(world.deserialize(legacy) == OK and world.resolve_entity(id).material_filter == C.Economy.all_group_mask(), "missing cleanup filter defaults to all registered resources")
 	marker = world.resolve_entity(id) as TaskMarker3D
 	marker.relocate(Vector3i(15, 0, 15), Vector3i.ONE)
 	_check(marker.zone_resources().is_empty() and not marker.check_completion(), "empty cleanup zone remains available for future drops")

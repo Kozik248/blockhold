@@ -1,0 +1,10 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\natural-economy-diagnosis-reset19",
+  "parent_prepared": "output/reset18-natural-economy-twenty-prepared.json",
+  "diagnostic_script_sha256": "4fbec5a5522d84ca8568b2a754e10977f41b4de2e99b4f9a16d273f447d6dc4f",
+  "seeds": [
+    1,
+    2
+  ],
+  "original_all20_conditions_preserved_except_targeted_two_seed_scope_and_30s_plank_probe": true
+}

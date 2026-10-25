@@ -1,0 +1,31 @@
+{
+  "at_utc": "2026-10-24T01:48:39.181197+00:00",
+  "scope": "Fresh natural three-paid-knight visible focus strategy, preparation600; PRIVATE authored600, not integrated",
+  "checks": 159,
+  "failures": 1,
+  "script_errors": false,
+  "engine_errors": false,
+  "first_knight_game_seconds": 271.000000000082,
+  "army_ready_at": 442.649999999926,
+  "mid_army_load_completed": true,
+  "army_ids_before_load": [
+    246,
+    254,
+    255
+  ],
+  "outcome": "DEFEAT",
+  "elapsed_game_seconds": 852.099999999554,
+  "completed_waves": 1,
+  "total_defeated": 3,
+  "total_spawned": 6,
+  "end_save_load_passed": true,
+  "evidence_archive": {
+    "path": "output/reset24-natural-focus3-600-v2-evidence.zip",
+    "sha256": "3d321b7946b8562704aa8c367e6844f31f942a94296911c4b8c433245514ad4d"
+  },
+  "limitations": [
+    "Actual failed strategy retained; no natural Invasion victory/M1 completion claim.",
+    "Private600 is not shipped. Main remains300/60/2,4,6. Both use natural paid supplies, normal time/speed and ordinary commands; no debug grants.",
+    "Independent runs/timing are observations, not isolated causal effect estimates."
+  ]
+}

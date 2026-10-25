@@ -1,0 +1,12 @@
+{
+  "status": "PRIVATE_CANDIDATE_CPU_PASS",
+  "diagnostic_checks": 28,
+  "diagnostic_failures": 0,
+  "related_suites_passed": 6,
+  "sources_and_metadata_verified": true,
+  "main_integrated": false,
+  "evidence_sha256": "4e2d132470f9622650ef78d9b717b2e92635a0f8ec78b5c166d1403a3923bc12",
+  "next": "V2 occupied-start first-neighbor boundary and new permanent test pending",
+  "natural_defeat_cause_proven": false,
+  "gpu_enabled": false
+}

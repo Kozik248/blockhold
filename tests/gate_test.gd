@@ -1,7 +1,7 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
 const CLOSED := 240
 const OPEN := 241
 var checks := 0
@@ -35,7 +35,7 @@ func _test_world() -> void:
 	_check(nav.is_walkable(Vector3i(8, 0, 8)) and nav.can_step(Vector3i(8, 0, 7), Vector3i(8, 0, 8)), "open gate enables ground passage")
 	_check(not nav.can_step(Vector3i(7, 0, 8), Vector3i(8, 0, 8)), "frame posts disallow sideways entry through collision")
 	_check(not nav.is_walkable(cell) and nav.is_walkable(cell + Vector3i.UP), "open void is not a false floor but top beam remains a support")
-	var capture: Array = preload("res://scripts/blueprint_library.gd").capture(world, [cell])
+	var capture: Array = preload("res://scripts/system/blueprint_library.gd").capture(world, [cell])
 	_check(capture.size() == 1 and capture[0].block == CLOSED, "library copies gate geometry with default closed state")
 	var snapshot := world.serialize()
 	_check(world.deserialize(snapshot) == OK and world.get_voxel_material(cell) == OPEN and world.get_construction_id(cell) == id, "open state and construction identity survive checkpoint")

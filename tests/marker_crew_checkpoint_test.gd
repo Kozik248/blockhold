@@ -1,6 +1,6 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void: call_deferred("_run")
@@ -46,7 +46,7 @@ func _run() -> void:
 	_check(world.deserialize(foreign) != OK and first.assigned_marker() == marker, "foreign crew reference rejects before teardown")
 	var stopped := snapshot.duplicate(true)
 	for record: Dictionary in stopped.workers:
-		if record.entity_id == first_id: record.unit_order = preload("res://scripts/unit_order.gd").create(2)
+		if record.entity_id == first_id: record.unit_order = preload("res://scripts/combat/unit_order.gd").create(2)
 	_check(world.deserialize(stopped) != OK, "saved Stop cannot also imply a mining assignment")
 	_check(world.deserialize(snapshot) == OK, "manual crew checkpoint accepted")
 	marker = world.resolve_entity(marker_id) as TaskMarker3D

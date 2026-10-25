@@ -1,0 +1,9 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\.godot\run_reset27_melee_hostile_route_v2_cpu.py", line 7, in <module>
+    verify_snapshot(P,m);i=import_runtime(engine,P,P/'.godot/import-user',P/'output/import.log');(P/'output/import-proof.json').write_text(json.dumps(i,indent=2));verify_snapshot(P,m)
+                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tools\prepare_cpu_snapshot.py", line 70, in verify_snapshot
+    if auxiliary(root)!=manifest['auxiliary_sha256']:raise ValueError('Snapshot UID/icon metadata changed')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Snapshot UID/icon metadata changed

@@ -1,0 +1,75 @@
+[gd_scene load_steps=11 format=3]
+[ext_resource type="Script" path="res://scripts/economy/block_definition.gd" id="Definition"]
+[sub_resource type="BoxShape3D" id="Collision"]
+size = Vector3(1,1,1)
+[sub_resource type="StandardMaterial3D" id="Masonry"]
+albedo_color = Color(0.48,0.43,0.37,1)
+roughness = 0.9
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.15,0.18,0.20,1)
+metallic = 0.6
+roughness = 0.5
+[sub_resource type="BoxMesh" id="Base"]
+size = Vector3(1,0.16,1)
+material = SubResource("Masonry")
+[sub_resource type="BoxMesh" id="Side"]
+size = Vector3(0.22,0.62,0.86)
+material = SubResource("Masonry")
+[sub_resource type="BoxMesh" id="Back"]
+size = Vector3(0.56,0.62,0.18)
+material = SubResource("Masonry")
+[sub_resource type="BoxMesh" id="Roof"]
+size = Vector3(0.96,0.22,0.92)
+material = SubResource("Masonry")
+[sub_resource type="BoxMesh" id="Opening"]
+size = Vector3(0.54,0.04,0.64)
+material = SubResource("Iron")
+[sub_resource type="BoxMesh" id="Band"]
+size = Vector3(0.98,0.06,0.94)
+material = SubResource("Iron")
+[node name="Furnace" type="Node3D"]
+script = ExtResource("Definition")
+block_name = "Piec"
+block_id = 202
+is_functional_entity = true
+build_resource_cost = {"stone": 4}
+build_category = "Funkcjonalne"
+build_subcategory = "Rzemiosło"
+greedy_cube = false
+nav_obstacle = true
+craft_resource_inputs = {"ore": 10, "fuel_crystal": 2}
+craft_output_key = "iron_ingot"
+craft_output_count = 1
+craft_seconds = 4.0
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 15
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5,0.5,0.5)
+shape = SubResource("Collision")
+disabled = true
+metadata/footprint = true
+[node name="PhysicalCollision" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0.5,0.5,0.5)
+shape = SubResource("Collision")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0.5,0.08,0.5)
+mesh = SubResource("Base")
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(0.11,0.47,0.5)
+mesh = SubResource("Side")
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(0.89,0.47,0.5)
+mesh = SubResource("Side")
+[node name="Back" type="MeshInstance3D" parent="."]
+position = Vector3(0.5,0.47,0.84)
+mesh = SubResource("Back")
+[node name="Roof" type="MeshInstance3D" parent="."]
+position = Vector3(0.5,0.89,0.5)
+mesh = SubResource("Roof")
+[node name="Opening" type="MeshInstance3D" parent="."]
+position = Vector3(0.5,0.18,0.4)
+mesh = SubResource("Opening")
+[node name="Band" type="MeshInstance3D" parent="."]
+position = Vector3(0.5,0.72,0.5)
+mesh = SubResource("Band")

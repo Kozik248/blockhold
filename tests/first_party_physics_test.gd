@@ -1,9 +1,9 @@
 extends SceneTree
 ## One native civilian starts with no buildings/items and earns every guide goal.
 const Fixture = preload("res://tests/task_marker_fixture.gd")
-const C = preload("res://scripts/block_catalog.gd")
-const Cmd = preload("res://scripts/game_command.gd")
-const T = preload("res://scripts/tutorial_progress.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const Cmd = preload("res://scripts/system/game_command.gd")
+const T = preload("res://scripts/system/tutorial_progress.gd")
 const CHOP := Vector3i(5, 1, 3)
 const FORGE := Vector3i(8, 1, 3)
 const RACK := Vector3i(10, 1, 3)

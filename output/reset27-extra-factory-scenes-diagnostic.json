@@ -1,0 +1,48 @@
+{
+  "level16": [
+    {
+      "name": "Blocks",
+      "game_object_path_id": 5,
+      "component_path_id": 141
+    }
+  ],
+  "level17": [
+    {
+      "name": "Blueprints",
+      "game_object_path_id": 28,
+      "component_path_id": 610
+    },
+    {
+      "name": "Blocks",
+      "game_object_path_id": 63,
+      "component_path_id": 903
+    },
+    {
+      "name": "Shards",
+      "game_object_path_id": 76,
+      "component_path_id": 980
+    },
+    {
+      "name": "MeshVariations",
+      "game_object_path_id": 107,
+      "component_path_id": 1170
+    }
+  ],
+  "level21": [
+    {
+      "name": "Blueprints",
+      "game_object_path_id": 11,
+      "component_path_id": 212
+    },
+    {
+      "name": "ObjetsDynamiques",
+      "game_object_path_id": 13,
+      "component_path_id": 213
+    },
+    {
+      "name": "Blocks",
+      "game_object_path_id": 29,
+      "component_path_id": 250
+    }
+  ]
+}

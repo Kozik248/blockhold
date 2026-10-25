@@ -1,5 +1,5 @@
 extends "res://tests/extended_build_salvage_physics_test.gd"
-const Validator = preload("res://scripts/save_state_validator.gd")
+const Validator = preload("res://scripts/system/save_state_validator.gd")
 const BULK := 49 as C.BlockType
 const SCENE := "res://scenes/fixtures/test_bulk_construction.tscn"
 func _packed_cost(named: Dictionary, legacy: Dictionary = {}, block_id: int = 52) -> PackedScene:

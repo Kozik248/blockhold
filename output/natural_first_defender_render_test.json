@@ -1,0 +1,204 @@
+{
+  "active": {
+    "automatic_plank_producer_seen": true,
+    "automatic_sword_producer_seen": true,
+    "carpenter": "(32, 41, 63)",
+    "completed": true,
+    "elapsed_game_seconds": 48.7333333333318,
+    "first_defender_completed": true,
+    "first_defender_game_seconds": 280.066666666741,
+    "first_plank_game_seconds": 48.7333333333318,
+    "forge": "(35, 41, 63)",
+    "initial_remaining_log_ids": [
+      220,
+      222
+    ],
+    "load_completed": true,
+    "logs": 2,
+    "map_layout": "siege.v1",
+    "mine_results": [
+      {
+        "actor_cell": "(27, 40, 63)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(27, 40, 64)"
+      },
+      {
+        "actor_cell": "(27, 40, 62)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(27, 40, 63)"
+      },
+      {
+        "actor_cell": "(27, 39, 64)",
+        "carried_material": 0,
+        "material_before": 2,
+        "target": "(27, 39, 63)"
+      },
+      {
+        "actor_cell": "(28, 40, 66)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(27, 40, 66)"
+      },
+      {
+        "actor_cell": "(27, 39, 66)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(28, 40, 66)"
+      },
+      {
+        "actor_cell": "(27, 39, 66)",
+        "carried_material": 0,
+        "material_before": 2,
+        "target": "(28, 39, 66)"
+      },
+      {
+        "actor_cell": "(28, 38, 66)",
+        "carried_material": 0,
+        "material_before": 2,
+        "target": "(29, 39, 66)"
+      },
+      {
+        "actor_cell": "(35, 40, 62)",
+        "carried_material": 0,
+        "material_before": 3,
+        "target": "(36, 40, 62)"
+      }
+    ],
+    "native_knight_cell": "(32, 41, 67)",
+    "original_actor_ids": [
+      215,
+      216,
+      217,
+      219
+    ],
+    "planks": 2,
+    "production_strategy": "ordinary_rack_demand_without_duplicate_manual_sword_or_plank_batches",
+    "rack": "(32, 41, 66)",
+    "seed": 12345,
+    "stage": "first_defender_complete",
+    "stockpiles": [
+      {
+        "cell": "(30, 41, 58)",
+        "material_key": "ore",
+        "max_count": 1
+      },
+      {
+        "cell": "(34, 41, 69)",
+        "material_key": "wood_plank",
+        "max_count": 1
+      }
+    ],
+    "stone_access": "excavation_required",
+    "stone_before_build": 1,
+    "sword_resource_id": 246,
+    "time_scale": 1.0,
+    "tree_cell": "(31, 40, 63)",
+    "unconsumed_natural_logs": 1
+  },
+  "checks": 121,
+  "failures": 0,
+  "producer": "res://tests/natural_first_defender_render_test.gd",
+  "rows": [
+    {
+      "automatic_plank_producer_seen": true,
+      "automatic_sword_producer_seen": true,
+      "carpenter": "(32, 41, 63)",
+      "completed": true,
+      "elapsed_game_seconds": 48.7333333333318,
+      "first_defender_completed": true,
+      "first_defender_game_seconds": 280.066666666741,
+      "first_plank_game_seconds": 48.7333333333318,
+      "forge": "(35, 41, 63)",
+      "initial_remaining_log_ids": [
+        220,
+        222
+      ],
+      "load_completed": true,
+      "logs": 2,
+      "map_layout": "siege.v1",
+      "mine_results": [
+        {
+          "actor_cell": "(27, 40, 63)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(27, 40, 64)"
+        },
+        {
+          "actor_cell": "(27, 40, 62)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(27, 40, 63)"
+        },
+        {
+          "actor_cell": "(27, 39, 64)",
+          "carried_material": 0,
+          "material_before": 2,
+          "target": "(27, 39, 63)"
+        },
+        {
+          "actor_cell": "(28, 40, 66)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(27, 40, 66)"
+        },
+        {
+          "actor_cell": "(27, 39, 66)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(28, 40, 66)"
+        },
+        {
+          "actor_cell": "(27, 39, 66)",
+          "carried_material": 0,
+          "material_before": 2,
+          "target": "(28, 39, 66)"
+        },
+        {
+          "actor_cell": "(28, 38, 66)",
+          "carried_material": 0,
+          "material_before": 2,
+          "target": "(29, 39, 66)"
+        },
+        {
+          "actor_cell": "(35, 40, 62)",
+          "carried_material": 0,
+          "material_before": 3,
+          "target": "(36, 40, 62)"
+        }
+      ],
+      "native_knight_cell": "(32, 41, 67)",
+      "original_actor_ids": [
+        215,
+        216,
+        217,
+        219
+      ],
+      "planks": 2,
+      "production_strategy": "ordinary_rack_demand_without_duplicate_manual_sword_or_plank_batches",
+      "rack": "(32, 41, 66)",
+      "seed": 12345,
+      "stage": "first_defender_complete",
+      "stockpiles": [
+        {
+          "cell": "(30, 41, 58)",
+          "material_key": "ore",
+          "max_count": 1
+        },
+        {
+          "cell": "(34, 41, 69)",
+          "material_key": "wood_plank",
+          "max_count": 1
+        }
+      ],
+      "stone_access": "excavation_required",
+      "stone_before_build": 1,
+      "sword_resource_id": 246,
+      "time_scale": 1.0,
+      "tree_cell": "(31, 40, 63)",
+      "unconsumed_natural_logs": 1
+    }
+  ],
+  "time_scale": 1.0
+}

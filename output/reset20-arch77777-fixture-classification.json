@@ -1,0 +1,8 @@
+{
+  "diagnostic_sha256": "967a74e88b7ccae86b2275e09154ef9223271fd1cf5ce8df0ea9bbbf94883f05",
+  "all_four_actors_lack_any_craft_work_stand": true,
+  "loose_logs_remain_reachable": true,
+  "root_cause": "Original test chose first structural build site reachable beneath planned station, without requiring an operational craft face. Site at59,45,63 has no legal craft stand.",
+  "fix_scope": "Archipelago long test selects a normally buildable site with actual reachable craft face after planned occupancy. No runtime code/data/terrain/resources/speed changes.",
+  "failed_full_test_preserved": "output/reset20-archipelago-long-v2-unusable-site.zip"
+}
