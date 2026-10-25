@@ -39,6 +39,7 @@ var ordinary_path_search_count: int = 0
 var unreachable_path_hit_count: int = 0
 var _unreachable_paths: Dictionary = {}
 var _unreachable_revision: int = -1
+@export var allow_gap_jumps: bool = false
 var graph_revision: int = 0
 var occupancy_revision: int = 0
 var last_update_cell_count: int = 0
@@ -225,6 +226,7 @@ func update_cells(data: PackedByteArray, changed_cells: Array[Vector3i]) -> void
 			graph_changed.emit()
 		return
 	var dirty: Dictionary = {}
+	var jump_refresh: Dictionary = {}
 	# Kopiujemy wyłącznie zmienione bajty, przed analizą którejkolwiek komórki.
 	for changed in changed_cells:
 		if not Integrity.contains(changed):
@@ -241,7 +243,13 @@ func update_cells(data: PackedByteArray, changed_cells: Array[Vector3i]) -> void
 			var candidate := changed - Vector3i.UP * below
 			if Integrity.contains(candidate):
 				dirty[candidate] = true
-	_refresh_points(dirty)
+		if allow_gap_jumps:
+			for dir: Vector3i in CARDINAL:
+				for dy in range(-1, 2):
+					var adj := changed + dir + Vector3i.UP * dy
+					if Integrity.contains(adj):
+						jump_refresh[adj] = true
+	_refresh_points(dirty, jump_refresh)
 
 
 func set_stockpile_occupancy(cells: Array[Vector3i]) -> void:
@@ -304,7 +312,7 @@ func set_tree_occupancy(cells: Array[Vector3i]) -> void:
 	_refresh_points(dirty) # W tym samym ticku unieważnia również graf oblężenia.
 
 
-func _refresh_points(dirty: Dictionary) -> void:
+func _refresh_points(dirty: Dictionary, jump_refresh: Dictionary = {}) -> void:
 	last_update_cell_count = dirty.size()
 	if dirty.is_empty():
 		return
@@ -315,15 +323,17 @@ func _refresh_points(dirty: Dictionary) -> void:
 	if _ordinary_pending or (is_inside_tree() and dirty.size() > synchronous_update_limit):
 		for cell: Vector3i in dirty:
 			_pending_dirty[cell] = true
+		for cell: Vector3i in jump_refresh:
+			_pending_dirty[cell] = true
 		if not _ordinary_pending:
 			_ordinary_pending = true
 			# Sygnał zatrzymuje bieżące trasy przed pierwszą mutacją grafu.
 			graph_changed.emit()
 		return
-	_refresh_points_immediately(dirty)
+	_refresh_points_immediately(dirty, jump_refresh)
 
 
-func _refresh_points_immediately(dirty: Dictionary) -> void:
+func _refresh_points_immediately(dirty: Dictionary, jump_refresh: Dictionary = {}) -> void:
 
 	# Faza 1: dodanie/usunięcie punktów. remove_point usuwa także jego krawędzie.
 	for cell: Vector3i in dirty:
@@ -344,9 +354,19 @@ func _refresh_points_immediately(dirty: Dictionary) -> void:
 		if astar.has_point(point_id):
 			for neighbor_id in astar.get_point_connections(point_id):
 				astar.disconnect_points(point_id, neighbor_id, true)
+	for cell: Vector3i in jump_refresh:
+		var point_id := Integrity.index_of(cell)
+		if astar.has_point(point_id):
+			for neighbor_id in astar.get_point_connections(point_id):
+				var neighbor_cell := _cell_from_id(neighbor_id)
+				if is_gap_jump(cell, neighbor_cell):
+					astar.disconnect_points(point_id, neighbor_id, true)
 
 	# Faza 3: odbudowa tylko krawędzi incydentnych, także do niezmienionych pól.
 	for cell: Vector3i in dirty:
+		if astar.has_point(Integrity.index_of(cell)):
+			_connect_neighbors(cell)
+	for cell: Vector3i in jump_refresh:
 		if astar.has_point(Integrity.index_of(cell)):
 			_connect_neighbors(cell)
 	# Oba grafy widzą ten sam snapshot. Oblężenie synchronizujemy dopiero przy
@@ -530,6 +550,14 @@ func transition_waypoints(a: Vector3i, b: Vector3i, ignore_occupied_start: bool 
 	var result: Array[Vector3] = []
 	if not can_step(a, b, ignore_occupied_start):
 		return result
+	if is_gap_jump(a, b):
+		var from_pos := surface_position(a)
+		var to_pos := surface_position(b)
+		var mid_pos := (from_pos + to_pos) * 0.5
+		mid_pos.y = maxf(from_pos.y, to_pos.y) + 0.25
+		result.append(mid_pos)
+		result.append(to_pos)
+		return result
 	var previous := surface_position(a)
 	var direction := Vector3i(b.x - a.x, 0, b.z - a.z)
 	if is_stair(a) and direction == _stair_low_direction(a):
@@ -560,10 +588,54 @@ func can_step(a: Vector3i, b: Vector3i, ignore_occupied_start: bool = false) -> 
 	return _can_step_snapshot(a, b, ignore_occupied_start)
 
 
+func is_gap_jump(a: Vector3i, b: Vector3i) -> bool:
+	if not allow_gap_jumps:
+		return false
+	var diff := b - a
+	var is_cardinal_2 := (absi(diff.x) == 2 and diff.z == 0) or (absi(diff.z) == 2 and diff.x == 0)
+	return is_cardinal_2 and absi(diff.y) <= 1
+
+
+func _can_jump_gap_snapshot(a: Vector3i, b: Vector3i) -> bool:
+	if is_stair(a) or is_stair(b):
+		return false
+	if not _gate_connection_allowed(a, b):
+		return false
+	var a_height := surface_position(a).y
+	var b_height := surface_position(b).y
+	if absf(a_height - b_height) > 1.05:
+		return false
+	var gap_x := (a.x + b.x) / 2
+	var gap_z := (a.z + b.z) / 2
+	var min_y := mini(a.y, b.y)
+	var max_y := maxi(a.y, b.y)
+	for y in range(min_y, max_y + 1):
+		var gap_cell := Vector3i(gap_x, y, gap_z)
+		if _solid(gap_cell) or _tree_occupancy.has(gap_cell) or is_stockpile_blocked(gap_cell):
+			return false
+	for overhead_y in range(max_y + 1, max_y + 3):
+		var overhead := Vector3i(gap_x, overhead_y, gap_z)
+		if _solid(overhead) or _tree_occupancy.has(overhead) or is_stockpile_blocked(overhead):
+			return false
+		if _open_gate_bottom(overhead):
+			return false
+	if a.y < b.y:
+		var head_a := a + Vector3i.UP * 3
+		if _solid(head_a) or _tree_occupancy.has(head_a) or is_stockpile_blocked(head_a):
+			return false
+	elif b.y < a.y:
+		var head_b := b + Vector3i.UP * 3
+		if _solid(head_b) or _tree_occupancy.has(head_b) or is_stockpile_blocked(head_b):
+			return false
+	return true
+
+
 func _can_step_snapshot(a: Vector3i, b: Vector3i, ignore_occupied_start: bool = false) -> bool:
 	var valid_start := _is_walkable_support(a) if ignore_occupied_start else _is_walkable_snapshot(a)
 	if not valid_start or not _is_walkable_snapshot(b):
 		return false
+	if is_gap_jump(a, b):
+		return _can_jump_gap_snapshot(a, b)
 	var difference := b - a
 	if absi(difference.x) + absi(difference.z) != 1 or absi(difference.y) > 1:
 		return false
@@ -726,6 +798,8 @@ func can_siege_step(a: Vector3i, b: Vector3i) -> bool:
 	# Sama podpora pod stopami NIGDY nie jest blokiem do rozbicia.
 	if not _siege_support_available(a) or not _siege_support_available(b):
 		return false
+	if is_gap_jump(a, b):
+		return _can_jump_gap_snapshot(a, b)
 	var difference := b - a
 	if absi(difference.x) + absi(difference.z) != 1 or absi(difference.y) > 1 \
 			or not _stair_connection_allowed(a, b):
@@ -831,6 +905,8 @@ func _siege_edge_cost(from_id: int, to_id: int) -> float:
 	var a := _cell_from_id(from_id)
 	var b := _cell_from_id(to_id)
 	var movement_cost := siege_astar.get_point_position(from_id).distance_to(siege_astar.get_point_position(to_id))
+	if is_gap_jump(a, b):
+		return movement_cost
 	var blockers := 0
 	if _is_cube_type(_voxels[from_id]) \
 			and _is_cube_type(_voxels[to_id]):
@@ -1022,6 +1098,7 @@ func _connect_siege_neighbors(cell: Vector3i, unique_edges: bool = false) -> voi
 				siege_astar.connect_points(point_id, neighbor_id, true)
 
 
+
 func _cube_clearance_free(cell: Vector3i, point_id: int) -> bool:
 	if _voxels[point_id] == Catalog.BlockType.GATE_OPEN or cell.y + 1 < Integrity.SIZE_Y and _voxels[point_id + Integrity.SIZE_X * Integrity.SIZE_Z] == Catalog.BlockType.GATE_OPEN:
 		return _is_walkable_snapshot(cell)
@@ -1060,6 +1137,17 @@ func _connect_neighbors(cell: Vector3i, unique_edges: bool = false) -> void:
 					astar.connect_points(point_id, neighbor_id, true)
 			elif _can_step_snapshot(cell, neighbor):
 				astar.connect_points(point_id, neighbor_id, true)
+		if allow_gap_jumps:
+			for step_y in range(-1, 2):
+				var jump_neighbor := cell + direction * 2 + Vector3i.UP * step_y
+				if not Integrity.contains(jump_neighbor):
+					continue
+				var neighbor_id := Integrity.index_of(jump_neighbor)
+				if not astar.has_point(neighbor_id) \
+						or (not unique_edges and astar.are_points_connected(point_id, neighbor_id)):
+					continue
+				if _can_jump_gap_snapshot(cell, jump_neighbor):
+					astar.connect_points(point_id, neighbor_id, true)
 
 
 func _solid(cell: Vector3i) -> bool:

@@ -68,13 +68,14 @@ static func allows_air_transition(body: CharacterBody3D, world: Node3D,
 				or world.get_voxel_material(from_cell) == Catalog.BlockType.AIR or world.get_voxel_material(original_to) == Catalog.BlockType.AIR \
 				or not nav._is_walkable_support(from_cell) or not nav._is_walkable_support(original_to):
 			return false
-		if from_cell != original_to and not nav._stair_connection_allowed(from_cell, original_to):
+		if from_cell != original_to and not nav._stair_connection_allowed(from_cell, original_to) and not nav.is_gap_jump(from_cell, original_to):
 			return false
 	elif not can_transition(world, nav, from_cell, to_cell):
 		return false
 	var start := nav.surface_position(from_cell)
 	var finish := nav.surface_position(original_to)
 	if not returning and not nav.is_stair(from_cell) and not nav.is_stair(original_to) \
+			and not nav.is_gap_jump(from_cell, original_to) \
 			and absf(start.y - finish.y) <= 0.01:
 		return false
 	var feet := world.to_local(body.global_position)
@@ -84,8 +85,9 @@ static func allows_air_transition(body: CharacterBody3D, world: Node3D,
 		var local_point := world.to_local(point)
 		low = low.min(local_point)
 		high = high.max(local_point)
-	low -= Vector3(0.35, 0.12, 0.35)
-	high += Vector3(0.35, 0.12, 0.35)
+	var margin := Vector3(0.45, 0.20, 0.45) if nav.is_gap_jump(from_cell, original_to) else Vector3(0.35, 0.12, 0.35)
+	low -= margin
+	high += margin
 	return AABB(low, high - low).has_point(feet)
 
 

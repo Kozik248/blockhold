@@ -304,6 +304,7 @@ func _ready() -> void:
 	_crystal.configure(self)
 	_configure_worker(_worker)
 	_rack.configure(self)
+	_pathfinder.allow_gap_jumps = true
 	_spawner.configure(self, _pathfinder, _crystal, _enemies)
 	_crystal.health_changed.connect(_show_threat_status)
 	_crystal.destroyed.connect(_on_crystal_destroyed)
