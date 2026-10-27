@@ -1,0 +1,25 @@
+{
+  "window": 28,
+  "primary_resets_at": 1792978538,
+  "used_percent": 91,
+  "remaining_percent": 9,
+  "main_source_manifest": "output\\reset28-current608-guide-fixed-manifest.json",
+  "main_source_archive": "output\\reset28-current608-guide-fixed-sources.zip",
+  "guide_fit_accepted": "output\\reset28-guide-fit-acceptance.json",
+  "windows_export": "output/reset28-windows608-release-acceptance.json",
+  "export_precedes_final_guide_fix": true,
+  "natural_cpu608": "DEFEAT194/1;4/6;crystal0",
+  "natural_gpu608": "DEFEAT198/1;4/6;crystal0",
+  "rack_camera_candidate_not_integrated": true,
+  "preserve_controllers": [
+    4912,
+    20576,
+    56048,
+    75028,
+    68676
+  ],
+  "full423_queued_frozen_before_final_guide_fix": true,
+  "goal_left_unfinished": true,
+  "automation_retained": true,
+  "whole_plan_completed": false
+}

@@ -53,9 +53,9 @@ obcego symbolu i nieopublikowanego buildera. Actual installed reader zakończył
 się poprawnie i zarejestrował dwie receptury. Nie dodano nowych zasobów do
 głównej gospodarki tylko na podstawie tego przyrostu. Wiele receptur i trwałe wskazanie produktu zostały następnie wdrożone: [receptury](../economy/RECIPE_INTENTS.md), [polityki](../economy/RECIPE_POLICIES.md), [interfejs](../economy/STATION_RECIPE_UI.md) i [fizyczny odbiór budowy](../economy/SECOND_RECIPE_BUILD.md). Nadal brak pomiaru czasu oraz potwierdzonego źródła Plant w rozgrywce.
 
-[Dowód instalacji](output/m0-installed-reference-evidence.json),
-[odczyt danych](output/m0-installed-recipe-defaults.json),
-[testy](output/m0-reference-reader-tests.json),
+[Dowód instalacji](../../output/m0-installed-reference-evidence.json),
+[odczyt danych](../../output/m0-installed-recipe-defaults.json),
+[testy](../../output/m0-reference-reader-tests.json),
 [oficjalne komunikaty](https://steamcommunity.com/app/227860/allnews/).
 
 Dalszy odczyt potwierdził statyczne źródło RawFiber po 2 sztuki i odejmowanie jednej jednostki pracy na inwokację: [dowód i ograniczenia](REFERENCE_HARVEST_WORK.md). Czas nadal nie jest zmierzony.

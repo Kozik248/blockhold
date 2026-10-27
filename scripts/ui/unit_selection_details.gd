@@ -40,7 +40,7 @@ static func capture(selection: Array) -> Dictionary:
 		result.text = "%s • HP: %s/%s • %s" % [role_name,HealthValues.label(result.health),HealthValues.label(result.maximum),_state(only)]
 		result.tooltip = "%s\nWyposażenie: %s\nŁadunek: %s" % [result.text,equipment_name,cargo]
 		if only.unit_order.kind == Orders.Kind.HOLD: result.tooltip += "\nRozkaz: Trzymaj pozycję (bez pościgu)."
-		if only.role == WorkerAI.Role.ARCHER:
+		if WorkerRole.is_ranged(only.role):
 			var ammunition: int = only.Loadout.ammunition_count(only._equipment_loadout)
 			result.text += " · Amunicja: %d" % ammunition
 			result.tooltip += "\nAmunicja: %d szt. Po zużyciu odłóż wyposażenie i odbierz uzupełniony zestaw." % ammunition

@@ -42,6 +42,6 @@ próby nowego fixture pozostają w raportach.
 
 Dane włókna/liny są syntetyczne. Widok nie potwierdza receptur Castle Story.
 
-[Integracja](output/m3-material-balance-integrated.json) ·
-[Odbiór](output/m3-material-balance-acceptance.json) ·
-[Obraz](output/material-balance.png)
+[Integracja](../../output/m3-material-balance-integrated.json) ·
+[Odbiór](../../output/m3-material-balance-acceptance.json) ·
+[Obraz](../../output/material-balance.png)

@@ -1,0 +1,7 @@
+{
+  "builder_pid": 5384,
+  "source_count": 628,
+  "manifest": "output\\reset32-windows628-current-source-manifest.json",
+  "source_root": "D:\\GoDot\\blockhold\\.godot\\windows628-current-source-reset32",
+  "scope": "One functional Windows628 build/smoke; no publication. Prepared/live is not PASS."
+}

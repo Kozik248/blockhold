@@ -1,0 +1,72 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "name": "map-preset-invalid.png",
+      "bytes": 77292,
+      "sha256": "B015CEAC61F935909EEE33CF20B11F512181F8806B9C79B554DC2BF7B83EA857",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-021822-062\\map_preset_input_test\\artifacts\\map-preset-invalid.png"
+    },
+    {
+      "name": "map-preset-picker-100.png",
+      "bytes": 84477,
+      "sha256": "D77D35CFD1B6215A884D9BB6B3E5059D7FF2B31683DA5AB519B6C64898D57007",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-021822-062\\map_preset_input_test\\artifacts\\map-preset-picker-100.png"
+    },
+    {
+      "name": "map-preset-picker-125.png",
+      "bytes": 98825,
+      "sha256": "C58F1E152631CC8D530549E7FB29E0E13C6E3F8720B50E1CA5977E3AF405FAF5",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-021822-062\\map_preset_input_test\\artifacts\\map-preset-picker-125.png"
+    },
+    {
+      "name": "map-preset-picker-150.png",
+      "bytes": 118908,
+      "sha256": "8737C0B5A2B032EE871A0F9462356F2364CA68DD3B2BB0E17CDB48762BE68358",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-021822-062\\map_preset_input_test\\artifacts\\map-preset-picker-150.png"
+    },
+    {
+      "name": "map-preset-picker-75.png",
+      "bytes": 61737,
+      "sha256": "503336530E7C0C26EFE0EF089F4641B242F0E464E3A2A935B48AE55A52245136",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-021822-062\\map_preset_input_test\\artifacts\\map-preset-picker-75.png"
+    },
+    {
+      "name": "map-preset-started.png",
+      "bytes": 533602,
+      "sha256": "B2415029E19BBFF5FC65BF425CA351A9F16EE29B5F71C68FEEB1C5BEF24C3BCB",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-021822-062\\map_preset_input_test\\artifacts\\map-preset-started.png"
+    },
+    {
+      "name": "map-preset-write-failed.png",
+      "bytes": 78450,
+      "sha256": "6BB6566F1F0582D309BFA38B093ACC776F600674686FF4F422B8017717156690",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-021822-062\\map_preset_input_test\\artifacts\\map-preset-write-failed.png"
+    },
+    {
+      "name": "menu-scroll.png",
+      "bytes": 71420,
+      "sha256": "805F00DC59BE65B9CA6D671E580518B52DFDB1C540481ABF3625663AA5D02B7A",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-021916-922\\menu_scroll_render_test\\artifacts\\menu-scroll.png"
+    },
+    {
+      "name": "menu-version.png",
+      "bytes": 88336,
+      "sha256": "171E8A4C39D8F9834D13F6ABA51BB30C28A1096493530F05381E4E5A941A4CF3",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-021948-444\\menu_version_render_test\\artifacts\\menu-version.png"
+    },
+    {
+      "name": "world-seed-generated.png",
+      "bytes": 161508,
+      "sha256": "C4D23DA87A09AEC77C8E6245D8802462363FB1811E52A514B0A702B776F09179",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-022003-946\\world_seed_render_test\\artifacts\\world-seed-generated.png"
+    },
+    {
+      "name": "world-seed-validation.png",
+      "bytes": 95984,
+      "sha256": "3B236C3D4FA55858FA258CA9D36CA97EA5E4E25BD04280E4BB334809F7AAF817",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-compact-reset33\\.godot\\regression\\20261027-022003-946\\world_seed_render_test\\artifacts\\world-seed-validation.png"
+    }
+  ],
+  "observations": "All11 actual captures inspected: four picker scales fit; compact Map down/up controls remain beside seed; invalid/recovery failure messages readable; imported Siege Training starts; existing scrolling/version/seed validation and pause save remain readable with intended scroll clipping. No terrain editor or full-plan claim."
+}

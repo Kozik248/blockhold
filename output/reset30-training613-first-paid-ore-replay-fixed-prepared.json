@@ -1,0 +1,28 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\training613-first-paid-ore-replay-reset30\\.godot\\metadata-fixed",
+  "source_count": 613,
+  "fresh_game": false,
+  "input_sha256": "8d568d781e88b01441b9db9ae0d0825781d898e437f1cfbe0e5e36cd6257688e",
+  "diagnostic_sha256": {
+    "diagnostics/first-paid-ore-replay.gd": "a10a99d2357fb33056adccb8edfbf1619f17810f22570eb318f8097b1be509f9",
+    "diagnostics/first-paid-ore-replay.gd.uid": "2b73cf91dca9f30c8559287ff953a8f8e6a9b01ca8a0ad99c9345a0cad2ee15c",
+    "diagnostics/training-first-scenario.gd": "e67163e9e3872072090a04ef271829271cf40ac3f91eea5fd4b7598660dcff59",
+    "diagnostics/training-first-scenario.gd.uid": "d3d81469d5f56a4bc16621d6942475553acd366e682ff3fe73bb8ab2449a9dc0",
+    "diagnostics/training-front-defend.gd": "c587b3f6dc378858893f1af358d2fdb449b0d98a0dbdbd9b53faad338658afcf",
+    "diagnostics/training-front-defend.gd.uid": "3e56911c0ec652236dc5afe50769fea1d16e1197a2662b094e1fecae8595aca8",
+    "diagnostics/training-visible-focus-front.gd": "2089663bba47d061c579d4e817c29cf7f82bef4d85840e2836271238f85e77a4",
+    "diagnostics/training-visible-focus-front.gd.uid": "b4ffc0b10eac911adee152842e74554f3b6ea3edfd39e2bd8ab705b1ee10eac6",
+    "diagnostics/training-visible-focus.gd": "219033dd97a38ed3ef59fa5851ec6e2b9b8d7091072a18297365c74c48517524",
+    "diagnostics/training-visible-focus.gd.uid": "2ef02e839a6e140d21b26c79dc4e1282127039397533330eeb860a584f180b73",
+    "diagnostics/training-visible-front-gpu.gd": "b0ad8e5a6eef11ad5bfda8e58fbd626e29cca35a85c723bbb00ac1ad86220026",
+    "diagnostics/training-visible-front-gpu.gd.uid": "921d6de16498c48a9b7a188b5df7a3c6e3b371e447087603e8a319fdcbd95892",
+    "diagnostics/input/first-paid.var": "8d568d781e88b01441b9db9ae0d0825781d898e437f1cfbe0e5e36cd6257688e",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd.uid": "326ce30a3af1b6940592b60440f362a406f8280702a827a1aac6e5c8c6e85300",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd.uid": "b1a2b31b042563b36f5b0c119f9dc538b0c15386c56d8132c0c0e1253cc7cff5",
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158",
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd.uid": "b84fffb7f27b69d084c4bb0bd7e5f0c85f72793ff29478afcdf632bfa0fe5e0e"
+  },
+  "revision": "Only initialize missing mine_results history array; no game changes."
+}

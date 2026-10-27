@@ -37,7 +37,7 @@ z rzeczywistego GPU, a fizyka ma wyłączoną podłogę demonstratora.
 
 Odbiór ścieżki wątkowej: 177 asercji CPU / 179 GPU PASS oraz 19 asercji
 dotychczasowego testu snapshotu BFS. Raport
-[próby wątkowej](output/m4-required-support-threaded.json) potwierdza
+[próby wątkowej](../../output/m4-required-support-threaded.json) potwierdza
 `source_changed=false`. Pierwotne błędy nowego fixture i za krótki timeout
 oddzielnej próby zamku zachowano. Pełna regresja CPU jest uruchamiana osobno;
 wynik tego przyrostu nie oznacza ukończenia całego M4.
@@ -49,5 +49,5 @@ planowania mostu oraz pełny zakres M4.
 Oficjalny komunikat „0.9 & You — Rope Bridges” z 11.04.2017 potwierdza
 budowę między brzegami bez pracowników po drugiej stronie oraz możliwość
 łączenia budowli. Treść pobrano z API Steam po błędzie pobrania strony;
-[metadane i SHA-256](output/m0-bridge-source-evidence.json) zachowują dowód.
+[metadane i SHA-256](../../output/m0-bridge-source-evidence.json) zachowują dowód.
 To komunikat historyczny, bez kosztów i limitu długości wersji 1.1.10a.

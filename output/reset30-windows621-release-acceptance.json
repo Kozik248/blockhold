@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "manifest": "output\\builds\\windows\\reset30-windows621-current-v1\\build-manifest.json",
+  "manifest_sha256": "aff515b0fedb12393ede0f6761822e97792d5f0168b8a978a5f1f74eb78874bd",
+  "source_count": 621,
+  "main_sources_match": true,
+  "headless_checks": 63,
+  "gpu_checks": 70,
+  "normal_pack_entries": 338,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset30-windows621-current-v1\\reset30-windows621-current-v1.zip",
+    "sha256": "efb41c3ec96f12a06ac33e6fb66007e32450ba56dc9fe26cc5bb03d9c180ddc1",
+    "bytes": 40400710
+  },
+  "evidence_sha256": "19389b8d156a01852c0e4ec9407425f904eb76ac881cb20031eb440e9b1f1a48",
+  "visual_review": "output/reset30-windows621-visual-review.json",
+  "published": false,
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

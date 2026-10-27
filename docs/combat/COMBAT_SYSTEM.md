@@ -110,7 +110,7 @@ To PoC klas i walki z produkcją broni: stojak mieści jeden fizycznie dostarczo
 
 Zestaw walki przechodzi **129 sprawdzeń** w Godot 4.7.2 z Jolt. Przygotowanie przezbrojenia w testach obejmuje dostawę prawdziwego miecza do stojaka. Etap Kuźni zakończył się wynikiem **2998 sprawdzeń PASS w 25 zestawach**; opisuje go [FORGE_AND_EQUIPMENT.md](../economy/FORGE_AND_EQUIPMENT.md). Aktualne testy populacji i ratowania cywilów: [POPULATION_SYSTEM.md](../ai/POPULATION_SYSTEM.md).
 
-Historyczna próba renderowana, sprzed kosztu wyposażenia, wysłała rzeczywisty PPM na stojak i P po pierwszym spawnie, bez przyspieszania ataków. Rycerz przechwycił wroga atakującego mur, wygrał z 20 HP, zachował 100 HP kryształu i pozostawił dokładnie jeden fizyczny łup z zadaniem HAUL. Zrzuty: [pojedynek](output/combat-duel.png), [wynik i łup](output/combat-loot.png). Ten test używał Compatibility/OpenGL; aktualna próba Kuźni i wyposażenia została wykonana w Forward+/D3D12.
+Historyczna próba renderowana, sprzed kosztu wyposażenia, wysłała rzeczywisty PPM na stojak i P po pierwszym spawnie, bez przyspieszania ataków. Rycerz przechwycił wroga atakującego mur, wygrał z 20 HP, zachował 100 HP kryształu i pozostawił dokładnie jeden fizyczny łup z zadaniem HAUL. Zrzuty: [pojedynek](../../output/combat-duel.png), [wynik i łup](../../output/combat-loot.png). Ten test używał Compatibility/OpenGL; aktualna próba Kuźni i wyposażenia została wykonana w Forward+/D3D12.
 
 ```text
 godot --headless --path . --script res://tests/combat_poc_test.gd --log-file .godot/combat-tests.log

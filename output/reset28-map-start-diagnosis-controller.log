@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] map_start_validator_test.gd (7,02s)
+CHECKPOINT headless 1/1 map_start_validator_test.gd PASS

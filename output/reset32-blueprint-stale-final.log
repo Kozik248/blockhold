@@ -1,0 +1,26 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] blueprint_stale_library_test.gd (6,68s)
+CHECKPOINT headless 1/8 blueprint_stale_library_test.gd PASS
+PASS [1/1] blueprint_exchange_test.gd (6,51s)
+CHECKPOINT headless 2/8 blueprint_exchange_test.gd PASS
+PASS [1/1] blueprint_library_test.gd (9,57s)
+CHECKPOINT headless 3/8 blueprint_library_test.gd PASS
+PASS [1/1] blueprint_history_test.gd (7,9s)
+CHECKPOINT headless 4/8 blueprint_history_test.gd PASS
+PASS [1/1] blueprint_move_test.gd (8,09s)
+CHECKPOINT headless 5/8 blueprint_move_test.gd PASS
+PASS [1/1] game_command_test.gd (10,42s)
+CHECKPOINT headless 6/8 game_command_test.gd PASS
+PASS [1/1] save_entities_test.gd (10,04s)
+CHECKPOINT headless 7/8 save_entities_test.gd PASS
+PASS [1/1] game_flow_test.gd (80,86s)
+CHECKPOINT headless 8/8 game_flow_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_stale_library_input_test.gd (12,87s)
+CHECKPOINT gpu 1/3 blueprint_stale_library_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_library_input_test.gd (14,39s)
+CHECKPOINT gpu 2/3 blueprint_library_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_exchange_input_test.gd (28,57s)
+CHECKPOINT gpu 3/3 blueprint_exchange_input_test.gd PASS

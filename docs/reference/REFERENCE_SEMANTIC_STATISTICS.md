@@ -80,8 +80,8 @@ uzupełnia lukę danych opisów semantycznych. Czytnik posiada 19 testów,
 w tym odrzucanie obcego `$type`, powtórzonych pól JSON, niezgodnych ilości,
 zmienionych instrukcji konsumenta i błędnego rozgałęzienia bonusu. Łącznie
 wszystkie czytniki referencji: **73 testy PASS**.
-[Raport faktów](output/m0-installed-semantic-statistics.json),
-[testy i hashe narzędzi](output/m0-health-initialization-tests.json).
+[Raport faktów](../../output/m0-installed-semantic-statistics.json),
+[testy i hashe narzędzi](../../output/m0-health-initialization-tests.json).
 
 
 Opcja `--all-equipment` dotychczasowego czytnika komponentów obejmuje te
@@ -103,7 +103,7 @@ Wartości `AmmoCount` są zapisane w szablonie, nie odczytane po założeniu
 całego zestawu. Np. zero dla ArtificerWeapon nie dowodzi, że artificer
 nie strzela: pozostały sprzęt i inicjalizacja mogą zmienić stan. Sam
 komponent pocisku u przeciwnika nie dowodzi aktywnego ataku dystansowego.
-[23 szablony komponentów](output/m0-installed-expanded-gear-prefabs.json).
+[23 szablony komponentów](../../output/m0-installed-expanded-gear-prefabs.json).
 
 
 Dodatkowy odczyt inicjalizacji i setterów wyjaśnia, dlaczego `_hp=3` z

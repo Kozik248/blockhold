@@ -747,8 +747,8 @@ static func _craft_progress(record: Dictionary, station: Catalog.BlockType, reci
 
 static func _worker_role(record: Dictionary, extended: bool, projectile_version: bool = false) -> bool:
 	if not _integer(record.get("role"),0,6): return false
-	if record.role != WorkerRole.ARCHER and record.has("ranged_cooldown_remaining"): return false
-	if record.role == WorkerRole.ARCHER:
+	if not WorkerRole.is_ranged(int(record.role)) and record.has("ranged_cooldown_remaining"): return false
+	if WorkerRole.is_ranged(int(record.role)):
 		if not projectile_version: return false
 		if record.get("health") == 0:
 			if record.has("ranged_cooldown_remaining"): return false

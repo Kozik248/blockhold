@@ -21,7 +21,7 @@ Czytniki referencji mają obecnie 50 testów PASS (42 wcześniejsze i osiem nowy
 
     python tools/read_reference_gear.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --output output/m0-installed-gear-prefabs.json
 
-[Dane i lokalizatory](output/m0-installed-gear-prefabs.json), [testy i hashe narzędzi](output/m0-reference-gear-tests.json).
+[Dane i lokalizatory](../../output/m0-installed-gear-prefabs.json), [testy i hashe narzędzi](../../output/m0-reference-gear-tests.json).
 
 Uzupełnienie: [REFERENCE_SEMANTIC_STATISTICS.md](REFERENCE_SEMANTIC_STATISTICS.md) odczytuje 23 opisy semantyczne, rzeczywiste pola obrażeń sprzętu oraz ścieżkę Protection do bonusu HP. Efektywne parametry runtime nadal wymagają weryfikacji.
 
@@ -31,6 +31,6 @@ komponenty tych samych 23 kluczy, również ArtificerShot/ThrowableBomb/
 WarlockBlast i narzędzi cywila. Domyślny zakres 8 zachowano. Power,
 zasięgi i AmmoCount pozostają polami prefabów; nie zastępują efektywnych
 obrażeń ani stanu po wyposażeniu. Końcowa regresja czytników: 70 testów
-PASS. [Fakty](output/m0-installed-expanded-gear-prefabs.json),
-[testy](output/m0-expanded-gear-tests.json),
+PASS. [Fakty](../../output/m0-installed-expanded-gear-prefabs.json),
+[testy](../../output/m0-expanded-gear-tests.json),
 [opis](REFERENCE_SEMANTIC_STATISTICS.md).

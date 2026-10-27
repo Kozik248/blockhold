@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 645,
+  "auxiliary_count": 594,
+  "cpu_suites": 4,
+  "gpu_suites": 4,
+  "new_reason_cpu_checks": 25,
+  "native_gpu_checks": 96,
+  "prior_native_checks_retained": 67,
+  "additional_native_checks": 29,
+  "red_checks": 25,
+  "red_failures": 23,
+  "reviewed_images": 15,
+  "format_version_unchanged": true,
+  "active_profile_preserved": true,
+  "canonical_manifest": "output\\reset34-current645-map-preset-reasons-manifest.json",
+  "source_archive_sha256": "e3a45edb27925f0b061bd03f220f771dfdd371c797ecb5b1d782628dc15876c2",
+  "evidence_sha256": "f5e09c0fcda08ba68ec9fb81080b7a0a915c1289ce8016022d030c65bf33b8bc",
+  "whole_plan_completed": false
+}

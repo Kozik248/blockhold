@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Lua.LuaTimer::get_delay": {
+      "rva": 1598208,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Lua.LuaTimer::_delay",
+          "offset": 2
+        },
+        {
+          "op": "conv.r8",
+          "value": null,
+          "offset": 7
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewNumber",
+          "offset": 8,
+          "signature": "00011188090d"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 13
+        }
+      ]
+    },
+    "Brix.Lua.LuaTimer::get_useUnscaledTime": {
+      "rva": 1598224,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Lua.LuaTimer::_useUnscaledTime",
+          "offset": 2
+        },
+        {
+          "op": "brfalse",
+          "value": 22,
+          "offset": 7
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_True",
+          "offset": 12,
+          "signature": "0000118809"
+        },
+        {
+          "op": "br",
+          "value": 27,
+          "offset": 17
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_False",
+          "offset": 22,
+          "signature": "0000118809"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 27
+        }
+      ]
+    },
+    "Brix.Lua.LuaTimer::set_useUnscaledTime": {
+      "rva": 1598252,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldarga.s",
+          "value": 1,
+          "offset": 2
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Boolean",
+          "offset": 4,
+          "signature": "200002"
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Lua.LuaTimer::_useUnscaledTime",
+          "offset": 9
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 14
+        }
+      ]
+    },
+    "Brix.Lua.LuaTimer::Set": {
+      "rva": 1598440,
+      "facts": [
+        {
+          "op": "ldarga.s",
+          "value": 1,
+          "offset": 12
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "ldstr",
+          "value": "Timer:Set",
+          "offset": 15
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.CallbackArguments::AsUserData",
+          "offset": 21,
+          "signature": "3001031e00080e02",
+          "generic_signature": "0a0112b494",
+          "generic_type": "Brix.Lua.LuaTimer"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 26
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 27
+        },
+        {
+          "op": "ldarga.s",
+          "value": 1,
+          "offset": 28
+        },
+        {
+          "op": "ldc.i4.1",
+          "value": null,
+          "offset": 30
+        },
+        {
+          "op": "ldstr",
+          "value": "Timer:Set",
+          "offset": 31
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.CallbackArguments::AsFloat",
+          "offset": 36,
+          "signature": "20020c080e"
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Lua.LuaTimer::_delay",
+          "offset": 41
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 46
+        },
+        {
+          "op": "ldc.r4",
+          "value": 0.0,
+          "offset": 47
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Lua.LuaTimer::_startTime",
+          "offset": 52
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Void",
+          "offset": 57,
+          "signature": "0000118809"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 62
+        }
+      ]
+    },
+    "Brix.Lua.LuaTimer::Reset": {
+      "rva": 1599580,
+      "facts": [
+        {
+          "op": "ldarga.s",
+          "value": 1,
+          "offset": 12
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "ldstr",
+          "value": "Timer:Reset",
+          "offset": 15
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.CallbackArguments::AsUserData",
+          "offset": 21,
+          "signature": "3001031e00080e02",
+          "generic_signature": "0a0112b494",
+          "generic_type": "Brix.Lua.LuaTimer"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 26
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 27
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Lua.LuaTimer::_useUnscaledTime",
+          "offset": 28
+        },
+        {
+          "op": "brfalse",
+          "value": 54,
+          "offset": 33
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 38
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Time::get_unscaledTime",
+          "offset": 39,
+          "signature": "00000c"
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Lua.LuaTimer::_startTime",
+          "offset": 44
+        },
+        {
+          "op": "br",
+          "value": 65,
+          "offset": 49
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 54
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Time::get_time",
+          "offset": 55,
+          "signature": "00000c"
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Lua.LuaTimer::_startTime",
+          "offset": 60
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Void",
+          "offset": 65,
+          "signature": "0000118809"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 70
+        }
+      ]
+    },
+    "Brix.Lua.LuaTimer::OnSerializing": {
+      "rva": 1598296,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Lua.LuaTimer::_running",
+          "offset": 2
+        },
+        {
+          "op": "brfalse",
+          "value": 24,
+          "offset": 7
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 12
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "call",
+          "value": "Brix.Lua.LuaTimer::clr_ElapsedSeconds",
+          "offset": 14,
+          "signature": "00010c12b494"
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Lua.LuaTimer::_elapsedTime",
+          "offset": 19
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 24
+        }
+      ]
+    },
+    "Brix.Lua.LuaTimer::OnDeserialized": {
+      "rva": 1598324,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Lua.LuaTimer::_useUnscaledTime",
+          "offset": 2
+        },
+        {
+          "op": "brfalse",
+          "value": 35,
+          "offset": 7
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 12
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Time::get_unscaledTime",
+          "offset": 13,
+          "signature": "00000c"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 18
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Lua.LuaTimer::_elapsedTime",
+          "offset": 19
+        },
+        {
+          "op": "sub",
+          "value": null,
+          "offset": 24
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Lua.LuaTimer::_startTime",
+          "offset": 25
+        },
+        {
+          "op": "br",
+          "value": 53,
+          "offset": 30
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 35
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Time::get_time",
+          "offset": 36,
+          "signature": "00000c"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 41
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Lua.LuaTimer::_elapsedTime",
+          "offset": 42
+        },
+        {
+          "op": "sub",
+          "value": null,
+          "offset": 47
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Lua.LuaTimer::_startTime",
+          "offset": 48
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 53
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

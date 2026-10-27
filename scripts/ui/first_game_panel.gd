@@ -6,6 +6,7 @@ var instruction: Label
 var previous: Button
 var next: Button
 var _scroll: ScrollContainer
+var _compact_controls := false
 var _obscured := false
 var _session_active := false
 var _progress: RefCounted
@@ -85,6 +86,7 @@ func refresh(world: VoxelWorldManager) -> void:
 
 
 func fit_space(compact: bool, available_height: float, obscured: bool) -> void:
+	_fit_controls(compact)
 	_obscured = obscured
 	visible = _session_active and not obscured
 	var small_header := compact and not content.visible
@@ -95,5 +97,29 @@ func fit_space(compact: bool, available_height: float, obscured: bool) -> void:
 	custom_minimum_size.x = width
 	instruction.custom_minimum_size.x = width - 24.0
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	_scroll.custom_minimum_size.y = minf(instruction.get_combined_minimum_size().y, maxf(32.0,available_height-toggle.get_combined_minimum_size().y-previous.get_combined_minimum_size().y-32.0)) if content.visible else 0.0
+	_scroll.custom_minimum_size.y = minf(instruction.get_combined_minimum_size().y, maxf(24.0 if compact else 32.0,available_height-toggle.get_combined_minimum_size().y-previous.get_combined_minimum_size().y-32.0)) if content.visible else 0.0
 	size = Vector2(width,0)
+
+func _fit_controls(compact: bool) -> void:
+	if compact == _compact_controls: return
+	_compact_controls = compact
+	var frame := get_theme_stylebox("panel").duplicate() as StyleBox
+	var margin := 6.0 if compact else 10.0
+	frame.content_margin_left = margin
+	frame.content_margin_right = margin
+	frame.content_margin_top = margin
+	frame.content_margin_bottom = margin
+	add_theme_stylebox_override("panel",frame)
+	(get_child(0) as VBoxContainer).add_theme_constant_override("separation",2 if compact else 4)
+	content.add_theme_constant_override("separation",2 if compact else 4)
+	for button: Button in [toggle,previous,next]:
+		button.custom_minimum_size.y = 32.0 if button == toggle else (28.0 if compact else 0.0)
+		if compact: button.add_theme_font_size_override("font_size",14)
+		else: button.remove_theme_font_size_override("font_size")
+		for state: String in ["normal","hover","pressed","disabled","hover_pressed"]:
+			if compact:
+				var style := button.get_theme_stylebox(state).duplicate() as StyleBox
+				style.content_margin_top = 4.0
+				style.content_margin_bottom = 4.0
+				button.add_theme_stylebox_override(state,style)
+			else: button.remove_theme_stylebox_override(state)

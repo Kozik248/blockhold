@@ -109,7 +109,7 @@ po wczytaniu kopalnia ma zero kropek do następnego przydziału PPM.
 6. Utwórz więcej flag i przewiń pasek rolką. Kamera pozostaje nieruchoma.
 7. Zapisz i wczytaj świat: pasek odbuduje się bez starych identyfikatorów.
 
-![Pasek kart i żółte kropki pracowników](output/task-cards.png)
+![Pasek kart i żółte kropki pracowników](../../output/task-cards.png)
 
 ## Weryfikacja
 

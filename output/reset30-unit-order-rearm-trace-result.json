@@ -1,0 +1,19 @@
+{
+  "results": [
+    {
+      "scope": "baseline613",
+      "exit_code": 1,
+      "log": "D:\\GoDot\\blockhold\\output\\reset30-rearm-trace-baseline613.log",
+      "sha256": "4b5226afe88438df3b9bfef105fa7187de2bb4c4c03c9eed49f51de87e8aa0f8",
+      "source_unchanged": true
+    },
+    {
+      "scope": "candidate621",
+      "exit_code": 1,
+      "log": "D:\\GoDot\\blockhold\\output\\reset30-rearm-trace-candidate621.log",
+      "sha256": "6814b185fea5b0599ef49c37d092f9410e72185979262020d8bcaaf427788958",
+      "source_unchanged": true
+    }
+  ],
+  "original_assertions_retained": true
+}

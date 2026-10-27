@@ -57,4 +57,4 @@ Uruchomienie przykładowego zestawu:
 godot --headless --path . --script res://tests/stockpile_integration_test.gd --log-file .godot/stockpile-integration.log
 ```
 
-Podgląd z uruchomionej sceny: [pusta i zajęta płytka](output/flat-stockpiles.png).
+Podgląd z uruchomionej sceny: [pusta i zajęta płytka](../../output/flat-stockpiles.png).

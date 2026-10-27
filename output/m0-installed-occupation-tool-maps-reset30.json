@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "origin": "installed_static_occupation_tool_maps",
+  "runtime_observed": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "methods": {
+    "Brix.Game.AI.Occupation::.cctor": {
+      "rva": 797976,
+      "signature": "000001",
+      "maps": {
+        "OccupationsPerTools": [
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::knightTool",
+            "literal_value": 1,
+            "initializer_offset": 19,
+            "enum_member": "Knight"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::kikiriTool",
+            "literal_value": 1,
+            "initializer_offset": 31,
+            "enum_member": "Knight"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::archerTool",
+            "literal_value": 2,
+            "initializer_offset": 43,
+            "enum_member": "Archer"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::slingerTool",
+            "literal_value": 2,
+            "initializer_offset": 55,
+            "enum_member": "Archer"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::crossbowTool",
+            "literal_value": 2,
+            "initializer_offset": 67,
+            "enum_member": "Archer"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::alchemistTool",
+            "literal_value": 2,
+            "initializer_offset": 79,
+            "enum_member": "Archer"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::geomancerTool",
+            "literal_value": 2,
+            "initializer_offset": 91,
+            "enum_member": "Archer"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::lancerTool",
+            "literal_value": 1,
+            "initializer_offset": 103,
+            "enum_member": "Knight"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::halbardTool",
+            "literal_value": 1,
+            "initializer_offset": 115,
+            "enum_member": "Knight"
+          }
+        ],
+        "JobPerTools": [
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::knightTool",
+            "literal_value": 2,
+            "initializer_offset": 139,
+            "enum_member": "Knight"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::archerTool",
+            "literal_value": 3,
+            "initializer_offset": 151,
+            "enum_member": "Archer"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::crossbowTool",
+            "literal_value": 4,
+            "initializer_offset": 163,
+            "enum_member": "Arbalist"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::alchemistTool",
+            "literal_value": 5,
+            "initializer_offset": 175,
+            "enum_member": "Alchemist"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::geomancerTool",
+            "literal_value": 6,
+            "initializer_offset": 187,
+            "enum_member": "Artificer"
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::halbardTool",
+            "literal_value": 1,
+            "initializer_offset": 199,
+            "enum_member": "Halberdier"
+          }
+        ],
+        "AnimationArchetypePerTools": [
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::knightTool",
+            "literal_value": 1,
+            "initializer_offset": 223
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::archerTool",
+            "literal_value": 2,
+            "initializer_offset": 235
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::crossbowTool",
+            "literal_value": 3,
+            "initializer_offset": 247
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::alchemistTool",
+            "literal_value": 4,
+            "initializer_offset": 259
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::geomancerTool",
+            "literal_value": 5,
+            "initializer_offset": 271
+          },
+          {
+            "tool_category_field": "Brix.Game.AI.Adjectif::halbardTool",
+            "literal_value": 6,
+            "initializer_offset": 283
+          }
+        ]
+      }
+    }
+  },
+  "map_field_types": {
+    "OccupationsPerTools": {
+      "key_type": "Brix.Game.AI.CategorieOutil",
+      "value_type": "Brix.Game.AI.Occupation+Type",
+      "signature": "0615127d0212ab24119c9c"
+    },
+    "JobPerTools": {
+      "key_type": "Brix.Game.AI.CategorieOutil",
+      "value_type": "Brix.Game.AI.Occupation+Job",
+      "signature": "0615127d0212ab24119ca0"
+    },
+    "AnimationArchetypePerTools": {
+      "key_type": "Brix.Game.AI.CategorieOutil",
+      "value_type": "System.Int32",
+      "signature": "0615127d0212ab2408"
+    }
+  },
+  "enum_constants": {
+    "Brix.Game.AI.Occupation+Type": {
+      "Builder": 0,
+      "Knight": 1,
+      "Archer": 2,
+      "Corruptron": 3,
+      "Biftron": 4,
+      "Minitron": 5,
+      "Magitron": 6,
+      "Unassigned": 7,
+      "Crawler": 8
+    },
+    "Brix.Game.AI.Occupation+Job": {
+      "Builder": 0,
+      "Halberdier": 1,
+      "Knight": 2,
+      "Archer": 3,
+      "Arbalist": 4,
+      "Alchemist": 5,
+      "Artificer": 6
+    }
+  },
+  "constructor_signatures": [
+    "200001",
+    "200001",
+    "200001"
+  ],
+  "runtime_job": null,
+  "runtime_class_stats": null,
+  "notes": [
+    "These are three static tool-category maps, not executed selection logic or a physical loadout.",
+    "Occupation categories and named jobs are separate enum domains; animation map values remain unlabelled Int32 IDs.",
+    "No lookup priority, factory registration, availability of legacy tool markers or live class behavior is inferred.",
+    "No game code or assets are executed or exported; effective health, damage and timing remain unmeasured."
+  ]
+}

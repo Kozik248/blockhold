@@ -18,7 +18,7 @@ Pierwszy pomiar headless: zlecenie generowania **2,03 ms**, **3874 klatki** podc
 
 Zaliczone zestawy Godot 4.7.2: **48 sprawdzeń przepływu gry**, **101 sprawdzeń asynchronicznych chunków** oraz **21 sprawdzeń renderowanego generowania** (Forward+/D3D12). Renderowany pomiar: zlecenie **2,23 ms**, największa przerwa głównej pętli **28,5 ms**, największa porcja przygotowania sceny **4,54 ms**, anulowanie **98,7 ms**. Sprawdzono również barierę `flush_updates()` dla pustego i połączonego grafu instalowanego z danych workera.
 
-Podgląd: [ekran ładowania](output/loading-screen.png).
+Podgląd: [ekran ładowania](../../output/loading-screen.png).
 
 ```text
 godot --headless --path . --script res://tests/world_generation_test.gd

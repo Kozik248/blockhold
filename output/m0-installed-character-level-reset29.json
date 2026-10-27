@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "origin": "installed_static_profession_level_initialization",
+  "runtime_observed": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "methods": {
+    "Brix.Game.AI.Profession::.ctor": {
+      "rva": 821052,
+      "signature": "200001",
+      "facts": {
+        "constructor_field": "Brix.Game.AI.Profession::_characterLevel",
+        "constructor_default": 1,
+        "effective_runtime_level": null,
+        "scope": "Constructor assignment only; deserialization, setter, initialization and gameplay may override it."
+      }
+    },
+    "Brix.Game.AI.Profession::get_CharacterLevel": {
+      "rva": 821364,
+      "signature": "200008",
+      "facts": {
+        "reads_field": "Brix.Game.AI.Profession::_characterLevel",
+        "field_type": "System.Int32",
+        "computed_or_clamped_in_getter": false,
+        "effective_runtime_level": null
+      }
+    }
+  },
+  "effective_runtime_level": null,
+  "effective_runtime_max_hp": null,
+  "notes": [
+    "Exact constructor and getter shapes and signatures checked; source SHA verified before and after reading.",
+    "A constructor value of one is not proof that a spawned or loaded character has level one.",
+    "No prefab fields, setter effects, mode overrides, network state or save state are inferred."
+  ]
+}

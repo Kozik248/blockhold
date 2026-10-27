@@ -53,6 +53,7 @@ func _run() -> void:
 	scene.free()
 	await _test_traffic()
 	await _test_route()
+	await _test_jump_route()
 	await _test_exit()
 	print("%s: build access diagnostics (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)
@@ -100,16 +101,26 @@ func _test_route() -> void:
 	var scene := _funded_scene(target)
 	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
 	for x in range(I.SIZE_X):
-		world.voxels[I.index_of(Vector3i(x, 0, 5))] = C.BlockType.AIR
+		for z in [5, 6]: world.voxels[I.index_of(Vector3i(x, 0, z))] = C.BlockType.AIR
 	var worker := _attempt(world)
-	_check(worker.current_task.is_empty() and worker.build_access_reason().contains("Brak drogi"), "real gap separates stock from otherwise valid work stands")
+	_check(worker.current_task.is_empty() and worker.build_access_reason().contains("Brak drogi"), "two-cell gap separates stock from otherwise valid work stands")
 	await _render_reason(scene, worker, "Brak drogi", "route")
-	world.voxels[I.index_of(Vector3i(8, 0, 5))] = C.BlockType.STONE
+	for z in [5, 6]: world.voxels[I.index_of(Vector3i(8, 0, z))] = C.BlockType.STONE
 	Fixture.sync(world)
 	worker._skipped_tasks.clear()
 	worker._claim_task()
 	_check(not worker.current_task.is_empty() and worker.build_access_reason().is_empty(), "physical bridge over gap restores route and clears warning")
 	scene.free()
+
+func _test_jump_route() -> void:
+	var scene := _funded_scene(Vector3i(8, 1, 8))
+	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
+	for x in range(I.SIZE_X):
+		world.voxels[I.index_of(Vector3i(x, 0, 5))] = C.BlockType.AIR
+	var worker := _attempt(world)
+	_check(not worker.current_task.is_empty() and worker.build_access_reason().is_empty(), "legal one-cell jump allows actual paid construction claim without false route warning")
+	scene.free()
+
 
 func _test_exit() -> void:
 	var scene := Fixture.create(self)

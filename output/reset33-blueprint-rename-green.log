@@ -1,0 +1,15 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] blueprint_rename_test.gd (8,3s)
+CHECKPOINT headless 1/7 blueprint_rename_test.gd PASS
+PASS [1/1] blueprint_library_recovery_test.gd (4,64s)
+CHECKPOINT headless 2/7 blueprint_library_recovery_test.gd PASS
+PASS [1/1] blueprint_library_test.gd (8,36s)
+CHECKPOINT headless 3/7 blueprint_library_test.gd PASS
+PASS [1/1] blueprint_exchange_test.gd (6,31s)
+CHECKPOINT headless 4/7 blueprint_exchange_test.gd PASS
+PASS [1/1] blueprint_stale_library_test.gd (7,32s)
+CHECKPOINT headless 5/7 blueprint_stale_library_test.gd PASS
+PASS [1/1] save_entities_test.gd (10,65s)
+CHECKPOINT headless 6/7 save_entities_test.gd PASS
+PASS [1/1] game_flow_test.gd (94,82s)
+CHECKPOINT headless 7/7 game_flow_test.gd PASS

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "main_integrated": true,
+  "changed_files": [
+    "scripts/ui/first_game_panel.gd"
+  ],
+  "regular_cpu_suites": 2,
+  "regular_gpu_suites": 2,
+  "gpu_checks": [
+    100,
+    141
+  ],
+  "additional_cpu_geometry_checks": 97,
+  "groups": [
+    {
+      "group": "headless",
+      "selected": 2,
+      "passed": 2
+    },
+    {
+      "group": "gpu",
+      "selected": 2,
+      "passed": 2
+    }
+  ],
+  "evidence_sha256": "df5f69887583df1749a75725fde684d6de3b4b3259cb2cc70f10a2db75e29810",
+  "current_source_manifest": "output\\reset28-current608-guide-fixed-manifest.json",
+  "whole_plan_completed": false
+}

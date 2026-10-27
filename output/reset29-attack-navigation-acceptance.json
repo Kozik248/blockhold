@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "main_integrated": true,
+  "source_count": 613,
+  "auxiliary_count": 562,
+  "cpu_suites": 9,
+  "gpu_suites": 3,
+  "red_checks": 25,
+  "red_failures": 1,
+  "new_cpu_checks": 47,
+  "new_gpu_checks": 49,
+  "evidence_sha256": "20c08a90aee2990244bb3822557011af0894c24bda08bdcbf8ded83d19016b46",
+  "natural_rejection_cause_proven": false,
+  "whole_plan_completed": false
+}

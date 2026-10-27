@@ -1,6 +1,7 @@
 extends RefCounted
 ## Cooperative worker spacing from live step ownership; no persistent claims.
 const Orders = preload("res://scripts/combat/unit_order.gd")
+const RolePolicy = preload("res://scripts/ai/worker_role.gd")
 var _world: VoxelWorldManager
 var _giving_way := false
 
@@ -56,7 +57,13 @@ func request_step(actor: WorkerAI, cell: Vector3i, allow_courtesy: bool = false)
 		var route := _parking_route(other,actor)
 		if route.size() > 1:
 			_giving_way = true
-			other.command_direct_move(route.back()) # Ordinary idle autonomy has no unfinished movement goal.
+			if goal == other.current_cell:
+				# The requester owns this destination: relinquish the idle stand.
+				other.command_direct_move(route.back())
+			else:
+				# A passing actor only borrows the stand. Resume the idle origin
+				# after the crossing instead of inventing a permanent Move order.
+				other.traffic_yield_to(route,actor)
 			_giving_way = false
 			return false
 	return false
@@ -85,9 +92,13 @@ func _can_busy_yield(other: WorkerAI, actor: WorkerAI) -> bool:
 		and _world.get_entity_id(actor) < _world.get_entity_id(other)
 
 func _busy_waiter(actor: WorkerAI, require_wait: bool = true) -> bool:
-	return actor.role == WorkerAI.Role.CIVILIAN and actor.is_moving and (not require_wait or actor._traffic_waiting) and actor._at_anchor \
+	# Explicit military Move borrows the same temporary siding protocol as
+	# civilian travel. Paid rearming keeps its rack reservation while giving way.
+	# Combat, Defend, Hold and Stop never yield through this gate.
+	return (actor.role == WorkerAI.Role.CIVILIAN or RolePolicy.is_military(actor.role) and actor.unit_order.kind == Orders.Kind.MOVE and actor.state == WorkerAI.State.DIRECT_MOVE) \
+		and actor.is_moving and (not require_wait or actor._traffic_waiting) and actor._at_anchor \
 		and actor._traffic_resume_goal.x < 0 and actor.unit_order.kind != Orders.Kind.STOP \
-		and actor.state in [WorkerAI.State.DIRECT_MOVE,WorkerAI.State.MOVING_TO_TASK,WorkerAI.State.FETCHING_RESOURCE,WorkerAI.State.HAULING] \
+		and actor.state in [WorkerAI.State.DIRECT_MOVE,WorkerAI.State.MOVING_TO_TASK,WorkerAI.State.FETCHING_RESOURCE,WorkerAI.State.HAULING,WorkerAI.State.EQUIPPING] \
 		and actor._path_index < actor._path.size()
 
 func _chain_traverser(origin: Vector3i, first: WorkerAI) -> WorkerAI:

@@ -67,4 +67,4 @@ Testy parserów: 27 PASS (10 receptur, 9 pracy/zbioru, 8 zestawów/menu), także
     python tools/read_reference_recipes.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --all-recipes --output output/m0-installed-direct-recipes.json
     python tools/read_reference_bundles.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --output output/m0-installed-recipe-bundles.json
 
-[Receptury i lokalizatory](output/m0-installed-direct-recipes.json), [zestawy i menu](output/m0-installed-recipe-bundles.json), [testy i hashe](output/m0-reference-catalog-tests.json).
+[Receptury i lokalizatory](../../output/m0-installed-direct-recipes.json), [zestawy i menu](../../output/m0-installed-recipe-bundles.json), [testy i hashe](../../output/m0-reference-catalog-tests.json).

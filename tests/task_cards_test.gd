@@ -182,16 +182,22 @@ func _test_general_population() -> void:
 	extra.state = WorkerAI.State.IDLE
 	hud.refresh_general_cards()
 	_check(hud.idle_task_card.get_dot_count() == 1, "returning to civilian role refreshes idle population")
+	var population_polls: Array[int] = [0]
+	hud._task_card_timer.timeout.connect(func(): population_polls[0] += 1)
+	_check(is_equal_approx(hud._task_card_timer.wait_time, 0.5), "population timer retains the actual half-second game interval")
 	extra.state = WorkerAI.State.DIRECT_MOVE
-	# No manual refresh here: exercise the actual half-second poll, not a mirror.
-	await create_timer(1.1, true, false, true).timeout
+	# Observe the real game-clock timer; an unrelated wall-clock timer can race it.
+	_check(await _wait_for_population_poll(population_polls, population_polls[0]), "actual population timer emits before its bounded watchdog")
 	_check(hud.general_task_card.get_dot_count() == 1 and hud.idle_task_card.get_dot_count() == 0, "live half-second timer picks up a worker state transition")
 	extra.state = WorkerAI.State.IDLE
 	paused = true
+	var paused_polls: int = population_polls[0]
+	var paused_remaining: float = hud._task_card_timer.time_left
 	await create_timer(1.1, true, false, true).timeout
 	_check(hud.general_task_card.get_dot_count() == 1, "population polling stops during game pause")
+	_check(population_polls[0] == paused_polls and is_equal_approx(hud._task_card_timer.time_left, paused_remaining), "paused native population timer emits nothing and preserves remaining game time")
 	paused = false
-	await create_timer(1.1, true, false, true).timeout
+	_check(await _wait_for_population_poll(population_polls, paused_polls), "actual population timer emits again after ordinary resume")
 	_check(hud.general_task_card.get_dot_count() == 0 and hud.idle_task_card.get_dot_count() == 1, "population polling recovers after resume")
 	scene.free()
 	await process_frame
@@ -247,3 +253,10 @@ func _test_reset_and_restore() -> void:
 	_check(hud.get_marker_card(unbound.get_instance_id()) != null, "rebinding bootstraps markers created while tracking was detached")
 	scene.free()
 	await process_frame
+
+
+func _wait_for_population_poll(counter: Array[int], previous: int) -> bool:
+	var deadline := Time.get_ticks_msec() + 30000
+	while counter[0] <= previous and Time.get_ticks_msec() < deadline:
+		await process_frame
+	return counter[0] > previous

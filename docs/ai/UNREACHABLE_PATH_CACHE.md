@@ -25,9 +25,9 @@ cold rebuild. Native testy potwierdzają wznowienie grup i flag oraz powrót
 z mijanki. GPU obejmuje pomost, mijankę i rzeczywisty kontakt rycerza przez
 cztery obroty otwartej bramy.
 
-[Oryginalne metryki](output/m7-unreachable-baseline-metrics.json),
-[aktualne metryki](output/unreachable-path-metrics.json),
-[odbiór](output/m7-unreachable-acceptance.json).
+[Oryginalne metryki](../../output/m7-unreachable-baseline-metrics.json),
+[aktualne metryki](../../output/unreachable-path-metrics.json),
+[odbiór](../../output/m7-unreachable-acceptance.json).
 
 Pozostają otwarte budżetowanie wszystkich różnych żądań A*, duże armie,
 konfigurowalne mapy i pełne M7. Ta zmiana eliminuje powtarzane stabilne

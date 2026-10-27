@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 642,
+  "auxiliary_count": 591,
+  "cpu_suites": 4,
+  "gpu_suites": 4,
+  "summaries": {
+    "map_preset_cancel_test.gd": [
+      "PASS: map preset canceled selection (4 checks, 0 failures)."
+    ],
+    "map_preset_test.gd": [
+      "PASS: portable generated map preset (60 checks, 0 failures)."
+    ],
+    "menu_version_test.gd": [
+      "PASS: visible development version (21 checks,0 failures)"
+    ],
+    "game_flow_test.gd": [
+      "PASS: game flow (48 checks, 0 failures)."
+    ],
+    "map_preset_input_test.gd": [
+      "PASS: generated map preset native input (67 checks, 0 failures)."
+    ],
+    "menu_scroll_render_test.gd": [
+      "PASS: menu scrolling (99 checks, 0 failures)."
+    ],
+    "menu_version_render_test.gd": [
+      "PASS: visible development version (22 checks,0 failures)"
+    ],
+    "world_seed_render_test.gd": [
+      "PASS: world seed menu (37 checks, 0 failures)."
+    ]
+  },
+  "reviewed_images": 11,
+  "format": "blockhold.map-preset",
+  "version": 1,
+  "generator": "blockhold.terrain.v1",
+  "portable_fields": [
+    "seed",
+    "layout"
+  ],
+  "custom_terrain_editor": false,
+  "saved_game_import": false,
+  "prior_cancel_and_menu_bounds_failures_preserved": true,
+  "latest_accepted_windows_source_count": 637,
+  "evidence_sha256": "764e79c41e2e4cdf12d0544ba56992276972a9e3b607934c383f2e2cbb4825bd",
+  "source_archive_sha256": "1db0248b09a9c0cac92b0a5443e79412f88fb94c8873b2f003efe238159410f8",
+  "whole_plan_completed": false
+}

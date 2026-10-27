@@ -1,0 +1,11 @@
+{
+  "images_reviewed": {
+    ".godot\\attack-navigation-green-reset29\\.godot\\regression\\20261026-043510-220\\combat_group_contact_physics_test\\artifacts\\combat-group-contact.png": "b4d19f86a53af7c49e74dd316a6d9a9940ef29c78b8114ef1e54ab181efd8f5d",
+    ".godot\\attack-navigation-green-reset29\\.godot\\regression\\20261026-043550-376\\group_navigation_wait_physics_test\\artifacts\\combat-group-contact.png": "ed38b14f946012a1fa5351ee4aa09aa54c18be151efbc0be555720581a3c08a7",
+    ".godot\\attack-navigation-green-reset29\\.godot\\regression\\20261026-043632-373\\hold_position_physics_test\\artifacts\\military-junction.png": "4ed730b7ab5a1fdd05ed33f5150ee05606791dbc2ec70afe598fb9722a4b4bcd",
+    ".godot\\attack-navigation-green-reset29\\.godot\\regression\\20261026-043421-328\\attack_navigation_wait_render_test\\artifacts\\combat-group-contact.png": "b4d19f86a53af7c49e74dd316a6d9a9940ef29c78b8114ef1e54ab181efd8f5d",
+    ".godot\\attack-navigation-green-reset29\\.godot\\regression\\20261026-043518-719\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png": "ed38b14f946012a1fa5351ee4aa09aa54c18be151efbc0be555720581a3c08a7",
+    ".godot\\attack-navigation-green-reset29\\.godot\\regression\\20261026-043604-322\\military_traffic_siding_render_test\\artifacts\\military-junction.png": "4ed730b7ab5a1fdd05ed33f5150ee05606791dbc2ec70afe598fb9722a4b4bcd"
+  },
+  "scope": "Three actual preserved GPU frames reviewed; new frame follows laterStop and coherent unreachable-target rejection, not intermediate graph state"
+}

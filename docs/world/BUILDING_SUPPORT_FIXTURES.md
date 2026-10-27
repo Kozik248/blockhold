@@ -6,4 +6,4 @@ Test tworzy osobny, oparty o istniejący teren przyczółek dla każdego zadekla
 
 Oryginalny nieudany przypadek pełnej regresji i źródła zachowano. Trwający pełny przebieg530 pozostaje raportem historycznym z tą porażką; nie zastępuje go stwierdzenie, że cała bieżąca macierz jest zielona. Katalog92 pozostaje aktualny po sprawdzeniu wszystkich30 hashy wejść. Cały plan pozostaje otwarty.
 
-[Odbiór](output/resume-2026-10-21-reset17-building-support-acceptance.json).
+[Odbiór](../../output/resume-2026-10-21-reset17-building-support-acceptance.json).

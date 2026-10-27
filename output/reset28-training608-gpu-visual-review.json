@@ -1,0 +1,9 @@
+{
+  "reviewed_images": {
+    "natural-training-paid-army.png": "0f3730a9a5b045db7871f82babce1aa60b78026d3fdcb1a815002b852cfce07c",
+    "natural-training-third-wave.png": "a7668086643a7d820adad07a25523f9c3950d1be9617a5f4eace61a6203f8454",
+    "natural-training-terminal.png": "787f372f50417b5e875449bc70576100ec2cf64bf208c72da9ffe48069625407"
+  },
+  "observations": "Actual paid formation, live third-wave enemy and readable DEFEAT screen: Training,2/3 waves,4 defeated,6 spawned,crystal0/100. Ownership/counts from native report; screenshot alone does not prove hidden actors.",
+  "natural_victory": false
+}

@@ -4,4 +4,4 @@ Starszy pełny przebieg wykazał72 porażki wyłącznie dla mostu205 w czterech 
 
 Sonda788 kontroli oraz2 główne zestawy hologramów/budowania PASS na538 źródłach. Kod gry, wygląd i parametry konstrukcji bez zmian. Oryginalną porażkę i źródła zachowano; pełny starszy raport nadal zawiera tę porażkę. GPU nie ponawiano dla zmiany samego fixture. Katalog92 zweryfikowany po wszystkich30 hashach wejść. Cały plan pozostaje otwarty.
 
-[Odbiór](output/resume-2026-10-21-reset17-prefab-preview-acceptance.json).
+[Odbiór](../../output/resume-2026-10-21-reset17-prefab-preview-acceptance.json).

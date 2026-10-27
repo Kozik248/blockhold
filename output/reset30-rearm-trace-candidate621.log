@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1650
+
+REARM_TRACE {"civilian_cell":"(4, 0, 3)","civilian_equipment":{"items":[],"key":"knight.sword","version":1},"civilian_role":0,"civilian_state":"IDLE","rack_cell":"(5, 0, 3)","rack_charges":1,"selected_ids":[2,4],"worker_cell":"(3, 0, 3)","worker_equipment":{"items":[],"key":"knight.sword","version":1},"worker_position":"(-4.5, 1.0, -4.5)","worker_role":0,"worker_state":"IDLE"}
+FAIL: group rearm reserves one physical sword for exactly one selected civilian
+FAIL: unit order input (14 checks, 1 failures).

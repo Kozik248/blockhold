@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "origin": "installed_mutable_combat_rule_bridges",
+  "runtime_observed": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "methods": {
+    "Brix.Game.Rules.CombatRules::get_UnitToUnitDamageMultiplier": {
+      "rva": 1262964,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<UnitToUnitDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00000c"
+    },
+    "Brix.Game.Rules.CombatRules::set_UnitToUnitDamageMultiplier": {
+      "rva": 1262972,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<UnitToUnitDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "0001010c"
+    },
+    "Brix.Game.Rules.CombatRules::get_UnitToObjectDamageMultiplier": {
+      "rva": 1262980,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<UnitToObjectDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00000c"
+    },
+    "Brix.Game.Rules.CombatRules::set_UnitToObjectDamageMultiplier": {
+      "rva": 1262988,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<UnitToObjectDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "0001010c"
+    },
+    "Brix.Game.Rules.CombatRules::get_UnitToVoxelDamageMultiplier": {
+      "rva": 1262996,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<UnitToVoxelDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00000c"
+    },
+    "Brix.Game.Rules.CombatRules::set_UnitToVoxelDamageMultiplier": {
+      "rva": 1263004,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<UnitToVoxelDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "0001010c"
+    },
+    "Brix.Game.Rules.CombatRules::get_BiftronToObjectDamageMultiplier": {
+      "rva": 1263012,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<BiftronToObjectDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00000c"
+    },
+    "Brix.Game.Rules.CombatRules::set_BiftronToObjectDamageMultiplier": {
+      "rva": 1263020,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<BiftronToObjectDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "0001010c"
+    },
+    "Brix.Game.Rules.CombatRules::get_ArrowDamageMultiplier": {
+      "rva": 1263028,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00000c"
+    },
+    "Brix.Game.Rules.CombatRules::set_ArrowDamageMultiplier": {
+      "rva": 1263036,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowDamageMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "0001010c"
+    },
+    "Brix.Game.Rules.CombatRules::get_ArrowSpeedMultiplier": {
+      "rva": 1263044,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowSpeedMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00000c"
+    },
+    "Brix.Game.Rules.CombatRules::set_ArrowSpeedMultiplier": {
+      "rva": 1263052,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowSpeedMultiplier>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "0001010c"
+    },
+    "Brix.Game.Rules.CombatRules::get_ArrowInaccuracy": {
+      "rva": 1263076,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowInaccuracy>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00000c"
+    },
+    "Brix.Game.Rules.CombatRules::set_ArrowInaccuracy": {
+      "rva": 1263084,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowInaccuracy>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "0001010c"
+    },
+    "Brix.Game.Rules.CombatRules::get_ArrowAimTime": {
+      "rva": 1263092,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowAimTime>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00000c"
+    },
+    "Brix.Game.Rules.CombatRules::set_ArrowAimTime": {
+      "rva": 1263100,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowAimTime>k__BackingField",
+        "declared_kind": "float32",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "0001010c"
+    },
+    "Brix.Game.Rules.CombatRules::get_UseMagicArrows": {
+      "rva": 1263060,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<UseMagicArrows>k__BackingField",
+        "declared_kind": "bool",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "000002"
+    },
+    "Brix.Game.Rules.CombatRules::set_UseMagicArrows": {
+      "rva": 1263068,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<UseMagicArrows>k__BackingField",
+        "declared_kind": "bool",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00010102"
+    },
+    "Brix.Game.Rules.CombatRules::get_ArrowShootThroughAllies": {
+      "rva": 1263108,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowShootThroughAllies>k__BackingField",
+        "declared_kind": "bool",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "000002"
+    },
+    "Brix.Game.Rules.CombatRules::set_ArrowShootThroughAllies": {
+      "rva": 1263116,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<ArrowShootThroughAllies>k__BackingField",
+        "declared_kind": "bool",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00010102"
+    },
+    "Brix.Game.Rules.CombatRules::get_StoneKnockback": {
+      "rva": 1263124,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<StoneKnockback>k__BackingField",
+        "declared_kind": "bool",
+        "operation": "direct_static_read",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "000002"
+    },
+    "Brix.Game.Rules.CombatRules::set_StoneKnockback": {
+      "rva": 1263132,
+      "facts": {
+        "backing_field": "Brix.Game.Rules.CombatRules::<StoneKnockback>k__BackingField",
+        "declared_kind": "bool",
+        "operation": "direct_static_write_of_argument",
+        "clamping_in_this_accessor": false,
+        "effective_runtime_value": null,
+        "units": null
+      },
+      "signature": "00010102"
+    }
+  },
+  "backing_fields": {
+    "UnitToUnitDamageMultiplier": {
+      "property": "UnitToUnitDamageMultiplier",
+      "name": "Brix.Game.Rules.CombatRules::<UnitToUnitDamageMultiplier>k__BackingField",
+      "signature": "060c",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "UnitToObjectDamageMultiplier": {
+      "property": "UnitToObjectDamageMultiplier",
+      "name": "Brix.Game.Rules.CombatRules::<UnitToObjectDamageMultiplier>k__BackingField",
+      "signature": "060c",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "UnitToVoxelDamageMultiplier": {
+      "property": "UnitToVoxelDamageMultiplier",
+      "name": "Brix.Game.Rules.CombatRules::<UnitToVoxelDamageMultiplier>k__BackingField",
+      "signature": "060c",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "BiftronToObjectDamageMultiplier": {
+      "property": "BiftronToObjectDamageMultiplier",
+      "name": "Brix.Game.Rules.CombatRules::<BiftronToObjectDamageMultiplier>k__BackingField",
+      "signature": "060c",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "ArrowDamageMultiplier": {
+      "property": "ArrowDamageMultiplier",
+      "name": "Brix.Game.Rules.CombatRules::<ArrowDamageMultiplier>k__BackingField",
+      "signature": "060c",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "ArrowSpeedMultiplier": {
+      "property": "ArrowSpeedMultiplier",
+      "name": "Brix.Game.Rules.CombatRules::<ArrowSpeedMultiplier>k__BackingField",
+      "signature": "060c",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "UseMagicArrows": {
+      "property": "UseMagicArrows",
+      "name": "Brix.Game.Rules.CombatRules::<UseMagicArrows>k__BackingField",
+      "signature": "0602",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "ArrowInaccuracy": {
+      "property": "ArrowInaccuracy",
+      "name": "Brix.Game.Rules.CombatRules::<ArrowInaccuracy>k__BackingField",
+      "signature": "060c",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "ArrowAimTime": {
+      "property": "ArrowAimTime",
+      "name": "Brix.Game.Rules.CombatRules::<ArrowAimTime>k__BackingField",
+      "signature": "060c",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "ArrowShootThroughAllies": {
+      "property": "ArrowShootThroughAllies",
+      "name": "Brix.Game.Rules.CombatRules::<ArrowShootThroughAllies>k__BackingField",
+      "signature": "0602",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    },
+    "StoneKnockback": {
+      "property": "StoneKnockback",
+      "name": "Brix.Game.Rules.CombatRules::<StoneKnockback>k__BackingField",
+      "signature": "0602",
+      "static": true,
+      "literal": false,
+      "init_only": false
+    }
+  },
+  "effective_rule_values": null,
+  "notes": [
+    "Eleven getter/setter pairs directly bridge independently typed mutable static fields. No method is executed.",
+    "No literal initial values, active mode configuration, callers, legal value domains, elapsed units or actual combat outcomes are established.",
+    "Unclamped assignment in one setter does not prove arbitrary values are reachable through normal gameplay.",
+    "Builder Archer-category speed delegates to this mutable ArrowSpeedMultiplier bridge; the base Profession1.0 is not a universal effective multiplier.",
+    "No prototype configuration or gameplay parameters are changed."
+  ]
+}

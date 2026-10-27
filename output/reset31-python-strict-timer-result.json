@@ -1,0 +1,31 @@
+{
+  "completed": true,
+  "passed": true,
+  "tests": 631,
+  "timer_new_tests": 12,
+  "strict_operand_additional_tests": 3,
+  "wall_seconds": 5.786,
+  "game_sources_unchanged": true,
+  "game_source_count": 625,
+  "actual_mode_clock": null,
+  "runtime_observed": false,
+  "actual_strict_rereads_match_previous_facts": true,
+  "reference_report_count": 31,
+  "reference_source_count": 70,
+  "source_sha256": {
+    "tools/read_reference_lua_timer.py": "9c66a413b2ead1eecba516612fdf639655ec3182d09dd16b98287e7aa557d1d8",
+    "tests/test_reference_lua_timer.py": "050fcf4c8f12e8ae34dd05ca7031eb27f7541f6266676833107f9d6097b4d638",
+    "tools/read_reference_job_modifiers.py": "511d972f5f9558078c184b51e7cd8aa56b509abb6e8d1f0e429d86931f53132b",
+    "tests/test_reference_job_modifiers.py": "ef80b36239310f490fa602b7423d681e249b6f898ef89df6843c79f543ba4f91",
+    "tools/build_reference_evidence_index.py": "c1fedcfdd00f2eec4ecced01953753c8228a077c251d6a0d7b1a8870bbe24769",
+    "output/m0-installed-lua-timer-reset31.json": "cc6db20d86233531f3f0a8becf52130b594bd2fefa60fd9645190323b3792cfe",
+    "output/m0-installed-lua-timer-reset31-strict.json": "cc6db20d86233531f3f0a8becf52130b594bd2fefa60fd9645190323b3792cfe",
+    "output/m0-installed-job-modifiers-reset31-strict.json": "91c7b0d860f20d8e47988f2e604bff79fc65ca939861013ebf5448ab900a6fb4",
+    "output/reference-evidence-index.json": "9b64e45fc45638ce7d5c4b49910d5544ac721aee35ce056da588db8181828cf5",
+    "output/reference-evidence-index.md": "6857405ab9925203a12d29c65529cb647a3f20ae0631a9ae79ff481d593673f9",
+    "output/reset31-python-strict-timer.log": "3dd0e2c7bc23b96a59e67317b0b0f40253536d5c01e81a59c5b026f87e39d28d",
+    "docs/reference/REFERENCE_LUA_TIMER.md": "56000b09b3122376719cb39be2c343326a344a2f5c1c0f747280aa9f9ec79e29"
+  },
+  "archive": "output/reset31-lua-timer-strict-reference-evidence.zip",
+  "whole_plan_completed": false
+}

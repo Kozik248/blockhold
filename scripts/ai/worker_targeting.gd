@@ -30,7 +30,7 @@ static func select_enemy(worker: Node3D) -> Node3D:
 		if squared > worker.knight_sense_radius * worker.knight_sense_radius or squared >= distance:
 			continue
 		if not Vision.visible(worker,candidate): continue
-		if worker.role == WorkerRole.ARCHER:
+		if WorkerRole.is_ranged(worker.role):
 			var profile: Dictionary = worker.Equipment.projectile_profile(worker.get_equipment_loadout().key)
 			var start: Vector3 = worker._world.to_local(worker.global_position)+Vector3.UP*0.85
 			var finish: Vector3 = worker._world.to_local(candidate.global_position)+Vector3.UP*0.85
@@ -71,8 +71,7 @@ static func intercept_cell(worker: Node3D, enemy: Node3D) -> Vector3i:
 				# endpoint. Keep group attackers from planning the same contact.
 				if (cell in centers and cell != start) or not worker._pathfinder.is_walkable(cell) \
 						or not worker._world.worker_traffic.stand_available(worker, cell) \
-						or not CombatRules.can_melee_from(
-					worker._world, worker._pathfinder, cell, worker._world.to_global(worker._pathfinder.surface_position(cell)), enemy):
+						or not _planned_melee_contact(worker, cell, enemy):
 					continue
 				worker.polling_metrics.path_queries += 1
 				var route: Array[Vector3i] = worker._pathfinder.find_path_from_occupied_start(start, cell, centers)
@@ -86,3 +85,24 @@ static func intercept_cell(worker: Node3D, enemy: Node3D) -> Vector3i:
 					best = cell
 	return best
 
+
+
+## Planning may meet a target at the end of its already committed physical step.
+## Actual damage still uses unchanged CombatRules.can_melee and the real pose.
+static func _planned_melee_contact(worker: Node3D, cell: Vector3i, enemy: Node3D) -> bool:
+	var nav: VoxelPathfinder = worker._pathfinder
+	var world: Node3D = worker._world
+	var from_global: Vector3 = world.to_global(nav.surface_position(cell))
+	if CombatRules.can_melee_from(world, nav, cell, from_global, enemy): return true
+	if not valid_enemy(worker, enemy) or enemy.get("_at_anchor") != false or enemy.get("is_moving") != true: return false
+	var raw: Variant = enemy.get("_segment_to")
+	if not raw is Vector3i: return false
+	var destination: Vector3i = raw
+	if not nav.is_walkable(enemy.current_cell) or not nav.is_walkable(destination) \
+			or not nav.can_step(enemy.current_cell, destination) \
+			or (cell != destination and not nav.can_step(cell, destination)): return false
+	var future_global: Vector3 = world.to_global(nav.surface_position(destination))
+	if from_global.distance_squared_to(future_global) > CombatRules.MELEE_RANGE * CombatRules.MELEE_RANGE: return false
+	return preload("res://scripts/system/contact_visibility.gd").clear_segment(
+		world, world.to_local(from_global) + Vector3.UP * 0.85,
+		world.to_local(future_global) + Vector3.UP * 0.85)

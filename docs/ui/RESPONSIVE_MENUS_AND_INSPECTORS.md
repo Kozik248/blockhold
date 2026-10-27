@@ -10,4 +10,4 @@ Oryginalne błędy pełnych regresji pozostają w raportach. Bieżący odbiór p
 
 Odbiór:12 profili kandydata i12 głównych PASS/538 źródeł, świeży eksport92. Nie ponawiano całej bieżącej macierzy ani2long. Pełne M3/M11 i cały plan pozostają otwarte.
 
-[Odbiór](output/resume-2026-10-21-reset17-menu-scroll-acceptance.json).
+[Odbiór](../../output/resume-2026-10-21-reset17-menu-scroll-acceptance.json).

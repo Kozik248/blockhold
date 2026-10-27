@@ -1,6 +1,6 @@
 # Spójny indeks dowodów M0
 
-[Indeks](output/reference-evidence-index.md) / [JSON](output/reference-evidence-index.json)
+[Indeks](../../output/reference-evidence-index.md) / [JSON](../../output/reference-evidence-index.json)
 łączy14 raportów: receptury, pracę/rośliny, zestawy, tryby, postacie, sprzęt,
 statystyki, zegar ataku, predykaty pocisków, budowle i damage/regen.
 Sprawdzono aktualne hashe67 odrębnych plików z nazwanej instalacji.

@@ -47,16 +47,16 @@ Zapis starszej wersji bez `task_intents` zachowuje dawną rekonstrukcję kolejki
 nie wymyślamy niezapisanych poleceń.
 
 Walidacja z 12.10.2026: **15 unikalnych zestawów PASS, 23 zaliczone przebiegi,
-916 asercji**. [Finalna kolejka](output/m2-intents-final.json) ma 44 sprawdzenia,
-w tym limit, priorytet, aktywność, własność i migrację. [Produkcja CPU](output/m2-intents-physics.json)
-i [GPU](output/m2-intents-physics-gpu.json) mają po 18: odczyt podczas dostawy
+916 asercji**. [Finalna kolejka](../../output/m2-intents-final.json) ma 44 sprawdzenia,
+w tym limit, priorytet, aktywność, własność i migrację. [Produkcja CPU](../../output/m2-intents-physics.json)
+i [GPU](../../output/m2-intents-physics-gpu.json) mają po 18: odczyt podczas dostawy
 i częściowej pracy daje dokładnie jeden miecz z dwóch pierwotnych składników,
-a spóźnione ukończenie nie daje kolejnego. [Ścinanie i przyzwanie](output/m2-intents-actions.json)
+a spóźnione ukończenie nie daje kolejnego. [Ścinanie i przyzwanie](../../output/m2-intents-actions.json)
 mają 15 sprawdzeń, z realnym dojściem, odczytem częściowej pracy, trzema kłodami
-i jedną płatną nową jednostką. [Własność](output/m2-intents-ownership.json),
-[migracje/zapis](output/m2-intents-migration-regression.json),
-[pracownicy](output/m2-intents-workers-regression.json),
-[raporty i logi](output/m2-intents-logs.zip).
+i jedną płatną nową jednostką. [Własność](../../output/m2-intents-ownership.json),
+[migracje/zapis](../../output/m2-intents-migration-regression.json),
+[pracownicy](../../output/m2-intents-workers-regression.json),
+[raporty i logi](../../output/m2-intents-logs.zip).
 
 Wcześniejsza regresja oczekiwała celowego kasowania ręcznych zleceń; ten kontrakt
 zmienia BH-004. Nowe asercje sprawdzają zachowanie intencji i brak starych

@@ -134,8 +134,8 @@ godot --headless --path . --script res://tests/tree_logistics_test.gd
 godot --headless --path . --script res://tests/resource_types_test.gd
 ```
 
-Starsze podglądy wyspy: [wyspa](output/floating-island.png), [ścięcie](output/island-chopped-logs.png), [dostawa drewna](output/island-wood-stockpile.png). Pokazują stan sprzed wprowadzenia receptur.
+Starsze podglądy wyspy: [wyspa](../../output/floating-island.png), [ścięcie](../../output/island-chopped-logs.png), [dostawa drewna](../../output/island-wood-stockpile.png). Pokazują stan sprzed wprowadzenia receptur.
 
-Aktualna próba Forward+/D3D12 użyła rzeczywistych kliknięć LPM: budowa pnia z kamienia → ścięcie drzewa → produkcja dwóch desek → magazyn za deskę → HAUL. Zakończyła się zapasem dwóch kamieni, dwóch kłód i jednej deski. Podglądy: [wyspa z produkcją](output/crafting-island.png), [ukończony magazyn](output/crafting-island-stockpile.png). Aktualna walidacja całego projektu: **2591 sprawdzeń PASS w 21 zestawach**, opisana w [CRAFTING_SYSTEM.md](../economy/CRAFTING_SYSTEM.md).
+Aktualna próba Forward+/D3D12 użyła rzeczywistych kliknięć LPM: budowa pnia z kamienia → ścięcie drzewa → produkcja dwóch desek → magazyn za deskę → HAUL. Zakończyła się zapasem dwóch kamieni, dwóch kłód i jednej deski. Podglądy: [wyspa z produkcją](../../output/crafting-island.png), [ukończony magazyn](../../output/crafting-island-stockpile.png). Aktualna walidacja całego projektu: **2591 sprawdzeń PASS w 21 zestawach**, opisana w [CRAFTING_SYSTEM.md](../economy/CRAFTING_SYSTEM.md).
 
 API szumu: [FastNoiseLite — dokumentacja Godot](https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html).

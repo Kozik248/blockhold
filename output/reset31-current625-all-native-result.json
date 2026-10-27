@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "report": ".godot\\current625-headless-reset31\\output\\reset31-current625-headless.json",
+      "selected": 309,
+      "passed": 309,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current625-gpu-reset31\\output\\reset31-current625-gpu.json",
+      "selected": 125,
+      "passed": 125,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current625-headless-reset31\\output\\reset31-current625-long-headless.json",
+      "selected": 5,
+      "passed": 5,
+      "failed": 0,
+      "source_changed": false
+    }
+  ],
+  "total": 439,
+  "failed": 0,
+  "sources": 625,
+  "scope": "All registered native CPU/GPU/long suites of frozen625; not export or natural full-party acceptance, not whole plan.",
+  "evidence_sha256": "8efe2207adb346dc98be1de929bbca049cb9e05ad139d95a2dcc74df3983e383",
+  "whole_plan_completed": false
+}

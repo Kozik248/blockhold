@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "manifest": "output\\builds\\windows\\reset32-windows630-current-v1\\build-manifest.json",
+  "manifest_sha256": "732b41d38eb0d5156935ce4509121098b265fe6fb693364f4925b5a8cce1232c",
+  "source_count": 630,
+  "main_sources_match": true,
+  "main_runtime_matches": true,
+  "headless_checks": 63,
+  "gpu_checks": 70,
+  "normal_pack_entries": 340,
+  "normal_boot_frames": 12,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset32-windows630-current-v1\\reset32-windows630-current-v1.zip",
+    "sha256": "b79e08a8d8a533246aa7eb1401d3076631eca0616bb34d777e10be5bc481ecc1",
+    "bytes": 40408578
+  },
+  "evidence_sha256": "aae75054fbf501849ec1019826f43fd61b6aab23842b2e68a0f4b66c2b66e84e",
+  "visual_review": "output\\reset33-windows630-visual-review.json",
+  "change_notes_match_main": true,
+  "published": false,
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

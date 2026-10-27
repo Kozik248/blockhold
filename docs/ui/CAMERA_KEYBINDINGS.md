@@ -27,7 +27,7 @@ viewportu, zgodnie z canvas_items/expand projektu, a nie w fizycznych pikselach
 okna. CPU: 44 kontrole; GPU: 46, w tym ruch kamery przez remapowany klawisz,
 klikanie podczas pauzy, anulowanie, konflikty, reset i dwa rozmiary okna.
 
-[Wyniki etapu](output/m8-camera-keys-acceptance.json),
-[rzeczywisty render](output/camera-keybindings.png).
+[Wyniki etapu](../../output/m8-camera-keys-acceptance.json),
+[rzeczywisty render](../../output/camera-keybindings.png).
 
 Akceptacja: 8 profili PASS, 0 FAIL. Menu prawdziwej partii: po 56 kontroli CPU/GPU, w tym Esc anuluje przechwytywanie klawisza bez zamykania opcji.

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "origin": "installed_lua_timer_clock_flows",
+  "runtime_observed": false,
+  "methods": {
+    "Brix.Lua.LuaTimer::clr_ElapsedSeconds": {
+      "rva": 1598800,
+      "facts": {
+        "clock_when_use_unscaled_time_true": "UnityEngine.Time::get_unscaledTime",
+        "clock_when_use_unscaled_time_false": "UnityEngine.Time::get_time",
+        "actual_mode_clock": null,
+        "runtime_observed": false,
+        "while_running": "selected_clock - _startTime",
+        "while_stopped": "stored _elapsedTime"
+      }
+    },
+    "Brix.Lua.LuaTimer::clr_RemainingSeconds": {
+      "rva": 1599256,
+      "facts": {
+        "clock_when_use_unscaled_time_true": "UnityEngine.Time::get_unscaledTime",
+        "clock_when_use_unscaled_time_false": "UnityEngine.Time::get_time",
+        "actual_mode_clock": null,
+        "runtime_observed": false,
+        "formula": "max(0, _delay - clr_ElapsedSeconds(timer))"
+      }
+    },
+    "Brix.Lua.LuaTimer::Check": {
+      "rva": 1598672,
+      "facts": {
+        "clock_when_use_unscaled_time_true": "UnityEngine.Time::get_unscaledTime",
+        "clock_when_use_unscaled_time_false": "UnityEngine.Time::get_time",
+        "actual_mode_clock": null,
+        "runtime_observed": false,
+        "uninitialized_return": false,
+        "finite_initialized_predicate": "selected_clock >= _startTime + _delay",
+        "reads_running_in_this_method": false,
+        "writes_or_resets_in_this_method": false
+      }
+    },
+    "Brix.Lua.LuaTimer::Start": {
+      "rva": 1598504,
+      "facts": {
+        "clock_when_use_unscaled_time_true": "UnityEngine.Time::get_unscaledTime",
+        "clock_when_use_unscaled_time_false": "UnityEngine.Time::get_time",
+        "actual_mode_clock": null,
+        "runtime_observed": false,
+        "optional_delay_override": "argument1 only when CallbackArguments.Count > 1",
+        "sets_start_time": "selected_clock",
+        "sets_initialized": true,
+        "requests_running": true
+      }
+    }
+  },
+  "notes": [
+    "Only four complete LuaTimer method-local flows are verified. No game methods, Lua or callbacks are executed.",
+    "Clock branches are distinct; the selected mode flag and Timer.New optional argument defaults are not established here.",
+    "Check does not consult running, but callers may guard it. This is not a claim that paused/stopped game modes continue spawning.",
+    "LuaTimer is not the unrelated .Timer, Brix.Utils.Timer or BrixTimer. Initial construction, callback registration, Stop, serialization and runtime mode scheduling remain separate.",
+    "No prototype timers, waves, balance or saves are changed."
+  ],
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "actual_mode_clock": null
+}

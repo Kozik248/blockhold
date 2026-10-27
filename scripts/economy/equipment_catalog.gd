@@ -30,7 +30,7 @@ static func valid(data: Variant) -> bool:
 			var role_id := int(entry.legacy_role)
 			if int(data.version) < 4 and (entry.role != "knight" or role_id != 1): return false
 			if not Roles.is_equippable(role_id) or entry.role != Roles.semantic_key(role_id) or not _valid_items(entry.get("items"),role_id,int(data.version)): return false
-			if role_id == Roles.ARCHER:
+			if Roles.is_ranged(role_id):
 				if int(data.version) < 5 or not ProjectileProfile.valid(entry.get("projectile")) or not _ranged_items(entry.items,data.get("item_health",{})): return false
 			elif entry.has("projectile"): return false
 		else:

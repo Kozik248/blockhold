@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "origin": "installed_profession_job_modifiers",
+  "runtime_observed": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "methods": {
+    "Brix.Game.AI.Profession::get_JobSpeedBonus": {
+      "rva": 821548,
+      "facts": {
+        "applies_when_instance_of": "Brix.Game.AI.Builder",
+        "job_enum_domain": "Brix.Game.AI.Occupation+Job",
+        "values_by_job_id": {
+          "0": 1,
+          "1": 1,
+          "2": -1,
+          "3": 1,
+          "4": -1,
+          "5": 0,
+          "6": -1
+        },
+        "other_job_value": 0,
+        "non_builder_value": 0,
+        "value_kind": "Int32_return_literal",
+        "effective_units": null,
+        "named_job_returns": {
+          "Builder": 1,
+          "Halberdier": 1,
+          "Knight": -1,
+          "Archer": 1,
+          "Arbalist": -1,
+          "Alchemist": 0,
+          "Artificer": -1
+        }
+      },
+      "signature": "200008",
+      "dispatch": {
+        "virtual": false,
+        "new_slot": false,
+        "final": false,
+        "static": false
+      }
+    },
+    "Brix.Game.AI.Profession::get_JobRangedCooldown": {
+      "rva": 821648,
+      "facts": {
+        "applies_when_instance_of": "Brix.Game.AI.Builder",
+        "job_enum_domain": "Brix.Game.AI.Occupation+Job",
+        "values_by_job_id": {
+          "3": 0.6000000238418579,
+          "4": 1.0,
+          "5": 0.800000011920929,
+          "6": 0.800000011920929
+        },
+        "other_job_value": 0.800000011920929,
+        "non_builder_value": 0.800000011920929,
+        "value_kind": "Float32_return_literal",
+        "effective_units": null,
+        "named_job_returns": {
+          "Builder": 0.800000011920929,
+          "Halberdier": 0.800000011920929,
+          "Knight": 0.800000011920929,
+          "Archer": 0.6000000238418579,
+          "Arbalist": 1.0,
+          "Alchemist": 0.800000011920929,
+          "Artificer": 0.800000011920929
+        }
+      },
+      "signature": "20000c",
+      "dispatch": {
+        "virtual": false,
+        "new_slot": false,
+        "final": false,
+        "static": false
+      }
+    },
+    "Brix.Game.AI.Profession::get_ProjectileSpeedMultiplier": {
+      "rva": 822172,
+      "facts": {
+        "declared_return_value": 1.0,
+        "effective_runtime_value": null
+      },
+      "signature": "20000c",
+      "dispatch": {
+        "virtual": true,
+        "new_slot": true,
+        "final": false,
+        "static": false
+      }
+    },
+    "Brix.Game.AI.Builder::get_ProjectileSpeedMultiplier": {
+      "rva": 635672,
+      "facts": {
+        "occupation_enum_domain": "Brix.Game.AI.Occupation+Type",
+        "equal_to_literal": 2,
+        "equal_branch_source": "Brix.Game.Rules.CombatRules::get_ArrowSpeedMultiplier",
+        "other_branch_source": "Brix.Game.AI.Profession::get_ProjectileSpeedMultiplier",
+        "rule_getter_value": null,
+        "effective_runtime_value": null
+      },
+      "signature": "20000c",
+      "dispatch": {
+        "virtual": true,
+        "new_slot": false,
+        "final": false,
+        "static": false
+      }
+    },
+    "Brix.Game.AI.Profession::WillPursueWithRangeAttack": {
+      "rva": 823064,
+      "facts": {
+        "declared_return_value": false,
+        "effective_runtime_value": null
+      },
+      "signature": "200002",
+      "dispatch": {
+        "virtual": true,
+        "new_slot": true,
+        "final": false,
+        "static": false
+      }
+    },
+    "Brix.Game.AI.Magitron::WillPursueWithRangeAttack": {
+      "rva": 751724,
+      "facts": {
+        "declared_return_value": true,
+        "effective_runtime_value": null
+      },
+      "signature": "200002",
+      "dispatch": {
+        "virtual": true,
+        "new_slot": false,
+        "final": false,
+        "static": false
+      }
+    }
+  },
+  "enum_constants": {
+    "Brix.Game.AI.Occupation+Job": {
+      "Builder": 0,
+      "Halberdier": 1,
+      "Knight": 2,
+      "Archer": 3,
+      "Arbalist": 4,
+      "Alchemist": 5,
+      "Artificer": 6
+    },
+    "Brix.Game.AI.Occupation+Type": {
+      "Builder": 0,
+      "Knight": 1,
+      "Archer": 2,
+      "Corruptron": 3,
+      "Biftron": 4,
+      "Minitron": 5,
+      "Magitron": 6,
+      "Unassigned": 7,
+      "Crawler": 8
+    }
+  },
+  "effective_projectile_speed": null,
+  "effective_attack_interval_seconds": null,
+  "notes": [
+    "Only complete verified getter flows and declaration flags are interpreted; no game methods or delegates are executed.",
+    "Job Int32 speed bonus is not converted to metres/second; ranged cooldown getter literals are not asserted to be seconds without consumer verification.",
+    "Builder overrides projectile speed: category Archer2 delegates to an unmeasured rule getter, not the base1.0. Named jobs and occupation categories remain separate domains.",
+    "Base ranged pursuit returnsfalse while Magitron override returnstrue; declared methods are not a universal runtime pursuit policy.",
+    "No prototype stats, rules, equipment, motion or enabled classes are changed."
+  ]
+}

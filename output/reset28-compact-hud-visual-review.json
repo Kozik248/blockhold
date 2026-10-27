@@ -1,0 +1,17 @@
+{
+  "actual_gpu_images_reviewed": true,
+  "images": [
+    {
+      "name": "compact-unit-hud.png",
+      "bytes": 310289,
+      "sha256": "62F629B4391134FD2DA3AE89567377561F2F26FF86E0DCB4BF2F404C369044DD",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\compact-hud-green-reset28\\.godot\\regression\\20261025-221020-525\\compact_unit_hud_render_test\\artifacts\\compact-unit-hud.png"
+    }
+  ],
+  "observations": [
+    "At1280x720 scale1.5, status panel is fully above selected-unit commands instead of covering automatic targeting.",
+    "Minimap retains visible square drawing area. All six command buttons and separate logistics/bottom controls remain available.",
+    "Compact explanation is one clipped non-wrapping line; full original explanation remains in tooltip, normal layout still wraps."
+  ],
+  "scope": "Native unchanged compact HUD141 checks includes1280x720/1280x800 and four supported scales plus actual input; captured frame specifically1280x720 scale1.5."
+}

@@ -49,3 +49,28 @@ Okno27 — wdrożono omijanie aktualnej i rozpoczętej komórki wroga w wyborze 
 
 
 Zakończona świeża partia Trening601 z Broń punktu na otwartym przedpolu: VICTORY,175 kontroli/0 błędów,6/6 wrogów,3 fale, Kryształ100HP,1325.6833 sekund gry; cztery opłacone miecze246/254/255/265 i rzeczywisty Save/Load. Dowody output/reset27-training-front-defend-result.json/evidence.zip. Poprzednie przegrane i błędny replay zachowano. Nie jest to izolowany dowód przyczyny przegranej ani pełna partia aktualnego602 z późniejszą poprawką drogi. Pierwotny weryfikator zachowano wraz z błędem nazwy pliku; poprawiony osobny weryfikator odczytał rzeczywisty raport producenta i sprawdził źródła/metadane. Poradnik PIERWSZA_PARTIA_TRENING.md zaktualizowany wyłącznie w zmierzonym zakresie CPU.
+
+
+## Okno28 — aktualne wyniki Treningu
+
+Historyczna wygrana601 (175/0,6/6,Kryształ100) pozostaje zachowana. Kolejne świeże partie nie powtórzyły zwycięstwa:
+
+| Próba | Wynik | Pokonani | HP Kryształu | Kontrole/błędy | Dowód |
+|---|---|---|---|---|---|
+| 604 CPU, przedpole | DEFEAT | 5/6 | 0 | 175/1 | [raport](../../output/reset28-training604-front-cpu-result.json) |
+| 608 CPU, objęcie Kryształu | DEFEAT | 4/6 | 0 | 194/1 | [raport](../../output/reset28-training608-covered-cpu-result.json) |
+
+Obie partie używały prawdziwego wydobycia, dostaw, czterech opłaconych mieczy oraz czasu1. Sprawdzono Save/Load armii i stanu końcowego. W608 każdy faktycznie przydzielony punkt obrony leżał maksymalnie4.5m od Kryształu przy niezmienionym promieniu6m. Próby różnią się kodem i rozmieszczeniem; wyniki nie izolują przyczyny przegranej. Renderowana świeża608 pozostaje w toku, a zakończenie gospodarki nie oznacza wygrania fal.
+
+Lokalny Windows608v3 osobno zaliczył63CPU/70GPU dla przepływów menu, trzech map, Treningu, zapisu, Load i restartu. [Odbiór eksportu](../../output/reset28-windows608-release-acceptance.json). Ten funkcjonalny wynik nie zamyka naturalnej partii ani M1.
+
+
+Końcowy stan okna28: GPU Trening608 również DEFEAT198/1,4/6,Kryształ0; obrazy i raport zachowane w output/reset28-training608-covered-gpu-result.json i reset28-training608-gpu-visual-review.json. Poprawka kompaktowego poradnika wdrożona po2CPU+2GPU PASS(100/141),97/0CPU i przeglądzie3PNG: output/reset28-guide-fit-acceptance.json. Obecny Windows608v3 oraz zamrożona pełna423 poprzedzają tę ostatnią poprawkę poradnika. Kandydat kamery inspektora nie usunął9 błędówGPU i nie został zintegrowany. Cel/plan pozostają otwarte.
+
+
+Okno31: świeża renderowana partia625 zakończona199/0 VICTORY,3fale,6/6,Kryształ100HP,1315.75s gry przy czasie1. Cztery rzeczywiste opłacone miecze, sześć jawnych grupowych Ataków bez odrzucenia (4/4/4/4/4/3 przy rzeczywistych liczbach żywych obrońców), Save/Load armii i wyniku. Trzy obrazy sprawdzone; kontroler0 i identyczne źródła625/574. [Odbiór](../../output/reset31-training625-projected-full-gpu-result.json). Wynik dotyczy autorskiego Treningu900/90/1,2,3 na siege.v1/12345. Standard, balans, pełna439 i cały M1/plan pozostają otwarte. Windows625 osobno odebrany63CPU/70GPU.
+
+Powtarzalny pakiet tools/playtests/natural_training zachowuje teraz dokładnie osiem helperów użytych w odebranym199/0GPU625, w tym pasywne ślady przygotowania i każdego Ataku. Przed odczytową diagnozą tras odrzuconego Ataku zapisuje dokładny snapshot; późniejsze zapytania mogą zmieniać cache diagnostyki i nie są deklarowane jako całkowicie pozbawione skutków. Zwykłe komendy i asercje partii pozostają niezmienione. Odbiór output/reset31-training-passive-pack-acceptance.json; wcześniejszy pakiet zarchiwizowany. Bieżąca świeża CPU625 używa wcześniejszej, już zamrożonej kopii i nie została nadpisana.
+
+
+Świeża CPU625 także zakończona191/0 VICTORY3fale6/6,Kryształ100,1317.7167s gry, cztery rzeczywiste miecze244/252/253/263 i Save/Load. output/reset31-current625-natural-cpu-acceptance.json/evidence.zip. Zweryfikowano źródła625/574 i oryginalne osiem prywatnych helperów (kopiowane przed promocją diagnostyki). Obie niezależne nowe partie625 CPU191/0 oraz GPU199/0 wygrały przy czasie1 na autorskim Treningu siege12345; bez twierdzenia o Standardzie, innych mapach, pełnej439 lub zamknięciu całego M1/planu. Nie ponawiać tych samych ukończonych prób bez nowej zmiany lub powodu.

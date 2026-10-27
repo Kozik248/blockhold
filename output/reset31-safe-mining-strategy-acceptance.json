@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "source_count": 623,
+  "auxiliary_count": 572,
+  "production_runtime_changed": false,
+  "controlled_red": {
+    "checks": 9,
+    "failures": 2
+  },
+  "focused_reports": [
+    {
+      "report": ".godot\\mining-return-contact-red-reset31\\.godot\\safe-strategy\\.godot\\supported-crystal\\output\\reset31-mining-return-green2-headless.json",
+      "selected": 3,
+      "passed": 3,
+      "summary": [
+        [
+          "PASS: mining return contact (21 checks,0 failures)."
+        ],
+        [
+          "PASS: task cards (66 checks, 0 failures)."
+        ],
+        [
+          "PASS: map start validator (17 checks, 0 failures)."
+        ]
+      ]
+    },
+    {
+      "report": ".godot\\mining-return-contact-red-reset31\\.godot\\safe-strategy\\.godot\\supported-crystal\\output\\reset31-mining-return-green2-gpu.json",
+      "selected": 1,
+      "passed": 1,
+      "summary": [
+        [
+          "PASS: mining return contact (22 checks,0 failures)."
+        ]
+      ]
+    },
+    {
+      "report": ".godot\\mining-return-contact-red-reset31\\.godot\\safe-strategy\\.godot\\supported-crystal\\output\\reset31-safe-first-defender-headless.json",
+      "selected": 1,
+      "passed": 1,
+      "summary": [
+        [
+          "PASS: natural first defender (128 checks,0 failures)"
+        ]
+      ]
+    }
+  ],
+  "fresh_sandbox_checks": 128,
+  "fresh_sandbox_failures": 0,
+  "first_defender_game_seconds": 271.983333333415,
+  "paid_sword_id": 246,
+  "original_actor_ids": [
+    215,
+    216,
+    217,
+    219
+  ],
+  "normal_earned_load": true,
+  "scope": "Test strategy only. Actual historical failed Forge replay identified inaccessible earned stones after the sole return step was mined. Safe survey and ordinary Move precede chosen extra mining; post-mining real graph checked. Original first-defender receipts/IDs/material counts/HP/speeds/SaveLoad assertions retained. Invalid first controlled crystal-outside-ground geometry preserved separately. Does not repair user saves or change AI/balance.",
+  "archive_sha256": "555c480a049a15b634258b33df8f8cc22de4c78aca99d97b0c17bffc7871a86b",
+  "canonical_manifest": "output/reset31-current623-safe-mining-manifest.json",
+  "whole_plan_completed": false
+}

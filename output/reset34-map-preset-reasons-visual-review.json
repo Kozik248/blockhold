@@ -1,0 +1,96 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "name": "map-preset-invalid.png",
+      "bytes": 77608,
+      "sha256": "8C98112706B6335A668A3ED70C009159B6DF7AF9F351C36E8737AFBB30F17252",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-invalid.png"
+    },
+    {
+      "name": "map-preset-picker-100.png",
+      "bytes": 87803,
+      "sha256": "BD9738B693DDF0C2E407CA33E38BE85970E9EFC18B5E2A75773282A807858AC0",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-picker-100.png"
+    },
+    {
+      "name": "map-preset-picker-125.png",
+      "bytes": 101668,
+      "sha256": "AC24ADFB032C8047B4AAC00A9830D8EAB93CDE103DDC89F760C34A353F5B59B6",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-picker-125.png"
+    },
+    {
+      "name": "map-preset-picker-150.png",
+      "bytes": 118852,
+      "sha256": "92F032062307FCF424F3D5AF2DFB67C94B62C7F7EF718F063DCB0833F05C87C2",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-picker-150.png"
+    },
+    {
+      "name": "map-preset-picker-75.png",
+      "bytes": 63469,
+      "sha256": "B764B3F10CB9F7565D7D5730EBF9C0D1D024941C89F570E5CDCEDFAD9C609AF1",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-picker-75.png"
+    },
+    {
+      "name": "map-preset-profile-protected.png",
+      "bytes": 85292,
+      "sha256": "F4C4694828C392B0806BBB427161F6F2EC3E43046E5A2ECC3D35C219A5336C06",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-profile-protected.png"
+    },
+    {
+      "name": "map-preset-started.png",
+      "bytes": 533602,
+      "sha256": "B2415029E19BBFF5FC65BF425CA351A9F16EE29B5F71C68FEEB1C5BEF24C3BCB",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-started.png"
+    },
+    {
+      "name": "map-preset-too-large.png",
+      "bytes": 76897,
+      "sha256": "7D04DC2E5DB1977CEBAB48141B456611562E2FD2194081783983790489668D18",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-too-large.png"
+    },
+    {
+      "name": "map-preset-unsupported-generator.png",
+      "bytes": 78680,
+      "sha256": "CED0923C3B3D4825B3EEA28AAA48A576887BC6B49F0635B467D67E19BC580C49",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-unsupported-generator.png"
+    },
+    {
+      "name": "map-preset-unsupported-version.png",
+      "bytes": 78463,
+      "sha256": "B16B91D0C2A725F2FDB4816D94E26164C6D6089FBAA297A3E3B35CF80ACF7692",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-unsupported-version.png"
+    },
+    {
+      "name": "map-preset-write-failed.png",
+      "bytes": 80349,
+      "sha256": "435CAA142BC39FBC909C101232103D48B654F8502658A92DBE018A02DF4C473B",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092459-399\\map_preset_input_test\\artifacts\\map-preset-write-failed.png"
+    },
+    {
+      "name": "menu-scroll.png",
+      "bytes": 71420,
+      "sha256": "805F00DC59BE65B9CA6D671E580518B52DFDB1C540481ABF3625663AA5D02B7A",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092719-718\\menu_scroll_render_test\\artifacts\\menu-scroll.png"
+    },
+    {
+      "name": "menu-version.png",
+      "bytes": 88336,
+      "sha256": "171E8A4C39D8F9834D13F6ABA51BB30C28A1096493530F05381E4E5A941A4CF3",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092818-276\\menu_version_render_test\\artifacts\\menu-version.png"
+    },
+    {
+      "name": "world-seed-generated.png",
+      "bytes": 161460,
+      "sha256": "F4F344DA5F855FD8E161DF0601AD69563B40EE7A6CE552C6472325A6D3514F26",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092903-839\\world_seed_render_test\\artifacts\\world-seed-generated.png"
+    },
+    {
+      "name": "world-seed-validation.png",
+      "bytes": 95984,
+      "sha256": "3B236C3D4FA55858FA258CA9D36CA97EA5E4E25BD04280E4BB334809F7AAF817",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\map-preset-reasons-green-reset34\\.godot\\regression\\20261027-092903-839\\world_seed_render_test\\artifacts\\world-seed-validation.png"
+    }
+  ],
+  "observations": "All15 actual captures inspected: specific JSON/version/generator/4096-byte/recovery/profile explanations wrap readably; four picker scales fit; previous scrolling/version/seed validation remain usable; imported Training still starts. All original67 native checks retained, expanded96."
+}

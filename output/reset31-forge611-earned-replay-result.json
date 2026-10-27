@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "source_count": 621,
+  "controller": {
+    "exit_code": 0,
+    "wall_seconds": 95.5930000001099,
+    "sources_and_helpers_verified": true
+  },
+  "artifact_sha256": {
+    "output/controller-result.json": "f589b23843331dea7da391d3b9f7866aa002dc7ffbf03cb3e37bc97bbb3f3f6f",
+    "output/forge-replay-end.var": "3ce792a0b1ceb01587d82faa9a23a7de252a2517014b6cf8f49438fb84170d50",
+    "output/forge-replay-result.json": "bda4c7473930ed589b6e6f73517e1d449788ae45652e74d382bb3ddbdfca5f09",
+    "output/forge-replay-samples.json": "41af69b3a2d04479cd9123a6534a98c91511d6b9a6a02dd3e5e3d4bcb67a47ac",
+    "output/import-clean-retry.log": "fe1edfa766a336fca9135b3476a3f074b7915c1d13d19a08253eccfab7c7d155",
+    "output/import.log": "be52ab0f49a05f41eefa72d286f23e277220ec1c1c75702095f2e793346fbcbd",
+    "output/replay.log": "0fb41bb7cc71b68a335c01d8f84a806304e1cc6bb173f34ca02cb913d0f62013",
+    "output/snapshot-manifest.json": "5753855f41a018aad622d63a2117bfbecf51e31a0cd8f0208c706a458f4b9383",
+    "diagnostics/forge-replay.gd": "ddc3f3e9c1911f22ebe0fbe98bf944eeff567049777719b5de910e7b6e1fe279",
+    "diagnostics/forge-replay.gd.uid": "54e5eb327effc029cdaff257853ee04e68f31add4dfc6e5b74e58d3ce8ff9f5f",
+    "diagnostics/input.var": "5adf39416702f48fccbcc09e85a2481e95f900294e71369cf18fcaadc1308b61"
+  },
+  "archive": "output\\reset31-forge611-earned-replay-evidence.zip",
+  "archive_sha256": "39344fcf5a81016a36224fa6b81bbe5d149a6b05d9bde8e9ebb34422e0939d7f",
+  "native_checks": 6,
+  "native_failures": 0,
+  "whole_plan_completed": false,
+  "passed": false,
+  "harness_valid": true,
+  "fresh_game": false,
+  "forge_completed": false,
+  "scope": "Actual failed611 earned checkpoint continued on runtime621: Forge still pending after60game seconds. All4autonomytrue/AUTO; other3cannotpick either stone, miner219canpick but no path back to Forge. Geometry and actual recorded mine_targets identify prior sole stair removal. Not a fresh-party PASS or proof of runtime economy defect."
+}

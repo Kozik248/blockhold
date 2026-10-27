@@ -1,0 +1,13 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\training604-front-cpu-reset28",
+  "snapshot_manifest": ".godot\\training604-front-cpu-reset28\\output\\snapshot-manifest.json",
+  "main_source_count": 604,
+  "private_diagnostic_sha256": {
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "diagnostics/training-first-scenario.gd": "6d7a8f2f94cc56334868a5ddfe334b309c964110e78c39342cbc89cece73289c",
+    "diagnostics/training-front-defend.gd": "1924c6e97ae1ecde9c0a30d3c17ca13bed111f1019abf37d34186ca833940373"
+  },
+  "scope": "Fresh authored Training604 with user gap jumps, melee target avoidance and dynamic jump refresh; four paid swords, ordinary front Defend, actual economy and mid/end Load, ordinary time_scale1. CPU only this specific run; all-tests GPU matrix separate."
+}

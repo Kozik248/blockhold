@@ -143,4 +143,4 @@ Nowe testy: `block_catalog_test.gd`, `stair_navigation_test.gd`, `functional_log
 
 Historyczna walidacja etapu płaskich magazynów w Godot 4.7.2: **1888 sprawdzeń w 16 zestawach**, w tym 121 kontroli zajętości i zmiany tras magazynowych. Testy obejmują rzeczywiste osiadanie przez Jolt i autonomiczny cykl budowy magazynu → HAUL → pobranie do BUILD. Testy receptur i produkcji opisuje [CRAFTING_SYSTEM.md](../economy/CRAFTING_SYSTEM.md).
 
-Podglądy: [panel budowania](output/build-tools.png), [panel kamieniołomu](output/quarry-tools.png).
+Podglądy: [panel budowania](../../output/build-tools.png), [panel kamieniołomu](../../output/quarry-tools.png).

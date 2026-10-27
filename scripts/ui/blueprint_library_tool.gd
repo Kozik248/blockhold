@@ -1,4 +1,5 @@
 extends Node
+const Exchange = preload("res://scripts/system/blueprint_exchange.gd")
 const Library = preload("res://scripts/system/blueprint_library.gd")
 const Catalog = preload("res://scripts/economy/block_catalog.gd")
 const Marquee = preload("res://scripts/ui/selection_marquee.gd")
@@ -41,6 +42,14 @@ var preview_cell := Vector3i(-1, -1, -1)
 var preview_valid := false
 var preview_dirty := true
 var load_error := OK
+var import_button: Button
+var export_button: Button
+var rename_button: Button
+var duplicate_button: Button
+var rename_tool: Node
+var exchange_dialog: FileDialog
+var _exchange_kind: int = 0
+var _exchange_design: Dictionary = {}
 
 func _ready() -> void:
 	player = get_parent() as PlayerController
@@ -56,7 +65,11 @@ func _ready() -> void:
 	hud.catalog_opened.connect(func(): _cancel(); panel.hide())
 	hud.tool_selected.connect(func(_mode: int): _cancel(); panel.hide())
 	hud.block_selected.connect(func(_block: int): _cancel(); panel.hide())
-	world.world_reset.connect(func(): _cancel(); captured.clear(); captured_targets.clear(); _refresh())
+	world.world_reset.connect(func(): _cancel(); _cancel_library_dialogs(); captured.clear(); captured_targets.clear(); _refresh())
+	world.session_finished.connect(_cancel_library_dialogs)
+	var flow := world.get_parent().get_node_or_null("GameFlowManager")
+	if flow != null: flow.state_changed.connect(func(state: int):
+		if state != GameFlowManager.State.RUNNING: _cancel_library_dialogs())
 	world.planning_history_changed.connect(_refresh_history)
 	world.blueprints_changed.connect(func(): preview_dirty = true)
 	var layer := CanvasLayer.new()
@@ -118,6 +131,18 @@ func _create_panel() -> void:
 	names.focus_mode = Control.FOCUS_NONE
 	column.add_child(names)
 	names.item_selected.connect(func(_index: int): _refresh_details())
+	rename_tool = preload("res://scripts/ui/blueprint_rename_tool.gd").new()
+	rename_tool.name = "BlueprintRenameTool"
+	add_child(rename_tool)
+	var edit_row := HBoxContainer.new()
+	column.add_child(edit_row)
+	rename_button = _button(edit_row, "RenameDesign", "Zmień nazwę projektu…")
+	rename_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rename_button.pressed.connect(rename_tool.open_rename)
+	duplicate_button = _button(edit_row, "DuplicateDesign", "Duplikuj")
+	duplicate_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	duplicate_button.tooltip_text = "Utwórz niezależną kopię wybranego układu w bibliotece."
+	duplicate_button.pressed.connect(_duplicate_design)
 	select_button = _button(column, "Capture", "Zaznacz konstrukcje")
 	select_button.pressed.connect(_begin_capture)
 	name_edit = LineEdit.new()
@@ -134,6 +159,29 @@ func _create_panel() -> void:
 	use_button.pressed.connect(_begin_place)
 	delete_button = _button(row, "Delete", "Usuń z biblioteki")
 	delete_button.pressed.connect(_delete_design)
+	var exchange_row := HBoxContainer.new()
+	column.add_child(exchange_row)
+	import_button = _button(exchange_row, "ImportDesign", "Importuj…")
+	import_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	import_button.tooltip_text = "Dodaj jeden projekt z pliku JSON. Dotychczasowe projekty pozostają."
+	import_button.pressed.connect(_open_exchange.bind(false))
+	export_button = _button(exchange_row, "ExportDesign", "Eksportuj…")
+	export_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	export_button.tooltip_text = "Zapisz wybrany projekt do pliku JSON, aby użyć go w innej bibliotece."
+	export_button.pressed.connect(_open_exchange.bind(true))
+	exchange_dialog = FileDialog.new()
+	exchange_dialog.name = "BlueprintExchangeDialog"
+	exchange_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	exchange_dialog.use_native_dialog = false
+	exchange_dialog.mode_overrides_title = false
+	exchange_dialog.deleting_enabled = false
+	exchange_dialog.exclusive = true
+	exchange_dialog.transient = true
+	exchange_dialog.add_filter("*.json", "Projekt Blockhold")
+	add_child(exchange_dialog)
+	exchange_dialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+	exchange_dialog.file_selected.connect(_exchange_file_selected)
+	exchange_dialog.canceled.connect(_cancel_exchange)
 	details = Label.new()
 	details.name = "Details"
 	details.custom_minimum_size.x = 306
@@ -177,6 +225,10 @@ func _refresh() -> void:
 	if not designs.is_empty(): names.select(clampi(previous, 0, designs.size() - 1))
 	use_button.disabled = designs.is_empty() or load_error != OK
 	delete_button.disabled = use_button.disabled
+	export_button.disabled = use_button.disabled
+	rename_button.disabled = use_button.disabled
+	duplicate_button.disabled = use_button.disabled or designs.size() >= Library.MAX_DESIGNS
+	import_button.disabled = load_error != OK or designs.size() >= Library.MAX_DESIGNS
 	save_button.disabled = captured.is_empty() or load_error != OK
 	select_button.disabled = false
 	cancel_plans_button.disabled = captured_targets.is_empty()
@@ -216,14 +268,24 @@ func _begin_capture() -> void:
 	_refresh()
 	hud.set_status("Projekt: przeciągnij LPM wokół środków konstrukcji · PPM: anuluj")
 
+func _current_library_for_write() -> Dictionary:
+	var disk := Library.read_file()
+	if disk.error != OK or (not FileAccess.file_exists(Library.PATH) and not designs.is_empty()):
+		load_error = disk.error if disk.error != OK else ERR_FILE_NOT_FOUND
+		_refresh()
+		return {"error": load_error}
+	return disk
+
 func _save_capture() -> void:
 	if load_error != OK or captured.is_empty() or not world.can_issue_orders(): return
 	var caption := name_edit.text.strip_edges()
 	if not Library.valid_name(caption): details.text = "Podaj nazwę projektu (1–64 znaki)."; return
-	for design: Dictionary in designs:
+	var disk := _current_library_for_write()
+	if disk.error != OK: return
+	for design: Dictionary in disk.designs:
 		if design.name == caption: details.text = "Ta nazwa już istnieje. Wpisz inną nazwę."; return
-	if designs.size() >= Library.MAX_DESIGNS: details.text = "Biblioteka mieści najwyżej 64 projekty."; return
-	var updated := designs.duplicate(true)
+	if disk.designs.size() >= Library.MAX_DESIGNS: details.text = "Biblioteka mieści najwyżej 64 projekty."; return
+	var updated: Array = disk.designs.duplicate(true)
 	updated.append({"name": caption, "entries": captured.duplicate(true)})
 	var error := Library.write_file(updated)
 	if error != OK: details.text = "Zapis nie powiódł się (%d). Układ pozostaje zaznaczony." % error; return
@@ -237,10 +299,104 @@ func _save_capture() -> void:
 	_refresh_details()
 	hud.set_status("Projekt zapisany: " + caption)
 
+func _open_exchange(exporting: bool) -> void:
+	if load_error != OK or not world.can_issue_orders(): return
+	if exporting and (names.selected < 0 or names.selected >= designs.size()): return
+	if not exporting and designs.size() >= Library.MAX_DESIGNS: return
+	if is_instance_valid(rename_tool): rename_tool.cancel()
+	player.suspend_player_input()
+	_exchange_kind = 1 if exporting else 2
+	_exchange_design = designs[names.selected].duplicate(true) if exporting else {}
+	exchange_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE if exporting else FileDialog.FILE_MODE_OPEN_FILE
+	exchange_dialog.title = "Eksportuj projekt" if exporting else "Importuj projekt"
+	exchange_dialog.deselect_all()
+	exchange_dialog.invalidate()
+	if exporting: exchange_dialog.current_file = "blockhold-" + str(_exchange_design.name).validate_filename().left(48) + ".json"
+	var parent_size := Vector2i(get_viewport().get_visible_rect().size) if exchange_dialog.is_embedded() else get_window().size
+	var available := parent_size - Vector2i(40, 80)
+	exchange_dialog.size = Vector2i(mini(960, available.x), mini(560, available.y))
+	exchange_dialog.popup_centered()
+	exchange_dialog.get_ok_button().text = "Eksportuj" if exporting else "Importuj"
+	exchange_dialog.get_cancel_button().text = "Anuluj"
+
+func _cancel_library_dialogs() -> void:
+	_cancel_exchange()
+	if is_instance_valid(rename_tool): rename_tool.cancel()
+
+func _cancel_exchange() -> void:
+	_exchange_kind = 0
+	_exchange_design.clear()
+	if is_instance_valid(exchange_dialog): exchange_dialog.hide()
+
+func _exchange_file_selected(path: String) -> void:
+	var kind := _exchange_kind
+	var selected := _exchange_design.duplicate(true)
+	_cancel_exchange()
+	if kind == 0 or load_error != OK or not world.can_issue_orders(): return
+	if kind == 1:
+		var error := Exchange.write_file(selected, path)
+		if error != OK:
+			details.text = "Nie udało się wyeksportować projektu. Wybierz inną nazwę lub miejsce; istniejące pliki zachowano."
+			return
+		hud.set_status("Wyeksportowano projekt: " + str(selected.name))
+		return
+	var imported := Exchange.read_file(path)
+	if imported.error != OK:
+		details.text = "Nie można odczytać projektu. Wybierz plik JSON jednego projektu Blockhold. Biblioteka pozostaje bez zmian."
+		return
+	var disk := _current_library_for_write()
+	if disk.error != OK: return
+	var merged := Exchange.merge(disk.designs, imported.design)
+	if merged.error != OK:
+		details.text = "Nie można dodać projektu: biblioteka jest pełna lub dane projektu są nieprawidłowe."
+		return
+	var error := Library.write_file(merged.designs)
+	if error != OK:
+		details.text = "Nie udało się zapisać biblioteki. Import nie zmienił dotychczasowych projektów."
+		return
+	designs = merged.designs
+	_refresh()
+	names.select(designs.size() - 1)
+	_refresh_details()
+	hud.set_status("Zaimportowano projekt: " + str(merged.imported_name))
+
+func _duplicate_design() -> void:
+	if load_error != OK or names.selected < 0 or names.selected >= designs.size() or not world.can_issue_orders(): return
+	var selected: Dictionary = designs[names.selected].duplicate(true)
+	var disk := _current_library_for_write()
+	if disk.error != OK: return
+	var copied := Exchange.duplicate_saved(disk.designs, selected)
+	if copied.error != OK:
+		if copied.error in [ERR_DOES_NOT_EXIST, ERR_OUT_OF_MEMORY]:
+			designs = disk.designs
+			_refresh()
+		if copied.error == ERR_DOES_NOT_EXIST: details.text = "Projekt zmieniono lub usunięto poza grą. Wybierz ponownie; plik zachowano."
+		elif copied.error == ERR_OUT_OF_MEMORY: details.text = "Biblioteka mieści najwyżej 64 projekty. Usuń zbędny układ przed utworzeniem kopii."
+		else: details.text = "Nie można skopiować projektu. Dotychczasowe układy zachowano."
+		return
+	var error := Library.write_file(copied.designs)
+	if error != OK: details.text = "Nie udało się zapisać kopii. Bibliotekę i zaznaczony układ zachowano."; return
+	designs = copied.designs
+	_cancel()
+	_refresh()
+	names.select(copied.index)
+	_refresh_details()
+	hud.set_status("Utworzono kopię projektu: " + str(copied.copied_name))
+
 func _delete_design() -> void:
 	if load_error != OK or names.selected < 0 or not world.can_issue_orders(): return
-	var updated := designs.duplicate(true)
-	updated.remove_at(names.selected)
+	if names.selected >= designs.size(): return
+	var selected: Dictionary = designs[names.selected].duplicate(true)
+	var disk := _current_library_for_write()
+	if disk.error != OK: return
+	var index: int = disk.designs.find(selected)
+	if index < 0:
+		designs = disk.designs
+		_refresh()
+		details.text = "Projekt zmieniono lub usunięto poza grą. Wybierz ponownie; plik zachowano."
+		return
+	var updated: Array = disk.designs.duplicate(true)
+	updated.remove_at(index)
 	var error := Library.write_file(updated)
 	if error != OK: details.text = "Usunięcie nie powiodło się (%d)." % error; return
 	designs = updated
@@ -292,6 +448,7 @@ func _cancel() -> void:
 		name_edit.release_focus()
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(exchange_dialog) and exchange_dialog.visible: return
 	if world.enable_controls and world.can_issue_orders() and event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed:
 		var focused := get_viewport().gui_get_focus_owner()
 		if not focused is LineEdit and not focused is TextEdit:

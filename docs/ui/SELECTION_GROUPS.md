@@ -22,4 +22,4 @@ starszy zapis bez listy zaczyna bez nich.
 Próby obejmują ID, własność, migrację, odczyt świata, rzeczywisty plik ZSTD
 i prawdziwe przyciski/klawisze. GPU sprawdza dodawanie Shift, menu pauzy,
 fokus tekstu, recall po odczycie oraz układ przy wysokości 720 pikseli.
-[Podgląd](output/selection-groups.png).
+[Podgląd](../../output/selection-groups.png).

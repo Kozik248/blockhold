@@ -1,0 +1,15 @@
+{
+  "reviewed_images": {
+    ".godot\\training609-visible-front-gpu-reset29\\output\\natural-training-paid-army.png": "598782ca7d2570368d997b6d87a4abda7d41dd2e45bff5f9e929b40c02a5c488",
+    ".godot\\training609-visible-front-gpu-reset29\\output\\natural-training-terminal.png": "dac874e5c9607fbceddba6159d3a02107dc5af3a14fb626611bf84116325d68c",
+    ".godot\\training609-visible-front-gpu-reset29\\output\\natural-training-third-wave.png": "6130812868f87bd5f63926c5f9200e9340e0f1002b6642b43bca18e4eaa0539a"
+  },
+  "findings": [
+    "Paid formation and actual third-wave hostile rendered on current terrain",
+    "Terminal overlay visibly shows ZWYCI\u0118STWO,3/3waves,6defeated/6spawned,3soldiers,crystal70/100",
+    "Formation images hideHUD intentionally; terminal restoresHUD under result overlay"
+  ],
+  "native_contract_passed": false,
+  "native_failure": "One ordinary group Attack acceptance assertion failed; do not relabel full native suite PASS",
+  "whole_plan_completed": false
+}

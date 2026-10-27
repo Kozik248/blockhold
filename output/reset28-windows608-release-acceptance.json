@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "manifest": "output\\builds\\windows\\reset28-windows608-v3\\build-manifest.json",
+  "manifest_sha256": "ffb729e6002f2a134cd831c4ac2d662381b6e23514b781563ba21427ee42d16b",
+  "source_count": 608,
+  "headless_checks": 63,
+  "gpu_checks": 70,
+  "normal_pack_entries": 338,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset28-windows608-v3\\reset28-windows608-v3.zip",
+    "sha256": "d7fb6b1a5250fac9bc5bdcc6d58bb346b595e1102c68e704dddf510ae083fd08",
+    "bytes": 40398003
+  },
+  "evidence_sha256": "cdf88ed3b618761c07886ab881563e93b6c9b007a37d7ebb5b819854af676373",
+  "visual_review": "output\\reset28-windows608-visual-review.json",
+  "published": false,
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

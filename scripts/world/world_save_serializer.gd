@@ -122,7 +122,7 @@ static func serialize(world: VoxelWorldManager) -> Dictionary:
 		snapshot.tutorial_progress = world.tutorial_progress.serialize()
 	if world.wave_director != null:
 		snapshot.wave_director = world.wave_director.serialize()
-	if world.projectiles.count() > 0 or workers.any(func(record: Dictionary): return record.role == WorkerRole.ARCHER):
+	if world.projectiles.count() > 0 or workers.any(func(record: Dictionary): return WorkerRole.is_ranged(int(record.role))):
 		snapshot.projectile_state_version = 1
 		snapshot.projectiles = world.projectiles.serialize()
 	Blocks.Economy.augment_snapshot(snapshot)

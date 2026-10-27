@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Game.Rules.CombatRules::get_ArrowSpeedMultiplier": {
+      "rva": 1263044,
+      "facts": {
+        "diagnostic_rows": [
+          {
+            "op": "ldsfld",
+            "value": "Brix.Game.Rules.CombatRules::<ArrowSpeedMultiplier>k__BackingField",
+            "offset": 1
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 6
+          }
+        ]
+      }
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

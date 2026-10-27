@@ -109,7 +109,7 @@ Pomiary lokalne w Godot 4.7.2, seed 12345:
 
 Po pierwszej blokadzie działa ekran postępu. Są to pomiary tej maszyny, a nie gwarancja czasu na innych komputerach. W przebiegu GPU pierwsze przygotowanie shaderów i niedostępny katalog ich cache spowodowały jedną dłuższą klatkę podczas ładowania; kolejka chunków nie usuwa kosztu kompilacji shaderów.
 
-Rzeczywiste podglądy sceny: [wyspa z góry](output/monumental-island-overview.png) i [zwężający się spód](output/monumental-island-underside.png).
+Rzeczywiste podglądy sceny: [wyspa z góry](../../output/monumental-island-overview.png) i [zwężający się spód](../../output/monumental-island-underside.png).
 
 Pomiary i obrazy z uruchomionej sceny są zapisywane w `output/monumental-island-metrics.json` oraz `output/monumental-island-*.png`. Testy istniejących mechanik aktualizują granice oraz wielkości tablic bez zmiany ich intencji.
 

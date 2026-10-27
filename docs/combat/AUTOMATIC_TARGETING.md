@@ -50,7 +50,7 @@ w tym frakcje i geometrię kontaktu. Zachowano pierwszą czerwoną próbę
 przed implementacją oraz log błędu parsowania z pierwszego wydzielenia;
 pominięte odwołania do aktora poprawiono przed końcowym przebiegiem.
 
-[Wyniki](output/m5-auto-targeting-acceptance.json),
-[obraz GUI](output/automatic-targeting.png),
-[pierwszy błąd wydzielenia](output/m5-auto-targeting-extraction-error.zip).
+[Wyniki](../../output/m5-auto-targeting-acceptance.json),
+[obraz GUI](../../output/automatic-targeting.png),
+[pierwszy błąd wydzielenia](../../output/m5-auto-targeting-extraction-error.zip).
 To regresja etapu, a nie pełny ponowny przebieg 259 zestawów.

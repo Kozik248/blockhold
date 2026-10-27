@@ -35,8 +35,8 @@ bez kopii zasobów czy metod gry w śledzonych plikach projektu.
 semantyki pracy i zbioru. Nowy czytnik sprawdzono także na rzeczywistej
 instalacji. Testy referencji są niezależne od 247 zestawów Godota.
 
-[Dowód odczytu](output/m0-installed-plant-work.json),
-[testy i hashe narzędzi](output/m0-reference-work-tests.json),
+[Dowód odczytu](../../output/m0-installed-plant-work.json),
+[testy i hashe narzędzi](../../output/m0-reference-work-tests.json),
 [receptury krosna](REFERENCE_RECIPE_READER.md).
 
 
@@ -45,4 +45,4 @@ animationEventBoard.OnEvent. Ma osobny guard 2000 ms prowadzący do błędu;
 nie jest to okres produkcji. Czytnik odróżnia te wartości i nadal zapisuje
 elapsed_recipe_seconds=null. Nowe testy odrzucają obce źródło zdarzenia,
 niepoprawny timeout lub brak ścieżki błędu. Końcowy zestaw wszystkich
-czytników referencji ma 52 testy PASS: [raport](output/m0-reference-final-tests.json).
+czytników referencji ma 52 testy PASS: [raport](../../output/m0-reference-final-tests.json).

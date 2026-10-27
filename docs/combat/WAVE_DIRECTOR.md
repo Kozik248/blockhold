@@ -44,11 +44,11 @@ obu wyników, a także plik zapisu oraz wersję BH-002. Podglądy GPU sprawdzono
 Próba integracyjna przyspiesza zegary i zadaje kontrolowane obrażenia; nie jest
 ręcznym przejściem całej gospodarki ani pomiarem czasu uzbrojenia obrony.
 
-[Regresja CPU](output/m1-waves-regression.json),
-[kierownik](output/m1-waves-director.json),
-[integracja CPU](output/m1-waves-integration-second.json),
-[start/restart GPU](output/m1-waves-session-gpu.json),
-[wyniki GPU](output/m1-waves-gpu.json), [raporty i logi](output/m1-waves-logs.zip).
+[Regresja CPU](../../output/m1-waves-regression.json),
+[kierownik](../../output/m1-waves-director.json),
+[integracja CPU](../../output/m1-waves-integration-second.json),
+[start/restart GPU](../../output/m1-waves-session-gpu.json),
+[wyniki GPU](../../output/m1-waves-gpu.json), [raporty i logi](../../output/m1-waves-logs.zip).
 
 Pierwsze limity 180 s oraz diagnostyczne 120 s były za krótkie dla wielokrotnej
 odbudowy świata 128×64×128. Finalne próby integracji trwały 234 s CPU i 217 s GPU;

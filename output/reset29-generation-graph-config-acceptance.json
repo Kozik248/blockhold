@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "main_integrated": true,
+  "changed_files": [
+    "tests/world_generation_test.gd"
+  ],
+  "runtime_changed": false,
+  "groups": [
+    {
+      "group": "headless",
+      "selected": 3,
+      "passed": 3,
+      "summaries": [
+        [
+          "PASS: world generation (22 checks, 0 failures)."
+        ],
+        [
+          "PASS: dynamic gap clearance (33 checks,0 failures)"
+        ],
+        [
+          "PASS: gap jump physics and navigation suite (25 checks)."
+        ]
+      ]
+    }
+  ],
+  "evidence_sha256": "a272410ec1aa307a6676dd185b96d7ec3417317572cd6556bfad4b2b3bb9ed55",
+  "scope": "Corrected fixture with original semantic assertions preserved; not whole-plan acceptance",
+  "whole_plan_completed": false
+}

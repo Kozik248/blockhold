@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "report": ".godot\\current628-headless-reset32\\output\\reset32-current628-headless.json",
+      "selected": 310,
+      "passed": 310,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current628-gpu-reset32\\output\\reset32-current628-gpu.json",
+      "selected": 126,
+      "passed": 126,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current628-headless-reset32\\output\\reset32-current628-long-headless.json",
+      "selected": 5,
+      "passed": 4,
+      "failed": 1,
+      "source_changed": false
+    }
+  ],
+  "total": 441,
+  "failed": 1,
+  "sources": 628,
+  "scope": "All registered native CPU/GPU/long suites of frozen628; not export or natural full-party acceptance, not whole plan.",
+  "evidence_sha256": "0fd0959bb25d1bc1e59e7e7692f0a802da62cf2d58d09764e03c351d204c2cba",
+  "whole_plan_completed": false
+}

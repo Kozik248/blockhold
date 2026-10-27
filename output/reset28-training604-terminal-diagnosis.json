@@ -1,0 +1,41 @@
+{
+  "base_cell": "(33, 40, 63)",
+  "crystal_health": 0,
+  "crystal_position": "(25.5, 41.0, 55.5)",
+  "defend_radius": 6.0,
+  "enemies": [
+    {
+      "cell": "(33, 40, 63)",
+      "health": 55.0,
+      "id": 490,
+      "position": "(25.52058, 41.00088, 55.50042)"
+    }
+  ],
+  "knights": [
+    {
+      "cell": "(39, 41, 62)",
+      "distance_from_guard": 6.14430665969849,
+      "distance_to_enemy": 6.12022638320923,
+      "enemy_id": 490,
+      "guard_world": "(31.5, 42.0, 54.5)",
+      "health": 40.0,
+      "inside_defend": false,
+      "order": {
+        "cell": "(39, 41, 62)",
+        "kind": 3,
+        "target_id": 0,
+        "version": 1
+      },
+      "position": "(31.47511, 42.00088, 54.5)",
+      "valid_enemy": true,
+      "visible": true,
+      "worker_id": 215
+    }
+  ],
+  "load_error": 0,
+  "loading_complete": true,
+  "scope": "Read-only domain checks on actual restored terminal604 defeat, simulation paused. Not proof of which earlier change caused loss.",
+  "tree_paused": true,
+  "original_final_var_sha256": "0af4ce4ce670f556b3a4d534bd70545c80e70ce3c505a37e2dd6f8efff22e9fa",
+  "matches_original_archived_var": true
+}

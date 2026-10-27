@@ -36,4 +36,4 @@ pozostały cel, wznawiają i uzyskują dokładnie sześć kłód. Drzewo poza ob
 pozostaje. GPU sprawdza prawdziwy Alt/drag/release, panel zleceń, pauzę/wznowienie/
 usunięcie oraz anulowanie nad HUD i po utracie wejścia. Regresje zachowują
 pojedyncze ścinanie, intencje, produkcję, selekcję i wcześniejsze kolejki.
-[Podgląd gestu](output/chop-area.png).
+[Podgląd gestu](../../output/chop-area.png).

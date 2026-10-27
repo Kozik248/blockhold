@@ -1,0 +1,51 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1650
+
+SCRIPT ERROR: Parse Error: Could not find type "VoxelWorldManager" in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:35)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "world" variable because the value doesn't have a set type.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:35)
+SCRIPT ERROR: Parse Error: Could not find type "PlayerController" in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:37)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "controller" variable because the value doesn't have a set type.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:37)
+SCRIPT ERROR: Parse Error: Could not find type "WorkerAI" in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:39)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "worker" variable because the value doesn't have a set type.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:39)
+SCRIPT ERROR: Parse Error: Identifier "WorkerAI" not declared in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:40)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "extra_worker".
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:43)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "civilian" variable because the value doesn't have a set type.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:43)
+SCRIPT ERROR: Parse Error: Could not find type "MainHUD" in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:44)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "hud" variable because the value doesn't have a set type.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:44)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "panel" variable because the value doesn't have a set type.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:52)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "buttons" variable because the value doesn't have a set type.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:54)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "enemy" variable because the value doesn't have a set type.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:69)
+SCRIPT ERROR: Parse Error: Identifier "WorkerAI" not declared in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:81)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "rack" variable because the value doesn't have a set type.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:83)
+SCRIPT ERROR: Parse Error: Identifier "WorkerAI" not declared in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:90)
+SCRIPT ERROR: Parse Error: Identifier "WorkerAI" not declared in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:90)
+SCRIPT ERROR: Parse Error: Identifier "WorkerAI" not declared in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:91)
+SCRIPT ERROR: Parse Error: Identifier "WorkerAI" not declared in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:91)
+SCRIPT ERROR: Parse Error: Identifier "WorkerAI" not declared in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:96)
+SCRIPT ERROR: Parse Error: Identifier "WorkerAI" not declared in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:96)
+SCRIPT ERROR: Parse Error: Identifier "WorkerAI" not declared in the current scope.
+   at: GDScript::reload (D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd:99)
+ERROR: Failed to load script "D:/GoDot/blockhold/.godot/unit_order_rearm_trace_reset30.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

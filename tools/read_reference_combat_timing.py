@@ -156,9 +156,23 @@ def read_reference(installation: Path, checks=None, selectors=None, assembly_nam
         for ins in read_method_body_from_bytes(pe.get_data(method.Rva)).instructions:
             if ins.opcode.name=='nop':continue
             row={'op':ins.opcode.name,'value':resolve(ins.operand),'offset':ins.offset}
-            if isinstance(ins.operand,Token) and ins.opcode.name in ('call','callvirt','ldftn'):
+            if isinstance(ins.operand,Token) and ins.opcode.name in ('call','callvirt','ldftn','newobj'):
                 member=row_for(ins.operand)
                 if hasattr(member,'Signature'):row['signature']=member.Signature.value.hex()
+                if ins.operand.table==43:
+                    blob=pe.net.mdtables.MethodSpec.rows[ins.operand.rid-1].Instantiation.value
+                    if not isinstance(blob,bytes) or not 2<=len(blob)<=2048 or blob[0]!=10:raise ValueError('Invalid generic method instantiation')
+                    row['generic_signature']=blob.hex()
+                    if blob[:3] in (b'\x0a\x01\x12',b'\x0a\x01\x11'):
+                        suffix=blob[3:]
+                        if not suffix:raise ValueError('Missing generic type token')
+                        first=suffix[0]
+                        size=1 if first<128 else 2 if first<192 else 4 if first<224 else 0
+                        if len(suffix)!=size or size==0:raise ValueError('Invalid generic type token')
+                        encoded=first if size==1 else ((first&63)<<8)|suffix[1] if size==2 else ((first&31)<<24)|(suffix[1]<<16)|(suffix[2]<<8)|suffix[3]
+                        table={0:2,1:1,2:27}.get(encoded&3)
+                        if table is None or encoded>>2==0:raise ValueError('Invalid generic type reference')
+                        row['generic_type']=resolve(Token((table<<24)|(encoded>>2)))
                 if ins.opcode.name=='ldftn' and hasattr(member,'Rva'):row['target_rva']=member.Rva
             rows.append(row)
         facts[full]={'rva':method.Rva,'facts':check(rows)}

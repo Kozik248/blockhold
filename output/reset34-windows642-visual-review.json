@@ -1,0 +1,30 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows642-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png",
+      "sha256": "c7a8080987a1191c512fe268236477ffa80d0d5615e5bb57a249609913285c2f"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows642-current-v1\\evidence\\smoke-gpu\\exported-game.png",
+      "sha256": "a0061eb25ec164946b51f8c615119103bf15b2e8b3f717261b195e0a5ba0b36c"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows642-current-v1\\evidence\\smoke-gpu\\exported-siege.png",
+      "sha256": "cf98a7a35e320cdfbbba3a90f6ae79f5e208c0039fb97aad46c4a1f04f634feb"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows642-current-v1\\evidence\\smoke-gpu\\exported-training-details.png",
+      "sha256": "b0365e5e1963161316d962119faec2a5493925f7d6eca0c8f120aa783d9ea90e"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows642-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png",
+      "sha256": "7b8a1ce45faadc3c15b85995d25741bb820bc1063bb85f1e7bda57f374298476"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows642-current-v1\\evidence\\normal-boot\\frame00000011.png",
+      "sha256": "d68bcc5ae9ce78184c0e634d56b61e2c41674e300a220d4f12a37899bf8f3cec"
+    }
+  ],
+  "observations": "All6 actual captures inspected: five-island archipelago, siege bottleneck, saved pause, Training details/menu with compact Map arrows, normal Sandbox startup with accessible scroll. No FPS/secondPC/fullplan claim."
+}

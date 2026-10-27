@@ -10,4 +10,4 @@ Native zakrywa cały główny viewport nieprzezroczystą różową nakładką, a
 
 Odbiór:13 profili kandydata i13 głównych PASS/537 źródeł, świeży eksport92. Nie ponawiano całej bieżącej macierzy ani2long. Pełne M3/M11 i cały plan pozostają otwarte.
 
-[Odbiór](output/resume-2026-10-21-reset17-save-preview-acceptance.json).
+[Odbiór](../../output/resume-2026-10-21-reset17-save-preview-acceptance.json).

@@ -25,7 +25,7 @@ query cost under concurrent test load; they do not establish total AI/FPS improv
 Named metric copies are output/reset6-unit-sight-query-metrics.json and the -32 variant.
 
 Verification:32 main CPU/GPU game profiles PASS on422 source hashes, followed by3
-profiles after the runner-only change to423. [Acceptance](output/reset7-promotion-acceptance.json),
-[archive](output/reset7-promotion-evidence.zip). Both source_changed=false. The full
+profiles after the runner-only change to423. [Acceptance](../../output/reset7-promotion-acceptance.json),
+[archive](../../output/reset7-promotion-evidence.zip). Both source_changed=false. The full
 current217CPU/72GPU run is separate. Historical design notes were preserved in
 .godot/reset7-docs-before.

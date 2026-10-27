@@ -1,0 +1,9 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] map_preset_input_test.gd (50,65s)
+CHECKPOINT gpu 1/4 map_preset_input_test.gd PASS
+PASS [1/1] menu_scroll_render_test.gd (32,07s)
+CHECKPOINT gpu 2/4 menu_scroll_render_test.gd PASS
+PASS [1/1] menu_version_render_test.gd (11,11s)
+CHECKPOINT gpu 3/4 menu_version_render_test.gd PASS
+PASS [1/1] world_seed_render_test.gd (46,25s)
+CHECKPOINT gpu 4/4 world_seed_render_test.gd PASS

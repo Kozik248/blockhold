@@ -1,0 +1,21 @@
+{
+  "status": "INTEGRATED_TEST_FIXTURE_CPU_GPU_PASS",
+  "results": [
+    {
+      "group": "headless",
+      "checks": 24,
+      "passed": true
+    },
+    {
+      "group": "gpu",
+      "checks": 36,
+      "passed": true
+    }
+  ],
+  "source_count": 606,
+  "runtime_changed": false,
+  "evidence_sha256": "556389a9a5a982f4edb3f2a2137cfecb3066af80fadc6973ce272b1e853263be",
+  "visual_review": "Actual GPU route PNG reviewed: two-cell trench visible, full Brak drogi diagnosis and command/logistics panels readable.",
+  "scope": "Unavailable-route case now uses two-cell trench; bridge restores both cells. Added positive paid-task claim across legal one-cell jump. Original assertions retained, new mechanic not disabled.",
+  "whole_plan_completed": false
+}

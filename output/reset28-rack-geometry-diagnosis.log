@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+FAIL: rack selection ray is outside HUD
+RACK_POINT (710.9999, 344.9309) PANELS {"BottomBar":{"blocks_rack":false,"rect":"[P: (230.0, 641.0), S: (962.0, 139.0)]","visible":true},"BuildSidebar":{"blocks_rack":false,"rect":"[P: (16.0, 24.0), S: (88.0, 493.0)]","visible":true},"FirstGameHelp":{"blocks_rack":false,"rect":"[P: (112.0, 24.0), S: (354.0, 59.0)]","visible":false},"Panel":{"blocks_rack":false,"rect":"[P: (1027.0, 24.0), S: (379.0, 242.0)]","visible":true},"TaskList":{"blocks_rack":false,"rect":"[P: (230.0, 527.0), S: (962.0, 104.0)]","visible":true},"UnitOrders":{"blocks_rack":true,"rect":"[P: (112.0, 322.0), S: (650.0, 195.0)]","visible":true}}
+RACK_SCALE 0.75 rect=[P: (778.0, 362.3333), S: (340.0, 342.0)] minimum=(340.0, 342.0) viewport=[P: (0.0, 0.0), S: (1896.0, 1066.667)] visible=true
+RACK_SCALE 1.0 rect=[P: (541.0, 229.0), S: (340.0, 342.0)] minimum=(340.0, 342.0) viewport=[P: (0.0, 0.0), S: (1422.0, 800.0)] visible=true
+RACK_SCALE 1.25 rect=[P: (398.8, 149.0), S: (340.0, 342.0)] minimum=(340.0, 342.0) viewport=[P: (0.0, 0.0), S: (1137.6, 640.0)] visible=true
+RACK_SCALE 1.5 rect=[P: (304.0, 95.66666), S: (340.0, 342.0)] minimum=(340.0, 342.0) viewport=[P: (0.0, 0.0), S: (948.0, 533.3333)] visible=true

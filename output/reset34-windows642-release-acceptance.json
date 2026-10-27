@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 642,
+  "manifest": "output\\builds\\windows\\reset34-windows642-current-v1\\build-manifest.json",
+  "manifest_sha256": "5733ff05de5bf45642e707746715e0867c1f7a66707cdf8a05fa03bb24cb6fd2",
+  "main_sources_match": true,
+  "main_runtime_matches": true,
+  "cpu_checks": 84,
+  "gpu_checks": 91,
+  "additional_compiled_preset_checks_per_renderer": 6,
+  "normal_pack_entries": 346,
+  "normal_boot_frames": 12,
+  "reviewed_images": 6,
+  "change_notes_verified": true,
+  "audio_provenance_verified": true,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows642-current-v1\\reset34-windows642-current-v1.zip",
+    "sha256": "e29a70c5233fce6895585a2098cd36c9bc8264bad97bfce20560a7fe3b4c0e42",
+    "bytes": 40421530
+  },
+  "evidence_sha256": "c8e88394f613610e2230f6c757aa04067f37ebd2822cf1ded22ddfda13419ab0",
+  "published": false,
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

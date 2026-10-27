@@ -39,9 +39,9 @@ dwóch oryginalnych materiałów. GPU wykonuje rzeczywisty prostokąt, przycisk,
 R, hover, LPM, skróty i Load; panel przewija się w dostępnej wysokości 720p.
 
 Próby: `blueprint_move_test.gd`, `blueprint_move_physics_test.gd`,
-`blueprint_move_input_test.gd`. [Odbiór](output/m4-move-acceptance.json),
-[logi](output/m4-move-logs.zip), [podgląd](output/blueprint-move-preview.png),
-[panel](output/blueprint-move.png).
+`blueprint_move_input_test.gd`. [Odbiór](../../output/m4-move-acceptance.json),
+[logi](../../output/m4-move-logs.zip), [podgląd](../../output/blueprint-move-preview.png),
+[panel](../../output/blueprint-move.png).
 
 Dodano [warstwy, ściany i obwody](BUILD_SHAPES.md). Infrastruktura bram
 i mostów oraz dojście do dużych zamków pozostają dalszym zakresem M4.

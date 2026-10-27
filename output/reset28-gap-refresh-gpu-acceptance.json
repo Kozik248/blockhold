@@ -1,0 +1,12 @@
+{
+  "status": "FOCUSED_GPU_PASS_VISUAL_REVIEWED",
+  "suites": 2,
+  "passed": 2,
+  "source_count": 604,
+  "metadata_count": 553,
+  "source_changed": false,
+  "evidence_sha256": "50ff9129f3666f5e3c7f7c7612275cb179b66df22af1836875c834f996d2c227",
+  "visual_review": "output/reset28-gap-refresh-visual-review.json",
+  "scope": "Same604 production runtime as integrated jump refresh, separate controlled GPU fixtures. Full frozen603 matrix and natural604 CPU still separate.",
+  "whole_plan_completed": false
+}

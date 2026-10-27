@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "passed": true,
+  "tests": 609,
+  "focused_new_tests": 17,
+  "wall_seconds": 7.396,
+  "game_sources_unchanged": true,
+  "game_sources": 625,
+  "reference_runtime_observed": false,
+  "effective_units_verified": false,
+  "reference_report_count": 29,
+  "reference_source_count": 70,
+  "source_sha256": {
+    "tools/read_reference_job_modifiers.py": "1d6b25318d03e2b31b3538930b6c7715fe575f851680e29f171bf75ade1bdac9",
+    "tests/test_reference_job_modifiers.py": "7a68e8c94b850be7aa7a9666d738d86efc08711b66948ff386d15334481cf8ce",
+    "tools/build_reference_evidence_index.py": "d0fafac54cb5a5ea40a3fd0384c46744211e02026cf503c0e2dfd7ac7e02c2e5",
+    "output/m0-installed-job-modifiers-reset31.json": "91c7b0d860f20d8e47988f2e604bff79fc65ca939861013ebf5448ab900a6fb4",
+    "output/m0-installed-job-modifiers.json": "91c7b0d860f20d8e47988f2e604bff79fc65ca939861013ebf5448ab900a6fb4",
+    "output/reference-evidence-index.json": "754c38a939402d8a85badf926c1769d0ff35e760e1eff92247b914c15bdfbe08",
+    "output/reference-evidence-index.md": "8244f9aeb6a12c1fc3384640b347d22959ea4856913018492932fe013de4f438",
+    "docs/reference/REFERENCE_JOB_MODIFIERS.md": "04d5de01735c5707c328b671d3cc3617352f61f94f0abc8a81e0b9ab5c1364ae",
+    "output/reset31-python-with-job-modifiers.log": "bf1d848a4f0362cb5dd3dfae080b4058a8c9ccdb50ad03b846cbc4c3200f75c9"
+  },
+  "archive": "output/reset31-job-modifiers-reference-evidence.zip",
+  "whole_plan_completed": false
+}

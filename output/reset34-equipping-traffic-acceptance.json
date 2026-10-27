@@ -1,0 +1,80 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 644,
+  "auxiliary_count": 593,
+  "focused_cpu_suites": 13,
+  "focused_gpu_suites": 4,
+  "new_cpu_checks": 13,
+  "new_gpu_checks": 14,
+  "fresh_natural_cpu_checks": 128,
+  "fresh_natural_gpu_checks": 129,
+  "fresh_natural_paid_sword_id": 246,
+  "reviewed_images": 5,
+  "summaries": {
+    "equipping_traffic_physics_test.gd": [
+      "PASS: equipping traffic courtesy (13 checks, 0 failures)."
+    ],
+    "rearm_command_test.gd": [
+      "PASS: rearm commands/rack identity (24 checks, 0 failures)."
+    ],
+    "equipment_identity_physics_test.gd": [
+      "PASS: equipment identity physics (19 checks, 0 failures)."
+    ],
+    "equipment_loadout_physics_test.gd": [
+      "PASS: equipment loadout physics (43 checks, 0 failures)."
+    ],
+    "worker_traffic_siding_physics_test.gd": [
+      "PASS: worker traffic siding native (9 checks, 0 failures)."
+    ],
+    "worker_traffic_return_physics_test.gd": [
+      "PASS: worker traffic return native (24 checks, 0 failures)."
+    ],
+    "worker_traffic_cycle_physics_test.gd": [
+      "PASS: worker traffic cycle native (8 checks, 0 failures)."
+    ],
+    "worker_traffic_haul_physics_test.gd": [
+      "PASS: worker traffic haul physics (5 checks, 0 failures)."
+    ],
+    "military_traffic_siding_physics_test.gd": [
+      "PASS: paid military junction (42 checks,0 failures)."
+    ],
+    "hold_position_physics_test.gd": [
+      "PASS: hold position paid contact (25 checks,0 failures)."
+    ],
+    "hold_ranged_physics_test.gd": [
+      "PASS: hold ranged physical round (19 checks,0 failures)."
+    ],
+    "defend_occupied_anchor_physics_test.gd": [
+      "PASS: defend occupied anchor (20 checks,0 failures)"
+    ],
+    "combat_group_contact_physics_test.gd": [
+      "PASS: physical group melee contacts (35 checks,0 failures)."
+    ],
+    "equipping_traffic_render_test.gd": [
+      "PASS: equipping traffic courtesy (14 checks, 0 failures)."
+    ],
+    "military_traffic_siding_render_test.gd": [
+      "PASS: paid military junction (43 checks,0 failures)."
+    ],
+    "worker_traffic_return_render_test.gd": [
+      "PASS: worker traffic return native (27 checks, 0 failures)."
+    ],
+    "equipment_loadout_render_test.gd": [
+      "PASS: equipment loadout physics (44 checks, 0 failures)."
+    ],
+    "natural_first_defender_test.gd": [
+      "PASS: natural first defender (128 checks,0 failures)"
+    ],
+    "natural_first_defender_render_test.gd": [
+      "PASS: natural first defender (129 checks,0 failures)"
+    ]
+  },
+  "canonical_manifest": "output\\reset34-current644-equipping-traffic-manifest.json",
+  "canonical_manifest_sha256": "c088dbb661214664a93c5c0dd68709006e861ed4052b419d08608f0cada0b868",
+  "source_archive_sha256": "8297399f7092408600bb5b8c45ba5c9e859d589f984d59bb5378e528803b3857",
+  "evidence_sha256": "603731a971e162c0d743e7a3205acd0a70baf1690dc97653c4c62f3a42df42c5",
+  "historical628_exact_transient_cause_proven": false,
+  "controlled_rearm_deadlock_proven_and_resolved": true,
+  "whole_plan_completed": false
+}

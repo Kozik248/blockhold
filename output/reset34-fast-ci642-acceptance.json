@@ -1,0 +1,98 @@
+{
+  "completed": true,
+  "passed": true,
+  "suites": 28,
+  "prior_default_suites_retained": 26,
+  "additional_map_suites": 2,
+  "source_count": 642,
+  "wrapper_sha256": "843e6dababebefeb1b1370a605ec9664739a003897fe78686704253aa0e7bc71",
+  "evidence_sha256": "40066d12978ac33c1147d4b7f919f0bd09b73f034d5dda3cef9241836209d5b7",
+  "suite_summaries": {
+    "blueprint_duplicate_test.gd": [
+      "PASS: duplicate saved project (28 checks, 0 failures)."
+    ],
+    "blueprint_exchange_test.gd": [
+      "PASS: blueprint exchange (32 checks,0 failures)."
+    ],
+    "blueprint_library_recovery_test.gd": [
+      "PASS: library recovery (12 checks, 0 failures)."
+    ],
+    "blueprint_library_test.gd": [
+      "PASS: blueprint library (38 checks, 0 failures)."
+    ],
+    "blueprint_rename_test.gd": [
+      "PASS: blueprint rename (40 checks, 0 failures)."
+    ],
+    "blueprint_stale_library_test.gd": [
+      "PASS: stale library (18 checks, 0 failures)."
+    ],
+    "combat_group_contact_physics_test.gd": [
+      "PASS: physical group melee contacts (35 checks,0 failures)."
+    ],
+    "defend_occupied_anchor_physics_test.gd": [
+      "PASS: defend occupied anchor (20 checks,0 failures)"
+    ],
+    "economy_catalog_test.gd": [
+      "PASS: economy catalog (30 checks, 0 failures)."
+    ],
+    "escrow_exit_physics_test.gd": [
+      "PASS: escrow exit lifecycle (30 checks,0 failures)."
+    ],
+    "fetch_access_physics_test.gd": [
+      "PASS: changed fetch contact (19 checks,0 failures)."
+    ],
+    "furnace_lifecycle_physics_test.gd": [
+      "PASS: furnace interruptions and capacity (92 checks, 0 failures)."
+    ],
+    "game_command_test.gd": [
+      "PASS: game commands/identity (31 checks, 0 failures)."
+    ],
+    "game_session_test.gd": [
+      "PASS: game session (50 checks, 0 failures)."
+    ],
+    "halberdier_loadout_physics_test.gd": [
+      "PASS: halberdier loadout physics (53 checks, 0 failures)."
+    ],
+    "hold_position_physics_test.gd": [
+      "PASS: hold position paid contact (25 checks,0 failures)."
+    ],
+    "hold_ranged_physics_test.gd": [
+      "PASS: hold ranged physical round (19 checks,0 failures)."
+    ],
+    "hold_tutorial_physics_test.gd": [
+      "PASS: paid Hold tutorial progress (14 checks,0 failures)."
+    ],
+    "invasion_profile_flow_test.gd": [
+      "PASS: CPU training menu/save/restart flow (32 checks,0 failures)."
+    ],
+    "invasion_profile_values_test.gd": [
+      "PASS: registered invasion profile values (36 checks,0 failures)."
+    ],
+    "invasion_profile_world_test.gd": [
+      "PASS: profiled world save contract (17 checks,0 failures)."
+    ],
+    "map_preset_cancel_test.gd": [
+      "PASS: map preset canceled selection (4 checks, 0 failures)."
+    ],
+    "map_preset_test.gd": [
+      "PASS: portable generated map preset (60 checks, 0 failures)."
+    ],
+    "prefab_catalog_test.gd": [
+      "PASS: prefab catalogue (150 checks)."
+    ],
+    "save_entities_test.gd": [
+      "PASS: save entity checkpoints (34 checks, 0 failures)."
+    ],
+    "tutorial_progress_test.gd": [
+      "PASS: tutorial progress (27 checks, 0 failures)."
+    ],
+    "unit_order_test.gd": [
+      "PASS: unit orders (26 checks, 0 failures)."
+    ],
+    "wave_director_test.gd": [
+      "PASS: wave director (33 checks, 0 failures)."
+    ]
+  },
+  "all_headless": true,
+  "whole_plan_completed": false
+}

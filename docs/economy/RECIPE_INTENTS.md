@@ -41,4 +41,4 @@ interfejs kolejki, koperty poleceń i migracje zapisów. To testy etapu,
 nie pełna regresja całego projektu. Oryginalne błędy kompilacji walidatora
 i asercji wielkości liter zachowano w archiwum; raport wybiera najnowszy
 kompletny przebieg dla każdego profilu.
-[Wyniki](output/m3-recipe-intent-acceptance.json).
+[Wyniki](../../output/m3-recipe-intent-acceptance.json).

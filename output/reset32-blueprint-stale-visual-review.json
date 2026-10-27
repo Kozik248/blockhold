@@ -1,0 +1,18 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "name": "blueprint-stale-conflict.png",
+      "bytes": 278628,
+      "sha256": "3E5751AC939D074E92AEFF97F3785AB6069A37B232D91395B3EEDEBD8C1CA30E",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-stale-library-red-reset32\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-000142-495\\blueprint_stale_library_input_test\\artifacts\\blueprint-stale-conflict.png"
+    },
+    {
+      "name": "blueprint-stale-corrupt.png",
+      "bytes": 279421,
+      "sha256": "E7A8763A41F6E90B9106EE8BB0AEC9BDD3F5EF5BD03B36D4D9A8B77DFB1F1501",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-stale-library-red-reset32\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-000142-495\\blueprint_stale_library_input_test\\artifacts\\blueprint-stale-corrupt.png"
+    }
+  ],
+  "observations": "Conflict explanation readable; changed selection retained. Corrupt-library warning visible, writes disabled. Actual Save/Delete mouse clicks tested; 1280x720. No full visual or whole-plan claim."
+}

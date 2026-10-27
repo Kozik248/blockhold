@@ -1,0 +1,42 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "path": ".godot\\arbalist-final-reset30\\.godot\\regression\\20261026-103057-773\\arbalist_projectile_render_test\\artifacts\\arbalist-projectile.png",
+      "sha256": "27460584ddb4c831b4672852cedeeea3f57dd8fb932db634de73265a996610ea"
+    },
+    {
+      "path": ".godot\\arbalist-final-reset30\\.godot\\regression\\20261026-103248-382\\mixed_ranged_classes_render_test\\artifacts\\mixed-ranged-classes.png",
+      "sha256": "ad237b1f8f9f2b7a5f0eab28cda312093bfcf9b4b04fe9b852ede4f47ce24a1a"
+    },
+    {
+      "path": ".godot\\arbalist-final-reset30\\.godot\\regression\\20261026-103248-382\\mixed_ranged_classes_render_test\\artifacts\\mixed-ranged-formation.png",
+      "sha256": "2c787f36ac0e49901274397169eb36c08273ed066d39847e9834d5f2482f1606"
+    },
+    {
+      "path": ".godot\\arbalist-final-reset30\\.godot\\regression\\20261026-103429-391\\hold_arbalist_render_test\\artifacts\\hold-arbalist.png",
+      "sha256": "ee8d704e7e9b9cedd721fd11ae28ba1996f86792f5ea81976675932fe1df1f89"
+    },
+    {
+      "path": ".godot\\arbalist-final-reset30\\.godot\\regression\\20261026-103551-336\\archer_projectile_render_test\\artifacts\\archer-projectile.png",
+      "sha256": "d9a67d88efeea07ec18e5490f516a09f2608629893a756964e0c46283da44a9f"
+    },
+    {
+      "path": ".godot\\arbalist-final-reset30\\.godot\\regression\\20261026-103725-423\\equipment_loadout_render_test\\artifacts\\equipment-loadout.png",
+      "sha256": "2fcd43b9e1ff15414266f32ca1cbdcdc5153d1f8c46cd85bddeeaaf11bb4946f"
+    },
+    {
+      "path": ".godot\\arbalist-final-reset30\\.godot\\regression\\20261026-103806-654\\equipment_health_bonus_render_test\\artifacts\\equipment-health-bonus.png",
+      "sha256": "923078e886ba149154ab8d2729e37364ddc8f79349cb0eb6b59cb6194bc4ab47"
+    },
+    {
+      "path": ".godot\\arbalist-final-reset30\\.godot\\regression\\20261026-103910-556\\ammunition_capacity_render_test\\artifacts\\ammunition-capacity.png",
+      "sha256": "0b4a0db48444f144f0858e1493c29ee72b356d0b31c3852041373a5843b79378"
+    },
+    {
+      "path": ".godot\\arbalist-final-reset30\\.godot\\input-layout-settle\\.godot\\regression\\20261026-104449-413\\unit_order_input_test\\artifacts\\unit-orders.png",
+      "sha256": "e1841176f19856f6db1694dc9513db24e909e77c48ee0592444724128ad6c375"
+    }
+  ],
+  "notes": "All nine successful immutable PNG artifacts viewed: distinct bow/crossbow, actual four-body HUD-free formation, class selection with matching immediate explanation, held crossbow after Load, old gear/health/ammo compatibility, real order panel. Fixture HUD may occlude bodies; separate formation image explicitly isolates body review. Not natural-party or reference-animation acceptance."
+}

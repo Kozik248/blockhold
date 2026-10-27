@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "passed": true,
+  "tests": 668,
+  "new_tests": 12,
+  "actual_static_methods": 7,
+  "reference_reports": 34,
+  "reference_sources": 70,
+  "runtime_observed": false,
+  "actual_mode_clock": null,
+  "serialization_attribute_registration_verified": false,
+  "game_timing_changed": false,
+  "evidence_sha256": {
+    "tools/read_reference_lua_timer_mutators.py": "995c18ccfd64c6a43d53d20949140e5a60916e0eb8f9509db579685446e3ab91",
+    "tests/test_reference_lua_timer_mutators.py": "15b5564795c47cd36181372b9a5c9cb6904020a8c15e94bd975c179d57f61f9d",
+    "tools/build_reference_evidence_index.py": "22894ba0f454f7d2c52826914bb6df0d06eb98c4ae8ffd40c4ab82a769cd3a9b",
+    "output/m0-installed-lua-timer-mutators.json": "d8dc2ba041c54fb9aa4036cc69f92e1ecef48e016b2d521a878da95ecfc7b6b5",
+    "output/reference-evidence-index.json": "48550c9733b87a00fec9edc1ce89dbf7faa53b42a8a6f1564c6a2357be945af1",
+    "output/reference-evidence-index.md": "4e2cb1c5ae5cb70dc2f016c8567304c23ea34f2ec8c1e5081a287eaa1f1e3d09",
+    "output/reset33-python-with-mutators.log": "8018b062678a006d9df349598bc302f680961ab64581078a5a05c38a95d85391"
+  },
+  "archive_sha256": "290da9bad8d051d96171a78ce94c7bd181d374609c92994278b48a060129c963"
+}

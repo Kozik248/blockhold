@@ -128,7 +128,7 @@ mechanizmem odtwarzania ruchu, a następnie jednostka wraca do autonomii.
    zostanie anulowany, a zaznaczenie pozostanie bez zmian.
 7. Dla próby spadania usuń podporę przez Shift+LPM podczas marszu.
 
-![Zaznaczona grupa i prostokąt w rzeczywistym rendererze](output/rts-selection.png)
+![Zaznaczona grupa i prostokąt w rzeczywistym rendererze](../../output/rts-selection.png)
 
 ## Weryfikacja
 

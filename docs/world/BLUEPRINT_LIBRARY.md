@@ -43,9 +43,9 @@ kolizje, ID, inna mapa i uszkodzony plik), `blueprint_library_physics_test.gd`
 `blueprint_library_input_test.gd` (prawdziwe zaznaczenie, nazwa, R, hover, LPM,
 PPM, anulowanie, zapis i układ 720p).
 
-[Odbiór](output/m4-library-acceptance.json), [logi](output/m4-library-logs.zip),
-[biblioteka](output/blueprint-library.png),
-[podgląd grupy](output/blueprint-library-preview.png).
+[Odbiór](../../output/m4-library-acceptance.json), [logi](../../output/m4-library-logs.zip),
+[biblioteka](../../output/blueprint-library.png),
+[podgląd grupy](../../output/blueprint-library-preview.png).
 
 Dodano [cofanie, ponawianie i anulowanie planów](BLUEPRINT_HISTORY.md).
 

@@ -1,0 +1,814 @@
+{
+  "links_repaired": 958,
+  "documents": 134,
+  "targets_verified_existing": true,
+  "runtime_sources_unchanged": true,
+  "backup": "output\\reset28-before-doc-output-link-rebase.zip",
+  "files": [
+    {
+      "path": "docs/ai/HOLD_POSITION.md",
+      "links": 1,
+      "before_sha256": "b5a2acf689ced7eeb36c5d3d86c84f47426c416bedd56276a0ba4fd7579ce6ba",
+      "after_sha256": "0b65a3aa2d79560ac4d3acb191419079b303f1959fa1b79fac77b50c6f50eb16"
+    },
+    {
+      "path": "docs/ai/HUMANOID_RIG.md",
+      "links": 4,
+      "before_sha256": "b5809a6f056dc933283bf81ed106cfcc74d78011edc115941fc8ffd5ddee1c9c",
+      "after_sha256": "55479bf1dbea329444be1a27ab87d5a51c240e4680224343d5f6b7bc6ed31ef8"
+    },
+    {
+      "path": "docs/ai/MARKER_CREW_CHECKPOINT.md",
+      "links": 2,
+      "before_sha256": "1a29cc19bb16123b4a32bd02dcd91f9e932e6f51afc075b936fda9f670869be7",
+      "after_sha256": "42dadcc01aaa69344a0704ef2cd5e3fe5d875df20a75a71dfa37ae3bea73dca0"
+    },
+    {
+      "path": "docs/ai/MARKER_STAFFING.md",
+      "links": 2,
+      "before_sha256": "94ccfd2f5b684c10365df7b989546eb1fb14c85da28b637c9e1f72d903f4e2fd",
+      "after_sha256": "595531b40c1fb7acca610aebde31810033a56ffeb142d5dd72e7baf708733c23"
+    },
+    {
+      "path": "docs/ai/NAVIGATION_EMPTY_SUPPORTS.md",
+      "links": 4,
+      "before_sha256": "78dea7de4b2b9ea87e56dcf6081fed95d6de6ee9ca088399b2cc3bd768412c4d",
+      "after_sha256": "51f86821472d1a224758541c84b224ea4b9df99db17b79244d0f6d8d6116ef87"
+    },
+    {
+      "path": "docs/ai/OCCUPIED_DELIVERY.md",
+      "links": 2,
+      "before_sha256": "3d46f8801ce6833693867dea25fc40c8df27aceb452a85c03d10745b1162fdf6",
+      "after_sha256": "065303011d625611acfc57df638932f7adfe165ee0b74e23d790a2b2198104dc"
+    },
+    {
+      "path": "docs/ai/POPULATION_SYSTEM.md",
+      "links": 2,
+      "before_sha256": "d4ccdd6d05370c870364370af716b41230b99b104671c507f3fd919c8b683e9e",
+      "after_sha256": "0e1d11fff954636014d852c98f9d8174c791eb12968149be9b1c081f2ab3255d"
+    },
+    {
+      "path": "docs/ai/TASK_INTENTS.md",
+      "links": 8,
+      "before_sha256": "a79c4e2078a023935373df3a520ea1c7b293b8794a1393d3c1d5ebd4a1992785",
+      "after_sha256": "1c49094fd7d626448a7311dd6277f3084967eedd461f6776b5d02af01be8bf99"
+    },
+    {
+      "path": "docs/ai/TASK_MARKERS.md",
+      "links": 12,
+      "before_sha256": "f556e06592dec9fed527fe1922b65a27747b9fc16bc46e258eb60ff3aae27209",
+      "after_sha256": "ab455d4d42580ad4c02e8c6897e5a6824ad8e9d39be0d5921145420d4e96012e"
+    },
+    {
+      "path": "docs/ai/UNIT_HEALTH_INDICATORS.md",
+      "links": 3,
+      "before_sha256": "e83dc0d5c17e82a0d3c895b635e8cbfe17939be00da2b29fff0435b0efe4f32d",
+      "after_sha256": "bf3536e9a06925f8bc51a7e6872d26c64165ce9d1a792354e8abe4209198c3c5"
+    },
+    {
+      "path": "docs/ai/UNIT_LINE_OF_SIGHT.md",
+      "links": 2,
+      "before_sha256": "37c7dff37d560a8f2c1b233c5ccce5fc8a3e45126a4e020dea84a4c98a2b6594",
+      "after_sha256": "984b3cda16b511862fadf5f0ce2b668abd1a68af307b53ec48c8943cb1bb4375"
+    },
+    {
+      "path": "docs/ai/UNIT_ORDERS.md",
+      "links": 7,
+      "before_sha256": "a415aa4be64f8d186cb0e6f8be955ce05fac198fa2b140f4856f3d10b24057ae",
+      "after_sha256": "97b9578e8046ddbaa65e5d10277ba91fff3d4645d72a1fccf91a0d80796f4e37"
+    },
+    {
+      "path": "docs/ai/UNREACHABLE_PATH_CACHE.md",
+      "links": 3,
+      "before_sha256": "3d8729097fc14c2e9de5e584d283df4f54d348c5b315ca005ae1278e66d5588a",
+      "after_sha256": "b8c6d78e43ab90bb607e67d7d9e2e3a34bc68f020c6b8baf970ce093591bb4bb"
+    },
+    {
+      "path": "docs/ai/WORKER_TRAFFIC_CYCLES.md",
+      "links": 2,
+      "before_sha256": "48141682e6504b5ed7563fca9b75c6355a722650302d49982097233c2bf8bbfa",
+      "after_sha256": "c6b13329ab8c2e8d293855e3d2a82b8337c8cedd519cb09e59cf7d780b805261"
+    },
+    {
+      "path": "docs/ai/WORKER_TRAFFIC_SIDINGS.md",
+      "links": 2,
+      "before_sha256": "c3000b10def3c16d11bc8c06e3b11eee5b2c7f432006e26d9de9af7c46422577",
+      "after_sha256": "0c3cd94cfffca73ca8f36834d260b411d24273b839207913ab7fb6241ba9b0e0"
+    },
+    {
+      "path": "docs/combat/AUTOMATIC_TARGETING.md",
+      "links": 3,
+      "before_sha256": "ee1a32d8ed240697b4f328d4202e7c5a0450a0a38132a81f8cc1bd2a90cfca1b",
+      "after_sha256": "c83b8580bf0ef7973b3d32e723412655417f35355379dc8c8e068e15564f476a"
+    },
+    {
+      "path": "docs/combat/COMBAT_CONTACT_GEOMETRY.md",
+      "links": 2,
+      "before_sha256": "73ae8bef22781b6a74cf3504b9106946d102919e6ad7d66678499a587dcf7395",
+      "after_sha256": "72bd9fcbb4ce4f218bd7c634d8c50ec9ece4ee6ac3243d81d82bf35c24fd0195"
+    },
+    {
+      "path": "docs/combat/COMBAT_HOSTILITY.md",
+      "links": 1,
+      "before_sha256": "4984657aceb63999f7ecc231788d58bc45f6d833704e45e053e63cfbd8e2b18c",
+      "after_sha256": "3abd983446660530891466ef95ded2b8894b54baee32d4aba65556aa96899130"
+    },
+    {
+      "path": "docs/combat/COMBAT_SYSTEM.md",
+      "links": 2,
+      "before_sha256": "cfda43d39f96957d000a039d5abdf70353b074e236a3a06cd11e6b45e5a14ebb",
+      "after_sha256": "084b99f0686d09619cda70b38d33c927fa1cd34dd6d6c58bd92299bdd60f8f52"
+    },
+    {
+      "path": "docs/combat/HALBERDIER_LOADOUTS.md",
+      "links": 2,
+      "before_sha256": "536143703405f2adc21d1da1897c0383c5ff022afb62595c6655447606261da7",
+      "after_sha256": "eb5e14e694bb4b1851a5523ec447dd302269aa64a21903424ea3fc149aec9569"
+    },
+    {
+      "path": "docs/combat/PROJECTILE_CANDIDATE.md",
+      "links": 7,
+      "before_sha256": "195128ea83011d368d78090efd210c959190b88b50b6703298841ae409632bf5",
+      "after_sha256": "e56072d3fe4db63350cc13ef149e639e3aef1f2c27bcd0f0eeed5a997293f0f7"
+    },
+    {
+      "path": "docs/combat/PROJECTILE_LIFECYCLE.md",
+      "links": 4,
+      "before_sha256": "c4898cf9a7473e39044e1618d1e89b59c5a04ed924ff23802969cabfee1a7364",
+      "after_sha256": "eca3fced8ba61477d07c1d7f37a1e1cdff41f860f6dedb9521aee19c5c371c82"
+    },
+    {
+      "path": "docs/combat/SEGMENT_CONTACTS.md",
+      "links": 3,
+      "before_sha256": "93f1f1bf67b6884b297eccf8aa404a8b68340a3da25257f2953211b62a1883c0",
+      "after_sha256": "afa17450fa6566281980b642a790d070598a1c1503546f96998e513bc0b47012"
+    },
+    {
+      "path": "docs/combat/WAVE_DIRECTOR.md",
+      "links": 6,
+      "before_sha256": "8bbd197941f8e2b182ec2dc8b0322e80ed443afaec7ba7628b51b83744711cc2",
+      "after_sha256": "a5213d6f08fe44747b331f903850070046b375212a2d6298c03d49cee3323609"
+    },
+    {
+      "path": "docs/economy/AMMUNITION_CAPACITY.md",
+      "links": 1,
+      "before_sha256": "67102ddd55657556c44b2922bdc36142fc533c694309ae281b8c33acced439da",
+      "after_sha256": "ae06acdc0969fdbd990af5b1a5c5e5fa00b24ade1ea7f5ecac9c56ef082c80a5"
+    },
+    {
+      "path": "docs/economy/ANVIL_PRODUCTION.md",
+      "links": 1,
+      "before_sha256": "8ceb1a35bda0a8592626b5b97f5c1bd0ba02a8ec9a18bd096c742a159e6cd4f0",
+      "after_sha256": "473aa750486aea19acb9f7850753d0a0570e237032f05b419458f4ea38b04550"
+    },
+    {
+      "path": "docs/economy/CRAFTING_SYSTEM.md",
+      "links": 2,
+      "before_sha256": "9019a1178c739ec64aa3c55e2f7780b705c59815a3953526726a80f053b1971d",
+      "after_sha256": "d7b8eb7cecd039c26dd064f7c4033e2c3e59526a70ad91b4d91b51fe9254ab19"
+    },
+    {
+      "path": "docs/economy/DECONSTRUCTION.md",
+      "links": 1,
+      "before_sha256": "1ee9aca1a28485874661390e1c42120fa1356592e9f93d79b7fe96266fa78ef4",
+      "after_sha256": "62eca837406704f387c8bd2c5d71a0be7ca4961e0285af1cd752b18902de1060"
+    },
+    {
+      "path": "docs/economy/EQUIPMENT_HEALTH_BONUSES.md",
+      "links": 2,
+      "before_sha256": "0e55c192629a169868abaa55c72a08b4883d962cd501098be07bca714e6770d4",
+      "after_sha256": "b45c1232bd2e19c528d6280d5703e894a23dc306ea903be489117efa81243844"
+    },
+    {
+      "path": "docs/economy/EQUIPPING_ANIMATION.md",
+      "links": 2,
+      "before_sha256": "7c6affe830883e851ac7a535e0ae697aebed7edc8ca2d93c0f3a100ba7254060",
+      "after_sha256": "9a3c35ac337490d72a834855efbd25bd90052a5d100149cabb2817fc5589fab2"
+    },
+    {
+      "path": "docs/economy/EXPANDABLE_ECONOMY.md",
+      "links": 2,
+      "before_sha256": "950f3b56e9415a37faf59feefa926c1cc412d2b32c2871ad68c9710bca87d94e",
+      "after_sha256": "463f81e1765d62c368375eb520dfc66ea79d6fd1718bb3bac887eee80c956536"
+    },
+    {
+      "path": "docs/economy/FIBER_PRODUCTION.md",
+      "links": 3,
+      "before_sha256": "44109c46102fc2e408dfb40b273ac0671420799ddd193aba1da652744e87a38b",
+      "after_sha256": "c09fb832b78e21339e3fdcca1b867f440283190fe9ed2119f061561510deef5b"
+    },
+    {
+      "path": "docs/economy/FLAT_STOCKPILES.md",
+      "links": 1,
+      "before_sha256": "f093d5645ffc99382b3a0766a24d9cc62fd2eeabf0ab8e07498abd1aaaa15fbe",
+      "after_sha256": "772b098bc6c900366a842387eaaa7d847aca80ebaadbb574b46cdf824314361f"
+    },
+    {
+      "path": "docs/economy/FORGE_AND_EQUIPMENT.md",
+      "links": 2,
+      "before_sha256": "21135cbe66c953866bfae79c493ec268792d76dd2a53613c3ab6ca561770868b",
+      "after_sha256": "f2db7b7ba494b5e8b4b63e8fd91b3454f2350f70e8d5a98dcc1d7a8986a7d801"
+    },
+    {
+      "path": "docs/economy/FURNACE_PRODUCTION.md",
+      "links": 1,
+      "before_sha256": "ee10e6175b77e37063a946d40e4fc86b1d025c0140762dc6c29faadf918cda29",
+      "after_sha256": "a58207f102d74e4cad7e2bc34e1e8768f00c0842f4ee6fe0682508d7bfaadb98"
+    },
+    {
+      "path": "docs/economy/HALBERDIER_PRODUCTION.md",
+      "links": 1,
+      "before_sha256": "0063e2e04af271bf68ff888f5dba6e7e4fdea6ae339456ff7fe2e4fe3c28a729",
+      "after_sha256": "d570d986fe090f71af83593ab4a0c5ebba3c621b262f4872485e2b7b464661d9"
+    },
+    {
+      "path": "docs/economy/LABORATORY_PRODUCTION.md",
+      "links": 1,
+      "before_sha256": "f9d789646dc919bf70c089a9f0ded933844bb94443906ec7591d7719c37c17ea",
+      "after_sha256": "05f7602d44df8d600eee24674c580d3825ab9e689f635a0b84436bae58c1b06b"
+    },
+    {
+      "path": "docs/economy/LABORATORY_RAW_CHAIN.md",
+      "links": 1,
+      "before_sha256": "b322d94041b94be332435c2a97dfe8a4530450cd3b707a2ae931d1f4e725c226",
+      "after_sha256": "719293e8ac991bd88005718831518fcd50f257ac91e2c6ea812795793633d411"
+    },
+    {
+      "path": "docs/economy/LARGE_RECIPE_INPUTS.md",
+      "links": 3,
+      "before_sha256": "338426261317fda6b36b01625bf9fec816ce145b90f5f55ea3a97a51af62c583",
+      "after_sha256": "d9a8196d56a7fc504f013129fc676b5d846e66f83f3a61d55297ca5243740d32"
+    },
+    {
+      "path": "docs/economy/LOOSE_RESOURCE_ACCESS.md",
+      "links": 3,
+      "before_sha256": "4f8dfcb50d71a2a3a6096ab2c1d38dbddf55698af9d27ab5f91ebe2b94cd21cd",
+      "after_sha256": "737a65715ea290e38894302c34b2b61fb336f26daded1ffb2a5ba4bbf495afbe"
+    },
+    {
+      "path": "docs/economy/MACHINE_SHOP_PRODUCTION.md",
+      "links": 1,
+      "before_sha256": "2bbc2fc70f31aceaf04a2c33bcdd4a64ff54b7189f578352e493f2cbd7712419",
+      "after_sha256": "52d271408518d631a56617ad8ce8f330949cb44fc03399660b01bae1420cc52b"
+    },
+    {
+      "path": "docs/economy/MATERIAL_BALANCE.md",
+      "links": 3,
+      "before_sha256": "d9b3f5be438b508f6e67af4191114fe859ccca5fa44aba7f6714538140003adb",
+      "after_sha256": "ae4ce3fc76ac310036c19fbe171d3dd09065e89cf14e3bb2d2019624015ac9d0"
+    },
+    {
+      "path": "docs/economy/NATURAL_START_ECONOMY.md",
+      "links": 13,
+      "before_sha256": "212eb9278293ba77e71d65aebefe49ff217a5bc296e9491a51626621e4836740",
+      "after_sha256": "151beccd04cff397f39df849cc50cbf895963c76b003ccf8758e9e2141624788"
+    },
+    {
+      "path": "docs/economy/PAID_EQUIPMENT_GUIDANCE.md",
+      "links": 1,
+      "before_sha256": "4fa26ca59a6d569cfbfd0198e25f5ec2b4d0d90a1c7b98ede7d0f0c4c86b743f",
+      "after_sha256": "0ca1c6ed32ef19ffc41ba32f6ebf927488e8ce5a5e6ad75c50b5b35b23051e2a"
+    },
+    {
+      "path": "docs/economy/PAID_PRODUCTION_PROGRESS.md",
+      "links": 1,
+      "before_sha256": "872631f0bac8313edcd283397fdb066747ec8e6e6161e71e90712dcc07a7fd68",
+      "after_sha256": "afeb856ec0c0ce9214aee0a9ad0769f1828073d2ef899f3d5caa5cff550977e3"
+    },
+    {
+      "path": "docs/economy/PARALLEL_ECONOMY.md",
+      "links": 4,
+      "before_sha256": "5c9823c27c1958bc6a78ec45d31ba3f55bb931a9c673db0740de67ef57191d19",
+      "after_sha256": "1810a1ba1f39f53bb21676bed393e33424759be8a1580e76d5c589aa28d2a3be"
+    },
+    {
+      "path": "docs/economy/PRODUCTION_QUEUE.md",
+      "links": 2,
+      "before_sha256": "862c0038eae122e817fb08ff46a7e47d2d3cff5159b4511faf956213d261745d",
+      "after_sha256": "ea69671c7e6dd4a5b1e6a71bd8c61f0e61f984d4a35dd8e4ad79c1cf02a78a0e"
+    },
+    {
+      "path": "docs/economy/RECIPE_BUNDLES.md",
+      "links": 3,
+      "before_sha256": "4283c137086df1e9c0b20045426ac564542b1173e96cc55434c1bda1bd47611e",
+      "after_sha256": "88ebfccf796fa2af5ea358f194d6970623d77169a0d1ab8b5d2e1e541f3068a1"
+    },
+    {
+      "path": "docs/economy/RECIPE_INTENTS.md",
+      "links": 1,
+      "before_sha256": "bfe3ec4b932363b75feb721926fa666b1ebfc224ec1f5a67d8fbe090a2bfc21c",
+      "after_sha256": "5ed3507c612eed93373713ab8371d3f1d04ec8803de3047296a7a1c4a0f8d654"
+    },
+    {
+      "path": "docs/economy/RECIPE_POLICIES.md",
+      "links": 1,
+      "before_sha256": "06a61ac24d01bdad0590f916e128219f4e134ae7f290ebc8512b740c0da478a1",
+      "after_sha256": "8a7fe6cb03f3c1ae362858c73b7733bbbd4a9612c14713449e413a911dd9dee3"
+    },
+    {
+      "path": "docs/economy/REFUND_PLACEMENT.md",
+      "links": 1,
+      "before_sha256": "071e705c45fc1ed7fc21e2a2deb0f8500329f95343c91567bdc613fc6e616cdf",
+      "after_sha256": "81556e8ad50f9a818b412ed692c3927e4f4b9094372c006647301730e8bc49a9"
+    },
+    {
+      "path": "docs/economy/SECOND_RECIPE_BUILD.md",
+      "links": 1,
+      "before_sha256": "bc22f680a2e3cd62f7727d2d010f91a4cbc480b25e7bc897c2cce748b4a57158",
+      "after_sha256": "fd3df993eed7e8a08505d509f38f24299be5757e9f40a968e92230269992fe0d"
+    },
+    {
+      "path": "docs/economy/STATION_RECIPE_UI.md",
+      "links": 1,
+      "before_sha256": "e743541f2c7664ab74fa8a75c2d71ed8192ff9d057a7a59836f8af71b4beb1b0",
+      "after_sha256": "1b4b0bd6764d892f72a82073c82f71339dd3c9f477a0da4723c3ae525c3d6a1d"
+    },
+    {
+      "path": "docs/economy/STOCKPILE_FILTERS.md",
+      "links": 1,
+      "before_sha256": "37301a5f685d1cbb538780b7ec4e5b4553c2d398a016a931959ce1b0b4c2e149",
+      "after_sha256": "07facee8d0178f6cb5e035e7275b3901a774d992f463a5b83d0a26ca0eb67565"
+    },
+    {
+      "path": "docs/economy/WAREHOUSE_ROUTE_CACHE.md",
+      "links": 1,
+      "before_sha256": "5209c6494dccbd7ab70659e5e37e49fedb295c9ab778b97d9a39bcc30c867d30",
+      "after_sha256": "f29770a28ad0252b02a354cb008973c5a36ec4dd4553dbc79015537193fc8da0"
+    },
+    {
+      "path": "docs/economy/WAREHOUSE_STACKS.md",
+      "links": 1,
+      "before_sha256": "2eb9f7df2fa87928410d816abf947f6c68a89779d8afe5f68f0863e836bcd54d",
+      "after_sha256": "7c1e1a5f39da0b57a7a41eac11abbd74f9241bfbd40295e9392983974c28da75"
+    },
+    {
+      "path": "docs/economy/WORKBENCH_PRODUCTION.md",
+      "links": 3,
+      "before_sha256": "707be6f24a41902ff333d0cc750da8cc93c2239dbf1a6d830806769655e47ba8",
+      "after_sha256": "e5c5199f648ead3099728b37d0040afb748116a9273e0fc73a741e220a536843"
+    },
+    {
+      "path": "docs/project/PLAN_CASTLE_STORY.md",
+      "links": 426,
+      "before_sha256": "6b1dc1bfdbd850373095d5325745b4802df85f90ea36d0d7428f24f8e3c20023",
+      "after_sha256": "afbc239b5f17598a2f058a2f3d5fe8d84eb69624dff2a75fc74bcb6404495d00"
+    },
+    {
+      "path": "docs/project/WINDOWS_RELEASE_EXPORT.md",
+      "links": 20,
+      "before_sha256": "b027e60ddcf3b6e830ff21da8feb4c731465b1f110ba8ec11fd6fe527ecdf388",
+      "after_sha256": "b8d3f8e7063b91c3e074e845005fa2440a6c27c80a5afb11449e0059724f877e"
+    },
+    {
+      "path": "docs/reference/REFERENCE_ARTIFACT_ISOLATION.md",
+      "links": 3,
+      "before_sha256": "26a9d6f31451645450ec09ecd8cf78fde39bf757b587cba45fe0c3988bd44fd1",
+      "after_sha256": "5eb395662737b3449d20eb6b52091fb2743647679e9ff45f43f54205f871e210"
+    },
+    {
+      "path": "docs/reference/REFERENCE_BEHAVIOR_WAITER.md",
+      "links": 3,
+      "before_sha256": "dc1d438aa7806f239d4cb7ea0c45e28295bca37d1d7e0110359d8a1b28b4deac",
+      "after_sha256": "49e38c53e4c38d1f9740e75aa05c0ec34e6a9caaddb4e9db815235f975919a95"
+    },
+    {
+      "path": "docs/reference/REFERENCE_CATALOG.md",
+      "links": 2,
+      "before_sha256": "423617afff3dc1dfc15a1caf40183206a89b573a1b954f435d1205a75c0f333f",
+      "after_sha256": "d5ee92dd6f63f9716e53215b519d85c14f072b9d69fca3b0a1f4027df876ff6e"
+    },
+    {
+      "path": "docs/reference/REFERENCE_CHARACTER_PREFABS.md",
+      "links": 3,
+      "before_sha256": "1b4fcb120fb6f09f50e5ae3fac1a1c51bf11ada8fcf2d71cf60b8bd7c0df0aa7",
+      "after_sha256": "5c4bd7508f0ec3da495d1a8326bc5802b5f15d4d510fdda506fd4b1f04ca1a32"
+    },
+    {
+      "path": "docs/reference/REFERENCE_DIRECT_CATALOG.md",
+      "links": 3,
+      "before_sha256": "8988aae97a1bd10237b30d667ad52ad145d5416029293e180118838b5875edb1",
+      "after_sha256": "d00761d5072055e71f50cce443817cf177055ef1bfc08976bcf29a1ae7f79399"
+    },
+    {
+      "path": "docs/reference/REFERENCE_EVIDENCE_INDEX.md",
+      "links": 2,
+      "before_sha256": "12bb61acdc6858cc20f07fe8808df2db156e2d0a7149049cad6621a012e7de23",
+      "after_sha256": "ecf4959d11381694ef7ce2bbc383323445c9c85da5982e4f8e6a97e5146e7159"
+    },
+    {
+      "path": "docs/reference/REFERENCE_FACTS.md",
+      "links": 3,
+      "before_sha256": "5b6a09e66eec1d1d5b22d8c08357386b82d27eae433b02926b5dc0e4b94aa1a2",
+      "after_sha256": "7241da95d83b0b285c20d3f55c753023f4641e1654fa0c0e95b870e1e21c5b97"
+    },
+    {
+      "path": "docs/reference/REFERENCE_FURNACE_FUEL.md",
+      "links": 4,
+      "before_sha256": "aabbe73c7927a8b8465f6b88c3da5ce5e458e004a550700c8cf517ae1077cf0d",
+      "after_sha256": "c1abecc83b8d121c6d7a26448b7cdbf2e8b520eec1688e65ce73c04872c3eb6d"
+    },
+    {
+      "path": "docs/reference/REFERENCE_GEAR_PREFABS.md",
+      "links": 4,
+      "before_sha256": "2bd73f2bbcea17929428b709746d18de1ef5f8c529f6d6b8302f9f34d0109678",
+      "after_sha256": "9cd678d258c0c5a9916a3fe6e2f9304b9080a88c31cbd9327391123cbf35e485"
+    },
+    {
+      "path": "docs/reference/REFERENCE_HARVEST_WORK.md",
+      "links": 3,
+      "before_sha256": "65e424a3d70931b5756311112920a2309d44407cba70e8069be310db2bbe4784",
+      "after_sha256": "563a9ce2c9a52b82b4f832a4a77b2719889ef880ec1e5ff58e3ec975c5a9a601"
+    },
+    {
+      "path": "docs/reference/REFERENCE_MODE_PRESETS.md",
+      "links": 2,
+      "before_sha256": "2474ec5299dc4a7637f2758e4c797224ff4d4c2b7e1bc93e3792e2ed67fa67be",
+      "after_sha256": "10d92cc42bb73d4e3c99662ebf0a4443ec83e758f9461fd29f43915056637710"
+    },
+    {
+      "path": "docs/reference/REFERENCE_PHYSICS_SETTINGS.md",
+      "links": 4,
+      "before_sha256": "4ecc2267a38df8ae79e6add7d34b0691175501924a219adb2889cc36cab8186d",
+      "after_sha256": "7f4fec5d506ac86e0e2c5bc8a224bd0051c618faa20e6459ee88daa4022dab8b"
+    },
+    {
+      "path": "docs/reference/REFERENCE_PROJECTILE_AMMO.md",
+      "links": 3,
+      "before_sha256": "400e8f544a1ee3782477a4fd68d86331292a20b15007d83a576dca700d66c00a",
+      "after_sha256": "a1489830eee5bfd885b4c44211e46b7d9fbc714003082d39348ae5e0ccba09ac"
+    },
+    {
+      "path": "docs/reference/REFERENCE_PROJECTILE_CONTACT.md",
+      "links": 3,
+      "before_sha256": "8497d845a486a67cdcdf464ceb1e5aa4ff95a0458d0b233da3bd0c167f46df27",
+      "after_sha256": "2b047303e74b98db69b6d2fba331c8ca88a38178cc1c49c05d16d144eb469130"
+    },
+    {
+      "path": "docs/reference/REFERENCE_PROJECTILE_DAMAGE.md",
+      "links": 3,
+      "before_sha256": "bf417f587322efdbaedd5c16692cae80e0dea2a8948ec81871d47964646a9846",
+      "after_sha256": "b7c85d260c6132c97d4e3147491970ba7660ccc2913ca637ea8d13676e921169"
+    },
+    {
+      "path": "docs/reference/REFERENCE_PROJECTILE_FIRING.md",
+      "links": 3,
+      "before_sha256": "e7c715c93134969873ede7192ae1b7813e63c3d031d54f757d1bd29fb7609f9c",
+      "after_sha256": "4603547af516312bec065d250bf1123c676e14414efb40e85c72911ea63d14c2"
+    },
+    {
+      "path": "docs/reference/REFERENCE_PROJECTILE_MOTION.md",
+      "links": 3,
+      "before_sha256": "25621ac053c6ad36b9f5dc826d772ba0c745b44d4534e2b4963844938b64e6c5",
+      "after_sha256": "39ace829c9c0280224f0a12ed9a998608c0b4c5fcbfa6dffdf90fbb586127bad"
+    },
+    {
+      "path": "docs/reference/REFERENCE_PROJECTILE_PARAMETERS.md",
+      "links": 3,
+      "before_sha256": "4cf3865a92ae7baff414d5077a1e1450b41289ea2eacaf5315e70322217afb13",
+      "after_sha256": "cbc8d51c30882ffe0e2ce9afe62b1860e534aeccea6a92dc5a6e0cfa144b94f2"
+    },
+    {
+      "path": "docs/reference/REFERENCE_PROJECTILE_RESOLUTION.md",
+      "links": 3,
+      "before_sha256": "6c42a94d3827eaa0f4e3dd8461a62610fd1ad63ad18fb312e1e81ea91f243e89",
+      "after_sha256": "49404aa0fdb37cfb31144e3497aeb64e0639cf0b45fc6cb5cfcd276f3e0a0626"
+    },
+    {
+      "path": "docs/reference/REFERENCE_RECIPE_READER.md",
+      "links": 3,
+      "before_sha256": "4c5a3472d36623518069b6ff7e7aeaa929307a8f511a9beb04825341fb9d4790",
+      "after_sha256": "8bb867e1bf486f169d090ae7d78e841cc9ff85134461bf51a97c3b76c420de0b"
+    },
+    {
+      "path": "docs/reference/REFERENCE_REGISTER.md",
+      "links": 19,
+      "before_sha256": "77b14b9d53798109c913f8bb45542a6fda17f6e98057078586676d6138b55b6e",
+      "after_sha256": "72733a5ed603ed113079b522fabe79066eec152abb3c92de143df6048bffc20c"
+    },
+    {
+      "path": "docs/reference/REFERENCE_SEMANTIC_STATISTICS.md",
+      "links": 3,
+      "before_sha256": "edb42c5ea7f99c354883a028cec198193a3e2ef1ca566f2d330926df9814ae0a",
+      "after_sha256": "ab48d579c517f1565d1cab245ee6e68ce3eb47133c89f83697979b3d82ddaae0"
+    },
+    {
+      "path": "docs/system/GAME_COMMANDS.md",
+      "links": 46,
+      "before_sha256": "84d03f2d9a6696fc85b9ef7f2692209eca4afbf557aca8c7d53fead5952623b1",
+      "after_sha256": "b97cb52f1323575f847e19c44eb158abd275f55a5895ca3e13b2772cf85aad2e"
+    },
+    {
+      "path": "docs/system/GAME_FLOW.md",
+      "links": 3,
+      "before_sha256": "b0b603a9f26dd2db93cd7c01b3e61310c2ec0b0b30e4cd2525c1ad16092b65cb",
+      "after_sha256": "2ae3cfc1ec4527b1252889cda4763d353e38ac35a4c726b820c81c3596fe3d8c"
+    },
+    {
+      "path": "docs/system/GAME_SESSION.md",
+      "links": 5,
+      "before_sha256": "60cb910c0b69f47c1a6c8105463f724a89f3fe7c625e3801daa940d6d7c514c7",
+      "after_sha256": "60c75cf9f75fdfb442f465fe061020dee8f8e40dfe8c05e58770d51e0377f69c"
+    },
+    {
+      "path": "docs/system/LOADING_SCREEN.md",
+      "links": 1,
+      "before_sha256": "717cf3aff755ca12dc245b3314a238c2df616a945080ac8c266a3012fdd3977f",
+      "after_sha256": "f02bacfffee89f6785cc40e240daf695561d5113d7dc97b346ccd17cefd4c3bd"
+    },
+    {
+      "path": "docs/system/SAVE_LOAD.md",
+      "links": 3,
+      "before_sha256": "c2a8844b4e2a124e4527d16685a394f7eb50aea36448fcc8a8a094fc4c67e5f0",
+      "after_sha256": "c1dc0166f1eec89c53ba799ae4aadbecee7c3a212b2524d9bdb9316ef75ede64"
+    },
+    {
+      "path": "docs/system/SAVE_PREFERENCE_TRANSACTIONS.md",
+      "links": 1,
+      "before_sha256": "ea7ca63302bf75df7622d409f1a7ef6aa0a336cd48cd0dde61071510892dbc9f",
+      "after_sha256": "b508a03b1d589a2c2783fa6f697114e5e5642c5f389947dfa695734a60b39435"
+    },
+    {
+      "path": "docs/system/SAVE_PREVIEWS.md",
+      "links": 1,
+      "before_sha256": "ee63056b3b485b84f364fd398311bc9750870814c969eb3dafcf32df05e8ef41",
+      "after_sha256": "19c5a8644722e8c2a7c05244b7d9c51814fdc5ffac29bf2f36fae2b18e57af7b"
+    },
+    {
+      "path": "docs/system/SAVE_SLOT_DETAILS.md",
+      "links": 1,
+      "before_sha256": "85fe056c52aa2919dcb1742f57deedf83d362d40926592192a34923ee28a4fab",
+      "after_sha256": "7e184eacf5ee8d86601f1610d871ba1f033bc426d0b21de50b48b1644db0ce5a"
+    },
+    {
+      "path": "docs/testing/CHECKPOINTED_REGRESSION.md",
+      "links": 1,
+      "before_sha256": "56369663f95616069df948cd169ce91c25ace0d656a15ee9ed01e4f88b23f14c",
+      "after_sha256": "e1e25b484c9b5a343bccfcd39c6f08fce2adf2cb34222b0aa522843c20ce03e1"
+    },
+    {
+      "path": "docs/testing/CI_FAST.md",
+      "links": 1,
+      "before_sha256": "487ac41adaaeed9d391baa87a480d3f302e003b87981391132e11a087c852b6b",
+      "after_sha256": "7d32afc9b338760bc281859e2f02092fd6b12757bedfb96cd3182c887faafa96"
+    },
+    {
+      "path": "docs/testing/EXTREME_OPTIMIZATION.md",
+      "links": 1,
+      "before_sha256": "f2506d690d24d78bb1acd614cca70a80b51e1b36e3e98db800cca37b47dc2226",
+      "after_sha256": "4fa147cc93100937aad9e0cfbb88e9681070545f48748b4526b2a6cd9c84cf39"
+    },
+    {
+      "path": "docs/testing/GPU_REGRESSION_SERIALIZATION.md",
+      "links": 1,
+      "before_sha256": "acf565e03a21adbc3863308f3b3daf9ce1f750d1900180b9f15164ddfef3fc93",
+      "after_sha256": "f7632f5a2dc6061b29601f8c3c973e3bc6a244aec082b8017e198492a5de7608"
+    },
+    {
+      "path": "docs/testing/MAP_START_VALIDATION.md",
+      "links": 2,
+      "before_sha256": "ca5670460101610ff04a8173f59c5715bd955c71d29f67df451cc2181c467fd9",
+      "after_sha256": "cb5e7557670e97cf04e0460db8fed422610d25654625669e3ae49282279e9bd5"
+    },
+    {
+      "path": "docs/testing/NATURAL_DEFENSE_PLAYTESTS.md",
+      "links": 22,
+      "before_sha256": "2c751f83321d6302a5207b03445c3049ad7d96b6cd2a8119f4196e8d16e130d0",
+      "after_sha256": "4f147c2cacf2093b5cf3ea05bb1f8d1ce1a462b27d5f46ae2b2c769b43aeb0bd"
+    },
+    {
+      "path": "docs/testing/REGRESSION.md",
+      "links": 97,
+      "before_sha256": "ff09c40a298a7c5e7dde9b9d9953dd61da6dd6677b1c66b4122ac483b19868ac",
+      "after_sha256": "5e0ee3edb9a482d07968b1638cb095f90cb224f33d5ddeb1640e0269140460b4"
+    },
+    {
+      "path": "docs/testing/REGRESSION_ARTIFACTS.md",
+      "links": 2,
+      "before_sha256": "9d408b4cc34b93d02caeea4d14899b2efcd593c9abde8a4124fb8ffcb167a088",
+      "after_sha256": "884078123498d8e2074e8adbdbf5fb6d523b1082f26b32cf594f45de0e33feb4"
+    },
+    {
+      "path": "docs/testing/REGRESSION_EARLY_FAILURE.md",
+      "links": 2,
+      "before_sha256": "fb2c4519c593c93c52e395914719e1f1879502f6107e54a71ec75874000ed1f3",
+      "after_sha256": "0d61b4c9e11379992c1efba690129d9e9e6ee65a0951ff0ff0aa3dab2ca174ba"
+    },
+    {
+      "path": "docs/testing/REGRESSION_SOURCE_COHERENCE.md",
+      "links": 1,
+      "before_sha256": "281a0e78918dacfbd208df0e6daa7aeb1a8d64666e9cc12780e1bcda8e0da7b8",
+      "after_sha256": "4d8391fadb1f8f7004e8720ecac5152a3e80d2e5e43cee5d3504cf1fb25c5817"
+    },
+    {
+      "path": "docs/ui/AUDIO_SETTINGS.md",
+      "links": 2,
+      "before_sha256": "2380782b646860b3e7d75ba62a1023b18e243e276940299ad23dff698fb38543",
+      "after_sha256": "a9da29db523e24bebc88221ca29e16c429ccbdda45fabe3f4a890d23aa8b0754"
+    },
+    {
+      "path": "docs/ui/BLOCK_ICONS.md",
+      "links": 2,
+      "before_sha256": "b5e5c08720ff25734eb0db013871a0581abc543c4da518efc50c2aac24113892",
+      "after_sha256": "bdc2b05d618be830d8d6b00a5735bbe16d439e5158d2b6045c4ea227faaaaa9c"
+    },
+    {
+      "path": "docs/ui/CAMERA_CONTROL_SETTINGS.md",
+      "links": 2,
+      "before_sha256": "b20e1a94ec6750d4d6123a0c9350766831ada3a240585101657ebc732338addd",
+      "after_sha256": "0b16c0c71fe769842507eee8bb53f78b7eb734c3310becfe6facb44c6db1e4f7"
+    },
+    {
+      "path": "docs/ui/CAMERA_KEYBINDINGS.md",
+      "links": 2,
+      "before_sha256": "65005cd6acde237cae3d290badb374dc51c76105d561e374a34d57b96b906da0",
+      "after_sha256": "7365fead35b7f77856ff869cd8e426ba67d90fb9795f3ffa46482c42cfd707e6"
+    },
+    {
+      "path": "docs/ui/COMPACT_UNIT_HUD.md",
+      "links": 2,
+      "before_sha256": "06cfaa4d99db4c1a00de2d1985ee2df0d21194dc4deec7989b8bf644dfe0e0b2",
+      "after_sha256": "9689e833ff73b7c727999dc3ade5e7434f55edca835eb725ab835752941c34a1"
+    },
+    {
+      "path": "docs/ui/FIRST_GAME_HELP.md",
+      "links": 1,
+      "before_sha256": "819ebcf3c5c887a2f912ac461bd9116532e709a561e10cd827b233b7f15fcd36",
+      "after_sha256": "9eba4c088a7a8d3d831bf2c7e91235ff01a5f3b53aedf7a69ace35f0d94225e8"
+    },
+    {
+      "path": "docs/ui/GRAPHICS_SETTINGS.md",
+      "links": 3,
+      "before_sha256": "3ea9f4e0603094cf699472271c00a674e8b053141024bd6ce4b0767ba24481a6",
+      "after_sha256": "681e5619a31534c909187bc7782215744b98d58a335cff03c019707a0ea98092"
+    },
+    {
+      "path": "docs/ui/RESPONSIVE_MENUS_AND_INSPECTORS.md",
+      "links": 1,
+      "before_sha256": "017995c718a738e0c1f4602d41024d926b46a104118128c65d238587a3220634",
+      "after_sha256": "a6beb1b65cff3478e77c874e682a6dd64c48fdc0554402759f5b0ac3ce2f629e"
+    },
+    {
+      "path": "docs/ui/RTS_SELECTION.md",
+      "links": 1,
+      "before_sha256": "096073b44a02963cba6907be6f369b810e54886549134c712c6747463f41c4a3",
+      "after_sha256": "8acf712cce6e57619b9b61e96f5c51f67381505315622455fb82f6435b1bb78b"
+    },
+    {
+      "path": "docs/ui/SELECTION_GROUPS.md",
+      "links": 1,
+      "before_sha256": "450e0b1edad9fd6f5de896337f2c5e8fa2bbea41f8fe39768d867d5f9c8b4719",
+      "after_sha256": "328dfd9761a23afd48df47132223fcd67849d0c3175f938183ab9955f08bdca5"
+    },
+    {
+      "path": "docs/ui/TASK_CARDS.md",
+      "links": 1,
+      "before_sha256": "82520dc21f14b8af1def3e84754d81c8ff858c99e153cf703d8e6f9bd336de70",
+      "after_sha256": "f04d65710449029d6b044bb4843ff3bb8501cb4333e071eb7583ab27b7ddd659"
+    },
+    {
+      "path": "docs/ui/UI_SCALE_SETTINGS.md",
+      "links": 2,
+      "before_sha256": "71b3df3084dd400b43cfeba36de57a00ff49a85a4609aae0454dbacf623e8dcc",
+      "after_sha256": "fb1cbedc5dcbc4b9de83d62109f8690e16458410ef69d7faa054aecc40d731d0"
+    },
+    {
+      "path": "docs/ui/VISUAL_FEEDBACK.md",
+      "links": 6,
+      "before_sha256": "8feb9f29dbe9636178a2e2d4dc81a9749b0be89b3d4ce0455c74486310bcff0e",
+      "after_sha256": "877d54d4f9d8a45a901b30d99daabfdd391dd25b805f2e22cc405a24f91b8619"
+    },
+    {
+      "path": "docs/ui/WORLD_MINIMAP.md",
+      "links": 2,
+      "before_sha256": "f3fee1cb2b471f5120e5424bd635f94d494bcad56826c2e5fc49ccbb62ca9379",
+      "after_sha256": "c19c460ae9adf1a22131603cbf1e1f1083fc3b40bee5bf26bfe807035374fc39"
+    },
+    {
+      "path": "docs/world/BIG_WORLD_ART_PASS.md",
+      "links": 8,
+      "before_sha256": "7f5a82a079d05b652ee26f7910ee2076e8eb6992724fd2d26d1171d268f69bb8",
+      "after_sha256": "a7825180f973d99c8e9bfae61c190cdd576c964bf10d0f039429ea8b03577f29"
+    },
+    {
+      "path": "docs/world/BLUEPRINT_HISTORY.md",
+      "links": 3,
+      "before_sha256": "c6d43bfc2d1bcce81731df22397bd8c862b757a3581f898eba9350e25d4ff122",
+      "after_sha256": "b56225481e1492c3fce09755c1634c3ff01be0f2ea16d8b905083a9d5be92c19"
+    },
+    {
+      "path": "docs/world/BLUEPRINT_LIBRARY.md",
+      "links": 4,
+      "before_sha256": "acbc4dc6fc1febe20e0b050693fff1a44efecdf44fab0f658cd18b7a77496a84",
+      "after_sha256": "2bf99432139ccb42e7736ebdaf289f7d4bc15ab870f9291e5e5cd89d085671d6"
+    },
+    {
+      "path": "docs/world/BLUEPRINT_MOVE.md",
+      "links": 4,
+      "before_sha256": "b356960b4577dd91a239dafc4cb9a0323f1b94e60e1b8b19bd61dd95e2bd67e3",
+      "after_sha256": "9bf9b476275903c29d3c2666de7cd0ba3e593228250a606c17c3f39036dbfa8b"
+    },
+    {
+      "path": "docs/world/BUILDING_SUPPORT_FIXTURES.md",
+      "links": 1,
+      "before_sha256": "6eab7b4146b61b384c76665f98332ab7849fb3f30a9802ed377dede49b87336c",
+      "after_sha256": "199ed5d74a1bb58aa16b12076074483986a0d7d09dad6e33ce6f270032428017"
+    },
+    {
+      "path": "docs/world/BUILD_ACCESS_DIAGNOSTICS.md",
+      "links": 2,
+      "before_sha256": "24f0cf91eaae981c078a9a5460b26ba71fd0005b6c9e0fff1ab00fc45828ec37",
+      "after_sha256": "8564be927fb2ec99c9ecc875433f76a021f11ff29ce7b407464b8f327e424b76"
+    },
+    {
+      "path": "docs/world/BUILD_SHAPES.md",
+      "links": 4,
+      "before_sha256": "81ed62c01d9e0ac52d95f09f423efb0d15b94f018e206247324787be45a62afc",
+      "after_sha256": "2b979f9ed835ab2242a18b0e94e03df04eeefa5950092ff227ed19ed569a01ad"
+    },
+    {
+      "path": "docs/world/BUILD_TOOLS.md",
+      "links": 2,
+      "before_sha256": "72a77cde752f17004e4b4fe6d5518e6427d1b2603e00a32d635a30edb026a532",
+      "after_sha256": "054ce66f7d1cdad48e7d0d4d9cface08e46140e908787b9a9e306e57dc2294a1"
+    },
+    {
+      "path": "docs/world/CASTLE_BUILDING.md",
+      "links": 3,
+      "before_sha256": "c7dd1e96e424acf34feedd923d1085e3b699e3570609bd2df0741e289e9c1ac9",
+      "after_sha256": "a98ea4880c948b30f0f9fb9b2140312a730f8cf21148304cff3b5960d8c562df"
+    },
+    {
+      "path": "docs/world/CHOP_AREA.md",
+      "links": 1,
+      "before_sha256": "19c40a4e02bd18d22e3660d523afb41abb73f85fcae2425fa62c52bbd0e5fa83",
+      "after_sha256": "5ad4c43516bfe46d28a00ec28f368172e20981e554b47b2c179f81b3fce4fcb4"
+    },
+    {
+      "path": "docs/world/FLAT_WALK_PROFILES.md",
+      "links": 2,
+      "before_sha256": "08455973591f9c6c490f1ef92bf02733eceb8c12981fa153dfb30e0f5adf5148",
+      "after_sha256": "e3a45fbbb688922108c002025bb24e95b5f397d1793f2f11cd190ad6c43982f6"
+    },
+    {
+      "path": "docs/world/FLOATING_ISLANDS.md",
+      "links": 5,
+      "before_sha256": "ab850ec56cdb51c1845287926ac199781e6ef80b058c0deebe1bb8d87efca544",
+      "after_sha256": "be6c1a7a84f9ce6b92560e37ae3bd9b994164e570ca7edd43368ab0199261c95"
+    },
+    {
+      "path": "docs/world/GATES.md",
+      "links": 4,
+      "before_sha256": "5d8129635607c519db28519f786f34ce5e632f8860c66077e75a78e7a2252b18",
+      "after_sha256": "c1f0bdd25f21a9f5ac87bf1825ba059c7bec57acdce923996f92e3c63f91593b"
+    },
+    {
+      "path": "docs/world/LINE_BUILDING.md",
+      "links": 2,
+      "before_sha256": "10fee214b5864b7148ce6dcc426d746546ae785db4bc06f604ab551f93e84466",
+      "after_sha256": "3417db634d04a0c434810b0f82173b0cc0124dc643fa6903faad5b2d1e480a9e"
+    },
+    {
+      "path": "docs/world/MAP_LAYOUTS.md",
+      "links": 3,
+      "before_sha256": "52a6e075733b9e95ea740b2cef86f8c438d3089e14952c4ff2cac692ac7d9837",
+      "after_sha256": "6563252aa1f6a29e66f59b1d98092968fe93ba9b01f9ce4895ea0be02e4d5259"
+    },
+    {
+      "path": "docs/world/MONUMENTAL_ISLANDS.md",
+      "links": 2,
+      "before_sha256": "c05e01e00b4f3c185a7336f4c27a3f239468c67348b60750e4728d17751fe4ab",
+      "after_sha256": "3624a5ca7867d9af43c9dd2fe05c46c69718acb00f19bc4862c06164ecae0070"
+    },
+    {
+      "path": "docs/world/PREFAB_PREVIEW_SUPPORT_FIXTURES.md",
+      "links": 1,
+      "before_sha256": "c582a5d8fea816b7f541dfd3902a3b2cf3044b4f770f6cc3d13454c1f59ede56",
+      "after_sha256": "9218351ef1aaa5a23692157cbc46341d216f85fde0e69f389ed46899da6ca37e"
+    },
+    {
+      "path": "docs/world/REQUIRED_SUPPORTS.md",
+      "links": 2,
+      "before_sha256": "d55f47026595779324258310f0b16929bdb484b7eadf3c7221096d75a71eebb6",
+      "after_sha256": "699dd602a98cf2d153264110c0d6435a0a13a83ba1e1eb37d1561466957d3ac7"
+    },
+    {
+      "path": "docs/world/ROPE_BRIDGE_CONTENT.md",
+      "links": 1,
+      "before_sha256": "6a806f524a5e4bbb4ed8a11b0d0ad999754907b95b8209a181357c451c34901c",
+      "after_sha256": "0f15ac50383785464aa6ded24e5f05017de24febf62abdb26b1bd839489cb732"
+    },
+    {
+      "path": "docs/world/TUNNELS.md",
+      "links": 4,
+      "before_sha256": "b70bd2c941b7e1b18f55dd2e9583d28f72319b866c87956e0a3f2011697b8cb4",
+      "after_sha256": "6897e440a47d77e47b347e63433e619dbee2889ee05f10eb044cb24104da9c82"
+    },
+    {
+      "path": "docs/world/WORLD_SEED_SELECTION.md",
+      "links": 1,
+      "before_sha256": "dfba8cc84fb56125005707906724089a1612585825e508937547f3a4193f53ad",
+      "after_sha256": "0a283352b0fac046bf4bb0c06a4c9289cae14a88fc22c7bfc4a4cf6d09133e94"
+    }
+  ],
+  "scope": "Rebases explicit Markdown output/ links in moved docs only. Other links and historical claims unchanged."
+}

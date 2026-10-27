@@ -8,4 +8,4 @@ Odbiór obejmuje rzeczywiste dwa równoległe wywołania GPU, które wykonały s
 
 Nie ustalono, czy wcześniejszą porażkę kliknięcia filtra spowodowały równoległe okna. Ta zmiana usuwa możliwość współbieżnego uruchamiania zdrowych runnerów GPU, bez przypisywania niepotwierdzonej przyczyny poprzedniemu zdarzeniu.
 
-[Odbiór](output/resume-2026-10-20-reset15-gpu-lock-acceptance.json). Cały plan pozostaje otwarty.
+[Odbiór](../../output/resume-2026-10-20-reset15-gpu-lock-acceptance.json). Cały plan pozostaje otwarty.

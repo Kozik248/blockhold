@@ -39,4 +39,4 @@ przebieg fizyczny 14 CPU i 16 GPU. Sąsiednie profile sprawdzają dotychczasową
 automatyzację, pauzę zależności, fizyczny transport produkcji i diagnostykę.
 Testy obejmują ten etap, nie cały katalog regresji. Zachowano początkowe
 błędy typowania z naprawionych przebiegów.
-[Raport](output/m3-recipe-policy-acceptance.json).
+[Raport](../../output/m3-recipe-policy-acceptance.json).

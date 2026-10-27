@@ -28,8 +28,8 @@ z logicznymi współrzędnymi, dzięki czemu nie są ponownie skalowane.
 Pierwotne niepowodzenia zachowano: nawigacja popupu wymaga jawnego
 początkowego fokusu, a bez adaptacyjnego układu stary pasek wypadał poza ekran.
 
-[Wyniki](output/m8-ui-scale-acceptance.json),
-[rzeczywisty HUD przy 150%](output/ui-scale-settings.png).
+[Wyniki](../../output/m8-ui-scale-acceptance.json),
+[rzeczywisty HUD przy 150%](../../output/ui-scale-settings.png).
 Skala i ten odbiór nie zamykają wszystkich otwartych elementów M8.
 
 Akceptacja etapu: 14 profili PASS, 0 FAIL; oryginalne próby i logi są zachowane.

@@ -52,10 +52,10 @@ produkcję zestawu, wyposażenie, selekcję RTS, rozkazy i Save/Load.
 Pierwsza próba izolowana wykryła pozostający obrót po abort; poprawka
 zeruje całą przejściową pozę. Testu starej animacji nie osłabiono.
 
-[Akceptacja](output/m8-humanoid-acceptance.json),
-[obraz z gry](output/humanoid-rig.png),
-[pierwotne logi izolowane](output/m8-humanoid-isolated-logs.zip),
-[pomiar CPU/GPU](output/humanoid-render-metrics.json).
+[Akceptacja](../../output/m8-humanoid-acceptance.json),
+[obraz z gry](../../output/humanoid-rig.png),
+[pierwotne logi izolowane](../../output/m8-humanoid-isolated-logs.zip),
+[pomiar CPU/GPU](../../output/humanoid-render-metrics.json).
 
 Pomiar 128 modeli na GTX1650, Forward+/D3D12, 1280×800; kolejność ABBA,
 30 klatek rozgrzewki i 120 próbek na przypadek:

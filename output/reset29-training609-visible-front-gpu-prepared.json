@@ -1,0 +1,16 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\training609-visible-front-gpu-reset29",
+  "main_source_count": 609,
+  "private_diagnostic_sha256": {
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "diagnostics/training-first-scenario.gd": "e67163e9e3872072090a04ef271829271cf40ac3f91eea5fd4b7598660dcff59",
+    "diagnostics/training-front-defend.gd": "c587b3f6dc378858893f1af358d2fdb449b0d98a0dbdbd9b53faad338658afcf",
+    "diagnostics/training-visible-focus.gd": "aff2b0eb1cd69cb5dc832b762042323149859a260055755d7222c9b9be806ccd",
+    "diagnostics/training-visible-focus-front.gd": "2089663bba47d061c579d4e817c29cf7f82bef4d85840e2836271238f85e77a4",
+    "diagnostics/training-visible-front-gpu.gd": "b0ad8e5a6eef11ad5bfda8e58fbd626e29cca35a85c723bbb00ac1ad86220026"
+  },
+  "condition": "Actual terminal visible-front CPU609 victory6/6,3waves on exact same runtime and player strategy; no native GPU if CPU loses.",
+  "scope": "Fresh609 original paid economy/time1/Training900/90/1,2,3 and mid/endLoad. Same visible ordinary groupAttack strategy, with measured prior six-cell open-front Defend placement instead of coverage-margin rear placement. Assigned cells/distances recorded, crystal may lie outside individual6m guard zone; actual explicit Attack remains ordinary player control. No map/resource/HP/damage/clock/rule overrides. Authored strategy, not causal attribution or guaranteed win. GPU adds three observer-only native captures and terminal frame before Load."
+}

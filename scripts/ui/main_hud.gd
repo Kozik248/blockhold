@@ -21,6 +21,7 @@ var build_layers_spin: SpinBox
 var blueprint_library_panel: Control
 var blueprint_library_button: Control
 var selection_class_buttons: Dictionary = {}
+var _selection_help_identity: Dictionary = {}
 var selection_slot_option: OptionButton
 var selection_store_button: Button
 var selection_recall_button: Button
@@ -438,16 +439,8 @@ func refresh_general_cards() -> void:
 				card.set_worker_limit_control(marker.worker_limit)
 			if card != null and card.auto_workers_spin != null and not card.auto_workers_spin.get_line_edit().has_focus() and not card.staffing_priority_spin.get_line_edit().has_focus():
 				card.set_staffing_control(marker.auto_workers, marker.staffing_priority)
-		var explanations: Array[String] = []
-		for worker: WorkerAI in _task_world.get_workers():
-			if worker.is_selected:
-				var reason := FirstGameHelp.worker_reason(worker, work_snapshot)
-				if reason not in explanations:
-					explanations.append(reason)
-		var summary := explanations[0] if not explanations.is_empty() else ""
-		if explanations.size() > 1:
-			summary += "\nRóżne stany grupy — najedź na opis, aby poznać pozostałe."
-		unit_orders_panel.update_explanation(summary,"\n".join(explanations))
+		var explanation_workers: Array = _task_world.get_workers().filter(func(worker: WorkerAI): return worker.is_selected)
+		_update_selection_explanation(explanation_workers, work_snapshot)
 		var queue_reasons: Array = work_snapshot.get("pending_reasons", [])
 		var queue_lines: Array[String] = []
 		for reason: Dictionary in queue_reasons:
@@ -556,12 +549,12 @@ func _create_bottom_bar() -> void:
 	build_layers_spin.tooltip_text = "Liczba warstw całych prefabów nad początkową wysokością. Wysokie plany nadal wymagają dojścia pracowników."
 	build_shape_row.add_child(build_layers_spin)
 	build_layers_spin.hide()
-	for entry: Array in [[WorkerAI.Role.CIVILIAN, "Cywile"], [WorkerAI.Role.KNIGHT, "Rycerze"], [WorkerAI.Role.ARCHER, "Łucz."], [WorkerAI.Role.HALBERDIER, "Halab."]]:
+	for entry: Array in [[WorkerAI.Role.CIVILIAN, "Cywile"], [WorkerAI.Role.KNIGHT, "Rycerze"], [WorkerAI.Role.ARCHER, "Łucz."], [WorkerAI.Role.HALBERDIER, "Halab."], [WorkerAI.Role.ARBALIST, "Kusz."]]:
 		var button := _button(selection_tools_row, "SelectRole_%d" % int(entry[0]), entry[1], Vector2(66, 34))
 		button.tooltip_text = "Zaznacz własne żywe jednostki tej klasy. Shift dodaje do zaznaczenia."
 		button.pressed.connect(func(): selection_class_requested.emit(int(entry[0])))
 		selection_class_buttons[int(entry[0])] = button
-		if int(entry[0]) in [WorkerAI.Role.ARCHER,WorkerAI.Role.HALBERDIER]: button.hide()
+		if int(entry[0]) in [WorkerAI.Role.ARCHER,WorkerAI.Role.HALBERDIER,WorkerAI.Role.ARBALIST]: button.hide()
 	selection_slot_option = OptionButton.new()
 	selection_slot_option.custom_minimum_size = Vector2(64, 34)
 	selection_slot_option.focus_mode = Control.FOCUS_NONE
@@ -1250,4 +1243,23 @@ func _refresh_camera_help(values: Dictionary) -> void:
 	label.text = "%s/%s/%s/%s: ruch · %s/%s: wysokość\nMMB: obrót · Rolka: zoom\nEsc: pauza" % names
 
 func update_unit_details(workers: Array) -> void:
-	if is_instance_valid(unit_orders_panel): unit_orders_panel.update_details(workers)
+	if not is_instance_valid(unit_orders_panel): return
+	unit_orders_panel.update_details(workers)
+	var identity: Dictionary = {}
+	for worker: Variant in workers:
+		if is_instance_valid(worker) and worker is WorkerAI: identity[worker.get_instance_id()] = worker.role
+	if identity != _selection_help_identity:
+		_selection_help_identity = identity
+		var snapshot: Dictionary = {}
+		if not identity.is_empty() and is_instance_valid(_task_manager): snapshot = WorkDiagnostics.capture(_task_manager)
+		_update_selection_explanation(workers, snapshot)
+
+func _update_selection_explanation(workers: Array, snapshot: Dictionary) -> void:
+	var explanations: Array[String] = []
+	for worker: Variant in workers:
+		if not is_instance_valid(worker) or not worker is WorkerAI: continue
+		var reason: String = FirstGameHelp.worker_reason(worker, snapshot)
+		if reason not in explanations: explanations.append(reason)
+	var summary: String = explanations[0] if not explanations.is_empty() else ""
+	if explanations.size() > 1: summary += "\nRóżne stany grupy - najedź na opis, aby poznać pozostałe."
+	unit_orders_panel.update_explanation(summary, "\n".join(explanations))

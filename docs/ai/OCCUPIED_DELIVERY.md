@@ -26,4 +26,4 @@ mieczach. Czterech cieśli, cztery kuźnie, ekipa wydobycia i 24 pracowników
 ukończyli wszystkie osiem produktów po checkpointcie: 31 asercji PASS.
 Scenariusz jest dowodem współbieżnej logistyki, nie benchmarkiem FPS mapy.
 
-[Raport](output/m3-occupied-delivery-acceptance.json) · [Obraz](output/occupied-delivery.png)
+[Raport](../../output/m3-occupied-delivery-acceptance.json) · [Obraz](../../output/occupied-delivery.png)

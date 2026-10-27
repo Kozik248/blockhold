@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "manifest": "output\\builds\\windows\\reset31-windows625-current-v1\\build-manifest.json",
+  "manifest_sha256": "c12d5c26c5a6f80daadd90ef28a2f1ddde657d7606c9969cb7805409f9b56f11",
+  "source_count": 625,
+  "main_sources_match": true,
+  "main_runtime_matches": true,
+  "headless_checks": 63,
+  "gpu_checks": 70,
+  "normal_pack_entries": 338,
+  "normal_boot_frames": 12,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset31-windows625-current-v1\\reset31-windows625-current-v1.zip",
+    "sha256": "b76a27210f31f04a99c294a564121d6d5ac72995750058283da15d1162c9a4f6",
+    "bytes": 40401435
+  },
+  "evidence_sha256": "c8c7896eb0e4cb7d24d57f99001939242aa8d6792b96b0d5784473eba4c72dde",
+  "visual_review": "output/reset31-windows625-visual-review.json",
+  "change_notes_match_main": true,
+  "published": false,
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

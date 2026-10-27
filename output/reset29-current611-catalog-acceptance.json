@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "source_count": 611,
+  "catalog_records": 92,
+  "record_values_and_historical_facts_identical_to601": true,
+  "catalog_sha256": "5c4078624a3abf7594221d82b0b30581b668288e819285822ae2ec30db3a45f7",
+  "scope": "Current-source readback plus native catalogue CPU contract, no new runtime reference measurements",
+  "whole_plan_completed": false
+}

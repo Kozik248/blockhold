@@ -93,7 +93,7 @@ partii. Próba Kuźni przerywa rzeczywistą pracę, odnosi oba oryginalne skład
 odczytuje dwie wstrzymane partie, wznawia częściowy czas, anuluje pierwszą,
 ponownie zwraca te same sztuki i wykonuje drugą jako dokładnie jeden miecz.
 GPU sprawdza prawdziwe kliknięcia, paginację 25 zleceń, menu pauzy i zamknięcie.
-Podglądy: [partie](output/craft-batches.png), [kolejka](output/production-queue.png).
+Podglądy: [partie](../../output/craft-batches.png), [kolejka](../../output/production-queue.png).
 
 Panel ma widok „Pozostałe zlecenia”: pojedyncze kopanie, rozbiórka i przywołanie.
 Pokazuje wyłącznie ręczne intencje z trwałym ID, z nazwą rodzaju oraz X/Y/Z.

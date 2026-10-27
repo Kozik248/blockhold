@@ -1,0 +1,8 @@
+{
+  "images_reviewed": [
+    "first-game-help.png",
+    "paid-equipment-guidance.png",
+    "compact-unit-hud.png"
+  ],
+  "findings": "Readable guide scroll/navigation with separate selected-worker controls; compact150% world status/minimap/orders visible. Geometry/input tested across all original scales; screenshots cover captured states only."
+}

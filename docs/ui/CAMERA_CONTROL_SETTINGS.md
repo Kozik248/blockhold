@@ -19,5 +19,5 @@ Pierwszy fixture headless nie ustawiał rozmiaru viewportu; poprawiono go
 na 1280×800, ten sam rozmiar co w teście GPU. Błędny przebieg zachowano.
 
 To część ustawień sterowania. Zmiana klawiszy i skala UI pozostają otwarte.
-[Wyniki](output/m8-camera-controls-acceptance.json),
-[widok opcji](output/camera-control-settings.png).
+[Wyniki](../../output/m8-camera-controls-acceptance.json),
+[widok opcji](../../output/camera-control-settings.png).

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "production_runtime_changed": false,
+  "changed_file": "tests/task_cards_test.gd",
+  "controlled_red": {
+    "checks": 62,
+    "failures": 2,
+    "time_scale": 0.1
+  },
+  "normal_green": {
+    "checks": 66,
+    "failures": 0,
+    "time_scale": 1.0
+  },
+  "slow_green": {
+    "checks": 66,
+    "failures": 0,
+    "time_scale": 0.1
+  },
+  "scope": "Original live update, paused population and resumed population assertions retained. Actual timer wait_time0.5 verified; observed real emissions with30secondwall watchdog; paused timer emits nothing and preserves time_left. No manual refresh in interval. Historical611 native failure preserved; controlled slow clock demonstrates wall-vs-game timer race, not a production timer defect.",
+  "archive_sha256": "ceb1fbb2438f6bc6025435aa2c24d996fd7f73f353a9f70aaafba85e36b15322",
+  "canonical_manifest": "output/reset31-current621-poll-fixture-manifest.json",
+  "whole_plan_completed": false
+}

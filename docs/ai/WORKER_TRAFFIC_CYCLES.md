@@ -26,5 +26,5 @@ każdego ciasnego tunelu bez fizycznego miejsca na minięcie. Test nie dodaje
 teleportowania ani przechodzenia kapsuł przez siebie. Rezerwacje ruchu
 są przejściowe i nie są kopiowane do checkpointu.
 
-[Odbiór CPU/GPU](output/m2-traffic-cycle-acceptance.json),
-[wszystkie próby](output/m2-traffic-cycle-logs.zip).
+[Odbiór CPU/GPU](../../output/m2-traffic-cycle-acceptance.json),
+[wszystkie próby](../../output/m2-traffic-cycle-logs.zip).

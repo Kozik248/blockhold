@@ -10,4 +10,4 @@ a Load odtwarza klasę/sprzęt bez replay animacji. Postęp nie wchodzi do save.
 Weryfikacja obejmuje natywne Jolt dojście i prawdziwy opłacony ID,
 bez leczenia, priorytet walki, pauzę, abort i Save/Load oraz obraz GPU.
 Akceptacja głównego projektu:21 profili CPU/GPU PASS,0 FAIL; nowe18/19 kontroli wyposażania.
-[Wyniki](output/m8-health-equipping-main-acceptance.json), [obraz](output/equipping-animation.png).
+[Wyniki](../../output/m8-health-equipping-main-acceptance.json), [obraz](../../output/equipping-animation.png).

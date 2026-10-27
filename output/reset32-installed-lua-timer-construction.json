@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "origin": "installed_lua_timer_construction",
+  "runtime_observed": false,
+  "methods": {
+    "Brix.Lua.LuaTimer::.ctor": {
+      "rva": 1597984,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "missing_second_argument_default": null,
+        "delay_field_from_constructor_argument": 1,
+        "use_unscaled_time_field_from_constructor_argument": 2,
+        "initial_start_time": 0.0
+      }
+    },
+    "Brix.Lua.LuaTimer::New": {
+      "rva": 1598380,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "missing_second_argument_default": null,
+        "delay_read": "CallbackArguments.AsFloat(0, Timer.New)",
+        "clock_flag_read": "CallbackArguments.AsBool(1, Timer.New)",
+        "constructor_signature": "instance void .ctor(Float32, Boolean)",
+        "return_bridge": "UserData.CreateWithDescriptor(timer, LuaTimer.desc)"
+      }
+    }
+  },
+  "notes": [
+    "Two complete method-local flows, including constructor overload signatures. Metadata only; no game methods or Lua executed.",
+    "The explicit Boolean constructor argument is stored without inversion. The argument reader semantics, missing-argument default and global Timer registration are not established by this report.",
+    "Neither active-mode clock nor measured scheduling is established. No prototype timers, waves or saves changed."
+  ],
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "actual_mode_clock": null,
+  "missing_second_argument_default": null
+}

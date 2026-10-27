@@ -8,4 +8,4 @@ Lukę odtworzono przed poprawką: rzeczywisty runner zwracał0 po zmianie koment
 
 Główna integracja2CPU+1GPU PASS na525 źródłach z globalnym wynikiem true. Zmienia się tylko tests/run_regression.ps1; dane i kod rozgrywki pozostają identyczne. Dotychczasowy katalog86 nadal odpowiada wszystkim zapisanym w nim hashom. Pełnej macierzy ani długich benchmarków nie ponawiano dla tej zmiany runnera.
 
-[Odbiór](output/resume-2026-10-20-reset15-source-coherence-acceptance.json). Cały plan pozostaje otwarty.
+[Odbiór](../../output/resume-2026-10-20-reset15-source-coherence-acceptance.json). Cały plan pozostaje otwarty.

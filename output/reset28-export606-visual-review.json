@@ -1,0 +1,12 @@
+{
+  "reviewed": [
+    "normal startup frame11",
+    "Training chooser",
+    "Training verified slot details",
+    "archipelago world",
+    "siege capture"
+  ],
+  "positive": "Actual normal menu, Training fifteen-minute description and Start button, verified Slot3 Training details, clear five-island archipelago.",
+  "limitation": "V2 siege frame was obscured by pause menu; it does not prove unobstructed siege appearance. Functional63CPU69GPU results remain valid. Harness now hides/restores pause only during terrain frame, adds explicit overlay-visibility assertion for V3.",
+  "whole_plan_completed": false
+}

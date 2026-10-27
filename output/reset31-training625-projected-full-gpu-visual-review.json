@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "images": [
+    {
+      "path": ".godot\\training625-projected-full-gpu-reset31\\output\\natural-training-paid-army.png",
+      "sha256": "9144d08a2d04f1452687fcd4a04c7be9b6d3ef2bb62fdaf5eda274db18e3d30b"
+    },
+    {
+      "path": ".godot\\training625-projected-full-gpu-reset31\\output\\natural-training-terminal.png",
+      "sha256": "f66302cdbdb07cc1b5ab74adfa067a7b9785d76adb39b2d1717fb4760fcfaa63"
+    },
+    {
+      "path": ".godot\\training625-projected-full-gpu-reset31\\output\\natural-training-third-wave.png",
+      "sha256": "359212fb53c9e0d2f8933edf8381669f7cf420261041bf28b8b5cecde134ed04"
+    }
+  ],
+  "observations": [
+    "Paid-army frame shows actual equipped blue units, partly overlapping/occluded; native positive item IDs establish four paid swords.",
+    "Third-wave frame shows enemy approach and defender formation on real stepped terrain.",
+    "Terminal UI clearly shows ZWYCIĘSTWO, Training, 3/3 waves, defeated6/spawned6, crystal100/100, military3/civilian1."
+  ],
+  "scope": "Actual GPU625 captures reviewed. No claim for Standard difficulty, other seed/map, performance or entire plan."
+}

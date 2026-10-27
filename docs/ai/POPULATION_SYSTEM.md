@@ -48,7 +48,7 @@ W Godot 4.7.2 z Jolt przeszło **3170 sprawdzeń w 29 zestawach**: 3008 sprawdze
 | `tests/summon_ui_test.gd` | 12 | Przycisk, LPM na sam Kryształ, zasłonięcie modelu, kolejka wejścia i osobne zamówienia przy kolejnych kliknięciach. |
 | `tests/population_physics_test.gd` | 27 | Rzeczywista fizyka Jolt: MINE → HAUL → przyzwanie, praca dwóch cywilów, ich śmierć, bezpłatny ratunek i wykonanie oczekującego płatnego rytuału. |
 
-Test fizyczny nie wymusza uśpienia gruzu ani wpisów w magazynie. Jego wariant renderowany sprawdził również rzeczywisty przycisk i kliknięcie modelu w scenie: [płatne przyzwanie](output/population-paid.png), [awaryjny cywil](output/population-emergency.png).
+Test fizyczny nie wymusza uśpienia gruzu ani wpisów w magazynie. Jego wariant renderowany sprawdził również rzeczywisty przycisk i kliknięcie modelu w scenie: [płatne przyzwanie](../../output/population-paid.png), [awaryjny cywil](../../output/population-emergency.png).
 
 Każdy zestaw można uruchomić z katalogu projektu, wskazując lokalny plik wykonywalny Godota:
 

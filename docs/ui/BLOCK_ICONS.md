@@ -95,8 +95,8 @@ rendererem; OpenGL Compatibility nie jest uznawany za tryb headless.
 Godot 4.7.2, Forward+ / D3D12: **189 sprawdzeń GPU i 539 sprawdzeń regresji,
 łącznie 728 PASS**. Bez błędów skryptów i renderowania studia. Log silnika
 zawiera niezwiązany z ikonami komunikat odczytu magazynu certyfikatów Windows.
-Rzeczywiste podglądy: [Funkcjonalne](output/block-icons-functional.png),
-[Kamień](output/block-icons-stone.png).
+Rzeczywiste podglądy: [Funkcjonalne](../../output/block-icons-functional.png),
+[Kamień](../../output/block-icons-stone.png).
 
 `tests/block_icon_render_test.gd` jest testem z rzeczywistym GPU: sprawdza
 przezroczystość, różne modele, kadr, trwałość tekstur, równoczesne żądania,

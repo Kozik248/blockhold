@@ -1,0 +1,18 @@
+[
+  {
+    "method": "OnSerializing",
+    "attribute_constructor": "System.Runtime.Serialization.OnSerializingAttribute::.ctor",
+    "signature": "200001",
+    "value": "01000000",
+    "parent_table": "MethodDef",
+    "parent_row": 31668
+  },
+  {
+    "method": "OnDeserialized",
+    "attribute_constructor": "System.Runtime.Serialization.OnDeserializedAttribute::.ctor",
+    "signature": "200001",
+    "value": "01000000",
+    "parent_table": "MethodDef",
+    "parent_row": 31669
+  }
+]

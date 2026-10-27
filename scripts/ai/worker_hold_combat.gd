@@ -5,7 +5,7 @@ const Vision=preload("res://scripts/combat/unit_line_of_sight.gd")
 const Profile=preload("res://scripts/combat/projectile_profile.gd")
 static func in_reach(worker:Node3D,enemy:Node3D) -> bool:
  if not worker._valid_enemy(enemy):return false
- if worker.role!=WorkerRole.ARCHER:return CombatRules.can_melee(worker,enemy)
+ if not WorkerRole.is_ranged(worker.role):return CombatRules.can_melee(worker,enemy)
  var profile:Dictionary=worker.Equipment.projectile_profile(worker.get_equipment_loadout().key)
  if not Profile.valid(profile) or worker.Loadout.ammunition_count(worker._equipment_loadout)==0:return false
  return Profile.in_range(worker._world.to_local(worker.global_position)+Vector3.UP*0.85,worker._world.to_local(enemy.global_position)+Vector3.UP*0.85,profile) and Vision.visible(worker,enemy)

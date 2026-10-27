@@ -1,0 +1,16 @@
+{
+  "status": "CPU_FULL_PASS_GPU_UNVERIFIED",
+  "source_count": 601,
+  "auxiliary_metadata_count": 550,
+  "auxiliary_verified": true,
+  "suites": 296,
+  "passed": 296,
+  "failed": 0,
+  "gpu_run": false,
+  "scope": "Immutable current601 plus550 UID/icon metadata CPU snapshot only; not whole-plan, rendered UI, release or later changed-source acceptance.",
+  "failed_results": [],
+  "report": ".godot\\coherent-current-cpu-v3-reset27\\output\\reset27-current-cpu-v3-headless.json",
+  "evidence": "output\\reset27-current-full-cpu-v3-evidence.zip",
+  "evidence_sha256": "8354d39bd0b37c0270692d8b56d8947ebfc40eeed6f7daee56eb9534bca7318b",
+  "whole_plan_completed": false
+}

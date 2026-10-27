@@ -1,0 +1,150 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "name": "map-preset-import-success.png",
+      "bytes": 85817,
+      "sha256": "399F3BDCC2311952A10FB163DB3942D2CC3F02F5AF1EA5321E6C8B538B317979",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-import-success.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    },
+    {
+      "name": "map-preset-invalid.png",
+      "bytes": 77608,
+      "sha256": "8C98112706B6335A668A3ED70C009159B6DF7AF9F351C36E8737AFBB30F17252",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-invalid.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "map-preset-picker-100.png",
+      "bytes": 96141,
+      "sha256": "EACF59AFDF9E85EF36D812F2EB69DBD4A460DF1172593D06F5706AEF2D3634FD",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-picker-100.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    },
+    {
+      "name": "map-preset-picker-125.png",
+      "bytes": 112850,
+      "sha256": "00ADE98346D1B1EB542E65A46811554DDE349070DE0996EF29081DE178FE1C6D",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-picker-125.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    },
+    {
+      "name": "map-preset-picker-150.png",
+      "bytes": 121697,
+      "sha256": "0F18FBB487217B85B18DFC5D20B90893B011486CCEE9F10FAEA66C05C38F5C5B",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-picker-150.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    },
+    {
+      "name": "map-preset-picker-75.png",
+      "bytes": 69023,
+      "sha256": "E0F3132801CD1F0FF3F9E9EFD9D5260DF435DBD9CEF1878BF1C14A1D16B2ADCD",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-picker-75.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    },
+    {
+      "name": "map-preset-profile-protected.png",
+      "bytes": 85292,
+      "sha256": "F4C4694828C392B0806BBB427161F6F2EC3E43046E5A2ECC3D35C219A5336C06",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-profile-protected.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "map-preset-started.png",
+      "bytes": 533602,
+      "sha256": "B2415029E19BBFF5FC65BF425CA351A9F16EE29B5F71C68FEEB1C5BEF24C3BCB",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-started.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "map-preset-success-after-error.png",
+      "bytes": 79166,
+      "sha256": "CFBD213311EA69EBDFE250DF5729926D62EF1389B3D618F61B0D12482CA782C0",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-success-after-error.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    },
+    {
+      "name": "map-preset-too-large.png",
+      "bytes": 76897,
+      "sha256": "7D04DC2E5DB1977CEBAB48141B456611562E2FD2194081783983790489668D18",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-too-large.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "map-preset-unsupported-generator.png",
+      "bytes": 78680,
+      "sha256": "CED0923C3B3D4825B3EEA28AAA48A576887BC6B49F0635B467D67E19BC580C49",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-unsupported-generator.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "map-preset-unsupported-version.png",
+      "bytes": 78463,
+      "sha256": "B16B91D0C2A725F2FDB4816D94E26164C6D6089FBAA297A3E3B35CF80ACF7692",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-unsupported-version.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "map-preset-write-failed.png",
+      "bytes": 80349,
+      "sha256": "435CAA142BC39FBC909C101232103D48B654F8502658A92DBE018A02DF4C473B",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\map-preset-write-failed.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "menu-preference-error-after-import.png",
+      "bytes": 78958,
+      "sha256": "FBD9104C1B8504EE29AAF1D458A81ADE447F792CF8EEB4CE1CACA59FEC2D0A8A",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094812-693\\map_preset_input_test\\artifacts\\menu-preference-error-after-import.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    },
+    {
+      "name": "menu-scroll.png",
+      "bytes": 71420,
+      "sha256": "805F00DC59BE65B9CA6D671E580518B52DFDB1C540481ABF3625663AA5D02B7A",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-094934-713\\menu_scroll_render_test\\artifacts\\menu-scroll.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "menu-version.png",
+      "bytes": 88336,
+      "sha256": "171E8A4C39D8F9834D13F6ABA51BB30C28A1096493530F05381E4E5A941A4CF3",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-095037-729\\menu_version_render_test\\artifacts\\menu-version.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "world-seed-generated.png",
+      "bytes": 161517,
+      "sha256": "950339675B3B505A2CA43E5B552639388626684CAB46EC602DC142AB797AE991",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-095106-444\\world_seed_render_test\\artifacts\\world-seed-generated.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    },
+    {
+      "name": "world-seed-validation.png",
+      "bytes": 95984,
+      "sha256": "3B236C3D4FA55858FA258CA9D36CA97EA5E4E25BD04280E4BB334809F7AAF817",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-095106-444\\world_seed_render_test\\artifacts\\world-seed-validation.png",
+      "review_basis": "exact_sha256_previous_review"
+    },
+    {
+      "name": "save-preferences-pause.png",
+      "bytes": 168244,
+      "sha256": "D914C1E370175B44EA26B6D0AE1F688B45C3F628FCA603353FE99DEED3326E3C",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-095401-357\\save_preferences_render_test\\artifacts\\save-preferences-pause.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    },
+    {
+      "name": "save-preferences-title.png",
+      "bytes": 85834,
+      "sha256": "FE17C9FE8378E2C54B4DDED042C1762505EDD5FB0982D0523A1DCFEB5D0700E8",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\menu-feedback-typed-reset34\\.godot\\regression\\20261027-095401-357\\save_preferences_render_test\\artifacts\\save-preferences-title.png",
+      "review_basis": "actual_image_viewed_this_turn"
+    }
+  ],
+  "newly_viewed": 10,
+  "reused_exact_sha256": 10,
+  "previous_review": "D:\\GoDot\\blockhold\\output\\reset34-map-preset-reasons-visual-review.json",
+  "previous_review_sha256": "a05352787564d8d193176a42dc52f1cdcd81994e19250c3315989ed35a254760",
+  "findings": "Gold successful map operations, red subsequent actual preference-write error; bounded four-scale pickers. Scrolling title/pause menus reviewed; no full-plan visual claim."
+}

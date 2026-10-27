@@ -86,4 +86,4 @@ Nowy [warehouse_stack_test.gd](tests/warehouse_stack_test.gd) wykonuje **264 spr
 
 Regresje gospodarki, budowania, Forge, populacji i nawigacji oraz nowe testy: **2633 sprawdzenia PASS w 24 zestawach headless**. Dodatkowy [test renderowania](tests/warehouse_stack_render_test.gd) wykonał **22 sprawdzenia PASS** w Forward+/D3D12 i wyeksportował rzeczywisty obraz gry:
 
-![Pięć magazynów, każdy z czterema surowcami jednego typu](output/warehouse-stacks.png)
+![Pięć magazynów, każdy z czterema surowcami jednego typu](../../output/warehouse-stacks.png)

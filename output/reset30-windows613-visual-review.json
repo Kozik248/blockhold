@@ -1,0 +1,15 @@
+{
+  "reviewed_images": {
+    "output\\builds\\windows\\reset30-windows613-current-v1\\evidence\\normal-boot\\frame00000011.png": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+    "output\\builds\\windows\\reset30-windows613-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "835f3ecd21344a8e0b43af34406f0d42d3534d3c2b07510ec71c160bed2abe25",
+    "output\\builds\\windows\\reset30-windows613-current-v1\\evidence\\smoke-gpu\\exported-training-details.png": "034fddc2f281ec176edc1faa5253075291dff26d53961eb46ff7e348ef82c8c6",
+    "output\\builds\\windows\\reset30-windows613-current-v1\\evidence\\smoke-gpu\\exported-siege.png": "17e794fa1a30802d46d5768455e5b23b1d65f8399ae50d535218437f498201d6",
+    "output\\builds\\windows\\reset30-windows613-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "4813bc525333e803b82df845d3def49b1ee14445f1e69a17aa6c03342dfe047f"
+  },
+  "findings": [
+    "Readable0.1.0-dev normal menu and scrollable bottom actions",
+    "Actual Training15minutes/1,2,3/90seconds and Slot3 Details show stored profile/seed12345",
+    "Clear two-island passage and five-island archipelago without pause overlay"
+  ],
+  "scope": "Five actual standalone frames and functional export; not fresh natural contract/FPS/second computer or whole plan"
+}

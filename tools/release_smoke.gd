@@ -56,6 +56,7 @@ func run() -> void:
  var menu := tree.current_scene
  if not check(menu != null and menu.has_node("Center/Card/Content/Spacer/WorldSeed/Input"),"exported normal menu includes current seed controls"):
   finish();return
+ await smoke_map_presets(menu)
  var input:LineEdit = menu.get_node("Center/Card/Content/Spacer/WorldSeed/Input")
  if not facts.application_version.is_empty():
   check(menu.has_node("Center/Card/Content/Version") and menu.get_node("Center/Card/Content/Version").text=="Wersja "+facts.application_version,"actual release menu displays its packaged application version")
@@ -87,6 +88,7 @@ func run() -> void:
  facts.workers = world.get_workers().size()
  var flow := tree.current_scene.get_node("GameFlowManager")
  check(flow.pause_game() and tree.paused,"normal exported flow pauses actual world")
+ smoke_library(world)
  var manager := tree.root.get_node("SaveManager")
  flow.save_options.slot_option.select(2)
  flow.save_options.slot_option.item_selected.emit(2)
@@ -158,17 +160,143 @@ func run() -> void:
  check(not world.is_world_loading() and world.voxels==siege_terrain,"release Load preserves complete siege terrain and collision loading")
  if DisplayServer.get_name()!="headless":
   tree.current_scene.get_node("CameraBase").set_view(world.to_global(Vector3(64,30,64)),0,-55,170,true)
+  var pause_was_visible:bool=flow._pause_menu.visible
+  flow._pause_menu.hide()
   tree.current_scene.get_node("MainHUD").hide();tree.current_scene.get_node("HUD").hide()
   for frame:int in range(4):await tree.process_frame
   await RenderingServer.frame_post_draw
+  check(not flow._pause_menu.visible and not tree.current_scene.get_node("MainHUD").visible and not tree.current_scene.get_node("HUD").visible,"standalone map capture explicitly hides pause and HUD overlays")
   check(tree.root.get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-siege.png")==OK,"standalone renderer captures actual connected plateaus and bottleneck")
+  tree.current_scene.get_node("MainHUD").show();tree.current_scene.get_node("HUD").show()
+  flow._pause_menu.visible=pause_was_visible
  world.get_home_crystal().take_damage(10000)
  check(flow.state==flow.State.GAME_OVER,"real crystal defeat exposes exported siege restart")
  flow.restart_game()
  world=await wait_world()
  if world==null:finish();return
  check(world.map_layout=="siege.v1" and world.last_island_seed==12345 and world.voxels==siege_terrain,"actual release restart reproduces complete siege profile and terrain")
+ flow=tree.current_scene.get_node("GameFlowManager")
+ flow.return_to_menu()
+ for frame:int in range(4):await tree.process_frame
+ menu=tree.current_scene
+ menu._mode.select(1);menu._mode.item_selected.emit(1)
+ var training:OptionButton=menu.get_node("Center/Card/Content/InvasionProfile")
+ if not check(training.visible and training.item_count==2,"actual exported Invasion menu exposes registered profiles"):finish();return
+ training.select(1);training.item_selected.emit(1)
+ check(training.get_item_metadata(training.selected)=="training.v1" and menu._mode_description.text.contains("15"),"standalone Training selection describes own fifteen-minute preparation")
+ menu._layout.select(2);menu._seed_input.text="12345"
+ if DisplayServer.get_name()!="headless":
+  for frame:int in range(3):await tree.process_frame
+  await RenderingServer.frame_post_draw
+  check(tree.root.get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-training-menu.png")==OK,"actual standalone Training chooser captured")
+ menu.start_game();world=await wait_world()
+ if world==null:finish();return
+ check(world.game_session.mode==1 and world.game_session.rule_profile=="training.v1" and world.wave_director.rule_profile=="training.v1","actual release Start transfers Training to both session and waves")
+ check(is_equal_approx(world.game_session.elapsed_seconds+world.wave_director.remaining,900.0),"release Training uses coherent registered preparation")
+ check(world.new_game_rule_profile=="training.v1" and world.map_layout=="siege.v1" and world.last_island_seed==12345,"release new-game identity keeps profile, map and seed")
+ facts.training_start_profile=world.game_session.rule_profile
+ var original_ids:Array[int]=[]
+ for actor in world.get_workers():original_ids.append(world.get_entity_id(actor))
+ original_ids.sort()
+ flow=tree.current_scene.get_node("GameFlowManager")
+ check(flow.pause_game() and manager.select_slot(3),"release pauses Training and selects separate isolated slot")
+ check(manager.save_game(world)==OK and manager.slot_summary(3).get("rule_profile")=="training.v1","actual compressed Training slot preserves verified profile")
+ flow.save_options.open_details();await tree.process_frame
+ check(flow.save_options.details_label.text.contains("Profil: Trening"),"standalone slot details identify saved Training")
+ if DisplayServer.get_name()!="headless":
+  await RenderingServer.frame_post_draw
+  check(tree.root.get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-training-details.png")==OK,"actual standalone Training details captured")
+ flow.save_options.close_details();flow.return_to_menu()
+ for frame:int in range(4):await tree.process_frame
+ menu=tree.current_scene
+ check(menu._mode.selected==0 and not menu._profile.visible,"standalone returned menu defaults to Sandbox")
+ menu.load_game();world=await wait_world()
+ if world==null:finish();return
+ var restored_ids:Array[int]=[]
+ for actor in world.get_workers():restored_ids.append(world.get_entity_id(actor))
+ restored_ids.sort()
+ check(restored_ids==original_ids,"release menu Load preserves exact saved civilian identities")
+ check(world.game_session.rule_profile=="training.v1" and world.new_game_rule_profile=="training.v1" and world.map_layout=="siege.v1" and world.last_island_seed==12345,"standalone menu Load restores Training independently of default menu mode")
+ check(not manager.has_pending_load(),"release consumes pending Training slot exactly once")
+ facts.training_loaded_profile=world.game_session.rule_profile
+ flow=tree.current_scene.get_node("GameFlowManager")
+ flow.restart_game();world=await wait_world()
+ if world==null:finish();return
+ check(world.game_session.rule_profile=="training.v1" and world.map_layout=="siege.v1" and world.last_island_seed==12345,"standalone Restart after Load retains Training identity")
+ check(is_equal_approx(world.game_session.elapsed_seconds+world.wave_director.remaining,900.0),"release restarted Training owns fresh coherent clock")
+ world._show_threat_status()
+ check(tree.current_scene.get_node("HUD/Panel/Text/ThreatStatus").text.contains("Invasion / Trening"),"actual standalone HUD identifies Training")
+ facts.training_restarted_profile=world.game_session.rule_profile
+ facts.training_preparation=world.game_session.invasion_profile().preparation
  finish()
+func smoke_map_presets(menu:Node) -> void:
+ if not check(menu.has_node("MapPresetTool") and menu.get_node("MapPresetTool").import_button.tooltip_text.contains("mapę") and menu.get_node("MapPresetTool").export_button.tooltip_text.contains("mapę"),"compiled normal menu exposes portable map preset controls"):return
+ var preset=load("res://scripts/system/map_preset.gd")
+ var data:Dictionary=preset.make(12345,"siege.v1")
+ check(preset.decode(data).error==OK and data.generator=="blockhold.terrain.v1","compiled preset retains versioned generator, seed and layout")
+ var path:String=report_path.get_base_dir().path_join("map-preset.json")
+ check(preset.write_file(data,path)==OK,"compiled preset exports into smoke-owned evidence directory")
+ check(preset.read_file(path).get("preset")==data,"compiled preset reads exact exported generator identity")
+ check(preset.write_file(data,"user://map-preset-denied.json")==ERR_UNAUTHORIZED and not FileAccess.file_exists("user://map-preset-denied.json"),"compiled map export cannot write active save profile")
+ var incompatible:Dictionary=data.duplicate(true);incompatible.generator="unknown.terrain.v2"
+ check(preset.decode(incompatible).error==ERR_INVALID_DATA and preset.decode(incompatible).get("reason")=="GENERATOR","compiled preset rejects unsupported generator with exact reason")
+ var original_seed:String=menu._seed_input.text
+ var original_layout:int=menu._layout.selected
+ var original_mode:int=menu._mode.selected
+ var original_profile:int=menu._profile.selected
+ var original_slot:int=get_tree().root.get_node("SaveManager").active_slot
+ var tool:Node=menu.get_node("MapPresetTool")
+ var palette=load("res://scripts/ui/game_menu_theme.gd")
+ tool.open_picker(false);tool.selected_file(path) # Compiled controller call, not a native-input claim.
+ for frame:int in range(3):await get_tree().process_frame
+ var applied:bool=menu._seed_input.text=="12345" and menu._layout.get_item_metadata(menu._layout.selected)=="siege.v1" and menu._mode.selected==original_mode and menu._profile.selected==original_profile and get_tree().root.get_node("SaveManager").active_slot==original_slot and menu._status.get_theme_color("font_color")==palette.GOLD
+ check(applied,"compiled import controller applies map, preserves mode/profile/slot and confirms completion with ordinary accent")
+ if DisplayServer.get_name()!="headless":
+  menu.get_node("Center/Card").ensure_control_visible(menu._status)
+  for frame:int in range(3):await get_tree().process_frame
+  await RenderingServer.frame_post_draw
+  check(get_tree().root.get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-map-preset.png")==OK,"actual standalone renderer captures map import confirmation")
+ menu._seed_input.text=original_seed;menu._layout.select(original_layout);menu._status.hide()
+ for frame:int in range(3):await get_tree().process_frame
+ facts.map_preset={"generator":data.generator,"seed":data.seed,"layout":data.layout,"active_profile_protected":true,"controller_confirmation_verified":applied,"scope":"compiled controller via direct calls and production services; native input tested separately"}
+func smoke_library(world:Node) -> void:
+ var library=load("res://scripts/system/blueprint_library.gd")
+ var exchange=load("res://scripts/system/blueprint_exchange.gd")
+ var catalog=load("res://scripts/economy/block_catalog.gd")
+ var original:Dictionary={"name":"Mur Żółty","entries":[{"cell":Vector3i.ZERO,"block":int(catalog.BlockType.STONE),"rotation":0}]}
+ var designs:Array=[original]
+ var world_before:PackedByteArray=var_to_bytes(world.serialize())
+ var next_id:int=world._entity_registry.next_id
+ check(not FileAccess.file_exists(library.PATH) and not FileAccess.file_exists(library.PATH+".tmp"),"fresh isolated release profile owns no prior blueprint library")
+ check(library.write_file(designs)==OK,"compiled release writes portable project library")
+ check(library.read_file().designs==designs,"compiled release reads exact Unicode name and layout")
+ var renamed:Dictionary=library.renamed(designs,original,"Wariant Łąki")
+ if not check(renamed.error==OK and renamed.designs[0].entries==original.entries,"compiled rename preserves portable layout"):return
+ check(library.write_file(renamed.designs)==OK,"compiled rename persists through production transaction")
+ designs=library.read_file().designs
+ var copy:Dictionary=exchange.duplicate_saved(designs,designs[0])
+ if not check(copy.error==OK and copy.copied_name=="Wariant Łąki (2)","compiled duplicate chooses unused Unicode name"):return
+ check(library.write_file(copy.designs)==OK and library.read_file().designs.size()==2,"compiled duplicate persists independent second project")
+ var copied:Array=library.read_file().designs
+ copied[1].entries[0].rotation=2
+ check(copied[0].entries[0].rotation==0,"compiled copied layout does not share nested values")
+ var before:PackedByteArray=FileAccess.get_file_as_bytes(library.PATH)
+ var temporary:String=library.PATH+".tmp"
+ var file:=FileAccess.open(temporary,FileAccess.WRITE)
+ if not check(file!=null,"isolated release creates its own recovery fixture"):return
+ file.store_string("recovery bytes retained");file.close()
+ var recovery:PackedByteArray=FileAccess.get_file_as_bytes(temporary)
+ check(library.write_file(copied)==ERR_ALREADY_EXISTS and FileAccess.get_file_as_bytes(library.PATH)==before and FileAccess.get_file_as_bytes(temporary)==recovery,"compiled write refuses to overwrite existing recovery bytes")
+ check(DirAccess.remove_absolute(temporary)==OK and library.write_file(copied)==OK,"compiled write retries after removing only smoke-owned recovery fixture")
+ var stale:Dictionary=exchange.duplicate_saved(copied,original)
+ check(stale.error==ERR_DOES_NOT_EXIST,"compiled duplicate rejects changed or removed snapshot")
+ var full:Array=[]
+ for index:int in range(library.MAX_DESIGNS):
+  var item:Dictionary=original.duplicate(true);item.name="Projekt "+str(index);full.append(item)
+ check(exchange.duplicate_saved(full,full[0]).error==ERR_OUT_OF_MEMORY,"compiled duplicate enforces64 project capacity")
+ check(library.renamed(copied,copied[0],copied[1].name).error==ERR_ALREADY_EXISTS,"compiled rename rejects duplicate captions")
+ check(var_to_bytes(world.serialize())==world_before and world._entity_registry.next_id==next_id,"compiled library editing changes no world resources, entities or IDs")
+ facts.blueprint_library={"projects":library.read_file().designs.size(),"unicode_round_trip":true,"recovery_guard":true,"stale_snapshot_guard":true,"world_unchanged":true,"scope":"compiled production services; native editor UI tested separately"}
 func finish() -> void:
  var result := {"passed":failures == 0,"checks":checks,"failures":failures,"facts":facts,"instrumented_pack_only":true}
  var file := FileAccess.open(report_path,FileAccess.WRITE)

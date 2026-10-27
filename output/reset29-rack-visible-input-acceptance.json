@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "main_integrated": true,
+  "changed_files": [
+    "tests/rack_loadout_inspector_test.gd"
+  ],
+  "runtime_changed": false,
+  "groups": [
+    {
+      "group": "headless",
+      "selected": 1,
+      "passed": 1,
+      "summaries": [
+        [
+          "PASS: rack loadout inspector (24 checks, 0 failures)."
+        ]
+      ]
+    },
+    {
+      "group": "gpu",
+      "selected": 1,
+      "passed": 1,
+      "summaries": [
+        [
+          "PASS: rack loadout inspector (42 checks, 0 failures)."
+        ]
+      ]
+    }
+  ],
+  "evidence_sha256": "827cb943b860f955030495a86f506ad4d593e13b65c10fa80beaf01e7d146103",
+  "scope": "Corrected fixture with original semantic assertions preserved; not whole-plan acceptance",
+  "whole_plan_completed": false
+}

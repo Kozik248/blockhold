@@ -1,0 +1,235 @@
+{
+  "completed": true,
+  "source_count": 621,
+  "controller": {
+    "exit_code": 1,
+    "wall_seconds": 1457.2659999998286,
+    "sources_helpers_input_verified": true
+  },
+  "artifact_sha256": {
+    "output/commander-command-attempts.json": "0cb6b86b14b9a94f5bb334ebfc89c9e8d34e520255ae4087b9125716bd16e483",
+    "output/controller-result.json": "436eceedb44e7d32527510f527ec4b7539c767e5df0990858ddcc72d89eeb5cf",
+    "output/import-clean-retry.log": "fe1edfa766a336fca9135b3476a3f074b7915c1d13d19a08253eccfab7c7d155",
+    "output/import.log": "7f09a3fc9b34fb3ea1ae908b8ffabbb8900516bec937c74cb64e2d4080c7d1b5",
+    "output/natural-adaptive4-army.var": "3ae7d129608f880f2ee524f88d59dd9e28a39d16ae7d18000b0bdab3158af035",
+    "output/natural-army-health.json": "669985ce20de97231208e7cdf95f1e08f356bde8402d6c5e99378aee72a9b4c4",
+    "output/natural-invasion-final.var": "4f5e55da191c0f6800985be2af3a3c49d6c3874d27173ffe312517ed9aa30334",
+    "output/natural-invasion-progress.json": "ca428fdb176aefa88fb9e05c16bd36551097dacbd8dac0bd3a1a0587b27d9893",
+    "output/natural-minimum-invasion-first-paid.var": "0cbefa2fd2aa3ee9cb02b6d0fcb3172afd5f97f11d43080d2c1481ffe3901b66",
+    "output/natural-training-paid-army.png": "0e00def053fe46a43fe77b7c133c38f93b76bfe99cd3859db1809e398bf6f8c8",
+    "output/natural-training-terminal.png": "e88ab19d32b6a398e1fe126575f2804e5d7eed51fbdab35116f039feaeb21241",
+    "output/natural-training-third-wave.png": "4008698bc79bbbee06a7f58278daf2bb66e245b70a7691c21298503a754d7950",
+    "output/playtest.log": "3f13f3180fe3eb4e33114cc73fde2ad52508b3133ba4dc00d8e96f759893081c",
+    "output/preparation-parallel-start.var": "c3fa6060ffee6c6b98ba5296d68b4b2b12b07c5bea03374b303eb892b7438df1",
+    "output/preparation-passive-trace.json": "bf6613ce7e1b32574401f890520f1ff5717c411e1d308acb34bf62f1e57d1e2f",
+    "output/rejected-attack-3.var": "0607c93e67b5855f432dd27feb3b4b545c725b7706e3ee56a73c6c01b4291b19",
+    "output/snapshot-manifest.json": "8304fd025d4c9d863ed020a5668cf8da8817f8b25d49284c88b367dc81292d5c",
+    "output/training-visible-front-gpu.json": "f9b11a06a5863a527b54104d286b16a8b32d98763cb3bea3db9d3e1f9ec03510",
+    "diagnostics/training-first-scenario.gd": "32585ecb84af9cb274d71df40aa0a3e0d073201bd51892abfae5a00ac7c0f152",
+    "diagnostics/training-first-scenario.gd.uid": "fca758a05f9d6c753b5dd503813d9466a94441946c831e53b2ef68cd3c167855",
+    "diagnostics/training-front-defend.gd": "c587b3f6dc378858893f1af358d2fdb449b0d98a0dbdbd9b53faad338658afcf",
+    "diagnostics/training-front-defend.gd.uid": "3e56911c0ec652236dc5afe50769fea1d16e1197a2662b094e1fecae8595aca8",
+    "diagnostics/training-visible-focus-front.gd": "2089663bba47d061c579d4e817c29cf7f82bef4d85840e2836271238f85e77a4",
+    "diagnostics/training-visible-focus-front.gd.uid": "b4ffc0b10eac911adee152842e74554f3b6ea3edfd39e2bd8ab705b1ee10eac6",
+    "diagnostics/training-visible-focus.gd": "219033dd97a38ed3ef59fa5851ec6e2b9b8d7091072a18297365c74c48517524",
+    "diagnostics/training-visible-focus.gd.uid": "2ef02e839a6e140d21b26c79dc4e1282127039397533330eeb860a584f180b73",
+    "diagnostics/training-visible-front-gpu.gd": "a8b76958b2076dbc3e53a5bf6292c27fbaf3c677afd620c8817b39783be8922a",
+    "diagnostics/training-visible-front-gpu.gd.uid": "df99368a45dd862c454c7fc79c808fbdb2250171dd2ec30662d336ef75852b4c",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd.uid": "326ce30a3af1b6940592b60440f362a406f8280702a827a1aac6e5c8c6e85300",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd.uid": "b1a2b31b042563b36f5b0c119f9dc538b0c15386c56d8132c0c0e1253cc7cff5",
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158",
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd.uid": "b84fffb7f27b69d084c4bb0bd7e5f0c85f72793ff29478afcdf632bfa0fe5e0e"
+  },
+  "archive": "output\\reset31-training621-fresh-passive-trace-evidence.zip",
+  "archive_sha256": "9c2ad2f60a0e473cf3fde16e39ac09405cd1eddc22efda784f4d3943002c8db3",
+  "native_checks": 192,
+  "native_failures": 1,
+  "whole_plan_completed": false,
+  "passed": false,
+  "fresh_game": true,
+  "renderer": "gpu",
+  "outcome": "VICTORY",
+  "crystal_health": 70,
+  "completed_waves": 3,
+  "total_defeated": 6,
+  "paid_swords": [
+    246,
+    254,
+    255,
+    265
+  ],
+  "rejected_attempts": [
+    {
+      "after": [
+        {
+          "id": 215,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          },
+          "state": "GUARDING"
+        },
+        {
+          "id": 216,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          },
+          "state": "GUARDING"
+        },
+        {
+          "id": 217,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          },
+          "state": "GUARDING"
+        },
+        {
+          "id": 218,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          },
+          "state": "GUARDING"
+        }
+      ],
+      "before": [
+        {
+          "alive": true,
+          "at_anchor": true,
+          "cell": "(33, 40, 64)",
+          "health": 100.0,
+          "id": 215,
+          "moving": false,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          },
+          "segment_to": "(33, 40, 64)",
+          "state": "GUARDING"
+        },
+        {
+          "alive": true,
+          "at_anchor": true,
+          "cell": "(34, 40, 63)",
+          "health": 40.0,
+          "id": 216,
+          "moving": false,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          },
+          "segment_to": "(34, 40, 63)",
+          "state": "GUARDING"
+        },
+        {
+          "alive": true,
+          "at_anchor": true,
+          "cell": "(33, 40, 62)",
+          "health": 100.0,
+          "id": 217,
+          "moving": false,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          },
+          "segment_to": "(33, 40, 62)",
+          "state": "GUARDING"
+        },
+        {
+          "alive": true,
+          "at_anchor": false,
+          "cell": "(37, 41, 66)",
+          "health": 60.0,
+          "id": 218,
+          "moving": false,
+          "order": {
+            "cell": "(0, 0, 0)",
+            "kind": 0,
+            "target_id": 0,
+            "version": 1
+          },
+          "segment_to": "(35, 41, 66)",
+          "state": "GUARDING"
+        }
+      ],
+      "ids": [
+        215,
+        216,
+        217,
+        218
+      ],
+      "pending_before": false,
+      "rejected_actor_geometry": [
+        {
+          "contacts": [],
+          "id": 215
+        },
+        {
+          "contacts": [],
+          "id": 216
+        },
+        {
+          "contacts": [],
+          "id": 217
+        },
+        {
+          "contacts": [],
+          "id": 218
+        }
+      ],
+      "reply": {
+        "accepted": 0,
+        "reason": "executed"
+      },
+      "snapshot": "res://output/rejected-attack-3.var",
+      "synchronous_statuses": [
+        {
+          "id": 215,
+          "message": "Cel ataku jest niedost\u0119pny."
+        },
+        {
+          "id": 216,
+          "message": "Cel ataku jest niedost\u0119pny."
+        },
+        {
+          "id": 217,
+          "message": "Cel ataku jest niedost\u0119pny."
+        },
+        {
+          "id": 218,
+          "message": "Cel ataku jest niedost\u0119pny."
+        }
+      ],
+      "target_at_anchor": false,
+      "target_cell": "(36, 41, 64)",
+      "target_id": 485,
+      "target_position": "(27.50859, 41.41999, 56.50001)",
+      "target_segment_to": "(35, 40, 64)",
+      "time": 1152.08333333261
+    }
+  ],
+  "images_reviewed": {
+    ".godot\\training621-fresh-passive-trace-reset31\\output\\natural-training-paid-army.png": "0e00def053fe46a43fe77b7c133c38f93b76bfe99cd3859db1809e398bf6f8c8",
+    ".godot\\training621-fresh-passive-trace-reset31\\output\\natural-training-terminal.png": "e88ab19d32b6a398e1fe126575f2804e5d7eed51fbdab35116f039feaeb21241",
+    ".godot\\training621-fresh-passive-trace-reset31\\output\\natural-training-third-wave.png": "4008698bc79bbbee06a7f58278daf2bb66e245b70a7691c21298503a754d7950"
+  },
+  "scope": "Fresh full Training621 VICTORY192/1,7groupAttackattempts withone0/4 during actual descending committed enemy step. Source+helpers verified;3actualimagesreviewed. Existing emergency civilian rule may create a civilian after four Knights; no manual grants. Not fullM1 PASS."
+}

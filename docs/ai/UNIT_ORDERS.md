@@ -49,12 +49,12 @@ ochrona terenu pod UI, wybrany cywil i rezerwacja jednego miecza, pauza i obraz.
 Szczegółowe wyniki są dopisywane do sekcji 12 planu po finalnej regresji.
 
 Walidacja z 12.10.2026: **11 unikalnych zestawów PASS, 15 przebiegów,
-553 asercje**. [Finalna granica poleceń](output/m2-orders-final-core.json),
-[regresja zapisu/gospodarki/walki](output/m2-orders-regression.json),
-[fizyka CPU](output/m2-orders-physics-final.json),
-[fizyka i przyciski GPU](output/m2-orders-gpu-final.json),
-[zaznaczanie GPU](output/m2-orders-input-second.json),
-[raporty i logi](output/m2-orders-logs.zip), [panel](output/unit-orders.png).
+553 asercje**. [Finalna granica poleceń](../../output/m2-orders-final-core.json),
+[regresja zapisu/gospodarki/walki](../../output/m2-orders-regression.json),
+[fizyka CPU](../../output/m2-orders-physics-final.json),
+[fizyka i przyciski GPU](../../output/m2-orders-gpu-final.json),
+[zaznaczanie GPU](../../output/m2-orders-input-second.json),
+[raporty i logi](../../output/m2-orders-logs.zip), [panel](../../output/unit-orders.png).
 
 Testy wykryły i poprawiły wznowienie zwykłego ruchu po utracie trasy oraz
 pozostawienie starego celu po resecie. Panel przeniesiono nad dolne karty, aby

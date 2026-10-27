@@ -1,6 +1,9 @@
 extends SceneTree
 const F=preload("res://tests/task_marker_fixture.gd")
 const Data=preload("res://tests/archer_fixture.gd")
+var _fixture:Variant=Data
+var _ranged_role:int=WorkerAI.Role.ARCHER
+var _paid_materials:Array[int]=[35,33,36]
 const C=preload("res://scripts/economy/block_catalog.gd")
 const Cmd=preload("res://scripts/system/game_command.gd")
 const V=preload("res://scripts/system/save_state_validator.gd")
@@ -21,10 +24,10 @@ func finish(scene:Node) -> void:
 func run() -> void:
  var scene:Node3D=F.create(self,true);current_scene=scene
  var world:VoxelWorldManager=scene.get_node("VoxelWorldManager")
- check(Data.install(),"optional authored Archer fixture installs; shipped data unchanged")
+ check(_fixture.install(),"optional authored ranged fixture installs; shipped data unchanged")
  var rack:WeaponRack=world.get_weapon_rack();rack.cell=Vector3i(7,0,3);rack.set_active(true)
- check(world.execute_game_command(world.make_game_command(Cmd.Kind.SET_RACK_LOADOUT,[],Vector3i.ZERO,world.get_entity_id(rack),0,{"key":Data.KEY})).accepted==1,"ordinary command selects authored single physical round kit")
- var materials:Array[int]=[35,33,36];var paid:Array[int]=[]
+ check(world.execute_game_command(world.make_game_command(Cmd.Kind.SET_RACK_LOADOUT,[],Vector3i.ZERO,world.get_entity_id(rack),0,{"key":_fixture.KEY})).accepted==1,"ordinary command selects authored single physical round kit")
+ var materials:Array[int]=_paid_materials.duplicate();var paid:Array[int]=[]
  for index:int in range(3):
   var cell:Vector3i=Vector3i(3+index*3,0,6);world._register_block(cell,C.BlockType.STOCKPILE,0,C.BlockType.WOOD_PLANK)
  F.sync(world)
@@ -33,9 +36,9 @@ func run() -> void:
  var actor:WorkerAI=world.get_workers()[0];actor.autonomy_enabled=true
  if not check(await until(func():return rack.has_equipment(),40.0),"real logistics supplies three original physical parts"):await finish(scene);return
  check(world.execute_game_command(world.make_rearm_command(actor,rack)).accepted==1,"ordinary Rearm reserves actual ranged kit")
- if not check(await until(func():return actor.role==WorkerAI.Role.ARCHER,25.0),"native actor physically equips paid bow/head/arrow"):await finish(scene);return
+ if not check(await until(func():return actor.role==_ranged_role,25.0),"native actor physically equips paid bow/head/arrow"):await finish(scene);return
  var id:int=world.get_entity_id(actor);var spot:Vector3i=Vector3i(5,0,7)
- check(world.execute_game_command(world.make_game_command(Cmd.Kind.MOVE,[id],spot)).accepted==1,"ordinary Move stages paid Archer")
+ check(world.execute_game_command(world.make_game_command(Cmd.Kind.MOVE,[id],spot)).accepted==1,"ordinary Move stages paid ranged class")
  if not check(await until(func():return actor.current_cell==spot and not actor.is_moving,20.0),"actual ranged hold position reached"):await finish(scene);return
  check(world.execute_game_command(world.make_game_command(Cmd.Kind.HOLD_POSITION,[id])).accepted==1,"ordinary Hold accepts implemented ranged military")
  var origin:Vector3=actor.global_position
@@ -46,7 +49,7 @@ func run() -> void:
  check(world.execute_game_command(world.make_game_command(Cmd.Kind.SET_AUTOMATIC_TARGETING,[id],Vector3i.ZERO,0,0,{"enabled":false})).accepted==1,"ordinary preference suppresses new held acquisition")
  spawner.spawn_cell=Vector3i(10,0,7);var near:EnemyAI=spawner.spawn_enemy();near.set_physics_process(false)
  for frame:int in range(90):await physics_frame
- check(actor.Loadout.ammunition_count(actor._equipment_loadout)==1 and world.projectiles.count()==0 and near.health==near.max_health,"disabled new targets keeps adjacent-range held Archer loaded")
+ check(actor.Loadout.ammunition_count(actor._equipment_loadout)==1 and world.projectiles.count()==0 and near.health==near.max_health,"disabled new targets keeps adjacent-range held ranged actor loaded")
  check(world.execute_game_command(world.make_game_command(Cmd.Kind.SET_AUTOMATIC_TARGETING,[id],Vector3i.ZERO,0,0,{"enabled":true})).accepted==1,"ordinary preference reenables held acquisition")
  if not check(await until(func():return world.projectiles.count()==1,4.0),"Hold fires the actually delivered round inside current weapon range"):await finish(scene);return
  var projectile:Dictionary=world.projectiles.serialize()[0]
@@ -54,7 +57,7 @@ func run() -> void:
  check(actor.global_position.distance_to(origin)<0.04 and not actor.is_moving,"real launch leaves held capsule at original physical anchor")
  check(await until(func():return world.projectiles.count()==0,5.0) and is_equal_approx(near.health,72.5),"normal authored projectile applies7.5 once without a melee grant")
  for frame:int in range(70):await physics_frame
- check(actor.unit_order.kind==6 and actor.role==WorkerAI.Role.ARCHER and not actor.is_moving and far.health==far.max_health,"empty ammunition preserves held class without pursuing other target")
+ check(actor.unit_order.kind==6 and actor.role==_ranged_role and not actor.is_moving and far.health==far.max_health,"empty ammunition preserves held class without pursuing other target")
  var saved:Dictionary=world.serialize();var bytes:PackedByteArray=var_to_bytes(saved)
  check(V.validate(saved)==OK and world.deserialize(saved)==OK and var_to_bytes(saved)==bytes,"empty held ranged state roundtrips without refilling or caller mutation")
  actor=world.resolve_entity(id)

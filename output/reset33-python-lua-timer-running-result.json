@@ -1,0 +1,43 @@
+{
+  "completed": true,
+  "passed": true,
+  "tests": 656,
+  "running_new_tests": 10,
+  "generic_target_additional_tests": 6,
+  "actual_timer_flows_reread": 9,
+  "prior_clock_and_construction_facts_unchanged": true,
+  "other_actual_reports_reread": [
+    "blueprint-lifecycle",
+    "projectile-firing"
+  ],
+  "other_actual_report_facts_unchanged": true,
+  "reference_index_reports": 33,
+  "reference_index_sources": 70,
+  "runtime_observed": false,
+  "actual_mode_clock": null,
+  "source_count": 630,
+  "game_sources_unchanged": true,
+  "archive": "output\\reset33-lua-timer-running-evidence.zip",
+  "archive_sha256": "222d8d58af748c5435b02e9116c716d515a5766a188c58552bbe38bb19692fa4",
+  "evidence_sha256": {
+    "tools/read_reference_combat_timing.py": "85f0ff14efb8fa3e952f7c43cc2f1c008835184c4b3f6e1ba27215d4712de521",
+    "tools/read_reference_lua_timer.py": "6c27fbca9b8ca0b2788f2de90b72e8d994e1751139df270c69207ffb762de380",
+    "tools/read_reference_lua_timer_construction.py": "0e5dd1dcf01fe5384c691e8afefa990d0875f24f624c59962e97d351a2b63c86",
+    "tools/read_reference_lua_timer_running.py": "65faafd532c6efe952019f7e52f0a786f3ed1d1f86036e00a6ad58cfd4b3754e",
+    "tools/build_reference_evidence_index.py": "97ae69437058d1145400f510557b6eef45b7fc2644bf55d04906c594301e120f",
+    "tests/test_reference_lua_timer.py": "5cf835a43af2cdc262cd225753cde1681febabd1c0bc3efcd3ae7bd19ef2adaa",
+    "tests/test_reference_lua_timer_construction.py": "47db3dfcf55edc78ea3e415a2afc6fc17f9593a83f1f3268652ac20cdb233f4d",
+    "tests/test_reference_lua_timer_running.py": "e640fffae7cab5c2569bb536c4f26bb15de34ef2d75b60a289971cd027e02720",
+    "output/m0-installed-lua-timer-running.json": "2cc1753fea34fc04433b5cfb7b1975f3782732bb50bc4eef0d054543644129ab",
+    "output/reset32-lua-timer-clock-generic-verified.json": "cc6db20d86233531f3f0a8becf52130b594bd2fefa60fd9645190323b3792cfe",
+    "output/reset32-lua-timer-construction-generic-verified.json": "d396b55ba399009017bf6025f0d0e4ca5169a9a08c8970eef7403914bb6c0265",
+    "output/reset32-lua-timer-running-generic-verified.json": "2cc1753fea34fc04433b5cfb7b1975f3782732bb50bc4eef0d054543644129ab",
+    "output/reference-evidence-index.json": "60d75c2e43d5b8e57c074dc373ad4407cad19d39dd7356666db3b24af09dfdb3",
+    "output/reference-evidence-index.md": "936e60035e9f245f52995e9d5b9a256edc49426d6a4c7dc20a75285b234ff526",
+    "output/reset32-python-running-strict-types.log": "4bc4e9345c5ec3a0ff9d57ef0d5b29a01a9ceab6c8b0cae7abb0b31b21169a08",
+    "output/reset33-python-running-with-index.log": "1e57f4648e0e55ac275b7b0a3b873fca5f77e6418bca4354b40571391fc64305",
+    "output/reset33-shared-metadata-generic-reread.json": "5092258de70349135ffed4b1b1074238a6eac1645faf3f10f20a86e14f1e7ba5",
+    "docs/reference/REFERENCE_LUA_TIMER.md": "8c3d35a45c1ac99db42797c5ed8584c18ff21f72ebfd47badca5dbd676c206c6"
+  },
+  "whole_plan_completed": false
+}

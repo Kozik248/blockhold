@@ -40,5 +40,5 @@ Testy `marker_staffing_test`, `marker_staffing_physics_test` i
 `marker_staffing_input_test` badają odpowiednio konkurencję stref/komendy,
 rzeczywiste wydobycie i zachowanie ID po zmianie polityki oraz strzałki UI,
 szybkie press/release, ZSTD i 720p. Odbiór i pełne logi są w
-[raporcie](output/m3-staffing-acceptance.json) oraz
-[archiwum prób](output/m3-staffing-logs.zip).
+[raporcie](../../output/m3-staffing-acceptance.json) oraz
+[archiwum prób](../../output/m3-staffing-logs.zip).

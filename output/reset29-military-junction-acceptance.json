@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "main_integrated": true,
+  "source_count": 611,
+  "auxiliary_count": 560,
+  "changed_files": [
+    "scripts/ai/worker_traffic.gd",
+    "tests/military_traffic_siding_physics_test.gd",
+    "tests/military_traffic_siding_render_test.gd",
+    "tests/run_regression.ps1"
+  ],
+  "new_uids": [
+    "tests/military_traffic_siding_physics_test.gd.uid",
+    "tests/military_traffic_siding_render_test.gd.uid"
+  ],
+  "groups": [
+    {
+      "group": "headless",
+      "selected": 16,
+      "passed": 16,
+      "summaries": [
+        [
+          "PASS: paid military junction (42 checks,0 failures)."
+        ],
+        [
+          "PASS: worker traffic siding native (9 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic (10 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic physics (14 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic return native (24 checks, 0 failures)."
+        ],
+        [
+          "PASS: traffic occupied destination (5 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic cycle native (8 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic stairs physics (10 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic haul physics (5 checks, 0 failures)."
+        ],
+        [
+          "PASS: unit orders (26 checks, 0 failures)."
+        ],
+        [
+          "PASS: hold position paid contact (25 checks,0 failures)."
+        ],
+        [
+          "PASS: hold ranged physical round (19 checks,0 failures)."
+        ],
+        [
+          "PASS: defend occupied anchor (20 checks,0 failures)"
+        ],
+        [
+          "PASS: defend travelling contact (15 checks,0 failures)"
+        ],
+        [
+          "PASS: physical group melee contacts (35 checks,0 failures)."
+        ],
+        [
+          "PASS: hostile transit melee route CPU (30 checks,0 failures)"
+        ]
+      ]
+    },
+    {
+      "group": "gpu",
+      "selected": 3,
+      "passed": 3,
+      "summaries": [
+        [
+          "PASS: paid military junction (43 checks,0 failures)."
+        ],
+        [
+          "PASS: worker traffic siding native (10 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic return native (27 checks, 0 failures)."
+        ]
+      ]
+    }
+  ],
+  "red": "42checks1failure on unchanged609 runtime with exact4 paid sword IDs and validSaveLoad",
+  "behavior": "Busy temporary siding extends to explicit militaryMOVE inDIRECT_MOVE; combat,Defend,Hold,Stop excluded. Same original goals and actual spacing retained.",
+  "evidence_sha256": "0df6d2e8fc7ceee8f9baf43ce3bac93dfd8bf395c66768af2fa014f665e6752a",
+  "current_manifest": "output\\reset29-current611-military-move-manifest.json",
+  "whole_plan_completed": false
+}

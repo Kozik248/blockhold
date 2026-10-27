@@ -1,0 +1,20 @@
+PASS [1/1] map_preset_reason_test.gd (3,86s)
+CHECKPOINT headless 1/4 map_preset_reason_test.gd PASS
+PASS [1/1] map_preset_test.gd (4,16s)
+CHECKPOINT headless 2/4 map_preset_test.gd PASS
+PASS [1/1] map_preset_cancel_test.gd (4,44s)
+CHECKPOINT headless 3/4 map_preset_cancel_test.gd PASS
+PASS [1/1] game_flow_test.gd (83,19s)
+CHECKPOINT headless 4/4 game_flow_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] map_preset_input_test.gd (50,45s)
+CHECKPOINT gpu 1/4 map_preset_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] menu_scroll_render_test.gd (26,04s)
+CHECKPOINT gpu 2/4 menu_scroll_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] menu_version_render_test.gd (9,28s)
+CHECKPOINT gpu 3/4 menu_version_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] world_seed_render_test.gd (38,25s)
+CHECKPOINT gpu 4/4 world_seed_render_test.gd PASS

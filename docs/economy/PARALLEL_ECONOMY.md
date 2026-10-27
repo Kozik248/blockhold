@@ -42,7 +42,7 @@ dwa jednocześnie pracujące warsztaty. GPU potrzebowało więcej niż pierwotny
 asercji bilansu. Pierwszą próbę z siedmioma produktami i trwającym ruchem
 zachowano, podobnie jak rzeczywiste blokady i późniejsze poprawki.
 Wyniki poszczególnych profili znajdują się w
-[CPU](output/parallel-economy-metrics-cpu.json),
-[GPU](output/parallel-economy-metrics-gpu.json),
-[odbiorze](output/m3-parallel-acceptance.json) oraz
-[archiwum wszystkich prób](output/m3-parallel-logs.zip).
+[CPU](../../output/parallel-economy-metrics-cpu.json),
+[GPU](../../output/parallel-economy-metrics-gpu.json),
+[odbiorze](../../output/m3-parallel-acceptance.json) oraz
+[archiwum wszystkich prób](../../output/m3-parallel-logs.zip).

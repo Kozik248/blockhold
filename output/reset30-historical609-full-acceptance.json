@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "source_count": 609,
+  "native_suites": 424,
+  "headless": 301,
+  "gpu": 118,
+  "long": 5,
+  "evidence_sha256": "58358cc5d74e56cec5b6d6592c2c0f1acfe49d0dcbf682b960f46b5d636fb8ee",
+  "scope": "Historical frozen609 full matrix; not current613 or private Arbalist candidate, not whole plan"
+}

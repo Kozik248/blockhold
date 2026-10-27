@@ -19,4 +19,4 @@ Zachowano początkowe błędy prefabu, niepoprawne powielenie dużego przepisu w
 
 Odbiór:24CPU+6GPU na wspólnych530 źródłach, następnie8CPU+3GPU głównej integracji i świeży eksport92. Zawiera odziedziczoną optymalizację kosztu tras. Pełnej macierzy356 ani dwóch długich benchmarków nie ponawiano. M3/M5 i cały plan pozostają otwarte.
 
-[Odbiór](output/resume-2026-10-21-reset16-laboratory-acceptance.json).
+[Odbiór](../../output/resume-2026-10-21-reset16-laboratory-acceptance.json).

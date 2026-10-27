@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "script_error": true,
+  "checks": 49,
+  "assertion_failures": 0,
+  "parallel_ore_both_excavated": true,
+  "original_mining_failure_reproduced": false,
+  "scope": "Metadata missing mine_results on fourth ore stage; cannot count full result as PASS.",
+  "archive": "output\\reset30-first-paid-ore-replay-setup-error-evidence.zip",
+  "sha256": "80e3d2ae6f003059236f9eba71f2d0ace058b1c48f66929e905cf686bd8ad6c1"
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "origin": "installed_lua_timer_mutators",
+  "runtime_observed": false,
+  "methods": {
+    "Brix.Lua.LuaTimer::get_delay": {
+      "rva": 1598208,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "returns": "stored _delay widened to Float64 then DynValue.NewNumber"
+      }
+    },
+    "Brix.Lua.LuaTimer::get_useUnscaledTime": {
+      "rva": 1598224,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "returns": "DynValue.True/False selected by stored _useUnscaledTime"
+      }
+    },
+    "Brix.Lua.LuaTimer::set_useUnscaledTime": {
+      "rva": 1598252,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "writes": "requested DynValue Boolean to _useUnscaledTime only",
+        "rebases_start_time": false
+      }
+    },
+    "Brix.Lua.LuaTimer::Set": {
+      "rva": 1598440,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "writes_delay": "AsFloat argument1 of Timer:Set",
+        "writes_start_time": 0.0,
+        "writes_running": false,
+        "writes_initialized": false,
+        "clears_stored_elapsed": false
+      }
+    },
+    "Brix.Lua.LuaTimer::Reset": {
+      "rva": 1599580,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "writes_start_time": "selected Unity clock",
+        "writes_running": false,
+        "writes_initialized": false,
+        "clears_stored_elapsed": false
+      }
+    },
+    "Brix.Lua.LuaTimer::OnSerializing": {
+      "rva": 1598296,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "if_running": "store clr_ElapsedSeconds(timer) in _elapsedTime",
+        "if_stopped": "no state write",
+        "writes_running": false,
+        "hook_registration_verified": true,
+        "serialization_attribute": "System.Runtime.Serialization.OnSerializingAttribute::.ctor"
+      }
+    },
+    "Brix.Lua.LuaTimer::OnDeserialized": {
+      "rva": 1598324,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "writes_start_time": "selected Unity clock minus stored _elapsedTime",
+        "checks_running": false,
+        "writes_initialized": false,
+        "hook_registration_verified": true,
+        "serialization_attribute": "System.Runtime.Serialization.OnDeserializedAttribute::.ctor"
+      }
+    }
+  },
+  "notes": [
+    "Seven complete method-local static flows. No DLL, Lua or game code executed.",
+    "Set writes delay and zero start, Reset writes selected clock. Neither method initializes or changes running or stored elapsed. Do not infer unconditional restart semantics.",
+    "Named bodies and exact System.Runtime.Serialization attributes verified statically. Actual serializer invocation is not observed.",
+    "Active-mode clock, argument defaults, call ordering and pause policy remain unobserved. No Blockhold timing changed."
+  ],
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "actual_mode_clock": null,
+  "serialization_attributes": {
+    "OnSerializing": "System.Runtime.Serialization.OnSerializingAttribute::.ctor",
+    "OnDeserialized": "System.Runtime.Serialization.OnDeserializedAttribute::.ctor"
+  },
+  "serialization_attribute_registration_verified": true,
+  "actual_serializer_invocation_observed": false
+}

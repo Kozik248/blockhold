@@ -1,0 +1,13 @@
+{
+  "observation_completed": true,
+  "renderer": "gpu",
+  "fresh_game": false,
+  "outcome": "VICTORY",
+  "checks": 42,
+  "failures": 0,
+  "attack_attempts": 6,
+  "rejected_attempts": 0,
+  "native_result": ".godot\\training613-command-trace-gpu-replay-reset30\\output\\replay-command-trace-result.json",
+  "scope": "Paid-army continuation only. No rejected command reproduced; no cause inferred. GPU inherited stdout saysCPU but actual native log isD3D12 and controller usedGPU mutex.",
+  "whole_plan_completed": false
+}

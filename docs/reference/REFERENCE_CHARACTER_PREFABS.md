@@ -21,7 +21,7 @@ Sprawdzono rzeczywisty odczyt instalacji. Wszystkie czytniki referencji mają ob
     python -m pip install --target .godot/reference-tools -r tools/reference_unity_requirements.txt
     python tools/read_reference_characters.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --output output/m0-installed-character-prefabs.json
 
-[Dane, hashe i lokalizatory](output/m0-installed-character-prefabs.json), [testy parserów](output/m0-reference-character-tests.json).
+[Dane, hashe i lokalizatory](../../output/m0-installed-character-prefabs.json), [testy parserów](../../output/m0-reference-character-tests.json).
 
 Uzupełnienie: [REFERENCE_SEMANTIC_STATISTICS.md](REFERENCE_SEMANTIC_STATISTICS.md) odczytuje 23 opisy semantyczne, rzeczywiste pola obrażeń sprzętu oraz ścieżkę Protection do bonusu HP. Efektywne parametry runtime nadal wymagają weryfikacji.
 
@@ -31,4 +31,4 @@ pustym timestampie obrażeń i korektę bieżącego HP/staminy przy zmianie
 maksimum: clamp(current+new_max-old_max,1,new_max). Nie przypisano runtime
 zdrowia na podstawie prefabowego HP3. Końcowy komplet czytników: 73 testy
 PASS. [Opis](REFERENCE_SEMANTIC_STATISTICS.md),
-[testy i hashe](output/m0-health-initialization-tests.json).
+[testy i hashe](../../output/m0-health-initialization-tests.json).

@@ -59,6 +59,8 @@ func run() -> void:
  check(isolated_tree.is_available() and report.wood_contacts==0 and report.issues.has("NO_WOOD_ACCESS"),"existing wood on another supported island cannot satisfy start access")
  tree._removed=false
  var saved_terrain:PackedByteArray=world.voxels.duplicate()
+ # Gap jumps can reach the earlier exposed stone; isolate the buried-only case.
+ F.set_cell(world,Vector3i(8,1,3),C.BlockType.AIR)
  for z:int in range(5,9):
   for x:int in range(5,9):
    F.set_cell(world,Vector3i(x,1,z),C.BlockType.STONE)

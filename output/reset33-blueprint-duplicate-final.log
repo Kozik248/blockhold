@@ -1,0 +1,13 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_duplicate_input_test.gd (18,59s)
+CHECKPOINT gpu 1/4 blueprint_duplicate_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_rename_input_test.gd (27,29s)
+CHECKPOINT gpu 2/4 blueprint_rename_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_exchange_input_test.gd (30,14s)
+CHECKPOINT gpu 3/4 blueprint_exchange_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_library_input_test.gd (16,77s)
+CHECKPOINT gpu 4/4 blueprint_library_input_test.gd PASS

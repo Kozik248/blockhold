@@ -1,0 +1,7 @@
+{
+  "original_failure": "restored real motor reaches original far-bank goal",
+  "observed_trace": "After Load, step waypoints empty; actor falls from saved airborne point to restored ground plane. Original fixture has only floating y2 bank cells and no integrity anchors.",
+  "correction": "Extend same bank columns down to y0 and explicitly use physical ground support. Check both bank voxels remain after actual Load. No actor/physics/restore runtime changes.",
+  "original_results_preserved": true,
+  "main_runtime_unchanged": true
+}

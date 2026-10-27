@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "manifest": "output\\builds\\windows\\reset29-windows611-current-v1\\build-manifest.json",
+  "manifest_sha256": "70683b396b6ae92afecdbcafaf70c3f0f32f2e509b90407834f12f3b876d6a2f",
+  "main_sources_match": true,
+  "source_count": 611,
+  "headless_checks": 63,
+  "gpu_checks": 70,
+  "normal_pack_entries": 338,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset29-windows611-current-v1\\reset29-windows611-current-v1.zip",
+    "sha256": "58da60cff8fc585cbefdaf5896188bb29940edc5d4d4a21e6323d80e62295b2b",
+    "bytes": 40397237
+  },
+  "evidence_sha256": "67565fddd3babfe0e0dc0e5fb63d236c5fe023e46db27b085907a6213e18877c",
+  "visual_review": "output\\reset29-windows611-visual-review.json",
+  "published": false,
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

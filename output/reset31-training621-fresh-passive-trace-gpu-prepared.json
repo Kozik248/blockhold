@@ -1,0 +1,17 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\training621-fresh-passive-trace-reset31",
+  "source_count": 621,
+  "renderer": "gpu",
+  "fresh_game": true,
+  "diagnostic_sha256": {
+    "diagnostics/training-first-scenario.gd": "32585ecb84af9cb274d71df40aa0a3e0d073201bd51892abfae5a00ac7c0f152",
+    "diagnostics/training-front-defend.gd": "c587b3f6dc378858893f1af358d2fdb449b0d98a0dbdbd9b53faad338658afcf",
+    "diagnostics/training-visible-focus-front.gd": "2089663bba47d061c579d4e817c29cf7f82bef4d85840e2836271238f85e77a4",
+    "diagnostics/training-visible-focus.gd": "219033dd97a38ed3ef59fa5851ec6e2b9b8d7091072a18297365c74c48517524",
+    "diagnostics/training-visible-front-gpu.gd": "a8b76958b2076dbc3e53a5bf6292c27fbaf3c677afd620c8817b39783be8922a",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158"
+  },
+  "scope": "Same full paid Training strategy, passive preparation rows and before/failure snapshot plus every command attempt. All original commands, assertions and timeouts retained; no gameplay parameter overrides."
+}

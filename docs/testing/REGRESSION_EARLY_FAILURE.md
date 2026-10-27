@@ -11,5 +11,5 @@ Celowe błędy ConfigFile/danych są dozwolone. PASS/exit0 z błędem GDScript
 nadal daje FAIL; brak zakończenia bez błędu nadal daje prawdziwy timeout.
 Siedem izolowanych scenariuszy sprawdza te kontrakty. Pierwszy prototyp
 wykrył potrzebę FileShare.ReadWrite; wcześniejsze wyniki zachowano.
-Główny harness przeszedł wszystkie7 przypadków: [raport](output/regression-early-failure-main.json).
-Właściwa akceptacja gry ma21 profili PASS,0 FAIL: [raport](output/m8-health-equipping-main-acceptance.json).
+Główny harness przeszedł wszystkie7 przypadków: [raport](../../output/regression-early-failure-main.json).
+Właściwa akceptacja gry ma21 profili PASS,0 FAIL: [raport](../../output/m8-health-equipping-main-acceptance.json).

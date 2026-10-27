@@ -18,3 +18,6 @@ Wymagane są zgodny rodzic Factory, bezpośrednie dziecko, para Factory/Name z n
 Dowody: output/m0-installed-template-links.json, output/reset27-reference-final-links-acceptance.json i odpowiadające evidence.zip. Indeks26 raportów sprawdza70 plików instalacji.514 testów CPU czytników PASS, w tym27 nowego czytnika. Starsze69/16 i127/22 pozostają osobnymi historycznymi archiwami.
 
 To wyłącznie odczyt metadanych, bez uruchamiania gry lub DLL. Rozwiązanie wszystkich162 wybranych kluczy nie oznacza wszystkich fabryk gry. Wersja1.1.10a, rejestracja runtime, nadpisania, jednostki fizyczne, liczebności oraz parametry walki nadal niepotwierdzone. Nie zmieniono katalogów rozgrywki ani statystyk. M0 i cały plan pozostają otwarte.
+
+
+M0 okno29: indeks obejmuje teraz27 raportów i70 aktualnie zgodnych plików instalacji. Nowy ścisły czytnik `tools/read_reference_character_level.py` potwierdza przypisanie1 do `_characterLevel` w konstruktorze Profession i bezpośredni odczyt tego samego pola przez getter. Nie ustala poziomu żywej postaci, wpływu setterów, zapisu lub konfiguracji trybu; efektywne HP nadal nieznane. [Pomiar i lokalizatory metod](../../output/m0-installed-character-level-reset29.json). Dziesięć nowych kontraktów parsera PASS; pełne559 testów Python PASS. Nie zmieniono statystyk ani katalogów rozgrywki.

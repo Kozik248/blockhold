@@ -1,0 +1,20 @@
+{
+  "status": "INTEGRATED_FOCUSED_CPU_PASS_GPU_PENDING",
+  "source_count": 604,
+  "metadata_count": 553,
+  "runtime_changed": [
+    "scripts/world/voxel_pathfinder.gd"
+  ],
+  "original_tree_red": {
+    "checks": 9,
+    "failures": 4
+  },
+  "corrected_dynamic_test_checks": 33,
+  "related_unchanged_cpu_suites_passed": 7,
+  "runtime_identical_between_candidates": true,
+  "main_source_guard_passed": true,
+  "evidence": "output\\reset28-gap-refresh-cpu-evidence.zip",
+  "evidence_sha256": "86459de147edef1bd2522723fc68d542933c56355ceaa2f87941bf741c313a13",
+  "scope": "Jump-edge refresh after tree and synchronous/raw-batched terrain clearance changes. Keeps user authored gap behavior. Full418 on prior603 continues, not certification of604. GPU checks pending.",
+  "whole_plan_completed": false
+}

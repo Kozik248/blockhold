@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\MoonSharp.Interpreter.dll",
+    "sha256": "a52f74ce71ed86481b2b9c3b36db7672642219c97f8c4084e61d575c474b52d9"
+  },
+  "methods": {
+    "MoonSharp.Interpreter.DynValue::Request": {
+      "rva": 18224,
+      "facts": {
+        "rows": [
+          {
+            "op": "ldloca.s",
+            "value": 0,
+            "offset": 12
+          },
+          {
+            "op": "initobj",
+            "value": "MoonSharp.Interpreter.DynValue",
+            "offset": 14
+          },
+          {
+            "op": "ldloca.s",
+            "value": 0,
+            "offset": 20
+          },
+          {
+            "op": "ldc.i4.m1",
+            "value": null,
+            "offset": 22
+          },
+          {
+            "op": "stfld",
+            "value": "MoonSharp.Interpreter.DynValue::m_Type",
+            "offset": 23
+          },
+          {
+            "op": "ldloca.s",
+            "value": 0,
+            "offset": 28
+          },
+          {
+            "op": "ldsflda",
+            "value": "MoonSharp.Interpreter.DynValue::s_RefIDCounter",
+            "offset": 30
+          },
+          {
+            "op": "call",
+            "value": "System.Threading.Interlocked::Increment",
+            "offset": 35,
+            "signature": "0001081008"
+          },
+          {
+            "op": "stfld",
+            "value": "MoonSharp.Interpreter.DynValue::m_RefID",
+            "offset": 40
+          },
+          {
+            "op": "ldloc.0",
+            "value": null,
+            "offset": 45
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 46
+          }
+        ]
+      }
+    },
+    "MoonSharp.Interpreter.DynValue::set_Void": {
+      "rva": 19307,
+      "facts": {
+        "rows": [
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 1
+          },
+          {
+            "op": "stsfld",
+            "value": "MoonSharp.Interpreter.DynValue::<Void>k__BackingField",
+            "offset": 2
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 7
+          }
+        ]
+      }
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

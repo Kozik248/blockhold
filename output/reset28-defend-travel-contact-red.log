@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: The member "facts" already exists in parent class res://tests/defend_occupied_anchor_physics_test.gd.
+   at: GDScript::reload (res://diagnostics/defend-travel-contact-red.gd:3)
+ERROR: Failed to load script "res://diagnostics/defend-travel-contact-red.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

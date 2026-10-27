@@ -8,4 +8,4 @@ Natywne sterowanie obejmuje osiem kombinacji menu/pauza×cztery skale, rzeczywis
 
 Zmiany połączono jawnie z zaakceptowanym ziarnem542 przez jednoznaczne fragmenty czterech skryptów; wszystkie źródła ziarna i scena menu pozostały identyczne. Końcowy kandydat7CPU+6GPU i główna integracja7CPU+6GPU PASS przy tych samych544 źródłach. Katalog92 rekordów/30 wejściowych hashy zgodny. Pełna macierz538 trwa osobno; nie jest pełnym wynikiem aktualnego544. Dwa długie benchmarki nieponowione. Cały plan pozostaje otwarty.
 
-[Odbiór](output/resume-2026-10-22-reset18-preferences-acceptance.json).
+[Odbiór](../../output/resume-2026-10-22-reset18-preferences-acceptance.json).

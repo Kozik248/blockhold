@@ -1,0 +1,60 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "name": "blueprint-rename-100.png",
+      "bytes": 283253,
+      "sha256": "9F0AE8C591652D02B7DD88EF93C5D9133331BA54232615D4A7C25B60D5CDCC57",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-rename-native-reset33\\.godot\\regression\\20261027-012414-647\\blueprint_rename_input_test\\artifacts\\blueprint-rename-100.png"
+    },
+    {
+      "name": "blueprint-rename-125.png",
+      "bytes": 261410,
+      "sha256": "C659C563FCE2088D05032725CAAA0AEDA383DCB15E5BF378ACF0C34CA077B020",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-rename-native-reset33\\.godot\\regression\\20261027-012414-647\\blueprint_rename_input_test\\artifacts\\blueprint-rename-125.png"
+    },
+    {
+      "name": "blueprint-rename-150.png",
+      "bytes": 228310,
+      "sha256": "C4D1382EA211C4311B65C88BA0CB5D6C86DC98C617267B0BDFAA0C96B41B5EFD",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-rename-native-reset33\\.godot\\regression\\20261027-012414-647\\blueprint_rename_input_test\\artifacts\\blueprint-rename-150.png"
+    },
+    {
+      "name": "blueprint-rename-75.png",
+      "bytes": 272373,
+      "sha256": "14914C22F3A93532072329AF944B542BD856C663BC3BB747B03C3FD347356A29",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-rename-native-reset33\\.godot\\regression\\20261027-012414-647\\blueprint_rename_input_test\\artifacts\\blueprint-rename-75.png"
+    },
+    {
+      "name": "blueprint-rename-conflict.png",
+      "bytes": 240534,
+      "sha256": "E161AE6DB55DE0F1433567C26F9AAA29D562729D95189E5F958470459BA72C94",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-rename-native-reset33\\.godot\\regression\\20261027-012414-647\\blueprint_rename_input_test\\artifacts\\blueprint-rename-conflict.png"
+    },
+    {
+      "name": "blueprint-rename-corrupt.png",
+      "bytes": 265496,
+      "sha256": "D05EE540923FE919E5D76B88947522C5569E3C919DD9B65E92AD3D62128C6A4B",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-rename-native-reset33\\.godot\\regression\\20261027-012414-647\\blueprint_rename_input_test\\artifacts\\blueprint-rename-corrupt.png"
+    },
+    {
+      "name": "blueprint-rename-duplicate.png",
+      "bytes": 229263,
+      "sha256": "3C3DCA0EDFD063EFF39C6E7437E3D105532886398D9EE2B2E2FF9FB953883E70",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-rename-native-reset33\\.godot\\regression\\20261027-012414-647\\blueprint_rename_input_test\\artifacts\\blueprint-rename-duplicate.png"
+    },
+    {
+      "name": "blueprint-rename-invalid.png",
+      "bytes": 233156,
+      "sha256": "04A02DF874BDF695331BB30FAC5E3DF1A4B2BCAC1B3D9BC4CB47C791B4C32A2C",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-rename-native-reset33\\.godot\\regression\\20261027-012414-647\\blueprint_rename_input_test\\artifacts\\blueprint-rename-invalid.png"
+    },
+    {
+      "name": "blueprint-rename-write-failed.png",
+      "bytes": 240645,
+      "sha256": "03D7FF337F1646EF08C35CDDF29839BE99FCD59D940414AD16A9BA6B575C24F9",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-rename-native-reset33\\.godot\\regression\\20261027-012414-647\\blueprint_rename_input_test\\artifacts\\blueprint-rename-write-failed.png"
+    }
+  ],
+  "observations": "Four UI scales centered and unclipped; notice and single-line editor separate; duplicate/invalid/write failure/conflict/corrupt warnings readable. Actual native input preserves build mode, rotation, world and IDs."
+}

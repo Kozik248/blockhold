@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "Only map_start_validator fixture isolation; not the complete focused5 or full matrix",
+  "checks": 17,
+  "failures": 0,
+  "runtime_changed": false,
+  "source_count": 608,
+  "evidence_sha256": "fe7595cae5122388209e6b4faf50eef5b6ce2328702c26e84f03b6db90197847",
+  "focused_batch_other_results": "3 other PASS, natural_startup timed out180s; retained separately with3600s retry running",
+  "main_matches_tested_snapshot": true,
+  "whole_plan_completed": false
+}

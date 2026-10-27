@@ -1,0 +1,20 @@
+{
+  "official_release": {
+    "title": "Hotfix 1.1.10a",
+    "published_unix": 1545427372,
+    "published_utc": "2018-12-21T21:22:52+00:00",
+    "news_gid": "2417769111288368254",
+    "provided_link": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/2417769111288368254",
+    "supporting_primary_page": "https://steamcommunity.com/app/227860/allnews/",
+    "source_api": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=227860&count=10&maxlength=200&feeds=steam_community_announcements&format=json",
+    "api_response_sha256": "82a3456fb1ca8527d7e3c1fad099f8b3c55b73c6d6b842f636dc71a398789aaa"
+  },
+  "local_report": "output\\m0-installed-identity-reset29.json",
+  "local_report_sha256": "224a5e71582308bdf93ddf6e152cf25ac807530486e0acd4d68eaa07a9778d4b",
+  "publisher_release_confirmed": true,
+  "local_target_release_directly_confirmed": false,
+  "inference": "The user-reported public-branch date21Dec2018 agrees with the publisher hotfix date. Local Steam build3418235 and loose labelv1.8.8 do not themselves prove an authoritative version mapping. Keep installed reference target-version qualification.",
+  "game_code_executed": false,
+  "account_owner_exported": false,
+  "whole_plan_completed": false
+}

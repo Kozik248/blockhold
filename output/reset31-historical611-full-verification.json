@@ -1,0 +1,51 @@
+{
+  "verified_terminal": true,
+  "all_passed": false,
+  "sources": 611,
+  "total": 426,
+  "failed": 2,
+  "groups": [
+    {
+      "completed": 302,
+      "selected": 302,
+      "passed": 301,
+      "failed": 1
+    },
+    {
+      "completed": 119,
+      "selected": 119,
+      "passed": 119,
+      "failed": 0
+    },
+    {
+      "completed": 5,
+      "selected": 5,
+      "passed": 4,
+      "failed": 1
+    }
+  ],
+  "failures": [
+    {
+      "test": "task_cards_test.gd",
+      "summary": [
+        "FAIL: task cards (62 checks, 2 failures).",
+        "FAIL: live half-second timer picks up a worker state transition",
+        "FAIL: population polling stops during game pause"
+      ],
+      "log": "D:\\GoDot\\blockhold\\.godot\\current611-headless-reset29\\.godot\\regression\\20261026-105845-587\\task_cards_test\\test.log"
+    },
+    {
+      "test": "natural_first_defender_test.gd",
+      "summary": [
+        "FAIL: natural first defender (79 checks,2 failures)",
+        "FAIL: seed 12345 earned stone and planks fund actual Forge and rack",
+        "FAIL: seed 12345 one actual paid knight completed without granting gear"
+      ],
+      "log": "D:\\GoDot\\blockhold\\.godot\\current611-headless-reset29\\.godot\\regression\\20261026-115901-406\\natural_first_defender_test\\test.log"
+    }
+  ],
+  "source_result_sha256": "3d99a2c5a10b0e0b402c77163dc38d3a8dc2bcb4f11bc75c7b01503fa53da64d",
+  "archive_sha256": "584b847641192c08d35a37e0239dbe67a0384bfefdcbf55df4ed4d5aa737d557",
+  "scope": "Historical frozen611 complete. Not main621. Old task-card fixture diagnosed and corrected independently; first-defender build failure under investigation.",
+  "whole_plan_completed": false
+}

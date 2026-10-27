@@ -23,5 +23,5 @@ rzeczywistej bramy i trwałych rozkazów przechodzą. Pierwotne błędy fixture
 i nieudane próby pozostają w archiwum. Pełne klasy, pociski, pancerz,
 osłony innych obiektów, amunicja i parametry referencji pozostają otwarte.
 
-[Odbiór](output/m5-contact-geometry-acceptance.json) ·
-[Obraz](output/combat-open-gate.png)
+[Odbiór](../../output/m5-contact-geometry-acceptance.json) ·
+[Obraz](../../output/combat-open-gate.png)

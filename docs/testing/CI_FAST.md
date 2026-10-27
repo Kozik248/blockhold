@@ -18,7 +18,7 @@ Regresja obrony korzysta z dodatniego ID rzeczywistego miecza, normalnego przezb
 
 Okno24 rozszerza9→10 o fizyczną regresję trzech rzeczywistych kontaktów i zachowania ID mieczy po odczycie. Nieruchomy1000HP dummy jest jawnym fixture’em, bez zmiany parametrów wrogów głównej gry. Wynik bieżących10 jest zapisywany osobno; historycznych9 na579 nie przepisano.
 
-Lokalny odbiór24.10:10/10 PASS na dokładnym588, bez zmiany źródeł. [Raport i archiwum logów](output/resume-2026-10-24-reset24-ci10-current588-acceptance.json). Workflow zdalny nadal nie był uruchamiany.
+Lokalny odbiór24.10:10/10 PASS na dokładnym588, bez zmiany źródeł. [Raport i archiwum logów](../../output/resume-2026-10-24-reset24-ci10-current588-acceptance.json). Workflow zdalny nadal nie był uruchamiany.
 
 Okno25 dodaje dwa zestawy Hold: rzeczywiście opłacony miecz i fizyczną strzałę opcjonalnego łucznika. Trwałość zamiaru, brak pościgu i brak uzupełnienia amunicji po Load mają osobny lokalny raport CI12 na592; wynik nie zastępuje pełnej regresji.
 

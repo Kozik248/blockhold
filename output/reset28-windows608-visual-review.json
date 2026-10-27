@@ -1,0 +1,17 @@
+{
+  "reviewed_images": {
+    "output\\builds\\windows\\reset28-windows608-v3\\evidence\\normal-boot\\frame00000011.png": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+    "output\\builds\\windows\\reset28-windows608-v3\\evidence\\smoke-gpu\\exported-siege.png": "2ba9c5b46ae95622e601786b70f9cbed6cdd73744809052be5de492e1a305926",
+    "output\\builds\\windows\\reset28-windows608-v3\\evidence\\smoke-gpu\\exported-training-menu.png": "835f3ecd21344a8e0b43af34406f0d42d3534d3c2b07510ec71c160bed2abe25",
+    "output\\builds\\windows\\reset28-windows608-v3\\evidence\\smoke-gpu\\exported-training-details.png": "4c4be9c89472e07d23663d7c14309a016537d17e229b9ff6520d694466b017dd",
+    "output\\builds\\windows\\reset28-windows608-v3\\evidence\\smoke-gpu\\exported-archipelago.png": "41e54f5f23d7ce109d35b810113997a720e8b480733eacef9fa1bb4f591ec5fa"
+  },
+  "findings": [
+    "Normal menu text and controls readable",
+    "Training menu shows15min and waves1/2/3 with90s breaks",
+    "Saved Training details preserve profile, seed and map",
+    "Siege two-island passage visible without pause overlay",
+    "Archipelago five distinct islands visible"
+  ],
+  "limits": "Functional export and these still images; no natural victory, FPS benchmark or clean second computer acceptance"
+}

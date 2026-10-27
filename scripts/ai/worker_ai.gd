@@ -179,7 +179,7 @@ func serialize() -> Dictionary:
 		record.carried_resource_id = get_carried_resource_id()
 	record.equipment_resource_id = get_equipment_resource_id()
 	record.equipment_key = get_equipment_loadout().key if WorkerRole.is_military(role) and health > 0 else ""
-	if role == Role.ARCHER and health > 0: record.ranged_cooldown_remaining = _ranged_remaining
+	if WorkerRole.is_ranged(role) and health > 0: record.ranged_cooldown_remaining = _ranged_remaining
 	if not _equipment_loadout.is_empty() and _equipment_loadout.key != Equipment.KNIGHT_KEY:
 		record.equipment_loadout = get_equipment_loadout()
 	if _equipment_base_maximum > 0.0:
@@ -481,7 +481,7 @@ func command_defend(anchor: Vector3i) -> bool:
 func command_attack(enemy: Node3D) -> bool:
 	if not is_alive() or state == State.FALLING or not WorkerRole.is_military(role) or not _valid_enemy(enemy):
 		return false
-	if _find_intercept_cell(enemy).x < 0 and not CombatRules.can_melee(self, enemy):
+	if not _pathfinder._ordinary_pending and _find_intercept_cell(enemy).x < 0 and not CombatRules.can_melee(self, enemy):
 		status_changed.emit("Cel ataku jest niedostępny.")
 		return false
 	command_stop()
@@ -820,7 +820,7 @@ func _physics_process(delta: float) -> void:
 		_path_index += 1
 		if _path_index >= _path.size():
 			_finish()
-		else:
+		elif not WorkerOrders.try_defend_intercept_at_anchor(self, delta):
 			_begin_segment(_path[_path_index])
 	_update_visual_feedback(delta, not global_position.is_equal_approx(previous))
 	if global_position.y < kill_z:
@@ -2122,7 +2122,7 @@ func _apply_role_visual() -> void:
 
 
 func _tick_knight(delta: float) -> void:
-	if role == Role.ARCHER:
+	if WorkerRole.is_ranged(role):
 		RangedCombat.tick(self, delta)
 	else:
 		MeleeCombat.tick(self, delta)

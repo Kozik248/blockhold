@@ -1,0 +1,16 @@
+PASS [1/1] map_preset_cancel_test.gd (4,54s)
+CHECKPOINT headless 1/4 map_preset_cancel_test.gd PASS
+PASS [1/1] map_preset_test.gd (4,27s)
+CHECKPOINT headless 2/4 map_preset_test.gd PASS
+PASS [1/1] menu_version_test.gd (5,2s)
+CHECKPOINT headless 3/4 menu_version_test.gd PASS
+FAIL [1/1] game_flow_test.gd (84s)
+CHECKPOINT headless 4/4 game_flow_test.gd FAIL
+PASS [1/1] map_preset_input_test.gd (46,59s)
+CHECKPOINT gpu 1/4 map_preset_input_test.gd PASS
+PASS [1/1] menu_scroll_render_test.gd (30,83s)
+CHECKPOINT gpu 2/4 menu_scroll_render_test.gd PASS
+PASS [1/1] menu_version_render_test.gd (11,69s)
+CHECKPOINT gpu 3/4 menu_version_render_test.gd PASS
+PASS [1/1] world_seed_render_test.gd (59,6s)
+CHECKPOINT gpu 4/4 world_seed_render_test.gd PASS

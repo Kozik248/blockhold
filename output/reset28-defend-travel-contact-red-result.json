@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "diagnostic": ".godot\\compact-hud-green-reset28\\diagnostics\\defend-travel-contact-red.gd",
+  "diagnostic_sha256": "fa3ea40c9577943bc29704b85d720cb0f8039b8e8ede6aff34c1034a322d3fd0",
+  "scope": "Controlled paid knight, real stopped hostile, visible reachable target inside Defend radius; no proof of cause of natural defeat"
+}

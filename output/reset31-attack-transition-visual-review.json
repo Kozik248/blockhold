@@ -1,0 +1,50 @@
+{
+  "reviewed_images": {
+    ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133607-091\\attack_descending_target_render_test\\artifacts\\attack-descending-target-committed.png": "b73edb3fbb56b2629729331fc95d927a59b86728ecabfb615c87ead10d6a781e",
+    ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133607-091\\attack_descending_target_render_test\\artifacts\\attack-descending-target-disconnected.png": "a287a1f418682d67a89d9244f8f8774f308b9f84c6b72bacc21b4964541c4f7a",
+    ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133607-091\\attack_descending_target_render_test\\artifacts\\attack-descending-target-landed.png": "93b728523eed3257e9d2c9562e56b556890dad333348ef5fd57edffb631ea0e1",
+    ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133729-975\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png": "65ce650bfb6c0340b511c21183c165f111b00137aeef877d7b2a3e95c692b4e0",
+    ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133836-881\\attack_navigation_wait_render_test\\artifacts\\combat-group-contact.png": "0ab04508f104b9d831410ef8417a930b800ddb339ba05548a1bd8845355717df",
+    ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133959-617\\defend_occupied_anchor_render_test\\artifacts\\defend-occupied-anchor.png": "54333fe89de66d2a8f73627e47b22a7139d441a896f424a512005f479adb2b16",
+    ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-134047-450\\unit_line_of_sight_render_test\\artifacts\\unit-line-of-sight.png": "a925a44f9f35069db04d9dcb86abc91ce1c73fb282dea5501d81232d721ecfa7"
+  },
+  "findings": "Seven actual GPU-report immutable frames viewed: descending commit, genuine post-landing combat, moving disconnected hostile, funded group contacts, pending navigation, Defend, LOS.",
+  "excluded_cpu_artifacts": [
+    {
+      "cpu_suite": "hold_position_physics_test.gd",
+      "artifact": ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133624-676\\hold_position_physics_test\\artifacts\\attack-descending-target-committed.png",
+      "scope": "Concurrent GPU output copied by broad filesystem observer; not CPU render evidence."
+    },
+    {
+      "cpu_suite": "hold_position_physics_test.gd",
+      "artifact": ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133624-676\\hold_position_physics_test\\artifacts\\attack-descending-target-disconnected.png",
+      "scope": "Concurrent GPU output copied by broad filesystem observer; not CPU render evidence."
+    },
+    {
+      "cpu_suite": "hold_position_physics_test.gd",
+      "artifact": ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133624-676\\hold_position_physics_test\\artifacts\\attack-descending-target-landed.png",
+      "scope": "Concurrent GPU output copied by broad filesystem observer; not CPU render evidence."
+    },
+    {
+      "cpu_suite": "unit_order_physics_test.gd",
+      "artifact": ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133746-794\\unit_order_physics_test\\artifacts\\combat-group-contact.png",
+      "scope": "Concurrent GPU output copied by broad filesystem observer; not CPU render evidence."
+    },
+    {
+      "cpu_suite": "combat_prefab_geometry_test.gd",
+      "artifact": ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133919-227\\combat_prefab_geometry_test\\artifacts\\combat-group-contact.png",
+      "scope": "Concurrent GPU output copied by broad filesystem observer; not CPU render evidence."
+    },
+    {
+      "cpu_suite": "combat_hostility_test.gd",
+      "artifact": ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-133951-866\\combat_hostility_test\\artifacts\\defend-occupied-anchor.png",
+      "scope": "Concurrent GPU output copied by broad filesystem observer; not CPU render evidence."
+    },
+    {
+      "cpu_suite": "hold_ranged_physics_test.gd",
+      "artifact": ".godot\\attack-transition-final-reset31\\.godot\\regression\\20261026-134053-394\\hold_ranged_physics_test\\artifacts\\unit-line-of-sight.png",
+      "scope": "Concurrent GPU output copied by broad filesystem observer; not CPU render evidence."
+    }
+  ],
+  "artifact_scope_note": "CPU/GPU focus controllers shared frozen source root; CPU filesystem observer also copied7concurrentGPUimages. Those copies are excluded from visual proof. Actual test logs/results retained. Future parallel groups must use separate roots, or execute sequentially."
+}

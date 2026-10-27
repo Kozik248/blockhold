@@ -1,0 +1,10 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\attack-transition-snapshot-red-reset31",
+  "source_count": 621,
+  "fresh_game": false,
+  "diagnostic_sha256": {
+    "diagnostics/attack-transition-replay.gd": "5117f6debd325baca23972e20cc5ef69ee9d45d3428a0caf49db6662d0cfe755",
+    "diagnostics/input.var": "0607c93e67b5855f432dd27feb3b4b545c725b7706e3ee56a73c6c01b4291b19",
+    "diagnostics/trigger.json": "9da2748543cabccee0fda539b3b8cc7bc460dc5480db409d9e3780e176b52137"
+  }
+}

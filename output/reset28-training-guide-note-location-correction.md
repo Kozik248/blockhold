@@ -1,0 +1,2 @@
+
+Ustawiając Broń punktu, uwzględnij promień6 m od każdego przydzielonego pola. Kryształ powinien znajdować się wyraźnie wewnątrz tego obszaru. Zapis końcowy próby604 wykazał widocznego wroga6.14m od punktu ostatniego obrońcy, który prawidłowo nie przejął celu poza obszarem. Nowsza próba608 dobiera zwykły punkt obrony bliżej i sprawdza faktyczne pola całej grupy; jej wynik wymaga osobnego odczytu. Podpowiedź przycisku korzysta teraz z tej samej stałej promienia co reguły gry.

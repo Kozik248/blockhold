@@ -1,0 +1,31 @@
+{
+  "stopped_at_utc": "2026-10-26T03:43:19.035948+00:00",
+  "used_percent": 91,
+  "primary_resets_at": 1792996702,
+  "main_sources": 613,
+  "main_auxiliary": 562,
+  "source_manifest": "output\\reset29-current613-attack-navigation-manifest.json",
+  "current_acceptance": "output/reset29-attack-navigation-acceptance.json",
+  "native_registered_inventory": 428,
+  "full_current_matrix_started": false,
+  "fresh_cpu_controller": 83912,
+  "fresh_cpu_result": ".godot/natural-training/training613-cpu-reset29/output/result.json",
+  "last_accepted_windows": "output/reset29-windows611-release-acceptance.json",
+  "natural609_gpu": {
+    "outcome": "VICTORY",
+    "checks": 192,
+    "failures": 1
+  },
+  "natural611_cpu": {
+    "outcome": "VICTORY",
+    "checks": 188,
+    "failures": 1
+  },
+  "python_tests_passed": 571,
+  "preserved_full_controllers": [
+    56048,
+    64584,
+    75720
+  ],
+  "whole_plan_completed": false
+}

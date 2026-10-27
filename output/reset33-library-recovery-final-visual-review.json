@@ -1,0 +1,60 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "name": "blueprint-recovery-blocked.png",
+      "bytes": 277476,
+      "sha256": "C18662E5AC9EA70A133D4C8F7EFE96B9D86E22DA54BC2A96462C4177AE335F58",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\library-recovery-red-reset32\\.godot\\green\\.godot\\regression\\20261027-002254-003\\blueprint_stale_library_input_test\\artifacts\\blueprint-recovery-blocked.png"
+    },
+    {
+      "name": "blueprint-stale-conflict.png",
+      "bytes": 278629,
+      "sha256": "F1052101B68DB44AA8E6DC471894F6950E637FF111A067A26CBB636288D4A8CD",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\library-recovery-red-reset32\\.godot\\green\\.godot\\regression\\20261027-002254-003\\blueprint_stale_library_input_test\\artifacts\\blueprint-stale-conflict.png"
+    },
+    {
+      "name": "blueprint-stale-corrupt.png",
+      "bytes": 279421,
+      "sha256": "E7A8763A41F6E90B9106EE8BB0AEC9BDD3F5EF5BD03B36D4D9A8B77DFB1F1501",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\library-recovery-red-reset32\\.godot\\green\\.godot\\regression\\20261027-002254-003\\blueprint_stale_library_input_test\\artifacts\\blueprint-stale-corrupt.png"
+    },
+    {
+      "name": "blueprint-exchange-invalid.png",
+      "bytes": 288141,
+      "sha256": "357DF9FD603E4F5822AF2AAB7B1AF429EC60BEB3CBB9A38272E6C012C69046D8",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\library-recovery-red-reset32\\.godot\\green\\.godot\\focus-probe\\.godot\\regression\\20261027-003020-936\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-invalid.png"
+    },
+    {
+      "name": "blueprint-exchange-overwrite.png",
+      "bytes": 27162,
+      "sha256": "A09A514B9077782EE38BFCAD6591EBAC651DF59AAA281256E943F6689A8F0FCA",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\library-recovery-red-reset32\\.godot\\green\\.godot\\focus-probe\\.godot\\regression\\20261027-003020-936\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-overwrite.png"
+    },
+    {
+      "name": "blueprint-exchange-picker-100.png",
+      "bytes": 53074,
+      "sha256": "C2E46E3F82F6023C16E57BF0E06818EBB6126C094282209BC7DC036D77E9726B",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\library-recovery-red-reset32\\.godot\\green\\.godot\\focus-probe\\.godot\\regression\\20261027-003020-936\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-picker-100.png"
+    },
+    {
+      "name": "blueprint-exchange-picker-125.png",
+      "bytes": 74206,
+      "sha256": "592CF98206DA4C5D03DA020A492003338F1A2D51FA22501866B14C733F1C559E",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\library-recovery-red-reset32\\.godot\\green\\.godot\\focus-probe\\.godot\\regression\\20261027-003020-936\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-picker-125.png"
+    },
+    {
+      "name": "blueprint-exchange-picker-150.png",
+      "bytes": 87826,
+      "sha256": "D46C347260C8F18BA9897243ECFCDB6956BDB1B7B063601AFD3ADDF1A0333D6C",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\library-recovery-red-reset32\\.godot\\green\\.godot\\focus-probe\\.godot\\regression\\20261027-003020-936\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-picker-150.png"
+    },
+    {
+      "name": "blueprint-exchange-picker-75.png",
+      "bytes": 33103,
+      "sha256": "576092598D12018E2EADB8C583A7E415B64E9966508EB9F9E009751F517229B0",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\library-recovery-red-reset32\\.godot\\green\\.godot\\focus-probe\\.godot\\regression\\20261027-003020-936\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-picker-75.png"
+    }
+  ],
+  "observations": "Three recovery/conflict/corrupt warnings and six exchange picker/overwrite/error images reviewed. All four UI scales fit; buttons and captured-layout retry visible. Initial hover failure cause remains unestablished."
+}

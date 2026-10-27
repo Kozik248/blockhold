@@ -1,6 +1,6 @@
 # Fizyczny cykl dodatkowej klasy wręcz
 
-Status: wdrożono i zweryfikowano w głównym projekcie. Pełna wcześniejsza baza294 PASS/442 źródła; kandydat48 PASS/446; główna integracja8 PASS/446. Późniejszy zwarty HUD ma20 PASS/447 w kopii i10 PASS/447 po wdrożeniu. [Akceptacja](output/resume-2026-10-18-reset8-acceptance.json), [obraz opłaconej jednostki](output/reset8-halberdier-art.png).
+Status: wdrożono i zweryfikowano w głównym projekcie. Pełna wcześniejsza baza294 PASS/442 źródła; kandydat48 PASS/446; główna integracja8 PASS/446. Późniejszy zwarty HUD ma20 PASS/447 w kopii i10 PASS/447 po wdrożeniu. [Akceptacja](../../output/resume-2026-10-18-reset8-acceptance.json), [obraz opłaconej jednostki](../../output/reset8-halberdier-art.png).
 
 Katalog v4 przyjmuje nazwany zestaw halabardnika, którego pierwszy slot jest fizycznym przedmiotem rodzaju equipment. Poprawne dotychczasowe zestawy rycerza w wersjach1-3 zachowują koszty i format. Pozostałe identyfikatory klas są nadal rezerwacją na przyszłość; nie są działającymi klasami dystansowymi. Pierwotny etap nie rozszerzał domyślnych produktów. Późniejszy normalny opłacony łańcuch opisuje [HALBERDIER_PRODUCTION.md](../economy/HALBERDIER_PRODUCTION.md).
 

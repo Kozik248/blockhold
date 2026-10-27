@@ -33,7 +33,7 @@ func restore(records: Array) -> void:
 		_visual(record)
 func launch(worker: Node3D, target: Node3D) -> bool:
 	if not Engine.is_in_physics_frame() or not is_instance_valid(_world) or get_tree().paused or _world._world_loading or _world._generation_active or _shots.size() >= MAX_SHOTS: return false
-	if not CombatRules.valid_target(worker,target) or worker.role != WorkerRole.ARCHER or worker._ranged_remaining > 0.0: return false
+	if not CombatRules.valid_target(worker,target) or not WorkerRole.is_ranged(worker.role) or worker._ranged_remaining > 0.0: return false
 	var manifest: Dictionary = worker.get_equipment_loadout()
 	if not worker.Loadout.valid_owned(manifest): return false
 	var profile := Equipment.projectile_profile(manifest.key)

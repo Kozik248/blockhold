@@ -1,0 +1,39 @@
+{
+  "status": "INTEGRATED_CPU_GPU_PASS",
+  "source_count": 608,
+  "metadata_count": 557,
+  "results": [
+    {
+      "group": "headless",
+      "passed_suites": 9,
+      "new_contract_checks": 15
+    },
+    {
+      "group": "gpu",
+      "passed_suites": 5,
+      "new_contract_checks": 16
+    }
+  ],
+  "changed_runtime": [
+    "scripts/ai/worker_ai.gd",
+    "scripts/ai/worker_orders_execution.gd"
+  ],
+  "valid_red": "output/reset28-defend-travel-contact-red-v4.log",
+  "red_checks": 15,
+  "red_failures": 1,
+  "invalid_prior_harness_attempts": [
+    "V1 parser duplicate member",
+    "V2 reset_to reverted equipped actor to civilian",
+    "V3 literal8 placed enemy outside actual six-unit defended area"
+  ],
+  "guard_radius_unchanged": 6.0,
+  "visual_review": "Actual GPU frame reviewed: physically adjacent original armed knight and hostile, HUD100/100 and55/80; native assertions prove hit before full commute and committed-step preservation.",
+  "evidence_sha256": "52884f375cb45ccec48071edcc1fe4a1eea29398cfa5e211f18b741456f31b17",
+  "scope": "Defend acquires reachable visible targets at a safe physical step boundary instead of waiting for complete commute. No damage, sense, guard radius, equipment or save-schema changes; not proof of cause of natural604 defeat.",
+  "inventory": {
+    "headless": 301,
+    "gpu": 117,
+    "long": 5
+  },
+  "whole_plan_completed": false
+}

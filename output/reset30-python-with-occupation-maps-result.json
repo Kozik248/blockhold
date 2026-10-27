@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "tests": 592,
+  "exit_code": 0,
+  "wall_seconds": 7.702999999979511,
+  "log_sha256": "507f750ad54908cd3274b858ab2a662ee76c04e6cde589d8c90e14c79a86c90f",
+  "scope": "All discovered Python; not native CPU/GPU or whole-plan acceptance"
+}

@@ -43,4 +43,4 @@ Czytniki referencji: 35 testów PASS (wcześniejsze 27 oraz 8 nowych presetów).
 
     python tools/read_reference_modes.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --output output/m0-installed-mode-presets.json
 
-[Dane i hashe źródeł](output/m0-installed-mode-presets.json), [testy](output/m0-reference-mode-tests.json).
+[Dane i hashe źródeł](../../output/m0-installed-mode-presets.json), [testy](../../output/m0-reference-mode-tests.json).

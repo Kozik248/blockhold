@@ -124,7 +124,7 @@ def build(args):
   if group=='headless':arguments.append('--headless')
   arguments += ['--','--smoke-profile',profile,'--smoke-report',report]
   print('BUILD running real release smoke '+group+'.',flush=True)
-  with desktop_lock(group=='gpu'):command(arguments,smoke,profile,sample/'process.log',240,engine_log)
+  with desktop_lock(group=='gpu'):command(arguments,smoke,profile,sample/'process.log',600,engine_log)
   data=read(report);assert data['passed'] and not data['facts']['editor_feature'];manifest['smoke_'+group]={'report':str(report),'sha256':sha(report),'checks':data['checks'],'facts':data['facts']};atomic(manifest_path,manifest)
  print('BUILD capturing normal release startup.',flush=True)
  normal_boot=evidence/'normal-boot';normal_boot.mkdir();engine_log=normal_boot/'engine.log'

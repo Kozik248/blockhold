@@ -41,8 +41,8 @@ Native CPU/GPU obejmuje rzeczywistą budowę i marsz w korytarzu, checkpoint
 podczas przejścia, bezpieczne zamknięcie, fizyczny towar oraz rozbiórkę.
 GPU używa prawdziwych raycastów i kontrolek, ZSTD, pauzy oraz okna 720p.
 
-[Inspektor](output/gate-inspector.png),
-[korytarz](output/gate-corridor.png),
-[odbiór](output/m4-gate-acceptance.json),
-[wszystkie próby](output/m4-gate-logs.zip).
+[Inspektor](../../output/gate-inspector.png),
+[korytarz](../../output/gate-corridor.png),
+[odbiór](../../output/m4-gate-acceptance.json),
+[wszystkie próby](../../output/m4-gate-logs.zip).
 Mosty linowe, kolejne warianty bram oraz pełne duże zamki pozostają otwarte.

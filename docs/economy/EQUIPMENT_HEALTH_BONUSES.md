@@ -21,8 +21,8 @@ After400 damage, removal clamps to1/100. Those fixtures add no default products/
 
 Verification:32 main game CPU/GPU profiles PASS on422 identical source hashes;
 then3 real profiles PASS after the runner-only change to423 sources. Both runs have
-source_changed=false. [Acceptance](output/reset7-promotion-acceptance.json) and
-[evidence archive](output/reset7-promotion-evidence.zip). Full current217CPU/72GPU
+source_changed=false. [Acceptance](../../output/reset7-promotion-acceptance.json) and
+[evidence archive](../../output/reset7-promotion-evidence.zip). Full current217CPU/72GPU
 regression is tracked separately. Slot art/rack UI/music candidates are not included
 in this promotion and are documented separately. Earlier design text is preserved
 in .godot/reset7-docs-before.

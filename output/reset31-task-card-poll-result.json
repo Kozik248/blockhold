@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "revision": "red",
+      "case": "slow",
+      "exit_code": 1,
+      "log": "D:\\GoDot\\blockhold\\.godot\\task-card-poll-red-reset31\\output\\slow.log",
+      "sha256": "8fc3236e78bdcd703d3bf907169f84c3288dde9e4a2833872061e132db82555f",
+      "sources_unchanged": true
+    },
+    {
+      "revision": "green",
+      "case": "normal",
+      "exit_code": 0,
+      "log": "D:\\GoDot\\blockhold\\.godot\\task-card-poll-red-reset31\\.godot\\fixed\\output\\normal.log",
+      "sha256": "6149b7fcc3573c89a6e7523c2fcfb0daaf3c1efd90778f9e5d4be64bf9a36a8a",
+      "sources_unchanged": true
+    },
+    {
+      "revision": "green",
+      "case": "slow",
+      "exit_code": 0,
+      "log": "D:\\GoDot\\blockhold\\.godot\\task-card-poll-red-reset31\\.godot\\fixed\\output\\slow.log",
+      "sha256": "6149b7fcc3573c89a6e7523c2fcfb0daaf3c1efd90778f9e5d4be64bf9a36a8a",
+      "sources_unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "passed": true,
+  "main_integrated": true,
+  "source_count": 628,
+  "auxiliary_count": 577,
+  "cpu_passed": 8,
+  "gpu_distinct_passed": 4,
+  "new_cpu_checks": 32,
+  "new_gpu_checks": 92,
+  "new_gpu_prior_checks": 84,
+  "groups": [
+    {
+      "selected": 8,
+      "completed": 8,
+      "passed": 8,
+      "failed": 0,
+      "source_count": 628
+    },
+    {
+      "selected": 4,
+      "completed": 4,
+      "passed": 4,
+      "failed": 0,
+      "source_count": 628
+    },
+    {
+      "selected": 1,
+      "completed": 1,
+      "passed": 1,
+      "failed": 0,
+      "source_count": 628
+    }
+  ],
+  "runtime_maps_identical": true,
+  "changed_sources": [
+    "scripts/system/blueprint_library.gd",
+    "scripts/ui/blueprint_library_tool.gd",
+    "tests/run_regression.ps1"
+  ],
+  "added_sources": [
+    "scripts/system/blueprint_exchange.gd",
+    "tests/blueprint_exchange_input_test.gd",
+    "tests/blueprint_exchange_test.gd"
+  ],
+  "visual_review": "output\\reset32-blueprint-exchange-visual-review.json",
+  "archive": "output\\reset32-blueprint-exchange-evidence.zip",
+  "archive_sha256": "90f45471625a374dddb5b278d608e3fc88a2777e5515df5b25b691e3aef946f6",
+  "source_archive": "output\\reset32-current628-blueprint-exchange-sources.zip",
+  "source_archive_sha256": "27b66680fe83c24cc934a46dfbea6a5ebdc655b806b4fc92e470deadaaa04345",
+  "current_manifest": "output\\reset32-current628-blueprint-exchange-manifest.json",
+  "full_inventory": 441,
+  "full_inventory_completed": false,
+  "whole_plan_completed": false,
+  "scope": "M10 single-project localJSON exchange only. Existing formatversion1, data-only no IDs/resources/terrain, library64/design512/cells4096/2MB bounds. Corrupt/externalmodified library protected. Terrain editor, map exchange, networking and wholeplan remain open."
+}

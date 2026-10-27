@@ -5,6 +5,8 @@ const Cmd = preload("res://scripts/system/game_command.gd")
 var world: VoxelWorldManager
 var checks := 0
 var failures := 0
+var reached_original:Dictionary={}
+var courtesy_overrode_completed_goal:=false
 var closest := INF
 var ids: Array[int] = []
 var goals: Array[Vector3i] = [Vector3i(8,0,5),Vector3i(7,0,13),Vector3i(8,0,4),Vector3i(7,0,14)]
@@ -30,6 +32,10 @@ func _until(condition: Callable, seconds: int) -> bool:
 	var deadline := Time.get_ticks_msec() + seconds * 1000
 	while not condition.call() and Time.get_ticks_msec() < deadline:
 		var actors := _workers()
+		for index in range(actors.size()):
+			var actor:WorkerAI=actors[index]
+			if actor.current_cell==goals[index] and not actor.is_moving:reached_original[ids[index]]=true
+			if reached_original.has(ids[index]) and actor.unit_order.kind==1 and actor.unit_order.cell!=goals[index]:courtesy_overrode_completed_goal=true
 		for a in range(actors.size()):
 			for b in range(a+1,actors.size()): closest = minf(closest,actors[a].global_position.distance_to(actors[b].global_position))
 		await physics_frame
@@ -64,9 +70,17 @@ func _run() -> void:
 	var checkpoint := world.serialize()
 	_check(world.deserialize(checkpoint) == OK,"blocked junction checkpoint restores four original goals")
 	_check(await _until(_arrived,12),"temporary siding lets outgoing actors pass and all four finish original goals after Load")
+	_check(not courtesy_overrode_completed_goal,"passing traffic returns an idle actor instead of issuing a new permanent Move over its completed destination")
 	_check(closest >= 0.55,"junction and siding preserve capsule spacing")
 	if not _arrived():
 		for actor: WorkerAI in _workers(): print("WAITING: ",actor.current_cell," path=",actor._path," traffic=",actor._traffic_waiting)
+	if DisplayServer.get_name()!="headless":
+		scene.get_node("CameraBase").set_view(world.to_global(Vector3(8,0,9)),40.0,-55.0,15.0,true)
+		scene.get_node("MainHUD").hide()
+		scene.get_node("HUD").hide()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		_check(root.get_texture().get_image().save_png("res://output/traffic-idle-courtesy.png")==OK,"native GPU captures actual junction and final actor positions")
 	scene.free()
 	print("%s: worker traffic siding native (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL",checks,failures])
 	quit(0 if failures == 0 else 1)

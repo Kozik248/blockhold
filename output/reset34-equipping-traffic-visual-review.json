@@ -1,0 +1,36 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "name": "equipping-traffic.png",
+      "bytes": 146312,
+      "sha256": "8EA3DAA2B3F9BA2B1F91BF4A5A872BB3A15D50B74D73D06BB557AF65E2ED5956",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\equipping-traffic-final-reset34\\.godot\\regression\\20261027-085959-544\\equipping_traffic_render_test\\artifacts\\equipping-traffic.png"
+    },
+    {
+      "name": "military-junction.png",
+      "bytes": 112615,
+      "sha256": "78D3D54F698AE9D0C2C1EEC798109807F28A64566D322E94E5B4B54B59D30C57",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\equipping-traffic-final-reset34\\.godot\\regression\\20261027-090025-086\\military_traffic_siding_render_test\\artifacts\\military-junction.png"
+    },
+    {
+      "name": "traffic-return.png",
+      "bytes": 338324,
+      "sha256": "606B8B2ED2D345B805C1E18819359A26F8D445417E24238EF55F37CFA94F4A24",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\equipping-traffic-final-reset34\\.godot\\regression\\20261027-090102-579\\worker_traffic_return_render_test\\artifacts\\traffic-return.png"
+    },
+    {
+      "name": "equipment-loadout.png",
+      "bytes": 203454,
+      "sha256": "4DA3CFA90810229C4070AF2E9FEECC4195A194131E55666FD80A5D25E4EA6D67",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\equipping-traffic-final-reset34\\.godot\\regression\\20261027-090132-985\\equipment_loadout_render_test\\artifacts\\equipment-loadout.png"
+    },
+    {
+      "name": "natural_first_defender_render_test-paid.png",
+      "bytes": 426289,
+      "sha256": "C001E98DA47CA9501AB1AEE1B068463A992E8287C7577A0B8BA571A89FFF88CA",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\natural-first644-reset34\\.godot\\regression\\20261027-090642-704\\natural_first_defender_render_test\\artifacts\\natural_first_defender_render_test-paid.png"
+    }
+  ],
+  "observations": "All5 actual images inspected: controlled rearm corridor (HUD partly covers end), existing military junction, preserved return-wait reason, paid full loadout, and fresh ordinary siege knight visibly beside earned stations. Exact ownership/payment established by native assertions, not visual inference."
+}

@@ -330,7 +330,7 @@ Te wyniki wskazują przede wszystkim na nieaktualne fixture'y i założenia test
 
 Nie uruchamiano `large_world_test.gd` oraz `extreme_performance_test.gd`, które generują osobne raporty benchmarków. Wnioski o dużej skali w tym planie wynikają z kodu i jawnie historycznych pomiarów, a nie nowego stress testu.
 
-Szczegóły: [raport JSON](output/audit-2026-10-11.json), [logi, harness i warianty diagnostyczne](output/audit-2026-10-11-logs.zip), [aktualny start gry](output/audit-2026-10-11-game.png), [aktualny katalog prefabów](output/audit-2026-10-11-catalog.png).
+Szczegóły: [raport JSON](../../output/audit-2026-10-11.json), [logi, harness i warianty diagnostyczne](../../output/audit-2026-10-11-logs.zip), [aktualny start gry](../../output/audit-2026-10-11-game.png), [aktualny katalog prefabów](../../output/audit-2026-10-11-catalog.png).
 
 Potwierdzony start GPU: menu → nowa gra → wyspa → katalog prefabów; czterech cywilów, zero surowców i przeciwników, spawner wyłączony. Render Forward+/D3D12 na GTX 1650 zakończył się kodem 0. Zrzuty aktualnego kodu powstały podczas tego audytu.
 
@@ -369,8 +369,8 @@ produkcja miecza, populacja, zapis, stos 35 brył i magazyny.
 Nie uruchamiano dwóch długich benchmarków `large_world_test.gd` i
 `extreme_performance_test.gd`. Nie jest to odbiór całej partii ani pomiar FPS.
 
-Dowody: [zbiorczy raport](output/bh-000-regression.json),
-[źródłowe raporty i logi wszystkich prób](output/bh-000-regression-logs.zip).
+Dowody: [zbiorczy raport](../../output/bh-000-regression.json),
+[źródłowe raporty i logi wszystkich prób](../../output/bh-000-regression-logs.zip).
 Raport zachowuje historię pierwszych porażek, timeoutów i przerwanej diagnostyki;
 nie zastępuje ich pozornym PASS. Aktualny profil to Xeon E5-2696 v3 / RTX 3060,
 Godot 4.7.2 / Jolt / Forward+ / D3D12; nie jest to GTX 1650 z pierwotnego audytu.
@@ -394,9 +394,9 @@ Tryb narzędzi nie jest składnikiem zapisu partii.
 Walidacja tego przyrostu: **6 przebiegów PASS, 306 asercji, 0 FAIL** (5 unikalnych
 zestawów). Dedykowany test akceptacyjny, logistyka i UI headless
 oraz narzędzia deweloperskie, selekcja RTS i budowanie liniowe na GPU.
-Dowody: [CPU](output/m0-developer-regression.json),
-[GPU](output/m0-developer-gpu.json), [trwałe logi](output/m0-developer-logs.zip),
-[oznaczenie w grze](output/m0-developer-mode.png).
+Dowody: [CPU](../../output/m0-developer-regression.json),
+[GPU](../../output/m0-developer-gpu.json), [trwałe logi](../../output/m0-developer-logs.zip),
+[oznaczenie w grze](../../output/m0-developer-mode.png).
 Nie powtarzano pełnej regresji 80 zestawów ani benchmarków.
 
 **M0 — pierwsza granica poleceń i trwałe ID wdrożone.** Ruch zaznaczonej ekipy
@@ -416,9 +416,9 @@ Walidacja: **11 unikalnych zestawów PASS, 14 przebiegów i 598 asercji**.
 Osiem zestawów CPU, trzy GPU oraz powtórzenie poleceń/migracji/odzyskiwania
 po zaostrzeniu kontroli formatu. Dedykowany test ma finalnie 31 asercji,
 obejmujących też ID przeciwników, duplikat między typami encji oraz błędny
-nagłówek zapisu. Dowody: [CPU](output/m0-command-regression.json),
-[GPU](output/m0-command-gpu.json), [końcowa próba formatu](output/m0-command-targeted.json),
-[trwałe raporty i logi](output/m0-command-logs.zip).
+nagłówek zapisu. Dowody: [CPU](../../output/m0-command-regression.json),
+[GPU](../../output/m0-command-gpu.json), [końcowa próba formatu](../../output/m0-command-targeted.json),
+[trwałe raporty i logi](../../output/m0-command-logs.zip).
 Nie powtarzano pełnej regresji ani benchmarków.
 Nie jest to pełny odbiór M0: inne rozkazy
 gospodarki, ID pozostałych rodzajów encji, RNG sesji oraz pomiary referencji
@@ -445,8 +445,8 @@ Walidacja: **15 unikalnych zestawów PASS, 17 przebiegów, 1734 asercje** —
 strumieni także dla świata poza drzewem sceny. Pokryto generowanie wyspy w tle,
 migrację, zapis/odczyt, produkcję, przywoływanie, rozbiórkę, UI i linie budowy.
 Finalny test RNG ma 28 asercji; szeroki raport zachowuje wcześniejsze 27.
-Dowody: [CPU](output/m0-economy-regression.json), [GPU](output/m0-economy-gpu.json),
-[końcowa próba](output/m0-economy-targeted.json), [logi](output/m0-economy-logs.zip).
+Dowody: [CPU](../../output/m0-economy-regression.json), [GPU](../../output/m0-economy-gpu.json),
+[końcowa próba](../../output/m0-economy-targeted.json), [logi](../../output/m0-economy-logs.zip).
 Nie powtarzano pełnej regresji ani benchmarków. Szczegóły: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — edycja i usuwanie flag wdrożone (12 października).** PlayerController
@@ -468,8 +468,8 @@ polecenia, więc prawidłowo otrzymywał `duplicate`, a oczekiwał `target`.
 Poprawiony fixture używa świeżego numeru ze starą rewizją, zachowując asercję
 odrzucenia przed zmianą flagi. Obie przyczyny są usunięte; wcześniejsze wyniki
 pozostają w archiwum. Nie powtarzano pełnej regresji ani benchmarków.
-Dowody: [CPU](output/m0-marker-regression.json), [GPU](output/m0-marker-gpu.json),
-[wszystkie próby i logi](output/m0-marker-logs.zip). Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
+Dowody: [CPU](../../output/m0-marker-regression.json), [GPU](../../output/m0-marker-gpu.json),
+[wszystkie próby i logi](../../output/m0-marker-logs.zip). Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — ścinanie i trwałe ID drzew wdrożone (12 października).** Narzędzie
 ścinania wysyła CHOP z ID drzewa przez GameCommand. Cel musi nadal istnieć,
@@ -493,8 +493,8 @@ nowy format i oba starsze warianty zapisu, duplikat ID drzewa/pracownika,
 powtórzenia i wymianę drzewa w tej samej komórce. Potwierdzono pełny cykl
 logistyki, produkcję, zapis/odczyt i generowanie wyspy w tle. Nie powtarzano
 pełnej regresji ani benchmarków.
-Dowody: [akceptacja](output/m0-chop-targeted.json), [CPU](output/m0-chop-regression.json),
-[GPU](output/m0-chop-gpu.json), [raporty i logi](output/m0-chop-logs.zip).
+Dowody: [akceptacja](../../output/m0-chop-targeted.json), [CPU](../../output/m0-chop-regression.json),
+[GPU](../../output/m0-chop-gpu.json), [raporty i logi](../../output/m0-chop-logs.zip).
 Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — przezbrojenie i ID stojaków wdrożone (12 października).** F i starszy
@@ -519,8 +519,8 @@ z 20 i 22 asercjami. Sprawdzono produkcję/dostawę/przezbrojenie pod Jolt,
 przerwanie rezerwacji, pojedyncze zużycie miecza, walkę, F i kamerę na GPU,
 zapis/odczyt oraz wcześniejsze wersje tożsamości i siatki.
 Nie powtarzano pełnej regresji ani benchmarków.
-Dowody: [CPU](output/m0-rearm-regression.json), [GPU](output/m0-rearm-gpu.json),
-[końcowa akceptacja](output/m0-rearm-targeted.json), [raporty i logi](output/m0-rearm-logs.zip).
+Dowody: [CPU](../../output/m0-rearm-regression.json), [GPU](../../output/m0-rearm-gpu.json),
+[końcowa akceptacja](../../output/m0-rearm-targeted.json), [raporty i logi](../../output/m0-rearm-logs.zip).
 Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — ID Kryształu i adresowane przywołanie wdrożone (12 października).**
@@ -544,8 +544,8 @@ Sprawdzono rytuały, populację w fizyce Jolt, błędne ID/fakcje, wszystkie
 wcześniejsze warianty tożsamości, migrację siatki, zapis/odczyt i odzyskiwanie
 zapisu oraz menu Save/Load i Summon na GPU. Nie powtarzano pełnej regresji
 ani benchmarków.
-Dowody: [akceptacja](output/m0-crystal-targeted.json), [CPU](output/m0-crystal-regression.json),
-[GPU](output/m0-crystal-gpu.json), [raporty i logi](output/m0-crystal-logs.zip).
+Dowody: [akceptacja](../../output/m0-crystal-targeted.json), [CPU](../../output/m0-crystal-regression.json),
+[GPU](../../output/m0-crystal-gpu.json), [raporty i logi](../../output/m0-crystal-logs.zip).
 Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — ID dropów, zapasów i kolejki puli wdrożone (12 października).**
@@ -570,8 +570,8 @@ Pierwsza próba ujawniła błąd fixture: użyto ziemi zamiast płyty magazynu;
 naprawiono scenę i dodano bezpieczne zakończenie po nieudanym przyjęciu.
 Archiwum zachowuje także logi tej próby i wcześniejszego wariantu akceptacji.
 Nie powtarzano pełnej regresji ani benchmarków.
-Dowody: [akceptacja](output/m0-resource-targeted.json), [CPU](output/m0-resource-regression.json),
-[GPU](output/m0-resource-gpu.json), [raporty i logi](output/m0-resource-logs.zip).
+Dowody: [akceptacja](../../output/m0-resource-targeted.json), [CPU](../../output/m0-resource-regression.json),
+[GPU](../../output/m0-resource-gpu.json), [raporty i logi](../../output/m0-resource-logs.zip).
 Kontrakt i granice zakresu: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — ID cargo i dostarczonych składników wdrożone (12 października).**
@@ -605,9 +605,9 @@ położenia surowca: fixture przesuwa świat, więc punkt wymaga to_global.
 Naprawiono scenę testową i zabezpieczono zakończenie po nieudanym pobraniu.
 Archiwum zachowuje także logi wcześniejszych prób. Pełnej regresji ani
 benchmarków nie powtarzano.
-Dowody: [akceptacja](output/m0-cargo-targeted.json), [CPU](output/m0-cargo-regression.json),
-[pokwitowania](output/m0-cargo-receipts.json), [GPU](output/m0-cargo-gpu.json),
-[raporty i logi](output/m0-cargo-logs.zip). Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
+Dowody: [akceptacja](../../output/m0-cargo-targeted.json), [CPU](../../output/m0-cargo-regression.json),
+[pokwitowania](../../output/m0-cargo-receipts.json), [GPU](../../output/m0-cargo-gpu.json),
+[raporty i logi](../../output/m0-cargo-logs.zip). Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — ID wydobycia czekającego na kolider wdrożone (12 października).**
 Usunięcie bloku przydziela resource_id każdej należnej sztuce materiału.
@@ -643,10 +643,10 @@ Sam większy limit klatek nie rozwiązywał tego błędu. Wariant asynchroniczny
 ma teraz zapas klatek dla pracy w tle i nadal ogranicza go watchdog 55 s.
 Końcowe 46 asercji przeszły na CPU i GPU. Zestawienie wskazuje każdy źródłowy
 raport i oddzielnie zachowuje zastąpiony wynik FAIL, zamiast zmieniać surowy raport.
-Dowody: [końcowa weryfikacja](output/m0-deferred-verified.json),
-[akceptacja](output/m0-deferred-targeted.json), [pierwsza regresja CPU](output/m0-deferred-regression.json),
-[końcowy pracownik CPU](output/m0-deferred-marker-cpu.json), [GPU](output/m0-deferred-gpu.json),
-[raporty i logi](output/m0-deferred-logs.zip). Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
+Dowody: [końcowa weryfikacja](../../output/m0-deferred-verified.json),
+[akceptacja](../../output/m0-deferred-targeted.json), [pierwsza regresja CPU](../../output/m0-deferred-regression.json),
+[końcowy pracownik CPU](../../output/m0-deferred-marker-cpu.json), [GPU](../../output/m0-deferred-gpu.json),
+[raporty i logi](../../output/m0-deferred-logs.zip). Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — ID odzysku oczekującego na fale zawalenia wdrożone (12 października).**
 _transfer_detached przydziela numery każdej należnej sztuce, zanim powstanie
@@ -671,8 +671,8 @@ zapis/odczyt, migrację siatki, cargo, magazyn/pulę, serwerowe kolidery i wszys
 177 sprawdzeń topologii/fizyki gruzu, także sen oraz przebudzenie w Jolt.
 Archiwum zachowuje dodatkową wcześniejszą próbę puli/migracji; powyższe liczby
 dotyczzą trzech końcowych raportów. Pełnej regresji ani benchmarków nie powtarzano.
-Dowody: [akceptacja](output/m0-collapse-targeted.json), [CPU](output/m0-collapse-regression.json),
-[GPU](output/m0-collapse-gpu.json), [raporty i logi](output/m0-collapse-logs.zip).
+Dowody: [akceptacja](../../output/m0-collapse-targeted.json), [CPU](../../output/m0-collapse-regression.json),
+[GPU](../../output/m0-collapse-gpu.json), [raporty i logi](../../output/m0-collapse-logs.zip).
 Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — trwałe ID projektów i budowli wdrożone (12 października).**
@@ -705,9 +705,9 @@ migrację siatki, polecenia oraz zapis/odczyt. GPU sprawdza tożsamość i rzecz
 gesty budowy liniowej oraz rozbiórki. Archiwum zachowuje także 3 wcześniejsze
 próby przygotowania; powyższe liczby dotyczą trzech końcowych raportów.
 Pełnej regresji i benchmarków nie powtarzano.
-Dowody: [akceptacja](output/m0-construction-targeted.json),
-[CPU](output/m0-construction-regression.json), [GPU](output/m0-construction-gpu.json),
-[raporty i logi](output/m0-construction-logs.zip). Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
+Dowody: [akceptacja](../../output/m0-construction-targeted.json),
+[CPU](../../output/m0-construction-regression.json), [GPU](../../output/m0-construction-gpu.json),
+[raporty i logi](../../output/m0-construction-logs.zip). Kontrakt: [GAME_COMMANDS.md](../system/GAME_COMMANDS.md).
 
 **M0 — szczegółowy rejestr parametrów i eksporter wdrożone (12 października).**
 Katalog zawiera 44 rekordy: 20 aktualnego prototypu oraz 24 wybrane nazwy/
@@ -744,11 +744,11 @@ odciski plików i odrzucanie nieudokumentowanych danych. Samodzielny eksporter
 również zakończył się PASS. Pierwszy FAIL katalogu i jego log są zachowane.
 Pełnej regresji i benchmarków nie powtarzano.
 
-Dowody danych: [protokół](../reference/REFERENCE_CATALOG.md), [katalog](output/reference-catalog.md),
-[JSON](output/reference-catalog.json), [źródła historyczne](data/castle_story_reference.json).
-Dowody testów: [akceptacja](output/m0-reference-targeted.json),
-[CPU](output/m0-reference-regression.json), [GPU](output/m0-reference-gpu.json),
-[raporty, dane i logi](output/m0-reference-logs.zip).
+Dowody danych: [protokół](../reference/REFERENCE_CATALOG.md), [katalog](../../output/reference-catalog.md),
+[JSON](../../output/reference-catalog.json), [źródła historyczne](data/castle_story_reference.json).
+Dowody testów: [akceptacja](../../output/m0-reference-targeted.json),
+[CPU](../../output/m0-reference-regression.json), [GPU](../../output/m0-reference-gpu.json),
+[raporty, dane i logi](../../output/m0-reference-logs.zip).
 
 **Następna kolejność:** BH-002 — GameSession i wybór Sandbox/Invasion, na jawnych
 autorskich parametrach Blockhold. Uzupełnianie obserwacji i pełnych wariantów
@@ -788,12 +788,12 @@ obu trybów. Pierwszy błąd kompilacji testu (wnioskowanie typu) zachowano w ra
 finalne przebiegi nie mają błędów skryptu. Pełnej regresji ani benchmarków nie powtarzano.
 
 Dowody: [reguły i format zapisu](../system/GAME_SESSION.md),
-[finalna akceptacja](output/m1-session-final.json),
-[regresja CPU](output/m1-session-regression.json),
-[menu/ustawienia/generacja](output/m1-session-ui-regression.json),
-[GPU](output/m1-session-gpu.json), [raporty i logi](output/m1-session-logs.zip),
-[menu](output/session-menu.png), [Sandbox](output/session-sandbox.png),
-[Invasion](output/session-invasion.png).
+[finalna akceptacja](../../output/m1-session-final.json),
+[regresja CPU](../../output/m1-session-regression.json),
+[menu/ustawienia/generacja](../../output/m1-session-ui-regression.json),
+[GPU](../../output/m1-session-gpu.json), [raporty i logi](../../output/m1-session-logs.zip),
+[menu](../../output/session-menu.png), [Sandbox](../../output/session-sandbox.png),
+[Invasion](../../output/session-invasion.png).
 
 **Następne: BH-003 — WaveDirector, skończone fale, finał i wynik partii.**
 BH-002 nie zamyka całego M1: pozostają zwycięstwo, statystyki, zapis faz fal
@@ -826,10 +826,10 @@ i 217 s GPU. Pierwszy test podpisu menu wystartował przed jego aktualizacją;
 finalny wariant przeszedł 53 asercje na GPU.
 
 Dowody: [reguły, zapis i ograniczenia](../combat/WAVE_DIRECTOR.md),
-[CPU](output/m1-waves-regression.json), [integracja CPU](output/m1-waves-integration-second.json),
-[GPU](output/m1-waves-gpu.json), [start/restart GPU](output/m1-waves-session-gpu.json),
-[raporty i logi](output/m1-waves-logs.zip), [zwycięstwo](output/invasion-victory.png),
-[porażka](output/invasion-defeat.png).
+[CPU](../../output/m1-waves-regression.json), [integracja CPU](../../output/m1-waves-integration-second.json),
+[GPU](../../output/m1-waves-gpu.json), [start/restart GPU](../../output/m1-waves-session-gpu.json),
+[raporty i logi](../../output/m1-waves-logs.zip), [zwycięstwo](../../output/invasion-victory.png),
+[porażka](../../output/invasion-defeat.png).
 
 **Następne: BH-004 — trwałe intencje ścinania, produkcji i przyzwania.**
 M1 nadal wymaga dostrojenia przygotowania i pełnego scenariusza gospodarka →
@@ -867,11 +867,11 @@ Historyczne fixture'y pomijają pole, którego wówczas nie było. Pierwsze FAIL
 kosztu Kuźni, flagi zamiast zadania, typu testu i dawnego kontraktu są zachowane.
 Pełnej regresji ani benchmarków nie powtarzano.
 
-Dowody: [format i zachowanie](../ai/TASK_INTENTS.md), [finalna kolejka](output/m2-intents-final.json),
-[CPU produkcji](output/m2-intents-physics.json), [GPU produkcji](output/m2-intents-physics-gpu.json),
-[ścinanie/przyzwanie](output/m2-intents-actions.json), [własność](output/m2-intents-ownership.json),
-[migracje/zapis](output/m2-intents-migration-regression.json),
-[pracownicy](output/m2-intents-workers-regression.json), [raporty i logi](output/m2-intents-logs.zip).
+Dowody: [format i zachowanie](../ai/TASK_INTENTS.md), [finalna kolejka](../../output/m2-intents-final.json),
+[CPU produkcji](../../output/m2-intents-physics.json), [GPU produkcji](../../output/m2-intents-physics-gpu.json),
+[ścinanie/przyzwanie](../../output/m2-intents-actions.json), [własność](../../output/m2-intents-ownership.json),
+[migracje/zapis](../../output/m2-intents-migration-regression.json),
+[pracownicy](../../output/m2-intents-workers-regression.json), [raporty i logi](../../output/m2-intents-logs.zip).
 
 **Następne: BH-005 — zatrzymanie, obrona, atak, przezbrojenie wybranych cywilów
 i powrót do pracy.** Selekcja i ruch grupowy już istnieją; należy je rozszerzyć.
@@ -916,9 +916,9 @@ w następnym ticku. Pierwsze błędy diagnostyki/typu testu i raporty są zachow
 Pełnej regresji ani benchmarków nie powtarzano.
 
 Dowody: [sterowanie, zapis i ograniczenia](../ai/UNIT_ORDERS.md),
-[finalna granica](output/m2-orders-final-core.json), [regresja](output/m2-orders-regression.json),
-[fizyka CPU](output/m2-orders-physics-final.json), [GPU](output/m2-orders-gpu-final.json),
-[selekcja GPU](output/m2-orders-input-second.json), [raporty i logi](output/m2-orders-logs.zip).
+[finalna granica](../../output/m2-orders-final-core.json), [regresja](../../output/m2-orders-regression.json),
+[fizyka CPU](../../output/m2-orders-physics-final.json), [GPU](../../output/m2-orders-gpu-final.json),
+[selekcja GPU](../../output/m2-orders-input-second.json), [raporty i logi](../../output/m2-orders-logs.zip).
 
 **Następne: BH-006 — samouczek pierwszej partii i czytelne powody blokad.**
 Dalej pozostają M2 formacje/omijanie, M3 ogólna gospodarka i pomiary referencji.
@@ -948,11 +948,11 @@ poradnik jest teraz widoczny wyłącznie w normalnej sesji. Pierwsze błędy fix
 RNG i typu zmiennej testu oraz raporty FAIL zachowano. Nie wykonano pełnej regresji.
 
 Dowody: [opis i ograniczenia](../ui/FIRST_GAME_HELP.md),
-[zebrana akceptacja](output/m2-help-acceptance.json),
-[GPU i selekcja](output/m2-help-final.json),
-[grupy i karty](output/m2-help-summary-final.json),
-[regresje](output/m2-help-regression-final.json),
-[podgląd](output/first-game-help.png), [raporty i logi](output/m2-help-logs.zip).
+[zebrana akceptacja](../../output/m2-help-acceptance.json),
+[GPU i selekcja](../../output/m2-help-final.json),
+[grupy i karty](../../output/m2-help-summary-final.json),
+[regresje](../../output/m2-help-regression-final.json),
+[podgląd](../../output/first-game-help.png), [raporty i logi](../../output/m2-help-logs.zip).
 
 **Następne w BH-006:** szczegółowe braki składników/stacji/pojemności i ich
 wznowienie, cele ćwiczeń potwierdzane faktyczną dostawą/produkcją oraz pełna
@@ -994,14 +994,14 @@ kosztów, testów bilansu ani fizyki w celu obejścia FAIL. Pełnej regresji i
 benchmarków nie powtarzano.
 
 Dowody: [format, zachowanie i zakres](../ui/FIRST_GAME_HELP.md),
-[zebrana akceptacja](output/m2-tutorial-acceptance.json),
-[cała partia CPU](output/m2-first-party-cpu-final.json),
-[cała partia GPU](output/m2-first-party-gpu-first.json),
-[obraz końca ćwiczeń](output/first-party-complete.png),
-[blokady i fizyka](output/m2-blockers-physics-second.json),
-[cele i migracja](output/m2-tutorial-progress-first.json),
-[regresja sesji](output/m2-tutorial-session-regression.json),
-[raporty i logi](output/m2-tutorial-logs.zip).
+[zebrana akceptacja](../../output/m2-tutorial-acceptance.json),
+[cała partia CPU](../../output/m2-first-party-cpu-final.json),
+[cała partia GPU](../../output/m2-first-party-gpu-first.json),
+[obraz końca ćwiczeń](../../output/first-party-complete.png),
+[blokady i fizyka](../../output/m2-blockers-physics-second.json),
+[cele i migracja](../../output/m2-tutorial-progress-first.json),
+[regresja sesji](../../output/m2-tutorial-session-regression.json),
+[raporty i logi](../../output/m2-tutorial-logs.zip).
 
 **Następne: BH-007 — przeniesienie pięciu zasobów i dwóch receptur do osobnego
 katalogu, przy zachowaniu dawnych ID, ilości, kosztów, fizyki i odczytu.**
@@ -1034,13 +1034,13 @@ na GPU z nowym katalogiem. Kosztów, czasów, bilansu ani fizyki nie zmieniono.
 Pełnej regresji i benchmarków nie powtarzano.
 
 Dowody: [definicje i migracja](../economy/ECONOMY_CATALOG.md),
-[akceptacja](output/m3-economy-acceptance.json),
-[definicje/prefaby](output/m3-economy-final-core.json),
-[stare zapisy i ID](output/m3-economy-save-first.json),
-[migracja/zależności](output/m3-economy-migration-first.json),
-[fizyka i stosy](output/m3-economy-physics-first.json),
-[cała partia i render GPU](output/m3-economy-final-gpu.json),
-[raporty/logi](output/m3-economy-logs.zip).
+[akceptacja](../../output/m3-economy-acceptance.json),
+[definicje/prefaby](../../output/m3-economy-final-core.json),
+[stare zapisy i ID](../../output/m3-economy-save-first.json),
+[migracja/zależności](../../output/m3-economy-migration-first.json),
+[fizyka i stosy](../../output/m3-economy-physics-first.json),
+[cała partia i render GPU](../../output/m3-economy-final-gpu.json),
+[raporty/logi](../../output/m3-economy-logs.zip).
 
 **Następne M3:** liczba partii i zarządzanie kolejką istniejącej produkcji,
 następnie pauza/anulowanie, produkcja ciągła/limit, filtry i model wyposażenia.
@@ -1073,13 +1073,13 @@ zależności, selekcję, rozkazy oraz karty; GPU sprawdza prawdziwe przyciski
 i paginację 25 partii. Kosztów/czasów nie zmieniano. Pełnej regresji nie powtarzano.
 
 Dowody: [sterowanie i format](../economy/PRODUCTION_QUEUE.md),
-[zebrana akceptacja](output/m3-queue-acceptance.json),
-[3 kłody/6 desek](output/m3-batches-physics-first.json),
-[dwa zwroty i końcowy miecz](output/m3-queue-physics-first.json),
-[zależności](output/m3-queue-dependency-first.json),
-[przyciski i paginacja](output/m3-queue-input-second.json),
-[regresja](output/m3-queue-final-regression.json),
-[raporty/logi](output/m3-queue-logs.zip).
+[zebrana akceptacja](../../output/m3-queue-acceptance.json),
+[3 kłody/6 desek](../../output/m3-batches-physics-first.json),
+[dwa zwroty i końcowy miecz](../../output/m3-queue-physics-first.json),
+[zależności](../../output/m3-queue-dependency-first.json),
+[przyciski i paginacja](../../output/m3-queue-input-second.json),
+[regresja](../../output/m3-queue-final-regression.json),
+[raporty/logi](../../output/m3-queue-logs.zip).
 
 **Następne M3:** produkcja ciągła i do docelowego zapasu, następnie filtry
 magazynów oraz ogólny model wyposażenia. Pomiary nowych łańcuchów nadal otwarte.
@@ -1119,15 +1119,15 @@ paletę poniżej otaczającego terenu; poprawiono scenariusz na normalny plan
 nad podłożem, zachowując prawdziwy raycast i asercje. Pełnej regresji nie powtarzano.
 
 Dowody: [polityki i zapis](../economy/PRODUCTION_QUEUE.md),
-[akceptacja polityk](output/m3-policy-acceptance.json),
-[częściowy checkpoint/Jolt](output/m3-policy-physics-third.json),
-[polityki GPU](output/m3-policy-input-first.json),
+[akceptacja polityk](../../output/m3-policy-acceptance.json),
+[częściowy checkpoint/Jolt](../../output/m3-policy-physics-third.json),
+[polityki GPU](../../output/m3-policy-input-first.json),
 [filtry i zapis](../economy/STOCKPILE_FILTERS.md),
-[akceptacja filtrów](output/m3-filters-acceptance.json),
-[przekierowanie Jolt](output/m3-filters-physics-second.json),
-[ustawienia GPU](output/m3-filters-input-second.json),
-[regresja wejścia](output/m3-filters-final-input.json),
-[raporty polityk](output/m3-policy-logs.zip), [raporty filtrów](output/m3-filters-logs.zip).
+[akceptacja filtrów](../../output/m3-filters-acceptance.json),
+[przekierowanie Jolt](../../output/m3-filters-physics-second.json),
+[ustawienia GPU](../../output/m3-filters-input-second.json),
+[regresja wejścia](../../output/m3-filters-final-input.json),
+[raporty polityk](../../output/m3-policy-logs.zip), [raporty filtrów](../../output/m3-filters-logs.zip).
 
 **Następne:** ogólny model wyposażenia i ID sprzętu, więcej rodzajów zadań
 obszarowych, formacje/omijanie oraz pomiary nowych łańcuchów. Te elementy
@@ -1158,14 +1158,14 @@ palety. Nowa paleta ignoruje poprzedni filtr także w kontrolkach i opisie.
 GPU potwierdza zmianę dwóch sztuk rudy na filtr desek/limit 1 z zachowaniem
 obu ID oraz render przy wysokości 720 pikseli.
 
-Dowody: [końcowa akceptacja](output/m3-economy-final-acceptance.json),
-[pauza rzeczywistej automatyzacji](output/m3-policy-pause-physics-third.json),
-[plik wspólnych reguł](output/m3-economy-rules-file-first.json),
-[diagnostyka](output/m3-economy-final-diagnostics.json),
-[GPU 720](output/m3-economy-final-ui-720.json),
-[zastąpiona paleta](output/m3-economy-final-replacement.json),
-[podgląd 720](output/stockpile-filter-720.png),
-[archiwum raportów i logów](output/m3-economy-final-logs.zip).
+Dowody: [końcowa akceptacja](../../output/m3-economy-final-acceptance.json),
+[pauza rzeczywistej automatyzacji](../../output/m3-policy-pause-physics-third.json),
+[plik wspólnych reguł](../../output/m3-economy-rules-file-first.json),
+[diagnostyka](../../output/m3-economy-final-diagnostics.json),
+[GPU 720](../../output/m3-economy-final-ui-720.json),
+[zastąpiona paleta](../../output/m3-economy-final-replacement.json),
+[podgląd 720](../../output/stockpile-filter-720.png),
+[archiwum raportów i logów](../../output/m3-economy-final-logs.zip).
 
 ### M3 — definicja wyposażenia i trwałe ID mieczy
 
@@ -1194,12 +1194,12 @@ Katalog referencji odczytuje teraz definicję sprzętu z odciskiem źródła,
 bez nadawania parametrom Blockhold statusu pomiarów Castle Story.
 
 Dowody: [reguły i migracja](../economy/EQUIPMENT_IDENTITY.md),
-[akceptacja](output/m3-equipment-acceptance.json),
-[plik i katalog](output/m3-equipment-final-save.json),
-[rzeczywisty obieg](output/m3-equipment-final-physics.json),
-[obieg GPU](output/m3-equipment-gpu-physics.json),
-[regresja selekcji/panelu](output/m3-equipment-reference-gpu.json),
-[archiwum](output/m3-equipment-logs.zip).
+[akceptacja](../../output/m3-equipment-acceptance.json),
+[plik i katalog](../../output/m3-equipment-final-save.json),
+[rzeczywisty obieg](../../output/m3-equipment-final-physics.json),
+[obieg GPU](../../output/m3-equipment-gpu-physics.json),
+[regresja selekcji/panelu](../../output/m3-equipment-reference-gpu.json),
+[archiwum](../../output/m3-equipment-logs.zip).
 
 **Następne:** miejsca docelowe grup i oczekiwanie na graf, później lokalne
 omijanie, rodzaje stref i kolejne zmierzone produkty. Nie zaliczono tych
@@ -1238,13 +1238,13 @@ dotychczasową warstwę i mogą chwilowo dzielić punkt bramy. Potwierdzono
 osobne miejsca końcowe i ciągłość zamiaru, nie cały warunek ukończenia M2.
 Limity planera są opisane w [regułach ruchu grup](../ai/GROUP_MOVEMENT.md).
 
-Dowody: [akceptacja](output/m2-group-acceptance.json),
-[preflight i DTO](output/m2-group-final-core.json),
-[rzeczywista przebudowa podczas marszu](output/m2-group-navigation-midmarch-first.json),
-[brama i oczekiwanie GPU](output/m2-group-gpu-physics.json),
-[PPM/panel](output/m2-group-navigation-final-input.json),
-[wspólny plik i regresja rozkazów](output/m2-group-file-physics-regression.json),
-[archiwum](output/m2-group-logs.zip).
+Dowody: [akceptacja](../../output/m2-group-acceptance.json),
+[preflight i DTO](../../output/m2-group-final-core.json),
+[rzeczywista przebudowa podczas marszu](../../output/m2-group-navigation-midmarch-first.json),
+[brama i oczekiwanie GPU](../../output/m2-group-gpu-physics.json),
+[PPM/panel](../../output/m2-group-navigation-final-input.json),
+[wspólny plik i regresja rozkazów](../../output/m2-group-file-physics-regression.json),
+[archiwum](../../output/m2-group-logs.zip).
 
 **Następne:** lokalne omijanie, reguły ruchu w ciasnych przejściach i próby
 naprzeciwległych grup; dalsze rodzaje stref i zmierzone receptury nadal otwarte.
@@ -1283,18 +1283,18 @@ komórek do zapisu. Przeciwnicy mają dotychczasowy motor, a benchmark
 Nie zaliczono jeszcze grup selekcji i zaznaczania po klasie z całego zakresu M2.
 
 Dowody: [reguły i ograniczenia](../ai/WORKER_TRAFFIC.md),
-[akceptacja](output/m2-traffic-acceptance.json),
-[mijanie i brama](output/m2-traffic-third-integration.json),
-[schody/odczyt](output/m2-traffic-stairs-first.json),
-[transport](output/m2-traffic-haul-first.json),
-[gospodarka](output/m2-traffic-economy-regression.json),
-[GPU](output/m2-traffic-gpu-physics.json),
-[wejście](output/m2-traffic-final-input.json), [archiwum](output/m2-traffic-logs.zip).
+[akceptacja](../../output/m2-traffic-acceptance.json),
+[mijanie i brama](../../output/m2-traffic-third-integration.json),
+[schody/odczyt](../../output/m2-traffic-stairs-first.json),
+[transport](../../output/m2-traffic-haul-first.json),
+[gospodarka](../../output/m2-traffic-economy-regression.json),
+[GPU](../../output/m2-traffic-gpu-physics.json),
+[wejście](../../output/m2-traffic-final-input.json), [archiwum](../../output/m2-traffic-logs.zip).
 
 Dodatkowa regresja sesji potwierdza odczyt fal i odrzucenie świeżego rozkazu
 po wyniku także przy chwilowo odblokowanej pauzie UI. Pierwszy limit 180 s
 przerwał końcową migrację bez błędu skryptu; pełny ponowny przebieg zakończył
-się PASS po 186 s: [raport](output/m2-group-session-waves-final.json).
+się PASS po 186 s: [raport](../../output/m2-group-session-waves-final.json).
 
 ### M2 — grupy zaznaczenia i własne klasy
 
@@ -1317,10 +1317,10 @@ Regresja zachowuje selekcję RTS, rozkazy, poradnik, kolejki i filtry. Pełnej
 regresji ani benchmarków dużej armii nie wykonano.
 
 Dowody: [reguły](../ui/SELECTION_GROUPS.md),
-[akceptacja](output/m2-selection-groups-acceptance.json),
-[klawisze/plik](output/m2-selection-groups-final-file.json),
-[regresja wejścia](output/m2-selection-groups-final-regression.json),
-[720p](output/selection-groups.png), [archiwum](output/m2-selection-groups-logs.zip).
+[akceptacja](../../output/m2-selection-groups-acceptance.json),
+[klawisze/plik](../../output/m2-selection-groups-final-file.json),
+[regresja wejścia](../../output/m2-selection-groups-final-regression.json),
+[720p](../../output/selection-groups.png), [archiwum](../../output/m2-selection-groups-logs.zip).
 
 **Następne:** zadania obszarowe M3, dalsze zmierzone produkty i matryca
 dużych/naprzeciwległych grup. M2 ma teraz główne narzędzia kontroli, lecz
@@ -1351,13 +1351,13 @@ To lista obecnych drzew, nie trwała ogólna flaga z automatycznym przyjęciem
 przyszłych drzew. Limity pracowników, zbieranie/sprzątanie/tunele oraz pełny
 model stref M3 są otwarte; nie dodano niezmierzonych materiałów/czasów.
 
-Dowody: [reguły](../world/CHOP_AREA.md), [akceptacja](output/m3-chop-area-acceptance.json),
-[preflight/wejście](output/m3-chop-area-final-core-input.json),
-[rzeczywiste ścinanie](output/m3-chop-area-physics-first.json),
-[fizyka GPU](output/m3-chop-area-gpu-physics.json),
-[panel](output/m3-chop-area-queue-second.json),
-[intencje](output/m3-chop-area-intents-regression.json),
-[archiwum](output/m3-chop-area-logs.zip).
+Dowody: [reguły](../world/CHOP_AREA.md), [akceptacja](../../output/m3-chop-area-acceptance.json),
+[preflight/wejście](../../output/m3-chop-area-final-core-input.json),
+[rzeczywiste ścinanie](../../output/m3-chop-area-physics-first.json),
+[fizyka GPU](../../output/m3-chop-area-gpu-physics.json),
+[panel](../../output/m3-chop-area-queue-second.json),
+[intencje](../../output/m3-chop-area-intents-regression.json),
+[archiwum](../../output/m3-chop-area-logs.zip).
 
 ### M3 — edycja priorytetów intencji
 
@@ -1371,8 +1371,8 @@ rozkazu, ponowne wykonanie oraz pauza nie wywołują nieprawidłowej zmiany.
 Native CPU/GPU sprawdza wybór dalszego drzewa o wyższym priorytecie po odczycie.
 
 Dowody: [reguły](../economy/PRODUCTION_QUEUE.md),
-[akceptacja](output/m3-priority-acceptance.json),
-[archiwum](output/m3-priority-logs.zip).
+[akceptacja](../../output/m3-priority-acceptance.json),
+[archiwum](../../output/m3-priority-logs.zip).
 
 ### M11 — trzy sloty ręczne i oddzielny autozapis
 
@@ -1391,9 +1391,9 @@ myszy; test uwzględnia teraz transformację viewportu. Zachowano raporty błęd
 Dotychczasowe testy menu pauzy, pełnego save/load i katalogu przeszły regresję.
 Pełna matryca zabicia procesu, eksport, CI i końcowy odbiór M11 są otwarte.
 
-Dowody: [obsługa](../system/SAVE_SLOTS.md), [720p](output/save-slots.png),
-[akceptacja](output/m11-save-slots-acceptance.json),
-[archiwum](output/m11-save-slots-logs.zip).
+Dowody: [obsługa](../system/SAVE_SLOTS.md), [720p](../../output/save-slots.png),
+[akceptacja](../../output/m11-save-slots-acceptance.json),
+[archiwum](../../output/m11-save-slots-logs.zip).
 
 M11: **5 zestawów PASS, 224 asercje**, obejmujące nowy zapis i interfejs,
 dotychczasowy save/load, przepływ menu oraz rejestr referencji.
@@ -1414,9 +1414,9 @@ nie zmienia zadań ani licznika ID. Pierwszy test klikał ukryty panel po odczyc
 który zgodnie z regułami wraca do Zaznacz; test wybiera ponownie narzędzie.
 Zachowano raport. Regresje obejmują intencje, produkcję, ścinanie i automatyzację.
 
-Dowody: [reguły](../economy/PRODUCTION_QUEUE.md), [ekran](output/manual-queue.png),
-[akceptacja](output/m3-manual-queue-acceptance.json),
-[archiwum](output/m3-manual-queue-logs.zip).
+Dowody: [reguły](../economy/PRODUCTION_QUEUE.md), [ekran](../../output/manual-queue.png),
+[akceptacja](../../output/m3-manual-queue-acceptance.json),
+[archiwum](../../output/m3-manual-queue-logs.zip).
 Dalsze M3: trwałe ogólne strefy, zbieranie/sprzątanie/tunele, limity ekipy
 oraz kolejne zmierzone łańcuchy. Nie zaliczono pełnej regresji 151 zestawów.
 Panel pozostałych intencji: **8 zestawów PASS, 109 asercji** w dobranej regresji,
@@ -1454,9 +1454,9 @@ Poprawiono kod i oczekiwanie fixture; zachowano raporty błędów oraz timeoutu.
 Regresje flag, górników, kart, GameCommand, zapisu, poradnika i katalogu przeszły.
 Pełnych 154 zestawów i benchmarków dużej armii nie uruchamiano.
 
-Dowody: [reguły](../ai/TASK_MARKERS.md), [ekran](output/marker-activity.png),
-[akceptacja](output/m3-marker-activity-acceptance.json),
-[archiwum](output/m3-marker-activity-logs.zip).
+Dowody: [reguły](../ai/TASK_MARKERS.md), [ekran](../../output/marker-activity.png),
+[akceptacja](../../output/m3-marker-activity-acceptance.json),
+[archiwum](../../output/m3-marker-activity-logs.zip).
 Dalsze M3: trwałe ogólne strefy ścinania/zbierania/sprzątania, tunele,
 limity ekipy i kolejne zmierzone łańcuchy. Samo wstrzymanie kopalni nie
 zamyka pozostałego zakresu M3.
@@ -1499,9 +1499,9 @@ panelem zaznaczonych jednostek. Fixture używa lokalnego wejścia viewportu,
 poprawnych masek i widocznej flagi. Błędne diagnostyczne zapytanie ray poza
 krokiem fizyki usunięto z testu; raporty wcześniejszych FAIL zachowano.
 
-Dowody: [reguły](../ai/TASK_MARKERS.md), [karta 720p](output/marker-worker-limit.png),
-[akceptacja](output/m3-marker-worker-limit-acceptance.json),
-[archiwum](output/m3-marker-worker-limit-logs.zip).
+Dowody: [reguły](../ai/TASK_MARKERS.md), [karta 720p](../../output/marker-worker-limit.png),
+[akceptacja](../../output/m3-marker-worker-limit-acceptance.json),
+[archiwum](../../output/m3-marker-worker-limit-logs.zip).
 Nie wykonano pełnej regresji 157 zestawów ani benchmarków armii. Dalej pozostają
 trwałe ogólne strefy ścinania/zbierania/sprzątania, tunele i kolejne zmierzone
 łańcuchy; limit kopalni nie domyka całego M3.
@@ -1523,9 +1523,9 @@ karty na pasek narzędzi; układ uwzględnia teraz minimalną wysokość kart.
 Ponowny odbiór filtrów, limitu, pauzy i kart przeszedł. Dobraną regresję
 kopalni, spirali, rozkazów, zapisu i diagnoz wykonano bez błędów skryptów.
 
-Dowody: [reguły](../ai/TASK_MARKERS.md), [karta 720p](output/marker-filter.png),
-[odbiór](output/m3-marker-filter-acceptance.json),
-[archiwum prób](output/m3-marker-filter-logs.zip).
+Dowody: [reguły](../ai/TASK_MARKERS.md), [karta 720p](../../output/marker-filter.png),
+[odbiór](../../output/m3-marker-filter-acceptance.json),
+[archiwum prób](../../output/m3-marker-filter-logs.zip).
 Pełnej regresji wszystkich zestawów nie wykonano. Dalej pozostają trwałe
 strefy ścinania/zbierania/sprzątania, tunele oraz kolejne zmierzone łańcuchy.
 
@@ -1554,9 +1554,9 @@ typu i enum w nowych skryptach. Test kliknięć ujawnił zasłonięcie centralne
 flagi przez koronę; wolna pozycja i Edytuj zapewniają dostęp do strefy.
 Tło edytora zasłania konkurujący tekst informacji świata.
 
-Dowody: [reguły](../ai/TASK_MARKERS.md), [ekran](output/forestry-zone.png),
-[odbiór](output/m3-forestry-acceptance.json),
-[wszystkie próby](output/m3-forestry-logs.zip).
+Dowody: [reguły](../ai/TASK_MARKERS.md), [ekran](../../output/forestry-zone.png),
+[odbiór](../../output/m3-forestry-acceptance.json),
+[wszystkie próby](../../output/m3-forestry-logs.zip).
 Wybrana regresja zachowuje kopalnie, spiralę, filtry, limit, pauzę, karty,
 jednorazowe ścinanie, logistykę drzew, zapis, diagnozę i katalog referencji.
 Nie wykonano pełnej regresji wszystkich zestawów. Dalsze M3: zbieranie/
@@ -1589,9 +1589,9 @@ i znalezienie faktycznego stosu kamienia; asercje pojemności zachowano.
 Popup zaczynał bez zaznaczonego wiersza, dlatego test wybiera drugi element
 dwoma krokami klawiatury. Próby FAIL i timeout są w archiwum.
 
-Dowody: [reguły](../ai/TASK_MARKERS.md), [ekran](output/cleanup-zone.png),
-[odbiór](output/m3-cleanup-acceptance.json),
-[próby](output/m3-cleanup-logs.zip).
+Dowody: [reguły](../ai/TASK_MARKERS.md), [ekran](../../output/cleanup-zone.png),
+[odbiór](../../output/m3-cleanup-acceptance.json),
+[próby](../../output/m3-cleanup-logs.zip).
 Dobraną regresję kopalni, ścinania, magazynów, tożsamości zasobów i zapisu
 wykonano. Pełnego M3 nie zamknięto: pozostają tunele, priorytety ogólnych stref,
 szersze zmierzone łańcuchy oraz większe scenariusze równoległej produkcji.
@@ -1618,8 +1618,8 @@ bezpieczne dokończenie, zachowany pień i dokładnie trzy kłody po wznowieniu.
 Checkpoint ekip nie został rozszerzony: po odczycie flagi nadal wymagają
 ponownego ręcznego przydziału, a rezerwacje odtwarzają się automatycznie.
 Dowody: [reguły](../ai/TASK_MARKERS.md),
-[odbiór](output/m2-marker-navigation-acceptance.json),
-[archiwum prób](output/m2-marker-navigation-logs.zip).
+[odbiór](../../output/m2-marker-navigation-acceptance.json),
+[archiwum prób](../../output/m2-marker-navigation-logs.zip).
 
 Dodatkowa próba wykryła osierocenie zatrzymanego ładunku po usunięciu flagi.
 Dostawa korzysta teraz z odzyskiwania tego samego ID, czeka na spójne
@@ -1646,13 +1646,13 @@ przebiegu. Końcowa próba grawitacji, ładunku i nawigacji flag ma 4/4 PASS
 oraz source_changed=false. W trakcie pierwszego pełnego przebiegu dopracowano
 odzyskiwanie ładunku; jego krytyczne przypadki powtórzono na końcowym źródle.
 
-Dowody: [GPU](output/implementation-2026-10-13-gpu.json),
-[pełny przebieg CPU](output/implementation-2026-10-13-headless.json),
-[ponowiona próba chunków](output/implementation-2026-10-13-async-retry.json),
-[bazowe chunki](output/implementation-2026-10-13-async-baseline.json),
-[bazowe fixture'y](output/implementation-2026-10-13-legacy-baseline.json),
-[poprawione fixture'y](output/implementation-2026-10-13-legacy-fixtures.json),
-[końcowe źródło](output/implementation-2026-10-13-final-source.json).
+Dowody: [GPU](../../output/implementation-2026-10-13-gpu.json),
+[pełny przebieg CPU](../../output/implementation-2026-10-13-headless.json),
+[ponowiona próba chunków](../../output/implementation-2026-10-13-async-retry.json),
+[bazowe chunki](../../output/implementation-2026-10-13-async-baseline.json),
+[bazowe fixture'y](../../output/implementation-2026-10-13-legacy-baseline.json),
+[poprawione fixture'y](../../output/implementation-2026-10-13-legacy-fixtures.json),
+[końcowe źródło](../../output/implementation-2026-10-13-final-source.json).
 Raport pełnego CPU jest zapisywany stopniowo; status końcowy odbioru podano
 poniżej po zamknięciu wszystkich prób. Dwa długie benchmarki nie należą
 do tych przebiegów.
@@ -1668,10 +1668,10 @@ z podłożem prowadzi do snu, pokwitowanie starej generacji puli nie przejmuje
 nowego towaru, a omijanie zachowuje odstęp i watchdog. Zestaw i regresje puli,
 magazynów oraz ruchu przeszły. Kod gry nie przywraca wymuszonego snu.
 
-[Zbiorczy odbiór](output/implementation-2026-10-13-acceptance.json),
-[logi odbioru](output/implementation-2026-10-13-logs.zip),
-[bazowe zabezpieczenia](output/implementation-2026-10-13-fail-safes-baseline.json),
-[aktualne zabezpieczenia](output/implementation-2026-10-13-fail-safes-fixture.json).
+[Zbiorczy odbiór](../../output/implementation-2026-10-13-acceptance.json),
+[logi odbioru](../../output/implementation-2026-10-13-logs.zip),
+[bazowe zabezpieczenia](../../output/implementation-2026-10-13-fail-safes-baseline.json),
+[aktualne zabezpieczenia](../../output/implementation-2026-10-13-fail-safes-fixture.json).
 
 ### M3 — drążenie tuneli (13.10.2026)
 
@@ -1679,7 +1679,7 @@ Wdrożono czwarty typ flagi: prostokątny tunel o wysokości minimum 2. Cywil ot
 
 Native CPU/GPU potwierdza osiem różnych zasobów z ośmiu bloków, przejście kapsuły pod stropem, zapis podczas pauzy i po wydobyciu przed aktywacją puli. Test wykrył utratę przydziału po zapełnieniu magazynu już po podniesieniu kamienia: dostawa teraz zachowuje ekipę i ID, czeka na pojemność i wznawia się po dodaniu stosu. Rzeczywiste gesty, wybór wysokości, PPM, inspektor i zapis sprawdzono w 720p. Końcowe 8 CPU oraz 5 GPU przeszły przy source_changed=false.
 
-[Reguły](../world/TUNNELS.md), [odbiór](output/m3-tunnel-acceptance.json), [logi](output/m3-tunnel-logs.zip). Pozostały automatyczne przydziały, priorytety stref i duże scenariusze produkcyjne; cały M3 pozostaje otwarty.
+[Reguły](../world/TUNNELS.md), [odbiór](../../output/m3-tunnel-acceptance.json), [logi](../../output/m3-tunnel-logs.zip). Pozostały automatyczne przydziały, priorytety stref i duże scenariusze produkcyjne; cały M3 pozostaje otwarty.
 
 ### M4 — lokalna biblioteka projektów (13.10.2026)
 
@@ -1687,7 +1687,7 @@ Dodano wybór całych prefabów prostokątem ekranowym, nazwy projektów, lokaln
 
 Próby CPU obejmują dokładne obrysy wielopolowych cegieł w czterech kierunkach, niewystarczające ID, zły format i nienadpisanie uszkodzonego pliku, odtworzenie na nowej mapie. Native Jolt cywil buduje układ dwupoziomowy z kamienia i drewna, zużywa dokładny koszt, zachowuje ID planów, a kopia ukończonego układu pozostaje nieopłacona. GPU sprawdza realny prostokąt, pisanie nazwy z R, zapis, obrót, hover, LPM/PPM, anulowanie nad UI i przez pauzę oraz 720p.
 
-[Instrukcja](../world/BLUEPRINT_LIBRARY.md), [odbiór](output/m4-library-acceptance.json), [logi](output/m4-library-logs.zip). Edycja/przenoszenie grup, undo/redo, warstwy, bramy i mosty pozostają otwarte; nie zaliczono całego M4.
+[Instrukcja](../world/BLUEPRINT_LIBRARY.md), [odbiór](../../output/m4-library-acceptance.json), [logi](../../output/m4-library-logs.zip). Edycja/przenoszenie grup, undo/redo, warstwy, bramy i mosty pozostają otwarte; nie zaliczono całego M4.
 
 ### M4 — historia planowania i anulowanie grup (13.10.2026)
 
@@ -1695,7 +1695,7 @@ Dodano Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z oraz przyciski w panelu Projekty. Historia
 
 Próby obejmują wiszące zależności, kolizję ponowienia i późniejszą udaną próbę, limit historii, szybkie dwa skróty w jednym ticku, fokus tekstu i 720p. Native kuźnia ma pierwszy składnik w escrow i drugi niesiony: anulowanie zwraca dokładnie oba pierwotne ID. Zapis przed aktywacją refundów w puli odtwarza dokładnie dwa towary bez przywrócenia planu. Historia sesji czyści się przy Load; blueprinty nadal zachowuje zwykły checkpoint.
 
-[Reguły](../world/BLUEPRINT_HISTORY.md), [odbiór](output/m4-history-acceptance.json), [logi](output/m4-history-logs.zip). Przenoszenie/edycja grup, warstwy/ściany oraz bramy i mosty pozostają otwarte.
+[Reguły](../world/BLUEPRINT_HISTORY.md), [odbiór](../../output/m4-history-acceptance.json), [logi](../../output/m4-history-logs.zip). Przenoszenie/edycja grup, warstwy/ściany oraz bramy i mosty pozostają otwarte.
 
 ### M4 — przenoszenie i obrót grup planów (13.10.2026)
 
@@ -1703,7 +1703,7 @@ Zaznaczenie w panelu Projekty rozróżnia ukończone konstrukcje i plany. Nowy p
 
 CPU sprawdza wszystkie kierunki i dokładny powrót geometrii. Native kuźnia w trakcie dostawy zwraca oba pierwotne ID, cofa/ponawia ruch, przechodzi checkpoint z refundami w puli i kończy budowę w nowym miejscu za dokładnie oryginalny koszt. GPU wykonuje rzeczywistą selekcję także z ukończonym budynkiem, przycisk, R, hover, LPM, Ctrl+Z/Y oraz Load. Panel przewija się nad kartami, bez nakładania w 720p.
 
-[Instrukcja](../world/BLUEPRINT_MOVE.md), [odbiór](output/m4-move-acceptance.json), [logi](output/m4-move-logs.zip). Pozostały obszary/warstwy/ściany, bramy, mosty i scenariusze dużych zamków; całe M4 pozostaje otwarte.
+[Instrukcja](../world/BLUEPRINT_MOVE.md), [odbiór](../../output/m4-move-acceptance.json), [logi](../../output/m4-move-logs.zip). Pozostały obszary/warstwy/ściany, bramy, mosty i scenariusze dużych zamków; całe M4 pozostaje otwarte.
 
 ### M4 — warstwy, ściany, obwody i bezpieczne stanowisko (13.10.2026)
 
@@ -1713,7 +1713,7 @@ Native test wykrył cywila pozostającego na szczycie ściany bez zejścia. BUIL
 
 GPU sprawdza katalog, przyciski, strzałkę warstw, dwuwarstwowy obwód, pełne odrzucenie przy jednej kolizji, prostokąt, undo, Load i 720p. Dotychczasowa próba linii zachowuje obrót i anulowanie nad UI; kamerę fixture'u dopasowano do wyższego paska i jawnie sprawdzono końce gestu poza HUD. Regresje budowania, nawisów, tożsamości i fail-safe pozostają w odbiorze.
 
-[Instrukcja](../world/BUILD_SHAPES.md), [odbiór](output/m4-shapes-acceptance.json), [logi](output/m4-shapes-logs.zip). Wysokie zamki, zamknięte dziedzińce, bramy i mosty wymagają kolejnych prób i wdrożeń; nie zamknięto całego M4.
+[Instrukcja](../world/BUILD_SHAPES.md), [odbiór](../../output/m4-shapes-acceptance.json), [logi](../../output/m4-shapes-logs.zip). Wysokie zamki, zamknięte dziedzińce, bramy i mosty wymagają kolejnych prób i wdrożeń; nie zamknięto całego M4.
 
 ### Zamknięcie tej sesji według limitu użycia
 
@@ -1721,7 +1721,7 @@ Aktualny cel użytkownika miał próg poniżej 10% pozostałego limitu pięciogo
 
 Końcowy odbiór kształtów i bezpiecznej budowy ma 15 profili PASS, 0 FAIL. Ponowna próba zgodności budowy ściany, czystej logiki, nawisów i realnej linii ma 4/4 PASS i source_changed=false. Odbiory wcześniejszych etapów oraz pierwszy pełny CPU/GPU zachowano osobno; nie przedstawiono ich jako jednego przebiegu na identycznym końcowym źródle. Pierwotne błędy, ponowne próby i logi pozostają dostępne. Konsolidator wybiera nowsze rozpoczęte i zakończone próby według run_id, a nie kolejności ukończenia timeoutów.
 
-[Końcowy odbiór](output/m4-shapes-acceptance.json), [zgodność źródła](output/m4-shapes-compatibility.json), [logi](output/m4-shapes-logs.zip).
+[Końcowy odbiór](../../output/m4-shapes-acceptance.json), [zgodność źródła](../../output/m4-shapes-compatibility.json), [logi](../../output/m4-shapes-logs.zip).
 
 ### M3 — automatyczne ekipy i priorytety stref (14.10.2026)
 
@@ -1748,8 +1748,8 @@ urobku nie zakłada obecności current_task.id po zakończonym pickup.
 Pierwsze 10 CPU i 6 GPU przeszły przy source_changed=false. Wcześniejsze
 nieudane próby i timeouty zachowano. Nie zamknięto całego M3: brak nowych
 zmierzonych łańcuchów i odbioru większej równoległej gospodarki.
-[Reguły](../ai/MARKER_STAFFING.md), [odbiór](output/m3-staffing-acceptance.json),
-[logi](output/m3-staffing-logs.zip).
+[Reguły](../ai/MARKER_STAFFING.md), [odbiór](../../output/m3-staffing-acceptance.json),
+[logi](../../output/m3-staffing-logs.zip).
 
 ### M3/M2 — równoległa gospodarka i omijanie zajętego celu (14.10.2026)
 
@@ -1778,8 +1778,8 @@ Ostatnie 4 CPU i 3 GPU przeszły przy source_changed=false; wcześniejsze
 udane profile zgodności pozostają odrębnymi dowodami etapu.
 
 [Scenariusz i metryki](../economy/PARALLEL_ECONOMY.md),
-[odbiór](output/m3-parallel-acceptance.json),
-[archiwum wszystkich prób](output/m3-parallel-logs.zip).
+[odbiór](../../output/m3-parallel-acceptance.json),
+[archiwum wszystkich prób](../../output/m3-parallel-logs.zip).
 M3 pozostaje otwarte: kolejne zmierzone łańcuchy materiałowe i większe
 scenariusze na docelowych mapach wymagają dalszego wdrażania.
 
@@ -1803,8 +1803,8 @@ source_changed=false; scenariusz gospodarki uruchomiono w obu profilach,
 a pierwotny FAIL zachowano. Nie jest to gwarancja minięcia w korytarzu
 bez fizycznego miejsca na obejście ani zakończenie całego M2.
 [Reguły](../ai/WORKER_TRAFFIC_CYCLES.md),
-[odbiór](output/m2-traffic-cycle-acceptance.json),
-[logi](output/m2-traffic-cycle-logs.zip).
+[odbiór](../../output/m2-traffic-cycle-acceptance.json),
+[logi](../../output/m2-traffic-cycle-logs.zip).
 
 ### M2 — trwałość ręcznych ekip po Save/Load (14.10.2026)
 
@@ -1836,8 +1836,8 @@ regresją flag, odzyskiwania zapisu, ZSTD i UI w 720p.
 Częściowy czas bieżącego podzadania flagi nie jest nowym rekordem postępu;
 teren zachowuje ukończone wydobycie/ścinanie. Nie zamknięto całego M2.
 [Reguły](../ai/MARKER_CREW_CHECKPOINT.md),
-[odbiór](output/m2-crew-acceptance.json),
-[wszystkie próby](output/m2-crew-logs.zip).
+[odbiór](../../output/m2-crew-acceptance.json),
+[wszystkie próby](../../output/m2-crew-logs.zip).
 
 ### M4 — brama z rzeczywistym stanem i przejściem (14.10.2026)
 
@@ -1871,8 +1871,8 @@ jednej warstwy/surface. Fixture obejmuje teraz dodatkowy wymiar Y i oba
 materiały, zachowując kontrolę footprintów, tintów, normalnych i windingu.
 Ostatnie 2 CPU i 2 GPU przeszły przy source_changed=false; szersze odbiory
 są odrębnymi etapami, nie pełną regresją 194 zestawów na końcowym źródle.
-[Reguły](../world/GATES.md), [odbiór](output/m4-gate-acceptance.json),
-[wszystkie próby](output/m4-gate-logs.zip).
+[Reguły](../world/GATES.md), [odbiór](../../output/m4-gate-acceptance.json),
+[wszystkie próby](../../output/m4-gate-logs.zip).
 Mosty linowe, większe zamki, warianty bram i obrażenia nadal pozostają otwarte.
 
 ### Końcowa weryfikacja wznowionej sesji — 14.10.2026
@@ -1883,8 +1883,8 @@ Pełny CPU: 160 zakończonych zestawów, pierwotnie 159 PASS i 1 FAIL. Pełny GP
 
 Skonsolidowany odbiór: **192 profile PASS, 0 FAIL** (160 CPU i 32 GPU), według najnowszej zakończonej próby każdego testu/renderera. Pierwotne błędy i wszystkie zamknięte logi zachowano. Pełny CPU obejmuje zmianę main_hud.gd i fixture game_command_test.gd w trakcie; source_changed=true, więc nie jest pojedynczym niezmiennym snapshotem. Osobne powtórki 5 GPU i 2 CPU mają source_changed=false. Dwóch długich benchmarków nie uruchomiono w tym przebiegu; katalog liczy 194 zestawy. git diff --check nie wykazał błędów whitespace.
 
-[Końcowy odbiór](output/implementation-2026-10-14-acceptance.json),
-[pełne logi wraz z pierwotnymi błędami](output/implementation-2026-10-14-logs.zip).
+[Końcowy odbiór](../../output/implementation-2026-10-14-acceptance.json),
+[pełne logi wraz z pierwotnymi błędami](../../output/implementation-2026-10-14-logs.zip).
 Zmiany źródeł i wyniki wcześniejszych etapów zachowano. Historyczne śledzone obrazy przywrócono z HEAD; nowe obrazy funkcji i raporty pozostają.
 
 ### M4 — rzeczywista budowa na wysokości po checkpointcie (14.10.2026, kolejna sesja)
@@ -1906,9 +1906,9 @@ ten scenariusz przeszedł na istniejącym budowaniu. Nie zamyka całego M4:
 wielopiętrowy zamek z pomieszczeniami, mosty linowe i pełny katalog nadal
 wymagają dalszej implementacji i własnych prób.
 
-[Odbiór](output/m4-multistorey-acceptance.json),
-[wszystkie próby](output/m4-multistorey-logs.zip),
-[obraz](output/multistorey-built.png). Katalog ma teraz 196 zestawów:
+[Odbiór](../../output/m4-multistorey-acceptance.json),
+[wszystkie próby](../../output/m4-multistorey-logs.zip),
+[obraz](../../output/multistorey-built.png). Katalog ma teraz 196 zestawów:
 161 CPU, 33 GPU i 2 długie benchmarki.
 
 ### M4 — szczegółowa diagnoza odrzuconej budowy (14.10.2026)
@@ -1927,8 +1927,8 @@ Potwierdza brak wysokiego stanowiska, lokalizację, brak mutacji przez HUD,
 wygaszanie po ruchu/grafie/anulowaniu oraz dotychczasowe budowanie i UI.
 Dedykowane próby TRAFFIC/ROUTE/EXIT pozostają następnym zadaniem; nie zamknięto
 całego M4. Katalog ma 197 zestawów: 162 CPU, 33 GPU i 2 długie benchmarki.
-[Reguły](../world/BUILD_ACCESS_DIAGNOSTICS.md), [odbiór](output/m4-access-acceptance.json),
-[logi z pierwotnymi próbami](output/m4-access-logs.zip).
+[Reguły](../world/BUILD_ACCESS_DIAGNOSTICS.md), [odbiór](../../output/m4-access-acceptance.json),
+[logi z pierwotnymi próbami](../../output/m4-access-logs.zip).
 
 Uzupełnienie: wszystkie cztery przyczyny sprawdzono przez rzeczywiste
 próby planowania na danych świata. Zatrzymani cywile blokują stanowiska;
@@ -2030,10 +2030,10 @@ w archiwach. Przy zmianie środowiska utracono proces i nie powstał raport;
 nie uznano samego częściowego logu za ukończenie.
 
 [Reguły zamku](../world/CASTLE_BUILDING.md), [ustępowanie](../ai/WORKER_TRAFFIC_SIDINGS.md),
-[odbiór zamku](output/m4-castle-acceptance.json),
-[zbiorczy odbiór](output/resume-2026-10-14-acceptance.json),
-[pełne logi](output/resume-2026-10-14-logs.zip),
-[obraz zamku](output/castle-built.png). Katalog ma 205 zestawów:
+[odbiór zamku](../../output/m4-castle-acceptance.json),
+[zbiorczy odbiór](../../output/resume-2026-10-14-acceptance.json),
+[pełne logi](../../output/resume-2026-10-14-logs.zip),
+[obraz zamku](../../output/castle-built.png). Katalog ma 205 zestawów:
 168 CPU, 35 GPU i 2 długie benchmarki.
 
 Końcowe uzupełnienie: test build_peer_exit obejmuje też rzeczywisty krok
@@ -2060,8 +2060,8 @@ w nowym fixture GPU; oryginalny błąd zapisano. Obraz GPU obejrzano.
 Nie zamknięto całego M2. Katalog obecnie liczy 207 zestawów: 169 CPU,
 36 GPU, dwa długie benchmarki.
 
-[Odbiór](output/m2-traffic-return-acceptance.json), [logi](output/m2-traffic-return-logs.zip),
-[reguły ruchu](../ai/WORKER_TRAFFIC_SIDINGS.md), [obraz](output/traffic-return.png).
+[Odbiór](../../output/m2-traffic-return-acceptance.json), [logi](../../output/m2-traffic-return-logs.zip),
+[reguły ruchu](../ai/WORKER_TRAFFIC_SIDINGS.md), [obraz](../../output/traffic-return.png).
 ### M4 — deklarowany profil niskiego pomostu, praca w izolacji
 
 W kopii .godot/bridge-work dodano metadane wysokości płaskiej powierzchni
@@ -2082,8 +2082,8 @@ w magazynie i braku ukrytego ładunku. Dokładne ilości/cel produkcji zachowano
 92 asercje CPU PASS. Oryginalny błąd i ślad są zachowane; poprawka fixture
 również czeka na integrację po bieżącym pełnym przebiegu.
 
-[Profil pomostu](output/m4-flat-profile-acceptance.json), [logi](output/m4-flat-profile-logs.zip),
-[liczenie materiałów](output/m3-auto-output-acceptance.json), [ślad](output/m3-auto-output-logs.zip).
+[Profil pomostu](../../output/m4-flat-profile-acceptance.json), [logi](../../output/m4-flat-profile-logs.zip),
+[liczenie materiałów](../../output/m3-auto-output-acceptance.json), [ślad](../../output/m3-auto-output-logs.zip).
 Profil uzupełniono o pełny korytarz między kotwicami: cienki słupek na
 granicy pól jest odrzucany, a poręcz poza trasą kapsuły dozwolona. Graf
 powstający w porcjach również używa deklarowanej wysokości. Końcowa próba
@@ -2115,9 +2115,9 @@ Pełny GPU został rozpoczęty osobno; wyniku jeszcze nie zaliczono.
 Katalog: 211 zestawów, 171 CPU / 38 GPU / 2 długie benchmarki.
 
 [Profil](../world/FLAT_WALK_PROFILES.md), [dostawa](../ai/OCCUPIED_DELIVERY.md),
-[baza 169 CPU](output/continuation-2026-10-14-full-cpu.json),
-[integracja](output/continuation-2026-10-14-integrated-cpu.json),
-[odbiór dostawy](output/m3-occupied-delivery-acceptance.json).
+[baza 169 CPU](../../output/continuation-2026-10-14-full-cpu.json),
+[integracja](../../output/continuation-2026-10-14-integrated-cpu.json),
+[odbiór dostawy](../../output/m3-occupied-delivery-acceptance.json).
 ### M3 — rozszerzenia katalogu materiałów, etap w toku
 
 W izolacji rozpoczęto usuwanie ograniczenia do pięciu zasobów. Loader
@@ -2131,13 +2131,13 @@ Nie wdrożono jeszcze fizycznego transportu nowych typów, nazwanych receptur
 prefabów, rozszerzonego zapisu ani ich interfejsu. Ten zakres jest kolejnym
 krokiem M3 przed rzeczywistym łańcuchem włókien/lin i mostem linowym.
 
-[Loader](output/m3-resource-extension-acceptance.json), [logi](output/m3-resource-extension-logs.zip).
+[Loader](../../output/m3-resource-extension-acceptance.json), [logi](../../output/m3-resource-extension-logs.zip).
 
 Pełny GPU po integracji zakończony: 38/38 PASS, source_changed=false.
 Zbiorczy najnowszy odbiór ma 209 profili PASS (171 CPU, 38 GPU).
 To dobór z bazowego i późniejszych przebiegów, nie ponowny pełny CPU
 na jednym końcowym źródle; dwa długie benchmarki pozostają niewykonane.
-[Odbiór sesji](output/continuation-2026-10-14-acceptance.json).
+[Odbiór sesji](../../output/continuation-2026-10-14-acceptance.json).
 
 ### M3 — fizyczne rozszerzenia surowców i nazwane receptury, integracja
 
@@ -2164,8 +2164,8 @@ receptura i test_loom.tscn są danymi testowymi, nie parametrami referencji.
 Pełne łańcuchy i most linowy pozostają otwarte. Katalog testów: 214 zestawów,
 173 CPU / 39 GPU / 2 długie benchmarki.
 
-[Reguły](../economy/EXPANDABLE_ECONOMY.md), [integracja](output/m3-resource-extension-integrated.json),
-[odbiór](output/m3-resource-extension-acceptance.json), [logi](output/m3-resource-extension-logs.zip).
+[Reguły](../economy/EXPANDABLE_ECONOMY.md), [integracja](../../output/m3-resource-extension-integrated.json),
+[odbiór](../../output/m3-resource-extension-acceptance.json), [logi](../../output/m3-resource-extension-logs.zip).
 ### Odbiór budowy i odzysku rozszerzonego materiału
 
 Nowy rzeczywisty test Jolt opłaca prefab jednym materiałem test_rope,
@@ -2179,7 +2179,7 @@ nie wymagało to nowej gałęzi WorkerAI ani kolejnej zmiany produkcyjnej.
 
 Katalog obecnie liczy 216 zestawów: 174 CPU / 40 GPU / dwa długie benchmarki.
 Fixture jest syntetyczny i poza menu gracza; cały M3 i M4 pozostają otwarte.
-[Odbiór cyklu](output/m3-extended-build-acceptance.json), [logi](output/m3-extended-build-logs.zip).
+[Odbiór cyklu](../../output/m3-extended-build-acceptance.json), [logi](../../output/m3-extended-build-logs.zip).
 Stan porządkowania: zarządzany worktree został zarchiwizowany przez Codex
 z odzyskiwalnym snapshotem 42 zmienionych/nowych plików źródeł i dokumentów.
 27 raportów izolacji oraz ich pełne katalogi logów skopiowano do głównego
@@ -2242,8 +2242,8 @@ nie zmienia materiałów ani nie otrzymuje niezweryfikowanego mostu. Rzeczywisty
 łańcuch włókien/lin, parametry i narzędzie mostu oraz reszta M4 pozostają
 otwarte. Pełna regresja CPU na obecnym snapshotcie jest następnym odbiorem.
 
-[Reguły](../world/REQUIRED_SUPPORTS.md), [raport](output/m4-required-support-threaded.json),
-[obraz zawalenia](output/required-support-collapse.png).
+[Reguły](../world/REQUIRED_SUPPORTS.md), [raport](../../output/m4-required-support-threaded.json),
+[obraz zawalenia](../../output/required-support-collapse.png).
 
 ### M0/M3 — źródło mostu i luka planisty materiałów, etap w toku
 
@@ -2282,9 +2282,9 @@ Próby partii i polityk również PASS. Obraz obejrzano; źródła nie zmieniał
 się podczas poszczególnych przebiegów. Raporty i odpowiadające katalogi
 logów skopiowano do main bez usunięcia kopii roboczej; oryginalne błędy
 zostały w archiwum. To odbiór izolacji, nie deklaracja integracji.
-[Raport](output/m3-dependency-extension-acceptance.json),
-[logi](output/m3-dependency-extension-logs.zip),
-[obraz](output/extended-auto-production.png).
+[Raport](../../output/m3-dependency-extension-acceptance.json),
+[logi](../../output/m3-dependency-extension-logs.zip),
+[obraz](../../output/extended-auto-production.png).
 
 ### M3 — odczyt zapotrzebowania materiałów, izolacja 14.10.2026
 
@@ -2339,10 +2339,10 @@ Pełne 175 CPU odnosi się do snapshotu sprzed tej integracji; późniejszy
 przyrost ma odrębny, adekwatny odbiór dziesięciu profili, nie przypisano
 starego pełnego wyniku nowym źródłom. Cały M3/M4 nadal jest otwarty.
 
-[Pełny CPU](output/m4-required-support-full-cpu.json),
-[M4 odbiór](output/m4-required-support-acceptance.json),
-[integracja M3](output/m3-material-balance-integrated.json),
-[odbiór M3](output/m3-material-balance-acceptance.json).
+[Pełny CPU](../../output/m4-required-support-full-cpu.json),
+[M4 odbiór](../../output/m4-required-support-acceptance.json),
+[integracja M3](../../output/m3-material-balance-integrated.json),
+[odbiór M3](../../output/m3-material-balance-acceptance.json).
 
 ### M5 — kontakt wręcz z geometrią prefabów, 14.10.2026
 
@@ -2370,8 +2370,8 @@ wręcz, nie pełny LOS ani ukończenie M5. Parametry i brakujące klasy pozostaj
 do dalszych etapów. Pytanie o inną działającą referencję pozostaje opcjonalne;
 nie zatrzymało prac ani nie zastąpiono pomiarów wymyślonymi kosztami.
 
-[Reguły](../combat/COMBAT_CONTACT_GEOMETRY.md), [odbiór](output/m5-contact-geometry-acceptance.json),
-[obraz](output/combat-open-gate.png).
+[Reguły](../combat/COMBAT_CONTACT_GEOMETRY.md), [odbiór](../../output/m5-contact-geometry-acceptance.json),
+[obraz](../../output/combat-open-gate.png).
 
 ### Zamknięcie bieżącego okna użycia — 14.10.2026, 23:53
 
@@ -2419,7 +2419,7 @@ Odbiór M7 po zakończeniu: **13 profili PASS, 0 FAIL** — siedem CPU,
 trzy native i trzy GPU. Każdy przebieg ma source_changed=false. Rzeczywiste
 rozkazy grup i flag wznawiają się po transakcji i odczycie, worker wraca
 z mijanki, pomosty i kaskady zachowują poprawny ruch/falling na Jolt.
-Odbiór: [m7-empty-support-acceptance.json](output/m7-empty-support-acceptance.json).
+Odbiór: [m7-empty-support-acceptance.json](../../output/m7-empty-support-acceptance.json).
 Cel dalszego wdrażania pozostaje aktywny; nie ogłoszono ukończenia całego M7.
 ### M5/M6 — spójna wrogość frakcji, 15.10.2026
 
@@ -2442,7 +2442,7 @@ source_changed=false w obu poprawnych przebiegach. Katalog liczy teraz
 227 zestawów: 180 CPU, 45 GPU i dwa długie benchmarki. To odbiór reguły
 wrogości, nie ukończenie pełnego M5 ani Conquest. Zachowano wszystkie
 wcześniejsze zmiany i wyniki.
-[Odbiór](output/m5-hostility-acceptance.json).
+[Odbiór](../../output/m5-hostility-acceptance.json).
 ### M7 — ograniczony cache niedostępnych dróg, 15.10.2026
 
 Zmierzono powtarzane A* w dwóch odciętych powierzchniach (3088 punktów):
@@ -2461,7 +2461,7 @@ przebieg source_changed=false. Grupy i flagi wznawiają prawdziwy ruch Jolt,
 worker wraca z mijanki; pomost i kontakt przez otwartą bramę zachowane.
 Wyniki czasu są syntetyczne, nie FPS całej partii. Katalog: 228 zestawów,
 181 CPU, 45 GPU, dwa długie. Pełne M7 i kolejka wszystkich żądań nadal otwarte.
-[Reguły](../ai/UNREACHABLE_PATH_CACHE.md), [odbiór](output/m7-unreachable-acceptance.json).
+[Reguły](../ai/UNREACHABLE_PATH_CACHE.md), [odbiór](../../output/m7-unreachable-acceptance.json).
 
 ### M8 — minimapa i skupianie kamery, 15.10.2026
 
@@ -2489,8 +2489,8 @@ typów i składni zachowano. Test starej selekcji wybiera odsłonięty fragment
 terenu zamiast klikać przez nowy HUD; wszystkie asercje zachowane i dodana
 asercja odsłonięcia. Sąsiednie selekcja, task cards, produkcja i brama PASS.
 Katalog: 230 zestawów, 182 CPU / 46 GPU / dwa długie.
-[Reguły](../ui/WORLD_MINIMAP.md), [odbiór](output/m8-minimap-acceptance.json),
-[obraz](output/world-minimap.png).
+[Reguły](../ui/WORLD_MINIMAP.md), [odbiór](../../output/m8-minimap-acceptance.json),
+[obraz](../../output/world-minimap.png).
 
 ### M0 — dostępna instalacja referencji po odpowiedzi użytkownika
 
@@ -2503,7 +2503,7 @@ UI Lua odczytuje receptury przez Crafting.GetRecipeInfo; same odwołania nie
 potwierdzają ilości. Potrzebna dalsza obserwacja działającej referencji.
 Nie zmieniono kosztów na podstawie niepotwierdzonej wersji ani nie kopiowano
 kodów i zasobów gry do Blockhold.
-[Dowód instalacji](output/m0-installed-reference-evidence.json).
+[Dowód instalacji](../../output/m0-installed-reference-evidence.json).
 
 ### M0 — publiczna referencja i powtarzalny odczyt receptur
 
@@ -2526,7 +2526,7 @@ Katalog Godot pozostaje 230 zestawów; osobny moduł Python ma sześć testów.
 Główna gospodarka nadal ma pięć zasobów. Kolejny M3 wymaga wielu receptur
 jednej stacji oraz utrwalenia wyboru, zamiast osobnego AI dla tkaniny i liny.
 [Metoda i zakres](../reference/REFERENCE_RECIPE_READER.md),
-[dane](output/m0-installed-recipe-defaults.json).
+[dane](../../output/m0-installed-recipe-defaults.json).
 
 ### M3 — katalog wielu receptur jednej stacji
 
@@ -2556,7 +2556,7 @@ Akceptacja tego etapu: 15 profili PASS, 0 FAIL; nowa produkcja ma 26
 kontroli CPU i 28 GPU, w tym zapis dodatniego postępu pracy. Katalog Godot
 liczy 233 zestawy (184 CPU, 47 GPU, 2 długie). Nie jest to pełna regresja
 233 zestawów w jednym przebiegu.
-[Raport](output/m3-recipe-intent-acceptance.json).
+[Raport](../../output/m3-recipe-intent-acceptance.json).
 
 ### M3 — receptura polityki i kandydaci zależności
 
@@ -2573,7 +2573,7 @@ właściwy produkt po Save/Load i nie dubluje partii po osiągnięciu celu.
 Katalog regresji: 236 zestawów (186 CPU, 48 GPU, 2 długie); nie uruchamiano
 całego katalogu w tym etapie. Otwarte: selektor produktu oraz fizyczny test
 automatycznej budowy wymagającej drugiej receptury.
-[Opis](../economy/RECIPE_POLICIES.md), [wyniki](output/m3-recipe-policy-acceptance.json).
+[Opis](../economy/RECIPE_POLICIES.md), [wyniki](../../output/m3-recipe-policy-acceptance.json).
 
 ### Tryb autonomiczny — kolejne resety limitu
 
@@ -2603,7 +2603,7 @@ rysowania i wejścia nad kartami. Fixture stacji otrzymał warstwę kolizji 2,
 zgodną z wybieraniem innych stacji. Główne receptury i zasoby bez zmian.
 Katalog: 237 zestawów (186 CPU, 49 GPU, 2 długie). Nadal otwarty jest fizyczny
 test budowy wymagającej produktu drugiej receptury.
-[Opis](../economy/STATION_RECIPE_UI.md), [wyniki](output/m3-recipe-ui-acceptance.json).
+[Opis](../economy/STATION_RECIPE_UI.md), [wyniki](../../output/m3-recipe-ui-acceptance.json).
 
 ### M3 — fizyczna budowa przez drugą recepturę
 
@@ -2621,7 +2621,7 @@ To dowód infrastruktury, nie ukończenie pełnego katalogu gospodarki M3.
 Katalog: 239 zestawów (187 CPU, 50 GPU, 2 długie). Kolejny otwarty element
 M8: regulacja głośności i trwałe preferencje audio w istniejącym menu opcji.
 [Opis](../economy/SECOND_RECIPE_BUILD.md),
-[wyniki](output/m3-second-recipe-build-acceptance.json).
+[wyniki](../../output/m3-second-recipe-build-acceptance.json).
 
 ### M8 — trwałe preferencje głośności
 
@@ -2638,7 +2638,7 @@ pauza oraz układ 800×600 i 1280×800. Dotychczasowe menu i menedżer opcji
 przeszły na CPU i GPU; testy efektów przestrzennych również PASS. Katalog:
 241 zestawów (188 CPU, 51 GPU, 2 długie). To regresja etapu, nie całego
 projektu. Klawisze konfigurowalne, skala UI i pełna oprawa audio M8 są otwarte.
-[Opis](../ui/AUDIO_SETTINGS.md), [wyniki](output/m8-audio-settings-acceptance.json).
+[Opis](../ui/AUDIO_SETTINGS.md), [wyniki](../../output/m8-audio-settings-acceptance.json).
 
 ### M8 — zapisywane odwrócenie pionowego obrotu kamery
 
@@ -2652,7 +2652,7 @@ Katalog: 243 zestawy (189 CPU, 52 GPU, 2 długie); pełna regresja katalogu
 nie była uruchamiana dla tego etapu. Zmiana klawiszy, skala UI, pozostała
 zawartość i duże etapy całego planu są nadal otwarte.
 [Opis](../ui/CAMERA_CONTROL_SETTINGS.md),
-[wyniki](output/m8-camera-controls-acceptance.json).
+[wyniki](../../output/m8-camera-controls-acceptance.json).
 
 ### Zakończenie bieżącego okna użycia — 15.10.2026
 
@@ -2685,7 +2685,7 @@ przechwytywania klawisza w pauzie. Obraz GPU sprawdzono wizualnie. Pierwotne
 niepowodzenia zachowano; testy synchronizują teraz bufor wejścia i używają
 logicznych współrzędnych GUI. Katalog: 245 zestawów (190 CPU, 53 GPU, 2 długie).
 To regresja etapu; nie ukończono całego planu ani pełnego mapowania skrótów.
-[Opis](../ui/CAMERA_KEYBINDINGS.md), [wyniki](output/m8-camera-keys-acceptance.json).
+[Opis](../ui/CAMERA_KEYBINDINGS.md), [wyniki](../../output/m8-camera-keys-acceptance.json).
 
 
 ### M8 — skala interfejsu i dopasowanie HUD, 15.10.2026
@@ -2706,7 +2706,7 @@ poradnik; CPU również wcześniejsze opcje i nawigację poradnika. Pierwotne
 usterki układu i fixture zachowano w raportach. Ostateczny obraz GPU
 sprawdzono wizualnie. Katalog: 247 zestawów (191 CPU, 54 GPU, 2 długie).
 Nie oznacza to jeszcze pełnej regresji katalogu ani ukończenia całego planu.
-[Opis](../ui/UI_SCALE_SETTINGS.md), [wyniki](output/m8-ui-scale-acceptance.json).
+[Opis](../ui/UI_SCALE_SETTINGS.md), [wyniki](../../output/m8-ui-scale-acceptance.json).
 
 
 ### M0 — statyczna ilość włókien i znaczenie Work, 15.10.2026
@@ -2724,8 +2724,8 @@ gry i bez kopiowania jej zasobów. Łącznie 15 testów parserów PASS (6+9),
 niezależnie od 247 zestawów Godota. Trwająca pełna regresja ma zamrożone
 GDScript, sceny, dane gry i testy Godota; powyższe narzędzia nie zmieniają
 ich wejścia. [Opis](../reference/REFERENCE_HARVEST_WORK.md),
-[dane](output/m0-installed-plant-work.json),
-[testy](output/m0-reference-work-tests.json).
+[dane](../../output/m0-installed-plant-work.json),
+[testy](../../output/m0-reference-work-tests.json).
 
 
 ### M0 — 31 receptur, sześć zestawów i osiem stacji, 15.10.2026
@@ -2744,9 +2744,9 @@ Nie zmieniano znaczenia istniejących zamówień ani zasobów na czas pełnej
 regresji. Pełne jednostki, migracja, rafinacja i zestawy wymagają osobnego
 wdrożenia. Odczyt danych nie jest ukończeniem całego M0 ani M3.
 [Pełna tabela i ograniczenia](../reference/REFERENCE_DIRECT_CATALOG.md),
-[receptury](output/m0-installed-direct-recipes.json),
-[zestawy/menu](output/m0-installed-recipe-bundles.json),
-[testy](output/m0-reference-catalog-tests.json).
+[receptury](../../output/m0-installed-direct-recipes.json),
+[zestawy/menu](../../output/m0-installed-recipe-bundles.json),
+[testy](../../output/m0-reference-catalog-tests.json).
 
 
 ### M0 — presety Invasion i Conquest, 15.10.2026
@@ -2763,8 +2763,8 @@ instalacji, końcowe przecinki poza napisami, duplikaty, typy i odmowę
 interpretacji dynamicznego Lua. Tryby demonstratora nie otrzymały jeszcze
 nowych reguł; integracja profili i Conquest pozostaje otwarta.
 [Opis i tabela](../reference/REFERENCE_MODE_PRESETS.md),
-[dane](output/m0-installed-mode-presets.json),
-[testy](output/m0-reference-mode-tests.json).
+[dane](../../output/m0-installed-mode-presets.json),
+[testy](../../output/m0-reference-mode-tests.json).
 
 
 ### M0 — pięć prefabów postaci, 15.10.2026
@@ -2783,8 +2783,8 @@ startowe HP, a cooldownu 75/200 za sekundy. Runtime pozostaje do pomiaru.
 Wszystkie czytniki referencji: 42 testy PASS, rzeczywisty odczyt pięciu
 prefabów PASS. Nie zmieniono statystyk obecnych postaci projektu.
 [Opis](../reference/REFERENCE_CHARACTER_PREFABS.md),
-[dane](output/m0-installed-character-prefabs.json),
-[testy](output/m0-reference-character-tests.json).
+[dane](../../output/m0-installed-character-prefabs.json),
+[testy](../../output/m0-reference-character-tests.json).
 
 
 ### M0 — osiem szablonów wyposażenia, 15.10.2026
@@ -2799,8 +2799,8 @@ Wspólny odczyt schematu komponentu sprawdza nagłówek niezależnie i wymaga
 pełnej długości danych. Zakończono odczyt rzeczywistej instalacji: osiem
 szablonów i powtórnie pięć postaci. Czytniki: 50 testów PASS. Ostateczne
 statystyki walki i semantyka fabryk pozostają otwartymi danymi M0/M5.
-[Opis](../reference/REFERENCE_GEAR_PREFABS.md), [dane](output/m0-installed-gear-prefabs.json),
-[testy](output/m0-reference-gear-tests.json).
+[Opis](../reference/REFERENCE_GEAR_PREFABS.md), [dane](../../output/m0-installed-gear-prefabs.json),
+[testy](../../output/m0-reference-gear-tests.json).
 
 
 ### Pełna regresja CPU/GPU po wznowieniu 15.10.2026
@@ -2810,8 +2810,8 @@ Oba kompletne przebiegi mają source_changed=false. Profile użytkownika
 były izolowane; dwa osobne długie benchmarki nie były uruchamiane ponownie.
 Czytniki referencji przeszły niezależnie końcowe 52 testy Python. Work
 oczekuje na zdarzenie animacji, a guard 2000 ms nie jest czasem receptury;
-raport pozostawia czas null. [Pełna akceptacja](output/resume-2026-10-15-reset2-acceptance.json),
-[testy czytników](output/m0-reference-final-tests.json).
+raport pozostawia czas null. [Pełna akceptacja](../../output/resume-2026-10-15-reset2-acceptance.json),
+[testy czytników](../../output/m0-reference-final-tests.json).
 
 ### M3 — receptury do 64 składników i fizyczny odbiór 42 ID
 
@@ -2826,7 +2826,7 @@ zachował wszystkie 42 ID pojedynczo, a Load pozwolił ukończyć i zmagazynowa�
 jeden właściwy produkt bez kopii, ładunku i rezerwacji. Akceptacja celowana:
 10 profili PASS, 0 FAIL; 18 kontroli CPU, 19 GPU. Katalog: 249 zestawów
 (192 CPU, 55 GPU, 2 długie). Nie jest to ponowna pełna regresja 249 zestawów.
-[Opis](../economy/LARGE_RECIPE_INPUTS.md), [wyniki](output/m3-large-inputs-acceptance.json).
+[Opis](../economy/LARGE_RECIPE_INPUTS.md), [wyniki](../../output/m3-large-inputs-acceptance.json).
 
 ### Koniec drugiego okna po resecie — 15.10.2026
 
@@ -2859,7 +2859,7 @@ syntetyczne; rzeczywiste zestawy klas nie zostały jeszcze włączone.
 Akceptacja celowana: 16 profili PASS, 0 FAIL. Pierwotne błędy założeń
 fixture i przewijania zachowano. Katalog: 254 zestawy (195 CPU,57 GPU,
 2 długie). Pełna regresja CPU/GPU została uruchomiona osobno.
-[Opis](../economy/RECIPE_BUNDLES.md), [wyniki](output/m3-bundles-acceptance.json).
+[Opis](../economy/RECIPE_BUNDLES.md), [wyniki](../../output/m3-bundles-acceptance.json).
 
 
 ### M0 — 23 semantyczne definicje sprzętu i znaczenie Protection
@@ -2872,8 +2872,8 @@ mnożnik reguł i poziomu. Protection trafia do bonusu maksymalnego HP,
 nie procentowej redukcji. Pozostawiono efektywne obrażenia/HP runtime null.
 Wszystkie czytniki: 68 testów PASS; źródła i lokalizatory w raporcie.
 [Opis](../reference/REFERENCE_SEMANTIC_STATISTICS.md),
-[fakty](output/m0-installed-semantic-statistics.json),
-[testy](output/m0-reference-semantics-tests.json).
+[fakty](../../output/m0-installed-semantic-statistics.json),
+[testy](../../output/m0-reference-semantics-tests.json).
 
 
 Rozszerzenie odczytu sprzętu: opcjonalne `--all-equipment` potwierdziło
@@ -2881,8 +2881,8 @@ komponenty tych samych 23 kluczy, również ArtificerShot/ThrowableBomb/
 WarlockBlast i narzędzi cywila. Domyślny zakres 8 zachowano. Power,
 zasięgi i AmmoCount pozostają polami prefabów; nie zastępują efektywnych
 obrażeń ani stanu po wyposażeniu. Końcowa regresja czytników: 70 testów
-PASS. [Fakty](output/m0-installed-expanded-gear-prefabs.json),
-[testy](output/m0-expanded-gear-tests.json),
+PASS. [Fakty](../../output/m0-installed-expanded-gear-prefabs.json),
+[testy](../../output/m0-expanded-gear-tests.json),
 [opis](../reference/REFERENCE_SEMANTIC_STATISTICS.md).
 
 
@@ -2891,7 +2891,7 @@ pustym timestampie obrażeń i korektę bieżącego HP/staminy przy zmianie
 maksimum: clamp(current+new_max-old_max,1,new_max). Nie przypisano runtime
 zdrowia na podstawie prefabowego HP3. Końcowy komplet czytników: 73 testy
 PASS. [Opis](../reference/REFERENCE_SEMANTIC_STATISTICS.md),
-[testy i hashe](output/m0-health-initialization-tests.json).
+[testy i hashe](../../output/m0-health-initialization-tests.json).
 
 
 ### Trzeci reset — pełny punkt kontrolny i modele M8
@@ -2901,7 +2901,7 @@ Początkowa CPU miała jeden błąd otwarcia diagnostycznego JSON rejestru;
 sprawdzenie dostępu i ponowny profil bez zmiany źródła przeszły. Dokładnej
 przyczyny nie ustalono; pierwotny błąd zachowano. Zbiorcza akceptacja:
 252 PASS, 0 FAIL. Dwa osobne długie benchmarki nie były powtarzane.
-[Pełny punkt kontrolny](output/resume-2026-10-15-reset3-acceptance.json).
+[Pełny punkt kontrolny](../../output/resume-2026-10-15-reset3-acceptance.json).
 
 Następnie wdrożono autorskie modele cywila, rycerza i przeciwnika z sześcioma
 kośćmi, chodzeniem, pracą, noszeniem i niezależnymi pozami. Logika Jolt,
@@ -2914,7 +2914,7 @@ pozostający po abort; poprawiono reset pozy i zachowano logi. Katalog na
 tym etapie: 256 zestawów (196 CPU,58 GPU,2 długie). Nie jest to ponowna
 pełna regresja 256 profili po zmianie oprawy. Pomiar 128 modeli porównuje
 osobno CPU renderera, skrypt i GPU; nie zastępuje pełnej klatki symulacji.
-[Opis](../ai/HUMANOID_RIG.md), [wyniki](output/m8-humanoid-acceptance.json).
+[Opis](../ai/HUMANOID_RIG.md), [wyniki](../../output/m8-humanoid-acceptance.json).
 
 
 ### M5 — wybieranie nowych celów i wydzielenie sterowania celami
@@ -2939,7 +2939,7 @@ wydzieleniu spowodowały błąd parsowania; przerwano własny test, poprawiono
 i zachowano log. Osiem zależnych profili przeszło po poprawce.
 Katalog:259 zestawów (198 CPU,59 GPU,2 długie); nie twierdzimy, że wszystkie
 259 wykonano ponownie. Rejestr zgodności odświeżono do obecnych hashy.
-[Opis](../combat/AUTOMATIC_TARGETING.md),[wyniki](output/m5-auto-targeting-acceptance.json).
+[Opis](../combat/AUTOMATIC_TARGETING.md),[wyniki](../../output/m5-auto-targeting-acceptance.json).
 
 
 ### Końcowa kontrola współdziałania trzeciego okna
@@ -2951,8 +2951,8 @@ zapisem jednostek i kopertą v25. Oba source_changed=false. Porównanie
 ostatnim przebiegiem wydzielonego sterowania celami. Źródła wszystkich
 73 testów czytników również zgadzają się z zapisanym raportem. Bez nowego
 pełnego przebiegu 259 zestawów i bez ponawiania dwóch długich benchmarków.
-[Punkt kontrolny okna](output/window3-checkpoint.json),
-[integracja](output/window3-final-integration.json).
+[Punkt kontrolny okna](../../output/window3-checkpoint.json),
+[integracja](../../output/window3-final-integration.json).
 
 
 Koniec trzeciego okna użycia: ostatni odczyt 92% wykorzystane / 8%
@@ -2971,7 +2971,7 @@ podążają za ramieniem, model patrzy na cel, a kapsuła pozostaje niezależna.
 Panika cywila podnosi ręce; poprawne obrażenia odchylają głowę wraz z lokalnym
 błyskiem. Pauza, STOP, przerwanie i odczyt kasują/zatrzymują transienty.
 Akceptacja: 10 profili CPU/GPU PASS, 0 FAIL, source_changed=false.
-[Opis](../combat/COMBAT_ANIMATION.md), [wyniki](output/m8-combat-animation-acceptance.json).
+[Opis](../combat/COMBAT_ANIMATION.md), [wyniki](../../output/m8-combat-animation-acceptance.json).
 
 ### M8 — oddzielny model śmierci
 
@@ -2982,7 +2982,7 @@ podlega pauzie i wspólnym limitom VFX, a Load usuwa poprzednie efekty.
 Naprawiono kwalifikację jednostek w kontenerach Workers/Enemies; pierwotne
 błędy fixture, typowania oraz raporty zachowano. Końcowe 5 profili PASS,
 0 FAIL; 18 kontroli CPU / 19 GPU, source_changed=false.
-[Opis](../ai/UNIT_DEATH_ANIMATION.md), [wyniki](output/m8-unit-death-acceptance.json).
+[Opis](../ai/UNIT_DEATH_ANIMATION.md), [wyniki](../../output/m8-unit-death-acceptance.json).
 
 ### M8 — przestrzenne trafienie i zmiana wyposażenia
 
@@ -2992,7 +2992,7 @@ wyposażenia/odłożenia, korzystając z istniejącej puli 32 głosów i limiter
 Odmowy, rezerwacje, pauza i Load nie odtwarzają spekulacyjnych efektów.
 Weryfikacja: 6 profili PASS, 0 FAIL, source_changed=false; nowe 15 kontroli
 oraz dotychczasowe DSP, miks i ustawienia. To nie są docelowe nagrania.
-[Opis](../combat/COMBAT_AUDIO.md), [wyniki](output/m8-combat-audio-acceptance.json).
+[Opis](../combat/COMBAT_AUDIO.md), [wyniki](../../output/m8-combat-audio-acceptance.json).
 
 ### M5 — wykonywanie walki w osobnym module
 
@@ -3002,7 +3002,7 @@ WorkerAI zachowuje delegujące metody, motor, stan, rozkaz oraz fizyczną
 własność wyposażenia i zapis. Nie zmieniono czasu/obrażeń ani bezpiecznego
 kroku. Sprawdzono 8 profili CPU/GPU PASS,0 FAIL, source_changed=false.
 Pełna regresja aktualnego kodu jest osobnym przebiegiem.
-[Opis](../combat/WORKER_MELEE_COMBAT.md), [wyniki](output/m5-melee-module-acceptance.json).
+[Opis](../combat/WORKER_MELEE_COMBAT.md), [wyniki](../../output/m5-melee-module-acceptance.json).
 
 ### M0 — ticki cooldownu i skalowanie poziomu
 
@@ -3012,8 +3012,8 @@ NextFrame zwiększa licznik o1; częstotliwość runtime i sekundy nadal null.
 Poziom daje mnożnik 1+max(level-1,0)*0.3, a setter dzieli bazę fabryki,
 bez ponownego skalowania poprzedniej wartości. Nie przestrojono prototypu.
 Łączna regresja czytników: 89 testów PASS, w tym16 nowych.
-[Opis](../reference/REFERENCE_COMBAT_TIMING.md), [fakty](output/m0-installed-combat-timing.json),
-[testy i hashe](output/m0-combat-timing-tests.json).
+[Opis](../reference/REFERENCE_COMBAT_TIMING.md), [fakty](../../output/m0-installed-combat-timing.json),
+[testy i hashe](../../output/m0-combat-timing-tests.json).
 
 ### M0 — amunicja, stamina i alternatywa rzutu
 
@@ -3022,8 +3022,8 @@ i wystarczającą staminę jako predykat IsAvailableFor. Sam komponent nie
 potwierdza aktywności klasy, trafienia, LOS ani amunicji po inicjalizacji.
 Nie zmieniono balansu ani uzbrojenia prototypu. Nowych14 testów, razem103
 PASS; wyniki mają hash źródła i lokalizatory.
-[Opis](../reference/REFERENCE_PROJECTILE_RULES.md), [fakty](output/m0-installed-projectile-rules.json),
-[testy i hashe](output/m0-projectile-rules-tests.json).
+[Opis](../reference/REFERENCE_PROJECTILE_RULES.md), [fakty](../../output/m0-installed-projectile-rules.json),
+[testy i hashe](../../output/m0-projectile-rules-tests.json).
 
 ### M0 — 37 identyfikowanych fabrycznie budowli
 
@@ -3034,8 +3034,8 @@ startowe. Odporności pozostają polami bez niezweryfikowanego wzoru redukcji.
 Nie przestrojono bloków/terenu ani nie włączono HP budowli w prototypie.
 Pominięto SoulStone bez jednoznacznej fabryki; odróżniono blueprinty o tej
 samej nazwie. Nowych14 kontroli, razem117 testów czytników PASS.
-[Opis](../reference/REFERENCE_STRUCTURE_PREFABS.md), [fakty](output/m0-installed-structure-prefabs.json),
-[testy i hashe](output/m0-structure-reader-tests.json).
+[Opis](../reference/REFERENCE_STRUCTURE_PREFABS.md), [fakty](../../output/m0-installed-structure-prefabs.json),
+[testy i hashe](../../output/m0-structure-reader-tests.json).
 
 ### M0 — wzory odporności i regeneracji
 
@@ -3046,8 +3046,8 @@ nie częściej niż co1 czasu gry i leczy dopiero po ścisłym delay, bez catchu
 Heal dodaje amount, a setter ogranicza HP do[0,MaxHP]. To semantyka metod,
 nie pomiar pełnego pipeline/runtime ani aury. Nie zmieniono int HP i balansu
 prototypu. Nowych16 testów, razem133 PASS.
-[Opis](../reference/REFERENCE_DAMAGE_RULES.md), [fakty](output/m0-installed-damage-rules.json),
-[testy i hashe](output/m0-damage-rules-tests.json).
+[Opis](../reference/REFERENCE_DAMAGE_RULES.md), [fakty](../../output/m0-installed-damage-rules.json),
+[testy i hashe](../../output/m0-damage-rules-tests.json).
 
 ### M0 — spójny indeks dowodów i warianty fabryk
 
@@ -3057,8 +3057,8 @@ spoza instalacji, duplikatach i fałszywym runtime. Wykryto37 prefabów pod35
 uchwytami: PylonGround/PylonWard mają wspólną fabrykę, lecz _maxHP120/60;
 zachowano oba i nie wybrano niepotwierdzonego wariantu. Pola runtime
 i balans nadal bez zmian. Regresja czytników/indeksu:150 testów PASS.
-[Opis](../reference/REFERENCE_EVIDENCE_INDEX.md), [indeks](output/reference-evidence-index.json),
-[testy i24 hashe](output/m0-evidence-index-tests.json).
+[Opis](../reference/REFERENCE_EVIDENCE_INDEX.md), [indeks](../../output/reference-evidence-index.json),
+[testy i24 hashe](../../output/m0-evidence-index-tests.json).
 
 ### Czwarty reset — pełny punkt kontrolny i wdrożone rozszerzenia M8
 
@@ -3069,7 +3069,7 @@ source_changed=false. Zbiorczo262 PASS,0 FAIL, z zachowanym pierwotnym
 błędem i przerwanymi próbami ze zbyt krótkim limitem240s. Właściwe pełne
 przebiegi użyły900s; poprzednie pomiary budowy/chunków wymagają322–464s.
 Dwa osobne długie benchmarki nie były uruchamiane ponownie.
-[Pełny punkt](output/resume-2026-10-16-reset4-acceptance.json).
+[Pełny punkt](../../output/resume-2026-10-16-reset4-acceptance.json).
 
 Po tym punkcie zastosowano chronione hashami, wcześniej zweryfikowane
 zmiany. HP pojawia się przy zaznaczonych i świeżo uszkodzonych modelach,
@@ -3089,7 +3089,7 @@ source_changed=false; nowe22/23 kontrole HP,18/19 wyposażania,35 rejestru.
 Osobno7 scenariuszy harnessu i6 eksportera PASS. Katalog268 zestawów:
 203 CPU,63 GPU,2 długie; nie wykonano wszystkich268 po końcowej zmianie.
 Aktualny snapshot45 rekordów ma nazwę reference-catalog-reset4.json.
-[Akceptacja](output/m8-health-equipping-main-acceptance.json),
+[Akceptacja](../../output/m8-health-equipping-main-acceptance.json),
 [HP](../ai/UNIT_HEALTH_INDICATORS.md), [wyposażanie](../economy/EQUIPPING_ANIMATION.md),
 [harness](../testing/REGRESSION_EARLY_FAILURE.md), [artefakty](../reference/REFERENCE_ARTIFACT_ISOLATION.md).
 
@@ -3101,44 +3101,44 @@ zakończone.389 aktualnych hashy źródeł zgadza się z końcową akceptacją21
 profili,24 hashe czytników/indeksu ze150 testami, a cztery źródła benchmarku
 z jego raportem. Sprawdzono lokalne odsyłacze dokumentacji i git diff --check.
 Cały plan pozostaje otwarty; automatyczna kontynuacja po resetach aktywna.
-[Punkt kontrolny](output/window4-checkpoint.json). Nie stosować ponownie
+[Punkt kontrolny](../../output/window4-checkpoint.json). Nie stosować ponownie
 zachowanych patchy — wszystkie przygotowane etapy zostały już wdrożone.
 
 ### M5/M8 — moduł wyposażenia i inspektor zaznaczenia, 16.10.2026
 
-Polecenia przezbrojenia, dojście, zwalnianie rezerwacji, powrót do pracy i prezentacja klasy są w `worker_equipment.gd`; WorkerAI zachowuje publiczne wrappery, stan i format zapisu. Zachowano pojedynczy fizyczny miecz, brak leczenia przy zmianie klasy i animację po zapłacie. Istniejące dziesięć profili regresji CPU/GPU przechodzi: [raport](output/m5-equipment-module-verified.json), [zakres](../economy/WORKER_EQUIPMENT.md).
+Polecenia przezbrojenia, dojście, zwalnianie rezerwacji, powrót do pracy i prezentacja klasy są w `worker_equipment.gd`; WorkerAI zachowuje publiczne wrappery, stan i format zapisu. Zachowano pojedynczy fizyczny miecz, brak leczenia przy zmianie klasy i animację po zapłacie. Istniejące dziesięć profili regresji CPU/GPU przechodzi: [raport](../../output/m5-equipment-module-verified.json), [zakres](../economy/WORKER_EQUIPMENT.md).
 
-Panel zaznaczonych własnych jednostek pokazuje rzeczywiste HP i stan, wyposażenie/ładunek w tooltipie oraz sumę HP i liczbę rannych w grupie. Odczyt nie przydziela ID ani nie modyfikuje świata. Naprawiono relayout przy zmianie minimum panelu. Pięć profili CPU/GPU przechodzi, w tym cztery skale UI: [raport](output/m8-selection-details-verified.json), [opis](../ui/UNIT_SELECTION_DETAILS.md). Pełne M5/M8 pozostają otwarte.
+Panel zaznaczonych własnych jednostek pokazuje rzeczywiste HP i stan, wyposażenie/ładunek w tooltipie oraz sumę HP i liczbę rannych w grupie. Odczyt nie przydziela ID ani nie modyfikuje świata. Naprawiono relayout przy zmianie minimum panelu. Pięć profili CPU/GPU przechodzi, w tym cztery skale UI: [raport](../../output/m8-selection-details-verified.json), [opis](../ui/UNIT_SELECTION_DETAILS.md). Pełne M5/M8 pozostają otwarte.
 
 ### M5 — jawna migracja ułamkowego HP, 16.10.2026
 
 Wersja `unit_health_version: 1` pozwala zachować ułamkowe HP pracowników i przeciwników bez zaokrąglania przyszłych odporności/regeneracji. Brak nagłówka zachowuje dawną walidację całkowitą; całkowite wartości nadal zapisują się jako int. Nieznane wersje i błędne HP są odrzucane przed usunięciem sceny. Kryształ zachowuje wcześniejszy format.
 
-Wspólny pomocnik zapewnia skończoną arytmetykę, leczenie ograniczone do maksimum bez wskrzeszania, brak reakcji na NaN/Inf i nieprawidłowe kwoty. Paski oraz inspektor zachowują życie poniżej 1 HP. Nie zmieniono bazowego balansu ani nie włączono regeneracji. Jedenaście profili CPU/GPU przechodzi: [raport](output/m5-fractional-health-verified.json), [projekt i zakres](../ai/UNIT_HEALTH_MIGRATION.md).
+Wspólny pomocnik zapewnia skończoną arytmetykę, leczenie ograniczone do maksimum bez wskrzeszania, brak reakcji na NaN/Inf i nieprawidłowe kwoty. Paski oraz inspektor zachowują życie poniżej 1 HP. Nie zmieniono bazowego balansu ani nie włączono regeneracji. Jedenaście profili CPU/GPU przechodzi: [raport](../../output/m5-fractional-health-verified.json), [projekt i zakres](../ai/UNIT_HEALTH_MIGRATION.md).
 
 ### M5 — typowane obrażenia i profile odporności, 16.10.2026
 
 Wspólny model obsługuje siedem identyfikatorów typów i zmierzoną formułę pięciu odporności `obrażenia * (1 - odporność)`; Absolute/Suicide omijają ten etap. Publiczne API odrzuca nieznane typy, co jest lokalną walidacją wejścia. Domyślne profile są puste i zachowują wcześniejszy balans. Nie przypisano darmowych statystyk tarczy ani nie przeniesiono niepotwierdzonego zachowania całej referencji.
 
-Profile v1 są kopiowane na wejściu/wyjściu, zapisują się tylko przy niepustych odpornościach i są walidowane przed usunięciem świata. Pełna odporność nie tworzy fałszywego trafienia/audio. Pięć profili CPU/GPU przechodzi, w tym prawdziwe płatne dojście do stojaka, kontakt wręcz oraz kompresowany Save/Load ułamkowego HP: [raport](output/m5-typed-damage-verified.json), [zakres](../combat/TYPED_DAMAGE.md). Pełne M5 pozostaje otwarte.
+Profile v1 są kopiowane na wejściu/wyjściu, zapisują się tylko przy niepustych odpornościach i są walidowane przed usunięciem świata. Pełna odporność nie tworzy fałszywego trafienia/audio. Pięć profili CPU/GPU przechodzi, w tym prawdziwe płatne dojście do stojaka, kontakt wręcz oraz kompresowany Save/Load ułamkowego HP: [raport](../../output/m5-typed-damage-verified.json), [zakres](../combat/TYPED_DAMAGE.md). Pełne M5 pozostaje otwarte.
 
 ### M0 — skalarna pojemność blueprintów referencji, 16.10.2026
 
 Odczytano 35 nazwanych kontenerów blueprintów level6: klucze wynikowych prefabów, 16 rozróżnionych typów semantycznych i ich ilości, z kontrolą MD5 JSON, aliasów wartości oraz SHA-256 plików przed/po odczycie. Przykłady: Loom ma PlankBlock6, a Lab Iron2+Glass4+PlankBlock6+OrangeCrystal40. To pojemność serializowanego odbiornika; faktyczne zużycie, czas i obrys pozostają niepotwierdzone. Nie zmieniono kosztów gry na podstawie samego pola.
 
-Uwzględniono jawne aliasy nazw oraz współdzielone/brakujące drivery zamiast identyfikować blueprint tylko po uchwycie. Zagnieżdżone deskryptory pozostają biernym JSON. Regresja wszystkich czytników/indeksu:170 PASS; indeks 12 raportów weryfikuje 64 różne pliki instalacji. [Raport](output/m0-installed-blueprint-capacities.json), [zakres i ograniczenia](../reference/REFERENCE_BLUEPRINT_CAPACITIES.md).
+Uwzględniono jawne aliasy nazw oraz współdzielone/brakujące drivery zamiast identyfikować blueprint tylko po uchwycie. Zagnieżdżone deskryptory pozostają biernym JSON. Regresja wszystkich czytników/indeksu:170 PASS; indeks 12 raportów weryfikuje 64 różne pliki instalacji. [Raport](../../output/m0-installed-blueprint-capacities.json), [zakres i ograniczenia](../reference/REFERENCE_BLUEPRINT_CAPACITIES.md).
 
 ### M3 — produkcja liczona w kontaktach pracy, 16.10.2026
 
 Receptury v2 mogą podawać dodatnie całkowite `work_units`, zamiast utożsamiać Work z sekundami. Zegar symulacji nalicza kontakty i steruje pozycją narzędzia; kosmetyczny tween nie kończy produkcji. Intencje i polityki v3 zachowują ukończone jednostki, a przerwana część cyklu zaczyna się od nowa. Lokalne, autorskie tempo cyklu przeżywa zapis; nie jest pomiarem kadencji Castle Story. Receptury rdzeniowe i ich balans pozostały wcześniejsze.
 
-Izolowane testy obejmują dziesięć fizycznych wejść i dokładnie dziesięć kontaktów mimo pauzy/odczytu, brak wczesnego produktu, polityki, zestawy, błędne wersje, stare receptury, cztery skale UI i prawdziwy render pozy pracy. Poprawkę zastosowano po pełnej regresji bazowej 271 PASS. [Opis](../economy/RECIPE_WORK_UNITS.md), [archiwum dowodów](output/m3-work-units-isolated-evidence.zip). Wynik głównej integracji jest zapisywany osobno w `output/m3-m4-main-*.json`.
+Izolowane testy obejmują dziesięć fizycznych wejść i dokładnie dziesięć kontaktów mimo pauzy/odczytu, brak wczesnego produktu, polityki, zestawy, błędne wersje, stare receptury, cztery skale UI i prawdziwy render pozy pracy. Poprawkę zastosowano po pełnej regresji bazowej 271 PASS. [Opis](../economy/RECIPE_WORK_UNITS.md), [archiwum dowodów](../../output/m3-work-units-isolated-evidence.zip). Wynik głównej integracji jest zapisywany osobno w `output/m3-m4-main-*.json`.
 
 ### M4 — duże rachunki budowy i zwarty odzysk, 16.10.2026
 
 Autorskie rozszerzenia prefabów mogą wymagać do 64 fizycznych materiałów. Nowy nagłówek `construction_materials_version: 1` obejmuje rachunki i kolejkę zawalenia; brak nagłówka zachowuje dawny limit 16. Skalarne pojemności referencji nie zostały uznane za rzeczywiste koszty budowy. Fixture 40 kamieni+12 desek testuje pełne dostawy Jolta, escrow, odczyt, jeden commit, rachunek, rozbiórkę i dokładne 52 zwroty.
 
-Duże zwroty zaczynają się w kolumnach 2×2 nad własną komórką podparcia; wcześniejsza linia rozciągałaby 52 materiały na 22,44 m. Małe zwroty zachowują wcześniejszy układ. Dodatkowe 9 kontroli potwierdza 52 wpisy materiałów/kluczy/ID w strukturalnej kolejce, odczyt oraz odrzucenie niezgodnych i powtórzonych ID. [Opis](../economy/LARGE_CONSTRUCTION_RECEIPTS.md), [archiwum](output/m4-large-build-isolated-evidence.zip). Pełne M3/M4 nadal mają otwarte zadania.
+Duże zwroty zaczynają się w kolumnach 2×2 nad własną komórką podparcia; wcześniejsza linia rozciągałaby 52 materiały na 22,44 m. Małe zwroty zachowują wcześniejszy układ. Dodatkowe 9 kontroli potwierdza 52 wpisy materiałów/kluczy/ID w strukturalnej kolejce, odczyt oraz odrzucenie niezgodnych i powtórzonych ID. [Opis](../economy/LARGE_CONSTRUCTION_RECEIPTS.md), [archiwum](../../output/m4-large-build-isolated-evidence.zip). Pełne M3/M4 nadal mają otwarte zadania.
 
 
 ### M5 — fizyczne zestawy wyposażenia i regeneracja, 16.10.2026
@@ -3147,16 +3147,16 @@ Katalog wyposażenia v2 pozwala definiować nazwane zestawy do ośmiu unikalnych
 
 Opcjonalny wspólny model regeneracji pracownika i wroga używa czasu fizyki, ścisłego opóźnienia po obrażeniu, pojedynczego leczenia na sprawdzenie i nie nadrabia wielu tyknięć po dużym delta. Domyślnie pozostaje wyłączony. Zachowuje zegary w zapisie, pauzę, ułamkowe HP i brak wskrzeszenia/audio trafienia; rzeczywiste obrażenie resetuje opóźnienie, pełna odporność go nie resetuje. [Projekt i ograniczenia](../ai/UNIT_REGENERATION.md).
 
-Osiem bieżących profili CPU/GPU przechodzi bez zmiany źródeł: [raport](output/m5-loadout-regen-final.json), [zestaw GPU](output/equipment-loadout.png), [regeneracja GPU](output/unit-regeneration.png). Pierwsze diagnostyczne porażki zachowano; naprawiono wykryty warunek HP przy zwrocie po śmierci i fixture opartą o kolejność grupy zamiast stabilnego ID. To część M5, nie zamknięcie klas, ekwipunku statystycznego ani całego planu.
+Osiem bieżących profili CPU/GPU przechodzi bez zmiany źródeł: [raport](../../output/m5-loadout-regen-final.json), [zestaw GPU](../../output/equipment-loadout.png), [regeneracja GPU](../../output/unit-regeneration.png). Pierwsze diagnostyczne porażki zachowano; naprawiono wykryty warunek HP przy zwrocie po śmierci i fixture opartą o kolejność grupy zamiast stabilnego ID. To część M5, nie zamknięcie klas, ekwipunku statystycznego ani całego planu.
 
 ### M0 — zweryfikowany statyczny cykl blueprintu, 16.10.2026
 
-Pięć sprawdzonych metod wiąże zmianę inwentarza odbiornika z warunkami serwera, zwolnienia obiektu i pełnej pozostałej pojemności przed morphem. Jawnie wybrano przeciążenie Boolean IsFull(). Opis semantyczny dostarczonego deskryptora pomniejsza pojemność; nie jest to jeszcze dowód kosztu w sztukach fizycznych. Czas i zużyte materiały pozostają null. [Zakres](../reference/REFERENCE_BLUEPRINT_LIFECYCLE.md), [fakty](output/m0-installed-blueprint-lifecycle.json). Indeks obejmuje 13 raportów i 64 sprawdzone pliki instalacji. Pełna regresja czytników: [180 PASS](output/m0-blueprint-lifecycle-tests.json), bez zmiany 28 fingerprintów źródeł.
+Pięć sprawdzonych metod wiąże zmianę inwentarza odbiornika z warunkami serwera, zwolnienia obiektu i pełnej pozostałej pojemności przed morphem. Jawnie wybrano przeciążenie Boolean IsFull(). Opis semantyczny dostarczonego deskryptora pomniejsza pojemność; nie jest to jeszcze dowód kosztu w sztukach fizycznych. Czas i zużyte materiały pozostają null. [Zakres](../reference/REFERENCE_BLUEPRINT_LIFECYCLE.md), [fakty](../../output/m0-installed-blueprint-lifecycle.json). Indeks obejmuje 13 raportów i 64 sprawdzone pliki instalacji. Pełna regresja czytników: [180 PASS](../../output/m0-blueprint-lifecycle-tests.json), bez zmiany 28 fingerprintów źródeł.
 
 
 ### Zamknięcie okna6, 16.10.2026
 
-Próg rezerwy przekroczono podczas kończenia pełnej regresji. W głównym kodzie pozostają fizyczne wieloelementowe zestawy i opcjonalna regeneracja. Akceptacja etapowa:283 profili PASS,0 FAIL — pełna baza CPU212 PASS/1 błąd precyzyjnego komunikatu, GPU70 PASS i końcowa naprawa ForgeWorker75 asercji PASS. Raporty pierwotne zachowano; to dwa spójne snapshoty415 źródeł różniące się jednym komunikatem, nie pełna powtórka bieżącej wersji. [Akceptacja](output/resume-2026-10-16-reset6-acceptance.json), [checkpoint](output/window6-checkpoint.json). Dwa długie zestawy nie były uruchamiane.
+Próg rezerwy przekroczono podczas kończenia pełnej regresji. W głównym kodzie pozostają fizyczne wieloelementowe zestawy i opcjonalna regeneracja. Akceptacja etapowa:283 profili PASS,0 FAIL — pełna baza CPU212 PASS/1 błąd precyzyjnego komunikatu, GPU70 PASS i końcowa naprawa ForgeWorker75 asercji PASS. Raporty pierwotne zachowano; to dwa spójne snapshoty415 źródeł różniące się jednym komunikatem, nie pełna powtórka bieżącej wersji. [Akceptacja](../../output/resume-2026-10-16-reset6-acceptance.json), [checkpoint](../../output/window6-checkpoint.json). Dwa długie zestawy nie były uruchamiane.
 
 Ochrona maks.HP i widoczność nowych automatycznych celów są przygotowane w izolowanej kopii422 źródeł:32 profile oraz dwie natywne partie PASS. Nie zostały zintegrowane po osiągnięciu progu limitu. Także runner zachowujący PNG ma7+4 poprawne próby, ale pozostaje kandydatem. Zabezpieczone skrypty integracji i kolejność następnej sesji zapisano w stanie wznowienia. Nie powtarzać starszych zastosowanych patchy.
 
@@ -3164,7 +3164,7 @@ M0 obejmuje14 statycznych raportów,67 sprawdzonych plików instalacji i200 test
 
 ### M5/M11 — promocja ochrony HP, widoczności i artefaktów, 17.10.2026
 
-Przygotowany poprzednio kod został zastosowany z kontrolą bazowych hashy i kopią zapasową. Bonus maksymalnego HP wymaga posiadanych fizycznych przedmiotów; nowe cele automatyczne wymagają widoczności przez rzeczywistą geometrię wokseli/prefabów. Domyślne katalogi i balans pozostają wcześniejsze.32 profile głównej gry PASS na422 źródłach, następnie3 CPU/GPU PASS po dodaniu zachowania PNG w runnerze (423 źródła). Każdy przebieg source_changed=false, obrazy zostały zachowane bez błędów. [Akceptacja](output/reset7-promotion-acceptance.json), [archiwum](output/reset7-promotion-evidence.zip). Pełna aktualna regresja217CPU/72GPU trwa osobno. Inspektor zestawów stojaka jest odrębnym, niewdrożonym kandydatem. Cały plan pozostaje otwarty.
+Przygotowany poprzednio kod został zastosowany z kontrolą bazowych hashy i kopią zapasową. Bonus maksymalnego HP wymaga posiadanych fizycznych przedmiotów; nowe cele automatyczne wymagają widoczności przez rzeczywistą geometrię wokseli/prefabów. Domyślne katalogi i balans pozostają wcześniejsze.32 profile głównej gry PASS na422 źródłach, następnie3 CPU/GPU PASS po dodaniu zachowania PNG w runnerze (423 źródła). Każdy przebieg source_changed=false, obrazy zostały zachowane bez błędów. [Akceptacja](../../output/reset7-promotion-acceptance.json), [archiwum](../../output/reset7-promotion-evidence.zip). Pełna aktualna regresja217CPU/72GPU trwa osobno. Inspektor zestawów stojaka jest odrębnym, niewdrożonym kandydatem. Cały plan pozostaje otwarty.
 
 ### M5/M8 — inspektor zestawów, autorska muzyka i modele posiadanego sprzętu, 17.10.2026
 
@@ -3172,7 +3172,7 @@ Wdrożono wybór istniejących zestawów pustego stojaka przez normalny interfej
 
 Pięć oryginalnych nagrań reaguje na menu, budowę, falę i wynik. Stałe dwa odtwarzacze łagodnie zmieniają utwór i ściszają muzykę w pauzie; osobna zapisywana głośność nie zmienia efektów świata. Nie użyto próbek Castle Story ani zewnętrznych utworów. Reprodukcję PCM i manifest hashy sprawdza sześć testów.
 
-Pełna baza przed tym etapem:289PASS na423 źródłach. Połączony kandydat:44PASS na437 źródłach; główna integracja po wdrożeniu:14PASS na tym samym437-plikowym zestawie. Każdy przebieg source_changed=false. Bieżący katalog296 zestawów obejmuje220CPU,74GPU i2 długie; nie wykonano nowej pełnej regresji296 po promocji. [Wynik główny](output/resume-2026-10-17-reset7-post-combined.json), [źródła](output/reset7-applied-sources.zip), [dowody](output/reset7-main-post-promotion-evidence.zip). Cały plan nadal otwarty, w tym klasy, pociski, Conquest, sieć i edytor.
+Pełna baza przed tym etapem:289PASS na423 źródłach. Połączony kandydat:44PASS na437 źródłach; główna integracja po wdrożeniu:14PASS na tym samym437-plikowym zestawie. Każdy przebieg source_changed=false. Bieżący katalog296 zestawów obejmuje220CPU,74GPU i2 długie; nie wykonano nowej pełnej regresji296 po promocji. [Wynik główny](../../output/resume-2026-10-17-reset7-post-combined.json), [źródła](../../output/reset7-applied-sources.zip), [dowody](../../output/reset7-main-post-promotion-evidence.zip). Cały plan nadal otwarty, w tym klasy, pociski, Conquest, sieć i edytor.
 
 ### M5/M8 — przeniesienie modeli do scen .tscn i moduł walki wroga, 18.10.2026
 
@@ -3199,23 +3199,23 @@ W skrypcie scripts/worker_ai.gd zintegrowano walidację z WorkerRole.is_military
 - Zweryfikowano działanie testami: unit_order_test.gd, unit_order_physics_test.gd, unit_order_input_test.gd, combat_hostility_test.gd — wszystkie 4/4 PASS.
 ### M0 - licznik oczekiwania, 18.10.2026
 
-Osiem metod potwierdza przekazanie żądanej liczby, inicjalizację i porównanie starego licznika z postdekrementacją. Liczba sprawdzeń nie jest pomiarem sekund/klatek; kadencja runtime pozostaje nieznana. Pełna regresja czytników: 239 PASS, bez zmiany 32 fingerprintów. Indeks:15 raportów /67 plików instalacji. [Zakres i ograniczenia](../reference/REFERENCE_BEHAVIOR_WAITER.md), [testy](output/m0-behavior-waiter-tests.json).
+Osiem metod potwierdza przekazanie żądanej liczby, inicjalizację i porównanie starego licznika z postdekrementacją. Liczba sprawdzeń nie jest pomiarem sekund/klatek; kadencja runtime pozostaje nieznana. Pełna regresja czytników: 239 PASS, bez zmiany 32 fingerprintów. Indeks:15 raportów /67 plików instalacji. [Zakres i ograniczenia](../reference/REFERENCE_BEHAVIOR_WAITER.md), [testy](../../output/m0-behavior-waiter-tests.json).
 
 ### M0 - bramki zasięgu i staminy, 18.10.2026
 
-Pięć metod potwierdza różnicę między minimum odległości 3D a poziomym przedziałem MinRange/MaxRange, właściwe przeciążenie projekcji XZ i przepływ żądania wydania staminy do ograniczającego settera. To nie dowód udanego strzału, aktywacji klasy ani zużycia amunicji.260 testów czytników PASS,34 fingerprinty bez zmian; indeks16 raportów /67 plików instalacji. [Szczegóły i ograniczenia](../reference/REFERENCE_PROJECTILE_PARAMETERS.md), [regresja](output/m0-projectile-parameters-tests.json).
+Pięć metod potwierdza różnicę między minimum odległości 3D a poziomym przedziałem MinRange/MaxRange, właściwe przeciążenie projekcji XZ i przepływ żądania wydania staminy do ograniczającego settera. To nie dowód udanego strzału, aktywacji klasy ani zużycia amunicji.260 testów czytników PASS,34 fingerprinty bez zmian; indeks16 raportów /67 plików instalacji. [Szczegóły i ograniczenia](../reference/REFERENCE_PROJECTILE_PARAMETERS.md), [regresja](../../output/m0-projectile-parameters-tests.json).
 
 ### M0 - kolejność rzutów i lokalne rozliczenie amunicji, 18.10.2026
 
-Cztery metody potwierdzają kolejność jednostka/przedmiot/pocisk i lokalne AmmoCountGetter - 1 po wywołaniach tworzenia/Spawn na ścieżce końcowego true TryThrowBullet. Callback rodzica i runtime pozostają niezweryfikowane. Ograniczony dekoder literałów ma10 nowych testów; wszystkie czytniki290 PASS,36 fingerprintów bez zmian. Indeks17 raportów /67 plików. [Zakres](../reference/REFERENCE_PROJECTILE_FIRING.md), [testy](output/m0-projectile-firing-tests.json).
+Cztery metody potwierdzają kolejność jednostka/przedmiot/pocisk i lokalne AmmoCountGetter - 1 po wywołaniach tworzenia/Spawn na ścieżce końcowego true TryThrowBullet. Callback rodzica i runtime pozostają niezweryfikowane. Ograniczony dekoder literałów ma10 nowych testów; wszystkie czytniki290 PASS,36 fingerprintów bez zmian. Indeks17 raportów /67 plików. [Zakres](../reference/REFERENCE_PROJECTILE_FIRING.md), [testy](../../output/m0-projectile-firing-tests.json).
 
 ### M0 - półkroki grawitacji i bramki ruchu pocisku, 18.10.2026
 
-Siedem metod potwierdza pobranie G z Physics.gravity.y, kolejność dwóch zapisów HalfG*delta przez ref, kopię aktualizowanej prędkości, kontrolę kolizji przed Move i osobne ścieżki magic/Rigidbody. Nie przyjęto liczbowej grawitacji ani częstotliwości runtime; rekonstrukcja czasu lotu i samo rozwiązywanie kolizji pozostają otwarte.314 testów PASS,38 fingerprintów bez zmian, indeks18 raportów /67 plików instalacji. [Zakres](../reference/REFERENCE_PROJECTILE_MOTION.md), [testy](output/m0-projectile-motion-tests.json).
+Siedem metod potwierdza pobranie G z Physics.gravity.y, kolejność dwóch zapisów HalfG*delta przez ref, kopię aktualizowanej prędkości, kontrolę kolizji przed Move i osobne ścieżki magic/Rigidbody. Nie przyjęto liczbowej grawitacji ani częstotliwości runtime; rekonstrukcja czasu lotu i samo rozwiązywanie kolizji pozostają otwarte.314 testów PASS,38 fingerprintów bez zmian, indeks18 raportów /67 plików instalacji. [Zakres](../reference/REFERENCE_PROJECTILE_MOTION.md), [testy](../../output/m0-projectile-motion-tests.json).
 
 ### M0 - nazwane fakty z wiązaniem źródeł, 18.10.2026
 
-Generator łączy235 wpisów dziedzinowych z18 raportów i67 sprawdzonych plików, zachowując JSON Pointer, hash, surowe poddrzewo statyczne i oddzielny pomiar runtime null. Nie jest to liczba unikalnych elementów ani ukończenie planu. Wszystkie czytniki/generatory334 PASS,40 fingerprintów bez zmian. [Katalog i ograniczenia](../reference/REFERENCE_FACTS.md), [regresja](output/m0-reference-facts-tests.json). Domyślne dane gry i dotychczasowy45-wpisowy katalog prototypu pozostały niezmienione.
+Generator łączy235 wpisów dziedzinowych z18 raportów i67 sprawdzonych plików, zachowując JSON Pointer, hash, surowe poddrzewo statyczne i oddzielny pomiar runtime null. Nie jest to liczba unikalnych elementów ani ukończenie planu. Wszystkie czytniki/generatory334 PASS,40 fingerprintów bez zmian. [Katalog i ograniczenia](../reference/REFERENCE_FACTS.md), [regresja](../../output/m0-reference-facts-tests.json). Domyślne dane gry i dotychczasowy45-wpisowy katalog prototypu pozostały niezmienione.
 
 ### M5/M8 - dodatkowy fizyczny cykl klasy i zwarty HUD, 18.10.2026
 
@@ -3223,11 +3223,11 @@ Po pełnej bazie294 PASS/442 źródła wdrożono opcjonalny zestaw halabardnika 
 
 Podczas QA znaleziono nakładanie statusu/minimapy na rozkazy przy dużej skali. Zwarty układ zachowuje przyciski rozkazów, logistykę i pełny tooltip grupy; pasek dużych narzędzi wraca po wyczyszczeniu wyboru lub wyborze bloku. Kandydat20 PASS/447, główna integracja10 PASS/447. Test133 asercji obejmuje dwa żądane rozmiary okna, cztery skale, separację paneli i prawdziwe kliknięcia. [Zakres](../ui/COMPACT_UNIT_HUD.md).
 
-Najnowsza akceptacja298 profili miesza442/446/447 źródeł; nie jest pełnym przebiegiem bieżących300 zestawów. Dwa długie zestawy nie były ponawiane. [Raport](output/resume-2026-10-18-reset8-acceptance.json), [źródła](output/reset8-applied-sources.zip), [dowody](output/reset8-main-integration-evidence.zip). Cały plan pozostaje otwarty.
+Najnowsza akceptacja298 profili miesza442/446/447 źródeł; nie jest pełnym przebiegiem bieżących300 zestawów. Dwa długie zestawy nie były ponawiane. [Raport](../../output/resume-2026-10-18-reset8-acceptance.json), [źródła](../../output/reset8-applied-sources.zip), [dowody](../../output/reset8-main-integration-evidence.zip). Cały plan pozostaje otwarty.
 
 ### M0 - zapisana domyślna grawitacja projektu, 18.10.2026
 
-PhysicsManager z globalgamemanagers przechowuje m_Gravity=(0,-9.8100004196167,0). To dokładny float32 domyślnych ustawień projektu, nie pomiar runtime ani dowód braku nadpisań przed inicjalizacją pocisku. Nie zmieniono fizyki Blockhold. Wszystkie czytniki/generatory348 PASS,42 fingerprinty bez zmian; indeks19 raportów/68 plików i236 nazwanych wpisów statycznych. [Zakres](../reference/REFERENCE_PHYSICS_SETTINGS.md), [testy](output/m0-physics-settings-tests.json).
+PhysicsManager z globalgamemanagers przechowuje m_Gravity=(0,-9.8100004196167,0). To dokładny float32 domyślnych ustawień projektu, nie pomiar runtime ani dowód braku nadpisań przed inicjalizacją pocisku. Nie zmieniono fizyki Blockhold. Wszystkie czytniki/generatory348 PASS,42 fingerprinty bez zmian; indeks19 raportów/68 plików i236 nazwanych wpisów statycznych. [Zakres](../reference/REFERENCE_PHYSICS_SETTINGS.md), [testy](../../output/m0-physics-settings-tests.json).
 
 
 ### M5 — pierwszy kontakt odcinka i wspólna kapsuła, 18.10.2026
@@ -3236,29 +3236,29 @@ Wdrożono skończoną geometrię kapsuł w rzeczywistym zaznaczaniu oraz najbli�
 
 ### M0 — inicjalizacja i obsługa kontaktu pocisku, 18.10.2026
 
-Dwanaście statycznie zweryfikowanych metod opisuje wybór AttackTemplate, bramki serwera/sojuszników/samego strzelca i rozdzielenie Apply od późniejszego odzysku. ComputeFlightDuration używa pełnego przemieszczenia3D w liczniku, a prędkościXZ w mianowniku; nie zamieniono tego w pomiar czasu.375 testów czytników PASS,44 niezmienione źródła,20 raportów/68 plików/248 nazwanych wpisów. Wersja gry, damage runtime i fizyczna amunicja pozostają otwarte. [Zakres](../reference/REFERENCE_PROJECTILE_CONTACT.md), [regresja](output/m0-projectile-contact-tests.json).
+Dwanaście statycznie zweryfikowanych metod opisuje wybór AttackTemplate, bramki serwera/sojuszników/samego strzelca i rozdzielenie Apply od późniejszego odzysku. ComputeFlightDuration używa pełnego przemieszczenia3D w liczniku, a prędkościXZ w mianowniku; nie zamieniono tego w pomiar czasu.375 testów czytników PASS,44 niezmienione źródła,20 raportów/68 plików/248 nazwanych wpisów. Wersja gry, damage runtime i fizyczna amunicja pozostają otwarte. [Zakres](../reference/REFERENCE_PROJECTILE_CONTACT.md), [regresja](../../output/m0-projectile-contact-tests.json).
 
 
 ### M0 — bazowe szablony i przepływ obrażeń pocisku, 18/19.10.2026
 
-Osiem metod potwierdza dziewięć inicjalnych szablonów, zapis referencji ataku, bazowe damage oraz FloorToInt po kolejnych mnożnikach odbiorcy i CombatRules przed ReceiveAttack. Arrow ma początkowe damage20, a Bolt45; to nie jest pomiar utraty HP ani Weapon.Power. Bieżące mnożniki, późniejsze zapisy i końcowy odbiorca pozostają otwarte.398 testów PASS/46 źródeł bez zmian;21 raportów/68 plików/256 nazwanych wpisów. [Zakres](../reference/REFERENCE_PROJECTILE_DAMAGE.md), [regresja](output/m0-projectile-damage-tests.json). Domyślne dane gry nie zostały zmienione.
+Osiem metod potwierdza dziewięć inicjalnych szablonów, zapis referencji ataku, bazowe damage oraz FloorToInt po kolejnych mnożnikach odbiorcy i CombatRules przed ReceiveAttack. Arrow ma początkowe damage20, a Bolt45; to nie jest pomiar utraty HP ani Weapon.Power. Bieżące mnożniki, późniejsze zapisy i końcowy odbiorca pozostają otwarte.398 testów PASS/46 źródeł bez zmian;21 raportów/68 plików/256 nazwanych wpisów. [Zakres](../reference/REFERENCE_PROJECTILE_DAMAGE.md), [regresja](../../output/m0-projectile-damage-tests.json). Domyślne dane gry nie zostały zmienione.
 
 
 ### M0 — powiązany callback i stan amunicji, 18/19.10.2026
 
-Cztery metody wiążą opcjonalny callback ProjectileWeapon ze stanem CharacterState poprzez sprawdzony cel ldftn, sygnaturę i RVA. Płaska nazwa anonimowa nie wystarcza. Potwierdzono kolejność wywołania settera sieciowego ammoCount, późniejszego odczytu updateId i przekazania wartości+1. Nie potwierdzono fizycznych strzał, uzupełniania ani semantyki9999999.422 testy czytników PASS/49 niezmienionych źródeł;22 raporty/68 plików/260 nazwanych wpisów. [Zakres](../reference/REFERENCE_PROJECTILE_AMMO.md), [regresja](output/m0-projectile-ammo-tests.json). Domyślna zawartość gry pozostała wcześniejsza.
+Cztery metody wiążą opcjonalny callback ProjectileWeapon ze stanem CharacterState poprzez sprawdzony cel ldftn, sygnaturę i RVA. Płaska nazwa anonimowa nie wystarcza. Potwierdzono kolejność wywołania settera sieciowego ammoCount, późniejszego odczytu updateId i przekazania wartości+1. Nie potwierdzono fizycznych strzał, uzupełniania ani semantyki9999999.422 testy czytników PASS/49 niezmienionych źródeł;22 raporty/68 plików/260 nazwanych wpisów. [Zakres](../reference/REFERENCE_PROJECTILE_AMMO.md), [regresja](../../output/m0-projectile-ammo-tests.json). Domyślna zawartość gry pozostała wcześniejsza.
 
 
 ### M0 — krokowy raycast i fizykalizacja, 19.10.2026
 
-Sześć metod wiąże konkretne generyczne przeciążenie kolizji z wywołującym je kodem, potwierdza pełne kroki1/(|velocity|+Abs(G)), pojedynczy Raycast na odcinek i brak skracania ostatniego kroku. Wynik odrzucony przez predykat nie jest ponownie szukany w tym samym odcinku. Physicalize włącza kolider/Rigidbody i wyłącza zachowanie pocisku; nie dowodzi to transportowanego zasobu lub odzysku magazynowego. Inicjalizatory Power50/MinRange0.5/MaxRange80 sprzed konstruktora bazowego nie stają się parametrami runtime.446 testów PASS/51 niezmienionych źródeł;23 raporty/68 plików/266 nazwanych wpisów. [Zakres](../reference/REFERENCE_PROJECTILE_RESOLUTION.md), [regresja](output/m0-projectile-resolution-tests.json). Domyślna gra pozostała wcześniejsza.
+Sześć metod wiąże konkretne generyczne przeciążenie kolizji z wywołującym je kodem, potwierdza pełne kroki1/(|velocity|+Abs(G)), pojedynczy Raycast na odcinek i brak skracania ostatniego kroku. Wynik odrzucony przez predykat nie jest ponownie szukany w tym samym odcinku. Physicalize włącza kolider/Rigidbody i wyłącza zachowanie pocisku; nie dowodzi to transportowanego zasobu lub odzysku magazynowego. Inicjalizatory Power50/MinRange0.5/MaxRange80 sprzed konstruktora bazowego nie stają się parametrami runtime.446 testów PASS/51 niezmienionych źródeł;23 raporty/68 plików/266 nazwanych wpisów. [Zakres](../reference/REFERENCE_PROJECTILE_RESOLUTION.md), [regresja](../../output/m0-projectile-resolution-tests.json). Domyślna gra pozostała wcześniejsza.
 
 
 ### M5/M8 — opłacony pocisk i rzeczywisty cykl odzysku, 19.10.2026
 
 Wdrożono opcjonalnego łucznika2 i autorytatywny lot oryginalnej fizycznej strzały: normalne dostawy, uzbrojenie, Attack, najbliższy kontakt, obrażenia typowane, drop/oczekiwanie puli i ponowne zebranie/uzbrojenie/strzał. Save/Load, śmierć/powrót, pauza i błędne dane zachowują rozłączność ID. Widoczny licznik amunicji i cztery skale prawdziwego selektora przeszły GPU. Domyślna zawartość i balans pozostały wcześniejsze; jednorundowy profil fixture nie jest pomiarem referencji.
 
-Baza301 PASS/451 źródeł; kandydat53 najnowsze profile przy identycznej produkcji i jawnej różnicy jednego rozszerzonego testu; główna integracja10 PASS/464. Każdy surowy raport source_changed=false.306 najnowszych profili głównych miesza451/464 źródła i nie jest pełnym aktualnym przebiegiem308 zestawów. Dwa długie zestawy nieponowione. [Zakres i ograniczenia](../combat/PROJECTILE_LIFECYCLE.md), [akceptacja](output/resume-2026-10-18-reset9-acceptance.json). Cały plan, pełne klasy/content, Conquest, sieć i edytor pozostają otwarte.
+Baza301 PASS/451 źródeł; kandydat53 najnowsze profile przy identycznej produkcji i jawnej różnicy jednego rozszerzonego testu; główna integracja10 PASS/464. Każdy surowy raport source_changed=false.306 najnowszych profili głównych miesza451/464 źródła i nie jest pełnym aktualnym przebiegiem308 zestawów. Dwa długie zestawy nieponowione. [Zakres i ograniczenia](../combat/PROJECTILE_LIFECYCLE.md), [akceptacja](../../output/resume-2026-10-18-reset9-acceptance.json). Cały plan, pełne klasy/content, Conquest, sieć i edytor pozostają otwarte.
 
 
 ### M5/M7 - koszt kontaktów i odtworzenie podczas publikacji trafienia, 19.10.2026
@@ -3274,7 +3274,7 @@ Cztery zamknięte metody wiążą162 symbole z parami Factory/Name i sprawdzonym
 
 Wdrożono nową generację roślin, dwa fizyczne włókna ze zbioru, odzysk strefy leśnej i jedno aktywne roszczenie pracownika. Krosno200 budowane za dwie deski daje linę lub tkaninę za10 włókien/work10; oba produkty zachowują ID przez magazyn i Save/Load. CUSTOM15 i stare receptury pozostają zgodne. Osiem filtrów i prawdziwy selektor przy czterech skalach przeszły GPU. Statyczne proporcje nie oznaczają czasu runtime; koszt i geometria są autorskie.
 
-Pełny kandydat235CPU+79GPU PASS, następnie główna integracja9CPU+4GPU PASS na tych samych476 źródłach. Eksport51 rekordów, dwa długie benchmarki nieponowione; zachowano diagnostykę ostrzeżeń ObjectDB i formatowania importera. [Zakres](../economy/FIBER_PRODUCTION.md), [odbiór](output/resume-2026-10-19-reset11-acceptance.json). Następny przyrost to warsztat i Bow/Quiver/Cap. Domyślnie nadal tylko rycerz; M3 oraz cały plan pozostają otwarte.
+Pełny kandydat235CPU+79GPU PASS, następnie główna integracja9CPU+4GPU PASS na tych samych476 źródłach. Eksport51 rekordów, dwa długie benchmarki nieponowione; zachowano diagnostykę ostrzeżeń ObjectDB i formatowania importera. [Zakres](../economy/FIBER_PRODUCTION.md), [odbiór](../../output/resume-2026-10-19-reset11-acceptance.json). Następny przyrost to warsztat i Bow/Quiver/Cap. Domyślnie nadal tylko rycerz; M3 oraz cały plan pozostają otwarte.
 
 ### M0 — lokalne zużycie paliwa pieca, 19.10.2026
 
@@ -3282,19 +3282,19 @@ Sześć zamkniętych metod potwierdza wybór orangeCrystal, pojedynczy wybrany o
 
 ### M3 — normalny Warsztat i trzy produkty zestawu,19.10.2026
 
-Warsztat201 budowany za2 deski realizuje trzy receptury work10: deska+lina→łuk, deska→kołczan, tkanina→czapka. Zestaw oznacza3 zwykłe zlecenia, bez syntetycznego przedmiotu i bez darmowej klasy. Native obejmuje rzeczywiste zależności od20 włókien przez Krosno, opłacenie obu stanowisk, odrębne ID oraz Save/Load i cztery skale selektora. Pełny kandydat238CPU+81GPU PASS, następnie9CPU+4GPU głównej integracji PASS/482 identyczne źródła; eksport58. Dwa długie zestawy nieponowione. [Zakres](../economy/WORKBENCH_PRODUCTION.md), [odbiór](output/resume-2026-10-19-reset12-acceptance.json). Domyślnie nadal rycerz; piec, amunicja, pełne klasy i cały plan otwarte.
+Warsztat201 budowany za2 deski realizuje trzy receptury work10: deska+lina→łuk, deska→kołczan, tkanina→czapka. Zestaw oznacza3 zwykłe zlecenia, bez syntetycznego przedmiotu i bez darmowej klasy. Native obejmuje rzeczywiste zależności od20 włókien przez Krosno, opłacenie obu stanowisk, odrębne ID oraz Save/Load i cztery skale selektora. Pełny kandydat238CPU+81GPU PASS, następnie9CPU+4GPU głównej integracji PASS/482 identyczne źródła; eksport58. Dwa długie zestawy nieponowione. [Zakres](../economy/WORKBENCH_PRODUCTION.md), [odbiór](../../output/resume-2026-10-19-reset12-acceptance.json). Domyślnie nadal rycerz; piec, amunicja, pełne klasy i cały plan otwarte.
 
-Aktualizacja widoczności zapasów19.10.2026: ograniczone wiersze nowych materiałów i pełne podpowiedzi, 9 profili kandydata+3 głównej integracji PASS/483 źródła. Native88kontroli obejmuje3 rozdzielczości×4 skale, rzeczywiste towary i hover oraz niezmienność ID/intencji. Poprzednie pełne319 wykonano na482 źródłach; nie deklaruje się pełnej aktualnej macierzy322 ani ponowienia2long. [Odbiór](output/resume-2026-10-19-reset12-stock-summary-acceptance.json). Cały plan pozostaje otwarty.
+Aktualizacja widoczności zapasów19.10.2026: ograniczone wiersze nowych materiałów i pełne podpowiedzi, 9 profili kandydata+3 głównej integracji PASS/483 źródła. Native88kontroli obejmuje3 rozdzielczości×4 skale, rzeczywiste towary i hover oraz niezmienność ID/intencji. Poprzednie pełne319 wykonano na482 źródłach; nie deklaruje się pełnej aktualnej macierzy322 ani ponowienia2long. [Odbiór](../../output/resume-2026-10-19-reset12-stock-summary-acceptance.json). Cały plan pozostaje otwarty.
 
 
 ### M3 — niskie fizyczne zwroty i pozycje escrow,19.10.2026
 
-Wdrożono planowanie przy połączonych podporach dla anulowania i snapshotu. Oryginalne ID pozostają jednokrotne; planowanie nie tworzy zasobów. Native14kamieni i15kontraktów geometrii,323 zwykłe profile kandydata oraz8 głównej integracji PASS/486 źródeł. Trzy zbyt krótkie timeouty300s zachowano, prawidłowe900s na tych samych źródłach PASS. Nie gwarantuje to odzysku przy braku miejsca/grafu. [Zakres](../economy/REFUND_PLACEMENT.md), [odbiór](output/resume-2026-10-19-reset13-refund-acceptance.json). Piec i domyślna dodatkowa klasa wciąż w prywatnym kandydacie; cały plan otwarty.
+Wdrożono planowanie przy połączonych podporach dla anulowania i snapshotu. Oryginalne ID pozostają jednokrotne; planowanie nie tworzy zasobów. Native14kamieni i15kontraktów geometrii,323 zwykłe profile kandydata oraz8 głównej integracji PASS/486 źródeł. Trzy zbyt krótkie timeouty300s zachowano, prawidłowe900s na tych samych źródłach PASS. Nie gwarantuje to odzysku przy braku miejsca/grafu. [Zakres](../economy/REFUND_PLACEMENT.md), [odbiór](../../output/resume-2026-10-19-reset13-refund-acceptance.json). Piec i domyślna dodatkowa klasa wciąż w prywatnym kandydacie; cały plan otwarty.
 
 
 ### M3/M5 — normalny piec i rzeczywiście opłacony halabardnik,19.10.2026
 
-Wdrożono wspólnie końcowy snapshot505: naturalne paliwo214 tylko w nowych światach, piec202 za4kamienie,10rudy+2paliwa→żelazo215 i10kamieni+5paliwa→szkło216. Autorskie2s/jednostkę i operator nie są pomiarem referencji. Intencjav5 chroni opłacone automatyczne ciepło przez pauzę/odczyt i wiąże je ze stabilną intencją/polityką/blueprintem/stojakiem. Warsztat wytwarza halabardę217 i kapalin218; oba fizyczne przedmioty są wymagane przez zwykły stojak i domyślną klasę3. Bez nowego referencyjnego HP/pancerza i bez amunicji/łucznika.337 końcowych profili kandydata PASS/505, osobno333 pieca/501 i28 głównej integracji/505, eksport69;2long nieponowione. Poprzedni surowy problem utraty autoheat i audyt normalnych zachowano, oba naprawiono. Nie promowano osobnego pośredniegoH501. [Piec](../economy/FURNACE_PRODUCTION.md), [klasa](../economy/HALBERDIER_PRODUCTION.md), [odbiór](output/resume-2026-10-19-reset13-furnace-class-acceptance.json). Cały M3/M5 oraz plan nadal otwarte.
+Wdrożono wspólnie końcowy snapshot505: naturalne paliwo214 tylko w nowych światach, piec202 za4kamienie,10rudy+2paliwa→żelazo215 i10kamieni+5paliwa→szkło216. Autorskie2s/jednostkę i operator nie są pomiarem referencji. Intencjav5 chroni opłacone automatyczne ciepło przez pauzę/odczyt i wiąże je ze stabilną intencją/polityką/blueprintem/stojakiem. Warsztat wytwarza halabardę217 i kapalin218; oba fizyczne przedmioty są wymagane przez zwykły stojak i domyślną klasę3. Bez nowego referencyjnego HP/pancerza i bez amunicji/łucznika.337 końcowych profili kandydata PASS/505, osobno333 pieca/501 i28 głównej integracji/505, eksport69;2long nieponowione. Poprzedni surowy problem utraty autoheat i audyt normalnych zachowano, oba naprawiono. Nie promowano osobnego pośredniegoH501. [Piec](../economy/FURNACE_PRODUCTION.md), [klasa](../economy/HALBERDIER_PRODUCTION.md), [odbiór](../../output/resume-2026-10-19-reset13-furnace-class-acceptance.json). Cały M3/M5 oraz plan nadal otwarte.
 
 
 ### M8 - opłacone wyposażenie w poradniku i dostępność paneli,20.10.2026
@@ -3304,12 +3304,12 @@ Poradnik pokazuje zwykły łańcuch halabardnika, a przezbrajanie opisuje komple
 
 ### M3/M5 - Kowadło i opłacony pełny zestaw rycerza,20.10.2026
 
-Zwykłe Kowadło203 kosztuje autorskie2kamienie+1sztabkę i oferuje miecz/tarczę/hełm/koło z żelaza według statycznych proporcji work10/10/10/6. Wariant knight.complete wymaga trzech realnych przedmiotów; stara Kuźnia i knight.sword zachowują koszty oraz zapis. Bez wymyślonych bonusów HP/pancerza. Native91surowców obejmuje siedem wytopów, rzeczywistą budowę, produkcję, dojście, walkę, dwa częściowe odczyty, zwrot i śmierć.340 aktualnych profili przy identycznej produkcji i jawnej różnicy czterech poprawionych fixture liczby prefabów, ikon, paginacji i testowego materiału,13 głównych PASS/509, eksport78. Nie twierdzi się, że340to jeden pełny snapshot końcowy. [Zakres](../economy/ANVIL_PRODUCTION.md), [odbiór](output/resume-2026-10-20-reset14-anvil-acceptance.json). Cały plan otwarty.
+Zwykłe Kowadło203 kosztuje autorskie2kamienie+1sztabkę i oferuje miecz/tarczę/hełm/koło z żelaza według statycznych proporcji work10/10/10/6. Wariant knight.complete wymaga trzech realnych przedmiotów; stara Kuźnia i knight.sword zachowują koszty oraz zapis. Bez wymyślonych bonusów HP/pancerza. Native91surowców obejmuje siedem wytopów, rzeczywistą budowę, produkcję, dojście, walkę, dwa częściowe odczyty, zwrot i śmierć.340 aktualnych profili przy identycznej produkcji i jawnej różnicy czterech poprawionych fixture liczby prefabów, ikon, paginacji i testowego materiału,13 głównych PASS/509, eksport78. Nie twierdzi się, że340to jeden pełny snapshot końcowy. [Zakres](../economy/ANVIL_PRODUCTION.md), [odbiór](../../output/resume-2026-10-20-reset14-anvil-acceptance.json). Cały plan otwarty.
 
 
 ### M8 - widoczny opłacony postęp i sterowanie zapotrzebowaniem,20.10.2026
 
-Kolejka pokazuje osobny wskaźnik etapów/procentu wypalania oraz faktycznie zużyte paliwo w podpowiedzi. Automatyczny składnik nie oferuje odrzucanych przez backend przycisków; kieruje do sterującego zapotrzebowania. Pauza i odczyt polityki zachowują widoczny postęp bez zmiany symulacji.23 aktualne profile kandydata przy identycznej produkcji i dwóch jawnych różnicach fixture prefabów oraz zapasów oraz7 głównych PASS/513; cztery skale i rzeczywiste kliknięcia, widoczność panelu po Load i geometria nieucinającego się wskaźnika. Katalog78 nadal aktualny; pełnej343 ani2long nie ponawiano. [Zakres](../economy/PAID_PRODUCTION_PROGRESS.md), [odbiór](output/resume-2026-10-20-reset14-production-progress-acceptance.json). Cały plan otwarty.
+Kolejka pokazuje osobny wskaźnik etapów/procentu wypalania oraz faktycznie zużyte paliwo w podpowiedzi. Automatyczny składnik nie oferuje odrzucanych przez backend przycisków; kieruje do sterującego zapotrzebowania. Pauza i odczyt polityki zachowują widoczny postęp bez zmiany symulacji.23 aktualne profile kandydata przy identycznej produkcji i dwóch jawnych różnicach fixture prefabów oraz zapasów oraz7 głównych PASS/513; cztery skale i rzeczywiste kliknięcia, widoczność panelu po Load i geometria nieucinającego się wskaźnika. Katalog78 nadal aktualny; pełnej343 ani2long nie ponawiano. [Zakres](../economy/PAID_PRODUCTION_PROGRESS.md), [odbiór](../../output/resume-2026-10-20-reset14-production-progress-acceptance.json). Cały plan otwarty.
 
 
 ### M0/M11 — wspólny dostęp regresji do pulpitu GPU,20.10.2026
@@ -3319,17 +3319,17 @@ Runner rezerwuje nazwany mutex dla zestawów graficznych, również przy wyborze
 
 ### M3 — rzeczywisty Warsztat mechaniczny i trzy produkty,20.10.2026
 
-Warsztat204 kosztuje autorskie2deski+2sztabki. Trzy receptury statyczne work10 tworzą oddzielne kuszę, zasobnik i czapkę; zestaw uruchamia trzy zlecenia. Brak domyślnej klasy i amunicji. Pełne346 kandydata i10 głównych PASS/518, eksport85;2long nieponowione. [Zakres](../economy/MACHINE_SHOP_PRODUCTION.md), [odbiór](output/resume-2026-10-20-reset15-machine-shop-acceptance.json). Cały plan otwarty.
+Warsztat204 kosztuje autorskie2deski+2sztabki. Trzy receptury statyczne work10 tworzą oddzielne kuszę, zasobnik i czapkę; zestaw uruchamia trzy zlecenia. Brak domyślnej klasy i amunicji. Pełne346 kandydata i10 głównych PASS/518, eksport85;2long nieponowione. [Zakres](../economy/MACHINE_SHOP_PRODUCTION.md), [odbiór](../../output/resume-2026-10-20-reset15-machine-shop-acceptance.json). Cały plan otwarty.
 
 
 ### M4/M8 — normalny most linowy i dostępny zwarty katalog,20.10.2026
 
-Most205 wymaga3desek+2lin oraz dwóch niezależnie opartych końców. Autorskie3×1×1 i podłoga0.15m. Natywna budowa nad pustką, pięć fizycznych składników, przejścia i odczyty w czterech obrotach oraz zawalenie i dokładny odzysk.20 spójnych profili kandydata i6 głównych PASS/522; naprawiono też rzeczywiste przycięcie kafelka w zwartym katalogu przy skali1.5, eksport86; nie deklaruje się pełnej349. [Zakres](../world/ROPE_BRIDGE_CONTENT.md), [odbiór](output/resume-2026-10-20-reset15-rope-bridge-acceptance.json). Cały plan otwarty.
+Most205 wymaga3desek+2lin oraz dwóch niezależnie opartych końców. Autorskie3×1×1 i podłoga0.15m. Natywna budowa nad pustką, pięć fizycznych składników, przejścia i odczyty w czterech obrotach oraz zawalenie i dokładny odzysk.20 spójnych profili kandydata i6 głównych PASS/522; naprawiono też rzeczywiste przycięcie kafelka w zwartym katalogu przy skali1.5, eksport86; nie deklaruje się pełnej349. [Zakres](../world/ROPE_BRIDGE_CONTENT.md), [odbiór](../../output/resume-2026-10-20-reset15-rope-bridge-acceptance.json). Cały plan otwarty.
 
 
 ### M5 — kilka osobno opłaconych pocisków,20.10.2026
 
-Opcjonalny katalogv6 obsługuje do4 osobnych ID amunicji. Strzał zużywa jeden oryginalny przedmiot, zachowuje pozostałe i trwały sprzęt. PartialLoad, zwrot/śmierć, cztery realne strzały, widoczny licznik przy4skalach i pełny fizyczny odzysk/przezbrojenie PASS.21 spójnych profili kandydata+6 głównych/525, świeży eksport86. Domyślna zawartość i parametry referencji bez zmian; pełne352 nieponowione. [Zakres](../economy/AMMUNITION_CAPACITY.md), [odbiór](output/resume-2026-10-20-reset15-ammunition-capacity-acceptance.json). Cały plan otwarty.
+Opcjonalny katalogv6 obsługuje do4 osobnych ID amunicji. Strzał zużywa jeden oryginalny przedmiot, zachowuje pozostałe i trwały sprzęt. PartialLoad, zwrot/śmierć, cztery realne strzały, widoczny licznik przy4skalach i pełny fizyczny odzysk/przezbrojenie PASS.21 spójnych profili kandydata+6 głównych/525, świeży eksport86. Domyślna zawartość i parametry referencji bez zmian; pełne352 nieponowione. [Zakres](../economy/AMMUNITION_CAPACITY.md), [odbiór](../../output/resume-2026-10-20-reset15-ammunition-capacity-acceptance.json). Cały plan otwarty.
 
 
 ### M0/M11 — globalny wynik regresji i zmiana źródeł,20.10.2026
@@ -3339,47 +3339,47 @@ Runner nie zwraca już sukcesu całego przebiegu przy source_changed=true. Globa
 
 ### M7 — koszt trasy liczony raz w jednej rezerwacji partii,21.10.2026
 
-Kompletna partia ponownie wykorzystuje koszt drogi tego samego fizycznego przedmiotu tylko w obrębie bieżącej, synchronicznej próby. Następne wywołanie ponownie sprawdza drogi.20 profili kandydata+8 głównych PASS/525; świeży eksport86. [Zakres](../economy/WAREHOUSE_ROUTE_CACHE.md), [odbiór](output/resume-2026-10-21-reset16-route-cache-acceptance.json). Cały plan otwarty.
+Kompletna partia ponownie wykorzystuje koszt drogi tego samego fizycznego przedmiotu tylko w obrębie bieżącej, synchronicznej próby. Następne wywołanie ponownie sprawdza drogi.20 profili kandydata+8 głównych PASS/525; świeży eksport86. [Zakres](../economy/WAREHOUSE_ROUTE_CACHE.md), [odbiór](../../output/resume-2026-10-21-reset16-route-cache-acceptance.json). Cały plan otwarty.
 
 
 ### M3 — Laboratorium i odrębny pomarańczowy kryształ,21.10.2026
 
-Normalne Laboratorium206, naturalny pomarańczowy kryształ225 oraz osobno opłacone plecak226 i czepek227.30 spójnych profili kandydata+11 głównych PASS/530, eksport92. Brak normalnej klasy alchemika i działania materiałów wybuchowych. [Zakres](../economy/LABORATORY_PRODUCTION.md), [odbiór](output/resume-2026-10-21-reset16-laboratory-acceptance.json). Cały plan otwarty.
+Normalne Laboratorium206, naturalny pomarańczowy kryształ225 oraz osobno opłacone plecak226 i czepek227.30 spójnych profili kandydata+11 głównych PASS/530, eksport92. Brak normalnej klasy alchemika i działania materiałów wybuchowych. [Zakres](../economy/LABORATORY_PRODUCTION.md), [odbiór](../../output/resume-2026-10-21-reset16-laboratory-acceptance.json). Cały plan otwarty.
 
 
 ### M11 - nazwy i informacje o zapisach,21.10.2026
 
-Własne nazwy trzech slotów i zweryfikowany podgląd pliku w menu/pauzie, bez zmiany bajtów zapisanej rozgrywki. Kontrole błędu preferencji, kopii i uszkodzenia oraz rzeczywiste kliknięcia/Escape przy4 skalach.10 profili kandydata+10 integracji PASS/532; eksport92. Miniatury i cały plan pozostają otwarte. [Zakres](../system/SAVE_SLOT_DETAILS.md), [odbiór](output/resume-2026-10-21-reset17-save-details-acceptance.json).
+Własne nazwy trzech slotów i zweryfikowany podgląd pliku w menu/pauzie, bez zmiany bajtów zapisanej rozgrywki. Kontrole błędu preferencji, kopii i uszkodzenia oraz rzeczywiste kliknięcia/Escape przy4 skalach.10 profili kandydata+10 integracji PASS/532; eksport92. Miniatury i cały plan pozostają otwarte. [Zakres](../system/SAVE_SLOT_DETAILS.md), [odbiór](../../output/resume-2026-10-21-reset17-save-details-acceptance.json).
 
 
 ### M0 - rzeczywiste podparcie mostu w ogólnym teście budowania,21.10.2026
 
-Poprawiono fixture o dwa rzeczywiste boczne przyczółki, zachowując481 dotychczasowych asercji i dodając8 kontroli podłoża. Sonda489 kontroli i3 główne zestawy PASS/532; kod gry bez zmian. Pełny starszy przebieg z pierwotną porażką pozostaje zachowany. [Zakres](../world/BUILDING_SUPPORT_FIXTURES.md), [odbiór](output/resume-2026-10-21-reset17-building-support-acceptance.json). Cały plan otwarty.
+Poprawiono fixture o dwa rzeczywiste boczne przyczółki, zachowując481 dotychczasowych asercji i dodając8 kontroli podłoża. Sonda489 kontroli i3 główne zestawy PASS/532; kod gry bez zmian. Pełny starszy przebieg z pierwotną porażką pozostaje zachowany. [Zakres](../world/BUILDING_SUPPORT_FIXTURES.md), [odbiór](../../output/resume-2026-10-21-reset17-building-support-acceptance.json). Cały plan otwarty.
 
 
 ### M3 - rzeczywisty łańcuch surowców trzech stanowisk,21.10.2026
 
-Dodano spójny fizyczny test Krosno–Piec–Laboratorium:130 surowców, bez gotowego szkła i tkaniny, opłacone trzy stacje, automatyczne zależności, częściowy odczyt ciepła i dwa końcowe produkty. Kod gry bez zmian. 2 profili kandydata+2 głównych PASS/534; eksport92. [Zakres](../economy/LABORATORY_RAW_CHAIN.md), [odbiór](output/resume-2026-10-21-reset17-raw-chain-acceptance.json). Cały plan pozostaje otwarty.
+Dodano spójny fizyczny test Krosno–Piec–Laboratorium:130 surowców, bez gotowego szkła i tkaniny, opłacone trzy stacje, automatyczne zależności, częściowy odczyt ciepła i dwa końcowe produkty. Kod gry bez zmian. 2 profili kandydata+2 głównych PASS/534; eksport92. [Zakres](../economy/LABORATORY_RAW_CHAIN.md), [odbiór](../../output/resume-2026-10-21-reset17-raw-chain-acceptance.json). Cały plan pozostaje otwarty.
 
 
 ### M11 - miniatury świata w ręcznych zapisach,21.10.2026
 
-Ręczny zapis z pauzy zapisuje opcjonalną miniaturę320×180 tej samej zamrożonej sceny, bez HUD i menu. Podgląd działa po zwolnieniu świata, w czterech skalach, z ochroną przed zmianą świata i bez zmiany starszego kontraktu zapisu. 13 profili kandydata+13 głównych PASS/537; eksport92. [Zakres](../system/SAVE_PREVIEWS.md), [odbiór](output/resume-2026-10-21-reset17-save-preview-acceptance.json). Cały plan pozostaje otwarty.
+Ręczny zapis z pauzy zapisuje opcjonalną miniaturę320×180 tej samej zamrożonej sceny, bez HUD i menu. Podgląd działa po zwolnieniu świata, w czterech skalach, z ochroną przed zmianą świata i bez zmiany starszego kontraktu zapisu. 13 profili kandydata+13 głównych PASS/537; eksport92. [Zakres](../system/SAVE_PREVIEWS.md), [odbiór](../../output/resume-2026-10-21-reset17-save-preview-acceptance.json). Cały plan pozostaje otwarty.
 
 
 ### M8 - dostępne menu i selektor ponad kartami zadań,21.10.2026
 
-Menu główne, pauza i porażka dopasowują wysokość i przewijają dłuższą zawartość. Kółko i fokus odsłaniają końcowe działania. Otwarty selektor magazynu nie jest zasłaniany przez rozbudowane karty zbierania. 12 profili kandydata+12 głównych PASS/538; eksport92. [Zakres](../ui/RESPONSIVE_MENUS_AND_INSPECTORS.md), [odbiór](output/resume-2026-10-21-reset17-menu-scroll-acceptance.json). Cały plan pozostaje otwarty.
+Menu główne, pauza i porażka dopasowują wysokość i przewijają dłuższą zawartość. Kółko i fokus odsłaniają końcowe działania. Otwarty selektor magazynu nie jest zasłaniany przez rozbudowane karty zbierania. 12 profili kandydata+12 głównych PASS/538; eksport92. [Zakres](../ui/RESPONSIVE_MENUS_AND_INSPECTORS.md), [odbiór](../../output/resume-2026-10-21-reset17-menu-scroll-acceptance.json). Cały plan pozostaje otwarty.
 
 
 ### M0 - rzeczywiste kontakty mostu w testach hologramu,21.10.2026
 
-Poprawiono fixture bez zmiany780 dotychczasowych asercji; dodano8 kontroli rzeczywistych kontaktów. Sonda788 i2 główne zestawy PASS/538, kod gry bez zmian. [Zakres](../world/PREFAB_PREVIEW_SUPPORT_FIXTURES.md), [odbiór](output/resume-2026-10-21-reset17-prefab-preview-acceptance.json). Cały plan otwarty.
+Poprawiono fixture bez zmiany780 dotychczasowych asercji; dodano8 kontroli rzeczywistych kontaktów. Sonda788 i2 główne zestawy PASS/538, kod gry bez zmian. [Zakres](../world/PREFAB_PREVIEW_SUPPORT_FIXTURES.md), [odbiór](../../output/resume-2026-10-21-reset17-prefab-preview-acceptance.json). Cały plan otwarty.
 
 
 ### M0 — przyszła wersja katalogu wyposażenia,22.10.2026
 
-Wersja6 wyposażenia obsługuje opcjonalną opłaconą amunicję; fixture ról odrzuca teraz przyszłą wersję7. Wszystkie25 asercji zachowane,5 głównych zestawów ról/katalogu/amunicji PASS/538. Kod gry bez zmian. [Odbiór](output/resume-2026-10-22-reset18-worker-role-acceptance.json). Cały plan pozostaje otwarty.
+Wersja6 wyposażenia obsługuje opcjonalną opłaconą amunicję; fixture ról odrzuca teraz przyszłą wersję7. Wszystkie25 asercji zachowane,5 głównych zestawów ról/katalogu/amunicji PASS/538. Kod gry bez zmian. [Odbiór](../../output/resume-2026-10-22-reset18-worker-role-acceptance.json). Cały plan pozostaje otwarty.
 
 
 ### M0/M11 — wznowienie przerwanej regresji,22.10.2026
@@ -3389,39 +3389,39 @@ Dodano per-zestawowe, atomowe punkty kontrolne i kontrolę niezmienności źród
 
 ### M0/M7 — wybór ziarna normalnej mapy,22.10.2026
 
-Pole ziarna, czytelna walidacja, zapis/odczyt oraz odtworzenie terenu po prawdziwej porażce i restarcie.10 profili kandydata+10 głównych PASS/542. Generator i format zapisu bez zmian; pełna macierz538 trwa osobno. [Zakres](../world/WORLD_SEED_SELECTION.md), [odbiór](output/resume-2026-10-22-reset18-world-seed-acceptance.json). Cały plan otwarty.
+Pole ziarna, czytelna walidacja, zapis/odczyt oraz odtworzenie terenu po prawdziwej porażce i restarcie.10 profili kandydata+10 głównych PASS/542. Generator i format zapisu bez zmian; pełna macierz538 trwa osobno. [Zakres](../world/WORLD_SEED_SELECTION.md), [odbiór](../../output/resume-2026-10-22-reset18-world-seed-acceptance.json). Cały plan otwarty.
 
 
 ### M11 — atomowe preferencje i widoczne wycofanie błędu,22.10.2026
 
-Awaria zapisu preferencji zachowuje poprzedni cel, nazwę i odliczanie autozapisu; kontrolki wracają do utrwalonego stanu, komunikat jest widoczny i znika po udanej próbie.13 profili kandydata+13 głównych PASS/544 po jawnym zachowaniu ziarna542. [Zakres](../system/SAVE_PREFERENCE_TRANSACTIONS.md), [odbiór](output/resume-2026-10-22-reset18-preferences-acceptance.json). Pełny plan otwarty.
+Awaria zapisu preferencji zachowuje poprzedni cel, nazwę i odliczanie autozapisu; kontrolki wracają do utrwalonego stanu, komunikat jest widoczny i znika po udanej próbie.13 profili kandydata+13 głównych PASS/544 po jawnym zachowaniu ziarna542. [Zakres](../system/SAVE_PREFERENCE_TRANSACTIONS.md), [odbiór](../../output/resume-2026-10-22-reset18-preferences-acceptance.json). Pełny plan otwarty.
 
 
 ### M11 — rzeczywisty eksport Windows bez edytora,22.10.2026
 
-Lokalnyexe/PCK/ZIP z544 zaakceptowanych źródeł, audyt320 wpisów pakietu i20CPU+22GPU kontroli rzeczywistego release. Instrumentacja pozostaje w oddzielnym pakiecie; zwykłe menu zapisano w12 klatkach. Dane użytkownika i instalacja silnika zachowane; drugi/czysty komputer i pełny plan otwarte. [Zakres i budowanie](WINDOWS_RELEASE_EXPORT.md), [odbiór](output/resume-2026-10-22-reset18-windows-release-acceptance.json).
+Lokalnyexe/PCK/ZIP z544 zaakceptowanych źródeł, audyt320 wpisów pakietu i20CPU+22GPU kontroli rzeczywistego release. Instrumentacja pozostaje w oddzielnym pakiecie; zwykłe menu zapisano w12 klatkach. Dane użytkownika i instalacja silnika zachowane; drugi/czysty komputer i pełny plan otwarte. [Zakres i budowanie](WINDOWS_RELEASE_EXPORT.md), [odbiór](../../output/resume-2026-10-22-reset18-windows-release-acceptance.json).
 
 
 ### M11 —pełna spójna regresja538,22.10.2026
 
-Ukończono267CPU+96GPU:363PASS/0FAIL/source_changed=false. Zweryfikowano hashe1288 plików dowodowych. Trzy komunikaty silnika pochodzą wyłącznie z jawnych testów błędnego JSON, zduplikowanego ID42 i uszkodzonego CFG; sprawdzono stosy oraz asercje zachowania danych. Brak SCRIPT ERROR. To odbiór zamrożonej bazy538; późniejsze ziarno542 i preferencje544 mają własne testy celowane, nie przypisano im tej pełnej macierzy. Dwa długie benchmarki i cały plan pozostają otwarte. [Odbiór](output/resume-2026-10-22-reset18-coherent538-full-acceptance.json).
+Ukończono267CPU+96GPU:363PASS/0FAIL/source_changed=false. Zweryfikowano hashe1288 plików dowodowych. Trzy komunikaty silnika pochodzą wyłącznie z jawnych testów błędnego JSON, zduplikowanego ID42 i uszkodzonego CFG; sprawdzono stosy oraz asercje zachowania danych. Brak SCRIPT ERROR. To odbiór zamrożonej bazy538; późniejsze ziarno542 i preferencje544 mają własne testy celowane, nie przypisano im tej pełnej macierzy. Dwa długie benchmarki i cały plan pozostają otwarte. [Odbiór](../../output/resume-2026-10-22-reset18-coherent538-full-acceptance.json).
 
 
 ### M7 —odczytowa walidacja naturalnych startów,22.10.2026
 
-Walidator550:20 naturalnych ziaren,80 fizycznych wyjść z poprawnych spawnów i jawne dojście do pierwszych zasobów.18 map ma odsłonięty kamień; dwa zgłaszają plan trzech wykopów, wykonany natywnie przez zwykłego cywila bez dodawania materiałów. Po7 profili kandydata i głównej integracji PASS. Generator zachowany dokładnie; pełne gospodarki/archipelagi/plan otwarte. [Zakres](../testing/MAP_START_VALIDATION.md), [odbiór](output/resume-2026-10-22-reset18-map-start-validator-acceptance.json).
+Walidator550:20 naturalnych ziaren,80 fizycznych wyjść z poprawnych spawnów i jawne dojście do pierwszych zasobów.18 map ma odsłonięty kamień; dwa zgłaszają plan trzech wykopów, wykonany natywnie przez zwykłego cywila bez dodawania materiałów. Po7 profili kandydata i głównej integracji PASS. Generator zachowany dokładnie; pełne gospodarki/archipelagi/plan otwarte. [Zakres](../testing/MAP_START_VALIDATION.md), [odbiór](../../output/resume-2026-10-22-reset18-map-start-validator-acceptance.json).
 
 
 ### M2/M3 - osiągalne luźne składniki przed rezerwacją,23.10.2026
 
-Naprawiono rzeczywistą blokadę Cieśli na naturalnym ziarnie2: cywil pomija niedostępną najbliższą kłodę i rezerwuje osiągalny, odrębny przedmiot według własnych reguł podnoszenia.15 kontroli jednostkowych oraz12CPU+2GPU kandydata i te same14 głównych PASS/553.20 pełnych gospodarek nadal otwarte: zachowano porażki424242/12345 i ich różne przyczyny. [Zakres](../economy/LOOSE_RESOURCE_ACCESS.md), [odbiór](output/resume-2026-10-23-reset19-loose-resource-acceptance.json). Cały plan otwarty.
+Naprawiono rzeczywistą blokadę Cieśli na naturalnym ziarnie2: cywil pomija niedostępną najbliższą kłodę i rezerwuje osiągalny, odrębny przedmiot według własnych reguł podnoszenia.15 kontroli jednostkowych oraz12CPU+2GPU kandydata i te same14 głównych PASS/553.20 pełnych gospodarek nadal otwarte: zachowano porażki424242/12345 i ich różne przyczyny. [Zakres](../economy/LOOSE_RESOURCE_ACCESS.md), [odbiór](../../output/resume-2026-10-23-reset19-loose-resource-acceptance.json). Cały plan otwarty.
 
 
 <!-- reset20-pickup-routes:begin -->
 
 ### M2/M3 — drożne trasy odbioru i 20 naturalnych gospodarek, 23.10.2026
 
-Przed rezerwacją luźnego składnika i podczas faktycznego odbioru cywil sprawdza wolne miejsce podnoszenia oraz trasę omijającą bieżące pozycje i rozpoczęte kroki innych cywilów. Test17 kontroli odtworzył dwie czerwone blokady i zaliczył wszystkie po poprawce. Kandydat555:21CPU+6GPU oraz20 rzeczywistych gospodarek/697 kontroli PASS; ten sam kod w głównym projekcie:6CPU+3GPU PASS. Zwykłe Chop/Mine/Blueprint/Craft, prędkość1.5 i czas1, bez dodawania materiałów. Trwały Stop pozostaje rozkazem gracza; test zwalnia go zwykłym Do pracy. [Zakres](../economy/LOOSE_RESOURCE_ACCESS.md), [odbiór](output/resume-2026-10-23-reset19-idle-pickup-stand-acceptance.json).
+Przed rezerwacją luźnego składnika i podczas faktycznego odbioru cywil sprawdza wolne miejsce podnoszenia oraz trasę omijającą bieżące pozycje i rozpoczęte kroki innych cywilów. Test17 kontroli odtworzył dwie czerwone blokady i zaliczył wszystkie po poprawce. Kandydat555:21CPU+6GPU oraz20 rzeczywistych gospodarek/697 kontroli PASS; ten sam kod w głównym projekcie:6CPU+3GPU PASS. Zwykłe Chop/Mine/Blueprint/Craft, prędkość1.5 i czas1, bez dodawania materiałów. Trwały Stop pozostaje rozkazem gracza; test zwalnia go zwykłym Do pracy. [Zakres](../economy/LOOSE_RESOURCE_ACCESS.md), [odbiór](../../output/resume-2026-10-23-reset19-idle-pickup-stand-acceptance.json).
 
 <!-- reset20-pickup-routes:end -->
 
@@ -3430,7 +3430,7 @@ Przed rezerwacją luźnego składnika i podczas faktycznego odbioru cywil sprawd
 
 ### M0/M11 — pełna regresja zamrożonego553, 23.10.2026
 
-273CPU+101GPU:374PASS/0FAIL, source_changed=false. Ponownie sprawdzono553 źródła i960 hashów dowodów w374 częściach. Trzy komunikaty silnika odpowiadają wyłącznie celowym próbom uszkodzonego JSON/CFG i duplikatu ID42; stosy i asercje zachowania danych sprawdzone, brak SCRIPT ERROR. Wynik dotyczy553; późniejszym555/561 nie przypisuje się tej macierzy. [Odbiór](output/resume-2026-10-23-reset20-coherent553-full-acceptance.json).
+273CPU+101GPU:374PASS/0FAIL, source_changed=false. Ponownie sprawdzono553 źródła i960 hashów dowodów w374 częściach. Trzy komunikaty silnika odpowiadają wyłącznie celowym próbom uszkodzonego JSON/CFG i duplikatu ID42; stosy i asercje zachowania danych sprawdzone, brak SCRIPT ERROR. Wynik dotyczy553; późniejszym555/561 nie przypisuje się tej macierzy. [Odbiór](../../output/resume-2026-10-23-reset20-coherent553-full-acceptance.json).
 
 <!-- reset20-full553:end -->
 
@@ -3439,7 +3439,7 @@ Przed rezerwacją luźnego składnika i podczas faktycznego odbioru cywil sprawd
 
 ### M7 — wybierany archipelag pięciu wysp, 23.10.2026
 
-Menu oferuje dotychczasową Jedną wyspę oraz autorski Archipelag -5 wysp. Wybrany profil przechodzi przez generowanie, zweryfikowane szczegóły zapisu, Load i rzeczywisty restart. Starszy zapis bez profilu zachowuje domyślną pojedynczą wyspę.20 dawnych ziaren daje dokładnie te same sygnatury terenu/zasobów/bazy; nowy profil ma20 podpór i pięć oddzielnych mas. Kandydat561:11CPU+6GPU,20 naturalnych startów/80 rzeczywistych ruchów oraz dwie opłacone gospodarki archipelagu PASS. Główna integracja4CPU+4GPU PASS. [Zakres](../world/MAP_LAYOUTS.md), [odbiór](output/resume-2026-10-23-reset19-archipelago-acceptance.json). Kilka osad, biomy, pełne partie i cały M7 pozostają otwarte.
+Menu oferuje dotychczasową Jedną wyspę oraz autorski Archipelag -5 wysp. Wybrany profil przechodzi przez generowanie, zweryfikowane szczegóły zapisu, Load i rzeczywisty restart. Starszy zapis bez profilu zachowuje domyślną pojedynczą wyspę.20 dawnych ziaren daje dokładnie te same sygnatury terenu/zasobów/bazy; nowy profil ma20 podpór i pięć oddzielnych mas. Kandydat561:11CPU+6GPU,20 naturalnych startów/80 rzeczywistych ruchów oraz dwie opłacone gospodarki archipelagu PASS. Główna integracja4CPU+4GPU PASS. [Zakres](../world/MAP_LAYOUTS.md), [odbiór](../../output/resume-2026-10-23-reset19-archipelago-acceptance.json). Kilka osad, biomy, pełne partie i cały M7 pozostają otwarte.
 
 <!-- reset20-map-layouts:end -->
 
@@ -3450,7 +3450,7 @@ Menu oferuje dotychczasową Jedną wyspę oraz autorski Archipelag -5 wysp. Wybr
 
 Trzeci autorski profil `siege.v1` udostępnia dwie wyżyny połączone wąskim przesmykiem, osadę na zachodzie i zwykłe podejście przeciwnika ze wschodu. Wybór, zapis/odczyt i restart zachowują profil.20 naturalnych startów i80 ruchów Jolt przy prędkości1.5/czasie1 PASS;20 rzeczywistych ścieżek przeciwnika przekracza przesmyk. Dwie opłacone pierwsze gospodarki oblężeniowe PASS. Osiem pełnych generacji dwóch wcześniejszych profili zachowało dokładne sygnatury.
 
-Dostawca przed zabraniem składnika preferuje osiągalne, wolne stanowisko pracy; dotychczasowe ustępowanie pozostaje rozwiązaniem zapasowym. Test25 kontroli odtwarza dwie czerwone blokady. Kandydat566:15CPU+6GPU i20 gospodarek pojedynczej wyspy/697 kontroli PASS; integracja główna6CPU+3GPU PASS. Zachowano formatowanie JSON użytkownika przy identycznych danych. [Odbiór](output/resume-2026-10-23-reset20-siege-layout-acceptance.json). Pełne20 gospodarek archipelagu nadal otwarte; nie jest to dowód wygranej Invasion ani balansu. Biomy, kilka osad i cały plan pozostają otwarte.
+Dostawca przed zabraniem składnika preferuje osiągalne, wolne stanowisko pracy; dotychczasowe ustępowanie pozostaje rozwiązaniem zapasowym. Test25 kontroli odtwarza dwie czerwone blokady. Kandydat566:15CPU+6GPU i20 gospodarek pojedynczej wyspy/697 kontroli PASS; integracja główna6CPU+3GPU PASS. Zachowano formatowanie JSON użytkownika przy identycznych danych. [Odbiór](../../output/resume-2026-10-23-reset20-siege-layout-acceptance.json). Pełne20 gospodarek archipelagu nadal otwarte; nie jest to dowód wygranej Invasion ani balansu. Biomy, kilka osad i cały plan pozostają otwarte.
 
 <!-- reset21-siege:end -->
 
@@ -3461,7 +3461,7 @@ Dostawca przed zabraniem składnika preferuje osiągalne, wolne stanowisko pracy
 
 Normalna rozgrywka domyślnie pokazuje krótszy panel informacji. Przycisk Rozwiń informacje odsłania pełne wskazówki; Zwiń informacje przywraca skrót. Liczniki materiałów, zdrowie kryształu, przeciwnicy i faza pozostają widoczne przy szerokim widoku. Wąski ekran zachowuje podpowiedzi i dotychczasowe dopasowanie. Kliknięcia panelu nie przechodzą do świata.
 
-Kandydat2CPU+8GPU, ręczny przegląd natywnego obrazu oraz integracja główna2CPU+2GPU PASS/566. Rzeczywiste gesty sprawdzono przy czterech skalach UI. [Odbiór](output/resume-2026-10-23-reset20-status-panel-acceptance.json). Pełna wcześniejsza macierz374 dotyczy553; nowa macierz386 działa na zamrożonym566 przed tą zmianą UI i ma odrębny zakres.
+Kandydat2CPU+8GPU, ręczny przegląd natywnego obrazu oraz integracja główna2CPU+2GPU PASS/566. Rzeczywiste gesty sprawdzono przy czterech skalach UI. [Odbiór](../../output/resume-2026-10-23-reset20-status-panel-acceptance.json). Pełna wcześniejsza macierz374 dotyczy553; nowa macierz386 działa na zamrożonym566 przed tą zmianą UI i ma odrębny zakres.
 
 <!-- reset21-status:end -->
 
@@ -3472,7 +3472,7 @@ Kandydat2CPU+8GPU, ręczny przegląd natywnego obrazu oraz integracja główna2C
 
 Gotowy release566 zawiera Jedną wyspę, Archipelag i Przesmyk oraz zwijany panel informacji. Rzeczywisty exe/PCK zaliczył41 kontroli CPU i45 GPU, w tym generowanie trzech profili, zapis/odczyt oraz restart. Audyt324 wpisów zwykłego PCK wykluczył instrumentację testową. Dwanaście klatek zwykłego uruchomienia zapisano niezależnie; końcowy obraz menu sprawdzono wizualnie.
 
-[Uruchamialny Windows](output/builds/windows/reset20-windows566-v1/game/Blockhold.exe), [ZIP](output/builds/windows/reset20-windows566-v1/reset20-windows566-v1.zip), [odbiór](output/resume-2026-10-23-reset20-windows566-release-acceptance.json). Poprawka walidatora wykopu568 pozostaje osobnym kandydatem i nie należy do tego wydania. Test drugiego komputera, pełne partie i cały plan pozostają otwarte.
+[Uruchamialny Windows](../../output/builds/windows/reset20-windows566-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset20-windows566-v1/reset20-windows566-v1.zip), [odbiór](../../output/resume-2026-10-23-reset20-windows566-release-acceptance.json). Poprawka walidatora wykopu568 pozostaje osobnym kandydatem i nie należy do tego wydania. Test drugiego komputera, pełne partie i cały plan pozostają otwarte.
 
 <!-- reset21-release566:end -->
 
@@ -3483,7 +3483,7 @@ Gotowy release566 zawiera Jedną wyspę, Archipelag i Przesmyk oraz zwijany pane
 
 Odczytowy plan pierwszego wydobycia kamienia wymaga drogi z sąsiedniego stanowiska do wszystkich cywilów po usunięciu dwóch podpór gleby. Na77777 poprzedni plan usuwał jedyny most do osady. Cztery czerwone drogi odtworzono, a wszystkie10 kontroli przeszło po poprawce. Generator, zasoby, prędkość i zwykłe rozkazy pozostały bez zmian.
 
-Kandydat568:8CPU+3GPU oraz20 pojedynczych wysp i20 archipelagów PASS. Główna integracja3CPU+2GPU PASS. To same pierwsze Cieśle i partie dwóch desek, a nie pełne zwycięstwa Invasion. [Odbiór](output/resume-2026-10-23-reset21-excavation-return-acceptance.json). [Pomiary42 gospodarek](../economy/NATURAL_START_ECONOMY.md) dodają dwie próby przesmyku na dokładnie tych samych568 źródłach; mediana czasu sesji:39.02s pojedyncza wyspa,37.95s archipelag,36.13s przesmyk przy zaledwie2 próbach. Walidator udostępnia dowód narzędziom; nie odrzuca ani nie przerabia mapy gracza.
+Kandydat568:8CPU+3GPU oraz20 pojedynczych wysp i20 archipelagów PASS. Główna integracja3CPU+2GPU PASS. To same pierwsze Cieśle i partie dwóch desek, a nie pełne zwycięstwa Invasion. [Odbiór](../../output/resume-2026-10-23-reset21-excavation-return-acceptance.json). [Pomiary42 gospodarek](../economy/NATURAL_START_ECONOMY.md) dodają dwie próby przesmyku na dokładnie tych samych568 źródłach; mediana czasu sesji:39.02s pojedyncza wyspa,37.95s archipelag,36.13s przesmyk przy zaledwie2 próbach. Walidator udostępnia dowód narzędziom; nie odrzuca ani nie przerabia mapy gracza.
 
 <!-- reset21-excavation-return:end -->
 
@@ -3494,7 +3494,7 @@ Kandydat568:8CPU+3GPU oraz20 pojedynczych wysp i20 archipelagów PASS. Główna 
 
 Natywna kontrola Kowadła widziała59 rud na paletach, podczas gdy oryginalną sześćdziesiątą niósł cywil do automatycznie zleconego miecza. Odtworzono parę udanej i nieudanej próby na tym samym zamrożonym566; utraty materiału nie było. Test liczy teraz oryginalne niezużyte ID w magazynie, ładunkach i dostarczonych składnikach, pomijając tokeny rezerwacji oraz zużyty wkład. Dokładne wymaganie60 rud/12 paliw i końcowe zużycie91 surowców zachowano.
 
-Rzeczywisty zapis porażki:5 kontroli PASS, kandydat3CPU+1GPU i główna integracja1CPU+1GPU PASS/568. Kod gry bez zmian. [Odbiór](output/resume-2026-10-23-reset21-anvil-conservation-acceptance.json), [klasyfikacja i obie próby](output/reset21-anvil-transport-classification.json). Starsza niepełna macierz566 zachowuje108CPU PASS i32GPU, w tym tę jedną porażkę fixture; nie otrzymała pełnego PASS.
+Rzeczywisty zapis porażki:5 kontroli PASS, kandydat3CPU+1GPU i główna integracja1CPU+1GPU PASS/568. Kod gry bez zmian. [Odbiór](../../output/resume-2026-10-23-reset21-anvil-conservation-acceptance.json), [klasyfikacja i obie próby](../../output/reset21-anvil-transport-classification.json). Starsza niepełna macierz566 zachowuje108CPU PASS i32GPU, w tym tę jedną porażkę fixture; nie otrzymała pełnego PASS.
 
 <!-- reset21-anvil-conservation:end -->
 
@@ -3505,7 +3505,7 @@ Rzeczywisty zapis porażki:5 kontroli PASS, kandydat3CPU+1GPU i główna integra
 
 Menu czyta numer rozwojowy z metadanych projektu. Nazwa aplikacji i katalog danych użytkownika pozostały takie same. Kandydat570:4CPU+4GPU, przegląd obrazu i integracja2CPU+2GPU PASS. Rzeczywisty Windows exe/PCK zaliczył42CPU+46GPU; zwykły pakiet324 wpisów nie zawiera instrumentacji, a12 klatek zwykłego uruchomienia potwierdza widoczny numer wersji. ZIP zawiera zweryfikowany opis zmian. Numer aplikacji jest oddzielny od wersji Godota i referencji Castle Story; zasoby PE pozostają oryginalnym szablonem eksportu.
 
-[Uruchom Windows](output/builds/windows/reset21-windows570-v1/game/Blockhold.exe), [ZIP0.1.0-dev](output/builds/windows/reset21-windows570-v1/reset21-windows570-v1.zip), [opis zmian](CHANGELOG.md), [odbiór](output/resume-2026-10-23-reset21-windows570-release-acceptance.json). Pełna macierz389 standardowych zestawów działa osobno na zamrożonym570; nie ma jeszcze pełnego wyniku. Test drugiego komputera i cały plan pozostają otwarte.
+[Uruchom Windows](../../output/builds/windows/reset21-windows570-v1/game/Blockhold.exe), [ZIP0.1.0-dev](../../output/builds/windows/reset21-windows570-v1/reset21-windows570-v1.zip), [opis zmian](CHANGELOG.md), [odbiór](../../output/resume-2026-10-23-reset21-windows570-release-acceptance.json). Pełna macierz389 standardowych zestawów działa osobno na zamrożonym570; nie ma jeszcze pełnego wyniku. Test drugiego komputera i cały plan pozostają otwarte.
 
 <!-- reset21-version570:end -->
 
@@ -3516,7 +3516,7 @@ Menu czyta numer rozwojowy z metadanych projektu. Nazwa aplikacji i katalog dany
 
 Wybrana naturalna mapa siege.v1/12345 ukończyła100 kontroli przy prędkości1.5 i czasie1: drewno i kamień, opłacony Cieśla, dodatkowy kamień i ruda, Kuźnia, stojak, dwie opłacone palety z filtrami, rzeczywisty transport i produkcja miecza. Zwykły rozkaz przezbrojenia przekazał pierwotnemu cywilowi dokładnie opłacony mieczID249. Cztery postacie zachowały100HP; końcowy zapis ma jednego rycerza i trzech cywilów oraz jedną pozostałą kłodę. Komunikat NO_WAREHOUSE został sprawdzony przed legalnym rozwiązaniem blokady przez budowę magazynów.
 
-Pierwsze deski po48.62s, pierwszy rycerz po342.52s czasu sesji w tej jednej próbie Sandbox. To nie pomiar Castle Story, gracza ani gwarancja balansu Invasion. [Odbiór dokładnego568](output/resume-2026-10-23-reset21-natural-defender-playtest-acceptance.json), [końcowy bilans i obraz](output/reset21-natural-defender-final-ledger-proof.json), [natywny obraz](output/reset21-natural-first-defender.png). Osobny pełny playtest Invasion zakończył się naturalną porażką strategii jednego rycerza; opisano go poniżej.
+Pierwsze deski po48.62s, pierwszy rycerz po342.52s czasu sesji w tej jednej próbie Sandbox. To nie pomiar Castle Story, gracza ani gwarancja balansu Invasion. [Odbiór dokładnego568](../../output/resume-2026-10-23-reset21-natural-defender-playtest-acceptance.json), [końcowy bilans i obraz](../../output/reset21-natural-defender-final-ledger-proof.json), [natywny obraz](../../output/reset21-natural-first-defender.png). Osobny pełny playtest Invasion zakończył się naturalną porażką strategii jednego rycerza; opisano go poniżej.
 
 <!-- reset21-natural-defender:end -->
 
@@ -3527,7 +3527,7 @@ Pierwsze deski po48.62s, pierwszy rycerz po342.52s czasu sesji w tej jednej pró
 
 Prywatny playtest572 z niezmienionym kodem gry570 wykonał zwykłe wydobycie, produkcję, transport, przezbrojenie i obronę jednym opłaconym rycerzem. Reguły pozostały domyślne:300s przygotowania,60s przerw i fale2/4/6; czas1, prędkość cywili1.5. Pierwszy rycerz powstał po327s sesji. Ta strategia przegrała pierwszą falę po397.18s: pojawiło się2 wrogów,1 pokonano, kryształ stracił100HP.
 
-108 kontroli PASS obejmuje rzeczywisty ekran wyniku, walidację i odczyt końcowego stanu z opłaconym wyposażeniem oraz prawdziwymi pokwitowaniami fal. To udana kontrola przepływu gry zakończonej porażką, a nie zwycięstwo lub ogólny werdykt balansu. [Dane i odbiór playtestu](output/resume-2026-10-23-reset21-natural-invasion-playtest-acceptance.json). Pierwszą nieudaną wersję kontroli zegara zachowano; poprawiona sprawdza sumę upływu i pozostałego czasu, bez wymuszania zatrzymania normalnych klatek. Osobna próba większej obrony trzema opłaconymi mieczami pozostaje w toku. Testy572/573 są prywatne; główny projekt i wydanie pozostają570.
+108 kontroli PASS obejmuje rzeczywisty ekran wyniku, walidację i odczyt końcowego stanu z opłaconym wyposażeniem oraz prawdziwymi pokwitowaniami fal. To udana kontrola przepływu gry zakończonej porażką, a nie zwycięstwo lub ogólny werdykt balansu. [Dane i odbiór playtestu](../../output/resume-2026-10-23-reset21-natural-invasion-playtest-acceptance.json). Pierwszą nieudaną wersję kontroli zegara zachowano; poprawiona sprawdza sumę upływu i pozostałego czasu, bez wymuszania zatrzymania normalnych klatek. Osobna próba większej obrony trzema opłaconymi mieczami pozostaje w toku. Testy572/573 są prywatne; główny projekt i wydanie pozostają570.
 
 <!-- reset21-natural-invasion:end -->
 
@@ -3554,9 +3554,9 @@ Przygotowano ręczny workflow GitHub dla osobnego runnera Windows/X64 z etykiet�
 
 Potwierdzono utratę zdobytej kłody221: po wczytaniu była wewnątrz stolarni i spadała do KillZ. Budowa planuje teraz podparte pozycje drobnych luźnych zasobów przed pobraniem kosztu; wczytywanie przenosi głęboko osadzone rekordy na kopii danych. Zachowano ID, materiały i format zapisu. Brak bezpiecznego miejsca blokuje nową budowę przed zapłatą; nie każdy nieprawidłowy dawny zapis jest naprawialny.
 
-Poprawny test z dodatnimi ID: przed zmianą8 kontroli/1FAIL, po zmianie25PASS; GPU26PASS. Kandydat:8CPU+3GPU, main:3CPU+2GPU PASS. [Odbiór573](output/resume-2026-10-23-reset22-construction-resource-acceptance.json). Rzeczywisty zapis partii po poprawce dostarczył dwie deski; przypisanie konwersji do jedynej kłody jest wnioskowaniem z obserwacji i receptury. Próba trzech rycerzy nadal kończy się porażką. [Dowód i ograniczenia](output/reset22-paid-defender-clearance-replay-proof.json).
+Poprawny test z dodatnimi ID: przed zmianą8 kontroli/1FAIL, po zmianie25PASS; GPU26PASS. Kandydat:8CPU+3GPU, main:3CPU+2GPU PASS. [Odbiór573](../../output/resume-2026-10-23-reset22-construction-resource-acceptance.json). Rzeczywisty zapis partii po poprawce dostarczył dwie deski; przypisanie konwersji do jedynej kłody jest wnioskowaniem z obserwacji i receptury. Próba trzech rycerzy nadal kończy się porażką. [Dowód i ograniczenia](../../output/reset22-paid-defender-clearance-replay-proof.json).
 
-[Lokalny pakiet Windows573](output/resume-2026-10-23-reset22-windows573-release-acceptance.json):42CPU/46GPU PASS,12 klatek normalnego startu. Pełna regresja391 dla573 jest przygotowana, bez deklaracji PASS. Starsza pełna389 dotyczy zamrożonych570. Cały plan pozostaje otwarty; [punkt wznowienia](output/reset22-final-resume-guide.md).
+[Lokalny pakiet Windows573](../../output/resume-2026-10-23-reset22-windows573-release-acceptance.json):42CPU/46GPU PASS,12 klatek normalnego startu. Pełna regresja391 dla573 jest przygotowana, bez deklaracji PASS. Starsza pełna389 dotyczy zamrożonych570. Cały plan pozostaje otwarty; [punkt wznowienia](../../output/reset22-final-resume-guide.md).
 
 
 <!-- reset23-occupied-defense:begin -->
@@ -3564,11 +3564,11 @@ Poprawny test z dodatnimi ID: przed zmianą8 kontroli/1FAIL, po zmianie25PASS; G
 
 Rzeczywisty playtest ujawnił, że drugi opłacony rycerz czekał na zajęty punkt obrony i przyjmował ciosy bez walki. Kontrolowany test z dodatnim ID miecza potwierdził przyczynę:14 kontroli/1FAIL, wróg80→80HP. Obrona wybiera teraz widocznego, osiągalnego przeciwnika we własnej dotychczasowej strefie także przed dotarciem do punktu, po bezpiecznym domknięciu kroku. Zachowuje cel obrony, preferencję automatycznych celów i miecz; po zwolnieniu miejsca wraca do tego samego punktu.
 
-Kandydat575:1CPU skupiony,7CPU powiązanych i3GPU PASS; główna integracja4CPU/2GPU PASS. Ten sam fixture uzyskał20CPU/21GPU PASS, wróg80→55HP, a natywny obraz obejrzano. [Odbiór575](output/resume-2026-10-23-reset23-defend-occupied-acceptance.json). Katalog odczytano ponownie:92 rekordy bez zmiany faktów, aktualne30 hashy wejściowych.
+Kandydat575:1CPU skupiony,7CPU powiązanych i3GPU PASS; główna integracja4CPU/2GPU PASS. Ten sam fixture uzyskał20CPU/21GPU PASS, wróg80→55HP, a natywny obraz obejrzano. [Odbiór575](../../output/resume-2026-10-23-reset23-defend-occupied-acceptance.json). Katalog odczytano ponownie:92 rekordy bez zmiany faktów, aktualne30 hashy wejściowych.
 
-W próbie na identycznym zdobytym zapisie i strategii pierwsza fala została rzeczywiście odparta, lecz druga zakończyła partię porażką po542.58s. Kontrakt trzech obrońców pozostał niezaliczony; niezależne przebiegi fizyki nie są izolowanym pomiarem wpływu poprawki na czas. [Wynik i ograniczenia](output/reset23-paid-guardfix-replay-result.json). Prywatna próba600s przygotowania także przegrała; jej parametr przekraczał limit starego pola zapisu. Nie przeniesiono jej do gry; domyślne przygotowanie nadal300s.
+W próbie na identycznym zdobytym zapisie i strategii pierwsza fala została rzeczywiście odparta, lecz druga zakończyła partię porażką po542.58s. Kontrakt trzech obrońców pozostał niezaliczony; niezależne przebiegi fizyki nie są izolowanym pomiarem wpływu poprawki na czas. [Wynik i ograniczenia](../../output/reset23-paid-guardfix-replay-result.json). Prywatna próba600s przygotowania także przegrała; jej parametr przekraczał limit starego pola zapisu. Nie przeniesiono jej do gry; domyślne przygotowanie nadal300s.
 
-Szybkie CI rozszerzono8→9 o tę fizyczną regresję: wszystkie9 testów na575 PASS, PowerShell AST bez błędów, bez zmiany źródeł podczas przebiegu. [Odbiór lokalnego CI9](output/resume-2026-10-23-reset23-fast-ci9-acceptance.json). Pełna regresja391 dotyczy nadal zamrożonych573 i ma osobny wynik; cały plan pozostaje otwarty.
+Szybkie CI rozszerzono8→9 o tę fizyczną regresję: wszystkie9 testów na575 PASS, PowerShell AST bez błędów, bez zmiany źródeł podczas przebiegu. [Odbiór lokalnego CI9](../../output/resume-2026-10-23-reset23-fast-ci9-acceptance.json). Pełna regresja391 dotyczy nadal zamrożonych573 i ma osobny wynik; cały plan pozostaje otwarty.
 <!-- reset23-occupied-defense:end -->
 
 
@@ -3577,15 +3577,15 @@ Szybkie CI rozszerzono8→9 o tę fizyczną regresję: wszystkie9 testów na575 
 
 Na naturalnej mapie siege.v1/12345 puste stojaki tworzą zwykłe zapotrzebowanie na miecz i jego składniki. Nowy długi test przechodzi od czterech oryginalnych cywilów i pustego terenu do opłaconych warsztatów, stojaka, dwóch filtrowanych palet i rycerza. Automatyczna produkcja zużywa dwie z trzech kłód drzewa; jedna zachowuje oryginalne ID. Odczyt zachowuje cztery ID postaci i dokładny opłacony miecz. Czas1, prędkość1.5, bez przyznawania sprzętu lub edycji terenu poza normalnym wydobyciem.
 
-Główne579 zaliczyło5CPU/3GPU, w tym112 kontroli naturalnego CPU i121 GPU. Pierwszy rycerz powstał po238.23s CPU i280.07s GPU czasu sesji w tych dwóch próbach Sandbox; to próbki jednej mapy i strategii, bez gwarancji czasu dla wszystkich map lub graczy. Natywny kadr45°/−65° pokazuje całego rycerza z wyposażeniem, osadę i liczniki3 cywilów/1 wojskowego po rzeczywistym Save/Load. [Odbiór źródeł579](output/resume-2026-10-23-reset23-minimum-defender-acceptance.json), [osobny przegląd końcowego obrazu](output/reset23-minimum-defender-main-visual-review.json).
+Główne579 zaliczyło5CPU/3GPU, w tym112 kontroli naturalnego CPU i121 GPU. Pierwszy rycerz powstał po238.23s CPU i280.07s GPU czasu sesji w tych dwóch próbach Sandbox; to próbki jednej mapy i strategii, bez gwarancji czasu dla wszystkich map lub graczy. Natywny kadr45°/−65° pokazuje całego rycerza z wyposażeniem, osadę i liczniki3 cywilów/1 wojskowego po rzeczywistym Save/Load. [Odbiór źródeł579](../../output/resume-2026-10-23-reset23-minimum-defender-acceptance.json), [osobny przegląd końcowego obrazu](../../output/reset23-minimum-defender-main-visual-review.json).
 
 Poradnik wyjaśnia, że pusty stojak automatycznie zamówi miecz; ręczne Zleć produkcję dodaje osobną partię. Nowe ślady, migawki i obrazy mają osobne nazwy dla CPU i GPU. Test CPU `natural_first_defender_test.gd` jest piątym długim zestawem; natywny wariant znajduje się w grupie GPU. Bieżąca standardowa macierz to285CPU+110GPU=395, a pięć długich CPU pozostaje osobno. Pełne395 są przygotowane i czekają na zakończenie zamrożonej391 dla573; nie deklarujemy jeszcze ich PASS. Nieuruchomioną kolejkę historycznych575 zastąpiono aktualnymi579, zachowując jej snapshot i pojedynczy test kontrolera.
 
 Poprawka budżetu obrony usuwała podwójne odliczanie po dotarciu do punktu: kontrolowany test240 ticków/4 sekund fizyki zmienił10 skanów na7 przy budżecie najwyżej9, z tym samym celem i opłaconym mieczem. Skupiony test, pięć powiązanych CPU i natywny test kandydata przeszły; główne5CPU/3GPU obejmują tę regresję. To liczba wywołań AI, bez pomiaru FPS.
 
-Osobna świeża Invasion na domyślnych300s/60s i falach2/4/6 utworzyła pierwszego rycerza po275.62s, a trzy żywe opłacone zestawy po479.02s; zwykła grupowa obrona przydzieliła różne miejsca. Pierwszą falę odparto, drugą przegrano po550.72s, pokonując4 z6 wydanych wrogów.146 kontroli/1FAIL to niezaliczony warunek zwycięstwa, bez błędów GDScript; dane i poprawny odczyt końcowej porażki zachowano. [Wynik z ograniczeniami](output/reset23-natural-minimum-invasion-v2-result.json). M1 i cały plan pozostają otwarte; następną strategią może być wcześniejsze wydobycie dodatkowej rudy równolegle z budową. Starsze ręczne warianty z dublowanymi partiami i przestojem drugiego składnika zachowano w `output/reset23-natural-manual-and-demand-history.zip`; nie zostały przepisane na zielone wyniki.
+Osobna świeża Invasion na domyślnych300s/60s i falach2/4/6 utworzyła pierwszego rycerza po275.62s, a trzy żywe opłacone zestawy po479.02s; zwykła grupowa obrona przydzieliła różne miejsca. Pierwszą falę odparto, drugą przegrano po550.72s, pokonując4 z6 wydanych wrogów.146 kontroli/1FAIL to niezaliczony warunek zwycięstwa, bez błędów GDScript; dane i poprawny odczyt końcowej porażki zachowano. [Wynik z ograniczeniami](../../output/reset23-natural-minimum-invasion-v2-result.json). M1 i cały plan pozostają otwarte; następną strategią może być wcześniejsze wydobycie dodatkowej rudy równolegle z budową. Starsze ręczne warianty z dublowanymi partiami i przestojem drugiego składnika zachowano w `output/reset23-natural-manual-and-demand-history.zip`; nie zostały przepisane na zielone wyniki.
 
-[Rzeczywisty Windows579](output/resume-2026-10-23-reset23-windows579-release-acceptance.json) zaliczył42CPU/46GPU i12 klatek normalnego startu. To lokalny pakiet, bez publikacji i testu na drugim komputerze. Katalog odczytano ponownie:30 hashy wejściowych i92 rekordy z niezmienionymi faktami referencji.
+[Rzeczywisty Windows579](../../output/resume-2026-10-23-reset23-windows579-release-acceptance.json) zaliczył42CPU/46GPU i12 klatek normalnego startu. To lokalny pakiet, bez publikacji i testu na drugim komputerze. Katalog odczytano ponownie:30 hashy wejściowych i92 rekordy z niezmienionymi faktami referencji.
 <!-- reset23-minimum-defender:end -->
 
 
@@ -3594,9 +3594,9 @@ Osobna świeża Invasion na domyślnych300s/60s i falach2/4/6 utworzyła pierwsz
 
 Potwierdzono błąd silnika przy wyjściu z całej sceny: korzeń gruzu opuszcza drzewo przed pracownikiem, chociaż świat nadal zgłasza obecność. Zwolnienie jego zadania próbowało wtedy odtworzyć opłacony składnik w odłączonej puli. Wyjście pracownika zachowuje teraz pokwitowanie, gdy korzeń gruzu już odłączono; usunięcie pojedynczego pracownika z żywego świata nadal oddaje dokładnie oryginalny surowiec. Zachowana scena po ponownym dołączeniu zachowuje pokwitowanie i może bezpiecznie oddać materiał raz.
 
-Ten sam kontrolowany test: przed poprawką30 kontroli/2FAIL z rzeczywistym `get_global_transform`; po poprawce30CPU/31GPU bez błędów. Kandydat581:1 skupiony+7 powiązanych CPU/2GPU PASS; główna integracja3CPU/2GPU PASS. Odczyt i zwroty zachowują dodatnie ID i nie poszerzają formatu zapisu. [Odbiór581](output/resume-2026-10-24-reset24-escrow-exit-acceptance.json), [osobny przegląd rzeczywistego kadru GPU](output/reset24-escrow-main-visual-review.json). Katalog:30 hashy/92 niezmienione rekordy faktów. To poprawka cyklu życia, bez twierdzenia o rozwiązaniu dawnego przestoju transportu.
+Ten sam kontrolowany test: przed poprawką30 kontroli/2FAIL z rzeczywistym `get_global_transform`; po poprawce30CPU/31GPU bez błędów. Kandydat581:1 skupiony+7 powiązanych CPU/2GPU PASS; główna integracja3CPU/2GPU PASS. Odczyt i zwroty zachowują dodatnie ID i nie poszerzają formatu zapisu. [Odbiór581](../../output/resume-2026-10-24-reset24-escrow-exit-acceptance.json), [osobny przegląd rzeczywistego kadru GPU](../../output/reset24-escrow-main-visual-review.json). Katalog:30 hashy/92 niezmienione rekordy faktów. To poprawka cyklu życia, bez twierdzenia o rozwiązaniu dawnego przestoju transportu.
 
-Historyczna pełna regresja573 zakończyła391/391 PASS: [odbiór](output/resume-2026-10-23-reset22-coherent573-full-acceptance.json). Zamrożona579 ma oddzielną trwającą macierz395; nie jest pełnym wynikiem dla581. Cały plan pozostaje otwarty.
+Historyczna pełna regresja573 zakończyła391/391 PASS: [odbiór](../../output/resume-2026-10-23-reset22-coherent573-full-acceptance.json). Zamrożona579 ma oddzielną trwającą macierz395; nie jest pełnym wynikiem dla581. Cały plan pozostaje otwarty.
 <!-- reset24-escrow-lifetime:end -->
 
 
@@ -3605,13 +3605,13 @@ Historyczna pełna regresja573 zakończyła391/391 PASS: [odbiór](output/resume
 
 Potwierdzono niezależny przypadek: po rezerwacji dwóch składników wolne miejsce odbioru deski zajmuje inny cywil z jawnym rozkazem Stop, chociaż przy tej samej palecie pozostaje inne wolne dojście. Pracownik ponawiał dojście do dawnego pola. Przy dotychczasowym rytmie ponawiania co0.5s sprawdza teraz inny punkt odbioru tego samego zarezerwowanego składnika, zachowując właściciela zadania i dostarczoną rudę. Nie przerywa rozkazu Stop drugiej postaci.
 
-Kontrolowane ID rudy7/deski8: przed zmianą15 kontroli/1FAIL; po19CPU/20GPU PASS. Kandydat583:1 skupiony+8 powiązanych CPU/3GPU; main3CPU/2GPU PASS. Zapis zachowuje każde ID raz i bajty wejścia. [Odbiór583](output/resume-2026-10-24-reset24-fetch-access-acceptance.json), [osobny przegląd natywnego kadru](output/reset24-fetch-main-visual-review.json). To własny dowiedziony kontrakt, bez twierdzenia, że ustalono przyczynę wcześniejszego naturalnego przestoju V4.
+Kontrolowane ID rudy7/deski8: przed zmianą15 kontroli/1FAIL; po19CPU/20GPU PASS. Kandydat583:1 skupiony+8 powiązanych CPU/3GPU; main3CPU/2GPU PASS. Zapis zachowuje każde ID raz i bajty wejścia. [Odbiór583](../../output/resume-2026-10-24-reset24-fetch-access-acceptance.json), [osobny przegląd natywnego kadru](../../output/reset24-fetch-main-visual-review.json). To własny dowiedziony kontrakt, bez twierdzenia, że ustalono przyczynę wcześniejszego naturalnego przestoju V4.
 
 ### M1/M11 — zapis czasu przygotowania względem autorskiej reguły
 
 Próba prywatnego600s ujawniła niezgodność stałego limitu starego timera zapisu. Sesja falowa celowo odwzorowuje pozostały czas dyrektora w starym polu spawnera. Walidacja używa teraz większej z wartości300 i zaufanej reguły przygotowania wyłącznie po wcześniejszym potwierdzeniu poprawnej sesji falowej. Format bez fal i stary format wersji1 nadal mają limit300; zgodność obu zegarów, skończone wartości i pozostałe warunki nadal są wymagane.
 
-Ta sama prywatna próba600:6 kontroli/1FAIL przed,11PASS po; domyślne300 także11PASS. Pięć powiązanych CPU, główne3CPU/1GPU i rzeczywisty odczyt zasobów PASS. [Odbiór584](output/resume-2026-10-24-reset24-preparation-bound-acceptance.json), [przegląd własnego kadru GPU](output/reset24-bound-main-visual-review.json). Domyślne300s, przerwy60s, fale2/4/6 i format zapisów pozostają takie same. Prywatne próby balansu600 mają odrębny zakres; nie uznano ich za ukończoną M1.
+Ta sama prywatna próba600:6 kontroli/1FAIL przed,11PASS po; domyślne300 także11PASS. Pięć powiązanych CPU, główne3CPU/1GPU i rzeczywisty odczyt zasobów PASS. [Odbiór584](../../output/resume-2026-10-24-reset24-preparation-bound-acceptance.json), [przegląd własnego kadru GPU](../../output/reset24-bound-main-visual-review.json). Domyślne300s, przerwy60s, fale2/4/6 i format zapisów pozostają takie same. Prywatne próby balansu600 mają odrębny zakres; nie uznano ich za ukończoną M1.
 <!-- reset24-fetch-and-preparation:end -->
 
 
@@ -3619,11 +3619,11 @@ Ta sama prywatna próba600:6 kontroli/1FAIL przed,11PASS po; domyślne300 także
 
 ### Okno24 — walka grupowa, poradnik i bieżąca regresja588, 24.10.2026
 
-Wybór podejścia wręcz respektuje zajęte miejsca i zapowiedziane cele ruchu sojuszników. Kontrolowana próba z trzema normalnie przezbrojonymi rycerzami wykazała wspólny cel przed poprawką i trzy różne cele po niej. Mocniejszy osobny test588 potwierdza jednoczesny rzeczywisty kontakt trzech kapsuł Jolt, zadawanie obrażeń i zachowanie dokładnych ID mieczy po Save/Load:35 kontroli CPU i37 GPU. Negatywna kontrola na wcześniejszym module wyboru celu ma2 błędy. Dummy1000HP należy wyłącznie do testu; parametry wrogów produkcyjnych pozostały niezmienione. [Odbiór588](output/resume-2026-10-24-reset24-group-contact-acceptance.json).
+Wybór podejścia wręcz respektuje zajęte miejsca i zapowiedziane cele ruchu sojuszników. Kontrolowana próba z trzema normalnie przezbrojonymi rycerzami wykazała wspólny cel przed poprawką i trzy różne cele po niej. Mocniejszy osobny test588 potwierdza jednoczesny rzeczywisty kontakt trzech kapsuł Jolt, zadawanie obrażeń i zachowanie dokładnych ID mieczy po Save/Load:35 kontroli CPU i37 GPU. Negatywna kontrola na wcześniejszym module wyboru celu ma2 błędy. Dummy1000HP należy wyłącznie do testu; parametry wrogów produkcyjnych pozostały niezmienione. [Odbiór588](../../output/resume-2026-10-24-reset24-group-contact-acceptance.json).
 
-Poradnik prowadzi przez jedną ręczną partię desek i późniejsze automatyczne zapotrzebowanie stojaka. Poprawiono wyłącznie kamery scen weryfikacyjnych, uwzględniając przesunięcie świata; obejrzano cztery natywne obrazy, a końcowy obraz588 pokazuje wszystkie trzy jednostki ponad HUD. Kandydat poradnika2CPU+4GPU i integracja2CPU+4GPU PASS; [odbiór](output/resume-2026-10-24-reset24-automatic-guide-acceptance.json). Dawny pusty kadr został jawnie odrzucony, nie stanowi dowodu wizualnego.
+Poradnik prowadzi przez jedną ręczną partię desek i późniejsze automatyczne zapotrzebowanie stojaka. Poprawiono wyłącznie kamery scen weryfikacyjnych, uwzględniając przesunięcie świata; obejrzano cztery natywne obrazy, a końcowy obraz588 pokazuje wszystkie trzy jednostki ponad HUD. Kandydat poradnika2CPU+4GPU i integracja2CPU+4GPU PASS; [odbiór](../../output/resume-2026-10-24-reset24-automatic-guide-acceptance.json). Dawny pusty kadr został jawnie odrzucony, nie stanowi dowodu wizualnego.
 
-Lokalny wrapper CI10 na dokładnych588 źródłach zaliczył10/10 bez zmiany źródeł; [raport](output/resume-2026-10-24-reset24-ci10-current588-acceptance.json). Pełna wcześniejsza macierz573 zakończyła283CPU+108GPU PASS. Zamrożona579 nadal działa osobno; bieżące588 ma przygotowane290CPU+114GPU (404 standardowe zestawy), bez deklarowania wyniku przed zakończeniem. Pięć długich zestawów jest osobną grupą. M1, naturalne zwycięstwo, test drugiego komputera i cały plan pozostają otwarte.
+Lokalny wrapper CI10 na dokładnych588 źródłach zaliczył10/10 bez zmiany źródeł; [raport](../../output/resume-2026-10-24-reset24-ci10-current588-acceptance.json). Pełna wcześniejsza macierz573 zakończyła283CPU+108GPU PASS. Zamrożona579 nadal działa osobno; bieżące588 ma przygotowane290CPU+114GPU (404 standardowe zestawy), bez deklarowania wyniku przed zakończeniem. Pięć długich zestawów jest osobną grupą. M1, naturalne zwycięstwo, test drugiego komputera i cały plan pozostają otwarte.
 
 <!-- reset24-combat-contact-current:end -->
 
@@ -3634,7 +3634,7 @@ Lokalny wrapper CI10 na dokładnych588 źródłach zaliczył10/10 bez zmiany źr
 
 Wybrani wojskowi kończą rozpoczęty bezpieczny krok, potem walczą wyłącznie w obecnym zasięgu, bez planowania pościgu. Dotychczasowe Stop i Broń punktu zachowują swoje działanie. Postawa ma wersjonowane polecenie27/opcode42, trwały zamiarHOLD6, kontrolę własności i ról oraz odczyt dokładnego wyposażenia. Opcjonalny łucznik używa jednej dostarczonej fizycznej strzały i nie uzupełnia jej przy odczycie. Parametry obrażeń, zasięgów, produkcji i domyślne300/60/2,4,6 pozostały bez zmian.
 
-Kandydat592:25 kontroli prawdziwego miecza/ruchu/Load,19 kontroli łuku i42 kontrole GPU z faktycznie zastosowanymi skalami0.75/1/1.25/1.5 oraz rzeczywistymi kliknięciami. Główna integracja6CPU+2GPU PASS bez zmiany źródeł; końcowy obraz UI identyczny bajtowo z obejrzanym kandydatem. Panel zachowuje pięć dawnych działań obok nowego w dwóch liniach. Powiązana gałąź591 ma dodatkowe14CPU/4UI PASS oraz zachowaną pierwotną porażkę helpera kliknięć; nie jest deklarowana pełną regresją592. [Zakres i ograniczenia](../ai/HOLD_POSITION.md), [odbiór](output/resume-2026-10-24-reset25-hold-position-acceptance.json).
+Kandydat592:25 kontroli prawdziwego miecza/ruchu/Load,19 kontroli łuku i42 kontrole GPU z faktycznie zastosowanymi skalami0.75/1/1.25/1.5 oraz rzeczywistymi kliknięciami. Główna integracja6CPU+2GPU PASS bez zmiany źródeł; końcowy obraz UI identyczny bajtowo z obejrzanym kandydatem. Panel zachowuje pięć dawnych działań obok nowego w dwóch liniach. Powiązana gałąź591 ma dodatkowe14CPU/4UI PASS oraz zachowaną pierwotną porażkę helpera kliknięć; nie jest deklarowana pełną regresją592. [Zakres i ograniczenia](../ai/HOLD_POSITION.md), [odbiór](../../output/resume-2026-10-24-reset25-hold-position-acceptance.json).
 
 Pełne395 dla579 zamknięto285CPU+110GPU PASS. Zamrożone588 nadal wykonuje osobną404 i trzy długie próby naturalne; wyników nie przypisuje się592. Postawa jest autorskim rozwiązaniem Blockhold, bez deklaracji zmierzonej zgodności nazwy/zachowania referencji. Naturalne zwycięstwo, cały M1 i cały plan pozostają otwarte.
 
@@ -3645,9 +3645,9 @@ Pełne395 dla579 zamknięto285CPU+110GPU PASS. Zamrożone588 nadal wykonuje osob
 
 ### M7/M11 — długie naturalne próby588 i zimny eksport592
 
-Na dokładnym zamrożonym588 zakończono trzy długie zestawy:20 pierwszych gospodarek pojedynczej wyspy,20 archipelagu i pierwszy opłacony obrońca, wszystkie PASS bez zmiany źródeł. [Odbiór](output/resume-2026-10-24-reset25-frozen588-natural-long-acceptance.json). To zakres CPU588, osobny od pełnej404, późniejszej postawy592 i zwycięstwa Invasion.
+Na dokładnym zamrożonym588 zakończono trzy długie zestawy:20 pierwszych gospodarek pojedynczej wyspy,20 archipelagu i pierwszy opłacony obrońca, wszystkie PASS bez zmiany źródeł. [Odbiór](../../output/resume-2026-10-24-reset25-frozen588-natural-long-acceptance.json). To zakres CPU588, osobny od pełnej404, późniejszej postawy592 i zwycięstwa Invasion.
 
-Eksport592 z czystego drzewa ujawnił bootstrap importu muzyki. Zachowano nieudany V1; builder rozpoznaje wyłącznie dokładną sygnaturę WAV/autoload, sprawdza wygenerowane remapy i wymaga czystego ponownego importu. Rzeczywisty błędny autoload jest nadal odrzucany bez ponawiania. V2 rzeczywiście zaliczył42CPU+46GPU i12 klatek zwykłego startu, bez zmian runtime między V1/V2. [Odbiór naprawy](output/resume-2026-10-24-reset25-cold-import-acceptance.json). Benchmarki wydajności i drugi komputer pozostają osobnym zakresem; cały plan otwarty.
+Eksport592 z czystego drzewa ujawnił bootstrap importu muzyki. Zachowano nieudany V1; builder rozpoznaje wyłącznie dokładną sygnaturę WAV/autoload, sprawdza wygenerowane remapy i wymaga czystego ponownego importu. Rzeczywisty błędny autoload jest nadal odrzucany bez ponawiania. V2 rzeczywiście zaliczył42CPU+46GPU i12 klatek zwykłego startu, bez zmian runtime między V1/V2. [Odbiór naprawy](../../output/resume-2026-10-24-reset25-cold-import-acceptance.json). Benchmarki wydajności i drugi komputer pozostają osobnym zakresem; cały plan otwarty.
 
 <!-- reset25-long588-and-cold-import:end -->
 
@@ -3677,3 +3677,136 @@ Okno27 — wdrożono omijanie aktualnej i rozpoczętej komórki wroga w wyborze 
 
 
 Zakończona świeża partia Trening601 z Broń punktu na otwartym przedpolu: VICTORY,175 kontroli/0 błędów,6/6 wrogów,3 fale, Kryształ100HP,1325.6833 sekund gry; cztery opłacone miecze246/254/255/265 i rzeczywisty Save/Load. Dowody output/reset27-training-front-defend-result.json/evidence.zip. Poprzednie przegrane i błędny replay zachowano. Nie jest to izolowany dowód przyczyny przegranej ani pełna partia aktualnego602 z późniejszą poprawką drogi. Pierwotny weryfikator zachowano wraz z błędem nazwy pliku; poprawiony osobny weryfikator odczytał rzeczywisty raport producenta i sprawdził źródła/metadane. Poradnik PIERWSZA_PARTIA_TRENING.md zaktualizowany wyłącznie w zmierzonym zakresie CPU.
+
+
+Okno28: użytkownik dopuścił wszystkie testy, znosząc ograniczenie CPU. Plan przeniesiony do docs/project; zachowano commit ef6dabb ze skokami przez szczeliny. Historyczna pełna601 zakończyła296/296CPU PASS. Uruchomiono całość418 zestawów na zamrożonym603:298CPU,115GPU i5 długotrwałych; wynik częściowy, bez odbioru całości.540 testów Python PASS. Kontrolowany test zmiany przeszkody w szczelinie wykazał9 kontroli/4 błędy aktualizacji grafu; poprawka pozostaje odizolowanym kandydatem do weryfikacji. output/reset28-resume-guide.md zawiera aktualny stan i procesy.
+
+
+Wdrożono poprawkę lokalnego odświeżania krawędzi skoków po zmianie maski drzew i porcjowanych zmianach terenu. Oryginalny RED9/4 zachowany; nowy test33 kontroli PASS,7 powiązanych CPU PASS na identycznym runtime. Jedną pierwotną asercję poprawiono: nowy blok może utworzyć legalną drogę pieszą, więc test wymaga usunięcia nielegalnej krawędzi skoku i legalności każdego kroku zastępczej trasy. Bieżące604 źródła/553 metadane, odbiór output/reset28-gap-refresh-cpu-acceptance.json; backup i archiwum zachowane. Dwa skupione GPU w kolejce blokady pulpitu, stan w current_gap_refresh_corrected_contract. Pełna418 na poprzednich603 działa dalej i nie potwierdzi604. Zaktualizowane statystyki i wyniki GPU wymagają osobnego odczytu.
+
+
+M2/M11: dodano stałe gap_jump_save_physics_test.gd i wariant GPU oraz rejestrację GPU. Prawdziwy Move, zapis w środku skoku, walidacja i Load zachowują bajty dokumentu, ID jednostki, cel na drugim brzegu i realny kontakt z podłożem po dotarciu. CPU16 i GPU18 kontroli PASS; dwa rzeczywiste obrazy obejrzane. Początkowy fixture miał niepodparte brzegi, które prawidłowo zawalały się podczas Load; poprawiono wyłącznie geometrię testową, bez zmian runtime. Dowody output/reset28-gap-save-cpu-gpu-acceptance.json/evidence.zip. Obecnie606 źródeł/555 metadanych, runtime identyczny z604; pełny rejestr421 zestawów (300CPU/116GPU/5long). Zamrożona pełna418 na603 nadal osobno; nie potwierdza całego606.
+
+
+Naprawiono rzeczywisty regres kompaktowego HUD: jednoliniowe wyjaśnienie nie wymusza już wieloliniowej wysokości, pełny opis zostaje w dymku, zwykły układ nadal zawija. Niezmieniony test GPU141 kontroli PASS na8 kombinacjach1280x720/1280x800 i skal0.75/1/1.25/1.5;3 powiązane CPU PASS. Oryginalne4 błędy i PNG zachowano; nowy obraz skali150% obejrzano. Odbiór output/reset28-compact-hud-acceptance.json/evidence.zip. Bieżący606 z poprawionym UI: output/reset28-current606-ui-fixed-manifest.json. Rozpoczęto osobny eksport reset28-windows606-v2 z poprawionym harness slot3; kontroler16252, wynik jeszcze nieznany. Pierwszy604v1 zachowany z błędem testowego wyboru auto-slot0.
+
+
+Fixture diagnostyki budowy po skokach: CPU24/GPU36 PASS, zachowano kontrakt braku drogi przez dwukomórkowy wykop oraz odtworzenie dojścia po moście; dodano pozytywną próbę rzeczywistego opłaconego zlecenia przez jednokomórkową szczelinę. Zmieniono tylko tests/build_access_diagnostics_test.gd. Obraz Brak drogi obejrzany, oryginalne CPU1/GPU2 błędy zachowane. Odbiór output/reset28-build-access-gap-fixture-acceptance.json, bieżący manifest606 output/reset28-current606-fixtures-fixed-manifest.json. Windows606v2 zakończył standalone63CPU+69GPU, pack338entries i12 klatek startu; przegląd obrazów i osobny odbiór eksportu jeszcze do wykonania. Naturalny Training604 zakończony DEFEAT175checks/1failure,5/6 i crystal0: output/reset28-training604-front-cpu-result.json/evidence.zip. Nadal nie twierdzić, że M1 lub cały plan odebrany. Dodatkowy kontrolowany Defend REDv3:15checks/1failure, prawdziwy rycerz doprowadzony Move z oryginalnym mieczem; widoczny wróg w obszarze obrony nie zostaje zaatakowany przed dojściem do odległego guardpoint. V1 parser i V2 reset-to-civilian setup failures nie są semantycznym RED; zachowano. Nie dowodzi przyczyny naturalnej przegranej.
+
+
+Wdrożono bezpieczne przechwycenie wroga przez obrońcę na granicy kroku:9CPU i5GPU PASS, nowy kontrakt15CPU/16GPU. Prawidłowy REDv4 ma15kontroli/1błąd z rzeczywistym promieniem6 i guard10; V1 parser, V2 reset cywila i V3 literal8 były błędami fixture, nie dowodami regresji. Oryginały zachowano. Dwa runtime pliki, dwa testy i wpis GPU; promień6, statystyki i zapis bez zmian. Obraz rzeczywistego przechwycenia obejrzano. Odbiór output/reset28-defend-travel-acceptance.json/evidence.zip. Aktualnie608 źródeł/557 metadanych, manifest output/reset28-current608-defend-fixed-manifest.json, rejestr423 zestawy (301CPU/117GPU/5long). Pełna418 na603 nadal osobno i nie certyfikuje608.
+
+
+Okno28 — lokalny Windows608v3 odebrany funkcjonalnie:63CPU/70GPU,338 wpisów normalnegoPCK bez instrumentacji, identycznyEXE,12 klatek zwykłego startu;5 obrazów sprawdzonych. output/reset28-windows608-release-acceptance.json. Pełna423 (301CPU/117GPU/5long) przygotowana na odrębnych migawkach608 po izolacji fixture map_start; controller56048 czeka na rzeczywiste zakończenie418 na603. GPU603 zakończony111/115PASS,4FAIL; CPU nadal częściowy. Nie zastępować tych wyników odbiorem eksportu.
+
+Aktualny Trening608 CPU przegrał194/1,4/6,Kryształ0 mimo czterech opłaconych mieczy i faktycznego objęcia Kryształu obszarem obrony. Historyczna wygrana601 nie certyfikuje608. Próba GPU608 trwa. Wykryto również nachodzenie poradnika przy150%: kandydat first_game_panel ma97/0 kontroli geometrii i wejściaCPU oraz2 regularneCPU PASS; pełne GPU100/141 czekają, kandydat nie jest w main. Osobny test inspektora miał promień zasłonięty przez poprawnie blokujący panel rozkazów; kandydat zmienia tylko kamerę testową, CPU PASS, GPU w kolejce. Szczegóły w output/reset28-resume-guide.md; niczego nie uznawać za cały ukończony plan.
+
+
+Końcowy stan okna28: GPU Trening608 również DEFEAT198/1,4/6,Kryształ0; obrazy i raport zachowane w output/reset28-training608-covered-gpu-result.json i reset28-training608-gpu-visual-review.json. Poprawka kompaktowego poradnika wdrożona po2CPU+2GPU PASS(100/141),97/0CPU i przeglądzie3PNG: output/reset28-guide-fit-acceptance.json. Obecny Windows608v3 oraz zamrożona pełna423 poprzedzają tę ostatnią poprawkę poradnika. Kandydat kamery inspektora nie usunął9 błędówGPU i nie został zintegrowany. Cel/plan pozostają otwarte.
+
+
+Okno29: fixture inspektora stojaka zachowuje rzeczywiste kliknięcia i wszystkie asercje; ekranowy cel omija aktualne panele zamiast trafiać z rozkazów w minimapę.1CPU/1GPU PASS42; obraz obejrzany. Niezależny pełny graf w world_generation używa tej samej polityki skoków co graf produkcyjny:3CPU PASS(22/33/25). Runtime tych dwóch poprawek bez zmian.
+
+Naprawiono rzeczywiste ustępowanie po odczycie: cywil, który już osiągnął swój cel, był trwale odsyłany na boczne miejsce przez przechodnia. Nowy kontraktRED9/2 zachowany. Po poprawce powraca po przejściu pracownika, a jawny zajęty cel nadal może zwolnić.11CPU+2GPU PASS, dwa obrazy obejrzane, output/reset29-idle-courtesy-acceptance.json. Aktualnie609 źródeł/558 metadanych, rejestr424=301CPU+118GPU+5long. Pełna424 czeka kontrolera56048 i końcowego423; niczego nie duplikować. Świeży Trening609 z opłaconą armią i zwykłym grupowym Attack na widoczny cel trwa, wynik nieznany. GPU wystartuje wyłącznie po prawdziwym zwycięstwie CPU tej samej migawki.
+
+Lokalny Windows6090.1.0-dev przeszedł63CPU/70GPU,338 wpisów normalnegoPCK i12 klatek zwykłego startu;5 obrazów sprawdzonych. output/reset29-windows609-release-acceptance.json. Python549/549 PASS po dodaniu9 przypadków czytnika tożsamości instalacji. Oficjalna data hotfixa1.1.10a potwierdzona, lokalnybuild3418235 i luźny plikversion=v1.8.8 zapisane jako oddzielne dowody; nie przypisano bezpośrednio wersji instalacji. Pełny plan pozostaje otwarty.
+
+
+M1 okno29: świeży Trening609CPU VICTORY187/0,6/6,3fale,Kryształ100HP po1319.05s; rzeczywiste4opłacone miecze,6jawnych grupowych Atak na widocznych wrogów, Save/Load armii i wyniku. Przeżyło3rycerzy. Formacja sześć pól na przedpolu; promień obrony i statystyki niezmienione. output/reset29-training609-visible-front-cpu-result.json/evidence.zip. Poradnik opisuje dokładnie wykonane rozkazy. Świeży GPU609 oraz CPU611 pozostają osobnymi próbami w toku; całego M1/plan ani aktualnego611 nie uznano za ukończone na podstawie historycznego609.
+
+
+M0 okno29: konstruktor Profession ustawia `_characterLevel=1`, getter czyta dokładnie to pole. Czytnik rozpoznaje pełny kształt i sygnatury IL, odrzuca późniejsze nadpisanie lub dodatkowe wywołanie; nie wykonuje DLL. Dowód output/m0-installed-character-level-reset29.json. To statyczna inicjalizacja, nie pomiar poziomu/HP żywej postaci. Indeks27raportów/70plików aktualnie zgodny;559PythonPASS. M0 pozostaje otwarte.
+
+
+M2 okno29: jawny wojskowy MOVE w DIRECT_MOVE korzysta z istniejących tymczasowych zatoczek. Nowa kontrolowana próba z4fizycznymi mieczami, Rearm, Save/Load, bramą/schodami i Stop: RED42/1, po zmianie42CPU/43GPU;16CPU+3GPU PASS. Nie zmieniono zachowania walki/Defend/Hold/Stop ani statystyk. Szczegóły WORKER_TRAFFIC_SIDINGS.md, output/reset29-military-junction-acceptance.json. Główne611źródeł/560metadanych ma302CPU+119GPU+5long=426; pełna macierz nadal czeka starszych procesów.
+
+
+M2 okno29: jawny Atak zachowuje intencję podczas rzeczywistej przebudowy grafu. RED25/1 accepted0/3, po zmianie47CPU/49GPU,9CPU+3GPU PASS. Trzy fizyczne miecze, żywe dokończenie grafu bez nowego rozkazu, Save/Load pierwotnego checkpointu, faktyczne kontakty, późniejszy Stop i odrzucany trwale odcięty cel.3obrazy obejrzane. output/reset29-attack-navigation-acceptance.json. Jedna bramka worker.command_attack, bez zmiany statystyk i formatu zapisu. Nie udowodniono przyczyny naturalnego odrzucenia609/611. Główne613/562metadanych; świeży CPU613 przez run_natural_training w toku. Wydanie611 pozostaje ostatnim odebranym pakietem, nowego eksportu613 jeszcze nie uruchomiono.
+
+
+M0 okno30: statyczne mapy narzędzi do kategorii/pracy/animacji zweryfikowane z niezależnymi sygnaturami, podklasami i enumami;592PythonPASS, indeks28raportów/70plików. REFERENCE_OCCUPATION_MAPS.md i output/m0-installed-occupation-tool-maps-reset30-v2.json opisują zakres. Nie zmieniono statystyk lub danych rozgrywki i nie potwierdzono runtime klas. Aktualny613CPU187/0 naturalnie wygrał3fale,6/6,Kryształ100; odbiór output/reset30-training613-launcher-cpu-acceptance.json. Świeży GPU i eksport613 pozostają osobnymi próbami.
+
+
+Okno30: Windows613 odebrany63CPU/70GPU,338wpisówPCK,12klatek i5obrazów; output/reset30-windows613-release-acceptance.json. Naturalny613GPU zakończył VICTORY6/6,192/1 z odrzuceniem jednego grupowego Ataku, Kryształ50HP. Świeży pełny trace613 zakończył DEFEAT135/3: równoległa dodatkowa ruda nie została ukończona, powstał tylko jeden rycerz; oba zarejestrowane Ataki przyjęte. Dwa replaye zarobionej armii CPU/GPU wygrały bez odrzucenia; nie ustalono przyczyny wcześniejszego odrzucenia. Nie zamykać M1. Dowody output/reset30-training613-launcher-gpu-result.json i reset30-training613-fresh-command-trace-gpu-result.json z archiwami.
+
+M5 okno30: wdrożono opcjonalny fundament kusznika i natychmiastowe wyjaśnienie zaznaczenia.28CPU+8odrębnychGPU na identycznym runtime; pierwotne28CPU+7/8GPU zachowano, ostatni test wejścia poprawiony wyłącznie przez oczekiwanie układu przed kliknięciem,14/0. Nowe testy kusznika161CPU/172GPU, mieszanych klas76CPU/103GPU oraz Hold, realne skończone składniki i dwa pociski, Save/Load, UIkliknięcia czterech skal.9obrazów sprawdzonych. REDwyjaśnienia76/2 zachowany. ARBALIST_FOUNDATION.md i output/reset30-arbalist-acceptance.json opisują dokładny zakres. Domyślny katalog i parametry referencji bez zmian; M5 pozostaje otwarte. Główne621źródeł/570metadanych, pełny inwentarz435=307CPU+123GPU+5long, bez deklaracji pełnej macierzy.
+
+
+Windows621 odebrany lokalnie63CPU/70GPU,338wpisówPCK,12klatek i5obejrzanych obrazów; output/reset30-windows621-release-acceptance.json. Pełne435=307CPU/123GPU/5long zamrożono i zakolejkowano po rzeczywistym zakończeniu613, bez duplikowania starszych procesów. Replay zarobionego pierwszego miecza613, z poprawioną wyłącznie brakującą tablicą historii, zakończył67/0: cztery rzeczywiste opłacone miecze i normalny Save/Load armii. Nie odtworzono nieukończonego wydobycia z pełnej świeżej próby; to kontynuacja zapisu, nie pełna nowa partia ani dowód przyczyny. Oryginalny błąd metadanych zachowany osobno.
+
+
+Okno31: reset potwierdzony. Zamrożona611 zakończyła301/302CPU,119/119GPU,4/5długich: task_cards ma2błędy pollingu, natural_first_defender nieukończoną Kuźnię. Poprawiono wyłącznie fixture kart: kontrolowany wolny zegar odtwarza62/2, oczekiwanie rzeczywistych emisji natywnegoTimera daje66/0 przy zegarze1 oraz0.1. Oryginalne asercje populacji/pauzy/wznowienia zachowane i wzmocnione kontrolą sygnałów/czasu pozostałego, bez ręcznego odświeżenia. output/reset31-task-card-poll-acceptance.json. Runtime621 i odebrane wydanie Windows pozostają identyczne. Nowy pełnyGPU621 zbiera pasywne stany przygotowania i rozkazów; wynik nieznany.
+
+
+M1/M0 okno31: wykazano przyczynę nieukończonej Kuźni w historycznej611. Strategia dodatkowego kopania usuwała jedyny schodek powrotny; aktualny replay rzeczywistego zapisu zachował blokadę przez60sekund gry. Kontrolowany test ma RED9/2. Poprawiono wyłącznie strategię testu: odczytowy wybór celu z drogą do całej osady, zwykły Move na sprawdzone stanowisko i sprawdzenie rzeczywistego grafu po kopaniu. Kontrola21CPU/22GPU,3CPU+1GPU oraz świeży pierwszy obrońca Sandbox128/0 z opłaconym mieczem246 i Save/Load. Pierwsza geometria kontrolna z niepodpartym kryształem była błędnym fixture; zachowano ją osobno. Początkowe i końcowe ID215/216/217/219 niezależnie zgodne z próbkami. output/reset31-safe-mining-strategy-acceptance.json. Reguły produkcji i AI bez zmiany.
+
+M1/M2 okno31: rzeczywista świeża partia621 ponownie VICTORY192/1,6/6,3fale,Kryształ70HP. Tym razem zachowano dokładny odrzucony snapshot: wróg485 schodził z36,41,64 do35,40,64, co chwilowo wykluczało każdy aktualny kontakt wręcz. Replay tego samego dokumentu RED11/1 accepted0/4; planowanie przy końcu rozpoczętego legalnego kroku daje22/0 accepted4/4, bez wczesnych obrażeń, z prawidłowym Save/Load i Stop. Trwały fizyczny RED29/1 ->42CPU/45GPU; łącznie15CPU+5GPU PASS,7obrazów GPU obejrzanych. CombatRules, wykonanie obrażeń i statystyki mają identyczne bajty. ATTACK_MOVING_TARGETS.md i output/reset31-attack-transition-acceptance.json opisują zakres. Główne625/574metadanych, inwentarz439=309CPU+125GPU+5long. Windows625 i nowa pełna partia625 wymagają osobnych terminalnych wyników; nie uznano M1/całego planu za ukończone.
+
+
+M0 okno31: [gettery pracy i metody wirtualne](../reference/REFERENCE_JOB_MODIFIERS.md) zweryfikowano z rzeczywistej DLL bez wykonywania metod. Rozdzielono Job.Archer3 od Type.Archer2; bazowe1.0 i false nie są ogólnymi parametrami łuczników/pościgu, ponieważ istnieją override Builder/Magitron. Sześć przepływów, niezmierzone jednostki i delegowana reguła pozostają jawnie oddzielone. Indeks29raportów/70źródeł, bez modyfikacji runtime Blockhold; M0 otwarte.
+
+
+Okno31: świeża renderowana partia625 zakończona199/0 VICTORY,3fale,6/6,Kryształ100HP,1315.75s gry przy czasie1. Cztery rzeczywiste opłacone miecze, sześć jawnych grupowych Ataków bez odrzucenia (4/4/4/4/4/3 przy rzeczywistych liczbach żywych obrońców), Save/Load armii i wyniku. Trzy obrazy sprawdzone; kontroler0 i identyczne źródła625/574. [Odbiór](../../output/reset31-training625-projected-full-gpu-result.json). Wynik dotyczy autorskiego Treningu900/90/1,2,3 na siege.v1/12345. Standard, balans, pełna439 i cały M1/plan pozostają otwarte. Windows625 osobno odebrany63CPU/70GPU.
+
+
+M0 okno31: REFERENCE_COMBAT_RULE_BRIDGES.md dokumentuje22gettery/settery11niezależnie typowanych zmiennych pól statycznych. ArrowSpeedMultiplier jest mostem do bieżącego pola, bez potwierdzonej wartości aktywnego trybu; nie przypisano bazowego1.0 wszystkim łucznikom.9nowych/618wszystkichPythonPASS, indeks30raportów70plików. Runtime625 bez zmian; M0 otwarte.
+
+
+Świeża CPU625 także zakończona191/0 VICTORY3fale6/6,Kryształ100,1317.7167s gry, cztery rzeczywiste miecze244/252/253/263 i Save/Load. output/reset31-current625-natural-cpu-acceptance.json/evidence.zip. Zweryfikowano źródła625/574 i oryginalne osiem prywatnych helperów (kopiowane przed promocją diagnostyki). Obie niezależne nowe partie625 CPU191/0 oraz GPU199/0 wygrały przy czasie1 na autorskim Treningu siege12345; bez twierdzenia o Standardzie, innych mapach, pełnej439 lub zamknięciu całego M1/planu. Nie ponawiać tych samych ukończonych prób bez nowej zmiany lub powodu.
+
+
+M0 okno31: REFERENCE_LUA_TIMER.md opisuje4pełne gałęzie właściwego LuaTimer: dwa zegary, zapisany elapsed po zatrzymaniu, clamp remaining i inkluzywny Check. Wybór zegara aktywnego trybu i domyślne argumenty pozostają niezmierzone. Ścisłe typy operandów odrzucają bool/int podszywające się pod indeks/Float32; ponowny odczyt DLL potwierdził niezmienione fakty.631PythonPASS, indeks31raportów70źródeł, bez zmian runtime625.
+
+
+Bieżący625 bezpośrednio zaliczył także świeży SandboxGPU pierwszego obrońcy129/0: miecz246, pierwotneID215/216/217/219,281.55s gry, Save/Load i jeden sprawdzony obraz. output/reset31-natural-first625-gpu-acceptance.json/evidence.zip. To bezpośredni aktualny odbiór poprawionej strategii kopania po jedynej historycznej porażce613GPU79/2; stare428wyników pozostaje427PASS/1FAIL i nie jest przepisywane. Cały plan otwarty.
+
+
+M10 okno32: lokalny import/eksport pojedynczego projektu wdrożono do628/577. Dotychczasowy JSONversion1, automatyczny numer kopii przy kolizji nazwy, ochrona aktywnej/uszkodzonej biblioteki i świeże odczytanie zewnętrznych zmian przed importem.8CPU+4odrębneGPU PASS na identycznym runtime; nowe32CPU/92GUI, cztery skale720p, Unicode, rzeczywista odmowa nadpisania, pauza i przejście do menu,11obrazów sprawdzonych. LOCAL_BLUEPRINT_EXCHANGE.md i output/reset32-blueprint-exchange-acceptance.json opisują zakres oraz zachowane nieudane próby. Koszty, reguły i format świata bez zmiany. Pełna441 tylko zinwentaryzowana; zamrożona625439 pozostaje oddzielna. M10/cały plan otwarte.
+
+
+### M0/M11 — okno32: konstrukcja timera i Windows628
+
+Dwa dodatkowe kompletne przepływy LuaTimer potwierdzają przekazanie jawnych argumentów i dokładne przeciążenie konstruktora.640 testów Python zaliczonych; indeks32raportów/70źródeł. Domyślny brakujący argument i zegar trybu pozostają nieustalone. Zobacz ../reference/REFERENCE_LUA_TIMER.md i ../../output/reset32-python-construction-result.json.
+
+Samodzielny Windows628 odebrany63CPU/70GPU,340wpisów PCK,12klatek startu i5obrazów; ZIP zweryfikowany. Zamrożona625 zakończyła439/439 zestawów i została niezależnie sprawdzona. Nowa bieżąca628/441 została uruchomiona osobno; nie ma jeszcze pełnego wyniku. Cały plan pozostaje otwarty.
+
+
+### M10 — zachowanie zewnętrznych zmian biblioteki,630
+
+Odtworzono i naprawiono utratę zewnętrznie dodanych projektów oraz usuwanie niewłaściwej pozycji po zmianie kolejności. Zapis/usuwanie/import ponownie odczytują plik; zastąpiony projekt i uszkodzone bajty pozostają zachowane. RED18/12 → końcowe18CPU/14GPU;8CPU/3GPU zaliczone i2obrazy obejrzane. Szczegóły i ograniczenie jednoczesnego IO: LOCAL_BLUEPRINT_EXCHANGE.md. Format biblioteki i symulacja bez zmian.443 to inwentarz630; pełna628/441 trwa osobno.
+
+
+### M0 — zatrzymanie i wznowienie LuaTimer, okno33
+
+Trzy kompletne przepływy Stop/get_running/set_running oraz argumenty generyczne do rzeczywistego typu LuaTimer zostały sprawdzone. true→false zapamiętuje elapsed, false→true ustawia startTime=selectedClock-storedElapsed. Start nie jest dowodem bezwarunkowego resetu; setter może nadpisać jego startTime.656testów Python,9ponownie odczytanych przepływów timera i2starsze raporty bez zmiany faktów; indeks33/70. Zegar aktywnego trybu, domyślny brakujący argument i wersja docelowa pozostają niepotwierdzone. Nie zmieniono czasu fal ani symulacji. ../reference/REFERENCE_LUA_TIMER.md, ../../output/reset33-python-lua-timer-running-result.json.
+
+
+### M10/M11 — pliki odzyskiwania biblioteki,631
+
+Library.write_file zachowuje istniejący .tmp i poprzednią bibliotekę; nie naprawia ani nie usuwa ich automatycznie. RED12/8 →12/0,6CPU i2różneGPU na identycznym runtime,21/0 i92/0,9obrazów obejrzanych. Pierwotny92/34 z brakiem hover zachowano; jawny focus okna dodano wyłącznie w teście, przyczyny nie uznano za ustaloną. LOCAL_BLUEPRINT_EXCHANGE.md i ../../output/reset33-library-recovery-acceptance.json opisują zakres. Windows630 odebrany osobno; kod631 i444inwentarza nie oznaczają pełnej macierzy ani całego planu.
+
+
+### M4/M10 — zmiana nazwy zapisanego układu,635
+
+Oddzielny moduł dialogu i czysta operacja biblioteki zachowują koszt/prefaby, zewnętrzne dodatki i pełną tożsamość wybranego układu.7CPU/3GPU zaliczone,40CPU/64GPU i9obrazów; cztery skale, Unicode, mysz/Enter/Escape, odzyskiwanie, reset i menu. Testy wejścia kierują zdarzenia przez natywną ścieżkę Window; wcześniejsze nieudane próby i92asercje wymiany zachowano. BLUEPRINT_LIBRARY_EDITING.md i ../../output/reset33-blueprint-rename-acceptance.json.446 jest inwentarzem, pełna628/441 trwa osobno.
+
+
+Etap637: duplikowanie zapisanych projektów wdrożone i zweryfikowane8CPU/4GPU,57nowych kontroliGPU,8obrazów; output/reset33-blueprint-duplicate-acceptance.json. Pełny M10 i cały plan pozostają otwarte.
+
+M0: siedem dalszych statycznych przepływów LuaTimer Set/Reset/gettery/nazwane metody serializacji;668PythonPASS,34raporty/70źródeł. output/reset33-python-lua-timer-mutators-result.json. Rejestracja serializacji i runtime niepotwierdzone.
+
+M11: Windows637 odebrany78CPU/85GPU,342PCK,12klatek startu,6obrazów. Skompilowane usługi biblioteki mają15 dodatkowych kontroli na renderer; wcześniejsze63/70 zachowano. output/reset33-windows637-release-acceptance.json. README wskazuje nowy lokalny pakiet; cały plan otwarty.
+
+M11: szybkie CI rozszerzone20→26CPU o6 kontraktów biblioteki, na izolowanym63726/26PASS. Oba Hold przechodzą w tej próbie. output/reset33-fast-ci637-acceptance.json; nie zastępuje pełnej macierzy i GPU.
+
+M10: wymiana konfiguracji generowanej mapy642 odebrana4CPU/4GPU,60+4CPU/67GPU,11obrazów. MAP_PRESETS.md opisuje seed/layout-only, trzy układy, ochronę profilu i anulowania. Zwykły Start zaimportowanegoSiegeTraining sprawdzony; pełny M10 otwarty.
+
+M11: Windows642 odebrany84CPU/91GPU,12klatek i6obrazów, opis zmian i pochodzenie audio zweryfikowane wZIP. output/reset34-windows642-release-acceptance.json. Pełna historyczna628/441 niezależnie sprawdzona440PASS/1FAIL (naturalne przezbrojenie); diagnoza w toku, nie utożsamiać z bieżącym642.
+
+M11: CI28/28CPU na642, dodane dwa kontrakty map, poprzednie26 zachowane. output/reset34-fast-ci642-acceptance.json.
+
+M2/M11:644 dopuszcza płatne cywilne EQUIPPING do istniejącej tymczasowej mijanki, zachowując rezerwację i koszt. RED10/3→13/0CPU14/0GPU, skupione13CPU/4GPU oraz świeże naturalne128CPU/129GPU PASS. docs/ai/EQUIPPING_TRAFFIC.md rozdziela kontrolowany dowód od nieustalonej dokładnej przyczyny dawnej628. Pełna644/453 uruchomiona po odbiorze, wynik w toku.
+
+M10:645 dodaje konkretne przyczyny odrzucenia mapy i ochrony eksportu;4CPU/4GPU,25CPU/96GPU,15obrazów. Udany formatv1, tryb, profil i zapisy zachowane. output/reset34-map-preset-reasons-acceptance.json; pełny M10 nadal otwarty.
+
+Potwierdzenia operacji mapy są złote; błędy pozostają czerwone, także po wcześniejszym sukcesie. Zweryfikowano 6 zestawów CPU i 5 GPU, w tym 113 kontroli rzeczywistego wejścia mapy oraz 119 preferencji. Raport: output/reset34-menu-feedback-acceptance.json. To zakres menu, nie potwierdzenie całego planu.

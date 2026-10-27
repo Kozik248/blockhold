@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "report": ".godot\\current613-headless-reset30\\output\\reset30-current613-headless.json",
+      "selected": 303,
+      "passed": 303,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current613-gpu-reset30\\output\\reset30-current613-gpu.json",
+      "selected": 120,
+      "passed": 119,
+      "failed": 1,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current613-headless-reset30\\output\\reset30-current613-long-headless.json",
+      "selected": 5,
+      "passed": 5,
+      "failed": 0,
+      "source_changed": false
+    }
+  ],
+  "total": 428,
+  "failed": 1,
+  "sources": 613,
+  "scope": "All registered native CPU/GPU/long suites of frozen611; not export or natural full-party acceptance, not whole plan.",
+  "evidence_sha256": "6b75d30cfeabf2c7240fb7aaf913dae92c6c3e773e4f4affa3204112846d3e11",
+  "whole_plan_completed": false
+}

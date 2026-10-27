@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\.godot\run_reset34_menu_feedback_green.py", line 7, in <module>
+    import_runtime(engine,P,P/'.godot/import-user',P/'output/import.log')
+  File "D:\GoDot\blockhold\tools\build_windows_release.py", line 56, in import_runtime
+    command(args,snapshot,profile,log)
+  File "D:\GoDot\blockhold\tools\build_windows_release.py", line 44, in command
+    if result.returncode!=0 or re.search(r'SCRIPT ERROR|(?m:^\s*(?:ERROR|Parse Error|Compile Error):)',diagnostics):raise RuntimeError('Export command failed; see '+str(log))
+                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Export command failed; see D:\GoDot\blockhold\.godot\menu-feedback-green-reset34\output\import.log

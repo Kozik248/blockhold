@@ -8,4 +8,4 @@ Kandydat 6CPU+4GPU oraz główna integracja6CPU+4GPU PASS przy tych samych542 ź
 
 Katalog92 rekordów i30 hashy wejściowych zgodne. Pełna macierz267CPU+96GPU nadal dotyczy osobnej zamrożonej bazy538; ten odbiór nie deklaruje pełnej aktualnej macierzy. Dwa długie benchmarki nieponowione. Parametry generatora, gospodarki, fal i walki bez zmian. Cały plan pozostaje otwarty.
 
-[Odbiór](output/resume-2026-10-22-reset18-world-seed-acceptance.json).
+[Odbiór](../../output/resume-2026-10-22-reset18-world-seed-acceptance.json).

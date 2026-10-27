@@ -1,6 +1,6 @@
 # Fizyczne zwroty i escrow zleceń
 
-Wdrożono w głównej grze:323 zwykłe profile kandydata i8 profili głównej integracji PASS na486 źródłach. [Odbiór](output/resume-2026-10-19-reset13-refund-acceptance.json). Dwa długie benchmarki nieponowione. Trzy pierwsze timeouty300s zachowano; poprawne ponowienia900s dotyczą tych samych źródeł.
+Wdrożono w głównej grze:323 zwykłe profile kandydata i8 profili głównej integracji PASS na486 źródłach. [Odbiór](../../output/resume-2026-10-19-reset13-refund-acceptance.json). Dwa długie benchmarki nieponowione. Trzy pierwsze timeouty300s zachowano; poprawne ponowienia900s dotyczą tych samych źródeł.
 
 Zwroty dostarczonych materiałów i snapshot escrow planują niskie miejsca przy połączonych podporach nawigacji. Planista omija palety, aktorów, oczekujące woksele i aktywne ciała; własne bufory AABB chronią pozycje tej samej partii, wspólny bufor snapshotu także różne zadania. Planowanie jest wartościowe: nie tworzy ciał ani ID i nie zmienia ilości magazynu. Zwrot zachowuje oryginalne fizyczne ID, a anulowanie czy powtórny odczyt nie dopisuje składników.
 

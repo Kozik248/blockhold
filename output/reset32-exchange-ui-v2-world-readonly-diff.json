@@ -1,0 +1,42 @@
+[
+  {
+    "changes": [
+      {
+        "after": "39.9999988363717",
+        "before": "39.9999954212771",
+        "path": "/camera/yaw"
+      }
+    ],
+    "factor": 75
+  },
+  {
+    "changes": [
+      {
+        "after": "39.9999988363717",
+        "before": "39.9999954212771",
+        "path": "/camera/yaw"
+      }
+    ],
+    "factor": 100
+  },
+  {
+    "changes": [
+      {
+        "after": "39.9999988363717",
+        "before": "39.9999954212771",
+        "path": "/camera/yaw"
+      }
+    ],
+    "factor": 125
+  },
+  {
+    "changes": [
+      {
+        "after": "39.9999988363717",
+        "before": "39.9999954212771",
+        "path": "/camera/yaw"
+      }
+    ],
+    "factor": 150
+  }
+]

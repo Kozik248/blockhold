@@ -1,0 +1,5 @@
+BUILD snapshot prepared; importing runtime resources.
+BUILD exporting actual Windows release template.
+BUILD preparing separate instrumented release pack.
+BUILD running real release smoke headless.
+FAIL: Windows release: Export command failed; see D:\GoDot\blockhold\output\builds\windows\reset28-windows604-v1\evidence\smoke-headless\process.log

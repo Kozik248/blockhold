@@ -1,0 +1,78 @@
+{
+  "completed": true,
+  "images": [
+    {
+      "name": "blueprint-library-preview.png",
+      "bytes": 192422,
+      "sha256": "2939C0D2E0D8381CDF6576C987D5D59B342F05DEA1E14F848F2E0FDEE71B6063",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-selection-reset32\\.godot\\regression\\20261026-232148-552\\blueprint_library_input_test\\artifacts\\blueprint-library-preview.png"
+    },
+    {
+      "name": "blueprint-library.png",
+      "bytes": 225150,
+      "sha256": "9BD78FD82EBF20CED71049279924499A6CB929D38257109483C8131DB1996DFA",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-selection-reset32\\.godot\\regression\\20261026-232148-552\\blueprint_library_input_test\\artifacts\\blueprint-library.png"
+    },
+    {
+      "name": "blueprint-history.png",
+      "bytes": 220918,
+      "sha256": "DA80EE878F92EBE9F2B8ECC508D42E44E859DD26390BC6BC0AB03A86AE0237CC",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-selection-reset32\\.godot\\regression\\20261026-232204-361\\blueprint_history_input_test\\artifacts\\blueprint-history.png"
+    },
+    {
+      "name": "blueprint-move-preview.png",
+      "bytes": 189003,
+      "sha256": "21E583D2ECCC0BA63284F0AB767812767006713C0A803D0001312B3FAC76688F",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-selection-reset32\\.godot\\regression\\20261026-232220-245\\blueprint_move_input_test\\artifacts\\blueprint-move-preview.png"
+    },
+    {
+      "name": "blueprint-move.png",
+      "bytes": 224492,
+      "sha256": "FA510FA7740E701F0E6D7F9ADCF288A599150051776AB82289FA1FCD6F3116D9",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-selection-reset32\\.godot\\regression\\20261026-232220-245\\blueprint_move_input_test\\artifacts\\blueprint-move.png"
+    },
+    {
+      "name": "blueprint-exchange-invalid.png",
+      "bytes": 288141,
+      "sha256": "357DF9FD603E4F5822AF2AAB7B1AF429EC60BEB3CBB9A38272E6C012C69046D8",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-final-reset32\\.godot\\regression\\20261026-232953-127\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-invalid.png"
+    },
+    {
+      "name": "blueprint-exchange-overwrite.png",
+      "bytes": 23164,
+      "sha256": "4BC7E65145D53F46D3FE74E52062876890E439F4C6473FF4D6FC51616F634C8F",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-final-reset32\\.godot\\regression\\20261026-232953-127\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-overwrite.png"
+    },
+    {
+      "name": "blueprint-exchange-picker-100.png",
+      "bytes": 46564,
+      "sha256": "5E494F486968049ED8EDC16EF84E2F0FEC442A44CE95A0792E4FBD3C194A9F02",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-final-reset32\\.godot\\regression\\20261026-232953-127\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-picker-100.png"
+    },
+    {
+      "name": "blueprint-exchange-picker-125.png",
+      "bytes": 66117,
+      "sha256": "4B909DBE0ED64C5043432300D9D4D2ED49BDFAC84A0BBFAB6E31085D67D16D05",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-final-reset32\\.godot\\regression\\20261026-232953-127\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-picker-125.png"
+    },
+    {
+      "name": "blueprint-exchange-picker-150.png",
+      "bytes": 78880,
+      "sha256": "397483E201A7960F22F1A464CF7626D3F5F7BD27297CB52208B7E2F7F394F8E5",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-final-reset32\\.godot\\regression\\20261026-232953-127\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-picker-150.png"
+    },
+    {
+      "name": "blueprint-exchange-picker-75.png",
+      "bytes": 28698,
+      "sha256": "BAE1206CF5421F20152C6DE716CA73DD84B56672CA7A804DB156282D845B4469",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-final-reset32\\.godot\\regression\\20261026-232953-127\\blueprint_exchange_input_test\\artifacts\\blueprint-exchange-picker-75.png"
+    }
+  ],
+  "observations": [
+    "Four actual file-picker captures at UI0.75/1/1.25/1.5 show filename, JSONfilter and Polish export/cancel buttons fitting the scaled canvas.",
+    "Real overwrite prompt visibly names existing JSON; Cancel preserves exact bytes.",
+    "Malformed import presents readable Polish error without changing library; panel remains above task cards and scrolls.",
+    "Five prior library/history/move captures show whole-group preview, normal material costs and existing planning controls still usable."
+  ],
+  "scope": "11immutableGPUreportimages reviewed. CPUresults do not prove rendering. Remaining stock-file-picker labels use engine localization."
+}

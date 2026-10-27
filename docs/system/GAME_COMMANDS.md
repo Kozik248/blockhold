@@ -313,61 +313,61 @@ Adapter odtwarzania/sieci pozostaje do wdrożenia. Zmiana nie ustanawia
 deterministycznej fizyki ani kompletnego systemu multiplayer.
 
 Test akceptacyjny: `tests/game_command_test.gd`; regresja:
-[CPU](output/m0-command-regression.json), [GPU](output/m0-command-gpu.json).
+[CPU](../../output/m0-command-regression.json), [GPU](../../output/m0-command-gpu.json).
 Po zaostrzeniu kontroli formatu powtórzono polecenia, migrację i odzyskiwanie:
-[końcowa próba](output/m0-command-targeted.json).
-[Archiwum raportów i logów](output/m0-command-logs.zip) zachowuje 14 przebiegów
+[końcowa próba](../../output/m0-command-targeted.json).
+[Archiwum raportów i logów](../../output/m0-command-logs.zip) zachowuje 14 przebiegów
 11 unikalnych zestawów (598 asercji PASS), w tym wcześniejszy wariant dedykowanej
 próby z 26 asercjami oraz finalny z 31. Nie wykonano pełnej regresji projektu
 ani benchmarków wydajności.
 
 Testy kolejnego przyrostu: `economy_command_test.gd` i `session_rng_test.gd`.
-Raporty: [CPU](output/m0-economy-regression.json), [GPU](output/m0-economy-gpu.json).
+Raporty: [CPU](../../output/m0-economy-regression.json), [GPU](../../output/m0-economy-gpu.json).
 Po inicjalizacji RNG także dla świata poza drzewem powtórzono dwa dedykowane
-zestawy: [końcowa próba](output/m0-economy-targeted.json).
-[Archiwum logów](output/m0-economy-logs.zip) obejmuje 17 przebiegów
+zestawy: [końcowa próba](../../output/m0-economy-targeted.json).
+[Archiwum logów](../../output/m0-economy-logs.zip) obejmuje 17 przebiegów
 15 unikalnych zestawów (1734 asercje PASS). Pełnej regresji i benchmarków
 nie powtarzano.
 
 Edycja flag: `tests/marker_command_test.gd` oraz
-[CPU](output/m0-marker-regression.json), [GPU](output/m0-marker-gpu.json),
-[archiwum prób i logów](output/m0-marker-logs.zip).
+[CPU](../../output/m0-marker-regression.json), [GPU](../../output/m0-marker-gpu.json),
+[archiwum prób i logów](../../output/m0-marker-logs.zip).
 
 Ścinanie i ID drzew: `tests/chop_command_test.gd`,
-[CPU](output/m0-chop-regression.json), [GPU](output/m0-chop-gpu.json),
-[archiwum prób i logów](output/m0-chop-logs.zip).
+[CPU](../../output/m0-chop-regression.json), [GPU](../../output/m0-chop-gpu.json),
+[archiwum prób i logów](../../output/m0-chop-logs.zip).
 
 Przezbrojenie i ID stojaków: `tests/rearm_command_test.gd`,
-[CPU](output/m0-rearm-regression.json), [GPU](output/m0-rearm-gpu.json),
-[końcowa akceptacja](output/m0-rearm-targeted.json),
-[archiwum prób i logów](output/m0-rearm-logs.zip).
+[CPU](../../output/m0-rearm-regression.json), [GPU](../../output/m0-rearm-gpu.json),
+[końcowa akceptacja](../../output/m0-rearm-targeted.json),
+[archiwum prób i logów](../../output/m0-rearm-logs.zip).
 
 ID Kryształu i adresowane SUMMON: `tests/crystal_identity_test.gd`,
-[CPU](output/m0-crystal-regression.json), [GPU](output/m0-crystal-gpu.json),
-[archiwum prób i logów](output/m0-crystal-logs.zip).
+[CPU](../../output/m0-crystal-regression.json), [GPU](../../output/m0-crystal-gpu.json),
+[archiwum prób i logów](../../output/m0-crystal-logs.zip).
 
 ID dropów i zapasów: `tests/resource_identity_test.gd`,
-[akceptacja](output/m0-resource-targeted.json), [CPU](output/m0-resource-regression.json),
-[GPU](output/m0-resource-gpu.json), [raporty i logi](output/m0-resource-logs.zip).
+[akceptacja](../../output/m0-resource-targeted.json), [CPU](../../output/m0-resource-regression.json),
+[GPU](../../output/m0-resource-gpu.json), [raporty i logi](../../output/m0-resource-logs.zip).
 
 ID cargo i escrow: `tests/cargo_identity_test.gd`,
-[akceptacja](output/m0-cargo-targeted.json), [CPU](output/m0-cargo-regression.json),
-[GPU](output/m0-cargo-gpu.json), [raporty i logi](output/m0-cargo-logs.zip).
+[akceptacja](../../output/m0-cargo-targeted.json), [CPU](../../output/m0-cargo-regression.json),
+[GPU](../../output/m0-cargo-gpu.json), [raporty i logi](../../output/m0-cargo-logs.zip).
 
 ID wydobycia czekającego na kolider: `tests/deferred_resource_identity_test.gd`,
-[akceptacja](output/m0-deferred-targeted.json), [CPU](output/m0-deferred-regression.json),
-[końcowy pracownik CPU](output/m0-deferred-marker-cpu.json), [GPU](output/m0-deferred-gpu.json),
-[końcowe zestawienie](output/m0-deferred-verified.json), [raporty i logi](output/m0-deferred-logs.zip).
+[akceptacja](../../output/m0-deferred-targeted.json), [CPU](../../output/m0-deferred-regression.json),
+[końcowy pracownik CPU](../../output/m0-deferred-marker-cpu.json), [GPU](../../output/m0-deferred-gpu.json),
+[końcowe zestawienie](../../output/m0-deferred-verified.json), [raporty i logi](../../output/m0-deferred-logs.zip).
 Pierwszy raport CPU zachowuje nieudaną próbę fixture pracownika; końcowy
 dedykowany przebieg po przygotowaniu koliderów przed startem aktora jest PASS.
 
 ID odzysku oczekującego na fale: `tests/collapse_resource_identity_test.gd`,
-[akceptacja](output/m0-collapse-targeted.json), [CPU](output/m0-collapse-regression.json),
-[GPU](output/m0-collapse-gpu.json), [raporty i logi](output/m0-collapse-logs.zip).
+[akceptacja](../../output/m0-collapse-targeted.json), [CPU](../../output/m0-collapse-regression.json),
+[GPU](../../output/m0-collapse-gpu.json), [raporty i logi](../../output/m0-collapse-logs.zip).
 
 ID projektów i budowli: `tests/construction_identity_test.gd`,
-[akceptacja](output/m0-construction-targeted.json), [CPU](output/m0-construction-regression.json),
-[GPU](output/m0-construction-gpu.json), [raporty i logi](output/m0-construction-logs.zip).
+[akceptacja](../../output/m0-construction-targeted.json), [CPU](../../output/m0-construction-regression.json),
+[GPU](../../output/m0-construction-gpu.json), [raporty i logi](../../output/m0-construction-logs.zip).
 
 ## Rozszerzenia stref pracy — wersje 13–15
 
@@ -386,9 +386,9 @@ Przydział pracownika i rezerwacja konkretnego pnia/ciała nadal należą do
 symulacji. Otwieranie Edytuj jest lokalną zmianą inspektora.
 
 [Reguły i odbiór](../ai/TASK_MARKERS.md),
-[filtry](output/m3-marker-filter-acceptance.json),
-[ścinanie](output/m3-forestry-acceptance.json),
-[zbieranie](output/m3-cleanup-acceptance.json).
+[filtry](../../output/m3-marker-filter-acceptance.json),
+[ścinanie](../../output/m3-forestry-acceptance.json),
+[zbieranie](../../output/m3-cleanup-acceptance.json).
 
 TUNNEL_AREA (v16) przyjmuje end i height >= 2. Dolny początek wyznacza podłogę, a wysokość górną kotwicę. Preflight sprawdza cały obszar; stare koperty nie przyjmują tej operacji. [Reguły tuneli](../world/TUNNELS.md).
 

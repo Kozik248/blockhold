@@ -1,6 +1,6 @@
 # Indeks dowodów zainstalowanej referencji
 
-Raporty: 26; unikalne sprawdzone pliki źródłowe: 70.
+Raporty: 34; unikalne sprawdzone pliki źródłowe: 70.
 Wersja gry i wyniki runtime pozostają niepotwierdzone. Liczniki dziedzin nie są sumą unikalnych przedmiotów.
 
 | Zakres | Liczba wpisów | Raport |
@@ -31,6 +31,14 @@ Wersja gry i wyniki runtime pozostają niepotwierdzone. Liczniki dziedzin nie s�
 | factory-keys | 162 | [m0-installed-factory-keys.json](m0-installed-factory-keys.json) |
 | template-links | 162 | [m0-installed-template-links.json](m0-installed-template-links.json) |
 | furnace-fuel | 6 | [m0-installed-furnace-fuel.json](m0-installed-furnace-fuel.json) |
+| character-level | 2 | [m0-installed-character-level.json](m0-installed-character-level.json) |
+| occupation-tool-maps | 1 | [m0-installed-occupation-tool-maps.json](m0-installed-occupation-tool-maps.json) |
+| job-modifiers | 6 | [m0-installed-job-modifiers.json](m0-installed-job-modifiers.json) |
+| combat-rule-bridges | 22 | [m0-installed-combat-rule-bridges.json](m0-installed-combat-rule-bridges.json) |
+| lua-timer | 4 | [m0-installed-lua-timer.json](m0-installed-lua-timer.json) |
+| lua-timer-construction | 2 | [m0-installed-lua-timer-construction.json](m0-installed-lua-timer-construction.json) |
+| lua-timer-running | 3 | [m0-installed-lua-timer-running.json](m0-installed-lua-timer-running.json) |
+| lua-timer-mutators | 7 | [m0-installed-lua-timer-mutators.json](m0-installed-lua-timer-mutators.json) |
 
 SHA-256 Assembly-CSharp-firstpass.dll: `6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31`.
 

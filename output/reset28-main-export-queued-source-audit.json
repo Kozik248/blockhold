@@ -1,0 +1,20 @@
+{
+  "main_matches_current_manifest": true,
+  "export_runtime_matches_main": true,
+  "only_export_source_difference": [
+    "tests/map_start_validator_test.gd"
+  ],
+  "queued_full608_snapshots": {
+    "headless": {
+      "sources": 608,
+      "selected": 301,
+      "suite_started": false
+    },
+    "gpu": {
+      "sources": 608,
+      "selected": 117,
+      "suite_started": false
+    }
+  },
+  "whole_plan_completed": false
+}

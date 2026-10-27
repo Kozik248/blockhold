@@ -26,9 +26,9 @@ zapisu. W edytorze można otworzyć katalog `user://` przez
 **Project → Open User Data Folder**. Autoload jest już zadeklarowany
 w `project.godot`: `SaveManager = res://scripts/save_manager.gd`.
 
-Podglądy aktualnego UI: [menu bez zapisu](output/save-load-title-empty.png),
-[menu z zapisem](output/save-load-title-save.png),
-[odczyt w pauzie](output/save-load-pause.png).
+Podglądy aktualnego UI: [menu bez zapisu](../../output/save-load-title-empty.png),
+[menu z zapisem](../../output/save-load-title-save.png),
+[odczyt w pauzie](../../output/save-load-pause.png).
 
 ## Kod i odpowiedzialności
 

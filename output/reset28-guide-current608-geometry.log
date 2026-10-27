@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+GEOMETRY (1280, 720)/1.5 guide [P: (112.0, 24.0), S: (358.0, 138.0)] orders [P: (112.0, 135.3333), S: (650.0, 183.0)] scroll [P: (122.0, 77.0), S: (338.0, 32.0)]
+FAIL: long equipment guidance leaves selected unit orders accessible
+GEOMETRY (1920, 1080)/1.5 guide [P: (112.0, 24.0), S: (358.0, 138.0)] orders [P: (112.0, 135.3333), S: (650.0, 183.0)] scroll [P: (122.0, 77.0), S: (338.0, 32.0)]
+FAIL: long equipment guidance leaves selected unit orders accessible
+FAIL: warehouse instructions preserve selected worker controls
+FAIL: first game help input (97 checks, 3 failures).

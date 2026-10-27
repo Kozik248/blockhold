@@ -1,0 +1,14 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\training608-covered-gpu-reset28",
+  "manifest": "output\\reset28-training608-covered-gpu-manifest.json",
+  "private_diagnostic_sha256": {
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "diagnostics/training-first-scenario.gd": "e67163e9e3872072090a04ef271829271cf40ac3f91eea5fd4b7598660dcff59",
+    "diagnostics/training-front-defend.gd": "c587b3f6dc378858893f1af358d2fdb449b0d98a0dbdbd9b53faad338658afcf",
+    "diagnostics/training-covered-gpu.gd": "02acfbd8a974f6db106cb3d9c09cae769f407b69d991f5d6a485a9e95dcd6804"
+  },
+  "native_timeout_seconds": 1700,
+  "scope": "Full fresh Training608 actual GPU, paid economy and ordinary commands, covered guards, mid/end Load, time1. Captures own camera/UI only; no grants or game parameter overrides. Tool-engine GPU proof, not standalone export or general benchmark."
+}

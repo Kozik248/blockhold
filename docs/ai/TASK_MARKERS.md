@@ -174,7 +174,7 @@ ponadto **2070 sprawdzeń regresji PASS** w 11 istniejących zestawach.
 Pełny autonomiczny wykop 3×3×4 pozostawił 10 chronionych bloków, usunął
 26 pozostałych i umożliwił wyjście pracownika. Fizyczny marsz w obu kierunkach
 sprawdzono także dla wykopów 3×3×8 oraz 5×5×12.
-[Podgląd naturalnych schodów](output/quarry-spiral.png).
+[Podgląd naturalnych schodów](../../output/quarry-spiral.png).
 
 ## Ręczny przydział RTS — aktualna weryfikacja
 
@@ -191,7 +191,7 @@ budowanie 102, walka 133, kuźnia 40, populacja 27, kryształ 74,
 animacje 45, UI 77, katalog 208, logistyka 70, auto-craft 89,
 drzewa 48, narzędzia budowy 233, zapis 108, grawitacja 213, RTS 71.
 
-![Centralna flaga z licznikiem i panelem bez limitów](output/task-marker-assignment.png)
+![Centralna flaga z licznikiem i panelem bez limitów](../../output/task-marker-assignment.png)
 
 Walidacja w Godot 4.7.2 z Jolt: **142 nowe sprawdzenia PASS** — 62 dla
 znaczników/zapisu, 45 dla pracowników i rzeczywistych asynchronicznych chunków,
@@ -199,7 +199,7 @@ znaczników/zapisu, 45 dla pracowników i rzeczywistych asynchronicznych chunkó
 w 19 istniejących zestawach (budowanie liniowe, logistyka, pooling, grawitacja,
 prefaby, magazyny, balans startu, Save/Load i game flow).
 Łącznie: **2796 sprawdzeń w 22 zestawach**. Podgląd rzeczywistego silnika:
-[flaga i panel przydziału](output/task-markers.png).
+[flaga i panel przydziału](../../output/task-markers.png).
 
 ## Pauza i wznowienie kopalni — M3
 
@@ -227,7 +227,7 @@ flagi oraz booleana `active`. Callback przycisku jedynie kolejkuje polecenie;
 zmianę wykonuje krok fizyki. Poradnik i diagnoza pracy rozpoznają pauzę.
 
 Dowody: `marker_activity_test.gd`, `marker_activity_physics_test.gd`,
-`marker_activity_input_test.gd`, [ekran 720p](output/marker-activity.png).
+`marker_activity_input_test.gd`, [ekran 720p](../../output/marker-activity.png).
 
 ## Limit nowych przydziałów ekipy — M3
 
@@ -261,7 +261,7 @@ Testy `marker_worker_limit_test.gd`, `marker_worker_limit_physics_test.gd`
 i `marker_worker_limit_input_test.gd` sprawdzają przydział grupowy, odmowę
 bez przerwania pracy/ruchu, obniżenie, dwa fizyczne surowce, plik ZSTD,
 stare zapisy oraz szybkie strzałki i rzeczywisty PPM na GPU.
-[Ekran limitu w 720p](output/marker-worker-limit.png).
+[Ekran limitu w 720p](../../output/marker-worker-limit.png).
 
 Anulowane przez pauzę polecenie zmiany limitu nie zostawia pozornej wartości
 w nieaktywnym edytorze: odświeżenie karty pokazuje rzeczywisty limit flagi.
@@ -287,8 +287,8 @@ pozostają ręczne. Kontrolki wysyłają polecenia do kroku fizyki.
 Testy `marker_filter_test.gd`, `marker_filter_physics_test.gd` oraz
 `marker_filter_input_test.gd` sprawdzają wybór warstw, rozpoczętą pracę,
 dokładne fizyczne dropy, plik ZSTD i rzeczywiste kliknięcia w 720p.
-[Karta filtrów](output/marker-filter.png),
-[raport](output/m3-marker-filter-acceptance.json).
+[Karta filtrów](../../output/marker-filter.png),
+[raport](../../output/m3-marker-filter-acceptance.json).
 
 ## Trwała strefa ścinania — M3
 
@@ -320,8 +320,8 @@ GameCommand v14 dodaje FORESTRY_AREA; typ flagi 1 ma obszar o wysokości 1
 i wyłączoną ochronę schodów. Błędna definicja jest odrzucana przed teardown.
 
 Dowody: `forestry_zone_test.gd`, `forestry_zone_physics_test.gd`,
-`forestry_zone_input_test.gd`, [ekran 720p](output/forestry-zone.png),
-[odbiór](output/m3-forestry-acceptance.json).
+`forestry_zone_input_test.gd`, [ekran 720p](../../output/forestry-zone.png),
+[odbiór](../../output/m3-forestry-acceptance.json).
 
 ## Trwała strefa zbierania luźnych surowców — M3
 
@@ -352,8 +352,8 @@ Bieżące rezerwacje HAUL nie są checkpointem; po odczycie przydziel ekipę
 ponownie ręcznie, a nowe rezerwacje powstaną automatycznie.
 
 Dowody: `cleanup_zone_test.gd`, `cleanup_zone_physics_test.gd`,
-`cleanup_zone_input_test.gd`, [ekran 720p](output/cleanup-zone.png),
-[odbiór](output/m3-cleanup-acceptance.json).
+`cleanup_zone_input_test.gd`, [ekran 720p](../../output/cleanup-zone.png),
+[odbiór](../../output/m3-cleanup-acceptance.json).
 
 ## Oczekiwanie na przeliczenie przejść — M2
 
@@ -374,7 +374,7 @@ stosują zwykłe przerwania i nie są wznawiane przez późny sygnał grafu.
 Dotyczy bieżącej sesji i czterech typów flag. Save/Load nadal wymaga ręcznego
 przydziału ich ekip; bufor oczekiwania nie rozszerza checkpointu rezerwacji.
 Dowody: `marker_navigation_wait_test.gd`, `marker_navigation_wait_physics_test.gd`
-oraz [odbiór](output/m2-marker-navigation-acceptance.json).
+oraz [odbiór](../../output/m2-marker-navigation-acceptance.json).
 
 ## Tunele — M3
 

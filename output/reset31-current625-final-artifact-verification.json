@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "verified": [
+    {
+      "acceptance": "output/reset31-training625-projected-full-gpu-result.json",
+      "archive": "output\\reset31-training625-projected-full-gpu-evidence.zip",
+      "archive_sha256": "8970d0213028be2e915820e262227295bcefa602a3fe44fe9962f31b6adb8c28",
+      "checked_files": 33
+    },
+    {
+      "acceptance": "output/reset31-current625-natural-cpu-acceptance.json",
+      "archive": "output\\reset31-current625-natural-cpu-evidence.zip",
+      "archive_sha256": "440f2c90a767d16f05568fd82359154c91fcfc292d5f6223a00b7ac3955d484e",
+      "checked_files": 31
+    },
+    {
+      "acceptance": "output/reset31-natural-first625-gpu-acceptance.json",
+      "archive": "output\\reset31-natural-first625-gpu-evidence.zip",
+      "archive_sha256": "ba8637d34db3baf3f7db909df21e68db787a67f1f459997221ed28fa4b381894",
+      "checked_files": 15
+    },
+    {
+      "acceptance": "output/reset31-python-strict-timer-result.json",
+      "archive": "output/reset31-lua-timer-strict-reference-evidence.zip",
+      "archive_sha256": "c91bedfd079a944079d430264895882fe25683d959f81a90c02ae5d3d60736d2",
+      "checked_files": 12
+    }
+  ],
+  "whole_plan_completed": false
+}

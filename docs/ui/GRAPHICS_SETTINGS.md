@@ -130,7 +130,7 @@ W Godot **4.7.2 z Jolt** zakończyło się powodzeniem **189 sprawdzeń headless
 | Game Flow | 42 PASS | — | `.godot/settings-flow-final.log` |
 | Save/Load UI | 30 PASS | — | `.godot/settings-flow-save-ui-final.log` |
 
-Podglądy sprawdzone wizualnie: [opcje tytułu](output/settings-title.png), [efekty zaawansowane](output/settings-advanced.png), [opcje podczas pauzy](output/settings-paused.png).
+Podglądy sprawdzone wizualnie: [opcje tytułu](../../output/settings-title.png), [efekty zaawansowane](../../output/settings-advanced.png), [opcje podczas pauzy](../../output/settings-paused.png).
 
 - `tests/settings_manager_test.gd`: ConfigFile, niepoprawne dane, brak pliku, nieudany zapis, zachowanie preferencji, AA, atlas cieni i aktualizacja środowiska po zmianie sceny oraz regeneracji.
 - `tests/settings_ui_test.gd`: rzeczywiste zdarzenia myszy/ESC, Apply/Back, pauza, zatrzymanie Jolt i zegara fali, restart, porażka, małe okno.

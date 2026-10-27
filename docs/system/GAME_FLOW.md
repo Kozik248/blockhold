@@ -92,4 +92,4 @@ godot --headless --path . --script res://tests/game_flow_test.gd
 godot --path . --script res://tests/game_flow_test.gd -- --capture
 ```
 
-Podglądy: [menu główne](output/flow-title.png), [pauza](output/flow-pause.png), [porażka](output/flow-defeat.png).
+Podglądy: [menu główne](../../output/flow-title.png), [pauza](../../output/flow-pause.png), [porażka](../../output/flow-defeat.png).

@@ -1,0 +1,15 @@
+{
+  "reviewed_images": {
+    "output\\builds\\windows\\reset29-windows611-current-v1\\evidence\\normal-boot\\frame00000011.png": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+    "output\\builds\\windows\\reset29-windows611-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "835f3ecd21344a8e0b43af34406f0d42d3534d3c2b07510ec71c160bed2abe25",
+    "output\\builds\\windows\\reset29-windows611-current-v1\\evidence\\smoke-gpu\\exported-training-details.png": "4212f774de8b26ffaae952f7ba9f90098be5929d024bc813d7cfbe2d5346d111",
+    "output\\builds\\windows\\reset29-windows611-current-v1\\evidence\\smoke-gpu\\exported-siege.png": "b8788f695554f915ad45d9b9963f826a0ef2ccea15dcf0e4ac2dee529faa8950",
+    "output\\builds\\windows\\reset29-windows611-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "b07ed078015a05c0acf9f74117fc42759022ef23d4e0c48709065b0b37a98a3c"
+  },
+  "findings": [
+    "Readable normal0.1.0-dev menu; scrollable bottom actions",
+    "Training selector15minutes/1,2,3/90s; actual Slot3 Details show exact Training and siege seed12345",
+    "Unobstructed two-island passage and five-island archipelago"
+  ],
+  "scope": "Actual five standalone release frames; not natural full-match or FPS or second computer acceptance"
+}

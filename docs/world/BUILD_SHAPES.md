@@ -44,6 +44,6 @@ Próby: `build_shapes_test.gd` (siatki, limity, podpory i przyszła droga wyjśc
 podgląd, undo i Load). Regresja linii nadal sprawdza obrót, szybką mysz oraz
 anulowanie nad HUD; jej kamera utrzymuje gest nad nowym responsywnym paskiem.
 
-[Odbiór](output/m4-shapes-acceptance.json), [logi](output/m4-shapes-logs.zip),
-[pełny podgląd](output/build-shapes-preview.png),
-[sterowanie 720p](output/build-shapes.png).
+[Odbiór](../../output/m4-shapes-acceptance.json), [logi](../../output/m4-shapes-logs.zip),
+[pełny podgląd](../../output/build-shapes-preview.png),
+[sterowanie 720p](../../output/build-shapes.png).

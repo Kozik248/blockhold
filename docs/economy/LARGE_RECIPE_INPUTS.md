@@ -31,7 +31,7 @@ dwóch osobnych długich benchmarków. Nowy katalog regresji liczy 249
 zestawów (192 CPU, 55 GPU, 2 długie); ostatnie zwiększenie granicy ma
 odbiór celowany, a nie nową pełną regresję wszystkich 249.
 
-[Wyniki etapu](output/m3-large-inputs-acceptance.json),
-[pełna regresja poprzedzająca zmianę](output/resume-2026-10-15-reset2-acceptance.json),
-[kolejka GPU](output/large-recipe-inputs.png),
+[Wyniki etapu](../../output/m3-large-inputs-acceptance.json),
+[pełna regresja poprzedzająca zmianę](../../output/resume-2026-10-15-reset2-acceptance.json),
+[kolejka GPU](../../output/large-recipe-inputs.png),
 [zweryfikowane receptury referencji](../reference/REFERENCE_DIRECT_CATALOG.md).

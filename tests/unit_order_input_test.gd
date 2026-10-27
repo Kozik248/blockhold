@@ -86,6 +86,10 @@ func _run() -> void:
 	rack.set_active(true)
 	var arm := buttons.get_node("Order_%d" % Cmd.Kind.REARM) as Button
 	controller._refresh_unit_panel()
+	# Container layout follows the immediate selection-help refresh on the next frame.
+	# Real input must target the rendered button rectangle, not its previous layout.
+	await process_frame
+	await process_frame
 	await _click(arm.get_global_rect().get_center())
 	_check(worker.state == WorkerAI.State.EQUIPPING and civilian.state != WorkerAI.State.EQUIPPING
 		and rack.charges == 1, "group rearm reserves one physical sword for exactly one selected civilian")

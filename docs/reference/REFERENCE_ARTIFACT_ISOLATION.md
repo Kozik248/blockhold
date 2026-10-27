@@ -20,9 +20,9 @@ Sprawdzono6 przypadków: nazwany snapshot, zastąpienie, nazwa spoza katalogu,
 zabroniony znak, znormalizowany przez uruchomienie końcowy newline oraz
 nieznany argument. Pierwotne błędne oczekiwanie fixture dla newline zostało
 zachowane; w końcowym sprawdzeniu wymagany jest dokładnie bezpieczny cel.
-[Walidacja eksportu](output/reference-artifact-export-validation.json).
+[Walidacja eksportu](../../output/reference-artifact-export-validation.json).
 
 Aktualny nazwany snapshot45 rekordów:
-[JSON](output/reference-catalog-reset4.json), [Markdown](output/reference-catalog-reset4.md).
+[JSON](../../output/reference-catalog-reset4.json), [Markdown](../../output/reference-catalog-reset4.md).
 Historyczny reference-catalog.json pozostaje punktem sprzed końcowej zmiany
 oprawy. Statystyki prototypu nie stają się przez to pomiarami referencji.

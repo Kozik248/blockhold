@@ -1,6 +1,6 @@
 # Piec i opłacone ciepło
 
-Wdrożono razem z fizycznym łańcuchem halabardnika w końcowym snapshotcie505. Pełny końcowy kandydat337 zwykłych profili PASS, wcześniejszy piec333PASS/501, główna integracja20CPU+8GPU PASS/505. Eksport69. [Odbiór](output/resume-2026-10-19-reset13-furnace-class-acceptance.json). Dwa długie benchmarki nieponowione.
+Wdrożono razem z fizycznym łańcuchem halabardnika w końcowym snapshotcie505. Pełny końcowy kandydat337 zwykłych profili PASS, wcześniejszy piec333PASS/501, główna integracja20CPU+8GPU PASS/505. Eksport69. [Odbiór](../../output/resume-2026-10-19-reset13-furnace-class-acceptance.json). Dwa długie benchmarki nieponowione.
 
 Nowa gra otrzymuje do24 wspartych, oddzielonych wychodni kryształu opałowego214 przy osiągalnym terenie. Oznacz złoże i przypisz ekipę lub Auto. Nie zmieniono poprzednich voxelów, bazy ani decyzji RNG drzew/włókien. Odczyt starszej mapy nie dopisuje paliwa. Każda wydobyta sztuka ma zwykłe fizyczne ID, transport i własną grupę stosu.
 

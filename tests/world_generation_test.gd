@@ -105,10 +105,12 @@ func _run() -> void:
 		for height in range(1, 4):
 			tree_mask.append(tree.cell + Vector3i.UP * height)
 	_check(trees_valid and tree_mask.size() > 450, "planned trees become real indexed scene entities")
+	var actual: Node = world.get_node("VoxelPathfinder")
 	var nav := Nav.new()
+	# Compare full and sliced graphs under the same production traversal policy.
+	nav.allow_gap_jumps = actual.allow_gap_jumps
 	nav.set_tree_occupancy(tree_mask)
 	nav.rebuild(world.voxels)
-	var actual: Node = world.get_node("VoxelPathfinder")
 	var equivalent: bool = nav.astar.get_point_count() == actual.astar.get_point_count()
 	for id in nav.astar.get_point_ids():
 		if not actual.astar.has_point(id):

@@ -107,6 +107,6 @@ Test fizyczny nie zamraża surowców, nie wymusza ich uśpienia ani nie dopisuje
 & 'F:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' --headless --path . --script res://tests/forge_physics_test.gd --log-file .godot/forge-physics.log
 ```
 
-Osobna próba renderowana **Forward+/D3D12** przeszła ten sam łańcuch, używając prawdziwego przycisku **Order Craft**, raycastu LPM na Kuźnię oraz klawisza **F**. Wynik: [miecz dostarczony do stojaka](output/forge-ready.png), [rycerz po przezbrojeniu](output/forge-knight.png).
+Osobna próba renderowana **Forward+/D3D12** przeszła ten sam łańcuch, używając prawdziwego przycisku **Order Craft**, raycastu LPM na Kuźnię oraz klawisza **F**. Wynik: [miecz dostarczony do stojaka](../../output/forge-ready.png), [rycerz po przezbrojeniu](../../output/forge-knight.png).
 
 Próba wykryła również problem odbierania płaskich przedmiotów z palety położonej niżej od sąsiedniego terenu. Pracownik może teraz sięgnąć nad krawędzią i opuścić rękę, nadal z limitem zasięgu oraz kontrolą obu odcinków względem geometrii. Regresja w `stockpile_integration_test.gd` sprawdza cztery niskie sloty i odmowę sięgania przez solidny strop.

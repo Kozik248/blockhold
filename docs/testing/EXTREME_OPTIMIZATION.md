@@ -174,7 +174,7 @@ odpytywanie agentów pozostaje rozłożone na istniejące fazy AI.
 ## Pomiary i próba w edytorze
 
 Izolowany benchmark: [kod](tests/extreme_performance_test.gd),
-[pełne pomiary](output/extreme-performance-metrics.json). Godot 4.7.2,
+[pełne pomiary](../../output/extreme-performance-metrics.json). Godot 4.7.2,
 Jolt, osobny wątek fizyki, 60 kroków/s, headless. To pomiary operacji,
 nie wynik FPS całej gry. Zestaw ma 17 sprawdzeń poprawności.
 

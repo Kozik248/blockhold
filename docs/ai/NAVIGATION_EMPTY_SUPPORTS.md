@@ -29,9 +29,9 @@ oryginalnych próśb ma odrębne dodatnie ID. Liczba pozostałych podpór wynika
 z aktualnych wymiarów. Poprawiony benchmark ma 138 sprawdzeń poprawności.
 Large world przeszedł już przed zmianą nawigacji.
 
-Raport CPU: [m7-empty-support-after.json](output/m7-empty-support-after.json),
+Raport CPU: [m7-empty-support-after.json](../../output/m7-empty-support-after.json),
 7/7 PASS, source_changed=false. Obejmuje benchmark, porównanie z zimnym
 odtworzeniem i grafem oblężenia, schody, magazyny, niskie pomosty oraz
-wymagane podpory. Odbiór native: 3/3 PASS (grupy, flagi i powrót z mijanki). GPU: 3/3 PASS (niski pomost, kaskada podpór, powrót ruchu). Wszystkie trzy przebiegi source_changed=false. Skonsolidowany odbiór: [13 profili PASS, 0 FAIL](output/m7-empty-support-acceptance.json).
-Oryginalny pomiar: [baseline](output/resume-2026-10-15-scale-baseline.json),
-[metryki](output/resume-2026-10-15-scale-baseline-metrics.json).
+wymagane podpory. Odbiór native: 3/3 PASS (grupy, flagi i powrót z mijanki). GPU: 3/3 PASS (niski pomost, kaskada podpór, powrót ruchu). Wszystkie trzy przebiegi source_changed=false. Skonsolidowany odbiór: [13 profili PASS, 0 FAIL](../../output/m7-empty-support-acceptance.json).
+Oryginalny pomiar: [baseline](../../output/resume-2026-10-15-scale-baseline.json),
+[metryki](../../output/resume-2026-10-15-scale-baseline-metrics.json).

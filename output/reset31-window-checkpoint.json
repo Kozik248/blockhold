@@ -1,0 +1,65 @@
+{
+  "window": 31,
+  "primary_resets_at": 1793032923,
+  "observed_used_percent": 91,
+  "plan_completed": false,
+  "main_sources": 625,
+  "main_auxiliary": 574,
+  "current_source_manifest": "output/reset31-current625-attack-transition-manifest.json",
+  "resume_guide": "output/reset31-resume-guide.md",
+  "accepted_reports": [
+    "output/reset31-attack-transition-acceptance.json",
+    "output/reset31-windows625-release-acceptance.json",
+    "output\\reset31-training625-projected-full-gpu-result.json",
+    "output\\reset31-current625-natural-cpu-acceptance.json",
+    "output\\reset31-natural-first625-gpu-acceptance.json",
+    "output\\reset31-python-strict-timer-result.json"
+  ],
+  "active_process_identity_checks": [
+    {
+      "name": "full621",
+      "controller_pid": 68076,
+      "creation_unix": 1793008457.3958588,
+      "script": ".godot/run_reset30_current621_all_native_tests.py",
+      "script_sha256": "06dd0464a5c2a31052481d2a4a2e2a784f627e3c116973c68210c9e395900bc4"
+    },
+    {
+      "name": "full625-queued",
+      "controller_pid": 36852,
+      "creation_unix": 1793031015.1860237,
+      "script": ".godot/run_reset31_current625_all_native_tests.py",
+      "script_sha256": "d0f62f7ae91d831231d31c415158b84592af72b512df99626bd53a1971581454"
+    }
+  ],
+  "historical613_verification": "output\\reset31-historical613-full-verification.json",
+  "current621_partial_progress": {
+    "headless": {
+      "selected": 307,
+      "completed": 103,
+      "passed": 103,
+      "failed": 0,
+      "source_changed": null,
+      "run_passed": null
+    },
+    "gpu": {
+      "selected": 123,
+      "completed": 54,
+      "passed": 54,
+      "failed": 0,
+      "source_changed": null,
+      "run_passed": null
+    }
+  },
+  "current625_439_queued": true,
+  "queue_identity_verified": true,
+  "remaining_work": "Inspect original621435 terminal and queued625439 actual state before any launch. Current625 focused/newgames/export accepted; full439 not yet run. Continue openM0/M1/otherplan work afterreset. Timer.Newflag default unresolved: CallbackArguments.AsBool implementation is external to firstpass declaration metadata; constructor locator2002010c02 known, no validated default derived.",
+  "state_history": "output\\reset31-autonomous-resume-state-history-before-compaction.json",
+  "scope": "Window checkpoint is not whole-plan completion. No agents/newchats/push/publication/user-save-overwrite. All tests authorized; preserve live/queuedprocesses.",
+  "last_observed_primary_resets_at": 1793032923,
+  "last_observed_used_percent": 91,
+  "current_window_work_active": false,
+  "stopped_below_remaining_threshold": true,
+  "stopped_at_utc": "2026-10-26T16:14:36.054105+00:00",
+  "stop_reason": "Primary remaining9percent below10percent cutoff; preserve running621 and singlequeued625. Resume only afterconfirmednextprimaryreset.",
+  "window_quota_objective_satisfied": true
+}

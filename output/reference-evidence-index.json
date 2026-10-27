@@ -6,7 +6,7 @@
   "installation_root": "D:\\SteamLibrary\\steamapps\\common\\Castle Story",
   "assembly_sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
   "sources_currently_match": true,
-  "report_count": 26,
+  "report_count": 34,
   "source_count": 70,
   "reports": [
     {
@@ -889,6 +889,141 @@
         "Brix.Game.Components.Recipe::ConsumeFrom",
         "Brix.Game.Components.Recipe::HeatFrom",
         "Brix.Game.Components.Recipe::get_NeedsHeat"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "character-level",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-character-level.json",
+      "report_sha256": "dfc4d8608c02ee1e083d55b2b6983a7323613ddadc1dc6a95346832ac6c49385",
+      "origin": "installed_static_profession_level_initialization",
+      "runtime_observed": false,
+      "subject_count": 2,
+      "subjects": [
+        "Brix.Game.AI.Profession::.ctor",
+        "Brix.Game.AI.Profession::get_CharacterLevel"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "occupation-tool-maps",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-occupation-tool-maps.json",
+      "report_sha256": "bbe272eb24005dc426a184884006e01d86cd144d2e4fe086ec7df5af7593e861",
+      "origin": "installed_static_occupation_tool_maps",
+      "runtime_observed": false,
+      "subject_count": 1,
+      "subjects": [
+        "Brix.Game.AI.Occupation::.cctor"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "job-modifiers",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-job-modifiers.json",
+      "report_sha256": "91c7b0d860f20d8e47988f2e604bff79fc65ca939861013ebf5448ab900a6fb4",
+      "origin": "installed_profession_job_modifiers",
+      "runtime_observed": false,
+      "subject_count": 6,
+      "subjects": [
+        "Brix.Game.AI.Builder::get_ProjectileSpeedMultiplier",
+        "Brix.Game.AI.Magitron::WillPursueWithRangeAttack",
+        "Brix.Game.AI.Profession::WillPursueWithRangeAttack",
+        "Brix.Game.AI.Profession::get_JobRangedCooldown",
+        "Brix.Game.AI.Profession::get_JobSpeedBonus",
+        "Brix.Game.AI.Profession::get_ProjectileSpeedMultiplier"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "combat-rule-bridges",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-combat-rule-bridges.json",
+      "report_sha256": "2b6cc04a28682b31bd78b7980489eb40592fde31a77906600fe0f65c680b81f4",
+      "origin": "installed_mutable_combat_rule_bridges",
+      "runtime_observed": false,
+      "subject_count": 22,
+      "subjects": [
+        "Brix.Game.Rules.CombatRules::get_ArrowAimTime",
+        "Brix.Game.Rules.CombatRules::get_ArrowDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::get_ArrowInaccuracy",
+        "Brix.Game.Rules.CombatRules::get_ArrowShootThroughAllies",
+        "Brix.Game.Rules.CombatRules::get_ArrowSpeedMultiplier",
+        "Brix.Game.Rules.CombatRules::get_BiftronToObjectDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::get_StoneKnockback",
+        "Brix.Game.Rules.CombatRules::get_UnitToObjectDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::get_UnitToUnitDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::get_UnitToVoxelDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::get_UseMagicArrows",
+        "Brix.Game.Rules.CombatRules::set_ArrowAimTime",
+        "Brix.Game.Rules.CombatRules::set_ArrowDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::set_ArrowInaccuracy",
+        "Brix.Game.Rules.CombatRules::set_ArrowShootThroughAllies",
+        "Brix.Game.Rules.CombatRules::set_ArrowSpeedMultiplier",
+        "Brix.Game.Rules.CombatRules::set_BiftronToObjectDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::set_StoneKnockback",
+        "Brix.Game.Rules.CombatRules::set_UnitToObjectDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::set_UnitToUnitDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::set_UnitToVoxelDamageMultiplier",
+        "Brix.Game.Rules.CombatRules::set_UseMagicArrows"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "lua-timer",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-lua-timer.json",
+      "report_sha256": "cc6db20d86233531f3f0a8becf52130b594bd2fefa60fd9645190323b3792cfe",
+      "origin": "installed_lua_timer_clock_flows",
+      "runtime_observed": false,
+      "subject_count": 4,
+      "subjects": [
+        "Brix.Lua.LuaTimer::Check",
+        "Brix.Lua.LuaTimer::Start",
+        "Brix.Lua.LuaTimer::clr_ElapsedSeconds",
+        "Brix.Lua.LuaTimer::clr_RemainingSeconds"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "lua-timer-construction",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-lua-timer-construction.json",
+      "report_sha256": "d396b55ba399009017bf6025f0d0e4ca5169a9a08c8970eef7403914bb6c0265",
+      "origin": "installed_lua_timer_construction",
+      "runtime_observed": false,
+      "subject_count": 2,
+      "subjects": [
+        "Brix.Lua.LuaTimer::.ctor",
+        "Brix.Lua.LuaTimer::New"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "lua-timer-running",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-lua-timer-running.json",
+      "report_sha256": "2cc1753fea34fc04433b5cfb7b1975f3782732bb50bc4eef0d054543644129ab",
+      "origin": "installed_lua_timer_running_transitions",
+      "runtime_observed": false,
+      "subject_count": 3,
+      "subjects": [
+        "Brix.Lua.LuaTimer::Stop",
+        "Brix.Lua.LuaTimer::get_running",
+        "Brix.Lua.LuaTimer::set_running"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "lua-timer-mutators",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-lua-timer-mutators.json",
+      "report_sha256": "4ae99efc7624bcf8f6287e17be66e342adb4f23307cadb8e4dca26f53adde39b",
+      "origin": "installed_lua_timer_mutators",
+      "runtime_observed": false,
+      "subject_count": 7,
+      "subjects": [
+        "Brix.Lua.LuaTimer::OnDeserialized",
+        "Brix.Lua.LuaTimer::OnSerializing",
+        "Brix.Lua.LuaTimer::Reset",
+        "Brix.Lua.LuaTimer::Set",
+        "Brix.Lua.LuaTimer::get_delay",
+        "Brix.Lua.LuaTimer::get_useUnscaledTime",
+        "Brix.Lua.LuaTimer::set_useUnscaledTime"
       ],
       "source_count": 1
     }

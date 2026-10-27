@@ -1,0 +1,44 @@
+{
+  "window": 30,
+  "used_percent": 91,
+  "remaining_percent": 9,
+  "primary_resets_at": 1793014736,
+  "stopped_at_utc": "2026-10-26T09:59:43.129984+00:00",
+  "source_count": 621,
+  "auxiliary_count": 570,
+  "sources_match_canonical": true,
+  "canonical_manifest": "output/reset30-current621-arbalist-manifest.json",
+  "accepted_arbalist": "output/reset30-arbalist-acceptance.json",
+  "accepted_windows": "output/reset30-windows621-release-acceptance.json",
+  "reference_occupation": "output/reset30-reference-occupation-maps-evidence.zip",
+  "python_tests_passed": 592,
+  "historical609_full_passed": 424,
+  "preserved_controllers": {
+    "frozen611": 75720,
+    "frozen613_waits611": 64156,
+    "frozen621_waits613": 68076
+  },
+  "completed_diagnostics": {
+    "fresh613gpu": {
+      "checks": 192,
+      "failures": 1,
+      "outcome": "VICTORY"
+    },
+    "fresh613gpu_trace": {
+      "checks": 135,
+      "failures": 3,
+      "outcome": "DEFEAT"
+    },
+    "earned613cpu_and_gpu_army_replays": "Both VICTORY0failures, no rejected commands reproduced",
+    "earned613_first_paid_replay_fixed": {
+      "checks": 67,
+      "failures": 0,
+      "four_paid_knights": true,
+      "fresh_game": false,
+      "full_waves": false
+    }
+  },
+  "goal_left_unfinished": true,
+  "automation_preserved": true,
+  "whole_plan_completed": false
+}

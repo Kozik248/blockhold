@@ -34,15 +34,15 @@ func _ready() -> void:
 	_create_seed_input()
 	_create_layout_selector()
 	_create_version_label()
+	var map_presets := preload("res://scripts/ui/map_preset_tool.gd").new()
+	map_presets.name = "MapPresetTool"
+	add_child(map_presets)
 	save_options = SaveOptionsRow.new()
 	$Center/Card/Content.add_child(save_options)
 	$Center/Card/Content.move_child(save_options, _load.get_index())
 	save_options.selection_changed.connect(_refresh_load_button)
 	$Center/Card/Content.move_child(_status,save_options.get_index()+1)
-	save_options.preference_error.connect(func(message:String):
-		_status.text = message
-		_status.show()
-		_reveal_preference_status.call_deferred())
+	save_options.preference_error.connect(func(message:String):show_status(message))
 	save_options.preference_committed.connect(func():_status.hide())
 	_start.pressed.connect(start_game)
 	_load.pressed.connect(load_game)
@@ -230,8 +230,7 @@ func start_game() -> void:
 		next.free()
 	if error != OK:
 		_set_switching(false)
-		_status.text = "Nie udało się rozpocząć gry. Spróbuj ponownie."
-		_status.show()
+		show_status("Nie udało się rozpocząć gry. Spróbuj ponownie.")
 		push_error("MainMenu: scene change failed (%s): %s" % [game_scene, error])
 
 
@@ -240,8 +239,7 @@ func load_game() -> void:
 		return
 	var manager := _save_manager()
 	if manager == null:
-		_status.text = "Menedżer zapisu jest niedostępny."
-		_status.show()
+		show_status("Menedżer zapisu jest niedostępny.")
 		return
 	_set_switching(true)
 	get_tree().paused = false
@@ -249,8 +247,7 @@ func load_game() -> void:
 	var error: Error = manager.request_load_game(game_scene)
 	if error != OK:
 		_set_switching(false)
-		_status.text = "Nie udało się wczytać zapisu. Rozpocznij nową grę lub spróbuj ponownie."
-		_status.show()
+		show_status("Nie udało się wczytać zapisu. Rozpocznij nową grę lub spróbuj ponownie.")
 
 
 func quit_game() -> void:
@@ -293,3 +290,10 @@ func _reveal_preference_status() -> void:
 	if not is_inside_tree() or not _status.visible:return
 	_fit_menu()
 	MenuTheme.reveal_feedback($Center/Card,_status)
+
+func show_status(message:String,failed:bool=true)->void:
+	_status.text=message
+	_status.add_theme_color_override("font_color",MenuTheme.RED if failed else MenuTheme.GOLD)
+	_status.show()
+	_fit_menu.call_deferred()
+	_reveal_preference_status.call_deferred()

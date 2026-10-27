@@ -1,0 +1,27 @@
+PASS [1/1] menu_feedback_test.gd (5,1s)
+CHECKPOINT headless 1/6 menu_feedback_test.gd PASS
+PASS [1/1] map_preset_reason_test.gd (4,37s)
+CHECKPOINT headless 2/6 map_preset_reason_test.gd PASS
+PASS [1/1] map_preset_test.gd (4,28s)
+CHECKPOINT headless 3/6 map_preset_test.gd PASS
+PASS [1/1] map_preset_cancel_test.gd (4,57s)
+CHECKPOINT headless 4/6 map_preset_cancel_test.gd PASS
+PASS [1/1] save_preferences_test.gd (9,12s)
+CHECKPOINT headless 5/6 save_preferences_test.gd PASS
+PASS [1/1] game_flow_test.gd (90,65s)
+CHECKPOINT headless 6/6 game_flow_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] map_preset_input_test.gd (53,76s)
+CHECKPOINT gpu 1/5 map_preset_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] menu_scroll_render_test.gd (28,12s)
+CHECKPOINT gpu 2/5 menu_scroll_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] menu_version_render_test.gd (9,54s)
+CHECKPOINT gpu 3/5 menu_version_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] world_seed_render_test.gd (45,49s)
+CHECKPOINT gpu 4/5 world_seed_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] save_preferences_render_test.gd (18,79s)
+CHECKPOINT gpu 5/5 save_preferences_render_test.gd PASS

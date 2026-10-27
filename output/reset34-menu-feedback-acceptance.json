@@ -1,0 +1,52 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 646,
+  "auxiliary_count": 595,
+  "cpu_suites": 6,
+  "gpu_suites": 5,
+  "summaries": {
+    "menu_feedback_test.gd": [
+      "PASS: menu operation feedback (6 checks, 0 failures)."
+    ],
+    "map_preset_reason_test.gd": [
+      "PASS: generated map preset reasons (25 checks, 0 failures)."
+    ],
+    "map_preset_test.gd": [
+      "PASS: portable generated map preset (60 checks, 0 failures)."
+    ],
+    "map_preset_cancel_test.gd": [
+      "PASS: map preset canceled selection (4 checks, 0 failures)."
+    ],
+    "save_preferences_test.gd": [
+      "PASS: save preference transactions (18 checks, 0 failures)."
+    ],
+    "game_flow_test.gd": [
+      "PASS: game flow (48 checks, 0 failures)."
+    ],
+    "map_preset_input_test.gd": [
+      "PASS: generated map preset native input (113 checks, 0 failures)."
+    ],
+    "menu_scroll_render_test.gd": [
+      "PASS: menu scrolling (99 checks, 0 failures)."
+    ],
+    "menu_version_render_test.gd": [
+      "PASS: visible development version (22 checks,0 failures)"
+    ],
+    "world_seed_render_test.gd": [
+      "PASS: world seed menu (37 checks, 0 failures)."
+    ],
+    "save_preferences_render_test.gd": [
+      "PASS: save preferences input (119 checks, 0 failures)."
+    ]
+  },
+  "reviewed_images": 20,
+  "newly_viewed_images": 10,
+  "reused_exact_images": 10,
+  "semantic_red_checks": 6,
+  "semantic_red_failures": 2,
+  "initial_parse_and_indent_failures_preserved": true,
+  "evidence_sha256": "93e2acb896befd7da04f018e05916be0ded9a8c1e5a4fdbf729f3e1da3b82d13",
+  "source_archive_sha256": "b549734fbafc5f5f98d4cff4a7a41b419943285055c62c79c00ae70ea6fd3fb4",
+  "whole_plan_completed": false
+}

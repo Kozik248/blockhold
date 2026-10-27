@@ -1,0 +1,8 @@
+{
+  "actual_cpu_checks": 54,
+  "actual_cpu_failures": 3,
+  "root_cause": "New harness selected autosave-only slot0 for manual Save; SaveManager.save_game correctly returns ERR_UNAVAILABLE. Missing Details and menu Load are dependent failures.",
+  "fix": "Select unused manual slot3; prior fixture used archipelago2 and siege1. No SaveManager/runtime changes.",
+  "original_evidence_preserved": true,
+  "retry_not_started_until_ui_candidate_validated": true
+}

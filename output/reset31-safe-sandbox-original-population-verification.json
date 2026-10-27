@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "initial_ids": [
+    215,
+    216,
+    217,
+    219
+  ],
+  "terminal_ids": [
+    215,
+    216,
+    217,
+    219
+  ],
+  "samples_sha256": "2e519a7f2614751ed0b875d86d05668298a7fa52f35d05c92b3cf34acbfc15e8",
+  "scope": "Actual earliest and terminal supply samples show exact same four civilian/knight identities, independent of count-only assertion."
+}

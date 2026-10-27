@@ -29,4 +29,4 @@ w Castle Story. Reguła podparcia obu końców jest rozwijana w
 [wymaganych stykach](REQUIRED_SUPPORTS.md); materiały, narzędzie planowania
 i pełny stan mostu pozostają do wdrożenia.
 
-[Raport](output/m4-flat-profile-acceptance.json) · [Obraz](output/flat-deck.png)
+[Raport](../../output/m4-flat-profile-acceptance.json) · [Obraz](../../output/flat-deck.png)

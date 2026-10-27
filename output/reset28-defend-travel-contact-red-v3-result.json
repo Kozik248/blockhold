@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "diagnostic": ".godot\\compact-hud-green-reset28\\diagnostics\\defend-travel-contact-red-v3.gd",
+  "diagnostic_sha256": "e373bbcd1a445a0e03a55165630149ec82240f03b951f321a678fff1fb88049a",
+  "scope": "V1 parser failure and V2 reset-to-civilian setup failures retained, neither proves combat regression. V3 stages funded knight through ordinary Move."
+}

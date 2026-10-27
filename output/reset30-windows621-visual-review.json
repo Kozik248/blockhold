@@ -1,0 +1,15 @@
+{
+  "reviewed_images": {
+    "output\\builds\\windows\\reset30-windows621-current-v1\\evidence\\normal-boot\\frame00000011.png": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+    "output\\builds\\windows\\reset30-windows621-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "835f3ecd21344a8e0b43af34406f0d42d3534d3c2b07510ec71c160bed2abe25",
+    "output\\builds\\windows\\reset30-windows621-current-v1\\evidence\\smoke-gpu\\exported-training-details.png": "7d2f635fd4a3be385f56fd9ed795a278d03e9d455f2cf749327025b92e5566c9",
+    "output\\builds\\windows\\reset30-windows621-current-v1\\evidence\\smoke-gpu\\exported-siege.png": "2c10f2b79019444489c29b3e65705a1125179e84226db8f3eac66c5a436b3d2a",
+    "output\\builds\\windows\\reset30-windows621-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "93aacc9e3f11125b706abd10ab858fea493cf2d4a6783afcf1c7545e253ab9de"
+  },
+  "findings": [
+    "Readable0.1.0-dev normal menu and scrollable bottom actions",
+    "Actual Training15minutes/1,2,3/90seconds and Slot3 Details show stored profile/seed12345",
+    "Clear two-island passage and five-island archipelago without pause overlay"
+  ],
+  "scope": "Five actual standalone621 frames; normal default catalog has no Arbalist recipes. No natural621 party/FPS/second-computer or full-plan claim."
+}

@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "name": "flat-deck.png",
+      "bytes": 177198,
+      "sha256": "A3002A8DAD195511B11E788A7C6682F087DCEFCF4FB36DF50D34535DBE296C20",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\gap-refresh-green-reset28\\.godot\\corrected-clearance-contract\\.godot\\regression\\20261025-214718-643\\flat_walk_profile_render_test\\artifacts\\flat-deck.png"
+    },
+    {
+      "name": "combat-approaches.png",
+      "bytes": 169272,
+      "sha256": "E88ECCAC38D64E81EB39F14080E5E0873EB61E19CB1F0A499321A2B44873FCA3",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\gap-refresh-green-reset28\\.godot\\corrected-clearance-contract\\.godot\\regression\\20261025-214818-169\\combat_approach_render_test\\artifacts\\combat-approaches.png"
+    }
+  ],
+  "reviewed_actual_native_images": true,
+  "observations": [
+    "flat-deck: actor visibly on thin supported bridge endpoint, no sinking apparent in captured endpoint; actual target label present",
+    "combat-approaches: three visible friendly knights occupy separate approaches around hostile, HUD within viewport; static image does not prove trajectory or whole party"
+  ],
+  "scope": "Two controlled native renderer fixtures at1280x720 only. Runtime motion assertions in their logs; no claim for new midair SaveLoad, full natural party or all supported resolutions."
+}

@@ -1,0 +1,8 @@
+{
+  "controller": 88996,
+  "before_pan_blocker": "UnitOrders",
+  "after_previous_pan_blocker": "Minimap",
+  "before_point": "(710.9999,344.9309)",
+  "after_point": "(853.2,144.0001)",
+  "scope": "Actual GPU trace proves old camera-only candidate moved ray between two legitimate UI blockers; no hit-testing changes authorized or needed from this evidence."
+}

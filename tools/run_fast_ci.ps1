@@ -1,4 +1,4 @@
-﻿#requires -Version 7.2
+#requires -Version 7.2
 param(
     [string]$Godot = $env:GODOT_BIN,
     [string]$ExpectedEngineVersion = '4.7.2.stable.steam.ed1daf0bf',
@@ -13,7 +13,11 @@ $selected = @('economy_catalog_test.gd', 'prefab_catalog_test.gd',
     'hold_position_physics_test.gd', 'hold_ranged_physics_test.gd',
     'invasion_profile_values_test.gd', 'invasion_profile_world_test.gd',
     'invasion_profile_flow_test.gd', 'furnace_lifecycle_physics_test.gd',
-    'fetch_access_physics_test.gd', 'halberdier_loadout_physics_test.gd', 'hold_tutorial_physics_test.gd', 'escrow_exit_physics_test.gd')
+    'fetch_access_physics_test.gd', 'halberdier_loadout_physics_test.gd', 'hold_tutorial_physics_test.gd', 'escrow_exit_physics_test.gd',
+    'blueprint_library_test.gd', 'blueprint_exchange_test.gd',
+    'blueprint_stale_library_test.gd', 'blueprint_library_recovery_test.gd',
+    'blueprint_rename_test.gd', 'blueprint_duplicate_test.gd',
+    'map_preset_test.gd', 'map_preset_cancel_test.gd')
 if ([string]::IsNullOrWhiteSpace($Godot)) { throw 'Set GODOT_BIN or pass -Godot with the installed Windows Godot executable.' }
 $enginePath = (Get-Command $Godot -ErrorAction Stop).Source
 foreach ($test in $selected) {
@@ -65,7 +69,7 @@ try {
     $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
     $passed = $runnerExit -eq 0 -and $report.selected -eq $selected.Count -and $report.completed -eq $selected.Count -and $report.passed -eq $selected.Count -and $report.failed -eq 0 -and $report.source_changed -eq $false -and $report.run_passed -eq $true
     $summary = [ordered]@{
-        scope = ('{0} focused CPU suites including Training, paid military, heat and occupied-input recovery; full GPU and long natural matches are separate.' -f $selected.Count)
+        scope = ('{0} focused CPU suites including Training, paid military, heat, occupied-input recovery and portable library transactions and generated-map presets; full GPU and long natural matches are separate.' -f $selected.Count)
         passed = $passed; engine_version = $engineVersion; selected = $selected
         report = $reportPath; runner_exit_code = $runnerExit
         source_count = @($report.source_sha256.PSObject.Properties).Count

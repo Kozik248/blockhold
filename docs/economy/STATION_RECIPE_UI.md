@@ -37,4 +37,4 @@ w tym dopasowanie okna przy 800×600, 1280×720 i 1280×800. Kontrolnie przeszł
 dotychczasowe kliknięcia partii i polityk, koperty poleceń, reguły receptur,
 fizyczna produkcja oraz zapis intencji. Pierwotne błędy fixture i zasłonięty
 przycisk Anuluj zachowano w archiwum. To regresja etapu, nie całego projektu.
-[Wyniki](output/m3-recipe-ui-acceptance.json).
+[Wyniki](../../output/m3-recipe-ui-acceptance.json).

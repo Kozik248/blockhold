@@ -28,4 +28,4 @@ Zakończenie tego przebiegu potwierdza infrastrukturę drugiej receptury,
 nie pełne ukończenie M3 ani pomiar wszystkich łańcuchów referencji.
 
 Akceptacja: 2 profile PASS, 0 FAIL; po 22 kontrole CPU i GPU.
-[Raport](output/m3-second-recipe-build-acceptance.json).
+[Raport](../../output/m3-second-recipe-build-acceptance.json).

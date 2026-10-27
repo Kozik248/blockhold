@@ -8,4 +8,4 @@ Wcześniejszy ilościowy preflight nadal odrzuca niekompletny zestaw bez zapyta�
 
 Odbiór:15CPU+5GPU kandydata na jednym525-źródłowym snapshotcie, następnie5CPU+3GPU integracji i świeży eksport86. Pełnej macierzy352 ani dwóch długich benchmarków nie ponawiano. Cały plan pozostaje otwarty.
 
-[Odbiór](output/resume-2026-10-21-reset16-route-cache-acceptance.json).
+[Odbiór](../../output/resume-2026-10-21-reset16-route-cache-acceptance.json).

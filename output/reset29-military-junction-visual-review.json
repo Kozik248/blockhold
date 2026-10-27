@@ -1,0 +1,13 @@
+{
+  "reviewed_images": [
+    "military-junction.png",
+    "traffic-idle-courtesy.png",
+    "traffic-return.png"
+  ],
+  "findings": [
+    "Four real armed knights and finite sword identities exercised in gate/stairs junction; image captures later explicitStop phase, all original goals checked beforehand by native test",
+    "Civilian junction remains separated",
+    "Manual unavailable return still explains retained original goal"
+  ],
+  "scope": "Controlled finite-stock movement/equipment fixture, not a natural economy, full Castle Story class catalogue or FPS proof"
+}

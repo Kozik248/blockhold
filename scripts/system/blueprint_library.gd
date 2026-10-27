@@ -82,6 +82,17 @@ static func encode(designs: Array) -> Dictionary:
 		records.append({"name": design.name, "entries": entries})
 	return {"version": VERSION, "designs": records}
 
+static func renamed(existing: Array, expected: Variant, caption: String) -> Dictionary:
+	if decode(encode(existing)).error != OK or not expected is Dictionary \
+			or decode(encode([expected])).error != OK or not valid_name(caption): return {"error": ERR_INVALID_DATA}
+	var index := existing.find(expected)
+	if index < 0: return {"error": ERR_DOES_NOT_EXIST}
+	for position: int in range(existing.size()):
+		if position != index and existing[position].name == caption: return {"error": ERR_ALREADY_EXISTS}
+	var updated := existing.duplicate(true)
+	updated[index].name = caption
+	return {"error": OK, "designs": updated, "index": index, "unchanged": caption == expected.name}
+
 static func _integer(value: Variant, low: int, high: int) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and value >= low and value <= high and value == int(value)
 
@@ -118,7 +129,10 @@ static func read_file(path: String = PATH) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null: return {"error": FileAccess.get_open_error()}
 	if file.get_length() > MAX_BYTES: return {"error": ERR_INVALID_DATA}
-	return decode(JSON.parse_string(file.get_as_text()))
+	var parser := JSON.new()
+	var error := parser.parse(file.get_as_text())
+	file.close()
+	return decode(parser.data) if error == OK else {"error": ERR_INVALID_DATA}
 
 static func write_file(designs: Array, path: String = PATH) -> Error:
 	var data := encode(designs)
@@ -126,6 +140,7 @@ static func write_file(designs: Array, path: String = PATH) -> Error:
 	var content := JSON.stringify(data)
 	if content.length() > MAX_BYTES: return ERR_INVALID_DATA
 	var temporary := path + ".tmp"
+	if FileAccess.file_exists(temporary): return ERR_ALREADY_EXISTS
 	var file := FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null: return FileAccess.get_open_error()
 	file.store_string(content)

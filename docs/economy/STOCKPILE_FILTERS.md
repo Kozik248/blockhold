@@ -40,4 +40,4 @@ ustawień; zastąpienie/usunięcie wybranej palety zamyka jej poprzedni panel.
 Próba GPU zmienia filtr zajętego stosu prawdziwym przyciskiem, sprawdza oba ID
 i układ przy wysokości 720 pikseli. Wspólna próba pliku zachowuje nadmiarowe
 sztuki wraz z polityką produkcji i wstrzymanym zleceniem ręcznym.
-[Podgląd ustawień](output/stockpile-filter.png).
+[Podgląd ustawień](../../output/stockpile-filter.png).

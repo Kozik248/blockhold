@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\MoonSharp.Interpreter.dll",
+    "sha256": "a52f74ce71ed86481b2b9c3b36db7672642219c97f8c4084e61d575c474b52d9"
+  },
+  "methods": {
+    "MoonSharp.Interpreter.DynValue::CheckType": {
+      "rva": 21404,
+      "facts": {
+        "diagnostic_rows": [
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 12
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::get_Type",
+            "offset": 13,
+            "signature": "20001180b0"
+          },
+          {
+            "op": "ldarg.2",
+            "value": null,
+            "offset": 18
+          },
+          {
+            "op": "bne.un.s",
+            "value": 28,
+            "offset": 19
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 21
+          },
+          {
+            "op": "ldobj",
+            "value": "MoonSharp.Interpreter.DynValue",
+            "offset": 22
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 27
+          },
+          {
+            "op": "ldarg.s",
+            "value": 4,
+            "offset": 28
+          },
+          {
+            "op": "ldc.i4.1",
+            "value": null,
+            "offset": 30
+          },
+          {
+            "op": "and",
+            "value": null,
+            "offset": 31
+          },
+          {
+            "op": "ldc.i4.0",
+            "value": null,
+            "offset": 32
+          },
+          {
+            "op": "cgt.un",
+            "value": null,
+            "offset": 33
+          },
+          {
+            "op": "stloc.0",
+            "value": null,
+            "offset": 35
+          },
+          {
+            "op": "ldloc.0",
+            "value": null,
+            "offset": 36
+          },
+          {
+            "op": "brfalse.s",
+            "value": 54,
+            "offset": 37
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 39
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::IsNil",
+            "offset": 40,
+            "signature": "200002"
+          },
+          {
+            "op": "brfalse.s",
+            "value": 54,
+            "offset": 45
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 47
+          },
+          {
+            "op": "ldobj",
+            "value": "MoonSharp.Interpreter.DynValue",
+            "offset": 48
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 53
+          },
+          {
+            "op": "ldarg.s",
+            "value": 4,
+            "offset": 54
+          },
+          {
+            "op": "ldc.i4.2",
+            "value": null,
+            "offset": 56
+          },
+          {
+            "op": "and",
+            "value": null,
+            "offset": 57
+          },
+          {
+            "op": "ldc.i4.0",
+            "value": null,
+            "offset": 58
+          },
+          {
+            "op": "cgt.un",
+            "value": null,
+            "offset": 59
+          },
+          {
+            "op": "brfalse.s",
+            "value": 121,
+            "offset": 61
+          },
+          {
+            "op": "ldarg.2",
+            "value": null,
+            "offset": 63
+          },
+          {
+            "op": "ldc.i4.2",
+            "value": null,
+            "offset": 64
+          },
+          {
+            "op": "bne.un.s",
+            "value": 79,
+            "offset": 65
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 67
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::CastToBool",
+            "offset": 68,
+            "signature": "200002"
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::NewBoolean",
+            "offset": 73,
+            "signature": "000111808402"
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 78
+          },
+          {
+            "op": "ldarg.2",
+            "value": null,
+            "offset": 79
+          },
+          {
+            "op": "ldc.i4.3",
+            "value": null,
+            "offset": 80
+          },
+          {
+            "op": "bne.un.s",
+            "value": 100,
+            "offset": 81
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 83
+          },
+          {
+            "op": "ldloca.s",
+            "value": 1,
+            "offset": 84
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::TryCastToNumber",
+            "offset": 86,
+            "signature": "200102100d"
+          },
+          {
+            "op": "brfalse.s",
+            "value": 100,
+            "offset": 91
+          },
+          {
+            "op": "ldloc.1",
+            "value": null,
+            "offset": 93
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::NewNumber",
+            "offset": 94,
+            "signature": "00011180840d"
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 99
+          },
+          {
+            "op": "ldarg.2",
+            "value": null,
+            "offset": 100
+          },
+          {
+            "op": "ldc.i4.4",
+            "value": null,
+            "offset": 101
+          },
+          {
+            "op": "bne.un.s",
+            "value": 121,
+            "offset": 102
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 104
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::CastToString",
+            "offset": 105,
+            "signature": "20000e"
+          },
+          {
+            "op": "stloc.2",
+            "value": null,
+            "offset": 110
+          },
+          {
+            "op": "ldloc.2",
+            "value": null,
+            "offset": 111
+          },
+          {
+            "op": "brfalse.s",
+            "value": 121,
+            "offset": 112
+          },
+          {
+            "op": "ldloc.2",
+            "value": null,
+            "offset": 114
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::NewString",
+            "offset": 115,
+            "signature": "00011180840e"
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 120
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 121
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::IsVoid",
+            "offset": 122,
+            "signature": "200002"
+          },
+          {
+            "op": "brfalse.s",
+            "value": 138,
+            "offset": 127
+          },
+          {
+            "op": "ldarg.3",
+            "value": null,
+            "offset": 129
+          },
+          {
+            "op": "ldarg.1",
+            "value": null,
+            "offset": 130
+          },
+          {
+            "op": "ldarg.2",
+            "value": null,
+            "offset": 131
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.ScriptRuntimeException::BadArgumentNoValue",
+            "offset": 132,
+            "signature": "00031264080e1180b0"
+          },
+          {
+            "op": "throw",
+            "value": null,
+            "offset": 137
+          },
+          {
+            "op": "ldarg.3",
+            "value": null,
+            "offset": 138
+          },
+          {
+            "op": "ldarg.1",
+            "value": null,
+            "offset": 139
+          },
+          {
+            "op": "ldarg.2",
+            "value": null,
+            "offset": 140
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 141
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::get_Type",
+            "offset": 142,
+            "signature": "20001180b0"
+          },
+          {
+            "op": "ldloc.0",
+            "value": null,
+            "offset": 147
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.ScriptRuntimeException::BadArgument",
+            "offset": 148,
+            "signature": "00051264080e1180b01180b002"
+          },
+          {
+            "op": "throw",
+            "value": null,
+            "offset": 153
+          }
+        ]
+      }
+    },
+    "MoonSharp.Interpreter.DynValue::ToScalar": {
+      "rva": 21067,
+      "facts": {
+        "diagnostic_rows": [
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 1
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::get_Type",
+            "offset": 2,
+            "signature": "20001180b0"
+          },
+          {
+            "op": "ldc.i4.7",
+            "value": null,
+            "offset": 7
+          },
+          {
+            "op": "beq.s",
+            "value": 17,
+            "offset": 8
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 10
+          },
+          {
+            "op": "ldobj",
+            "value": "MoonSharp.Interpreter.DynValue",
+            "offset": 11
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 16
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 17
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::get_Tuple",
+            "offset": 18,
+            "signature": "20001d118084"
+          },
+          {
+            "op": "ldlen",
+            "value": null,
+            "offset": 23
+          },
+          {
+            "op": "brtrue.s",
+            "value": 32,
+            "offset": 24
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::get_Void",
+            "offset": 26,
+            "signature": "0000118084"
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 31
+          },
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 32
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::get_Tuple",
+            "offset": 33,
+            "signature": "20001d118084"
+          },
+          {
+            "op": "ldc.i4.0",
+            "value": null,
+            "offset": 38
+          },
+          {
+            "op": "ldelema",
+            "value": "MoonSharp.Interpreter.DynValue",
+            "offset": 39
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::ToScalar",
+            "offset": 44,
+            "signature": "2000118084"
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 49
+          }
+        ]
+      }
+    },
+    "MoonSharp.Interpreter.DynValue::get_IsValid": {
+      "rva": 18211,
+      "facts": {
+        "diagnostic_rows": [
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 1
+          },
+          {
+            "op": "ldfld",
+            "value": "MoonSharp.Interpreter.DynValue::m_RefID",
+            "offset": 2
+          },
+          {
+            "op": "ldc.i4.0",
+            "value": null,
+            "offset": 7
+          },
+          {
+            "op": "cgt.un",
+            "value": null,
+            "offset": 8
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 10
+          }
+        ]
+      }
+    },
+    "MoonSharp.Interpreter.DynValue::get_Void": {
+      "rva": 19300,
+      "facts": {
+        "diagnostic_rows": [
+          {
+            "op": "ldsfld",
+            "value": "MoonSharp.Interpreter.DynValue::<Void>k__BackingField",
+            "offset": 1
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 6
+          }
+        ]
+      }
+    },
+    "MoonSharp.Interpreter.DynValue::get_Type": {
+      "rva": 18056,
+      "facts": {
+        "diagnostic_rows": [
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 1
+          },
+          {
+            "op": "ldfld",
+            "value": "MoonSharp.Interpreter.DynValue::m_Type",
+            "offset": 2
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 7
+          }
+        ]
+      }
+    },
+    "MoonSharp.Interpreter.DynValue::get_Number": {
+      "rva": 18077,
+      "facts": {
+        "diagnostic_rows": [
+          {
+            "op": "ldarg.0",
+            "value": null,
+            "offset": 1
+          },
+          {
+            "op": "ldfld",
+            "value": "MoonSharp.Interpreter.DynValue::m_Number",
+            "offset": 2
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 7
+          }
+        ]
+      }
+    },
+    "MoonSharp.Interpreter.DynValue::.cctor": {
+      "rva": 19360,
+      "facts": {
+        "diagnostic_rows": [
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::Request",
+            "offset": 12,
+            "signature": "0000118084"
+          },
+          {
+            "op": "stloc.0",
+            "value": null,
+            "offset": 17
+          },
+          {
+            "op": "ldloca.s",
+            "value": 0,
+            "offset": 18
+          },
+          {
+            "op": "ldc.i4.0",
+            "value": null,
+            "offset": 20
+          },
+          {
+            "op": "stfld",
+            "value": "MoonSharp.Interpreter.DynValue::m_Type",
+            "offset": 21
+          },
+          {
+            "op": "ldloc.0",
+            "value": null,
+            "offset": 26
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::set_Nil",
+            "offset": 27,
+            "signature": "000101118084"
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::Request",
+            "offset": 32,
+            "signature": "0000118084"
+          },
+          {
+            "op": "stloc.1",
+            "value": null,
+            "offset": 37
+          },
+          {
+            "op": "ldloca.s",
+            "value": 1,
+            "offset": 38
+          },
+          {
+            "op": "ldc.i4.1",
+            "value": null,
+            "offset": 40
+          },
+          {
+            "op": "stfld",
+            "value": "MoonSharp.Interpreter.DynValue::m_Type",
+            "offset": 41
+          },
+          {
+            "op": "ldloc.1",
+            "value": null,
+            "offset": 46
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::set_Void",
+            "offset": 47,
+            "signature": "000101118084"
+          },
+          {
+            "op": "ldc.i4.1",
+            "value": null,
+            "offset": 52
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::NewBoolean",
+            "offset": 53,
+            "signature": "000111808402"
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::set_True",
+            "offset": 58,
+            "signature": "000101118084"
+          },
+          {
+            "op": "ldc.i4.0",
+            "value": null,
+            "offset": 63
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::NewBoolean",
+            "offset": 64,
+            "signature": "000111808402"
+          },
+          {
+            "op": "call",
+            "value": "MoonSharp.Interpreter.DynValue::set_False",
+            "offset": 69,
+            "signature": "000101118084"
+          },
+          {
+            "op": "ret",
+            "value": null,
+            "offset": 74
+          }
+        ]
+      }
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

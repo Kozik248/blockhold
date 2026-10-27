@@ -1,0 +1,42 @@
+{
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\MoonSharp.Interpreter.dll",
+    "sha256": "a52f74ce71ed86481b2b9c3b36db7672642219c97f8c4084e61d575c474b52d9"
+  },
+  "diagnostic_only": true,
+  "fields": [
+    {
+      "name": "Invalid",
+      "signature": "06118084",
+      "static": true,
+      "init_only": false,
+      "has_field_rva": false
+    },
+    {
+      "name": "m_Number",
+      "signature": "060d",
+      "static": false,
+      "init_only": false,
+      "has_field_rva": false
+    },
+    {
+      "name": "m_RefID",
+      "signature": "0608",
+      "static": false,
+      "init_only": false,
+      "has_field_rva": false
+    },
+    {
+      "name": "m_Type",
+      "signature": "061180b0",
+      "static": false,
+      "init_only": false,
+      "has_field_rva": false
+    }
+  ],
+  "notes": [
+    "DynValue.Invalid is mutable static, not readonly. Omitted-argument semantics must distinguish conditional method flow from actual runtime field contents.",
+    "No unconditional current-mode default or clock is established. No game/DLL/Lua code executed; no prototype parameter changed."
+  ]
+}

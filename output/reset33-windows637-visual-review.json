@@ -1,0 +1,30 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset33-windows637-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png",
+      "sha256": "860497155d72115e3c464d46701044cbe0884f76ddde7f311a041a531b614c53"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset33-windows637-current-v1\\evidence\\smoke-gpu\\exported-game.png",
+      "sha256": "fccb607397963a6defd52376693096d1007b3826e27c3a44afca95ac340ce750"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset33-windows637-current-v1\\evidence\\smoke-gpu\\exported-siege.png",
+      "sha256": "edd03e75d7d85c5d70cf4a98df5be9ce3f0494905d30ff28d361042e47670fac"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset33-windows637-current-v1\\evidence\\smoke-gpu\\exported-training-details.png",
+      "sha256": "9d01e66a207fe7c02bf03d8c8f5745c8aa40d0b29fb2b82d3cf53be9ca98bcab"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset33-windows637-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png",
+      "sha256": "835f3ecd21344a8e0b43af34406f0d42d3534d3c2b07510ec71c160bed2abe25"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset33-windows637-current-v1\\evidence\\normal-boot\\frame00000011.png",
+      "sha256": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3"
+    }
+  ],
+  "observations": "Five smoke captures and normal startup frame11 inspected: five-island archipelago, connected siege plateaus, paused saved game, Training menu and save details readable; normal Sandbox menu visible. No general FPS or other-computer claim."
+}

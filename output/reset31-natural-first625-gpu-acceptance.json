@@ -1,0 +1,39 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 625,
+  "renderer": "gpu",
+  "checks": 129,
+  "failures": 0,
+  "first_defender_game_seconds": 281.550000000073,
+  "sword_resource_id": 246,
+  "original_actor_ids": [
+    215,
+    216,
+    217,
+    219
+  ],
+  "manifest": "output/reset31-natural-first625-gpu-prepared.json",
+  "archive": "output\\reset31-natural-first625-gpu-evidence.zip",
+  "archive_sha256": "ba8637d34db3baf3f7db909df21e68db787a67f1f459997221ed28fa4b381894",
+  "artifact_sha256": {
+    "output\\controller-result.json": "f7bcde028870fc409aa5df1c83d0c8e1afa5bb4977a3e8e1e76547a7097e8791",
+    "output\\import-clean-retry.log": "fe1edfa766a336fca9135b3476a3f074b7915c1d13d19a08253eccfab7c7d155",
+    "output\\import.log": "9b73aace4c2d9d0189c38f1545f91e1c2f4c00aa851a773a65fb7c7c521a8303",
+    "output\\natural_first_defender_render_test-earned.var": "755e7cc97674ff496d5b14bded4b0629b569ea8e2ea483d4a20b7961e073d98c",
+    "output\\natural_first_defender_render_test-paid.png": "bc620ddaf9d34a88e5187455c5651a2818c657784441c9c4e59b899f09a506eb",
+    "output\\natural_first_defender_render_test-supply.json": "f02af9e6581bf2ff7cf0a779e1bb9db464adc7a5664a844f54e44bd6046e1c41",
+    "output\\natural_first_defender_render_test-terminal.var": "755e7cc97674ff496d5b14bded4b0629b569ea8e2ea483d4a20b7961e073d98c",
+    "output\\natural_first_defender_render_test.json": "0e335ba63b5d1cb557a221c9f569137012b388c84655633f8217ffd2b474ca0c",
+    "output\\reset31-natural-first625-gpu.json": "0fdae0a630899f358c0c197ac9e5b3571c96aa2442b600a9b8dc0a0cd8eae7f8",
+    "output\\runner.log": "3ff56d6d30d8d70f0b6bb905456500a06b8d4ab74a42919aa7ff157071467926",
+    "output\\snapshot-manifest.json": "853d0644f6d34a785b3ab316a6c96716850c0f7ce260cdb619d58885e1475c87",
+    "output\\reset31-natural-first625-gpu-parts\\001-natural_first_defender_render_test.json": "31ff82eac97a27b8ca824eaa0944f573be4436adb4a22b35216b711c4f4282a8",
+    ".godot\\regression\\20261026-170234-330\\natural_first_defender_render_test\\test.log": "b3e38c3f838fa21849f8674913fbb8440a69e1059ab156144055fe586a03f9eb",
+    ".godot\\regression\\20261026-170234-330\\natural_first_defender_render_test\\engine.log": "8ba2148d40d0ba0de587c59a85e86efb7e09a48ee01cbe6cc0671895c400ddde",
+    ".godot\\regression\\20261026-170234-330\\natural_first_defender_render_test\\artifacts\\natural_first_defender_render_test-paid.png": "bc620ddaf9d34a88e5187455c5651a2818c657784441c9c4e59b899f09a506eb"
+  },
+  "visual_review": "output\\reset31-natural-first625-gpu-visual-review.json",
+  "whole_plan_completed": false,
+  "scope": "Fresh Sandbox625 originalfouractors, finite paid sword and actual SaveLoad. Direct GPU regression of corrected mining fixture. Not historical613 rerun or full439 result."
+}

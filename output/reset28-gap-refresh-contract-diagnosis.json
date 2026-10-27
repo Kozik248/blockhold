@@ -1,0 +1,8 @@
+{
+  "original_test_checks": 31,
+  "original_test_failures": 1,
+  "reason": "Solid midpoint y6 creates a legal one-step-up walking route through the new top surface. Require invalid direct jump edge removal, not absence of every possible route. Also validate every replacement step.",
+  "runtime_candidate_unchanged": true,
+  "original_red_tree_failures_preserved": 4,
+  "main_unchanged": true
+}

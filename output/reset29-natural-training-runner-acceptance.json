@@ -1,0 +1,10 @@
+{
+  "python_passed": true,
+  "python_tests": 571,
+  "launcher_contract_tests": 12,
+  "actual_prepare_only_sources": 611,
+  "actual_prepare_only_helper_count": 8,
+  "native_launcher_run_completed": false,
+  "evidence_sha256": "c7f405aabdfc9745cbf68ae1e619e0e01b5aac39a5a2da1edc8536760686b6e7",
+  "whole_plan_completed": false
+}

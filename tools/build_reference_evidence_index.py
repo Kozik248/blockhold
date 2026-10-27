@@ -30,6 +30,14 @@ SPECS=[
  ('factory-keys','m0-installed-factory-keys.json','installed_static_factory_asset_keys','keys','symbol','runtime_observed'),
  ('template-links','m0-installed-template-links.json','installed_serialized_factory_template_links','links','static_symbol','runtime_observed'),
  ('furnace-fuel','m0-installed-furnace-fuel.json','installed_furnace_fuel_method_local_metadata','methods',None,'runtime_observed'),
+ ('character-level','m0-installed-character-level.json','installed_static_profession_level_initialization','methods',None,'runtime_observed'),
+ ('occupation-tool-maps','m0-installed-occupation-tool-maps.json','installed_static_occupation_tool_maps','methods',None,'runtime_observed'),
+ ('job-modifiers','m0-installed-job-modifiers.json','installed_profession_job_modifiers','methods',None,'runtime_observed'),
+ ('combat-rule-bridges','m0-installed-combat-rule-bridges.json','installed_mutable_combat_rule_bridges','methods',None,'runtime_observed'),
+ ('lua-timer','m0-installed-lua-timer.json','installed_lua_timer_clock_flows','methods',None,'runtime_observed'),
+ ('lua-timer-construction','m0-installed-lua-timer-construction.json','installed_lua_timer_construction','methods',None,'runtime_observed'),
+ ('lua-timer-running','m0-installed-lua-timer-running.json','installed_lua_timer_running_transitions','methods',None,'runtime_observed'),
+ ('lua-timer-mutators','m0-installed-lua-timer-mutators.json','installed_lua_timer_mutators','methods',None,'runtime_observed'),
 ]
 SHA=re.compile(r'^[0-9a-f]{64}$')
 def unique_object(pairs):

@@ -30,5 +30,5 @@ Testy potwierdzają stan magistral; nie są subiektywnym pomiarem odsłuchowym.
 Zrzut pobrano po ustabilizowaniu klatek po zmianie rozdzielczości D3D12;
 test wymaga obrazu zawierającego kontrolki. Oryginalne błędy typowania
 fixture i zbyt wczesnego przekazania fokusu pozostają w archiwum etapu.
-[Wyniki](output/m8-audio-settings-acceptance.json),
-[ekran opcji](output/audio-settings.png).
+[Wyniki](../../output/m8-audio-settings-acceptance.json),
+[ekran opcji](../../output/audio-settings.png).

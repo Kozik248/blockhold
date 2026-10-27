@@ -1,6 +1,6 @@
 # Referencja: szablony i obrażenia pocisku przed odbiorcą
 
-[Raport8 metod](output/m0-installed-projectile-damage.json) pochodzi ze statycznie sprawdzonego Assembly-CSharp-firstpass.dll. Czytnik nie wykonuje konstruktora statycznego, ataku ani delegatów. Skanowane są instrukcje, wszystkie skoki i sygnatury wywołań. Zmiana wzoru lub stałej powoduje odmowę dopasowania.
+[Raport8 metod](../../output/m0-installed-projectile-damage.json) pochodzi ze statycznie sprawdzonego Assembly-CSharp-firstpass.dll. Czytnik nie wykonuje konstruktora statycznego, ataku ani delegatów. Skanowane są instrukcje, wszystkie skoki i sygnatury wywołań. Zmiana wzoru lub stałej powoduje odmowę dopasowania.
 
 Konstruktor statyczny ustawia dziewięć początkowych szablonów:
 
@@ -24,4 +24,4 @@ Apply działa wyłącznie przy aktywnym NetworkServer i niepustej referencji odb
 
 Getter globalnego mnożnika czyta backing field CombatRules, a getter mnożnika celu pole DamageReceiver._projectileMultiplier. Bieżące wartości obu pozostają null. Nie zakładamy, że wynoszą1, że Arrow20 odejmuje20HP ani że Power120 jest obrażeniem. Wnętrze ReceiveAttack, odporności/zdrowie danej instancji, późniejsze modyfikacje szablonów i skuteczny strzał wymagają dalszego powiązania lub pomiaru.
 
-[398 testów PASS](output/m0-projectile-damage-tests.json) obejmuje wszystkie czytniki i generatory na46 niezmienionych źródłach Python. Nowy moduł dodaje23 testy, m.in. wartości dziewięciu szablonów, dokładny float32, bramki serwera, FloorToInt, sygnatury, kierunek skoków i brak mutowania wejścia. [256 nazwanych wpisów](output/reference-facts-reset9-damage.json) łączy21 raportów z68 sprawdzonymi plikami instalacji. Wersja semantyczna gry i runtime nadal nie są potwierdzone; domyślne katalogi/profil obrażeń prototypu pozostają wcześniejsze.
+[398 testów PASS](../../output/m0-projectile-damage-tests.json) obejmuje wszystkie czytniki i generatory na46 niezmienionych źródłach Python. Nowy moduł dodaje23 testy, m.in. wartości dziewięciu szablonów, dokładny float32, bramki serwera, FloorToInt, sygnatury, kierunek skoków i brak mutowania wejścia. [256 nazwanych wpisów](../../output/reference-facts-reset9-damage.json) łączy21 raportów z68 sprawdzonymi plikami instalacji. Wersja semantyczna gry i runtime nadal nie są potwierdzone; domyślne katalogi/profil obrażeń prototypu pozostają wcześniejsze.

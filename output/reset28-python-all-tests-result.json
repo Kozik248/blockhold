@@ -1,0 +1,7 @@
+{
+  "passed": 540,
+  "failed": 0,
+  "command": "python -X utf8 -B -m unittest discover -s tests -p test*.py",
+  "log_sha256": "6a80a4c8ae2c6ac974f4520cbf62098a8465c8e09200f3195b53c3153c5ff062",
+  "scope": "Current Python tests only, not native gameplay or whole-plan acceptance"
+}

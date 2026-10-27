@@ -34,5 +34,5 @@ transportu, pełny magazyn, nową paletę, dokładny ID dostawy, wznowienie
 kolejnego bloku oraz odczyt po zniszczeniu ostatniej palety przed następnym
 tickiem AI. Regresja UI sprawdza rzeczywiste kontrolki i ZSTD w 720p.
 
-[Odbiór](output/m2-crew-acceptance.json),
-[wszystkie próby i poprawki fixture'ów](output/m2-crew-logs.zip).
+[Odbiór](../../output/m2-crew-acceptance.json),
+[wszystkie próby i poprawki fixture'ów](../../output/m2-crew-logs.zip).

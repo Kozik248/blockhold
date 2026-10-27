@@ -8,4 +8,4 @@ W TryThrowBullet wynik true predykatu IsNullOrInvalid kończy metodę false prze
 
 Nie ma osobnego testu dodatniej amunicji ani wyjątku dla wartości sentinel w samym odejmowaniu TryThrowBullet. Nie dowodzi to dostępności broni u wywołującego, ostatecznego stanu po callbackach, aktywacji klasy, liczby strzałów runtime, uzupełniania ani kadencji. Ataki przez rzut jednostką/przedmiotem są innymi ścieżkami. Nie zmieniono domyślnego balansu prototypu.
 
-[Raport metod](output/m0-installed-projectile-firing.json), [290 testów czytników](output/m0-projectile-firing-tests.json), [indeks17 raportów](output/reference-evidence-index.md).
+[Raport metod](../../output/m0-installed-projectile-firing.json), [290 testów czytników](../../output/m0-projectile-firing-tests.json), [indeks17 raportów](../../output/reference-evidence-index.md).

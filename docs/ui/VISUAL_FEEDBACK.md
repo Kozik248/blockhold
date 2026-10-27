@@ -60,7 +60,7 @@ W `VoxelWorldManager` można wyłączyć `visual_feedback_enabled`, ustawić `ma
 
 W tym etapie przeszło **1109 sprawdzeń w 11 zestawach**: 45 nowych sprawdzeń sprzężenia wizualnego oraz 1064 w ponownie uruchomionych zestawach destrukcji, nawigacji, budowy, drzew, rzemiosła, Kuźni, walki i populacji. Test populacji obejmuje rzeczywistą fizykę Jolt.
 
-Wariant renderowany nowego zestawu przeszedł **51 sprawdzeń** w Forward+/D3D12 na RTX 3060, w tym zapis sześciu obejrzanych klatek: [kopanie](output/juice-mine.png), [zawalenie](output/juice-collapse.png), [budowa](output/juice-build.png), [chód z surowcem](output/juice-walk.png), [praca](output/juice-work.png), [trafienie](output/juice-hit.png). Sześć dodatkowych sprawdzeń dotyczy eksportu podglądów; nie są osobnymi testami mechanik.
+Wariant renderowany nowego zestawu przeszedł **51 sprawdzeń** w Forward+/D3D12 na RTX 3060, w tym zapis sześciu obejrzanych klatek: [kopanie](../../output/juice-mine.png), [zawalenie](../../output/juice-collapse.png), [budowa](../../output/juice-build.png), [chód z surowcem](../../output/juice-walk.png), [praca](../../output/juice-work.png), [trafienie](../../output/juice-hit.png). Sześć dodatkowych sprawdzeń dotyczy eksportu podglądów; nie są osobnymi testami mechanik.
 
 ```powershell
 & 'F:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' --headless --path . --script res://tests/visual_feedback_test.gd

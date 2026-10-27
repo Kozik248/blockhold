@@ -1,5 +1,5 @@
 extends RefCounted
-## Optional paid Archer; every round has a physical identity, empty ammunition requires rearming.
+## Optional paid ranged classes; every round has a physical identity, empty ammunition requires rearming.
 const Equipment = preload("res://scripts/economy/equipment_catalog.gd")
 const Profile = preload("res://scripts/combat/projectile_profile.gd")
 const Vision = preload("res://scripts/combat/unit_line_of_sight.gd")

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "tests": 571,
+  "exit_code": 0,
+  "wall_seconds": 5.719000000040978,
+  "log_sha256": "e8c8c71e2e569887f4979cd2933af4af13afa9913ce66b76e5e755380bba2d8e",
+  "scope": "Discovered Python contracts; native natural matches retain separate reports"
+}

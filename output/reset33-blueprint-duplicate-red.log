@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] blueprint_duplicate_test.gd (4,28s)
+CHECKPOINT headless 1/1 blueprint_duplicate_test.gd FAIL

@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "source_count": 625,
+  "auxiliary_count": 574,
+  "runtime_changed": [
+    "scripts/ai/worker_targeting.gd"
+  ],
+  "actual_damage_rules_unchanged": true,
+  "melee_execution_unchanged": true,
+  "controlled_physical_red": {
+    "checks": 29,
+    "failures": 1
+  },
+  "actual_snapshot_red": {
+    "checks": 11,
+    "failures": 1,
+    "accepted": 0
+  },
+  "actual_snapshot_green": {
+    "checks": 22,
+    "failures": 0,
+    "accepted": 4,
+    "early_damage_while_held": 0,
+    "real_damage_after_resume": 25.0
+  },
+  "focused_cpu_suites": 15,
+  "focused_gpu_suites": 5,
+  "groups": [
+    {
+      "report": ".godot\\attack-transition-final-reset31\\output\\reset31-attack-transition-probe-headless.json",
+      "suites": 1,
+      "passed": 1
+    },
+    {
+      "report": ".godot\\attack-transition-final-reset31\\output\\reset31-attack-transition-broad-headless.json",
+      "suites": 14,
+      "passed": 14
+    },
+    {
+      "report": ".godot\\attack-transition-final-reset31\\output\\reset31-attack-transition-broad-gpu.json",
+      "suites": 5,
+      "passed": 5
+    }
+  ],
+  "new_test_summaries": [
+    "PASS: descending target Attack native (42 checks,0 failures).",
+    "PASS: descending target Attack native (45 checks,0 failures)."
+  ],
+  "visual_review": "output/reset31-attack-transition-visual-review.json",
+  "archive_sha256": "ab57bd50ee5166fd6a771d17a79ad951506d58f20b49a96dd7015032c90d4613",
+  "runtime_map_matches_actual_snapshot_green": true,
+  "scope": "Planning contact at committed legal landing; actual damage retains actual pose/range/visibility. Permanently disconnected moving target rejected; priorStop, finite sword, SaveLoad and postStop damage invariants preserved. No HP/healing/stat/cost/rule changes. Freshparty/export separate.",
+  "whole_plan_completed": false
+}

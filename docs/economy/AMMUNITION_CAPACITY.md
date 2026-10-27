@@ -10,4 +10,4 @@ Scenariusz dostarcza rzeczywistą logistyką sześć oryginalnych przedmiotów: 
 
 Kandydat15CPU+6GPU PASS na wspólnych525 źródłach, potem4CPU+2GPU głównej integracji PASS i świeży eksport86. Zachowano dwie wcześniejsze porażki fixture odzysku: nieprzywrócony budżet aktywacji oraz pozostawionego żywego przeciwnika podczas pracy cywila. Naprawiono wyłącznie fixture. Osobny batch starszych testów, podczas którego zmieniono niepowiązany plik fixture, miał source_changed=true i został wykluczony z odbioru; spójne14CPU wykonano ponownie na zamrożonym snapshotcie. Pełnej bieżącej macierzy352 oraz2 długich benchmarków nie powtarzano. Cały M5 oraz plan pozostają otwarte.
 
-[Odbiór](output/resume-2026-10-20-reset15-ammunition-capacity-acceptance.json). Cały plan pozostaje otwarty.
+[Odbiór](../../output/resume-2026-10-20-reset15-ammunition-capacity-acceptance.json). Cały plan pozostaje otwarty.

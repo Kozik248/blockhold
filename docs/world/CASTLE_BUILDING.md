@@ -37,4 +37,4 @@ Nie usunięto asercji materiałów, tożsamości, wyjścia ani zapisu.
 Kolejne raporty i oryginalne błędy pozostają w output/m4-castle-*.json.
 Nie zamknięto całego M4: mosty linowe, dachy i pełny katalog konstrukcji
 pozostają odrębnymi zadaniami.
-[Odbiór](output/m4-castle-acceptance.json) · [Wszystkie próby](output/m4-castle-logs.zip) · [Obraz](output/castle-built.png)
+[Odbiór](../../output/m4-castle-acceptance.json) · [Wszystkie próby](../../output/m4-castle-logs.zip) · [Obraz](../../output/castle-built.png)

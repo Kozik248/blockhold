@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 630,
+  "auxiliary_count": 579,
+  "red_checks": 18,
+  "red_failures": 12,
+  "intermediate_native_green_failed_summary_contract": true,
+  "cpu_suites": 8,
+  "gpu_suites": 3,
+  "new_cpu_checks": 18,
+  "new_gpu_checks": 14,
+  "reviewed_images": 2,
+  "evidence_sha256": "43e878ee6e9fcb7c000ecb75ea1f5bede5d0034fd776222f9fd2e3a6a98d8f24",
+  "canonical_manifest": "output\\reset32-current630-stale-library-manifest.json",
+  "source_archive_sha256": "7aadab21b1e6c7144fe994050d542a28674d13721f6df8465c5be22815fda381",
+  "existing_library_format_changed": false,
+  "simulation_rules_changed": false,
+  "concurrent_disk_io_atomic_compare_and_swap": false,
+  "whole_plan_completed": false
+}

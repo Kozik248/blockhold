@@ -1,0 +1,27 @@
+{
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "asbool_member_references": [
+    {
+      "method": "MoonSharp.Interpreter.CallbackArguments::AsBool",
+      "signature": "200202080e",
+      "assembly_name": "MoonSharp.Interpreter",
+      "assembly_version": [
+        2,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "matching_named_installed_modules": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\MoonSharp.Interpreter.dll",
+      "sha256": "a52f74ce71ed86481b2b9c3b36db7672642219c97f8c4084e61d575c474b52d9",
+      "bytes": 391168
+    }
+  ]
+}

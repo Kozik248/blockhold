@@ -30,4 +30,4 @@ obejmujące klatki silnika. Odczyt niezmienności jest teraz sprawdzany
 bezpośrednio, oddzielnie od oczekiwania na render.
 Nie jest to pełny inspektor projektów ani zamknięcie M4.
 
-[Odbiór](output/m4-access-acceptance.json) · [Logi](output/m4-access-logs.zip)
+[Odbiór](../../output/m4-access-acceptance.json) · [Logi](../../output/m4-access-logs.zip)

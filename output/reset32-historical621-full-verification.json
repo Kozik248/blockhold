@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "independently_verified": true,
+  "source_count": 621,
+  "total": 435,
+  "passed": 435,
+  "failed": 0,
+  "cpu": 307,
+  "gpu": 123,
+  "long": 5,
+  "archive": "output\\reset30-current621-all-native-evidence.zip",
+  "archive_sha256": "9ef3a6085fd56d3ceede8c28a831be2e18cc42718e5e5c31553b5defbaf7c1db",
+  "scope": "Historical frozen621; main625/628candidate are separate. Not fullmatch, export or wholeplan.",
+  "whole_plan_completed": false
+}

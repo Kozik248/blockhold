@@ -1,0 +1,22 @@
+{
+  "actual_gpu_images_reviewed": true,
+  "images": [
+    {
+      "name": "gap-jump-save-airborne.png",
+      "bytes": 227981,
+      "sha256": "D6F6BE816444BA211449940FC697618331576D1623FCA86960E7DA83CD04172F",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\gap-step-restore-reset28\\.godot\\supported-save-fixture\\.godot\\regression\\20261025-220135-746\\gap_jump_save_render_test\\artifacts\\gap-jump-save-airborne.png"
+    },
+    {
+      "name": "gap-jump-save-restored-arrival.png",
+      "bytes": 239033,
+      "sha256": "D251CCE9E3A782514B0C7746915432DC2269AFC65081386B3A9A187B70A4612A",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\gap-step-restore-reset28\\.godot\\supported-save-fixture\\.godot\\regression\\20261025-220135-746\\gap_jump_save_render_test\\artifacts\\gap-jump-save-restored-arrival.png"
+    }
+  ],
+  "observations": [
+    "Airborne frame shows actual worker above the one-cell depression on supported banks.",
+    "Restored-arrival frame shows the same worker at the far-bank goal with actual target-reached HUD."
+  ],
+  "limits": "Static frames support visible fixture states; native assertions prove airborne timing, caller bytes, entity ID, order, restored motion and real floor. No whole-party or all-zoom appearance claim."
+}

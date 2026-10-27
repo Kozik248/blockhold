@@ -1,0 +1,12 @@
+{
+  "blueprint-lifecycle": {
+    "methods": 9,
+    "facts_unchanged": true,
+    "runtime_observed": false
+  },
+  "projectile-firing": {
+    "methods": 4,
+    "facts_unchanged": true,
+    "runtime_observed": false
+  }
+}

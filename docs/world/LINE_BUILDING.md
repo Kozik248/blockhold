@@ -113,5 +113,5 @@ i fizycznej budowy, 89 renderowanych sprawdzeń wejścia na Forward+ / D3D12
 oraz 978 regresji budowania, nawisu, narzędzi, katalogu i prefabów. Test
 autonomii potwierdza cztery dostawy kamienia i cztery ukończone przęsła.
 Bez błędów skryptów; w logach pozostaje niezwiązany komunikat certyfikatów
-Windows. Rzeczywiste zrzuty: [podgląd](output/line-build-preview.png),
-[ukończony most](output/line-build-bridge.png).
+Windows. Rzeczywiste zrzuty: [podgląd](../../output/line-build-preview.png),
+[ukończony most](../../output/line-build-bridge.png).

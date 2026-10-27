@@ -1,0 +1,15 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\training613-fresh-command-trace-gpu-reset30",
+  "diagnostic_sha256": {
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "diagnostics/training-first-scenario.gd": "e67163e9e3872072090a04ef271829271cf40ac3f91eea5fd4b7598660dcff59",
+    "diagnostics/training-front-defend.gd": "c587b3f6dc378858893f1af358d2fdb449b0d98a0dbdbd9b53faad338658afcf",
+    "diagnostics/training-visible-focus.gd": "219033dd97a38ed3ef59fa5851ec6e2b9b8d7091072a18297365c74c48517524",
+    "diagnostics/training-visible-focus-front.gd": "2089663bba47d061c579d4e817c29cf7f82bef4d85840e2836271238f85e77a4",
+    "diagnostics/training-visible-front-gpu.gd": "b0ad8e5a6eef11ad5bfda8e58fbd626e29cca35a85c723bbb00ac1ad86220026"
+  },
+  "scope": "Fresh real GPU613 full paid Training with unchanged original strategy, all original acceptance assertions and per-attempt diagnostics. CPU/GPU earned replays did not reproduce prior rejection; this includes the complete original startup/economy/Load chain. No gameplay parameters changed.",
+  "fresh_game": true
+}

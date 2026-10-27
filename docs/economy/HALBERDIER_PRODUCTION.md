@@ -1,6 +1,6 @@
 # Opłacony domyślny halabardnik
 
-Wdrożono końcowy łańcuch razem z piecem na505 źródłach:337 zwykłych profili kandydata i28 głównej integracji PASS, katalog69. [Odbiór](output/resume-2026-10-19-reset13-furnace-class-acceptance.json). Dwa long nieponowione.
+Wdrożono końcowy łańcuch razem z piecem na505 źródłach:337 zwykłych profili kandydata i28 głównej integracji PASS, katalog69. [Odbiór](../../output/resume-2026-10-19-reset13-furnace-class-acceptance.json). Dwa long nieponowione.
 
 Warsztat201 oferuje halabardę217 za1deskę/work10 oraz kapalin218 za1sztabkę żelaza/work10. Zestaw dodaje dwa niezależne, opłacone zlecenia. Nie istnieje syntetyczny przedmiot kit. Oba materiały mają odrębne fizyczne ID; własne modele przechowywane poziomo mieszczą się w koliderach i stosach. Skorygowano też wykazany audytem zwrot normalnych kryształu paliwa; pięć nowych modeli ma prawidłowe oświetlenie.
 

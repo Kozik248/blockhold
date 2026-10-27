@@ -1,0 +1,15 @@
+{
+  "reviewed_images": {
+    "output\\builds\\windows\\reset29-windows609-current-v1\\evidence\\normal-boot\\frame00000011.png": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+    "output\\builds\\windows\\reset29-windows609-current-v1\\evidence\\smoke-gpu\\exported-siege.png": "a6ba7e0f00a48b478f962b11f8ba7c739a3977f013e73dc775b5399bfb721f87",
+    "output\\builds\\windows\\reset29-windows609-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "03b12e55b9ea2f700170ba167c30170b31fc04e66334295d5eb3bea910d46249",
+    "output\\builds\\windows\\reset29-windows609-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "835f3ecd21344a8e0b43af34406f0d42d3534d3c2b07510ec71c160bed2abe25",
+    "output\\builds\\windows\\reset29-windows609-current-v1\\evidence\\smoke-gpu\\exported-training-details.png": "05ce3de5ddbe49dcd082c3c2fb2242341f61f70aef5214e44972cd2a4f872079"
+  },
+  "findings": [
+    "Normal menu readable and matches application0.1.0-dev",
+    "Training selector15min/1,2,3/90s and exact saved profile visible",
+    "Two-island siege passage and five-island archipelago unobstructed by pause overlay"
+  ],
+  "scope": "These actual release frames and functional native flows; no natural victory/FPS/clean second computer or whole-plan acceptance"
+}

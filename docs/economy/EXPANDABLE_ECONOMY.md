@@ -39,7 +39,7 @@ Nie zmieniono WorkerAI ani nie dodano mu gałęzi dla tego produktu.
 Nie są to parametry kosztu, czasu ani kształtu liny/loom w Castle Story.
 Rzeczywiste łańcuchy materiałowe i most linowy nadal wymagają dalszej pracy.
 
-[Wyniki](output/m3-resource-extension-acceptance.json)
+[Wyniki](../../output/m3-resource-extension-acceptance.json)
 
 Automatyczne zależności korzystają teraz także z magazynowanych materiałów
 rozszerzeń. Zapasy dawnych aliasów są liczone według rzeczywistych ID,
@@ -49,6 +49,6 @@ recepturę z nowymi wejściami, bez ręcznego zlecenia produkcji.
 
 Native cykl z oryginalnymi czterema składnikami, escrow, dwoma produktami
 w puli, kolejnym checkpointem, budową i pojedynczą nadwyżką ma 24 asercje CPU
-/ 25 GPU PASS. [Integracja 10 profili](output/m3-material-balance-integrated.json)
+/ 25 GPU PASS. [Integracja 10 profili](../../output/m3-material-balance-integrated.json)
 potwierdza source_changed=false. Nowy [widok materiałów](MATERIAL_BALANCE.md)
 pokazuje koszty, fizyczne zasoby i odrębne zamówione wyniki.

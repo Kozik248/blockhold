@@ -32,6 +32,6 @@ logicznego viewportu canvas_items, który skaluje się do okna. Kliknięcie GUI
 musi przejąć event także przy włączonych controls świata.
 
 Obraz GPU pochodzi ze świeżej normalnej gry, z czterema aktualnymi cywilami,
-wyspą i kryształem we właściwym miejscu. [Obraz](output/world-minimap.png).
+wyspą i kryształem we właściwym miejscu. [Obraz](../../output/world-minimap.png).
 Odbiór obejmuje również dotychczasową kamerę, task cards, rozkazy, nawigację,
-produkcję, bramę i selekcję. [Raport](output/m8-minimap-acceptance.json).
+produkcję, bramę i selekcję. [Raport](../../output/m8-minimap-acceptance.json).

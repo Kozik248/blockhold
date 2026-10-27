@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "passed": true,
+  "tests": 672,
+  "additional_attribute_tests": 4,
+  "static_methods": 7,
+  "exact_registered_serialization_attributes": 2,
+  "actual_serializer_invocation_observed": false,
+  "runtime_observed": false,
+  "actual_mode_clock": null,
+  "archive_sha256": "4c6b63ddf100d4efd93fef8c3f5f83cc1fa276a63d5069b664453afc3cb53e91",
+  "evidence_sha256": {
+    "tools/read_reference_lua_timer_mutators.py": "f7da8c81520c1335c50031cfec87572facd1e86886ccb94e59c7ed744c6aba55",
+    "tests/test_reference_lua_timer_mutators.py": "ba2678a6824a5b5609e38b031278fca1cf223708fc931bcaee7b5837ba2d1134",
+    "output/reset33-lua-timer-mutators-attributes-verified.json": "4ae99efc7624bcf8f6287e17be66e342adb4f23307cadb8e4dca26f53adde39b",
+    "output/reset33-lua-timer-mutators-before-attributes.json": "d8dc2ba041c54fb9aa4036cc69f92e1ecef48e016b2d521a878da95ecfc7b6b5",
+    "output/m0-installed-lua-timer-mutators.json": "4ae99efc7624bcf8f6287e17be66e342adb4f23307cadb8e4dca26f53adde39b",
+    "output/reset33-python-with-timer-attributes.log": "90c4bb13dcf464ddf25ab9713a238bcf2bd26ec6657ec04156530b9a98ed0b62",
+    "output/reference-evidence-index.json": "c134418c998991fd17bc1bab41e35b369f33b653f2111bd54bf9051dcc241a52",
+    "output/reference-evidence-index.md": "4e2cb1c5ae5cb70dc2f016c8567304c23ea34f2ec8c1e5081a287eaa1f1e3d09"
+  },
+  "whole_plan_completed": false
+}

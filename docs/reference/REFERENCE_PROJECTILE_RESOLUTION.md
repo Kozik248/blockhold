@@ -1,6 +1,6 @@
 # Referencja: krokowa kolizja i przejście do fizyki
 
-[Raport6 metod](output/m0-installed-projectile-resolution.json) opisuje sprawdzone ciała konstruktora/Awake broni, Physicalize/Deactivate pocisku oraz dokładne przeciążenie ComputeExpectedCollision wskazane przez CheckCollisions. Nie wykonywano gry ani delegatów. Wersja semantyczna gry, skuteczne trafienia i odzysk magazynowy runtime pozostają niepotwierdzone.
+[Raport6 metod](../../output/m0-installed-projectile-resolution.json) opisuje sprawdzone ciała konstruktora/Awake broni, Physicalize/Deactivate pocisku oraz dokładne przeciążenie ComputeExpectedCollision wskazane przez CheckCollisions. Nie wykonywano gry ani delegatów. Wersja semantyczna gry, skuteczne trafienia i odzysk magazynowy runtime pozostają niepotwierdzone.
 
 Konstruktor zapisuje Power50, PreferredAngle45, MinRange0.5, MaxRange80 przed wywołaniem konstruktora bazowego Weapon. Nie zapisuje bezpośrednio AmmoCount. To inicjalizatory, nie skuteczne parametry instancji po konstruktorze bazowym, deserializacji prefabu lub sieci; wcześniejsze pola szablonów/prefabów mają odrębne pochodzenie. Awake najpierw wywołuje metodę bazową, następnie uzupełnia Unity-null Origin przez transform.parent. Nie ustalono tu stanu amunicji runtime.
 
@@ -12,4 +12,4 @@ Physicalize włącza opcjonalny garnotteCollider; przy istniejącym Rigidbody us
 
 Kandydat Blockhold ma jawny własny ruch dzielony do1/120s, logiczne osłony i fizyczny identyfikator amunicji. Tych zasad nie przedstawia się jako pomiaru powyższego algorytmu Castle Story. Domyślny balans i zawartość nie zostały zmienione.
 
-[446 testów PASS](output/m0-projectile-resolution-tests.json),51 niezmienionych źródeł Python. Nowy moduł ma24 testy gałęzi, przeciążeń, stałych, masek, rezultatów i mutacji. [266 nazwanych wpisów](output/reference-facts-reset9-resolution.json) łączy23 raporty z68 plikami instalacji; liczby obejmują różne domeny i powtórne powiązania metod, nie unikalne przedmioty ani procent ukończenia planu.
+[446 testów PASS](../../output/m0-projectile-resolution-tests.json),51 niezmienionych źródeł Python. Nowy moduł ma24 testy gałęzi, przeciążeń, stałych, masek, rezultatów i mutacji. [266 nazwanych wpisów](../../output/reference-facts-reset9-resolution.json) łączy23 raporty z68 plikami instalacji; liczby obejmują różne domeny i powtórne powiązania metod, nie unikalne przedmioty ani procent ukończenia planu.

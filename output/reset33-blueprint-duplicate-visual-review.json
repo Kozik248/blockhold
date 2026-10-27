@@ -1,0 +1,54 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "name": "blueprint-copy-100.png",
+      "bytes": 272267,
+      "sha256": "48F61263C433975598DA2533243A1D2C9B5DC0AA6EF308F5C830D4750B35BE66",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-duplicate-red-reset33\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-014552-481\\blueprint_duplicate_input_test\\artifacts\\blueprint-copy-100.png"
+    },
+    {
+      "name": "blueprint-copy-125.png",
+      "bytes": 256317,
+      "sha256": "7C483F88E6960636B8EC9833AC1F805CCF6E0616FEB1EAD996930798996323F3",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-duplicate-red-reset33\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-014552-481\\blueprint_duplicate_input_test\\artifacts\\blueprint-copy-125.png"
+    },
+    {
+      "name": "blueprint-copy-150.png",
+      "bytes": 229302,
+      "sha256": "450DDE1564A194B922FAF9D0B85D7EDF4C8D4C13696BAB71321079039545CD54",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-duplicate-red-reset33\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-014552-481\\blueprint_duplicate_input_test\\artifacts\\blueprint-copy-150.png"
+    },
+    {
+      "name": "blueprint-copy-75.png",
+      "bytes": 260357,
+      "sha256": "0D68EB56705E6B7EA65C1F198A6F2D462F0AFD24700A7794571D873DA7AD4291",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-duplicate-red-reset33\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-014552-481\\blueprint_duplicate_input_test\\artifacts\\blueprint-copy-75.png"
+    },
+    {
+      "name": "blueprint-copy-conflict.png",
+      "bytes": 275599,
+      "sha256": "E12ED124D4107C3A850C9B0DBFA65EFCAE0FF165525397C459851E04D1D6E32F",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-duplicate-red-reset33\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-014552-481\\blueprint_duplicate_input_test\\artifacts\\blueprint-copy-conflict.png"
+    },
+    {
+      "name": "blueprint-copy-corrupt.png",
+      "bytes": 296672,
+      "sha256": "F7F286B2563EFE17A399F2F431B7823B52EF119CD36B54E9B2B199F10A144804",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-duplicate-red-reset33\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-014552-481\\blueprint_duplicate_input_test\\artifacts\\blueprint-copy-corrupt.png"
+    },
+    {
+      "name": "blueprint-copy-full.png",
+      "bytes": 276701,
+      "sha256": "ACE5876BB0DE40B3193DA9136AD87361D9C14678926A4AA52506AB211C7A5649",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-duplicate-red-reset33\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-014552-481\\blueprint_duplicate_input_test\\artifacts\\blueprint-copy-full.png"
+    },
+    {
+      "name": "blueprint-copy-write-failed.png",
+      "bytes": 274638,
+      "sha256": "4A16BAD8E3881B54A8726CA079419BF9ED6269C05091CF555C4BC28E54EF7CD9",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\blueprint-duplicate-red-reset33\\.godot\\green\\.godot\\final\\.godot\\regression\\20261027-014552-481\\blueprint_duplicate_input_test\\artifacts\\blueprint-copy-write-failed.png"
+    }
+  ],
+  "observations": "Eight actual captures inspected: readable separate rename/copy controls at75/100/125/150%; existing scroll area at larger scales; conflict, recovery failure, capacity64 and corruption messages readable."
+}

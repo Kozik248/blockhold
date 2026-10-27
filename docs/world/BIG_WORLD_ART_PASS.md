@@ -8,7 +8,7 @@ Drzewa powstają na 4% pól ziemi; większa powierzchnia zwiększa ich łączną
 
 Pomiar headless sprzed wydzielenia generowania do workera, Godot 4.7.2 dla seeda **12345**: **186 673 pełne voxele**, **28 357 bloków rudy**, **355 drzew**, **114 niepustych chunków**, zasięg **112×45×109**, **9148 punktów nawigacji**. Generowanie sceny trwało około **26,5 s**; zlecenie pojedynczego kopania około **9 ms**, z aktualizacją dwóch chunków. Czas zlecenia nie obejmuje ukończenia pracy asynchronicznej. Testy płaskowyżów sprawdzają duże płaskie pola 7×7, kilkuklockowe klify i naturalne miejsce bazy dla 16 seedów.
 
-Aktualny podgląd: [płaskowyże](output/large-island-overview.png), [baza](output/large-island-detail.png), [zwężający się spód](output/large-island-underside.png). Renderowany zestaw Forward+/D3D12 przeszedł 34 sprawdzenia. [large-world-metrics.json](output/large-world-metrics.json) zawiera ostatni pomiar renderowany (generowanie około 29,2 s).
+Aktualny podgląd: [płaskowyże](../../output/large-island-overview.png), [baza](../../output/large-island-detail.png), [zwężający się spód](../../output/large-island-underside.png). Renderowany zestaw Forward+/D3D12 przeszedł 34 sprawdzenia. [large-world-metrics.json](../../output/large-world-metrics.json) zawiera ostatni pomiar renderowany (generowanie około 29,2 s).
 
 Walidacja bieżącej mapy: **881 sprawdzeń headless PASS** w zestawach `large_world` (31), `floating_island` (326, w tym 16 seedów i awaryjna baza w gęstym lesie), `large_navigation` (138), `async_chunks` (101), `save_load` (108) i `voxel_poc` (177), oraz **34 sprawdzenia renderowane PASS**. Profil asynchronicznego kopania na wyspie seeda 93177: physics tick około **0,76 ms**, BFS w WorkerThreadPool około **224 ms**. Nowa Gra korzysta teraz z generowania asynchronicznego i ekranu ładowania; zobacz [LOADING_SCREEN.md](../system/LOADING_SCREEN.md).
 
@@ -99,9 +99,9 @@ Paleta katalogu jest zapisana jako sRGB. Materiały z kolorami wierzchołków ma
 
 **2517 sprawdzeń PASS w 17 zestawach**, plus **50 sprawdzeń w dwóch renderowanych zestawach**. Testy porównują wszystkie indeksy, marginesy 16 seedów, BFS, pełne i regionalne meshe, trzy granice chunków naraz, kopanie na granicy, raycasty, Jolt, blueprinty, ruch i oblężenie. Zachowane są sprawdzenia katalogu, populacji, kamery i przepływu menu. Renderowane testy Forward+/D3D12 na RTX 3060 sprawdziły shader mgły i rzeczywistą paletę mesha.
 
-Podglądy: [wyspa](output/large-island-overview.png), [baza i cienie](output/large-island-detail.png), [mgła i dolny szpic](output/art-underside.png).
+Podglądy: [wyspa](../../output/large-island-overview.png), [baza i cienie](../../output/large-island-detail.png), [mgła i dolny szpic](../../output/art-underside.png).
 
-[large-world-metrics.json](output/large-world-metrics.json) zapisuje ostatni pomiar seeda. Końcowy headless: generowanie sceny około **4,73 s**, pojedyncze kopanie około **138 ms**, odświeżając **2 chunki**. Wariant GPU: około **4,8 s** i **190 ms**. Wcześniejszy pomiar headless dał około **115 ms** dla tej edycji. Przed chunkingiem pierwsza próba przebudowy całej geometrii kosztowała około **8 s** na blok. Wyniki dotyczą tej maszyny i uruchomionych testów.
+[large-world-metrics.json](../../output/large-world-metrics.json) zapisuje ostatni pomiar seeda. Końcowy headless: generowanie sceny około **4,73 s**, pojedyncze kopanie około **138 ms**, odświeżając **2 chunki**. Wariant GPU: około **4,8 s** i **190 ms**. Wcześniejszy pomiar headless dał około **115 ms** dla tej edycji. Przed chunkingiem pierwsza próba przebudowy całej geometrii kosztowała około **8 s** na blok. Wyniki dotyczą tej maszyny i uruchomionych testów.
 
 Zwykły graf wyspy powstaje w około **118 ms**. Lokalna edycja i synchronizacja grafu oblężenia kosztowała około **0,42 ms**, trudne zapytanie około **19 ms**. Pierwsza pełna budowa tego grafu nadal jest synchroniczna i wymagała około **1,13 s**. Globalny BFS pozostaje liniowy względem świata; chunking mesha nie zmienia algorytmu. Streaming nieskończonej mapy oraz płynne zawalenie całej 35-tysięcznej bryły na osobne ciała pozostają dalszym etapem. Gruz nadal powstaje w falach.
 

@@ -14,4 +14,4 @@ Porównanie w setterze dotyczy żądania przed ograniczeniem. Gałęzie zwiększ
 
 Nie ustalono kolejności wywołań obu bramek zasięgu ani liczby wydań staminy na udany strzał. Aktywacja klas, rzeczywiste trafienia, zużycie/uzupełnianie amunicji i kadencja runtime pozostają niepotwierdzone. Parametry domyślnej gry nie zostały zmienione.
 
-[Raport pięciu metod](output/m0-installed-projectile-parameters.json), [260 testów czytników](output/m0-projectile-parameters-tests.json), [indeks](output/reference-evidence-index.md).
+[Raport pięciu metod](../../output/m0-installed-projectile-parameters.json), [260 testów czytników](../../output/m0-projectile-parameters-tests.json), [indeks](../../output/reference-evidence-index.md).

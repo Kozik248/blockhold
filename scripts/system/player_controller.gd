@@ -846,6 +846,7 @@ func _refresh_unit_panel() -> void:
 	var knights := 0
 	_hud.selection_class_buttons[WorkerAI.Role.HALBERDIER].visible = _world.get_workers().any(func(value: WorkerAI): return value.is_alive() and value.faction_id == Faction.Id.PLAYER and value.role == WorkerAI.Role.HALBERDIER)
 	_hud.selection_class_buttons[WorkerAI.Role.ARCHER].visible = _world.get_workers().any(func(value: WorkerAI): return value.is_alive() and value.faction_id == Faction.Id.PLAYER and value.role == WorkerAI.Role.ARCHER)
+	_hud.selection_class_buttons[WorkerAI.Role.ARBALIST].visible = _world.get_workers().any(func(value: WorkerAI): return value.is_alive() and value.faction_id == Faction.Id.PLAYER and value.role == WorkerAI.Role.ARBALIST)
 	for worker: WorkerAI in selected_workers:
 		if is_instance_valid(worker) and WorkerRole.is_military(worker.role):
 			knights += 1

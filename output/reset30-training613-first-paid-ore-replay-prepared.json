@@ -1,0 +1,18 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\training613-first-paid-ore-replay-reset30",
+  "source_count": 613,
+  "input_sha256": "8d568d781e88b01441b9db9ae0d0825781d898e437f1cfbe0e5e36cd6257688e",
+  "diagnostic_sha256": {
+    "diagnostics/first-paid-ore-replay.gd": "b06eda98d4cd37f274e29ffa3f098838611ee00a6579ae3ebf9c17eaa58dd75e",
+    "diagnostics/training-first-scenario.gd": "e67163e9e3872072090a04ef271829271cf40ac3f91eea5fd4b7598660dcff59",
+    "diagnostics/training-front-defend.gd": "c587b3f6dc378858893f1af358d2fdb449b0d98a0dbdbd9b53faad338658afcf",
+    "diagnostics/training-visible-focus-front.gd": "2089663bba47d061c579d4e817c29cf7f82bef4d85840e2836271238f85e77a4",
+    "diagnostics/training-visible-focus.gd": "219033dd97a38ed3ef59fa5851ec6e2b9b8d7091072a18297365c74c48517524",
+    "diagnostics/training-visible-front-gpu.gd": "b0ad8e5a6eef11ad5bfda8e58fbd626e29cca35a85c723bbb00ac1ad86220026",
+    "diagnostics/input/first-paid.var": "8d568d781e88b01441b9db9ae0d0825781d898e437f1cfbe0e5e36cd6257688e",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158"
+  },
+  "fresh_game": false
+}

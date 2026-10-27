@@ -45,6 +45,7 @@ static func apply(worker: Node3D) -> void:
 static var _weapon_meshes: Dictionary = {}
 static func weapon_mesh(role_id: int) -> Mesh:
 	if role_id == WorkerRole.ARCHER: return _bow_mesh()
+	if role_id == WorkerRole.ARBALIST: return _crossbow_mesh()
 	var polearm := role_id == WorkerRole.HALBERDIER
 	if _weapon_meshes.has(polearm): return _weapon_meshes[polearm]
 	var metal := StandardMaterial3D.new()
@@ -104,3 +105,20 @@ static func _bow_mesh() -> ArrayMesh:
 		_bow.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 		_bow.surface_set_material(index,cord if index == 4 else wood)
 	return _bow
+
+static var _crossbow: ArrayMesh
+static func _crossbow_mesh() -> ArrayMesh:
+	if _crossbow != null:return _crossbow
+	_crossbow=ArrayMesh.new()
+	var wood:=StandardMaterial3D.new();wood.albedo_color=Color(0.38,0.19,0.07)
+	var cord:=StandardMaterial3D.new();cord.albedo_color=Color(0.85,0.80,0.60)
+	var metal:=StandardMaterial3D.new();metal.albedo_color=Color(0.65,0.72,0.78);metal.metallic=0.6
+	var sizes:Array[Vector3]=[Vector3(0.10,0.70,0.08),Vector3(0.80,0.06,0.07),Vector3(0.75,0.015,0.015),Vector3(0.03,0.55,0.03)]
+	var offsets:Array[Vector3]=[Vector3(0,-0.03,0),Vector3(0,0.20,0.06),Vector3(0,0.10,0.09),Vector3(0,0.04,0.06)]
+	for index:int in range(4):
+		var box:=BoxMesh.new();box.size=sizes[index]
+		var arrays:Array=box.get_mesh_arrays();var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+		for vertex:int in range(vertices.size()):vertices[vertex]+=offsets[index]
+		arrays[Mesh.ARRAY_VERTEX]=vertices;_crossbow.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		_crossbow.surface_set_material(index,wood if index<2 else cord if index==2 else metal)
+	return _crossbow

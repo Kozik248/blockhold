@@ -1,6 +1,6 @@
 # Trzymaj pozycję — postawa bez pościgu
 
-Stan okna25: Hold wdrożony w głównych592 źródłach. Kandydat2CPU+1GPU oraz główna integracja6CPU+2GPU PASS, przegląd natywnego UI zaakceptowany. [Odbiór](output/resume-2026-10-24-reset25-hold-position-acceptance.json).
+Stan okna25: Hold wdrożony w głównych592 źródłach. Kandydat2CPU+1GPU oraz główna integracja6CPU+2GPU PASS, przegląd natywnego UI zaakceptowany. [Odbiór](../../output/resume-2026-10-24-reset25-hold-position-acceptance.json).
 
 Postawa z zakresu M2/M5 pozwala wybranym wojskowym ukończyć rozpoczęty krok, a następnie walczyć wyłącznie w obecnym zasięgu. Nie wybiera dojścia do przeciwnika. Rycerz/halabardnik korzysta ze wspólnych reguł kontaktu; opcjonalny łucznik strzela dostarczoną fizyczną amunicją wyłącznie w prawidłowym zasięgu i widoczności. Po utracie celu pozostaje na miejscu. Przełącznik „Nowe cele” zachowuje dotychczasowe znaczenie. Stop pozostaje rozkazem oczekiwania bez walki, a Broń punktu nadal pozwala przechwytywać w obrębie dotychczasowej strefy.
 

@@ -8,4 +8,4 @@ Próba jest jawnie przyspieszona: time_scale4 i prędkość aktorów9. Odczyt tw
 
 Odbiór:2 profili kandydata i2 głównych PASS/534 źródeł, świeży eksport92. Nie ponawiano całej bieżącej macierzy ani2long. Pełne M3/M11 i cały plan pozostają otwarte.
 
-[Odbiór](output/resume-2026-10-21-reset17-raw-chain-acceptance.json).
+[Odbiór](../../output/resume-2026-10-21-reset17-raw-chain-acceptance.json).

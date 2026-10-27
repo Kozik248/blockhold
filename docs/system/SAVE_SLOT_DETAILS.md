@@ -8,7 +8,7 @@ Panel działa w pauzie i menu. Escape zamyka szczegóły z zachowaniem pauzy. D�
 
 Czerwony kontrakt odtworzył brak funkcji. Końcowy kandydat7CPU+3GPU i główna integracja7CPU+3GPU PASS przy tych samych532 źródłach; eksport prototypu92 rekordy. Testy sprawdzają identyczne bajty zapisu po zmianie nazwy, błędy dysku, brak cichego odczytu innego slotu, odzysk, migrację oraz zwykły przebieg gry. Pełny przebieg264CPU uruchomiono osobno na poprzednim zamrożonym Laboratorium530; nie stanowi on potwierdzenia pełnej bieżącej macierzy358. Dwóch długich scenariuszy nie ponawiano. Miniatury, pełne M11 i cały plan pozostają otwarte.
 
-[Odbiór](output/resume-2026-10-21-reset17-save-details-acceptance.json).
+[Odbiór](../../output/resume-2026-10-21-reset17-save-details-acceptance.json).
 
 
 Aktualizacja21.10.2026: późniejsze [miniatury ręcznych zapisów](SAVE_PREVIEWS.md) rozszerzają podgląd bez zmiany zasad nazw i starszych plików.

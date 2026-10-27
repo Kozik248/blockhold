@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] blueprint_library_recovery_test.gd (4,24s)
+CHECKPOINT headless 1/1 blueprint_library_recovery_test.gd FAIL

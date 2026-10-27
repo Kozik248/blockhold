@@ -48,6 +48,7 @@ func _ready() -> void:
 		button.name = "Order_%d" % int(entry[0])
 		button.text = entry[1]
 		if int(entry[0]) == Cmd.Kind.HOLD_POSITION: button.tooltip_text = "Dokończ rozpoczęty krok, potem walcz tylko z dostępnymi celami w obecnym zasięgu. Bez pościgu. Nowe cele respektują przełącznik powyżej."
+		if int(entry[0]) == Cmd.Kind.DEFEND: button.tooltip_text = "Obrona do %s m od wskazanego punktu.\nPrzechwytuje widocznych i dostępnych wrogów po dokończeniu kroku.\nUstaw punkt tak, aby obejmował Kryształ." % preload("res://scripts/combat/unit_order.gd").DEFEND_RADIUS
 		button.focus_mode = Control.FOCUS_NONE
 		button.custom_minimum_size = Vector2(124, 40)
 		button.pressed.connect(func(): order_requested.emit(int(entry[0])))
@@ -96,5 +97,8 @@ func update_details(workers: Array) -> void:
 func set_compact_layout(enabled: bool) -> void:
 	if _compact_layout == enabled: return
 	_compact_layout = enabled
-	if is_instance_valid(explanation): explanation.max_lines_visible = 1 if enabled else 3
+	if is_instance_valid(explanation):
+		explanation.max_lines_visible = 1 if enabled else 3
+		explanation.autowrap_mode = TextServer.AUTOWRAP_OFF if enabled else TextServer.AUTOWRAP_WORD_SMART
+		explanation.clip_text = enabled
 	if is_instance_valid(_column): _column.add_theme_constant_override("separation",4 if enabled else 8)

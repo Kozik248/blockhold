@@ -1,0 +1,11 @@
+{
+  "images_reviewed": [
+    "traffic-idle-courtesy.png",
+    "traffic-return.png"
+  ],
+  "findings": [
+    "Four actual capsules finish junction goals with visible spacing across gate/stairs and siding",
+    "Missing return route still shows retained manual goal and precise status message"
+  ],
+  "scope": "Native movement fixture and focused UI state; not a natural economy or performance acceptance"
+}

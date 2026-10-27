@@ -1,0 +1,26 @@
+{
+  "installation": "D:\\SteamLibrary\\steamapps\\common\\Castle Story",
+  "target_release": "1.1.10a",
+  "target_release_directly_confirmed": false,
+  "loose_version_label": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\version",
+    "bytes": 6,
+    "sha256": "10e5942f92ded1944e3f1b9b1bb5b25021b6f27664d8c915fa82ad8044bbc7af",
+    "value": "v1.8.8",
+    "meaning": "Uninterpreted loose file label; not accepted as game or Unity version"
+  },
+  "steam_manifest": {
+    "path": "D:\\SteamLibrary\\steamapps\\appmanifest_227860.acf",
+    "bytes": 817,
+    "sha256": "cf59beb9f03e9027e81bb26c91307b86073f025f7fc16d021659bccd6d9ae489",
+    "selected_fields": {
+      "appid": "227860",
+      "name": "Castle Story",
+      "installdir": "Castle Story",
+      "buildid": "3418235",
+      "LastUpdated": "1792041797"
+    },
+    "last_updated_meaning": "Local Steam metadata, not proof of release/build date"
+  },
+  "scope": "Read-only local identity metadata. No game code, assembly, saves, account owner fields or telemetry are exported."
+}

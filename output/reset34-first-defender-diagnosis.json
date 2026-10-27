@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "historical628_full_passed": 440,
+  "historical628_full_failed": 1,
+  "historical_natural_cpu_checks": 110,
+  "historical_natural_cpu_failures": 2,
+  "historical_paid_sword_resource_id": 244,
+  "historical_stalled_state": "EQUIPPING",
+  "historical_transient_traffic_fields_recorded": false,
+  "checkpoint_load_then_rearm_passed": true,
+  "unchanged_production_fresh_cpu_passed": true,
+  "unchanged_production_fresh_cpu_checks": 128,
+  "controlled_corridor_red_checks": 10,
+  "controlled_corridor_red_failures": 3,
+  "controlled_gate_omits_equipping": true,
+  "exact_historical_transient_root_cause_proven": false,
+  "production_fix_accepted": false,
+  "archive_sha256": "bff561f205bc3d1a80ac97d206f30670c8b3ba47b285581183379b875ca47011",
+  "whole_plan_completed": false
+}

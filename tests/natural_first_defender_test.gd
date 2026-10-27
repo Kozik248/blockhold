@@ -19,7 +19,7 @@ func observe_supply(force:bool=false) -> void:
  var diagnostic=preload("res://scripts/ui/work_diagnostics.gd")
  var snapshot:Dictionary=diagnostic.capture(manager)
  var actors:Array=[];var tasks:Array=[];var resources:Array=[]
- for actor:WorkerAI in world.get_workers():actors.append({"id":world.get_entity_id(actor),"cell":actor.current_cell,"role":actor.role,"state":actor.state,"task":actor.current_task.duplicate(true),"cargo":int(actor.carried_material),"cargo_id":actor.carried_resource_id,"reason":actor.last_interrupt_reason})
+ for actor:WorkerAI in world.get_workers():actors.append({"id":world.get_entity_id(actor),"cell":actor.current_cell,"role":actor.role,"state":actor.state,"task":actor.current_task.duplicate(true),"cargo":int(actor.carried_material),"cargo_id":actor.carried_resource_id,"reason":actor.last_interrupt_reason,"moving":actor.is_moving,"at_anchor":actor._at_anchor,"path":actor._path.duplicate(),"path_index":actor._path_index,"segment_to":actor._segment_to,"waypoint_index":actor._waypoint_index,"waypoint_count":actor._waypoints.size(),"yield_goal":actor._traffic_resume_goal,"yield_for":actor._traffic_yield_for,"yield_seen":actor._traffic_yield_seen,"yield_cell":actor._traffic_yield_cell,"traffic_waiting":actor._traffic_waiting,"traffic_waited":actor._traffic_waited,"order":actor.unit_order.duplicate(true)})
  for task:Dictionary in manager.tasks:tasks.append({"task":task.duplicate(true),"reason":diagnostic.task_reason(manager,task,snapshot)})
  for body:Node3D in world.get_node("Debris").get_children():
   if body is DebrisBlock and (not body.pool_active or body.pool_release_pending):continue

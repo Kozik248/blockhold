@@ -1,0 +1,16 @@
+{
+  "completed": true,
+  "images": [
+    {
+      "name": "natural_first_defender_render_test-paid.png",
+      "bytes": 429802,
+      "sha256": "BC620DDAF9D34A88E5187455C5651A2818C657784441C9C4E59B899F09A506EB",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\natural-first625-gpu-reset31\\.godot\\regression\\20261026-170234-330\\natural_first_defender_render_test\\artifacts\\natural_first_defender_render_test-paid.png"
+    }
+  ],
+  "observations": [
+    "Actual blue equipped Knight is clearly visible beside three cyan civilians and normal paid settlement structures.",
+    "HUD shows Sandbox04:41, military1/civilian3, Knight100/100, crystal100/100, enemies0.",
+    "Image confirms presentation only; native finite-supply assertions and item246 establish actual paid economy and original four actor identities."
+  ]
+}

@@ -1,6 +1,6 @@
 # Czytelny panel jednostek w małym oknie
 
-Status: wdrożono. Kandydat10 CPU+10 GPU PASS na447 źródłach; główna integracja10 profili PASS na tych samych źródłach. Test zwartego układu ma133 asercje. [Raport główny](output/resume-2026-10-18-reset8-post-hud.json), [obraz](output/compact-unit-hud.png).
+Status: wdrożono. Kandydat10 CPU+10 GPU PASS na447 źródłach; główna integracja10 profili PASS na tych samych źródłach. Test zwartego układu ma133 asercje. [Raport główny](../../output/resume-2026-10-18-reset8-post-hud.json), [obraz](../../output/compact-unit-hud.png).
 
 Przy zaznaczonych jednostkach i ograniczonym miejscu dolny pasek chowa duże przyciski narzędzi. Pozostają klasy/grupy i widoczna logistyka. Wyczyszczenie zaznaczenia lub wybór bloku przywraca narzędzia; boczne kategorie nadal otwierają katalog bez zmieniania aktywnego rozkazu.
 

@@ -1,6 +1,6 @@
 # Rejestr parametrów i protokół pomiaru
 
-[Katalog do czytania](output/reference-catalog.md) i [pełny JSON](output/reference-catalog.json)
+[Katalog do czytania](../../output/reference-catalog.md) i [pełny JSON](../../output/reference-catalog.json)
 zawierają 44 rekordy: 20 aktualnego prototypu oraz 24 wybrane nazwy/funkcje
 potwierdzone w komunikatach. To pierwszy szczegółowy przyrost BH-001,
 nie kompletny katalog obiektów Castle Story ani deklaracja zgodności.

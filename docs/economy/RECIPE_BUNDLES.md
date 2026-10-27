@@ -63,9 +63,9 @@ Pierwszy test błędnie utożsamiał ukończenie receptury z późniejszym
 transportem produktu; poprawka zachowuje sprawdzanie obu etapów. Pierwsze
 kliknięcie celowało w wiersz poza przewinięciem; test używa teraz zdarzeń
 rolki. Oba pierwotne niepowodzenia zachowano w archiwum.
-[Wyniki](output/m3-bundles-acceptance.json),
-[wybór zestawu](output/recipe-bundle-selector.png),
-[produkty](output/recipe-bundle-products.png).
+[Wyniki](../../output/m3-bundles-acceptance.json),
+[wybór zestawu](../../output/recipe-bundle-selector.png),
+[produkty](../../output/recipe-bundle-products.png).
 
 Uruchomiono dodatkowo pełną regresję CPU/GPU po tej zmianie. Jej wyniki
 będą zapisane osobno, po zakończeniu wszystkich profili.

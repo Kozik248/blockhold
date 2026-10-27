@@ -160,6 +160,24 @@ func _run() -> void:
 		await _click(worker_point)
 		_check(not tool.panel.visible and front_worker in player.selected_workers,"front worker remains selectable instead of inspecting rack behind its capsule")
 		front_worker.global_position = worker_position
+		# Selecting a worker opens orders over the old centered ray. Pan the camera
+		# to visible world space; keep genuine clicks and UI hit-test assertions.
+		var rack_target := rack.global_position+Vector3(0,0.6,0)
+		var screen_target := Vector2(-1,-1)
+		for row:float in [0.2,0.3,0.4]:
+			for column:float in [0.4,0.5,0.6,0.7]:
+				var candidate := root.get_visible_rect().size*Vector2(column,row)
+				if not hud.is_pointer_over_ui(candidate):
+					screen_target=candidate
+					break
+			if screen_target.x>=0:break
+		_check(screen_target.x>=0,"visible world point exists without hiding any HUD panel")
+		var depth := (rack_target-camera.global_position).dot(-camera.global_basis.z)
+		var screen_world := camera.project_position(screen_target,depth)
+		var camera_base := scene.get_node("CameraBase") as Node3D
+		camera_base.set_view(camera_base.global_position+rack_target-screen_world,40.0,-35.0,12.0,true)
+		await process_frame
+		await physics_frame
 		var point := camera.unproject_position(rack.global_position+Vector3(0,0.6,0))
 		_check(not hud.is_pointer_over_ui(point),"rack selection ray is outside HUD")
 		await _click(point)

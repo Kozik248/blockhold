@@ -29,6 +29,6 @@ otrzymał jawną własność Player, zamiast polegać na nieobecnej właściwoś
 Oryginalny czerwony test oraz błędy składni pierwszej integracji zachowano
 w raportach i izolowanych logach. Aktualny odbiór obejmuje także dotychczasowy
 pojedynek, kontakt przez cztery obroty otwartej bramy, rozkazy i własność.
-Szczegóły: [odbiór](output/m5-hostility-acceptance.json).
+Szczegóły: [odbiór](../../output/m5-hostility-acceptance.json).
 
 Odbiór: 7/7 profili PASS, source_changed=false (pięć CPU, dwa GPU).

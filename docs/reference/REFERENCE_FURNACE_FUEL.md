@@ -8,4 +8,4 @@ Nie ustalono liczbowego czasu wypalania ani bieżących nadpisań reguł. Nie zw
 
 Czytnik odrzuca zmienione opcodes, skoki, pola, paliwo i sygnatury. 22 nowe testy oraz cały komplet487 testów czytników/generatorów PASS przy56 niezmienionych fingerprintach. Indeks25 raportów/68 plików i434 wpisy dziedzinowe. Dane są przygotowaniem do prawdziwego pieca M3; pełny plan i pomiary runtime pozostają otwarte.
 
-[Raport sześciu metod](output/m0-installed-furnace-fuel.json), [testy](output/m0-furnace-fuel-tests.json), [nazwane fakty](output/reference-facts-reset12-furnace-fuel.json), [archiwum](output/reset12-furnace-fuel-evidence.zip).
+[Raport sześciu metod](../../output/m0-installed-furnace-fuel.json), [testy](../../output/m0-furnace-fuel-tests.json), [nazwane fakty](../../output/reference-facts-reset12-furnace-fuel.json), [archiwum](../../output/reset12-furnace-fuel-evidence.zip).

@@ -6,4 +6,4 @@ Przyciski Projekty i poradnika mają rozdzielone miejsca. Rozwinięte instrukcje
 
 Siedem istniejących profili kandydata i cztery głównej integracji PASS na tych samych505 źródłach. Rozszerzony natywny test83 kontroli obejmuje dwie rozdzielczości, cztery skale i rzeczywiste kliknięcia. Osobno zachowano pierwszą porażkę układu, błąd współrzędnych skalowanego fixture i wykrytą regresję zwiniętej pomocy przy minimapie. Nie są one przemianowane na zaliczone raporty. Pełnej macierzy337 po tej zmianie interfejsu nie ponawiano.
 
-[Odbiór](output/resume-2026-10-20-reset14-guidance-acceptance.json). Cały plan pozostaje otwarty.
+[Odbiór](../../output/resume-2026-10-20-reset14-guidance-acceptance.json). Cały plan pozostaje otwarty.

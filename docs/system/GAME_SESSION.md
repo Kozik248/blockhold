@@ -48,11 +48,11 @@ pojawienie się przeciwnika, porażka, restart i starszy zapis. Przebieg GPU
 dodatkowo eksportuje menu oraz HUD obu trybów do `output/session-*.png`.
 
 Historyczna walidacja BH-002 z 12.10.2026: 9 unikalnych zestawów PASS, 12 przebiegów i 553 asercje.
-[Finalna akceptacja CPU](output/m1-session-final.json) ma 50 sprawdzeń;
-[GPU](output/m1-session-gpu.json) ma 53 wraz z eksportem obrazów.
-[Regresja CPU](output/m1-session-regression.json) i
-[menu/ustawienia/generacja](output/m1-session-ui-regression.json) zachowują wyniki
-wcześniejszych systemów. [Komplet raportów i logów](output/m1-session-logs.zip).
+[Finalna akceptacja CPU](../../output/m1-session-final.json) ma 50 sprawdzeń;
+[GPU](../../output/m1-session-gpu.json) ma 53 wraz z eksportem obrazów.
+[Regresja CPU](../../output/m1-session-regression.json) i
+[menu/ustawienia/generacja](../../output/m1-session-ui-regression.json) zachowują wyniki
+wcześniejszych systemów. [Komplet raportów i logów](../../output/m1-session-logs.zip).
 
 M11 rozszerza zapis o trzy sloty ręczne i osobny autozapis co pięć minut
 aktywnej gry. Reguły plików, pauzy, preferencji i błędów: [SAVE_SLOTS.md](SAVE_SLOTS.md).

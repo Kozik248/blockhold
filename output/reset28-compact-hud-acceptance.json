@@ -1,0 +1,15 @@
+{
+  "status": "INTEGRATED_CPU_GPU_PASS_VISUAL_REVIEWED",
+  "gpu_checks": 141,
+  "gpu_suites_passed": 1,
+  "cpu_suites_passed": 3,
+  "original_gpu_failures": 4,
+  "changed_runtime": [
+    "scripts/ui/unit_orders_panel.gd"
+  ],
+  "source_count": 606,
+  "metadata_count": 555,
+  "evidence_sha256": "4cfbc2bd744bdde7c759c38ac477ef0fd613ed7d4bf60b1ad04e90dcd8c74ba5",
+  "visual_review": "output/reset28-compact-hud-visual-review.json",
+  "whole_plan_completed": false
+}

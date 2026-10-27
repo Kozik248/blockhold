@@ -1,0 +1,19 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] blueprint_library_recovery_test.gd (4,94s)
+CHECKPOINT headless 1/6 blueprint_library_recovery_test.gd PASS
+PASS [1/1] blueprint_library_test.gd (9,6s)
+CHECKPOINT headless 2/6 blueprint_library_test.gd PASS
+PASS [1/1] blueprint_exchange_test.gd (6,87s)
+CHECKPOINT headless 3/6 blueprint_exchange_test.gd PASS
+PASS [1/1] blueprint_stale_library_test.gd (7,25s)
+CHECKPOINT headless 4/6 blueprint_stale_library_test.gd PASS
+PASS [1/1] save_entities_test.gd (11,85s)
+CHECKPOINT headless 5/6 save_entities_test.gd PASS
+PASS [1/1] game_flow_test.gd (79,86s)
+CHECKPOINT headless 6/6 game_flow_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_stale_library_input_test.gd (12,43s)
+CHECKPOINT gpu 1/2 blueprint_stale_library_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+FAIL [1/1] blueprint_exchange_input_test.gd (59,44s)
+CHECKPOINT gpu 2/2 blueprint_exchange_input_test.gd FAIL

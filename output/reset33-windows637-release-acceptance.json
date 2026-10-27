@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "completed": true,
+  "manifest": "output\\builds\\windows\\reset33-windows637-current-v1\\build-manifest.json",
+  "manifest_sha256": "5375ffabf8df870da0b6c3cfe4607241bbcf88101f7cbe01400c98bf3aa212f4",
+  "source_count": 637,
+  "main_sources_match": true,
+  "main_runtime_matches": true,
+  "headless_checks": 78,
+  "gpu_checks": 85,
+  "additional_compiled_library_checks_per_renderer": 15,
+  "normal_pack_entries": 342,
+  "normal_boot_frames": 12,
+  "reviewed_images": 6,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset33-windows637-current-v1\\reset33-windows637-current-v1.zip",
+    "sha256": "128278185397f87e82b53b5bb141c8383056c0be3106e9a661466c98afe1783e",
+    "bytes": 40412333
+  },
+  "evidence_sha256": "1d963a44cd03fbcc6fe55913ff91b0a5ec6688f39fcaf939cb3838944ab794a0",
+  "published": false,
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

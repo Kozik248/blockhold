@@ -10,4 +10,4 @@ Update ma bramkę porównania FiredPosition z zerem przez operator Unity, pobier
 
 Move i GetVelocity rozdzielają aktywny komponent magic od ścieżki standardowej. Standard rekonstruuje prędkość z FiredVelocity i przesunięcia względem FiredPosition, delegując obliczenie czasu lotu. Dodatni skończony wynik trafia do ComputeNextVelocity; niedodatni zachowuje początkową prędkość. Wnętrza ComputeFlightDuration, magic movement, fizyki Rigidbody i trafienia pozostają niepotwierdzone. Nie zmieniono ruchu ani balansu prototypu.
 
-[Raport siedmiu metod](output/m0-installed-projectile-motion.json), [314 testów czytników](output/m0-projectile-motion-tests.json), [indeks18 raportów](output/reference-evidence-index.md).
+[Raport siedmiu metod](../../output/m0-installed-projectile-motion.json), [314 testów czytników](../../output/m0-projectile-motion-tests.json), [indeks18 raportów](../../output/reference-evidence-index.md).

@@ -39,8 +39,8 @@ przed powtórzeniem. Starsze koperty nie przyjmują nowych operacji.
 
 Próby: `blueprint_history_test.gd`, `blueprint_history_physics_test.gd`,
 `blueprint_history_input_test.gd`.
-[Odbiór](output/m4-history-acceptance.json), [logi](output/m4-history-logs.zip),
-[przyciski 720p](output/blueprint-history.png).
+[Odbiór](../../output/m4-history-acceptance.json), [logi](../../output/m4-history-logs.zip),
+[przyciski 720p](../../output/blueprint-history.png).
 
 Dodano [przenoszenie i obrót grupy planów](BLUEPRINT_MOVE.md), także objęte
 historią. Planowanie warstw i dalsza edycja grup pozostają zadaniami M4.

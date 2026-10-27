@@ -13,4 +13,4 @@ W poprzedniej pełnej macierzy v2 test równoległej gospodarki rzeczywiście ni
 
 Pełny kandydat257CPU+89GPU PASS na jednym niezmienionym snapshotcie518. Następnie7CPU+3GPU głównej integracji PASS; świeży izolowany eksport obejmuje85 rekordów. Dwa długie benchmarki nieponowione. Zachowano pierwsze błędy składni fixture, czerwony kontrakt19/17, dwa błędne oczekiwania materiału podglądu i wcześniejszy zbyt odległy zrzut. Końcowy podgląd ma poprawne tło z kolorem wierzchołków oraz osobny materiał metalu.
 
-[Odbiór](output/resume-2026-10-20-reset15-machine-shop-acceptance.json). Cały plan pozostaje otwarty.
+[Odbiór](../../output/resume-2026-10-20-reset15-machine-shop-acceptance.json). Cały plan pozostaje otwarty.

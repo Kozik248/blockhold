@@ -1,0 +1,56 @@
+{
+  "checked_at_utc": "2026-10-27T01:20:36.940492+00:00",
+  "main_source_count": 637,
+  "main_sources_match": true,
+  "observed_primary_used_percent": 91,
+  "threshold_satisfied": true,
+  "source_manifest_sha256": "5ca9beecefa7aec7025c10bdc86053292fa6e4ca848540ce815fadb00048ac87",
+  "pending_candidate_manifest_sha256": "86b8e06cd503fddce8d87a064363a75c990e88056ab49b0dab1ff73268f6998f",
+  "original_full628_progress": {
+    "headless": {
+      "selected": 310,
+      "completed": 215,
+      "passed": 215,
+      "failed": 0,
+      "source_changed": null
+    },
+    "gpu": {
+      "selected": 126,
+      "completed": 126,
+      "passed": 126,
+      "failed": 0,
+      "source_changed": false
+    }
+  },
+  "original_jobs_preserved": true,
+  "whole_plan_completed": false,
+  "remaining_primary_percent": 9,
+  "implementation_stopped": true,
+  "live_controller_identities": [
+    {
+      "controller_pid": 69964,
+      "name": "full628",
+      "script": ".godot/run_reset32_current628_all_native_tests.py",
+      "script_sha256": "8c7ac537dd68d938c60d5774aef46552586da559a9d441964733b9d7acbfc5b3"
+    },
+    {
+      "controller_pid": 92780,
+      "name": "mapPreset640historical",
+      "script": ".godot/run_reset33_map_preset_green.py",
+      "script_sha256": "45cbcab499d7a70f83b8d57e032688fc9598c7a2fa2a0a0c09053a2815551a81"
+    },
+    {
+      "controller_pid": 91908,
+      "name": "mapPreset642compact",
+      "script": ".godot/run_reset33_map_preset_compact.py",
+      "script_sha256": "c067fd70469c712310209f3c2633e20fb9472b5b011b0e57457233aee170e32a"
+    }
+  ],
+  "pending_map_preset_gpu": {
+    "selected": 4,
+    "completed": 3,
+    "passed": 3,
+    "failed": 0,
+    "source_changed": null
+  }
+}

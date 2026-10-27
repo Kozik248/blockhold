@@ -1,0 +1,27 @@
+{
+  "completed": true,
+  "independently_verified": true,
+  "source_count": 613,
+  "total": 428,
+  "passed": 427,
+  "failed": 1,
+  "cpu_passed": 303,
+  "gpu_passed": 119,
+  "gpu_selected": 120,
+  "long_passed": 5,
+  "failures": [
+    {
+      "test": "natural_first_defender_render_test.gd",
+      "summary": [
+        "FAIL: natural first defender (79 checks,2 failures)",
+        "FAIL: seed 12345 earned stone and planks fund actual Forge and rack",
+        "FAIL: seed 12345 one actual paid knight completed without granting gear"
+      ],
+      "part": "D:\\GoDot\\blockhold\\.godot\\current613-gpu-reset30\\output\\reset30-current613-gpu-parts\\072-natural_first_defender_render_test.json"
+    }
+  ],
+  "archive": "output\\reset30-current613-all-native-evidence.zip",
+  "archive_sha256": "6b75d30cfeabf2c7240fb7aaf913dae92c6c3e773e4f4affa3204112846d3e11",
+  "scope_correction": "Original controller summary says frozen611 by cosmetic typo; verified manifests/source maps have613. This is historical613, not current625.",
+  "whole_plan_completed": false
+}

@@ -1,0 +1,5 @@
+{
+  "controller": 91960,
+  "root": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-mouse-hover-reset32",
+  "scope": "Physical mouse hover for real nativeButton press. Cursor restored. Camera fixture made stationary to retain full exact world assertion; readonlyV2diff only3.4e-6degree camera smoothing. Production popupcap alsofitslogicalscaledparent."
+}

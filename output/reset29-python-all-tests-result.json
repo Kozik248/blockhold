@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 5.75,
+  "scope": "All Python tests discovered by test*.py; native609 movement/render/export tests separate"
+}

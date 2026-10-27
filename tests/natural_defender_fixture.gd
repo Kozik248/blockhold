@@ -14,7 +14,17 @@ func mine_contact(material:int) -> Dictionary:
     if world.get_voxel_material(target)!=material:continue
     var task:Dictionary={"type":TaskManager.TaskType.MINE,"target_cell":target}
     for actor:WorkerAI in world.get_workers():
-     if actor._block_work_cell(task,stand)==target and not pf.find_path(actor.current_cell,stand).is_empty():return {"actor":actor,"target":target}
+     if actor._block_work_cell(task,stand)!=target or pf.find_path(actor.current_cell,stand).is_empty():continue
+     # Single-cell mining can erase the only stair out of an earned quarry.
+     # This authored strategy preserves a real route to every original peer.
+     var removed:Array[Vector3i]=[target]
+     var return_available:bool=true
+     var return_cell:Vector3i=actor.current_cell
+     for peer:WorkerAI in world.get_workers():
+      if pf.find_path_avoiding_cells(stand,peer.current_cell,removed).is_empty():
+       return_available=false;break
+      if peer!=actor:return_cell=peer.current_cell
+     if return_available:return {"actor":actor,"target":target,"stand":stand,"return_cell":return_cell}
  return {}
 
 func station_site(block:int) -> Vector3i:
@@ -119,8 +129,20 @@ func run() -> void:
    if not plan.is_empty():targets.assign(plan.targets);miner=world.get_workers()[0]
   if not check(not targets.is_empty(),"ordinary material%s has direct work or an actual return-preserving excavation plan" % material):
    await finish_probe(false);return
+  if contact.has("stand"):
+   if not check(world.execute_game_command(world.make_game_command(Cmd.Kind.MOVE,[world.get_entity_id(miner)],contact.stand)).accepted==1,"ordinary Move chooses surveyed return-preserving mining contact"):
+    await finish_probe(false);return
+   if not check(await until(func():return not miner.is_moving and miner.current_cell==contact.stand,120.0),"real miner reaches safe contact before removing its chosen resource"):
+    await finish_probe(false);return
+   if not active.has("safe_mining_contacts"):active.safe_mining_contacts=[]
+   active.safe_mining_contacts.append({"target":contact.target,"stand":contact.stand,"return_cell":contact.return_cell})
   for target:Vector3i in targets:
    if not await mine(miner,target):
+    await finish_probe(false);return
+  if contact.has("return_cell"):
+   if not check(await until(func():return not pf._ordinary_pending,15.0),"actual graph settles before checking preserved quarry exit"):
+    await finish_probe(false);return
+   if not check(not pf.find_path(miner.current_cell,contact.return_cell).is_empty(),"actual post-mining route still connects miner and settlement"):
     await finish_probe(false);return
   check(world.execute_game_command(world.make_game_command(Cmd.Kind.STOP,[world.get_entity_id(miner)])).accepted==1,"normal Stop releases completed extra mining")
   check(world.execute_game_command(world.make_game_command(Cmd.Kind.RETURN_WORK,[world.get_entity_id(miner)])).accepted==1,"normal Return work restores extra miner autonomy")

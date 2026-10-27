@@ -151,4 +151,4 @@ fladze 45, crafting 142, mesher 89, aktualizacje asynchroniczne 101, zapis
 Łącznie **3303 sprawdzenia w 16 zestawach**, bez błędów skryptów i formatu
 siatek. Import nowych zasobów również zakończony bez błędów skryptów.
 
-![Rozbiórka i cztery kierunki schodów](output/deconstruction.png)
+![Rozbiórka i cztery kierunki schodów](../../output/deconstruction.png)

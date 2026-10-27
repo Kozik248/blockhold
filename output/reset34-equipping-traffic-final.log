@@ -1,0 +1,8 @@
+PASS [1/1] equipping_traffic_render_test.gd (22,94s)
+CHECKPOINT gpu 1/4 equipping_traffic_render_test.gd PASS
+PASS [1/1] military_traffic_siding_render_test.gd (34,35s)
+CHECKPOINT gpu 2/4 military_traffic_siding_render_test.gd PASS
+PASS [1/1] worker_traffic_return_render_test.gd (27,48s)
+CHECKPOINT gpu 3/4 worker_traffic_return_render_test.gd PASS
+PASS [1/1] equipment_loadout_render_test.gd (48,15s)
+CHECKPOINT gpu 4/4 equipment_loadout_render_test.gd PASS

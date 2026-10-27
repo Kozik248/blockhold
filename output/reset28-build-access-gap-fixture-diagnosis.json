@@ -1,0 +1,8 @@
+{
+  "original_headless_checks": 21,
+  "original_headless_failures": 1,
+  "original_gpu_checks": 33,
+  "original_gpu_failures": 2,
+  "reason": "Existing diagnostic fixture assumed a one-cell gap was impassable. Human ef6dabb intentionally makes it traversable; route warning should not appear.",
+  "scope": "Two-cell gap retains original unavailable-route contract and both cells are bridged for recovery. Additional positive fixture requires actual funded task claim across legal one-cell jump. No disabling jumps or production changes."
+}

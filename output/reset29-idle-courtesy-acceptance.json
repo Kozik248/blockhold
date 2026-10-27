@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "main_integrated": true,
+  "changed_files": [
+    "scripts/ai/worker_traffic.gd",
+    "tests/run_regression.ps1",
+    "tests/worker_traffic_siding_physics_test.gd",
+    "tests/worker_traffic_siding_render_test.gd"
+  ],
+  "new_uid": "tests/worker_traffic_siding_render_test.gd.uid",
+  "source_count": 609,
+  "auxiliary_count": 558,
+  "groups": [
+    {
+      "group": "headless",
+      "selected": 11,
+      "passed": 11,
+      "summaries": [
+        [
+          "PASS: worker traffic (10 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic physics (14 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic siding native (9 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic return native (24 checks, 0 failures)."
+        ],
+        [
+          "PASS: traffic occupied destination (5 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic cycle native (8 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic haul physics (5 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic stairs physics (10 checks, 0 failures)."
+        ],
+        [
+          "PASS: unit orders (26 checks, 0 failures)."
+        ],
+        [
+          "PASS: game commands/identity (31 checks, 0 failures)."
+        ],
+        [
+          "PASS: hostile transit melee route CPU (30 checks,0 failures)"
+        ]
+      ]
+    },
+    {
+      "group": "gpu",
+      "selected": 2,
+      "passed": 2,
+      "summaries": [
+        [
+          "PASS: worker traffic siding native (10 checks, 0 failures)."
+        ],
+        [
+          "PASS: worker traffic return native (27 checks, 0 failures)."
+        ]
+      ]
+    }
+  ],
+  "red": "9checks2failures on unchanged previous runtime; full original8/1 also retained",
+  "behavior": "Idle actor temporarily returns after pass-through; explicit occupied destination still relinquished. Stop/spacing/nativeSaveLoad and original goals preserved by focused suites.",
+  "evidence_sha256": "4e68394f66ff675217e8712c6f105ee95585e2c1ab1e2cce96bc410a52df5aa0",
+  "current_manifest": "output\\reset29-current609-idle-courtesy-manifest.json",
+  "whole_plan_completed": false
+}

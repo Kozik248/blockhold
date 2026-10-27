@@ -1,0 +1,6 @@
+{
+  "previous_controller": 65364,
+  "previous_creation_unix": 1793018010.9869156,
+  "source_manifest": "output/reset31-attack-transition-final-manifest.json",
+  "scope": "Wait actual broad15CPU/5GPU terminal success, then freeze625 sources and run local release followed by exactly one fresh fullGPU trace; source-only main integration separate. No duplicate old jobs."
+}

@@ -243,12 +243,7 @@ func update_cells(data: PackedByteArray, changed_cells: Array[Vector3i]) -> void
 			var candidate := changed - Vector3i.UP * below
 			if Integrity.contains(candidate):
 				dirty[candidate] = true
-		if allow_gap_jumps:
-			for dir: Vector3i in CARDINAL:
-				for dy in range(-1, 2):
-					var adj := changed + dir + Vector3i.UP * dy
-					if Integrity.contains(adj):
-						jump_refresh[adj] = true
+		_collect_gap_refresh(changed, jump_refresh)
 	_refresh_points(dirty, jump_refresh)
 
 
@@ -303,13 +298,27 @@ func set_tree_occupancy(cells: Array[Vector3i]) -> void:
 			changed[cell] = true
 	_tree_occupancy = next
 	var dirty: Dictionary = {}
+	var jump_refresh: Dictionary = {}
 	if _voxels.size() == Integrity.VOLUME:
 		for cell: Vector3i in changed:
+			_collect_gap_refresh(cell, jump_refresh)
 			for below in range(4):
 				var support := cell - Vector3i.UP * below
 				if Integrity.contains(support):
 					dirty[support] = true
-	_refresh_points(dirty) # W tym samym ticku unieważnia również graf oblężenia.
+	_refresh_points(dirty, jump_refresh) # W tym samym ticku unieważnia również graf oblężenia.
+
+
+func _collect_gap_refresh(changed: Vector3i, endpoints: Dictionary) -> void:
+	if not allow_gap_jumps:
+		return
+	# A midpoint obstacle can occupy the gap, either ledge's headroom or the
+	# higher arc. Refresh existing endpoints one column from that midpoint.
+	for direction: Vector3i in CARDINAL:
+		for below in range(-1, 4):
+			var endpoint := changed + direction - Vector3i.UP * below
+			if Integrity.contains(endpoint) and astar.has_point(Integrity.index_of(endpoint)):
+				endpoints[endpoint] = true
 
 
 func _refresh_points(dirty: Dictionary, jump_refresh: Dictionary = {}) -> void:
@@ -431,6 +440,7 @@ func _advance_ordinary_update() -> void:
 				if _voxels[support_id] != Catalog.BlockType.AIR or astar.has_point(support_id):
 					_pending_dirty[support] = true
 				_siege_dirty[support] = true
+		_collect_gap_refresh(changed, _pending_dirty)
 		last_update_cell_count = _pending_dirty.size()
 		return
 	if _refresh_cells.is_empty():

@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "passed": true,
+  "tests": 618,
+  "new_tests": 9,
+  "wall_seconds": 6.403,
+  "game_sources_unchanged": true,
+  "game_source_count": 625,
+  "reference_runtime_observed": false,
+  "methods": 22,
+  "mutable_fields": 11,
+  "effective_values": null,
+  "source_sha256": {
+    "tools/read_reference_combat_rule_bridges.py": "b8bcb07afee9bba0827367e8f2a31156c7f9e27e34ae6659d966180b2a20d2e8",
+    "tests/test_reference_combat_rule_bridges.py": "2453ca58d2f056dc39669a594bdc717305a75a3b84d09aa8cc9e013bf5953bce",
+    "tools/build_reference_evidence_index.py": "a1ad09d42e4b7ec7bd54e5702bddc6c88f7632f764cbfc3e72c2895ff2206076",
+    "output/m0-installed-combat-rule-bridges-reset31.json": "2b6cc04a28682b31bd78b7980489eb40592fde31a77906600fe0f65c680b81f4",
+    "output/m0-installed-combat-rule-bridges.json": "2b6cc04a28682b31bd78b7980489eb40592fde31a77906600fe0f65c680b81f4",
+    "output/reference-evidence-index.json": "b2a45871d1055d9e021f1e787da3ba663820a9862b28142600dea5e68b4785ee",
+    "output/reference-evidence-index.md": "c7594df7cee0d669f3615893b81f0c24b6ff41f00fa7583ca9a05532ad60a7e7",
+    "output/reset31-python-with-rule-bridges.log": "865f50719aa0b9c94068e709880296652cc427cf4f2d7f60e60adac72ff0ed30",
+    "docs/reference/REFERENCE_COMBAT_RULE_BRIDGES.md": "47ad91ed37628b95c521072e3fbc3aba29d42a9637720f75f2beb56c9e2a71c5"
+  },
+  "archive": "output/reset31-combat-rule-bridges-reference-evidence.zip",
+  "whole_plan_completed": false
+}

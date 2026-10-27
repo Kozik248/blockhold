@@ -40,7 +40,7 @@ typ i maskę przed wymianą świata. Próba zapisu po usunięciu bloku, ale prze
 aktywacją zasobu w puli, potwierdza brak powtórnego kopania i duplikacji ID.
 
 Dowody: tunnel_test.gd, tunnel_physics_test.gd i tunnel_input_test.gd,
-[odbiór](output/m3-tunnel-acceptance.json), [logi](output/m3-tunnel-logs.zip),
-[inspektor 720p](output/tunnel-editor.png), [korytarz](output/tunnel-corridor.png).
+[odbiór](../../output/m3-tunnel-acceptance.json), [logi](../../output/m3-tunnel-logs.zip),
+[inspektor 720p](../../output/tunnel-editor.png), [korytarz](../../output/tunnel-corridor.png).
 Końcowe CPU i GPU mają source_changed=false. Nie zaliczono tym samym
 automatycznych przydziałów ani całego zakresu M3.

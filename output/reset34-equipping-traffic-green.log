@@ -1,0 +1,26 @@
+PASS [1/1] equipping_traffic_physics_test.gd (14,4s)
+CHECKPOINT headless 1/13 equipping_traffic_physics_test.gd PASS
+PASS [1/1] rearm_command_test.gd (13,39s)
+CHECKPOINT headless 2/13 rearm_command_test.gd PASS
+PASS [1/1] equipment_identity_physics_test.gd (27,03s)
+CHECKPOINT headless 3/13 equipment_identity_physics_test.gd PASS
+PASS [1/1] equipment_loadout_physics_test.gd (42,35s)
+CHECKPOINT headless 4/13 equipment_loadout_physics_test.gd PASS
+PASS [1/1] worker_traffic_siding_physics_test.gd (12,72s)
+CHECKPOINT headless 5/13 worker_traffic_siding_physics_test.gd PASS
+PASS [1/1] worker_traffic_return_physics_test.gd (19,15s)
+CHECKPOINT headless 6/13 worker_traffic_return_physics_test.gd PASS
+PASS [1/1] worker_traffic_cycle_physics_test.gd (10,2s)
+CHECKPOINT headless 7/13 worker_traffic_cycle_physics_test.gd PASS
+PASS [1/1] worker_traffic_haul_physics_test.gd (14,2s)
+CHECKPOINT headless 8/13 worker_traffic_haul_physics_test.gd PASS
+PASS [1/1] military_traffic_siding_physics_test.gd (24,09s)
+CHECKPOINT headless 9/13 military_traffic_siding_physics_test.gd PASS
+PASS [1/1] hold_position_physics_test.gd (21,94s)
+CHECKPOINT headless 10/13 hold_position_physics_test.gd PASS
+PASS [1/1] hold_ranged_physics_test.gd (32,42s)
+CHECKPOINT headless 11/13 hold_ranged_physics_test.gd PASS
+PASS [1/1] defend_occupied_anchor_physics_test.gd (13,49s)
+CHECKPOINT headless 12/13 defend_occupied_anchor_physics_test.gd PASS
+PASS [1/1] combat_group_contact_physics_test.gd (37,79s)
+CHECKPOINT headless 13/13 combat_group_contact_physics_test.gd PASS

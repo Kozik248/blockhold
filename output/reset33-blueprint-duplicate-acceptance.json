@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 637,
+  "auxiliary_count": 586,
+  "cpu_suites": 8,
+  "gpu_suites": 4,
+  "new_test_summaries": {
+    "headless": [
+      "PASS: duplicate saved project (28 checks, 0 failures)."
+    ],
+    "gpu": [
+      "PASS: duplicate saved project input (57 checks, 0 failures)."
+    ]
+  },
+  "reviewed_images": 8,
+  "red_preserved": true,
+  "world_rules_changed": false,
+  "library_format_changed": false,
+  "evidence_sha256": "a9a4c3f2f060b7c5a288bef808473ecd584667b1c0c111ce69d81b9b82c8a321",
+  "source_archive_sha256": "9da16f734f63fadb8dffd87cd3887aa19e31be38bc5d7541e740ae9560618ce4",
+  "whole_plan_completed": false
+}

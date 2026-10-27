@@ -4,4 +4,4 @@ Osiem sprawdzonych metod metadanych wiąże WaitForTicks z właściwym przecią�
 
 To analiza statyczna, nie pomiar klatek ani sekund. Harmonogram Run/Init/Tick, ponowne użycie puli i częstotliwość wywołań pozostają niezweryfikowane. Nie zmieniono tempa ani balansu gry. Czytnik nie uruchamia kodu ani delegatów referencji.
 
-[Raport metod](output/m0-installed-behavior-waiter.json), [regresja czytników](output/m0-behavior-waiter-tests.json), [indeks dowodów](output/reference-evidence-index.md).
+[Raport metod](../../output/m0-installed-behavior-waiter.json), [regresja czytników](../../output/m0-behavior-waiter-tests.json), [indeks dowodów](../../output/reference-evidence-index.md).

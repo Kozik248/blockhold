@@ -52,7 +52,7 @@ Testy sprawdzają priorytet powodów, brak mutacji kolejki przy powtórzonych
 odczytach, bieżące obserwacje, zamknięcie poradnika i usunięcie starego opisu.
 GPU używa prawdziwych kliknięć przycisków, sprawdza blokowanie wejścia do świata
 oraz rozdzielenie paneli przy 800 i 720 pikselach wysokości. Podgląd:
-[first-game-help.png](output/first-game-help.png). Zachowane regresje obejmują
+[first-game-help.png](../../output/first-game-help.png). Zachowane regresje obejmują
 selekcję, rozkazy, karty zadań i katalog referencyjny.
 
 `first_party_physics_test.gd` zaczyna jednym cywilem, bez budowli i przedmiotów.

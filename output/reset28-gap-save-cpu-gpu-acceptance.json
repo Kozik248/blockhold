@@ -1,0 +1,31 @@
+{
+  "status": "INTEGRATED_TEST_COVERAGE_CPU_GPU_PASS",
+  "source_count": 606,
+  "metadata_count": 555,
+  "results": [
+    {
+      "group": "headless",
+      "checks": 16,
+      "failures": 0,
+      "report": ".godot\\gap-step-restore-reset28\\.godot\\supported-save-fixture\\output\\reset28-gap-step-supported-headless.json"
+    },
+    {
+      "group": "gpu",
+      "checks": 18,
+      "failures": 0,
+      "report": ".godot\\gap-step-restore-reset28\\.godot\\supported-save-fixture\\output\\reset28-gap-step-supported-gpu.json"
+    }
+  ],
+  "runtime_changed": false,
+  "evidence": "output\\reset28-gap-save-acceptance-evidence.zip",
+  "evidence_sha256": "8c96331ee8dea23005d69c7669572699fbdb214c2aa7be935f219144a7009143",
+  "visual_review": "output/reset28-gap-save-visual-review.json",
+  "original_fixture_failure_retained": true,
+  "original_failure_scope": "Unanchored test banks correctly collapsed during Load; supported fixture fixes test geometry only.",
+  "registered_inventory": {
+    "headless": 300,
+    "gpu": 116,
+    "long": 5
+  },
+  "whole_plan_completed": false
+}

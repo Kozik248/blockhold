@@ -1,6 +1,12 @@
 extends SceneTree
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Data = preload("res://tests/archer_fixture.gd")
+var _fixture:Variant = Data
+var _ranged_role:int = WorkerAI.Role.ARCHER
+var _weapon_surfaces:int = 5
+var _paid_materials:Array[int] = [35,33,36]
+var _class_label:String = "Archer"
+var _png_name:String = "archer-projectile.png"
 const C = preload("res://scripts/economy/block_catalog.gd")
 const Cmd = preload("res://scripts/system/game_command.gd")
 const Validator = preload("res://scripts/system/save_state_validator.gd")
@@ -33,16 +39,22 @@ func run() -> void:
 	var scene := Fixture.create(self,true)
 	current_scene = scene
 	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
-	check(Data.install(),"install authored optional ranged fixture, preserving default products")
+	var installed:bool = bool(_fixture.install())
+	check(installed,"install authored optional ranged fixture, preserving default products")
+	if not installed:
+		scene.free()
+		print("FAIL: %s optional fixture is not supported by current role/catalog policy" % _class_label)
+		quit(1)
+		return
 	var rack := world.get_weapon_rack()
 	rack.cell = Vector3i(7,0,3)
 	rack.set_active(true)
-	check(world.execute_game_command(world.make_game_command(Cmd.Kind.SET_RACK_LOADOUT,[],Vector3i.ZERO,world.get_entity_id(rack),0,{"key":Data.KEY})).accepted == 1,"normal command selects physical single-round kit")
+	check(world.execute_game_command(world.make_game_command(Cmd.Kind.SET_RACK_LOADOUT,[],Vector3i.ZERO,world.get_entity_id(rack),0,{"key":_fixture.KEY})).accepted == 1,"normal command selects physical single-round kit")
 	for index in range(3): world._register_block(Vector3i(3+index*3,0,6),C.BlockType.STOCKPILE,0,C.BlockType.WOOD_PLANK)
 	Fixture.sync(world)
 	var ids: Array[int] = []
 	for index in range(3):
-		var body := world.deposit_resource([35,33,36][index] as C.BlockType,Vector3i(3+index*3,0,6))
+		var body := world.deposit_resource(_paid_materials[index] as C.BlockType,Vector3i(3+index*3,0,6))
 		check(body != null,"stored original physical resource %d"%index)
 		if body != null: ids.append(body.resource_id)
 	var worker := world.get_workers()[0] as WorkerAI
@@ -56,10 +68,10 @@ func run() -> void:
 	check(not rack.has_equipment() and not worker.request_rearm(rack),"partial bow/head/round grants no class or free ammo")
 	check(await until(func(): return rack.has_equipment()),"native logistics deliver all three original resources")
 	check(world.execute_game_command(world.make_rearm_command(worker,rack)).accepted == 1,"normal command reserves actual paid kit")
-	check(await until(func(): return worker.role == WorkerAI.Role.ARCHER),"physical arrival equips optional Archer")
+	check(await until(func(): return worker.role == _ranged_role),"physical arrival equips optional ranged class")
 	check(worker.get_equipment_loadout().items.map(func(item: Dictionary): return item.resource_id) == ids,"equipped bow, head and ammunition retain original IDs")
 	check(worker.health == 120.25 and worker.max_health == 125.0,"equipping preserves missing fractional HP")
-	check(worker.get_node("Sword").mesh is ArrayMesh and worker.get_node("Sword").mesh.get_surface_count() == 5,"original shared bow and cord follow the existing rig")
+	check(worker.get_node("Sword").mesh is ArrayMesh and worker.get_node("Sword").mesh.get_surface_count() == _weapon_surfaces,"original shared bow and cord follow the existing rig")
 	check(publication_errors == 0,"equipment observers see complete valid physical ownership")
 	worker.automatic_targeting = false
 	worker.set_physics_process(false)
@@ -119,7 +131,7 @@ func run() -> void:
 	enemy = world.resolve_entity(enemy_id) as EnemyAI
 	worker.set_physics_process(false)
 	enemy.set_physics_process(false)
-	check(worker.role == WorkerAI.Role.ARCHER and worker.get_equipment_loadout().items.size() == 2 and worker._ranged_remaining > 0.0,"load preserves unloaded class and cooldown instead of refilling")
+	check(worker.role == _ranged_role and worker.get_equipment_loadout().items.size() == 2 and worker._ranged_remaining > 0.0,"load preserves unloaded class and cooldown instead of refilling")
 	check(world.projectiles.count() == 1 and world.projectiles.serialize()[0].resource_id == ids[2],"load restores original single flying round")
 	if DisplayServer.get_name() != "headless":
 		for frame in range(4): await physics_frame
@@ -134,7 +146,7 @@ func run() -> void:
 		await process_frame
 		await process_frame
 		await RenderingServer.frame_post_draw
-		check(scene.get_node("MainHUD").selection_class_buttons[WorkerAI.Role.ARCHER].visible,"GPU exposes live Archer class selector")
+		check(scene.get_node("MainHUD").selection_class_buttons[_ranged_role].visible,"GPU exposes live ranged class selector")
 		var controller := scene.get_node("PlayerController") as PlayerController
 		var hud := scene.get_node("MainHUD") as MainHUD
 		var settings: Node = root.get_node("SettingsManager")
@@ -144,8 +156,8 @@ func run() -> void:
 			settings.apply_settings(preferences,false)
 			await process_frame
 			await process_frame
-			var button: Button = hud.selection_class_buttons[WorkerAI.Role.ARCHER]
-			check(root.get_visible_rect().encloses(button.get_global_rect()) and root.get_visible_rect().encloses(hud.unit_orders_panel.get_global_rect()),"Archer selector and visible ammo inspector fit scale%s"%scale_value)
+			var button: Button = hud.selection_class_buttons[_ranged_role]
+			check(root.get_visible_rect().encloses(button.get_global_rect()) and root.get_visible_rect().encloses(hud.unit_orders_panel.get_global_rect()),"ranged selector and visible ammo inspector fit scale%s"%scale_value)
 			controller.clear_selection()
 			for frame in range(3): await process_frame
 			var point := button.get_global_rect().get_center()
@@ -162,15 +174,15 @@ func run() -> void:
 				event.global_position = point
 				root.push_input(event,true)
 				await process_frame
-			check(controller.selected_workers.size() == 1 and controller.selected_workers[0] == worker,"real scaled Archer class click selects original soldier at%s"%scale_value)
+			check(controller.selected_workers.size() == 1 and controller.selected_workers[0] == worker,"real scaled ranged class click selects original soldier at%s"%scale_value)
 		var preferences: Dictionary = settings.get_settings()
 		preferences.ui_scale = 1.0
 		settings.apply_settings(preferences,false)
 		await process_frame
 		await process_frame
 		await RenderingServer.frame_post_draw
-		check("Wojsko:" in scene.get_node("HUD/Panel/Text/TaskCounts").text,"general military count does not mislabel Archer as Knight")
-		check(root.get_texture().get_image().save_png("res://output/archer-projectile.png") == OK,"GPU captures actual bow, airborne original round and empty ammo inspector")
+		check("Wojsko:" in scene.get_node("HUD/Panel/Text/TaskCounts").text,"general military count does not mislabel ranged class as Knight")
+		check(root.get_texture().get_image().save_png("res://output/"+_png_name) == OK,"GPU captures actual bow, airborne original round and empty ammo inspector")
 		world.set_physics_process(true)
 	check(await until(func(): return world.projectiles.count() == 0,5.0),"native flight reaches actual hostile capsule")
 	check(enemy.health == enemy_health-7.5,"impact applies one authored piercing hit through normal typed damage")
@@ -196,11 +208,11 @@ func run() -> void:
 		await combat_case(world,loaded,worker_id,enemy_id,ids,scenario)
 	await recovery_cycle(world,loaded,worker_id,enemy_id,ids)
 	scene.free()
-	print("%s: Archer projectile physics (%d checks, %d failures)."%["PASS" if failures == 0 else "FAIL",checks,failures])
+	print("%s: %s projectile physics (%d checks, %d failures)."%["PASS" if failures == 0 else "FAIL",_class_label,checks,failures])
 	quit(0 if failures == 0 else 1)
 
 func combat_case(world: VoxelWorldManager, loaded: Dictionary, worker_id: int, enemy_id: int, ids: Array[int], scenario: String) -> void:
-	var catalog := Data.catalog()
+	var catalog:Dictionary = _fixture.catalog()
 	if scenario == "fast_gate": catalog.equipment[3].projectile.speed = 500.0
 	if scenario == "ally_pass": catalog.equipment[3].projectile.allow_ally_pass = true
 	check(preload("res://scripts/economy/equipment_catalog.gd").load_data(catalog),"install explicit fixture variant "+scenario)
@@ -243,7 +255,7 @@ func combat_case(world: VoxelWorldManager, loaded: Dictionary, worker_id: int, e
 	if scenario == "pool": world.get_debris_pool().activations_per_frame = 12
 
 func recovery_cycle(world: VoxelWorldManager, loaded: Dictionary, worker_id: int, enemy_id: int, ids: Array[int]) -> void:
-	check(preload("res://scripts/economy/equipment_catalog.gd").load_data(Data.catalog()) and world.deserialize(loaded) == OK,"restore actually paid original round for repeated physical logistics cycle")
+	check(preload("res://scripts/economy/equipment_catalog.gd").load_data(_fixture.catalog()) and world.deserialize(loaded) == OK,"restore actually paid original round for repeated physical logistics cycle")
 	var worker := world.resolve_entity(worker_id) as WorkerAI
 	var enemy := world.resolve_entity(enemy_id) as EnemyAI
 	enemy.set_physics_process(false)
@@ -263,7 +275,7 @@ func recovery_cycle(world: VoxelWorldManager, loaded: Dictionary, worker_id: int
 		return
 	check(rack.get_equipment_loadout().items.map(func(item: Dictionary): return item.resource_id) == ids,"second complete rack contains exactly the three original physical IDs")
 	check(world.execute_game_command(world.make_rearm_command(worker,rack)).accepted == 1,"normal command reserves recovered kit again")
-	check(await until(func(): return worker.role == WorkerAI.Role.ARCHER,30.0),"native second equipment arrival restores paid ranged class")
+	check(await until(func(): return worker.role == _ranged_role,30.0),"native second equipment arrival restores paid ranged class")
 	worker.set_physics_process(false)
 	check(worker.get_equipment_loadout().items.map(func(item: Dictionary): return item.resource_id) == ids,"no replacement resource is allocated for second round")
 	var armed := world.serialize()

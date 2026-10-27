@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "source_unchanged": true,
+  "diagnostic_sha256": "936b4af5ee974acb6484bed34b358a76a25eb33d11ba38e218a65aa50fb8b2f0",
+  "scope": "Calibrated radius uses actual Orders.DEFEND_RADIUS6 and guard10; V3 literal8 probe outside real area was invalid contract evidence."
+}

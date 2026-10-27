@@ -1,0 +1,10 @@
+{
+  "root": "D:\\GoDot\\blockhold\\.godot\\first-defender611-forge-replay-reset31",
+  "source_count": 621,
+  "fresh_game": false,
+  "input_sha256": "5adf39416702f48fccbcc09e85a2481e95f900294e71369cf18fcaadc1308b61",
+  "diagnostic_sha256": {
+    "diagnostics/forge-replay.gd": "ddc3f3e9c1911f22ebe0fbe98bf944eeff567049777719b5de910e7b6e1fe279",
+    "diagnostics/input.var": "5adf39416702f48fccbcc09e85a2481e95f900294e71369cf18fcaadc1308b61"
+  }
+}

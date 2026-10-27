@@ -1,0 +1,11 @@
+{
+  "reviewed_images": {
+    "output\\builds\\windows\\reset31-windows625-current-v1\\evidence\\normal-boot\\frame00000011.png": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3",
+    "output\\builds\\windows\\reset31-windows625-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "835f3ecd21344a8e0b43af34406f0d42d3534d3c2b07510ec71c160bed2abe25",
+    "output\\builds\\windows\\reset31-windows625-current-v1\\evidence\\smoke-gpu\\exported-training-details.png": "74e9566d7f45574d0acdcca2fa4d5fd43e562288f0ff8bfa895d9c45ad308ce1",
+    "output\\builds\\windows\\reset31-windows625-current-v1\\evidence\\smoke-gpu\\exported-siege.png": "2c9e0340d767779af58b155f9a0d7764b5dc324b87ddc34829df8230e1c49819",
+    "output\\builds\\windows\\reset31-windows625-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "4cf6209a7221e799ae36f678bd7a8b7f5b307e633fabfb2fca49fe3103e02c13"
+  },
+  "findings": "Readable0.1.0-dev normal menu; actual Training15minutes/1,2,3/90seconds; Slot3 Details preserves Training+seed12345; siege passage and five-island archipelago visible.",
+  "scope": "Five actual standalone625 frames and63CPU/70GPU functional export. Not full natural625 party, FPS, second computer or full plan."
+}

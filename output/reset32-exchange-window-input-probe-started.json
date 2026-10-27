@@ -1,0 +1,6 @@
+{
+  "controller": 63572,
+  "root": "D:\\GoDot\\blockhold\\.godot\\blueprint-exchange-window-input-probe-reset32",
+  "runtime_identical_to_ui_v2": true,
+  "fixture": "ExplicitWindowID/globalMousePosition; hover logging; originalassertions retained."
+}

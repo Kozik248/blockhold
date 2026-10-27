@@ -1,0 +1,10 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+Waiting for the shared GPU regression desktop lock...
+FAIL [1/1] blueprint_rename_input_test.gd (4,37s)
+CHECKPOINT gpu 1/3 blueprint_rename_input_test.gd FAIL
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] blueprint_library_input_test.gd (15,02s)
+CHECKPOINT gpu 2/3 blueprint_library_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+FAIL [1/1] blueprint_exchange_input_test.gd (59,91s)
+CHECKPOINT gpu 3/3 blueprint_exchange_input_test.gd FAIL

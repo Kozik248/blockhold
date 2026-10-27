@@ -1,0 +1,5 @@
+{
+  "reviewed": "rack-loadout-inspector.png",
+  "findings": "Visible owned rack panel with three-item requirement, current selection, empty0/3 inventory and close button. Genuine dropdown/keyboard/Apply and four supported scales checked by native42 assertions. Modal panel correctly intercepts underlying world input.",
+  "scope": "Fixture catalog, not default content parity or whole UI audit"
+}

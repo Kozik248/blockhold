@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "origin": "installed_lua_timer_running_transitions",
+  "runtime_observed": false,
+  "methods": {
+    "Brix.Lua.LuaTimer::get_running": {
+      "rva": 1598048,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "return": "DynValue true/false chosen from stored _running"
+      }
+    },
+    "Brix.Lua.LuaTimer::set_running": {
+      "rva": 1598076,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "reads_requested_boolean": "DynValue.get_Boolean",
+        "running_to_stopped": "store clr_ElapsedSeconds(timer) in _elapsedTime before clearing _running",
+        "stopped_to_running": "set _startTime = selected_clock - stored _elapsedTime before setting _running",
+        "unchanged_running_state": "write requested _running only; no clock or elapsed update",
+        "clock_true": "UnityEngine.Time::get_unscaledTime",
+        "clock_false": "UnityEngine.Time::get_time",
+        "clears_stored_elapsed": false
+      }
+    },
+    "Brix.Lua.LuaTimer::Stop": {
+      "rva": 1598628,
+      "facts": {
+        "runtime_observed": false,
+        "actual_mode_clock": null,
+        "requests_running": false,
+        "returns": "DynValue.Void",
+        "direct_delay_or_elapsed_reset": false
+      }
+    }
+  },
+  "notes": [
+    "Three complete method-local flows verified as metadata only. No callbacks, Lua or game code executed.",
+    "Start was separately verified to request running=true after assigning its clock. The setter can then replace that assignment with selected_clock minus stored elapsed when transitioning from stopped. Do not treat Start as a proven unconditional reset.",
+    "Clock selection, actual Lua mode callers, serialization and pause scheduling remain unobserved. Check itself does not read running, so a stopped timer is not a proof that every caller stops spawning.",
+    "No prototype timers, waves, difficulty or saves changed."
+  ],
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "actual_mode_clock": null
+}

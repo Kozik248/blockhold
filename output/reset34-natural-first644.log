@@ -1,0 +1,4 @@
+PASS [1/1] natural_first_defender_test.gd (319,99s)
+CHECKPOINT headless 1/1 natural_first_defender_test.gd PASS
+PASS [1/1] natural_first_defender_render_test.gd (311,1s)
+CHECKPOINT gpu 1/1 natural_first_defender_render_test.gd PASS

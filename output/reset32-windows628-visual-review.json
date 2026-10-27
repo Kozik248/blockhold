@@ -1,0 +1,11 @@
+{
+  "reviewed": true,
+  "images": {
+    "output\\builds\\windows\\reset32-windows628-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "835f3ecd21344a8e0b43af34406f0d42d3534d3c2b07510ec71c160bed2abe25",
+    "output\\builds\\windows\\reset32-windows628-current-v1\\evidence\\smoke-gpu\\exported-training-details.png": "0ed37607478412217013e21d0642268e2c282e010a384150f384c567685161e8",
+    "output\\builds\\windows\\reset32-windows628-current-v1\\evidence\\smoke-gpu\\exported-siege.png": "001f432f62b4200f14e3ec61c57d20e7e4473493419b6b0291c65a64846b3d9a",
+    "output\\builds\\windows\\reset32-windows628-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "c7a8080987a1191c512fe268236477ffa80d0d5615e5bb57a249609913285c2f",
+    "output\\builds\\windows\\reset32-windows628-current-v1\\evidence\\normal-boot\\frame00000011.png": "121f2cfccb9f2bb706cef5d9e387bef891c7b6ebd9895ba6c5f583153077ffc3"
+  },
+  "observations": "Readable menu and Training profile/details; siege bridge and five-island archipelago rendered; ordinary release menu visible. Functional visual spot checks, no FPS or full playthrough claim."
+}

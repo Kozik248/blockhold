@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "cpu_suites": 28,
+  "gpu_distinct_suites": 8,
+  "source_count": 621,
+  "auxiliary_count": 570,
+  "manifest": "output/reset30-current621-arbalist-manifest.json",
+  "changed_sources": [
+    "scripts/ai/worker_ai.gd",
+    "scripts/ai/worker_hold_combat.gd",
+    "scripts/ai/worker_ranged_combat.gd",
+    "scripts/ai/worker_role.gd",
+    "scripts/ai/worker_targeting.gd",
+    "scripts/combat/projectile_runtime.gd",
+    "scripts/economy/equipment_catalog.gd",
+    "scripts/system/equipment_visuals.gd",
+    "scripts/system/player_controller.gd",
+    "scripts/system/save_state_validator.gd",
+    "scripts/ui/main_hud.gd",
+    "scripts/ui/unit_selection_details.gd",
+    "scripts/world/world_save_serializer.gd",
+    "tests/arbalist_fixture.gd",
+    "tests/arbalist_projectile_physics_test.gd",
+    "tests/arbalist_projectile_render_test.gd",
+    "tests/arbalist_role_policy_test.gd",
+    "tests/archer_projectile_physics_test.gd",
+    "tests/hold_arbalist_physics_test.gd",
+    "tests/hold_arbalist_render_test.gd",
+    "tests/hold_ranged_physics_test.gd",
+    "tests/mixed_ranged_classes_physics_test.gd",
+    "tests/mixed_ranged_classes_render_test.gd",
+    "tests/run_regression.ps1",
+    "tests/unit_order_input_test.gd"
+  ],
+  "new_auxiliary": [
+    "tests/arbalist_fixture.gd.uid",
+    "tests/arbalist_projectile_physics_test.gd.uid",
+    "tests/arbalist_projectile_render_test.gd.uid",
+    "tests/arbalist_role_policy_test.gd.uid",
+    "tests/hold_arbalist_physics_test.gd.uid",
+    "tests/hold_arbalist_render_test.gd.uid",
+    "tests/mixed_ranged_classes_physics_test.gd.uid",
+    "tests/mixed_ranged_classes_render_test.gd.uid"
+  ],
+  "runtime_identical_between_two_final_test_roots": true,
+  "test_only_revision": "unit_order_input: two frames for container layout before reading button rectangle; original one-sword reservation assertion retained;14/0 GPU. Original14/1 and actual trace showing no selected actor EQUIPPING preserved. Baseline external trace parse error is not a semantic result.",
+  "original_final_result": {
+    "cpu_passed": 28,
+    "gpu_passed": 7,
+    "gpu_failed": 1
+  },
+  "semantic_hint_red": {
+    "checks": 76,
+    "failures": 2
+  },
+  "default_catalog_unchanged": true,
+  "reference_stats_added": false,
+  "scope": "Optional role4 foundation, not a default recipe, full M5 completion, whole matrix or natural-party acceptance.",
+  "archive": "output\\reset30-arbalist-acceptance-evidence.zip",
+  "archive_sha256": "da7356cfe3054578f43ff084fa040d94bb751e04326ffeb738a3b1750b00e7f2",
+  "whole_plan_completed": false
+}

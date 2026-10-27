@@ -117,4 +117,4 @@ godot --headless --path . --script res://tests/craft_inventory_test.gd
 godot --headless --path . --script res://tests/crafting_poc_test.gd
 ```
 
-Renderowany test **Forward+/D3D12** użył rzeczywistych kliknięć LPM w pełnym cyklu: kamień → Pień Cieśli → CHOP (3 kłody) → CRAFT (2 deski) → magazyn za deskę → HAUL. Końcowy dostępny zapas wyniósł **2 kamienie, 2 kłody i 1 deskę**. Podglądy: [produkcja na wyspie](output/crafting-island.png), [ukończony magazyn](output/crafting-island-stockpile.png).
+Renderowany test **Forward+/D3D12** użył rzeczywistych kliknięć LPM w pełnym cyklu: kamień → Pień Cieśli → CHOP (3 kłody) → CRAFT (2 deski) → magazyn za deskę → HAUL. Końcowy dostępny zapas wyniósł **2 kamienie, 2 kłody i 1 deskę**. Podglądy: [produkcja na wyspie](../../output/crafting-island.png), [ukończony magazyn](../../output/crafting-island-stockpile.png).
