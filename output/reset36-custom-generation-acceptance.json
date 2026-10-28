@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 659,
+  "cpu_suites": 4,
+  "summaries": {
+    "red:custom_generation_job_test.gd": [
+      "FAIL: custom map generation job (1 checks, 1 failures).",
+      "FAIL: background generation accepts validated custom terrain"
+    ],
+    "green:custom_generation_job_test.gd": [
+      "PASS: custom map generation job (13 checks, 0 failures)."
+    ],
+    "green:world_generation_test.gd": [
+      "PASS: world generation (22 checks, 0 failures)."
+    ],
+    "green:furnace_fuel_generation_test.gd": [
+      "PASS: furnace fuel generation (10 checks, 0 failures)."
+    ],
+    "green:orange_crystal_generation_test.gd": [
+      "PASS: orange crystal generation (9 checks, 0 failures)."
+    ]
+  },
+  "evidence_sha256": "0dd4340324b349889eb0ffd61c44708f258a97aa40f4e4a434d5d5ec87a1d23b",
+  "source_archive_sha256": "5eba2368233b48de539102af353aae97d0d9cc47cacafa302c606ea3aa06a331",
+  "actual_worker_thread_verified": true,
+  "scene_startup_integrated": false,
+  "editor_test_workflow": false,
+  "whole_plan_completed": false
+}

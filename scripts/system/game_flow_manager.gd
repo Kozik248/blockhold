@@ -100,6 +100,11 @@ func _on_generation_started() -> void:
 func _on_generation_complete() -> void:
 	if owns_game_scene() and state == State.LOADING:
 		_bind_crystal()
+		if not _world.authored_map.is_empty():
+			var report:Dictionary=preload("res://scripts/system/map_start_validator.gd").inspect_start(_world)
+			if not report.valid:
+				_on_generation_failed("Mapa nie zapewnia poprawnego startu i dostępu do zasobów. Wróć do menu i popraw mapę.")
+				return
 		_world.start_game_session()
 		_set_state(State.RUNNING)
 
@@ -370,6 +375,7 @@ func _change_scene(path: String, preserve_mode: bool = false) -> void:
 			next.get_node("VoxelWorldManager").new_game_rule_profile = _world.new_game_rule_profile
 			next.get_node("VoxelWorldManager").island_seed = _world.island_seed
 			next.get_node("VoxelWorldManager").map_layout = _world.map_layout
+			next.get_node("VoxelWorldManager").authored_map = _world.authored_map.duplicate(true)
 			error = tree.change_scene_to_node(next)
 			if error != OK:
 				next.free()
@@ -459,6 +465,7 @@ func _exit_tree() -> void:
 
 
 func _fit_modals() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():return
 	var available := get_viewport().get_visible_rect().size
 	var padding := 16 if available.x < 560.0 else 32
 	for overlay:Control in [_pause_menu,_game_over]:

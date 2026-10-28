@@ -3810,3 +3810,7 @@ M2/M11:644 dopuszcza płatne cywilne EQUIPPING do istniejącej tymczasowej mijan
 M10:645 dodaje konkretne przyczyny odrzucenia mapy i ochrony eksportu;4CPU/4GPU,25CPU/96GPU,15obrazów. Udany formatv1, tryb, profil i zapisy zachowane. output/reset34-map-preset-reasons-acceptance.json; pełny M10 nadal otwarty.
 
 Potwierdzenia operacji mapy są złote; błędy pozostają czerwone, także po wcześniejszym sukcesie. Zweryfikowano 6 zestawów CPU i 5 GPU, w tym 113 kontroli rzeczywistego wejścia mapy oraz 119 preferencji. Raport: output/reset34-menu-feedback-acceptance.json. To zakres menu, nie potwierdzenie całego planu.
+
+M10: model odwracalnego szkicu terenu37CPU przyjęty; [zakres i dalsze wymagania](TERRAIN_EDITOR.md). To fundament edytora, nie ukończony edytor ani wymiana pełnych map.
+
+M10: panel szkicu terenu pod przyciskiemEdytor przyjęty2CPU3GPU,102kontrole wejścia i20obrazów. [Zakres i braki](TERRAIN_EDITOR.md). Pełny dokument mapy, trwałySave/Load, metadata startów i próba zwykłej partii pozostają otwarte.

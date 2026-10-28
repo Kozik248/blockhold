@@ -1,0 +1,13 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] crystal_scene_binding_test.gd (3,85s)
+CHECKPOINT headless 1/5 crystal_scene_binding_test.gd PASS
+PASS [1/1] crystal_identity_test.gd (11,77s)
+CHECKPOINT headless 2/5 crystal_identity_test.gd PASS
+PASS [1/1] summon_crystal_test.gd (7,82s)
+CHECKPOINT headless 3/5 summon_crystal_test.gd PASS
+PASS [1/1] population_physics_test.gd (18,54s)
+CHECKPOINT headless 4/5 population_physics_test.gd PASS
+PASS [1/1] custom_map_session_test.gd (70,27s)
+CHECKPOINT headless 5/5 custom_map_session_test.gd PASS
+PASS [1/1] custom_map_render_test.gd (110,59s)
+CHECKPOINT gpu 1/1 custom_map_render_test.gd PASS

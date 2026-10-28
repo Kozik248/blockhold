@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 646,
+  "cpu_checks": 85,
+  "gpu_checks": 93,
+  "pack_entries": 346,
+  "normal_boot_frames": 12,
+  "reviewed_images": 7,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows646-current-v1\\reset34-windows646-current-v1.zip",
+    "sha256": "c6c9d05f51d94aa1a5870fdfad97d66d3aab749b4499088df27feafb5096f918",
+    "bytes": 40423573
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows646-current-v1\\build-manifest.json",
+  "evidence_sha256": "e5de8711a6d9fb76530e7d1b3ed6f37696bf4cce4188dcdfd5d1cf93c2949938",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

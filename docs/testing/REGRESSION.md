@@ -916,3 +916,11 @@ Eksport592 z czystego drzewa ujawnił bootstrap importu muzyki. Zachowano nieuda
 `./tools/run_fast_ci.ps1 -Godot "D:/SteamLibrary/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe"` zachowuje20 dotychczasowych zestawów i dodaje6 kontraktów biblioteki: format, wymianę, zewnętrzne zmiany, plik odzyskiwania, zmianę nazwy i kopię. Nie uruchamia GPU ani długich partii. Izolowany637 zaliczył26/26, w tym oba wcześniej zgłoszone Hold; [odbiór](../../output/reset33-fast-ci637-acceptance.json). Są to bieżące wyniki637, historyczne błędy użytkownika pozostają w oryginalnym raporcie. Pełna macierz i kandydaci późniejszych zmian pozostają osobnymi wynikami.
 
 Aktualizacja642: szybkie CI ma28 zestawów, zachowuje poprzednie26 i dodaje format presetów map oraz odrzucenie opóźnionego importu po anulowaniu. Rzeczywisty wrapper na izolowanym642 zaliczył28/28, source_changed=false. [Odbiór](../../output/reset34-fast-ci642-acceptance.json). Nadal wyłącznie headless, a pełna macierz i naturalne partie mają oddzielne raporty.
+
+27.10.2026: test historii projektów przewija zwykły ScrollContainer przed kliknięciem Anuluj i Cofnij. Niezmieniony test646 odtworzył16/5; poprawiony17/0 zachowuje wszystkie16 asercji i dodaje widoczność przycisku. Kod produkcyjny bez zmian. Świeży pierwszy obrońca646 GPU129/0; nie ustala przyczyny historycznego zakończenia bez podsumowania. Odbiór: output/reset35-history-scroll-acceptance.json.
+
+CPU CI30: zachowano wcześniejsze28 zestawów i dodano map_preset_reason_test oraz menu_feedback_test. Rzeczywisty wrapper na zamrożonych646 źródłach przeszedł30/30, w tym oba Hold. Sprawdzono hashe testów/wrappera, raporty, logi i archiwum. Odbiór: output/reset35-fast-ci646-acceptance.json. Bez potwierdzenia GPU i pełnej macierzy.
+
+Laboratorium: końcowy limit testu240→480s po dwóch zwykłychLoad; prędkości/zasoby/asercje bez zmian. RED dostarczył28/35 i nadal przenosił następny składnik. GREEN38CPU/50GPU kończy oba produkty, sprawdza36oryginalnychID, zużycie, zapis/odczyt i rozbiórkę. Kod produkcyjny bez zmian; nie jest to pomiar referencji. output/reset35-laboratory-budget-acceptance.json.
+
+Kamieniołom: pasywne oznaczanie7 etapów zachowuje55s watchdog i wszystkie asercje. Świeża próba46/0 w37.92s. Nie ustala to przyczyny historycznego timeoutu; tamten FAIL pozostaje. Odbiór output/reset35-marker-stages-acceptance.json.

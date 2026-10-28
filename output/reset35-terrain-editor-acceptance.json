@@ -1,0 +1,38 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 651,
+  "auxiliary_count": 600,
+  "cpu_suites": 2,
+  "gpu_suites": 3,
+  "editor_native_checks": 102,
+  "summaries": {
+    "terrain_draft_test.gd": [
+      "PASS: reversible terrain authoring draft (37 checks, 0 failures)."
+    ],
+    "game_flow_test.gd": [
+      "PASS: game flow (48 checks, 0 failures)."
+    ],
+    "terrain_editor_input_test.gd": [
+      "PASS: terrain editor native input (102 checks, 0 failures)."
+    ],
+    "map_preset_input_test.gd": [
+      "PASS: generated map preset native input (113 checks, 0 failures)."
+    ],
+    "menu_scroll_render_test.gd": [
+      "PASS: menu scrolling (99 checks, 0 failures)."
+    ]
+  },
+  "reviewed_images": 20,
+  "red_missing_ui_preserved": true,
+  "green_native77_failures3_preserved": true,
+  "diagnostic77_failures6_preserved": true,
+  "release_endpoint_fix": true,
+  "detached_draft": true,
+  "persisted_map_document": false,
+  "playable_custom_map": false,
+  "latest_accepted_windows_source_count": 646,
+  "evidence_sha256": "79fb18f46563e0b1824a043d4ed1879c793db0f3c33b6500135fabf348a8966e",
+  "source_archive_sha256": "0e48e63b5aeb4c56508108f3675cfb093073a4d31608b506357f0a95ae7d5a52",
+  "whole_plan_completed": false
+}

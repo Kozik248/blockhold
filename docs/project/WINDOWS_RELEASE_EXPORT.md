@@ -1,12 +1,20 @@
 # Lokalny eksport Windows x86_64
 
-## Aktualny pakiet642 -27.10.2026
+## Aktualny pakiet651
 
-[Uruchom](../../output/builds/windows/reset34-windows642-current-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset34-windows642-current-v1/reset34-windows642-current-v1.zip), [odbiór](../../output/reset34-windows642-release-acceptance.json).
+[Uruchom](../../output/builds/windows/reset35-windows651-current-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset35-windows651-current-v1/reset35-windows651-current-v1.zip), [odbiór](../../output/reset36-windows651-release-acceptance.json).
 
-642źródła,84CPU/91GPU, 346 wpisów zwykłegoPCK,12klatek normalnego startu i6obejrzanych obrazów. Sześć dodatkowych kontroli skompilowanych presetów map na każdy renderer; dotychczasowe78/85 zachowano. Obejmuje Mapa↓/↑, ochronę profilu i generatorv1. CHANGELOG oraz AUDIO_PROVENANCE są w ZIP i sprawdzone sumami. [Zakres map](MAP_PRESETS.md). Bez publikacji, testu drugiego komputera, dowodu FPS i pełnego planu.
+651źródeł,92CPU/101GPU,352wpisy PCK,12klatek startu i8obejrzanych obrazów. Nowe skompilowane kontrole sprawdzają edytor terenu, malowanie dwóch komórek, cofanie i ponawianie. To wywołania kontrolera; natywne wejście sprawdzono osobno w odbiorze edytora. Szkic w tym pakiecie nie ma jeszcze zapisu do pliku ani uruchamiania własnej mapy. Informacje o zmianach i pochodzeniu audio znajdują się w sprawdzonym ZIP.
 
-SHA256 ZIP: `e29a70c5233fce6895585a2098cd36c9bc8264bad97bfce20560a7fe3b4c0e42`. Historyczna pełna628/441:440PASS/1FAIL naturalnego przezbrojenia, diagnoza odrębna.
+SHA256 ZIP: `8f4b418b82b671f541779e371e2fc1ec8a26ec3e2ecfcd056f282c8d2b284c31`. Pakiet lokalny, bez testu drugiego komputera, pomiaru FPS ani potwierdzenia całego planu. Późniejsza usługa TerrainDocument z main653 nie wchodzi do tego pakietu.
+
+## Historyczny pakiet646 -27.10.2026
+
+[Uruchom](../../output/builds/windows/reset34-windows646-current-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset34-windows646-current-v1/reset34-windows646-current-v1.zip), [odbiór](../../output/reset35-windows646-release-acceptance.json).
+
+646źródeł,85CPU/93GPU, 346 wpisów zwykłegoPCK,12klatek normalnego startu i7obejrzanych obrazów. Sześć dodatkowych kontroli skompilowanych presetów map na każdy renderer; dotychczasowe78/85 zachowano. Obejmuje Mapa↓/↑, ochronę profilu i generatorv1. CHANGELOG oraz AUDIO_PROVENANCE są w ZIP i sprawdzone sumami. [Zakres map](MAP_PRESETS.md). Bez publikacji, testu drugiego komputera, dowodu FPS i pełnego planu.
+
+SHA256 ZIP: `c6c9d05f51d94aa1a5870fdfad97d66d3aab749b4499088df27feafb5096f918`. Historyczna pełna628/441:440PASS/1FAIL naturalnego przezbrojenia, diagnoza odrębna.
 
 ## Historyczny pakiet637 -27.10.2026
 

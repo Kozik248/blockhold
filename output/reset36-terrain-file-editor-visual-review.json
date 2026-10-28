@@ -1,0 +1,30 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\menu-scroll.png",
+      "sha256": "805f00dc59be65b9ca6d671e580518b52dfdb1c540481abf3625663aa5d02b7a"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-100.png",
+      "sha256": "a5f0dd8d7550670944a1361cfe7bf0d9c54e01a2199c62fb97254d37e6ba6a53"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-125.png",
+      "sha256": "1d8f472936957d104a246eb67a31eedf5f20a8058c172544e01b292d0d9feefd"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-150.png",
+      "sha256": "30a8b19d39bc24a1a0c04c81f16aedb82a4f803c21d1b6a76d61f67ce12a2575"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-75.png",
+      "sha256": "1bb46c239d1d6738e20f48a4feffd375988c787893db6ceb1c8ac2dd6abe2cd1"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-painted.png",
+      "sha256": "0cf988536e1743aa1307be01c32fcb01aada47e4cbe0358747495c7919a896a7"
+    }
+  ],
+  "scope": "Six actual images viewed. Editor file buttons fit all four scales; painted two cells visible. New file picker native input still pending; no full map claim."
+}

@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "passed": true,
+  "cpu_checks": 38,
+  "gpu_checks": 50,
+  "summaries": {
+    "laboratory_physics_test.gd": [
+      "PASS: normal laboratory production (38 checks, 0 failures)."
+    ],
+    "laboratory_render_test.gd": [
+      "PASS: normal laboratory production (50 checks, 0 failures)."
+    ]
+  },
+  "production_changed": false,
+  "original_assertions_preserved": true,
+  "resources_or_speed_changed": false,
+  "final_ready_deadline_before": 240,
+  "final_ready_deadline_after": 480,
+  "red_delivered_inputs": 28,
+  "required_inputs": 35,
+  "reviewed_images": 1,
+  "initial_import_failure_preserved": true,
+  "evidence_sha256": "bdb115da94b1ad0bf87fd7bc76b6054c5be6c33a3fa1d3c2352789ea09a91911",
+  "source_archive_sha256": "ea64cc426bda2b2975d6e146c0b38416621477cf11830ad975f8357fe0f8418a",
+  "whole_plan_completed": false
+}

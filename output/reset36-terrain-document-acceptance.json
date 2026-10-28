@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 653,
+  "cpu_checks": 40,
+  "summaries": {
+    "reset35-terrain-document-red": [
+      "FAIL: full terrain draft document (1 checks, 1 failures).",
+      "FAIL: versioned full terrain draft document service exists"
+    ],
+    "reset35-terrain-document-green": [
+      "PASS: full terrain draft document (29 checks, 0 failures)."
+    ],
+    "reset36-terrain-document-strict": [
+      "PASS: full terrain draft document (40 checks, 0 failures)."
+    ]
+  },
+  "evidence_sha256": "e17e200e1dc7fe0e3d05f15d37b7f82d1c29dbf3837c1a7cabb58020122b59cc",
+  "source_archive_sha256": "6a46845495cd873f11dd558d8c0fecd51ad5f9f928fa8b8a707966fe76f07000",
+  "persistent_editor_ui": false,
+  "playable_custom_map": false,
+  "whole_plan_completed": false
+}

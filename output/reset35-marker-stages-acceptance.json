@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "passed": true,
+  "checks": 46,
+  "failures": 0,
+  "stages_completed": 7,
+  "seconds": 37.92,
+  "watchdog_seconds": 55,
+  "assertions_unchanged": true,
+  "production_changed": false,
+  "historical_timeout_cause_proven": false,
+  "evidence_sha256": "94a5a19e01a4f898c4b989970f53ff2c0f1229210f82892625fb0964e07aed13",
+  "source_archive_sha256": "4f5c52d7d13a1bfcd90d4e7c8ba5d0717dbe6b66f001dd6d4bca9e668782da5d",
+  "whole_plan_completed": false
+}

@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] crystal_scene_binding_test.gd (3,58s)
+CHECKPOINT headless 1/1 crystal_scene_binding_test.gd FAIL

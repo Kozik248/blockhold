@@ -1,0 +1,24 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 658,
+  "summaries": {
+    "red": [
+      "FAIL: map definition metadata (1 checks, 1 failures).",
+      "FAIL: explicit custom map metadata service exists"
+    ],
+    "green": [
+      "PASS: map definition metadata (37 checks, 0 failures)."
+    ],
+    "bounds": [
+      "PASS: map definition metadata (43 checks, 0 failures)."
+    ]
+  },
+  "evidence_sha256": "cc17a9da58c73137d5175b74f7529b57026645a4d4d438e64d4c7c5dba05f49f",
+  "source_archive_sha256": "f6e42009c794741728136ef97aa40a84a4fe09400daee01f05fc3dbdb210ac3b",
+  "runtime_generation_integrated": false,
+  "editor_marker_placement": false,
+  "navigation_checked": false,
+  "resource_access_checked": false,
+  "whole_plan_completed": false
+}

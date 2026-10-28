@@ -57,6 +57,7 @@ func run() -> void:
  if not check(menu != null and menu.has_node("Center/Card/Content/Spacer/WorldSeed/Input"),"exported normal menu includes current seed controls"):
   finish();return
  await smoke_map_presets(menu)
+ await smoke_terrain_editor(menu)
  var input:LineEdit = menu.get_node("Center/Card/Content/Spacer/WorldSeed/Input")
  if not facts.application_version.is_empty():
   check(menu.has_node("Center/Card/Content/Version") and menu.get_node("Center/Card/Content/Version").text=="Wersja "+facts.application_version,"actual release menu displays its packaged application version")
@@ -312,3 +313,27 @@ func finish() -> void:
   get_tree().quit(2);return
  print("%s: exported runtime smoke (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL",checks,failures])
  get_tree().quit(0 if failures == 0 else 1)
+
+func smoke_terrain_editor(menu:Node)->void:
+ var editor:Node=menu.get_node_or_null("TerrainEditor")
+ if not check(editor!=null,"compiled ordinary menu contains terrain editor"):return
+ var a:=Vector3i(50,20,50);var b:=Vector3i(51,20,50)
+ var seed:String=menu._seed_input.text
+ check(editor.open_button.get_parent()==menu.get_node("Center/Card/Content/Spacer/WorldSeed") and editor.draft.material_at(a)==0,"compiled editor starts separate blank draft beside seed controls")
+ editor.open_editor()
+ for frame in range(3):await get_tree().process_frame
+ check(editor.visible and not menu._center.visible,"compiled editor controller opens separate authoring panel")
+ var applied:Dictionary=editor.draft.apply_cells([{"cell":a,"material":2},{"cell":b,"material":2}]);editor.refresh()
+ check(applied.accepted and applied.changed==2 and editor.draft.material_at(a)==2 and editor.draft.material_at(b)==2,"compiled terrain draft applies exact two-cell stroke")
+ editor.draft.undo();editor.refresh()
+ check(editor.draft.material_at(a)==0 and editor.draft.material_at(b)==0,"compiled authoring Undo reverses complete stroke")
+ editor.draft.redo();editor.refresh()
+ check(editor.draft.material_at(a)==2 and editor.draft.material_at(b)==2,"compiled authoring Redo restores complete stroke")
+ if DisplayServer.get_name()!="headless":
+  for frame in range(3):await get_tree().process_frame
+  await RenderingServer.frame_post_draw
+  check(get_viewport().get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-terrain-editor.png")==OK,"actual compiled terrain editor image saved")
+ editor.close_editor()
+ for frame in range(3):await get_tree().process_frame
+ check(not editor.visible and menu._center.visible and menu._seed_input.text==seed,"compiled editor close preserves ordinary menu configuration")
+ facts.terrain_editor={"cells":2,"history_verified":true,"scope":"compiled controller and draft via direct calls; native input tested separately","persistent_map_document":false}

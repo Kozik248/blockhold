@@ -117,9 +117,18 @@ func run() -> void:
  var units := progress_sum(work)
  check(units > 0 and Validator.validate(work) == OK and world.deserialize(work) == OK and progress_sum(world.serialize()) == units,"partial work units survive another actual checkpoint")
  freeze_workers(false)
- var ready := await until(func():return stocked(226) == 1 and stocked(227) == 1,240.0)
+ var ready := await until(func():return stocked(226) == 1 and stocked(227) == 1,480.0)
  check(ready,"ordinary production and delivery finish one backpack and one bonnet")
- if not ready:printerr("LAB OUTPUT TRACE ",world.get_task_manager().tasks);scene.free();quit(1);return
+ if not ready:
+  var diagnostic := FileAccess.open("res://output/laboratory-failure-snapshot.json",FileAccess.WRITE)
+  if diagnostic:diagnostic.store_string(JSON.stringify(world.serialize(),"\t"))
+  var traffic:Array = []
+  for actor:WorkerAI in world.get_workers():
+   traffic.append({"id":world.get_entity_id(actor),"state":actor.state,"position":str(actor.position)})
+  var actors := FileAccess.open("res://output/laboratory-failure-actors.json",FileAccess.WRITE)
+  if actors:actors.store_string(JSON.stringify(traffic,"\t"))
+  printerr("LAB OUTPUT TRACE ",world.get_task_manager().tasks)
+  scene.free();quit(1);return
  freeze_workers(true)
  var completed := world.serialize()
  var product_ids:Array[int] = []

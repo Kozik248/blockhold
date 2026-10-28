@@ -1,0 +1,30 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\custom-map-runtime-red-reset36\\.godot\\green\\.godot\\native-exit\\.godot\\detached-guard\\output\\custom-map-runtime.png",
+      "sha256": "c6f6c51d7400565e69b990ed8082d618b3a274c79d08c8e09485f51b6fb42e96"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\custom-map-runtime-red-reset36\\.godot\\green\\.godot\\native-exit\\.godot\\detached-guard\\output\\custom-map-preflight-error.png",
+      "sha256": "67a63220509f96d8e5b3da78d5ea96f4ba2cadeda55395384474a4fdcb08d548"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\custom-map-runtime-red-reset36\\.godot\\green\\.godot\\native-exit\\.godot\\detached-guard\\output\\custom-map-error-75.png",
+      "sha256": "a1c65e2d97e16b14e84233d602ebcc1cae8dcc120a1a6cd504e46765adbaa2e9"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\custom-map-runtime-red-reset36\\.godot\\green\\.godot\\native-exit\\.godot\\detached-guard\\output\\custom-map-error-100.png",
+      "sha256": "5852082a6c28f19ee8a8173952fd7bbdeda1c29f1c56150ac3d23cc3be505488"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\custom-map-runtime-red-reset36\\.godot\\green\\.godot\\native-exit\\.godot\\detached-guard\\output\\custom-map-error-125.png",
+      "sha256": "ac543ab89a1e06f8a30329660d0770c9c5e26c4c204305e678efb9d681ac89f4"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\custom-map-runtime-red-reset36\\.godot\\green\\.godot\\native-exit\\.godot\\detached-guard\\output\\custom-map-error-150.png",
+      "sha256": "3c75478db9a42f3c4ea81173dd61b93e474e8c55449179c746ea234683fa722a"
+    }
+  ],
+  "scope": "Six actual final images viewed. Terrain, four civilians, tree/fiber and blocked-start exit fit four scales. Home crystal logic exists but model is missing because main scene uses bare script node; binding repair is next required visual fix."
+}

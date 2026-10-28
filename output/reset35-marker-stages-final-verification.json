@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "canonical_source_map_matches_main": true,
+  "source_archive_all_entries_verified": true,
+  "original_acceptance_finished_before_resume_attempt": true,
+  "resume_attempt_preserved_existing_archive": true,
+  "whole_plan_completed": false
+}

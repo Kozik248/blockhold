@@ -1,0 +1,4 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] terrain_file_input_test.gd (29,98s)
+CHECKPOINT gpu 1/1 terrain_file_input_test.gd PASS

@@ -180,6 +180,7 @@ static func normalize_world(data: Dictionary) -> Dictionary:
 
 
 static func _validate_dimensions(data: Dictionary, dimensions: Vector3i) -> Error:
+	if data.has("authored_map") and (dimensions!=Integrity.DIMENSIONS or not preload("res://scripts/system/map_definition.gd").valid_source(data.authored_map)):return ERR_FILE_CORRUPT
 	if not preload("res://scripts/world/world_map_layout.gd").valid(data.get("map_layout", "single.v1")):return ERR_FILE_CORRUPT
 	if data.has("worker_roles_version") and not _integer(data.worker_roles_version,1,1): return ERR_FILE_CORRUPT
 	if data.has("unit_health_version") and not _integer(data.unit_health_version,1,1): return ERR_FILE_CORRUPT

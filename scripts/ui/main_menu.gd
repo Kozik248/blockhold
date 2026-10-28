@@ -37,6 +37,9 @@ func _ready() -> void:
 	var map_presets := preload("res://scripts/ui/map_preset_tool.gd").new()
 	map_presets.name = "MapPresetTool"
 	add_child(map_presets)
+	var terrain_editor := preload("res://scripts/ui/terrain_editor.gd").new()
+	terrain_editor.name = "TerrainEditor"
+	add_child(terrain_editor)
 	save_options = SaveOptionsRow.new()
 	$Center/Card/Content.add_child(save_options)
 	$Center/Card/Content.move_child(save_options, _load.get_index())

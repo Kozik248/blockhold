@@ -1,0 +1,34 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows646-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png",
+      "sha256": "30622d3a37d64c370afc9d41aa56ff79e0d87d962552c960437b0bcbfcb53f4c"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows646-current-v1\\evidence\\smoke-gpu\\exported-game.png",
+      "sha256": "6c554ea952e287392a0a07896378f130486d29258271d52fa41820a0aa7c86b0"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows646-current-v1\\evidence\\smoke-gpu\\exported-map-preset.png",
+      "sha256": "ad3aa64dd2e7a488bdaabbf96eb8c35ce58811864e35c1499e6675e46dae490c"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows646-current-v1\\evidence\\smoke-gpu\\exported-siege.png",
+      "sha256": "e4e616541b29c831525c407dd6dff54d95e0a5e45e9f0e2bb3afa595824e82a4"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows646-current-v1\\evidence\\smoke-gpu\\exported-training-details.png",
+      "sha256": "1417e6fd01c97bad373ba61db78c2e089d0a2f0f3ca560425d1e253323920102"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows646-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png",
+      "sha256": "7b8a1ce45faadc3c15b85995d25741bb820bc1063bb85f1e7bda57f374298476"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset34-windows646-current-v1\\evidence\\normal-boot\\frame00000000.png",
+      "sha256": "d68bcc5ae9ce78184c0e634d56b61e2c41674e300a220d4f12a37899bf8f3cec"
+    }
+  ],
+  "scope": "Seven actual images viewed: confirmation, pause save, three layouts/menu/details and normal boot. No FPS or whole-plan claim."
+}

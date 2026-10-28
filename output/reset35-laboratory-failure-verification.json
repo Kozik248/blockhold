@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "test_passed": false,
+  "evidence_sha256": "745dfde0fc970910b7b855223271590beb523fc3e3a64f37963f2fbcbab301a7",
+  "snapshot_sha256": "7ed9d9122f5b4a4edf16835693b1e3b0c62157c4c6b02d0ce6ec9a559e4c0fed",
+  "delivered_inputs": 28,
+  "required_inputs": 35,
+  "carried_resource_id": 63,
+  "worker_state": 1,
+  "worker_velocity": "(1.499991,0,-0.000006)",
+  "hypothesis": "Final wall-clock budget240 may be too short after ordinary Load restores default movement1.5 rather than fixture9.",
+  "cause_proven": false,
+  "candidate_budget_seconds": 480,
+  "production_changed": false
+}

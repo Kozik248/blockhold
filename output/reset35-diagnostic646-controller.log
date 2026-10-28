@@ -1,0 +1,5 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] blueprint_history_input_test.gd (18,25s)
+CHECKPOINT gpu 1/2 blueprint_history_input_test.gd FAIL
+PASS [1/1] natural_first_defender_render_test.gd (326,07s)
+CHECKPOINT gpu 2/2 natural_first_defender_render_test.gd PASS

@@ -125,6 +125,7 @@ static func serialize(world: VoxelWorldManager) -> Dictionary:
 	if world.projectiles.count() > 0 or workers.any(func(record: Dictionary): return WorkerRole.is_ranged(int(record.role))):
 		snapshot.projectile_state_version = 1
 		snapshot.projectiles = world.projectiles.serialize()
+	if not world.authored_map.is_empty():snapshot.authored_map=world.authored_map.duplicate(true)
 	Blocks.Economy.augment_snapshot(snapshot)
 	return snapshot
 
@@ -199,6 +200,7 @@ static func deserialize(world: VoxelWorldManager, data: Dictionary) -> Error:
 	# 2. Dane siatki i właściciele obiektów, następnie pełny sześciokierunkowy BFS.
 	world.global_transform = data.transform
 	world.preset = data.preset
+	world.authored_map=data.get("authored_map",{}).duplicate(true)
 	world.map_layout = data.get("map_layout", "single.v1")
 	world.island_seed = data.island_seed
 	world.last_island_seed = data.last_island_seed

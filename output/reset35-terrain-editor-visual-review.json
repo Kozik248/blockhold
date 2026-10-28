@@ -1,0 +1,128 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "name": "terrain-editor-100.png",
+      "bytes": 61483,
+      "sha256": "40A7E0ACECE00708AAFCEAB4507C8965BD2E3D58F1451819DA585797C7F24C8C",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192143-482\\terrain_editor_input_test\\artifacts\\terrain-editor-100.png"
+    },
+    {
+      "name": "terrain-editor-125.png",
+      "bytes": 75933,
+      "sha256": "87A7A34B3B340020B161D01C1D48534DCF0B7E345D505CC551DDB0228C67788A",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192143-482\\terrain_editor_input_test\\artifacts\\terrain-editor-125.png"
+    },
+    {
+      "name": "terrain-editor-150.png",
+      "bytes": 86374,
+      "sha256": "DA1646724FA97039240F0589FA36D73FFA438F484D8512D7106EDA02355F0F26",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192143-482\\terrain_editor_input_test\\artifacts\\terrain-editor-150.png"
+    },
+    {
+      "name": "terrain-editor-75.png",
+      "bytes": 40308,
+      "sha256": "31F34D62457DDF133B5E12F4A0790852D6E2F7A439EB220FA2EF490DCE874B9F",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192143-482\\terrain_editor_input_test\\artifacts\\terrain-editor-75.png"
+    },
+    {
+      "name": "terrain-editor-painted.png",
+      "bytes": 61342,
+      "sha256": "A1E1A357E73186EFA0D577939932480B382860FB74C24180D58CC8F28BDF45FD",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192143-482\\terrain_editor_input_test\\artifacts\\terrain-editor-painted.png"
+    },
+    {
+      "name": "map-preset-import-success.png",
+      "bytes": 87474,
+      "sha256": "3A9BCAF4CDDB97645924A4C44D7E18459720766ECFF2DEF983A9E7B95C163B03",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-import-success.png"
+    },
+    {
+      "name": "map-preset-invalid.png",
+      "bytes": 79283,
+      "sha256": "5E32D25220B5E5FD82999FE0C2BB203FA5C52662EE6D7078019C593A1B4F84D0",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-invalid.png"
+    },
+    {
+      "name": "map-preset-picker-100.png",
+      "bytes": 84545,
+      "sha256": "C18399E565E935A514D9BB9AAF9C2F5FD26617326754E87A356FD67C28B7C02E",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-picker-100.png"
+    },
+    {
+      "name": "map-preset-picker-125.png",
+      "bytes": 97033,
+      "sha256": "7E48B7C227228FAC14AC78CB1CDB1A7310E102575F41DD9AB4B883567419BACA",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-picker-125.png"
+    },
+    {
+      "name": "map-preset-picker-150.png",
+      "bytes": 117641,
+      "sha256": "7AB3EDFA8A09106BA74EA061421AB71791833B1B599007A79EEF4F58ACFFA8BB",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-picker-150.png"
+    },
+    {
+      "name": "map-preset-picker-75.png",
+      "bytes": 59763,
+      "sha256": "D5EA505A2A6CBCBE641BE62E6074CECD13787EC3EDF2A182E9F5A297AF788D96",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-picker-75.png"
+    },
+    {
+      "name": "map-preset-profile-protected.png",
+      "bytes": 86886,
+      "sha256": "F9575450488E5C5EC4F1C255C966A994926AD94FB9218B18FA096B16196C7C40",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-profile-protected.png"
+    },
+    {
+      "name": "map-preset-started.png",
+      "bytes": 533399,
+      "sha256": "CAA08005298C9F23E96E285FA3AECB1038ABB08C9B97EB2EDB394E6C934B6AC2",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-started.png"
+    },
+    {
+      "name": "map-preset-success-after-error.png",
+      "bytes": 80795,
+      "sha256": "732925344F634BC5327916FC7F834CFED5DBC88A586202F8C75E62BBDCE1AFE0",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-success-after-error.png"
+    },
+    {
+      "name": "map-preset-too-large.png",
+      "bytes": 78492,
+      "sha256": "BA399B51968CDEDBCB2B46BAC6889418CA2679AAFE86ECF059BEA4EB286B66CA",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-too-large.png"
+    },
+    {
+      "name": "map-preset-unsupported-generator.png",
+      "bytes": 80324,
+      "sha256": "76EF88163056E91024D72884B27841563FB61A3F5904605F9D6E44792B4115CD",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-unsupported-generator.png"
+    },
+    {
+      "name": "map-preset-unsupported-version.png",
+      "bytes": 80109,
+      "sha256": "A62A1C0A4900A61158826081EBF98E210E07E2CD4572C7DAC5A4665B5EE5B26D",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-unsupported-version.png"
+    },
+    {
+      "name": "map-preset-write-failed.png",
+      "bytes": 81866,
+      "sha256": "ADC67DD993C404D412EAF3C9B00AC35BB599E542F194888EFC21CD4462630AE0",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\map-preset-write-failed.png"
+    },
+    {
+      "name": "menu-preference-error-after-import.png",
+      "bytes": 80598,
+      "sha256": "D97DC38D65E58E50F1C9DB501A4C670D0C410CB21E4642A9F74E9C262745A2FB",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192210-506\\map_preset_input_test\\artifacts\\menu-preference-error-after-import.png"
+    },
+    {
+      "name": "menu-scroll.png",
+      "bytes": 71420,
+      "sha256": "805F00DC59BE65B9CA6D671E580518B52DFDB1C540481ABF3625663AA5D02B7A",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\terrain-editor-red-reset35\\.godot\\green\\.godot\\native-diagnostic\\.godot\\release-endpoint\\.godot\\regression\\20261027-192307-776\\menu_scroll_render_test\\artifacts\\menu-scroll.png"
+    }
+  ],
+  "newly_viewed": 20,
+  "reused_images": 0,
+  "scope": "All5editor images plus14map input and1scroll image actually viewed; painted cells visible, four supported scales fit. No fullcustommap or wholeplan claim."
+}

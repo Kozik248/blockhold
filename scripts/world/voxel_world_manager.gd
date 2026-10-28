@@ -95,6 +95,9 @@ var _initial_generation_pending := false
 var _generation_task_id := -1
 var _generation_job: RefCounted
 var _generation_result: Dictionary = {}
+var authored_map:Dictionary={}
+var _authored_start_cells:Array[Vector3i]=[]
+var _authored_enemy_spawn:=Vector3i(-1,-1,-1)
 var _generation_chunk_keys: Array = []
 var _generation_tree_cursor := 0
 var _generation_chunk_cursor := 0
@@ -325,9 +328,23 @@ func is_world_generating() -> bool:
 	return _generation_active
 
 
+func configure_authored_map(raw:PackedByteArray,definition:Dictionary)->Error:
+	if is_inside_tree() or preset!=7:return ERR_BUSY
+	var source:Dictionary=preload("res://scripts/system/map_definition.gd").make_source(raw,definition)
+	if source.is_empty():return ERR_INVALID_DATA
+	authored_map=source
+	return OK
+
+
 func begin_world_generation() -> bool:
 	if _generation_active or not is_inside_tree() or preset != 7:
 		return false
+	var prepared_job:RefCounted=GenerationJob.new()
+	if not authored_map.is_empty():
+		if not preload("res://scripts/system/map_definition.gd").valid_source(authored_map):return false
+		if prepared_job.configure_custom_map(authored_map.terrain,authored_map.definition)!=OK:return false
+	_authored_start_cells.clear()
+	_authored_enemy_spawn=Vector3i(-1,-1,-1)
 	_initial_generation_pending = false
 	_generation_active = true
 	_generation_previous_process_mode = process_mode
@@ -341,7 +358,7 @@ func begin_world_generation() -> bool:
 	for child in get_children():
 		_generation_process_modes[child] = child.process_mode
 		child.process_mode = Node.PROCESS_MODE_DISABLED
-	_generation_job = GenerationJob.new()
+	_generation_job = prepared_job
 	_generation_job.map_layout = map_layout
 	_generation_job.orange_enabled = Blocks.Economy.material_for_key("orange_crystal") == int(Blocks.BlockType.ORANGE_CRYSTAL)
 	_generation_job.fuel_enabled = Blocks.Economy.material_for_key("fuel_crystal") == int(Blocks.BlockType.FUEL_CRYSTAL)
@@ -373,6 +390,9 @@ func _poll_world_generation() -> void:
 		last_island_seed = _generation_result.seed
 		island_anchors = _generation_result.anchors
 		base_cell = _generation_result.base
+		if _generation_result.has("start_cells"):
+			_authored_start_cells.assign(_generation_result.start_cells)
+			_authored_enemy_spawn=_generation_result.enemy_spawn
 		_crystal.cell = base_cell
 		_integrity.set_anchors(island_anchors)
 		_generation_chunk_keys = _generation_result.chunks.keys()
@@ -645,6 +665,7 @@ func _finish_demo_startup() -> void:
 		spawn_cell = Vector3i(3, 4, 8)
 	elif preset == 7:
 		spawn_cell = base_cell + Vector3i.LEFT
+	if not _authored_start_cells.is_empty():spawn_cell=_authored_start_cells[0]
 	_worker.reset_to(spawn_cell)
 	$WarehouseMarker.visible = false # Storage is represented by built STOCKPILE blocks.
 	_crystal.reset_crystal(preset in [4, 5, 7])
@@ -653,9 +674,18 @@ func _finish_demo_startup() -> void:
 	if preset == 7:
 		# Płaskie 3×3 bez drzew zapewnia cztery różne pola przy krysztale.
 		# Nie tworzymy debugowego lootu: kamień trzeba wydobyć, drewno ściąć.
-		var starting_population := _crystal.spawn_initial_workers(STARTING_CIVILIANS)
+		var starting_population:int
+		if _authored_start_cells.is_empty():
+			starting_population=_crystal.spawn_initial_workers(STARTING_CIVILIANS)
+		else:
+			for index:int in range(1,_authored_start_cells.size()):
+				var authored_worker:WorkerAI=_crystal.worker_scene.instantiate() as WorkerAI
+				if not initialize_worker(authored_worker,_authored_start_cells[index]):
+					authored_worker.free()
+			starting_population=get_workers().size()
+			_on_population_changed()
 		assert(starting_population == STARTING_CIVILIANS)
-		_spawner.spawn_cell = _island_enemy_spawn()
+		_spawner.spawn_cell = _authored_enemy_spawn if not _authored_start_cells.is_empty() else _island_enemy_spawn()
 		_show_worker_status("Wyspa · seed %d · 4 cywilów · Wydobądź kamień i zetnij drzewo. Pień Cieśli przetwarza kłody w deski." % last_island_seed)
 	if preset == 6:
 		for offset in range(3):

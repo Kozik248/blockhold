@@ -1,0 +1,37 @@
+{
+  "observed_at_utc": "2026-10-27T17:25:39.486243+00:00",
+  "historical644": {
+    "laboratory": {
+      "timed_out": true,
+      "seconds": 22689.09,
+      "assertion": "ordinary production and delivery finish one backpack and one bonnet",
+      "cause_proven": false
+    },
+    "natural_start": {
+      "timed_out": true,
+      "seconds": 22517.41,
+      "cause_proven": false
+    },
+    "natural_first_defender": {
+      "exit_code": 0,
+      "summary": [],
+      "complete_result": false,
+      "cause_proven": false
+    },
+    "blueprint_history": {
+      "checks": 16,
+      "failures": 5,
+      "unchanged646_reproduced": true
+    }
+  },
+  "candidate": {
+    "controller": 96440,
+    "manifest": "output/reset35-history-scroll-manifest.json",
+    "change": "Test scrolls Cancel and Undo into view; all original16 assertions retained plus visibility assertion.",
+    "main_integrated": false
+  },
+  "unchanged_diagnostic_controller": 89292,
+  "original_full_controller": 90868,
+  "do_not_rewrite_historical_failures": true,
+  "whole_plan_completed": false
+}

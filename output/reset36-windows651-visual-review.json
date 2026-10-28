@@ -1,0 +1,38 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\evidence\\smoke-gpu\\exported-archipelago.png",
+      "sha256": "4ce0108a281b9838d873274281413dfd2d99ad23e4c9167989e91d37b1e66473"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\evidence\\smoke-gpu\\exported-game.png",
+      "sha256": "ba484de852234ba620bb57f59f372ad099cb8916162f048dd0cf00b691c249e4"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\evidence\\smoke-gpu\\exported-map-preset.png",
+      "sha256": "f2308b5fe0fbe49ecaf0b4cca5ab8046d0c4035ea14812be0b11202f05a35197"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\evidence\\smoke-gpu\\exported-siege.png",
+      "sha256": "27397a7f3e25f1fe1262022e15f61757708e9d8eb3bc78ea3b536632a7c45412"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\evidence\\smoke-gpu\\exported-terrain-editor.png",
+      "sha256": "ad3c5e4616e6bd549f7e29dec5c30016dccf37169676c3bff21b5d7f246aa9e2"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\evidence\\smoke-gpu\\exported-training-details.png",
+      "sha256": "dc2a1d2ea503668ccfb9b8f5a5ce78a59f797b0cdced315065fa82fcd08f1bea"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\evidence\\smoke-gpu\\exported-training-menu.png",
+      "sha256": "280f2b09e88ceab0f44475bc400259e594b176b9dc004d08f9d8cdb25745fe02"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\evidence\\normal-boot\\frame00000000.png",
+      "sha256": "c94daa131707ca7df66f5b1b1bb28d22d0b5c6459a2db548a53208fa26667852"
+    }
+  ],
+  "scope": "Eight actual images viewed: compiled terrain editor with two cells, map confirmation, pause save, layouts, menu/details and normal boot. No FPS or whole-plan claim."
+}

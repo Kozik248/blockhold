@@ -8,6 +8,7 @@ const PLATE := Vector3i(2, 0, 2)
 var checks := 0
 var failures := 0
 var completed := false
+var diagnostic_stage := "not_started"
 
 
 func _initialize() -> void:
@@ -27,6 +28,7 @@ func _check(condition: bool, label: String) -> bool:
 func _watchdog() -> void:
 	await create_timer(55.0, true, false, true).timeout
 	if not completed:
+		printerr("MARKER_STAGE_TIMEOUT: ", diagnostic_stage, " checks=", checks, " failures=", failures)
 		printerr("FAIL: marker worker suite timed out")
 		quit(1)
 
@@ -47,13 +49,34 @@ func _frames(count: int) -> void:
 
 func _run() -> void:
 	_watchdog()
+	diagnostic_stage = "mine_haul_loop"
+	print("MARKER_STAGE_BEGIN: ", diagnostic_stage, " wall_ms=", Time.get_ticks_msec())
 	await _test_mine_haul_loop()
+	print("MARKER_STAGE_END: ", diagnostic_stage, " checks=", checks, " failures=", failures, " wall_ms=", Time.get_ticks_msec())
+	diagnostic_stage = "threaded_mined_drop"
+	print("MARKER_STAGE_BEGIN: ", diagnostic_stage, " wall_ms=", Time.get_ticks_msec())
 	await _test_threaded_mined_drop()
+	print("MARKER_STAGE_END: ", diagnostic_stage, " checks=", checks, " failures=", failures, " wall_ms=", Time.get_ticks_msec())
+	diagnostic_stage = "move_interrupt"
+	print("MARKER_STAGE_BEGIN: ", diagnostic_stage, " wall_ms=", Time.get_ticks_msec())
 	await _test_move_interrupt()
+	print("MARKER_STAGE_END: ", diagnostic_stage, " checks=", checks, " failures=", failures, " wall_ms=", Time.get_ticks_msec())
+	diagnostic_stage = "cargo_survives_edits"
+	print("MARKER_STAGE_BEGIN: ", diagnostic_stage, " wall_ms=", Time.get_ticks_msec())
 	await _test_cargo_survives_edits()
+	print("MARKER_STAGE_END: ", diagnostic_stage, " checks=", checks, " failures=", failures, " wall_ms=", Time.get_ticks_msec())
+	diagnostic_stage = "no_warehouse_bootstrap"
+	print("MARKER_STAGE_BEGIN: ", diagnostic_stage, " wall_ms=", Time.get_ticks_msec())
 	await _test_no_warehouse_bootstrap()
+	print("MARKER_STAGE_END: ", diagnostic_stage, " checks=", checks, " failures=", failures, " wall_ms=", Time.get_ticks_msec())
+	diagnostic_stage = "panic_and_death"
+	print("MARKER_STAGE_BEGIN: ", diagnostic_stage, " wall_ms=", Time.get_ticks_msec())
 	await _test_panic_and_death()
+	print("MARKER_STAGE_END: ", diagnostic_stage, " checks=", checks, " failures=", failures, " wall_ms=", Time.get_ticks_msec())
+	diagnostic_stage = "falling_release"
+	print("MARKER_STAGE_BEGIN: ", diagnostic_stage, " wall_ms=", Time.get_ticks_msec())
 	await _test_falling_release()
+	print("MARKER_STAGE_END: ", diagnostic_stage, " checks=", checks, " failures=", failures, " wall_ms=", Time.get_ticks_msec())
 	completed = true
 	Engine.time_scale = 1.0
 	Engine.physics_ticks_per_second = 60

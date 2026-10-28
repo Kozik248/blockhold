@@ -41,3 +41,5 @@ Pełne partie i balans, biomy, kilka osad, kooperacja/PvP, edytor wymiany zawart
 
 - Zmiana nazwy i niezależne kopie projektów; zachowanie zmian zewnętrznych i plików odzyskiwania.
 - Wczytywanie i eksport jawnego ziarna i układu mapy, z zachowaniem wybranego trybu, profilu i zapisów.
+
+- Przycisk Edytor otwiera osobny warstwowy szkic terenu: malowanie, usuwanie, wybór obszaru oraz cofanie i ponawianie pociągnięć. Szkic nie ma jeszcze trwałego zapisu na dysk ani uruchomienia jako partii.

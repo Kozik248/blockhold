@@ -52,8 +52,13 @@ func _run() -> void:
 	await _motion(rect.end)
 	await _mouse(rect.end, false)
 	_check(tool.captured_targets.size() == 2 and not tool.cancel_plans_button.disabled, "real marquee captures stable handles for whole planned prefabs")
+	tool.scroll.ensure_control_visible(tool.cancel_plans_button)
+	for frame in range(3): await process_frame
+	_check(tool.scroll.get_global_rect().encloses(tool.cancel_plans_button.get_global_rect()), "cancel control is actually visible after ordinary scrolling")
 	await _click(tool.cancel_plans_button)
 	_check(world.blueprint_states.is_empty() and tool.captured_targets.is_empty(), "real Cancel selected plans removes exact group and clears selection")
+	tool.scroll.ensure_control_visible(tool.undo_button)
+	for frame in range(3): await process_frame
 	await _click(tool.undo_button)
 	_check(world.blueprint_states.size() == 2, "Undo restores canceled group")
 	world.place_blueprint(Vector3i(4, 1, 10))

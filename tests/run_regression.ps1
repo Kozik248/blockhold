@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Godot = 'godot',
     [ValidateSet('headless', 'gpu', 'long', 'all')][string]$Group = 'headless',
     [string[]]$Test = @(),
@@ -131,6 +131,9 @@ $gpuTests += 'mixed_ranged_classes_render_test.gd'
 $gpuTests += 'hold_arbalist_render_test.gd'
 $gpuTests += 'mining_return_contact_render_test.gd'
 $gpuTests += 'attack_descending_target_render_test.gd'
+$gpuTests += 'terrain_editor_input_test.gd'
+$gpuTests += 'terrain_file_input_test.gd'
+$gpuTests += 'custom_map_render_test.gd'
 $allTests = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*_test.gd' | Sort-Object Name)
 $selected = @($allTests | Where-Object {
     $name = $_.Name

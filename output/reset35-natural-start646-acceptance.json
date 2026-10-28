@@ -1,0 +1,13 @@
+{
+  "completed": true,
+  "passed": true,
+  "gpu_checks": 24,
+  "failures": 0,
+  "seconds": 52.52,
+  "reviewed_images": 1,
+  "test_unchanged": true,
+  "production_changed": false,
+  "historical_timeout_cause_proven": false,
+  "evidence_sha256": "30f919597aa2bc50b9da19ed8e928ed94d6921d8c5d217da1655ccd97907bf40",
+  "whole_plan_completed": false
+}

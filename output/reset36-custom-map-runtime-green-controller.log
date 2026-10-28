@@ -1,0 +1,16 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] custom_map_session_test.gd (66,11s)
+CHECKPOINT headless 1/6 custom_map_session_test.gd PASS
+PASS [1/1] map_definition_test.gd (4,03s)
+CHECKPOINT headless 2/6 map_definition_test.gd PASS
+PASS [1/1] world_generation_test.gd (24,71s)
+CHECKPOINT headless 3/6 world_generation_test.gd PASS
+PASS [1/1] game_flow_test.gd (56,82s)
+CHECKPOINT headless 4/6 game_flow_test.gd PASS
+PASS [1/1] map_layout_session_test.gd (91,25s)
+CHECKPOINT headless 5/6 map_layout_session_test.gd PASS
+PASS [1/1] save_entities_test.gd (6,06s)
+CHECKPOINT headless 6/6 save_entities_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] custom_map_render_test.gd (85,66s)
+CHECKPOINT gpu 1/1 custom_map_render_test.gd PASS

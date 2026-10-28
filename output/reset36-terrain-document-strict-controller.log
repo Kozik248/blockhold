@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] terrain_document_test.gd (3,76s)
+CHECKPOINT headless 1/1 terrain_document_test.gd PASS

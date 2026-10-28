@@ -1,4 +1,4 @@
-#requires -Version 7.2
+﻿#requires -Version 7.2
 param(
     [string]$Godot = $env:GODOT_BIN,
     [string]$ExpectedEngineVersion = '4.7.2.stable.steam.ed1daf0bf',
@@ -17,7 +17,8 @@ $selected = @('economy_catalog_test.gd', 'prefab_catalog_test.gd',
     'blueprint_library_test.gd', 'blueprint_exchange_test.gd',
     'blueprint_stale_library_test.gd', 'blueprint_library_recovery_test.gd',
     'blueprint_rename_test.gd', 'blueprint_duplicate_test.gd',
-    'map_preset_test.gd', 'map_preset_cancel_test.gd')
+    'map_preset_test.gd', 'map_preset_cancel_test.gd',
+    'map_preset_reason_test.gd', 'menu_feedback_test.gd')
 if ([string]::IsNullOrWhiteSpace($Godot)) { throw 'Set GODOT_BIN or pass -Godot with the installed Windows Godot executable.' }
 $enginePath = (Get-Command $Godot -ErrorAction Stop).Source
 foreach ($test in $selected) {

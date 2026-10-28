@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://dd7h2oq5tj0y" path="res://scripts/ai/worker_ai.gd" id="4_worker"]
 [ext_resource type="Script" uid="uid://klf72nco0hj1" path="res://scripts/ai/task_manager.gd" id="5_tasks"]
 [ext_resource type="Script" uid="uid://h2nc5mck44ub" path="res://scripts/economy/warehouse_inventory.gd" id="6_warehouse"]
-[ext_resource type="Script" path="res://scripts/world/home_crystal.gd" id="7_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/home_crystal.tscn" id="7_crystal"]
 [ext_resource type="Script" path="res://scripts/ai/enemy_spawner.gd" id="8_spawner"]
 [ext_resource type="Script" path="res://scripts/economy/weapon_rack.gd" id="9_rack"]
 [ext_resource type="Script" path="res://scripts/system/rts_camera_controller.gd" id="10_camera"]
@@ -156,8 +156,7 @@ preset = 7
 [node name="WeaponRack" type="Node3D" parent="VoxelWorldManager"]
 script = ExtResource("9_rack")
 
-[node name="HomeCrystal" type="Node3D" parent="VoxelWorldManager"]
-script = ExtResource("7_crystal")
+[node name="HomeCrystal" parent="VoxelWorldManager" instance=ExtResource("7_crystal")]
 
 [node name="EnemySpawner" type="Node" parent="VoxelWorldManager"]
 script = ExtResource("8_spawner")

@@ -1,0 +1,8 @@
+{
+  "original_manifest": "output\\reset36-current656-terrain-file-ui-manifest.json",
+  "original_sha256": "850ba8b6509b9eff08b191b26493c2aae8295cbcf0e37773f5a42d903185aa54",
+  "focused_manifest": "output\\reset36-current656-focused-manifest.json",
+  "focused_sha256": "51dcb383920cd23f27370d844ca02b1b2c0542510ee0271363f12f7e48f8ba1d",
+  "source_hashes_identical": true,
+  "scope": "Selection metadata only; preserve previously accepted evidence bytes."
+}

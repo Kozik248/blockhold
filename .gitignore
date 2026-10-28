@@ -21,3 +21,6 @@ output/builds/
 # Python
 __pycache__/
 *.pyc
+
+output/*.zip
+

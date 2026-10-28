@@ -1,0 +1,16 @@
+{
+  "completed": true,
+  "passed": true,
+  "original_assertions_retained": 16,
+  "green_checks": 17,
+  "green_failures": 0,
+  "unchanged646_red_failures": 5,
+  "production_changed": false,
+  "natural_defender_unchanged646_checks": 129,
+  "natural_defender_unchanged646_failures": 0,
+  "historical_interruption_cause_proven": false,
+  "reviewed_green_images": 2,
+  "evidence_sha256": "c69075e505419a758d7ca882a4622fd9e6d04ce99fcc3deeb8045234ed988005",
+  "source_archive_sha256": "ba8050290059716834cf00d5d1c4c83f1b39e13e0c64224f7af0bd1b46956aaf",
+  "whole_plan_completed": false
+}

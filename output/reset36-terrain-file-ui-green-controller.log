@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tools\build_windows_release.py", line 56, in import_runtime
+    command(args,snapshot,profile,log)
+  File "D:\GoDot\blockhold\tools\build_windows_release.py", line 44, in command
+    if result.returncode!=0 or re.search(r'SCRIPT ERROR|(?m:^\s*(?:ERROR|Parse Error|Compile Error):)',diagnostics):raise RuntimeError('Export command failed; see '+str(log))
+                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Export command failed; see D:\GoDot\blockhold\.godot\terrain-file-ui-red-reset36\.godot\green\output\import.log
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\.godot\run_reset36_terrain_file_ui_green.py", line 7, in <module>
+    import_runtime(engine,P,P/'.godot/import-user',P/'output/import.log')
+  File "D:\GoDot\blockhold\tools\build_windows_release.py", line 72, in import_runtime
+    if not original.is_file() or not import_file.is_file():raise RuntimeError('Cold audio import did not create expected metadata; see '+str(log))
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Cold audio import did not create expected metadata; see D:\GoDot\blockhold\.godot\terrain-file-ui-red-reset36\.godot\green\output\import.log

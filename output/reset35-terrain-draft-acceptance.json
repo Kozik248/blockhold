@@ -1,0 +1,31 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 648,
+  "auxiliary_count": 597,
+  "cpu_checks": 37,
+  "red_checks": 1,
+  "red_failures": 1,
+  "summaries": {
+    "red-typed": [
+      "FAIL: reversible terrain authoring draft (1 checks, 1 failures).",
+      "FAIL: terrain authoring draft service exists"
+    ],
+    "green": [
+      "PASS: reversible terrain authoring draft (28 checks, 0 failures)."
+    ],
+    "limits": [
+      "PASS: reversible terrain authoring draft (37 checks, 0 failures)."
+    ]
+  },
+  "editor_ui_implemented": false,
+  "custom_map_exchange_implemented": false,
+  "live_world_modified": false,
+  "game_saves_modified": false,
+  "history_strokes": 64,
+  "maximum_stroke_cells": 4096,
+  "limits_are_authored_editor_rules_not_reference_measurements": true,
+  "evidence_sha256": "0c3b4fe6529e145702bf81db053e53a0d6ce97afcb4fc0b97f66939e19c34c5c",
+  "source_archive_sha256": "16062b063c61f78342fee244a6adbd0e94af70e8ae8e0a233f6382a119008e5b",
+  "whole_plan_completed": false
+}

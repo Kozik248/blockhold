@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] custom_map_session_test.gd (3,68s)
+CHECKPOINT headless 1/1 custom_map_session_test.gd FAIL

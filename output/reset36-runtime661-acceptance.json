@@ -1,0 +1,69 @@
+{
+  "scope": "Runtime custom scene/SaveLoad/restart/preflight and native failed-map exit. Final4CPU1GPU; earlier6CPU1GPU separately fingerprinted. Editor workflow not connected; crystal visual binding remains open.",
+  "summaries": {
+    "reset36-custom-map-runtime-red:headless": {
+      "custom_map_session_test.gd": [
+        "FAIL: authored map runtime session (1 checks, 1 failures).",
+        "FAIL: world exposes validated pre-tree custom map configuration"
+      ]
+    },
+    "reset36-custom-map-runtime-green:headless": {
+      "custom_map_session_test.gd": [
+        "PASS: authored map runtime session (24 checks, 0 failures)."
+      ],
+      "map_definition_test.gd": [
+        "PASS: map definition metadata (43 checks, 0 failures)."
+      ],
+      "world_generation_test.gd": [
+        "PASS: world generation (22 checks, 0 failures)."
+      ],
+      "game_flow_test.gd": [
+        "PASS: game flow (48 checks, 0 failures)."
+      ],
+      "map_layout_session_test.gd": [
+        "PASS: map layout session (18 checks, 0 failures)."
+      ],
+      "save_entities_test.gd": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ]
+    },
+    "reset36-custom-map-runtime-green:gpu": {
+      "custom_map_render_test.gd": [
+        "PASS: authored map runtime session (26 checks, 0 failures)."
+      ]
+    },
+    "reset36-custom-map-native-exit:gpu": {
+      "custom_map_render_test.gd": []
+    },
+    "reset36-custom-map-detached-guard:headless": {
+      "custom_map_session_test.gd": [
+        "PASS: authored map runtime session (24 checks, 0 failures)."
+      ],
+      "game_flow_test.gd": [
+        "PASS: game flow (48 checks, 0 failures)."
+      ],
+      "map_layout_session_test.gd": [
+        "PASS: map layout session (18 checks, 0 failures)."
+      ],
+      "save_entities_test.gd": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ]
+    },
+    "reset36-custom-map-detached-guard:gpu": {
+      "custom_map_render_test.gd": [
+        "PASS: authored map runtime session (46 checks, 0 failures)."
+      ]
+    }
+  },
+  "final_cpu_suites": 4,
+  "final_gpu_suites": 1,
+  "reviewed_images": 6,
+  "crystal_model_missing_known_issue": true,
+  "editor_test_workflow": false,
+  "completed": true,
+  "passed": true,
+  "source_count": 661,
+  "evidence_sha256": "6b7c0b9a51fd8f1f2b1772d9484e041f0d5288035079976808625cf0d8c2fc34",
+  "source_archive_sha256": "6879b81d12291c2a1d738413f4ea7a9a8cf8cf665ba5d44e39644a95a48d0b24",
+  "whole_plan_completed": false
+}

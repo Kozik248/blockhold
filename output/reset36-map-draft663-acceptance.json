@@ -1,0 +1,31 @@
+{
+  "scope": "Combined64-action terrain/marker/title history and unfinished project metadata,3CPU. Not yet editor-wired or full map-project file.",
+  "summaries": {
+    "red": {
+      "map_draft_test.gd": [
+        "FAIL: combined map authoring draft (1 checks, 1 failures).",
+        "FAIL: map authoring model combines terrain and marker undo history"
+      ]
+    },
+    "green": {
+      "map_draft_test.gd": [
+        "PASS: combined map authoring draft (22 checks, 0 failures)."
+      ],
+      "terrain_draft_test.gd": [
+        "PASS: reversible terrain authoring draft (37 checks, 0 failures)."
+      ],
+      "map_definition_test.gd": [
+        "PASS: map definition metadata (43 checks, 0 failures)."
+      ]
+    }
+  },
+  "cpu_suites": 3,
+  "editor_wired": false,
+  "project_file_implemented": false,
+  "completed": true,
+  "passed": true,
+  "source_count": 663,
+  "evidence_sha256": "658780b393a05ee180466705391f83298a43b70d365ef7d6e1ab100e88b45ec5",
+  "source_archive_sha256": "ea9f81589f17f16b9e118b386c8423958fc16fd8a5d2793394f127ac5576b811",
+  "whole_plan_completed": false
+}

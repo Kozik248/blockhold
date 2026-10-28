@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 656,
+  "cpu_suites": 4,
+  "gpu_suites": 3,
+  "summaries": {
+    "terrain_file_ui_test.gd": [
+      "PASS: terrain file UI contract (10 checks, 0 failures)."
+    ],
+    "terrain_document_test.gd": [
+      "PASS: full terrain draft document (40 checks, 0 failures)."
+    ],
+    "terrain_draft_test.gd": [
+      "PASS: reversible terrain authoring draft (37 checks, 0 failures)."
+    ],
+    "game_flow_test.gd": [
+      "PASS: game flow (48 checks, 0 failures)."
+    ],
+    "terrain_editor_input_test.gd": [
+      "PASS: terrain editor native input (102 checks, 0 failures)."
+    ],
+    "menu_scroll_render_test.gd": [
+      "PASS: menu scrolling (99 checks, 0 failures)."
+    ],
+    "terrain_file_input_test.gd": [
+      "PASS: terrain file native input (74 checks, 0 failures)."
+    ]
+  },
+  "reviewed_images": 15,
+  "evidence_sha256": "75ab6f41934f9089cd6da2c9f25b839428b3d67396079c3d013f49f69e1fd526",
+  "source_archive_sha256": "47293787aaeb67516dea20d9ef4209eaebe21b42dc4185221c4513d82ca8ed3d",
+  "native_input_test_initial_parse_failure_preserved": true,
+  "playable_custom_map": false,
+  "whole_plan_completed": false
+}

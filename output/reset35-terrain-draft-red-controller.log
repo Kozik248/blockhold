@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] terrain_draft_test.gd (0,48s)
+CHECKPOINT headless 1/1 terrain_draft_test.gd FAIL

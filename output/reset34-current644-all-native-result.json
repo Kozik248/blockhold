@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "report": ".godot\\current644-headless-reset34\\output\\reset34-current644-headless.json",
+      "selected": 317,
+      "passed": 315,
+      "failed": 2,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current644-gpu-reset34\\output\\reset34-current644-gpu.json",
+      "selected": 131,
+      "passed": 128,
+      "failed": 3,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current644-headless-reset34\\output\\reset34-current644-long-headless.json",
+      "selected": 5,
+      "passed": 5,
+      "failed": 0,
+      "source_changed": false
+    }
+  ],
+  "total": 453,
+  "failed": 5,
+  "sources": 644,
+  "scope": "All registered native CPU/GPU/long suites of frozen644; not export or natural full-party acceptance, not whole plan.",
+  "evidence_sha256": "c4a43f612e05856c280a332e69a7d8fe314fa2211ae647aa8dc8b59c7a129ca5",
+  "whole_plan_completed": false
+}

@@ -1,0 +1,42 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\cursor-fix\\output\\terrain-file-picker-75.png",
+      "sha256": "61b1338f1e5a690a724484ee112cd48c2f657bd336d67567400a6d3eb37abd24"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\cursor-fix\\output\\terrain-file-picker-100.png",
+      "sha256": "9c113b04a4a03af9c83760c32a5c5224865e3e151cd9a25ab5aeb542f56a940b"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\cursor-fix\\output\\terrain-file-picker-125.png",
+      "sha256": "346cc005710af6ead4810459a24b8cb34e69f83c7cb071241b9b09e0eccfc6c3"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\cursor-fix\\output\\terrain-file-picker-150.png",
+      "sha256": "ac31a989dc7ecd6097f4d2d84cbd27783675a228112fad33e555dd59378e2351"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\cursor-fix\\output\\terrain-file-loaded-75.png",
+      "sha256": "43da0dcc1552e01ea7017552100f98d2b146e93adf304ad206ffe842aa679a10"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\cursor-fix\\output\\terrain-file-loaded-100.png",
+      "sha256": "769090604d4bf902684d1eadb3e731b5661c9b01fcaba43ae78be0d641669deb"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\cursor-fix\\output\\terrain-file-loaded-125.png",
+      "sha256": "2dc5caa4b36c23c40cb00278ec18e2354c23f7dff66a406627607f63b6a9ef08"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\cursor-fix\\output\\terrain-file-loaded-150.png",
+      "sha256": "746b3cac22e26b36354d9936cb6e56511193f6112eb9cb6cb221b7e5f09b7d38"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\terrain-file-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\cursor-fix\\output\\terrain-file-invalid.png",
+      "sha256": "a275ab1beca7457bd3f80b02e417c08387f8bd49729f08983ceb45ea4b1a9256"
+    }
+  ],
+  "scope": "Nine actual images viewed: four file pickers, four successful loaded drafts, red malformed-file failure preserving edited cell. Six editor/menu captures reviewed separately. No full playable map claim."
+}

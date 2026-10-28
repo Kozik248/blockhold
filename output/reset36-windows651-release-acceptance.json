@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 651,
+  "cpu_checks": 92,
+  "gpu_checks": 101,
+  "pack_entries": 352,
+  "normal_boot_frames": 12,
+  "reviewed_images": 8,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\reset35-windows651-current-v1.zip",
+    "sha256": "8f4b418b82b671f541779e371e2fc1ec8a26ec3e2ecfcd056f282c8d2b284c31",
+    "bytes": 40433664
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset35-windows651-current-v1\\build-manifest.json",
+  "evidence_sha256": "a6f680be1dde1b11f08d10d2d44a8cfad26b5ec43b6570b3d53d5a67b773de21",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

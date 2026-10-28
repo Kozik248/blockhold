@@ -1,0 +1,51 @@
+{
+  "completed": true,
+  "total": 453,
+  "passed": 448,
+  "failed": 5,
+  "groups": [
+    {
+      "group": "headless",
+      "selected": 317,
+      "passed": 315,
+      "failed": 2
+    },
+    {
+      "group": "gpu",
+      "selected": 131,
+      "passed": 128,
+      "failed": 3
+    },
+    {
+      "group": "long",
+      "selected": 5,
+      "passed": 5,
+      "failed": 0
+    }
+  ],
+  "failures": [
+    {
+      "group": "headless",
+      "test": "laboratory_physics_test.gd"
+    },
+    {
+      "group": "headless",
+      "test": "task_marker_worker_test.gd"
+    },
+    {
+      "group": "gpu",
+      "test": "blueprint_history_input_test.gd"
+    },
+    {
+      "group": "gpu",
+      "test": "natural_first_defender_render_test.gd"
+    },
+    {
+      "group": "gpu",
+      "test": "natural_start_render_test.gd"
+    }
+  ],
+  "evidence_sha256": "c4a43f612e05856c280a332e69a7d8fe314fa2211ae647aa8dc8b59c7a129ca5",
+  "scope": "Historical frozen644 full matrix; five original failures retained, newer focused corrections have separate acceptance. Not current653 full run.",
+  "whole_plan_completed": false
+}

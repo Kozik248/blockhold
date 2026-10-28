@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 664,
+  "cpu_suites": 5,
+  "gpu_suites": 1,
+  "summaries": {
+    "red:crystal_scene_binding_test.gd": [
+      "FAIL: home crystal scene binding (1 checks, 1 failures).",
+      "FAIL: actual gameplay scene binds visible authored home-crystal geometry"
+    ],
+    "green:crystal_scene_binding_test.gd": [
+      "PASS: home crystal scene binding (6 checks, 0 failures)."
+    ],
+    "green:crystal_identity_test.gd": [
+      "PASS: crystal identity/addressed summon (23 checks, 0 failures)."
+    ],
+    "green:summon_crystal_test.gd": [
+      "PASS: summoning crystal (74 checks, 0 failures)."
+    ],
+    "green:population_physics_test.gd": [
+      "PASS: population physics (27 checks, 0 failures)."
+    ],
+    "green:custom_map_session_test.gd": [
+      "PASS: authored map runtime session (28 checks, 0 failures)."
+    ],
+    "green:custom_map_render_test.gd": [
+      "PASS: authored map runtime session (50 checks, 0 failures)."
+    ]
+  },
+  "reviewed_images": 6,
+  "visible_crystal_start_load_restart": true,
+  "evidence_sha256": "686f5dc3e65570dd44523f2a4588e89d84bcc708c0efb153999381bdc5dcf972",
+  "source_archive_sha256": "214ab22359f4cc6a32e585d4b0216389f74bea82b1ffdf947cb0fd28d909aeca",
+  "whole_plan_completed": false
+}

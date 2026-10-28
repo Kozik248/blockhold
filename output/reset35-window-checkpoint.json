@@ -1,0 +1,65 @@
+{
+  "checkpoint_utc": "2026-10-27T18:33:28.845649+00:00",
+  "primary_used_percent": 90,
+  "primary_resets_at": 1793134875,
+  "main_source_manifest": "output\\reset35-current651-terrain-editor-manifest.json",
+  "main_source_archive": "output\\reset35-current651-terrain-editor-sources.zip",
+  "main_source_count": 651,
+  "main_auxiliary_count": 600,
+  "main_sources_verified": true,
+  "pending_native_export": {
+    "controller": 96332,
+    "source_root": "D:\\GoDot\\blockhold\\.godot\\windows651-current-source-reset35",
+    "source_manifest": "output\\reset35-windows651-current-source-manifest.json",
+    "build_name": "reset35-windows651-current-v1",
+    "completed": false,
+    "smoke_harness_sha256": "16039fcad0a78ed71d594f23642fd7f52d30412b980d09a906e60bfce9c80413",
+    "expected_cpu_checks": 92,
+    "expected_gpu_checks": 101,
+    "scope": "One export after accepted651editor; direct compiled editor controller smoke, native input separate. No mapdocument/gameplay claim."
+  },
+  "pending_document": {
+    "red_controller": 98712,
+    "red_root": "D:\\GoDot\\blockhold\\.godot\\terrain-document-red-reset35",
+    "red_manifest": "D:\\GoDot\\blockhold\\output\\reset35-terrain-document-red-manifest.json",
+    "main_integrated": false,
+    "scope": "Next M10 persistence contract: fullrawterrain1MiB/base64, schema/version/dimensions/hash/palette, real atomicfiles/recovery/profileguard. Draftformat only, custommapgameplay stillrequired.",
+    "red_completed": true,
+    "red_checks": 1,
+    "red_failures": 1,
+    "green_controller": 93948,
+    "green_root": "D:\\GoDot\\blockhold\\.godot\\terrain-document-red-reset35\\.godot\\green",
+    "green_manifest": "D:\\GoDot\\blockhold\\output\\reset35-terrain-document-green-manifest.json",
+    "green_completed": true,
+    "green_passed": true,
+    "green_checks": 29,
+    "independent_acceptance_pending": true
+  },
+  "full644": {
+    "controller": 90868,
+    "sources": 644,
+    "total": 453,
+    "completed": false,
+    "waiting_for_acceptance": "output/reset34-equipping-traffic-acceptance.json",
+    "inventory": "output\\reset34-current644-full-test-inventory.json",
+    "controller_script": ".godot\\run_reset34_current644_all_native_tests.py",
+    "controller_script_sha256": "34475d2d1e84718bdf7d9dc0b3662302b15e53396c85e9b1a069b20dae665c22",
+    "latest_partial_progress": {
+      "headless": {
+        "selected": 317,
+        "completed": 285,
+        "passed": 283,
+        "failed": 2,
+        "source_changed": null
+      },
+      "gpu": {
+        "selected": 131,
+        "completed": 131,
+        "passed": 128,
+        "failed": 3,
+        "source_changed": false
+      }
+    }
+  },
+  "whole_plan_completed": false
+}

@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] custom_map_render_test.gd (92,72s)
+CHECKPOINT gpu 1/1 custom_map_render_test.gd FAIL

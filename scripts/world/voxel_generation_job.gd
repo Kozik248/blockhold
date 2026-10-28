@@ -2,6 +2,10 @@ extends RefCounted
 ## Owns private voxel buffers. No Nodes, scene references, Meshes or physics RIDs.
 const Layouts = preload("res://scripts/world/world_map_layout.gd")
 var map_layout:String = Layouts.SINGLE
+const Definition=preload("res://scripts/system/map_definition.gd")
+var _custom_terrain:=PackedByteArray()
+var _custom_definition:Dictionary={}
+var _generation_started:bool=false
 const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 const Blocks = preload("res://scripts/economy/block_catalog.gd")
 const Mesher = preload("res://scripts/world/voxel_chunk_mesher.gd")
@@ -57,15 +61,38 @@ func take_result() -> Dictionary:
 	return result
 
 
+func configure_custom_map(raw:PackedByteArray,definition:Dictionary)->Error:
+	var validation:Dictionary=Definition.inspect(raw,definition)
+	if not validation.valid:return ERR_INVALID_DATA
+	_mutex.lock()
+	if _generation_started:
+		_mutex.unlock()
+		return ERR_BUSY
+	_custom_terrain=raw.duplicate()
+	_custom_definition=definition.duplicate(true)
+	_mutex.unlock()
+	return OK
+
+
 func _generate_island_thread() -> void:
-	generate_island(seed_value)
-	if is_cancelled():
-		return
-	_plan_trees_and_base()
-	_plan_fuel_outcrops()
-	_plan_orange_outcrops()
-	if is_cancelled():
-		return
+	_mutex.lock()
+	_generation_started=true
+	_mutex.unlock()
+	if _custom_definition.is_empty():
+		generate_island(seed_value)
+		if is_cancelled():return
+		_plan_trees_and_base()
+		_plan_fuel_outcrops()
+		_plan_orange_outcrops()
+	else:
+		voxels=_custom_terrain.duplicate()
+		last_island_seed=seed_value
+		base_cell=Definition._cell(_custom_definition.crystal)
+		island_anchors.clear();tree_cells.clear();fiber_cells.clear()
+		for value:Array in _custom_definition.anchors:island_anchors.append(Definition._cell(value))
+		for value:Array in _custom_definition.trees:tree_cells.append(Definition._cell(value))
+		for value:Array in _custom_definition.fiber_plants:fiber_cells.append(Definition._cell(value))
+	if is_cancelled():return
 	var solid_ids: Dictionary = {}
 	var walkable_ids := PackedInt32Array()
 	var tree_occupancy: Dictionary = {}
@@ -100,6 +127,12 @@ func _generate_island_thread() -> void:
 	_result = {"voxels": voxels, "seed": last_island_seed, "anchors": island_anchors,
 		"trees": tree_cells, "fiber_plants":fiber_cells, "base": base_cell, "chunks": chunks, "solid_ids": solid_ids,
 		"walkable_ids": walkable_ids, "tree_occupancy": tree_occupancy}
+	if not _custom_definition.is_empty():
+		var starts:Array[Vector3i]=[]
+		for value:Array in _custom_definition.spawns:starts.append(Definition._cell(value))
+		_result["start_cells"]=starts
+		_result["enemy_spawn"]=Definition._cell(_custom_definition.enemy_spawn)
+		_result["authored_definition"]=_custom_definition.duplicate(true)
 	_mutex.unlock()
 
 
