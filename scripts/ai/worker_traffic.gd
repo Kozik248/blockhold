@@ -95,10 +95,15 @@ func _busy_waiter(actor: WorkerAI, require_wait: bool = true) -> bool:
 	# Explicit military Move borrows the same temporary siding protocol as
 	# civilian travel. Paid rearming keeps its rack reservation while giving way.
 	# Combat, Defend, Hold and Stop never yield through this gate.
+	# A completed courtesy detour returns to its origin in IDLE, with a live
+	# route. It must participate in another crossing before reaching that origin.
+	var idle_return: bool = actor.state == WorkerAI.State.IDLE and actor.role == WorkerAI.Role.CIVILIAN \
+		and actor.autonomy_enabled and actor.unit_order.kind == Orders.Kind.AUTO \
+		and actor.current_task.is_empty() and actor.assigned_marker() == null
 	return (actor.role == WorkerAI.Role.CIVILIAN or RolePolicy.is_military(actor.role) and actor.unit_order.kind == Orders.Kind.MOVE and actor.state == WorkerAI.State.DIRECT_MOVE) \
 		and actor.is_moving and (not require_wait or actor._traffic_waiting) and actor._at_anchor \
 		and actor._traffic_resume_goal.x < 0 and actor.unit_order.kind != Orders.Kind.STOP \
-		and actor.state in [WorkerAI.State.DIRECT_MOVE,WorkerAI.State.MOVING_TO_TASK,WorkerAI.State.FETCHING_RESOURCE,WorkerAI.State.HAULING,WorkerAI.State.EQUIPPING] \
+		and (idle_return or actor.state in [WorkerAI.State.DIRECT_MOVE,WorkerAI.State.MOVING_TO_TASK,WorkerAI.State.FETCHING_RESOURCE,WorkerAI.State.HAULING,WorkerAI.State.EQUIPPING]) \
 		and actor._path_index < actor._path.size()
 
 func _chain_traverser(origin: Vector3i, first: WorkerAI) -> WorkerAI:
