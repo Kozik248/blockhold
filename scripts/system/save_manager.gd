@@ -162,6 +162,9 @@ func _process(delta: float) -> void:
 
 func tick_autosave(delta: float, world: VoxelWorldManager) -> void:
 	if not is_instance_valid(world): return
+	if bool(world.get_meta("_blockhold_editor_playtest",false)):
+		_autosave_elapsed=0.0
+		return
 	var session_time := world.game_session.elapsed_seconds
 	if _autosave_world_id != world.get_instance_id() or session_time < _autosave_session_time:
 		_autosave_elapsed = 0.0
@@ -195,6 +198,7 @@ func clear_pending_load() -> void:
 
 
 func save_game(world: Node, preview_png:PackedByteArray = PackedByteArray()) -> Error:
+	if is_instance_valid(world) and bool(world.get_meta("_blockhold_editor_playtest",false)):return _report(ERR_UNAVAILABLE,"Próba mapy nie korzysta z zapisów rozgrywki.")
 	if active_slot == 0 and not _autosaving: return _report(ERR_UNAVAILABLE, "Wybierz slot ręczny, aby zapisać grę.")
 	if _busy or not is_instance_valid(world) or not world.has_method("serialize"):
 		return _report(ERR_BUSY, "Nie można teraz zapisać gry.")
@@ -235,6 +239,7 @@ func save_with_preview(world:Node3D) -> Error:
 
 
 func load_game(world: Node) -> Error:
+	if is_instance_valid(world) and bool(world.get_meta("_blockhold_editor_playtest",false)):return _report(ERR_UNAVAILABLE,"Próba mapy nie korzysta z zapisów rozgrywki.")
 	if _busy or not is_instance_valid(world) or not world.has_method("deserialize"):
 		return _report(ERR_BUSY, "Nie można teraz wczytać gry.")
 	var result := read_save()

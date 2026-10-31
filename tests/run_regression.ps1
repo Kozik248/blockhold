@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$Godot = 'godot',
     [ValidateSet('headless', 'gpu', 'long', 'all')][string]$Group = 'headless',
     [string[]]$Test = @(),
@@ -29,6 +29,7 @@ $gpuTests += 'blueprint_rename_input_test.gd'
 $gpuTests += 'blueprint_duplicate_input_test.gd'
 $gpuTests += 'map_preset_input_test.gd'
 $gpuTests += 'equipping_traffic_render_test.gd'
+$gpuTests += 'idle_return_rearm_render_test.gd'
 $gpuTests += 'blueprint_history_input_test.gd'
 $gpuTests += 'blueprint_move_input_test.gd'
 $gpuTests += 'build_shapes_input_test.gd'
@@ -134,6 +135,23 @@ $gpuTests += 'attack_descending_target_render_test.gd'
 $gpuTests += 'terrain_editor_input_test.gd'
 $gpuTests += 'terrain_file_input_test.gd'
 $gpuTests += 'custom_map_render_test.gd'
+$gpuTests += 'map_editor_input_test.gd'
+$gpuTests += 'editor_playtest_render_test.gd'
+$gpuTests += 'map_project_browser_input_test.gd'
+$gpuTests += 'terrain_brush_input_test.gd'
+$gpuTests += 'authored_archipelago_input_test.gd'
+$gpuTests += 'map_preview_input_test.gd'
+$gpuTests += 'map_sculpt_input_test.gd'
+$gpuTests += 'map_spatial_marker_input_test.gd'
+$gpuTests += 'map_brush_feedback_input_test.gd'
+$gpuTests += 'map_object_preview_input_test.gd'
+$gpuTests += 'map_history_shortcut_input_test.gd'
+$gpuTests += 'map_start_failure_feedback_input_test.gd'
+$gpuTests += 'map_material_sampler_input_test.gd'
+$gpuTests += 'map_project_rules_playtest_render_test.gd'
+$gpuTests += 'map_generate_project_input_test.gd'
+$gpuTests += 'map_biome_playtest_render_test.gd'
+$gpuTests += 'authored_start_view_render_test.gd'
 $allTests = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*_test.gd' | Sort-Object Name)
 $selected = @($allTests | Where-Object {
     $name = $_.Name

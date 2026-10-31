@@ -62,12 +62,19 @@ func _ready() -> void:
 	_loading_screen.theme = MenuTheme.create()
 	add_child(_loading_screen)
 	_loading_screen.get_node("Center/Content/MainMenu").pressed.connect(return_to_menu)
+	for path:String in ["Center/Content/Title","Center/Content/Status"]:
+		_loading_screen.get_node(path).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_loading_screen.hide()
 	_world = get_node_or_null(world_path) as Node3D
 	if _world == null:
 		push_error("GameFlowManager requires VoxelWorldManager at world_path.")
 		set_process_input(false)
 		return
+	if bool(_world.get_meta("_blockhold_editor_playtest",false)):
+		_save.hide();_load.hide();save_options.hide()
+		_pause_menu.get_node("Center/Card/Content/Caption").text="Próba mapy. Zapisy rozgrywki są wyłączone."
+		for parent:Control in [_pause_menu,_game_over]:parent.get_node("Center/Card/Content/MainMenu").text="Wróć do edytora"
+		_loading_screen.get_node("Center/Content/MainMenu").text="Wróć do edytora"
 	_bind_crystal()
 	_world.world_generation_started.connect(_on_generation_started)
 	_world.world_generation_complete.connect(_on_generation_complete)
@@ -95,6 +102,8 @@ func _on_generation_started() -> void:
 	if owns_game_scene():
 		_set_state(State.LOADING)
 		_loading_screen.get_node("Center/Content/Status").text = "Przygotowujemy wyspę i płaskowyże."
+		_loading_screen.get_node("Center/Content/Title").text="Generowanie Świata..."
+		_loading_screen.get_node("Center/Content/Spinner").show()
 
 
 func _on_generation_complete() -> void:
@@ -103,15 +112,18 @@ func _on_generation_complete() -> void:
 		if not _world.authored_map.is_empty():
 			var report:Dictionary=preload("res://scripts/system/map_start_validator.gd").inspect_start(_world)
 			if not report.valid:
-				_on_generation_failed("Mapa nie zapewnia poprawnego startu i dostępu do zasobów. Wróć do menu i popraw mapę.")
+				_on_generation_failed(preload("res://scripts/system/map_start_validator.gd").failure_message(report))
 				return
 		_world.start_game_session()
 		_set_state(State.RUNNING)
+		if not _world.authored_map.is_empty():_focus_authored_start.call_deferred()
 
 
 func _on_generation_failed(message: String) -> void:
 	if owns_game_scene() and state == State.LOADING:
 		_loading_screen.get_node("Center/Content/Status").text = message
+		_loading_screen.get_node("Center/Content/Title").text="Nie można uruchomić mapy"
+		_loading_screen.get_node("Center/Content/Spinner").hide()
 
 
 func _check_restored_defeat() -> void:
@@ -139,8 +151,9 @@ func _save_manager() -> Node:
 
 func _refresh_save_availability() -> void:
 	var manager := _save_manager()
-	_save.disabled = _save_busy or manager == null or manager.active_slot == 0
-	_load.disabled = _save_busy or manager == null or not manager.has_save()
+	var trial:bool=is_instance_valid(_world) and bool(_world.get_meta("_blockhold_editor_playtest",false))
+	_save.disabled = trial or _save_busy or manager == null or manager.active_slot == 0
+	_load.disabled = trial or _save_busy or manager == null or not manager.has_save()
 
 
 func _save_notice(message: String, failed: bool = false) -> void:
@@ -323,6 +336,8 @@ func _set_state(next: State) -> void:
 	_pause_menu.visible = state == State.PAUSED and not _settings_open
 	_game_over.visible = state == State.GAME_OVER
 	_loading_screen.visible = state == State.LOADING
+	var gameplay_hud:CanvasLayer=get_parent().get_node_or_null("MainHUD") as CanvasLayer
+	if gameplay_hud!=null:gameplay_hud.visible=state!=State.LOADING
 	_owns_pause = state != State.RUNNING
 	get_tree().paused = _owns_pause
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -376,6 +391,7 @@ func _change_scene(path: String, preserve_mode: bool = false) -> void:
 			next.get_node("VoxelWorldManager").island_seed = _world.island_seed
 			next.get_node("VoxelWorldManager").map_layout = _world.map_layout
 			next.get_node("VoxelWorldManager").authored_map = _world.authored_map.duplicate(true)
+			if bool(_world.get_meta("_blockhold_editor_playtest",false)):next.get_node("VoxelWorldManager").set_meta("_blockhold_editor_playtest",true)
 			error = tree.change_scene_to_node(next)
 			if error != OK:
 				next.free()
@@ -478,9 +494,23 @@ func _fit_modals() -> void:
 		var width := minf(preferred,maxf(240.0,available.x-24.0))
 		var height := minf(maxf(80.0,available.y-24.0),content.get_combined_minimum_size().y+padding*2.0)
 		card.custom_minimum_size = Vector2(width,height)
+	if is_instance_valid(_loading_screen):
+		_loading_screen.get_node("Center/Content").custom_minimum_size.x=minf(640.0,maxf(240.0,available.x-48.0))
 
 
 func _reveal_save_notice() -> void:
 	if not is_inside_tree():return
 	var notice:Label = _pause_menu.get_node("Center/Card/Content/Error")
 	if notice.visible:MenuTheme.reveal_feedback(_pause_menu.get_node("Center/Card"),notice)
+
+func _focus_authored_start()->void:
+	if not owns_game_scene() or state!=State.RUNNING:return
+	var rig:Node=get_parent().get_node_or_null("CameraBase")
+	if rig==null:return
+	var original:Array=[rig._target_position,rig._target_yaw,rig._target_pitch,rig._target_zoom];var tree:SceneTree=get_tree()
+	await tree.process_frame
+	await tree.process_frame
+	if not owns_game_scene() or state!=State.RUNNING or _world.authored_map.is_empty():return
+	if [rig._target_position,rig._target_yaw,rig._target_pitch,rig._target_zoom]!=original:return # Respect intervening camera input or an explicit view.
+	var result:Dictionary=preload("res://scripts/system/authored_start_view.gd").apply(_world)
+	if not result.is_empty():_world.set_meta("_authored_start_view",result)

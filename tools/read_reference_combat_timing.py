@@ -11,6 +11,22 @@ def variable_index(value):
     if type(value) is not int or not 0<=value<=65535:raise ValueError("Invalid CIL variable index")
     return value
 
+def generic_parameter_name(data):
+    """Decode only a complete canonical VAR/MVAR TypeSpec, not a concrete CLR type."""
+    if not isinstance(data,bytes) or len(data)<2 or data[0] not in (0x13,0x1e):
+        raise ValueError('Expected generic parameter TypeSpec')
+    first=data[1]
+    if first<0x80:size=1;value=first
+    elif first<0xc0:size=2;value=first&0x3f
+    elif first<0xe0:size=4;value=first&0x1f
+    else:raise ValueError('Invalid compressed generic parameter index')
+    if len(data)!=size+1:raise ValueError('Truncated or trailing generic parameter TypeSpec')
+    if size>1:
+        for byte in data[2:]:value=(value<<8)|byte
+        if value<(0x80 if size==2 else 0x4000):raise ValueError('Noncanonical generic parameter index')
+    if value>65535:raise ValueError('Generic parameter position exceeds metadata domain')
+    return ('!!' if data[0]==0x1e else '!')+str(value)
+
 def type_token_row(pe,token):
     table_name={1:'TypeRef',2:'TypeDef',27:'TypeSpec'}.get(token.table)
     if table_name is None:raise ValueError('Unsupported type metadata token')
@@ -127,6 +143,7 @@ def read_reference(installation: Path, checks=None, selectors=None, assembly_nam
         if hasattr(row,'TypeName'):return str(row.TypeNamespace)+'.'+str(row.TypeName)
         if hasattr(row,'Signature'):
             data=row.Signature.value
+            if data[:1] in (b"\x13",b"\x1e"):return generic_parameter_name(data)
             if data[:2] in (bytes([21,18]),bytes([21,17])):
                 first=data[2]
                 if first<128:token=first

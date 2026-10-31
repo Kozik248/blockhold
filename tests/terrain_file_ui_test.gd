@@ -1,6 +1,6 @@
 extends SceneTree
 const Grid=preload("res://scripts/world/structural_integrity_manager.gd")
-const Document=preload("res://scripts/system/terrain_document.gd")
+const Document=preload("res://scripts/system/map_project.gd")
 var checks:int=0
 var failures:int=0
 func check(ok:bool,label:String)->void:
@@ -20,7 +20,7 @@ func run()->void:
  tool.open_picker(true)
  check(tool.active and tool.dialog.visible,"save picker opens for visible editor")
  tool.selected_file(target)
- check(Document.read_file(target).voxels==editor.draft.snapshot() and editor.draft.can_undo(),"saving exact full terrain preserves undo history")
+ check(Document.read_file(target).terrain==editor.draft.snapshot() and editor.draft.can_undo(),"saving exact full terrain preserves undo history")
  editor.draft.apply_cells([{"cell":cell,"material":3}]);editor.refresh()
  tool.open_picker(false);tool.cancel();tool.selected_file(target)
  check(editor.draft.material_at(cell)==3 and editor.draft.can_undo(),"cancelled picker rejects late file callback without replacing draft")

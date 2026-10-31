@@ -132,3 +132,22 @@ static func _stone_excavation_plan(world:VoxelWorldManager,pf:VoxelPathfinder,qu
     if not return_available:continue
     return {"targets":[first,second,second+Vector3i.DOWN],"first_stand":stand,"lower_stand":first+Vector3i.DOWN,"steps":distance[I.index_of(stand)]}
  return {}
+
+## Explain the actual completed preflight; never infer whole-match playability.
+static func failure_message(report:Dictionary)->String:
+ if bool(report.get("valid",false)):return ""
+ var repairs:Array[String]=[]
+ for issue:String in report.get("issues",[]):
+  var text:String
+  match issue:
+   "WORKER_COUNT","NO_WORKERS":text="Ustaw cztery starty cywilów."
+   "DUPLICATE_SPAWN":text="Rozsuń nakładające się starty cywilów."
+   "UNSUPPORTED_SPAWN","NO_START_NODE":text="Ustaw starty na wolnym, podpartym terenie."
+   "DISCONNECTED_SPAWN":text="Połącz starty cywilów przejściem po terenie."
+   "NO_WOOD_ACCESS":text="Dodaj drzewo dostępne dla cywilów."
+   "NO_STONE_ACCESS":text="Zapewnij dostęp do kamienia."
+   "NO_WORLD","WORLD_BUSY":text="Nie ukończono przygotowania terenu i nawigacji."
+   _:text="Nie udało się sprawdzić startu mapy."
+  if not repairs.has(text):repairs.append(text)
+ if repairs.is_empty():repairs.append("Nie udało się sprawdzić startu mapy.")
+ return "\n".join(repairs)+"\nPopraw projekt mapy i spróbuj ponownie."

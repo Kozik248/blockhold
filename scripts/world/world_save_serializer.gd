@@ -201,6 +201,7 @@ static func deserialize(world: VoxelWorldManager, data: Dictionary) -> Error:
 	world.global_transform = data.transform
 	world.preset = data.preset
 	world.authored_map=data.get("authored_map",{}).duplicate(true)
+	world.map_biome=world.authored_map.get("biome",world.MapBiome.DEFAULT)
 	world.map_layout = data.get("map_layout", "single.v1")
 	world.island_seed = data.island_seed
 	world.last_island_seed = data.last_island_seed

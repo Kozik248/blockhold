@@ -33,6 +33,10 @@ func run()->void:
  check(not draft.set_marker("workers",a).accepted and not draft.set_marker("spawns",a,4).accepted and not draft.set_marker("crystal",Vector3i(-1,0,0)).accepted and draft.revision==revision,"invalid authoring actions preserve revision and history")
  check(draft.can_redo(),"invalid authoring actions preserve redo branch")
  check(draft.set_title("Moja mapa").accepted and not draft.can_redo(),"new title edit after Undo discards old combined redo branch")
+ draft.set_marker("spawns",a,0)
+ var overlapping:Dictionary=draft.definition_snapshot()
+ check(draft.clear_markers_at(a).accepted and draft.definition_snapshot().crystal==null and draft.definition_snapshot().spawns[0]==null and draft.material_at(a)==2,"marker eraser clears every overlapping marker without touching terrain")
+ check(draft.undo().accepted and draft.definition_snapshot()==overlapping,"one Undo restores all erased marker categories")
  var before:PackedByteArray=draft.snapshot();var definition:Dictionary=draft.definition_snapshot();revision=draft.revision
  var invalid:Dictionary=definition.duplicate(true);invalid.spawns=[]
  check(draft.configure(before,invalid)!=OK and draft.snapshot()==before and draft.definition_snapshot()==definition and draft.revision==revision,"invalid project configuration is atomic across terrain and metadata")

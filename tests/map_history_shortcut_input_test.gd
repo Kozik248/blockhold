@@ -1,0 +1,36 @@
+extends "res://tests/map_sculpt_input_test.gd"
+func shortcut(code:Key,shift:bool=false)->void:
+ var target:Dictionary=Native.route(root)
+ for pressed:bool in [true,false]:
+  var event:=InputEventKey.new();event.window_id=target.window_id;event.keycode=code;event.physical_keycode=code;event.pressed=pressed;event.ctrl_pressed=true;event.shift_pressed=shift;Input.parse_input_event(event);await frames(2)
+func run()->void:
+ var cursor:Vector2i=DisplayServer.mouse_get_position();root.size=Vector2i(1280,720)
+ var settings:Node=root.get_node("SettingsManager");var previous:Dictionary=settings.get_settings()
+ change_scene_to_file("res://scenes/main_menu.tscn");await frames(8)
+ var editor:Node=current_scene.get_node("TerrainEditor");editor.open_editor();var preview:Node=editor.get_node("MapPreview");var data:Dictionary=fixture()
+ for factor:float in [0.75,1.0,1.25,1.5]:
+  var values:Dictionary=previous.duplicate(true);values.window_mode=2;values.resolution=Vector2i(1280,720);values.ui_scale=factor;settings.apply_settings(values,false);await frames()
+  editor.draft.configure(data.raw,data.metadata);editor.refresh();editor.draft.apply_cells([{"cell":Vector3i(60,20,60),"material":2}]);editor.refresh();var edited:PackedByteArray=editor.draft.snapshot()
+  await click(editor.undo_button);await shortcut(KEY_Y);check(editor.draft.snapshot()==edited,"native Ctrl+Y restores layer change")
+  await shortcut(KEY_Z);check(editor.draft.snapshot()==data.raw,"native Ctrl+Z restores layer baseline")
+  await shortcut(KEY_Z,true);check(editor.draft.snapshot()==edited,"native Ctrl+Shift+Z restores layer change")
+  var name:LineEdit=editor.authoring.name_input;var title:String=name.text;await click(name)
+  var target:Dictionary=Native.route(root)
+  for pressed:bool in [true,false]:Native.key(target,KEY_END,pressed);await frames(1)
+  for pressed:bool in [true,false]:Native.key(target,KEY_X,pressed,false,120);await frames(1)
+  check(name.text!=title,"native text input creates local text history")
+  await shortcut(KEY_Z);check(name.text==title and editor.draft.snapshot()==edited,"native text Undo never undoes map history")
+  await click(editor.undo_button);check(editor.draft.snapshot()==data.raw,"map button remains shared with shortcut history")
+  await click(preview.open_button);await wait_preview(preview);await pick(preview.sculpt_mode,1);await pick(preview.volume_brush,0)
+  await native_sculpt(preview,Vector3(52.5,22,52.5));var spatial:PackedByteArray=editor.draft.snapshot();check(spatial!=data.raw,"native sculpt provides real spatial history entry")
+  await shortcut(KEY_Z);await wait_stroke(preview);check(editor.draft.snapshot()==data.raw and preview._ray_snapshot==data.raw,"native 3D Undo refreshes displayed geometry and ray snapshot")
+  await shortcut(KEY_Z,true);await wait_stroke(preview);check(editor.draft.snapshot()==spatial and preview._ray_snapshot==spatial,"native 3D Redo refreshes displayed geometry and ray snapshot")
+  var held:Dictionary=route_surface(preview,Vector3(54.5,22,52.5));Native.warp(held);Native.motion(held);await process_frame;Native.button(held,true);await frames(2)
+  check(preview._stroke_active and not preview._pending.is_empty(),"native held gesture stages a second stroke")
+  await shortcut(KEY_Z);await wait_stroke(preview);Native.button(held,false);await frames(2)
+  check(not preview._stroke_active and preview._pending.is_empty() and editor.draft.snapshot()==data.raw,"shortcut cancels held gesture before Undo; release never commits it")
+  await shortcut(KEY_Y);await wait_stroke(preview);check(editor.draft.snapshot()==spatial,"canceled pending gesture never replaces Redo history")
+  await RenderingServer.frame_post_draw
+  check(root.get_texture().get_image().save_png("res://output/map-history-shortcut-"+str(int(factor*100))+".png")==OK,"actual shortcut-restored spatial editor image saved")
+  await click(preview.close_button)
+ settings.apply_settings(previous,false);DisplayServer.warp_mouse(cursor);finish()

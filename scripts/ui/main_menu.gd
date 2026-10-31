@@ -57,6 +57,11 @@ func _ready() -> void:
 	_fit_menu()
 	_fit_menu.call_deferred()
 	_start.grab_focus.call_deferred()
+	_restore_editor_playtest.call_deferred()
+
+
+func _restore_editor_playtest() -> void:
+	if is_inside_tree():preload("res://scripts/system/map_playtest.gd").restore(self)
 
 
 func _create_version_label() -> void:

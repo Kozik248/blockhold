@@ -1,6 +1,6 @@
 extends SceneTree
 const Native=preload("res://tests/native_window_input.gd")
-const Document=preload("res://scripts/system/terrain_document.gd")
+const Document=preload("res://scripts/system/map_project.gd")
 const Palette=preload("res://scripts/ui/game_menu_theme.gd")
 var checks:=0
 var failures:=0
@@ -64,7 +64,7 @@ func _run()->void:
   await capture("terrain-file-picker-"+str(int(factor*100)))
   await choose(filename)
   var result:Dictionary=Document.read_file(folder+"/"+filename)
-  check(result.error==OK and result.voxels==editor.draft.snapshot() and not tool.dialog.visible,"native typed save writes exact full terrain document")
+  check(result.error==OK and result.terrain==editor.draft.snapshot() and not tool.dialog.visible,"native typed save writes exact full terrain document")
   check(tool.feedback.visible and tool.feedback.get_theme_color("font_color")==Palette.GOLD,"successful save visibly confirms completion")
   editor.draft.apply_cells([{"cell":cell,"material":3}]);editor.refresh()
   await click(tool.load_button)
@@ -93,7 +93,7 @@ func _run()->void:
  check(overwrite!=null,"existing document requires ordinary overwrite confirmation")
  if overwrite!=null:await click(overwrite.get_cancel_button())
  tool.cancel()
- check(Document.read_file(folder+"/native-terrain-100.json").voxels==editor.draft.snapshot(),"cancelled overwrite preserves existing document")
+ check(Document.read_file(folder+"/native-terrain-100.json").terrain==editor.draft.snapshot(),"cancelled overwrite preserves existing document")
  settings.apply_settings(original,false);DisplayServer.warp_mouse(cursor)
  finish()
 func finish()->void:

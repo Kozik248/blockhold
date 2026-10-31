@@ -95,6 +95,8 @@ var _initial_generation_pending := false
 var _generation_task_id := -1
 var _generation_job: RefCounted
 var _generation_result: Dictionary = {}
+const MapBiome=preload("res://scripts/system/map_biome.gd")
+var map_biome:String=MapBiome.DEFAULT
 var authored_map:Dictionary={}
 var _authored_start_cells:Array[Vector3i]=[]
 var _authored_enemy_spawn:=Vector3i(-1,-1,-1)
@@ -328,11 +330,11 @@ func is_world_generating() -> bool:
 	return _generation_active
 
 
-func configure_authored_map(raw:PackedByteArray,definition:Dictionary)->Error:
+func configure_authored_map(raw:PackedByteArray,definition:Dictionary,biome:String=MapBiome.DEFAULT)->Error:
 	if is_inside_tree() or preset!=7:return ERR_BUSY
-	var source:Dictionary=preload("res://scripts/system/map_definition.gd").make_source(raw,definition)
+	var source:Dictionary=preload("res://scripts/system/map_definition.gd").make_source(raw,definition,biome)
 	if source.is_empty():return ERR_INVALID_DATA
-	authored_map=source
+	authored_map=source;map_biome=biome
 	return OK
 
 
@@ -340,9 +342,11 @@ func begin_world_generation() -> bool:
 	if _generation_active or not is_inside_tree() or preset != 7:
 		return false
 	var prepared_job:RefCounted=GenerationJob.new()
+	map_biome=MapBiome.DEFAULT
 	if not authored_map.is_empty():
 		if not preload("res://scripts/system/map_definition.gd").valid_source(authored_map):return false
-		if prepared_job.configure_custom_map(authored_map.terrain,authored_map.definition)!=OK:return false
+		map_biome=authored_map.get("biome",MapBiome.DEFAULT)
+		if prepared_job.configure_custom_map(authored_map.terrain,authored_map.definition,map_biome)!=OK:return false
 	_authored_start_cells.clear()
 	_authored_enemy_spawn=Vector3i(-1,-1,-1)
 	_initial_generation_pending = false
@@ -3277,8 +3281,9 @@ func _snapshot_rotations(pending: bool) -> Dictionary:
 		# Ten bufor jest opróżniany pojedynczymi komórkami. Całego prefabu
 		# nie powielamy na każdym fragmencie ani po usunięciu jego kotwicy.
 		fragments["__fragments"] = true
+		fragments.merge(MapBiome.render_snapshot(map_biome))
 		return fragments
-	var rotations: Dictionary = {}
+	var rotations: Dictionary = MapBiome.render_snapshot(map_biome)
 	var owners: Dictionary = {}
 	var definitions := _snapshot_special_arrays()
 	for anchor: Vector3i in block_states:

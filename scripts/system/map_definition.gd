@@ -1,4 +1,5 @@
 extends RefCounted
+const Biome=preload("res://scripts/system/map_biome.gd")
 ## Authored single-player map metadata. Structural checks are not a playability proof.
 const Grid=preload("res://scripts/world/structural_integrity_manager.gd")
 const Terrain=preload("res://scripts/system/terrain_document.gd")
@@ -49,10 +50,14 @@ static func inspect(raw:PackedByteArray,data:Variant)->Dictionary:
     if not _clear(raw,cell,height):return _bad("CLEARANCE_"+field.to_upper())
  return {"valid":true,"issues":[],"runtime_navigation_checked":false,"resource_access_checked":false}
 
-static func make_source(raw:PackedByteArray,definition:Dictionary)->Dictionary:
- if not inspect(raw,definition).valid:return {}
- return {"version":1,"terrain":raw.duplicate(),"definition":definition.duplicate(true)}
+static func make_source(raw:PackedByteArray,definition:Dictionary,biome:String=Biome.DEFAULT)->Dictionary:
+ if not Biome.valid(biome) or not inspect(raw,definition).valid:return {}
+ var result:Dictionary={"version":1,"terrain":raw.duplicate(),"definition":definition.duplicate(true)}
+ if biome!=Biome.DEFAULT:result.version=2;result.biome=biome
+ return result
 static func valid_source(value:Variant)->bool:
- if not value is Dictionary or value.size()!=3 or not value.has("version") or not value.has("terrain") or not value.has("definition"):return false
- if not (value.version is int or value.version is float) or value.version!=1 or not value.terrain is PackedByteArray:return false
+ if not value is Dictionary or not value.has("version") or not value.has("terrain") or not value.has("definition"):return false
+ if not (value.version is int or value.version is float) or (value.version!=1 and value.version!=2) or not value.terrain is PackedByteArray:return false
+ if value.size()!=(4 if value.version==2 else 3):return false
+ if value.version==2 and (not value.has("biome") or not Biome.valid(value.biome)):return false
  return inspect(value.terrain,value.definition).valid

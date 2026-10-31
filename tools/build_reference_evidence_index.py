@@ -38,6 +38,19 @@ SPECS=[
  ('lua-timer-construction','m0-installed-lua-timer-construction.json','installed_lua_timer_construction','methods',None,'runtime_observed'),
  ('lua-timer-running','m0-installed-lua-timer-running.json','installed_lua_timer_running_transitions','methods',None,'runtime_observed'),
  ('lua-timer-mutators','m0-installed-lua-timer-mutators.json','installed_lua_timer_mutators','methods',None,'runtime_observed'),
+ ('editor-biomes','m0-installed-editor-biome-palettes.json','installed_static_editor_biome_palettes','biomes','name','runtime_observed'),
+ ('biome-selection','m0-installed-biome-selection.json','installed_biome_selection_metadata','methods',None,'runtime_observed'),
+ ('biome-assets','m0-installed-biome-assets.json','installed_serialized_biome_index','biomes','name','runtime_observed'),
+ ('biome-materials','m0-installed-biome-materials.json','installed_serialized_biome_material_metadata','biomes','name','runtime_observed'),
+ ('terrain-uv','m0-installed-terrain-uv.json','installed_packed_terrain_uv_metadata','methods',None,'runtime_observed'),
+ ('lua-terrain-binding','m0-installed-lua-terrain-binding.json','installed_lua_terrain_enum_binding_metadata','methods',None,'runtime_observed'),
+ ('column-surfaces','m0-installed-column-surfaces.json','installed_column_surface_metadata','methods',None,'runtime_observed'),
+ ('lua-terrain-settings','m0-installed-lua-terrain-settings.json','installed_lua_terrain_settings_bridge_metadata','methods',None,'runtime_observed'),
+ ('brush-size','m0-installed-brush-size.json','installed_base_brush_size_metadata','methods',None,'runtime_observed'),
+ ('brush-highlight','m0-installed-brush-highlight.json','installed_brush_highlight_consumers_metadata','methods',None,'runtime_observed'),
+ ('terrain-atlas','m0-installed-terrain-atlas.json','installed_serialized_terrain_atlas_metadata','entries','id','runtime_observed'),
+ ('atlas-lookup','m0-installed-atlas-lookup.json','installed_atlas_lookup_metadata','methods',None,'runtime_observed'),
+ ('atlas-classification','m0-installed-atlas-classification.json','installed_atlas_classification_metadata','methods',None,'runtime_observed'),
 ]
 SHA=re.compile(r'^[0-9a-f]{64}$')
 def unique_object(pairs):

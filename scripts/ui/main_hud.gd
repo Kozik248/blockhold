@@ -1263,3 +1263,10 @@ func _update_selection_explanation(workers: Array, snapshot: Dictionary) -> void
 	var summary: String = explanations[0] if not explanations.is_empty() else ""
 	if explanations.size() > 1: summary += "\nRóżne stany grupy - najedź na opis, aby poznać pozostałe."
 	unit_orders_panel.update_explanation(summary, "\n".join(explanations))
+
+func initial_view_obstacles()->Array[Rect2]:
+	var result:Array[Rect2]=[]
+	for panel:Variant in [_sidebar,blueprint_library_button,task_list_panel,unit_orders_panel,minimap,first_game_panel,_root.get_node("BottomBar"),get_node_or_null("../HUD/Panel")]:
+		if panel is Control and panel.is_visible_in_tree() and panel.size.x>0 and panel.size.y>0:
+			result.append(panel.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,panel.size))
+	return result

@@ -5,6 +5,7 @@ extends RefCounted
 ## Mesh creation and PhysicsServer3D RID uploads happen later on the main
 ## thread. Full-world data supplies neighbors across chunk seams.
 
+const Biome=preload("res://scripts/system/map_biome.gd")
 const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
 const Blocks = preload("res://scripts/economy/block_catalog.gd")
 const DIMENSIONS := Integrity.DIMENSIONS
@@ -124,7 +125,7 @@ static func build_arrays(data: PackedByteArray, rotations: Dictionary,
 					var definition: Dictionary = special_arrays.get(absi(face), {})
 					var color: Color = definition.get("color", _terrain_color(absi(face) as Blocks.BlockType))
 					if absi(face) == Blocks.BlockType.DIRT and normal == Vector3.UP:
-						color = Blocks.GREEN_LIGHT
+						color = Biome.top_color(rotations.get("__biome",Biome.DEFAULT))
 					for k in range(4):
 						normals.append(normal)
 						colors.append(color)

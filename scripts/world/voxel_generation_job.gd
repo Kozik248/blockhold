@@ -1,5 +1,7 @@
 extends RefCounted
 ## Owns private voxel buffers. No Nodes, scene references, Meshes or physics RIDs.
+const Biome=preload("res://scripts/system/map_biome.gd")
+var map_biome:String=Biome.DEFAULT
 const Layouts = preload("res://scripts/world/world_map_layout.gd")
 var map_layout:String = Layouts.SINGLE
 const Definition=preload("res://scripts/system/map_definition.gd")
@@ -61,13 +63,14 @@ func take_result() -> Dictionary:
 	return result
 
 
-func configure_custom_map(raw:PackedByteArray,definition:Dictionary)->Error:
+func configure_custom_map(raw:PackedByteArray,definition:Dictionary,biome:String=Biome.DEFAULT)->Error:
 	var validation:Dictionary=Definition.inspect(raw,definition)
-	if not validation.valid:return ERR_INVALID_DATA
+	if not validation.valid or not Biome.valid(biome):return ERR_INVALID_DATA
 	_mutex.lock()
 	if _generation_started:
 		_mutex.unlock()
 		return ERR_BUSY
+	map_biome=biome
 	_custom_terrain=raw.duplicate()
 	_custom_definition=definition.duplicate(true)
 	_mutex.unlock()
@@ -120,7 +123,7 @@ func _generate_island_thread() -> void:
 				if is_cancelled():
 					return
 				var origin := Vector3i(x, y, z)
-				var geometry := Mesher.build(voxels, {}, special_arrays, origin, origin + Vector3i.ONE * CHUNK_SIZE)
+				var geometry := Mesher.build(voxels, Biome.render_snapshot(map_biome), special_arrays, origin, origin + Vector3i.ONE * CHUNK_SIZE)
 				if not geometry.surfaces.is_empty():
 					chunks[origin / CHUNK_SIZE] = geometry
 	_mutex.lock()

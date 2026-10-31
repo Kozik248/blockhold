@@ -1,0 +1,25 @@
+extends "res://tests/map_sculpt_input_test.gd"
+const Models=preload("res://tests/map_object_preview_test.gd")
+func run()->void:
+ var cursor:Vector2i=DisplayServer.mouse_get_position();root.size=Vector2i(1280,720)
+ var settings:Node=root.get_node("SettingsManager");var previous:Dictionary=settings.get_settings()
+ change_scene_to_file("res://scenes/main_menu.tscn");await frames(8)
+ var editor:Node=current_scene.get_node("TerrainEditor");editor.open_editor();var preview:Node=editor.get_node("MapPreview");var data:Dictionary=Models.model_fixture()
+ for factor:float in [0.75,1.0,1.25,1.5]:
+  var values:Dictionary=previous.duplicate(true);values.window_mode=2;values.resolution=Vector2i(1280,720);values.ui_scale=factor;settings.apply_settings(values,false);await frames()
+  editor.draft.configure(data.raw,data.metadata);editor.refresh();await click(preview.open_button);await wait_preview(preview)
+  await pick(preview.sculpt_mode,0);preview.model_toggle.button_pressed=true;preview.center=Vector3(52.5,21,52.5);preview.distance=17;preview._update_camera();await frames()
+  check(preview.objects.visible and preview.objects.object_count==7 and preview.objects.mesh_instance_count==18,"native orbit displays existing art for seven authored objects")
+  check(root.get_visible_rect().encloses(preview.model_toggle.get_global_rect()),"object-art toggle fits supported UI scale")
+  await RenderingServer.frame_post_draw
+  check(root.get_texture().get_image().save_png("res://output/map-object-preview-models-"+str(int(factor*100))+".png")==OK,"actual existing object-art editor image saved")
+  await click(preview.model_toggle);check(not preview.objects.visible and preview.marker_count==9,"native toggle hides static art while retaining metadata pins")
+  await click(preview.model_toggle);check(preview.objects.visible,"native toggle restores static object art")
+  await pick(preview.sculpt_mode,4);check(not preview.objects.visible and preview.model_toggle.disabled,"native editing reveals unobscured surface and marker pins")
+  await pick(preview.marker_selector,5);await native_sculpt(preview,Vector3(55.5,21,55.5))
+  check(editor.draft.definition_snapshot().trees.has([55,20,55]),"native marker edit still uses terrain ray with object art disabled")
+  await pick(preview.sculpt_mode,0);check(preview.objects.visible and preview.objects.object_count==8,"native orbit refreshes changed object list")
+  await history(preview,false);check(preview.objects.object_count==7 and editor.draft.definition_snapshot()==data.metadata,"native shared Undo restores object preview and exact metadata")
+  check(editor.draft.snapshot()==data.raw,"native object viewing and marker editing preserve terrain bytes")
+  await click(preview.close_button)
+ settings.apply_settings(previous,false);DisplayServer.warp_mouse(cursor);finish()
