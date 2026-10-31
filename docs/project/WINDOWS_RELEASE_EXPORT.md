@@ -1,6 +1,96 @@
 # Lokalny eksport Windows x86_64
 
-## Aktualny pakiet651
+## Aktualny pakiet722v2 - 30.10.2026
+
+[EXE](../../output/builds/windows/reset42-windows722-authored-view-v2/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset42-windows722-authored-view-v2/reset42-windows722-authored-view-v2.zip), [odbiór](../../output/reset42-windows722-release-acceptance.json).538CPU576GPU390PCK,12 klatek zwykłego startu i37 obrazów treści (13 bezpośrednio obejrzanych,24 identyczne z718). Własna paleta biomu oraz początkowy obszar mapy mieszczą się poza rzeczywistymi panelami HUD przy75/100/125/150% skali.
+
+Cały skrypt718 i jego asercje zachowano. Pierwszą nieudaną wersję nowej mapy testowej bez kamienia zachowano; v2 poprawia wyłącznie tę mapę, bez zmian runtime722 lub osłabienia walidacji. Sprawdzono wszystkie źródła, UID, SHA/CRC ZIP/PCK i obrazów, noty oraz audio. Pełna natywna macierz722 jest osobna:508/509, z nieudanym naturalnym uzbrojeniem pierwszego obrońcy. Brak odbioru czystego drugiego komputera, pełnych partii i całego planu. Pakiet nie jest publikowany.
+
+## Historyczny pakiet714 — 30.10.2026
+
+[EXE](../../output/builds/windows/reset41-windows714-generated-project-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset41-windows714-generated-project-v1/reset41-windows714-generated-project-v1.zip), [odbiór](../../output/reset42-windows714-release-acceptance.json).290CPU318GPU386PCK,12klatek zwykłego startu i27obrazów (15obejrzanych bezpośrednio,12identycznych z709). Zachowano cały wcześniejszy skrypt709, w tym oryginalną asercję transformacji modeli.
+
+Generuj z ziarna tworzy pełny edytowalny archipelag w tle; potwierdzenie zamraża dane, anulowanie chroni Redo. W skompilowanym pakiecie sprawdzono zapis/odczyt,3D, rzeczywistą próbę wygenerowanego terenu, czterech cywilów, izolację zapisów i dokładny powrót. Wszystkie źródła, UID, wpisy ZIP/PCK, logi, obrazy, noty i audio sprawdzono SHA/CRC. Brak publikacji, czystego drugiego komputera, pełnej partii i ukończenia całego planu. Zakończona macierz709500/500 jest osobna od nowej714503.
+
+## Historyczny pakiet705 - 30.10.2026
+
+[EXE](../../output/builds/windows/reset40-windows705-sampling-feedback-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset40-windows705-sampling-feedback-v1/reset40-windows705-sampling-feedback-v1.zip), [odbiór](../../output/reset40-windows705-release-acceptance.json).246CPU268GPU,380wpisów PCK,12klatek zwykłego startu i21obrazów o sprawdzonej treści (13 bezpośrednio obejrzanych,8 identycznych z wcześniejszym odbiorem).
+
+Pobierz materiał wybiera materiał dokładnie wyświetlanego terenu po puszczeniu myszy, synchronizuje obie palety i zachowuje historię. Faktyczne nieudane próby map z brakiem dostępnego drzewa i rozdzielonymi startami pokazują konkretne wskazówki oraz powrót do tego samego szkicu. HUD jest ukryty podczas ładowania i błędu, a widoczny w działającej partii i pod pauzą. Zachowano wcześniejsze kontrole skryptu i oryginalną asercję wysokości modeli.
+
+Wszystkie źródła, wpisy ZIP, raporty, obrazy, dwanaście klatek i noty audio porównano SHA/CRC. Brak publikacji, czystego drugiego komputera, całej aktualnej macierzy497 i zamknięcia planu. SHA256 ZIP: `b05b9ad5d9d19b5fe02e43c0b43aec4b4c1a1dff649f946325e0c5aae8a70446`.
+
+## Historyczny pakiet699 - 30.10.2026
+
+[EXE](../../output/builds/windows/reset40-windows699-scene-transforms-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset40-windows699-scene-transforms-v1/reset40-windows699-scene-transforms-v1.zip), [odbiór](../../output/reset40-windows699-release-acceptance.json).201CPU219GPU,380 wpisów PCK,12 klatek zwykłego startu,17 obrazów o sprawdzonej treści (11 obejrzanych bezpośrednio,6 identycznych z wcześniejszym odbiorem).
+
+Binary SceneState zapisuje transform zamiast osobnych position/rotation/scale. Poprawiony czytnik zachowuje pełny transform bez tworzenia encji. Oryginalna asercja wysokości pozostała: skompilowana korona23.90, poprzednio22.66. Wszystkie osiem narożników modeli mieści się w kamerze. Nieudane698v1/v2/v3 zachowano; nie osłabiono asercji.
+
+Pakiet obejmuje modele i wcześniejsze pędzle/znaczniki; poprzedza skróty701. Pełne701/493, czysty drugi komputer, FPS i cały plan pozostają osobne. Wszystkie wpisy ZIP/raporty/obrazy/noty audio zweryfikowane SHA/CRC.
+
+## Historyczny pakiet695 - 29.10.2026
+
+[Uruchom](../../output/builds/windows/reset39-windows695-brush-feedback-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset39-windows695-brush-feedback-v1/reset39-windows695-brush-feedback-v1.zip), [odbiór](../../output/reset39-windows695-release-acceptance.json).
+
+695 źródeł,186 kontroli CPU/203GPU,378 wpisów PCK,12 klatek zwykłego startu i16 obrazów o sprawdzonej treści (7 obejrzanych teraz,9 identycznych z poprzednim odbiorem). Wcześniejsze114/127 kontroli zachowano w całości. Skompilowana wersja sprawdza wizualny podgląd pędzla bez zmiany szkicu przed puszczeniem LPM, wszystkie rodzaje znaczników i cztery starty cywilów, wspólną historię, rzeźbienie, dwa szybkie gesty z osobnymi Undo/Redo, dokładną wyświetlaną siatkę, przenośny projekt, przesuwanie kamery i dopasowanie wszystkich narożników. Natywne gesty w czterech skalach mają osobny odbiór8CPU5GPU w źródłach.
+
+Wszystkie wpisy ZIP, raporty, klatki i dołączone informacje o audio/zmianach porównano skrótami i CRC. Zwykły pakiet nie zawiera instrumentacji; testowany plik wykonywalny jest identyczny w normalnym i instrumentowanym wariancie. Bez publikacji, czystego drugiego komputera, pomiaru FPS ani potwierdzenia całej trwającej macierzy486 lub całego planu.
+
+SHA256 ZIP: `38962980281058713cd8d99ed12938b2a93f9477be2bbba201572ef53e70e8d4`.
+
+## Historyczny pakiet692 - 29.10.2026
+
+[Uruchom](../../output/builds/windows/reset39-windows692-spatial-markers-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset39-windows692-spatial-markers-v1/reset39-windows692-spatial-markers-v1.zip), [odbiór](../../output/reset39-windows692-release-acceptance.json).
+
+692 źródeł,175 kontroli CPU/191GPU,376 wpisów PCK,12 klatek zwykłego startu i15 faktycznie obejrzanych obrazów. Wcześniejsze114/127 kontroli zachowano w całości. Skompilowana wersja sprawdza wszystkie rodzaje znaczników i cztery starty cywilów, wspólną historię, rzeźbienie, dwa szybkie gesty z osobnymi Undo/Redo, dokładną wyświetlaną siatkę, przenośny projekt, przesuwanie kamery i dopasowanie wszystkich narożników. Natywne gesty w czterech skalach mają osobne odbiory: rzeźbienie6908CPU5GPU oraz znaczniki6924CPU4GPU.
+
+Wszystkie wpisy ZIP, raporty, klatki i dołączone informacje o audio/zmianach porównano skrótami i CRC. Zwykły pakiet nie zawiera instrumentacji; testowany plik wykonywalny jest identyczny w normalnym i instrumentowanym wariancie. Bez publikacji, czystego drugiego komputera, pomiaru FPS ani potwierdzenia całej trwającej macierzy486 lub całego planu.
+
+SHA256 ZIP: `79391bdf4cfb3ad4fe5fe024d8e7a1e83bb25421a3ab803f59bb6e9e0e8d9d30`.
+
+## Historyczny pakiet690v2 - 29.10.2026
+
+[Uruchom](../../output/builds/windows/reset38-windows690-material-return-v2/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset38-windows690-material-return-v2/reset38-windows690-material-return-v2.zip), [odbiór](../../output/reset39-windows690-material-return-release-acceptance.json).
+
+690 źródeł,140 kontroli CPU/155GPU,376 wpisów PCK,12 klatek zwykłego startu i14 faktycznie obejrzanych obrazów. Wcześniejsze114/127 kontroli zachowano w całości. Skompilowana wersja sprawdza rzeźbienie, dwa szybkie gesty z osobnymi Undo/Redo, dokładną wyświetlaną siatkę, przenośny projekt, przesuwanie kamery i dopasowanie wszystkich narożników. Natywne gesty w czterech skalach mają osobny odbiór8CPU5GPU w źródłach.
+
+Wszystkie wpisy ZIP, raporty, klatki i dołączone informacje o audio/zmianach porównano skrótami i CRC. Zwykły pakiet nie zawiera instrumentacji; testowany plik wykonywalny jest identyczny w normalnym i instrumentowanym wariancie. Bez publikacji, czystego drugiego komputera, pomiaru FPS ani potwierdzenia całej trwającej macierzy484 lub całego planu.
+
+SHA256 ZIP: `413c36f9c4acd499b1a8714115961f3d1727dc99db75339af7e3f787b231f505`.
+
+## Historyczny pakiet690v1 - 29.10.2026
+
+[Uruchom](../../output/builds/windows/reset38-windows690-spatial-editor-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset38-windows690-spatial-editor-v1/reset38-windows690-spatial-editor-v1.zip), [odbiór](../../output/reset38-windows690-release-acceptance.json).
+
+690 źródeł,139 kontroli CPU/154GPU,376 wpisów PCK,12 klatek zwykłego startu i14 faktycznie obejrzanych obrazów. Wcześniejsze114/127 kontroli zachowano w całości. Skompilowana wersja sprawdza rzeźbienie, dwa szybkie gesty z osobnymi Undo/Redo, dokładną wyświetlaną siatkę, przenośny projekt, przesuwanie kamery i dopasowanie wszystkich narożników. Natywne gesty w czterech skalach mają osobny odbiór8CPU5GPU w źródłach.
+
+Wszystkie wpisy ZIP, raporty, klatki i dołączone informacje o audio/zmianach porównano skrótami i CRC. Zwykły pakiet nie zawiera instrumentacji; testowany plik wykonywalny jest identyczny w normalnym i instrumentowanym wariancie. Bez publikacji, czystego drugiego komputera, pomiaru FPS ani potwierdzenia całej trwającej macierzy484 lub całego planu.
+
+SHA256 ZIP: `3b4a6889817cc5b060a46655a487bb9cd4b74d42b29c95210b83af68a8233542`.
+
+## Historyczny pakiet680 — 29.10.2026
+
+[Uruchom](../../output/builds/windows/reset37-windows680-map-browser-brush-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset37-windows680-map-browser-brush-v1/reset37-windows680-map-browser-brush-v1.zip), [odbiór](../../output/reset37-windows680-release-acceptance.json).
+
+680 źródeł,114 kontroli CPU/127GPU,372 wpisy PCK,12 klatek zwykłego startu i12 obejrzanych obrazów z całego odbioru. Pakiet zawiera przeglądarkę map ze skanowaniem w tle i stronicowaniem, odmowę wczytania pliku zmienionego po wyborze, pędzle kwadratowe/okrągłe i jednokrokowe cofanie/ponawianie całego pociągnięcia. Powrót z próby przywraca także pędzel i historię. Zwykły zapis/odczyt, restart oraz profile generowanych map zachowują wcześniejsze kontrole.
+
+Test eksportu wywołuje skompilowane kontrolery i rzeczywisty wątek skanowania; natywne kliknięcia w czterech skalach są odebrane osobno w projekcie. Wymiary pędzli1/3/5/7 komórek są autorskimi ograniczeniami obecnego edytora warstwowego, nie zmierzonymi wymiarami referencji. Biomy i pełny zakres rzeźbienia3D pozostają otwarte.
+
+Wszystkie pliki ZIP, raporty i klatki sprawdzono sumami oraz CRC archiwum; informacje o zmianach i pochodzeniu audio są dołączone i porównane z zamrożonym źródłem. Zwykły PCK nie zawiera instrumentacji testu eksportu. Bez publikacji, testu drugiego komputera, pomiaru FPS i potwierdzenia całej macierzy476 lub całego planu.
+
+SHA256 ZIP: `9098b206d3942a34e6387531cd3a1887404c15cc606ff366576fa48503764c78`.
+
+
+## Historyczny pakiet672 — 29.10.2026
+
+[Uruchom](../../output/builds/windows/reset36-windows672-map-project-v2/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset36-windows672-map-project-v2/reset36-windows672-map-project-v2.zip), [odbiór](../../output/reset36-windows672-release-acceptance.json).
+
+672 źródła,101 kontroli CPU/112 GPU,366 wpisów PCK,12 klatek startu i10 obejrzanych obrazów. Skompilowany projekt mapy zachowuje teren i metadane w JSON. Testuj mapę uruchamia własny świat; powrót przywraca ten sam szkic i historię. Próba odrzuca zapis/odczyt rozgrywki i autosave. Zwykły zapis, odczyt i restart pozostają sprawdzane osobno. Test eksportu wywołuje kontrolery; natywne kliknięcia objęto osobnym odbiorem7CPU3GPU.
+
+SHA256 ZIP: `dbd458161b916fc1d947a27e144c99f2d961019c345169e202bb615879a9d6dc`. Wszystkie pliki ZIP i dowody sprawdzone sumami oraz CRC, informacje o zmianach i audio dołączone. Bez publikacji, testu drugiego komputera, pomiaru FPS ani potwierdzenia całego planu. Pierwotny eksportv1 zakończył101 kontroli funkcjonalnych, lecz wykrył błąd odroczonego fokusu po natychmiastowym przejściu scen w teście; zachowany. V2 czeka3 klatki po zamknięciu edytora, bez zmian kodu gry.
+
+
+## Historyczny pakiet651
 
 [Uruchom](../../output/builds/windows/reset35-windows651-current-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset35-windows651-current-v1/reset35-windows651-current-v1.zip), [odbiór](../../output/reset36-windows651-release-acceptance.json).
 
@@ -177,3 +267,12 @@ Wydanie powstało z czystego drzewa bez cache. Pierwszy V1 zachowuje rzeczywist�
 Weryfikacja jest lokalna GTX1650/D3D12; test drugiego komputera i naturalne zwycięstwo pozostają otwarte. Domyślne przygotowanie300s, przerwy60s, fale2/4/6 pozostały takie same. Starszy592V1 oraz pakiety588/579 i wcześniejsze zachowano.
 
 <!-- reset25-release-current:end -->
+
+
+## Window39 current698 reconciliation
+
+Native698 static own object art is accepted4CPU4GPU: orbit-only Models checkbox, seven authored objects/eighteen mesh instances/twelve shared groups; edit modes use pins. No actor scene instantiation, AI or colliders; fitting uses logical marker positions instead of headless renderer readback. Native695 brush feedback is accepted4CPU4GPU: green add/red remove/yellow paint prospective and held cells, release commits once, Escape cancels; render-only feedback never mutates history. These are own Blockhold assets, not reference appearance.
+
+Latest verified standalone Windows remains695 (186CPU203GPU378PCK12normalframes16image content reviews), which includes brush feedback but predates698 object models. Compiled698v1 and diagnosticv2 fail one of200 CPU assertions: expected model top>23.8, observed22.66, despite strict enclosure and all projected corners passing. Under diagnosis; neither package is accepted. Original failures preserved.
+
+Inventory698490 is not490PASS. Full692486 remains separate/running; frozen690484/484 independently verified. M0 now767PythonPASS,41reports80sources; column metadata verified statically, active rendering and reference version unverified. No MapProjectv1 schema change.

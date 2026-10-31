@@ -924,3 +924,59 @@ CPU CI30: zachowano wcześniejsze28 zestawów i dodano map_preset_reason_test or
 Laboratorium: końcowy limit testu240→480s po dwóch zwykłychLoad; prędkości/zasoby/asercje bez zmian. RED dostarczył28/35 i nadal przenosił następny składnik. GREEN38CPU/50GPU kończy oba produkty, sprawdza36oryginalnychID, zużycie, zapis/odczyt i rozbiórkę. Kod produkcyjny bez zmian; nie jest to pomiar referencji. output/reset35-laboratory-budget-acceptance.json.
 
 Kamieniołom: pasywne oznaczanie7 etapów zachowuje55s watchdog i wszystkie asercje. Świeża próba46/0 w37.92s. Nie ustala to przyczyny historycznego timeoutu; tamten FAIL pozostaje. Odbiór output/reset35-marker-stages-acceptance.json.
+
+CPU CI37: poprzednie30 zestawów zachowane,7 modeli/projektów map i próby edytora dodane. Pełny wrapper37/37 na zamrożonym672 przeszedł; hashe źródeł,UID,testów,wrappera,logi i archiwum zweryfikowane. Oba HoldPASS. output/reset37-fast-ci672-acceptance.json. Nie potwierdza pełnej471 ani GPU.
+
+CPU CI40: wszystkie wcześniejsze37 zestawów zachowano; dodano map_project_catalog_test,map_project_browser_test,terrain_brush_test. Pełny wrapper40/40 na zamrożonym680; hashe źródeł,UID,testów,wrappera,logi iZIP zweryfikowane. output/reset37-fast-ci680-acceptance.json. Nie potwierdza pełnej476 ani GPU.
+
+Okno38: rzeźbienie3D690 odebrane8CPU5GPU,52CPUray,40PNG hashów i21obejrzanych obrazów. Dodawanie tylkoAIR, erase/paint tylko istniejącego terenu, sześcian/kula1/3/5/7, wspólne64Undo/Redo i atomowy limit4096. Kamera obrót/pan/zoom/FOV-aspect-fit, zachowanie ujęcia po przebudowie. Początkowe promienie Jolt poza fazą fizyki odrzucono; kolejka poprawiona przechodziła7CPU5GPU, ale dodatkowyRED wykazał2 błędy dwóch kliknięć przed następną fizyką. Finalnie bezpieczny promień przechodzi dokładną wyświetlaną siatkę, zakończone gesty są synchroniczne, tylko przebudowy siatki łączą się w tle. Wszystkie stare raporty zachowano. output/reset38-spatial-sculpt-acceptance.json; pełny484 kontroler106372 uruchomiony osobno, nie wynik484PASS. MapProjectv1/metadane i gameplay bez migracji.
+
+Okno38 M0/M10: metadata materiałów3biomów: wspólny shader Castle Story/Terrain/Terrain 2 MultiTrans,10deklaracji,15Texture2D-lokatorów2048²/12mipów/DXT5. Main/Normal/Trans scale(1/16,-1/16), pozostałe(1,1), bez wniosku o układzie atlasu lub kolorze. PlayerSettingsbundle1.0/Unity5.6.5f1 nie dowodzą wersji gry1.1.10a.16nowych/721wszystkichPythonPASS, indeks38raportów80źródeł, powtórny odczyt identyczny. output/reset38-python-biome-materials-result.json. Nie kopiowano pikseli/programów shaderów/modeli ani zapisów. Główne690 bez zmiany runtime; pełny484 kontroler106372 trwa. Windows690 niezależnie odebrany139CPU154GPU376PCK12klatek14obrazów, output/reset38-windows690-release-acceptance.json; README wskazuje ten pakiet.
+
+
+Okno39: zamrożony przestrzenny690 zakończył pełną regresję484/484PASS (338CPU141GPU5long); niezależnie sprawdzono źródła, UID, części raportów, logi, skróty PNG i CRC/SHA archiwum. output/reset39-frozen690-full-verification.json. Poprawka zachowania materiału690 ma odrębny odbiór1CPU1GPU i Windows690v2140CPU155GPU (14 obejrzanych obrazów), output/reset39-windows690-material-return-release-acceptance.json. Nowe przestrzenne znaczniki692:4CPU4GPU,33PNG/8 nowych obejrzanych obrazów, output/reset39-spatial-markers-acceptance.json. Kryształ, cztery starty, drzewa, włókna, kotwy, wejście wrogów i usuwanie na górnej ścianie; wspólna historia i formatv1. Pełne486 oraz eksport692 uruchomiono oddzielnie, wynik jeszcze nieodebrany. M0:3 kompletne przepływy pakowanego UV i poleByte,12 nowych/733 wszystkichPythonPASS,39 raportów80 źródeł; aktywne powiązanie enumu i wygląd biomów nadal nieustalone. Cały plan pozostaje otwarty.
+
+
+## Window39 current698 reconciliation
+
+Native698 static own object art is accepted4CPU4GPU: orbit-only Models checkbox, seven authored objects/eighteen mesh instances/twelve shared groups; edit modes use pins. No actor scene instantiation, AI or colliders; fitting uses logical marker positions instead of headless renderer readback. Native695 brush feedback is accepted4CPU4GPU: green add/red remove/yellow paint prospective and held cells, release commits once, Escape cancels; render-only feedback never mutates history. These are own Blockhold assets, not reference appearance.
+
+Latest verified standalone Windows remains695 (186CPU203GPU378PCK12normalframes16image content reviews), which includes brush feedback but predates698 object models. Compiled698v1 and diagnosticv2 fail one of200 CPU assertions: expected model top>23.8, observed22.66, despite strict enclosure and all projected corners passing. Under diagnosis; neither package is accepted. Original failures preserved.
+
+Inventory698490 is not490PASS. Full692486 remains separate/running; frozen690484/484 independently verified. M0 now767PythonPASS,41reports80sources; column metadata verified statically, active rendering and reference version unverified. No MapProjectv1 schema change.
+
+
+M10/M11 okno40:699 naprawia pełny Transform3D skompilowanych modeli bez instancjonowania encji (5CPU4GPU); Windows699 niezależnie odebrany201CPU219GPU380PCK12klatek17obrazów, oryginalna asercja wysokości zachowana.701 dodaje wspólne skróty historii warstwy/3D, ochronę tekstu i anulowanie trzymanego gestu (4CPU4GPU, cztery skale i obrazy). Zamrożony692486/486PASS niezależnie sprawdzony; nowy pełny701493 dopiero trwa. M0 pozostaje767Python/41raportów80źródeł; cały plan otwarty.
+
+
+Okno40 dalsze M10/M11:705 pobiera materiał z dokładnie wyświetlanej siatki bez zużywania historii (4CPU4GPU, cztery nowe obejrzane obrazy);703 pokazuje konkretne naprawy po dwóch rzeczywistych porażkach mapy i ukrywa HUD/tooltip w ładowaniu (4CPU2GPU,12obrazów8bezpośrednio+4identyczne). Wstępne porażki i pierwsze zielone wyniki z wykrytą wadą wizualną zachowano. Windows705 niezależnie odebrany246CPU268GPU380PCK12klatek21obrazów. Bieżący497 to tylko inwentarz; pełny starszy701493 nadal trwa. M0:797Python/43raporty80źródeł, bez przypisania px do średnicy wokseli lub niepotwierdzonej wersji referencji. Kandydat709 zapisuje jawne reguły próby w odrębnym formaciev2, ale jeszcze nie jest odebrany ani wdrożony do głównego kodu.
+
+
+### Okno40 — kandydat709, stan częściowy
+
+Opcjonalne reguły próby projektu są zamrożone w output/reset40-map-project-rules-numeric-manifest.json.8 zestawów CPU przeszło;5GPU kończy się kolejno pod wspólną blokadą. Osiem rzeczywistych obrazów nowego selektora w skalach75/100/125/150% obejrzano. Początkowy kandydat miał2PASS6FAIL z powodu numerycznego JSON i typowanego Array.has; wszystkie porażki i wtórne ScriptErrors zachowano. Poprawiona walidacja nadal odrzuca boolean, ułamki, obce profile i nadmiarowe pola. Bez jawnego wyboru pozostaje dokładny formatv1; jawny wybór korzysta z v2. Nie oznacza to ukończenia M10. Eksport reset40-windows709-project-rules-v1 jest osobnym kandydatem; README pozostaje przy odebranym705. Weryfikator przyszłego odbioru: .godot/accept_reset40_map_project_rules.py, uruchomić dopiero po5/5GPU.
+
+
+### Odbiór709 — reguły próby projektu
+
+Zakończono8CPU5GPU i przegląd8 nowych rzeczywistych obrazów. Źródła709, UID658, części raportów, logi, obrazy oraz ZIP sprawdzono niezależnie; pierwotne1RED i kandydat2PASS6FAIL zachowano z wtórnymi ScriptErrors. Raport output/reset40-map-project-rules-acceptance.json.500 jest tylko inwentarzem347CPU148GPU5długich. Skompilowany709v2 ma271CPU PASS; GPU, normalny start i niezależny odbiór są osobne. README705 pozostaje aktualnym odebranym pakietem. M10 i cały plan nadal otwarte.
+
+
+### Okna41/42 — generator714 i pełny709
+
+714 tworzy edytowalny projekt z istniejącego ziarna/układu bez zmiany parametrów generatora. Potwierdzenie, praca w tle, anulowanie z zachowaniem Redo, ochrona nowszego szkicu, pełne znaczniki, plik/3D/rzeczywista próba i powrót odebrane7CPU4GPU/16obrazów; output/reset42-generated-project-acceptance.json. Windows714 odebrany290CPU318GPU386PCK12klatek27obrazów. Pełny starszy709 zakończył500/500PASS i ma niezależną weryfikację źródeł/UID/raportów/logów/PNG/ZIP: output/reset42-frozen709-full-verification.json. Nowa pełna714503 (349CPU149GPU5długich) kontroler107540 trwa osobno;503 to jeszcze nie503PASS. M0:811Python44raporty80źródeł,7pełnych przepływów podglądu i10typów pól; lokalna skala i parametr _Radius nie dowodzą śladu w świecie. Wbudowany atlas level20 pozostaje eksploracją. Cały M10 i plan pozostają otwarte.
+
+
+2026-10-30 window42 M0:852Python PASS,46 accepted metadata reports,82 fingerprinted sources. Report45 reads selected level20 AtlasComponent116 (592bytes,15 terrain rows,12 VisualEntry descriptors,padding2048/8/0); report46 verifies15 complete lookup/cache/callback method flows and22 typed fields. No texture pixels, shader behavior, active runtime atlas or1.1.10a claim. Acceptance output/reset42-python-atlas-lookup-result.json; earlier evidence preserved. Native714503 matrix remains separate and running. Candidate718 original Blockhold surface palettes are not yet accepted/promoted.
+
+
+2026-10-30 window42 MAIN718 accepted:6CPU3GPU24newactualimages; original prototype upper Dirt palettes Lato/Pustynia/Zima, strict projectv3/sourcev2 and exact default legacy envelopes. Real private save restore/corrupt preflight, frozen file/browser/3D/trial/return, unchanged physics and other colors. Windows718 independently318CPU352GPU388PCK12normalframes33contentimages(20direct13exact-byte714), source/PCK/harness/PNGCRC+decoded scanlines/ZIPCRC+allentrySHA verified. Acceptance output/reset42-biome-caps-acceptance.json and output/reset42-windows718-release-acceptance.json. Full714503 remains separate and running; current718506 inventory only. Camera occlusion found at125/150has separate722 candidate, no main promotion yet. No fullbiome/referencepixel/secondPC/fullparty/M10/wholeplan claim.
+
+
+2026-10-30 window42 MAIN722 accepted6CPU3GPU34imageintegrity(18direct16exact-byte718): actual authored starter neighborhood frames into largest HUD-free rectangle at75/100/125/150percent, frustum math and manual-target guard. No procedural overview, physics/source/palette/save-isolation changes. output/reset42-authored-view-acceptance.json. Initial mixed-indent parser failure preserved. Windows722v1newfixture lacked Stone and preflight correctly refused start;v2same runtime corrects onlyfixture, acceptance pending. Windows718 independently accepted remains current package. Full714503running, latest722509queued on original714handle+creationtime+terminal report guard. No fullbiome/M10/wholeplan claim.
+
+
+Window42 quota stop: primary91used/9remaining, nextresume2026-10-30T16:19:24Z. MAIN722 native6CPU3GPU accepted; Windows722v2builder terminal538CPU576GPU but independent acceptance still pending, README718 retained.13changed smoke images viewed/23same718 verified; normal frames/source/PCK/ZIP remain gated. M0 classification873Python47reports82sources independently accepted. Full714503 running; full722509 waits original714handle+creationtime+terminal report. All jobs/results retained; wholeplan remains open.
+
+
+2026-10-30 Window43 MAIN724 accepted14CPU(includes one natural long)6GPU,6direct actualPNG reviews. Deterministic same-final-fixture oldruntimeRED10/2; finalCPU14/0 GPU15/0. NaturalCPU128/0 GPU125/0 at original bounds/speed/no grants, exact sword244/246 and originalactorIDs preserved. Typed failed observation fixture and initial inferredbool import failure retained. Full714503 independently allPASS; full722508/509 independently verified with originalfailure diagnostics. Full724511 and Windows724 running, no full511/export724/wholeplan claim.

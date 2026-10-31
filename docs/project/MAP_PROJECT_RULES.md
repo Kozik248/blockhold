@@ -1,0 +1,13 @@
+# Reguły próby projektu mapy
+
+Stan: kod709 odebrany8CPU5GPU; osiem nowych rzeczywistych obrazów w czterech skalach obejrzano. Raport: `output/reset40-map-project-rules-acceptance.json`. Inwentarz500 nie oznacza pełnego500PASS. Ostatni odebrany pakiet Windows705; kandydat709v2 ma271CPU PASS, GPU i niezależny odbiór pozostają otwarte.
+
+W edytorze pole **Reguły próby** pozwala wybrać Z menu gry, Sandbox, Invasion / Standard lub Invasion / Trening. Z menu gry zachowuje dotychczasowe zachowanie. Jawny wybór dotyczy tylko próby tej mapy; po powrocie zwykłe menu zachowuje wcześniejszy tryb i profil. Zmiana selektora należy do tej samej chronologicznej historii co teren i znaczniki. Cofnij i Ponów aktualizują też wyświetlony wybór.
+
+Projekt bez jawnych reguł zachowuje dokładnie `blockhold.map-project`, version1 i cztery pola: format, version, terrain, definition. Projekt z jawnymi regułami używa version2 i piątego pola rules. Nie rozszerzamy po cichu formatu1. Rules ma dokładnie mode i profile. Tryby0 i1 oznaczają istniejące Sandbox i Invasion; profile to istniejące standard.v1 albo training.v1. Sandbox wymaga standard.v1. Boolean, ułamek, obcy tryb/profil, dodatkowe pola i brak rules w wersji2 są odrzucane. Pełne wartości JSON1.0/2.0 są sprawdzane numerycznie i normalizowane; nie używać typowanego Array.has do sprawdzania wersji liczbowej.
+
+Nie ma tu parametrów dowolnego skryptu, jednostek ani stanu partii. Terrain i Definition przechodzą swoje wcześniejsze walidacje. Import dawnego projektu lub TerrainDocument usuwa poprzedni jawny wybór. Niepoprawny import zachowuje bieżący szkic i historię. Obsługa starszych wersji Blockhold przez czytnikv2 nie oznacza, że stary program wczyta nowe projektyv2.
+
+Otwarcie zapisu zamraża razem teren, znaczniki i reguły. Późniejsza zmiana selektora przed callbackiem nie zmienia zapisywanej wersji. Przeglądarka ponownie odczytuje plik i sprawdza SHA przed wczytaniem; samo pojawienie się projektu na liście nie potwierdza jego grywalności. Ochrona aktywnego profilu, rozszerzenia.json, plików.tmp i maksymalnego rozmiaru pozostaje obowiązkowa. Testy eksportu muszą zapisywać swoje pliki projektu w osobnym katalogu dowodów, poza aktywnym userdata — nie wolno osłabiać tej ochrony dla fixture.
+
+Próba korzysta z istniejących reguł sesji i dyrektora fal. Zaimportowany Trening jest sprawdzany podczas rzeczywistego startu przy menu ustawionym na Sandbox; jawny Sandbox przy menu Invasion. Próbny świat nie zapisuje zwykłej partii, a powrót oddaje dokładnie ten sam szkic, reguły i historię. To nie potwierdza pełnych partii, drugiego komputera, multiplayer ani nowych parametrów referencji Castle Story. Biomy i warstwa powierzchni wymagają dalszego osobnego kontraktu; cały M10 pozostaje otwarty.

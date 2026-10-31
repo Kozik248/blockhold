@@ -43,3 +43,53 @@ Pełne partie i balans, biomy, kilka osad, kooperacja/PvP, edytor wymiany zawart
 - Wczytywanie i eksport jawnego ziarna i układu mapy, z zachowaniem wybranego trybu, profilu i zapisów.
 
 - Przycisk Edytor otwiera osobny warstwowy szkic terenu: malowanie, usuwanie, wybór obszaru oraz cofanie i ponawianie pociągnięć. Szkic nie ma jeszcze trwałego zapisu na dysk ani uruchomienia jako partii.
+
+
+### Edytor własnych map i próba rozgrywki
+- Projekt mapy zapisuje teren i znaczniki, także nieukończone; import wcześniejszych plików terenu pozostaje dostępny.
+- Narzędzia kryształu, startów jednostek, roślinności i wejścia wrogów mają wspólną historię cofania.
+- Testuj mapę uruchamia własny świat; powrót przywraca projekt i historię. Próba nie korzysta z zapisów rozgrywki.
+- Główny kryształ korzysta z kompletnej sceny wizualnej. Błędna mapa pokazuje powód i pozwala wrócić do edytora.
+
+
+### Przeglądarka i pędzle edytora
+- Lokalne projekty map można przeglądać według nazw, odświeżać i wczytywać; pliki odczytywane są w tle na kolejnych stronach. Zmieniony plik wymaga ponownego wyboru.
+- Kwadratowe i okrągłe pędzle przyspieszają malowanie warstw. Całe pociągnięcie ma jeden krok cofania/ponawiania.
+- Powrót z próby mapy przywraca także wybrany pędzel; nakładające się znaczniki są widoczne jednocześnie.
+- Odroczony fokus po zamknięciu edytora sprawdza, czy menu nadal należy do drzewa sceny.
+
+29.10.2026: edytor mapy otrzymał odczytowy podgląd3D całego szkicu ze znacznikami, obrotem, przybliżeniem i powrotem do edycji warstwy. Aktualny pakiet Windows680 poprzedza tę zmianę.
+
+29.10.2026: przestrzenne dodawanie, usuwanie i malowanie terenu, sześciany/kule oraz wspólne Cofnij/Ponów z warstwą. Szybkie pociągnięcia mają osobne kroki historii; kamera ma przesuwanie ŚPM i dopasowanie całej mapy. Dotychczasowy format projektów pozostaje obsługiwany.
+
+
+2026-10-29 window38: TestMap return now preserves selected terrain material (Ruda fixture), alongside brush/tool/view. RED1 failing CPU suite; GREEN1CPU +1GPU passed,25CPU/29GPU checks,4 PNG hashes and returned editor visually reviewed. Acceptance: output/reset38-material-return-acceptance.json; current690 material-return manifest/sourceZIP. Frozen full484 and accepted Windows690v1 predate this two-file patch; no claim of full matrix/export coverage for it. Whole plan remains open.
+
+29.10.2026: edytor3D pozwala ustawić kryształ, cztery starty cywilów, drzewa, włókna, kotwy i wejście wrogów na górnej ścianie terenu. Wspólne cofanie i format MapProjectv1; znaczniki pozostają kolorowymi punktami. Odbiór źródeł692:4CPU4GPU, pełna historyczna regresja przestrzennego690:484/484PASS.
+
+29.10.2026: podgląd pędzla3D pokazuje przyszłe i trzymane komórki bez zmiany szkicu: zielone dodawanie, czerwone usuwanie, żółte malowanie. Zakończenie gestu zatwierdza pokazane zmiany; Esc anuluje. Odbiór źródeł695:4CPU4GPU, odrębny render-only MultiMesh z limitem4096.
+
+29.10.2026: w trybie Obracaj edytor3D pokazuje istniejące modele Blockhold: drzewa, włókna, kryształ i statyczne postaci na startach. Przełącznik Modele obiektów; edycja używa czytelnych znaczników. Bez instancjonowania AI i fizyki. Dopasowanie kamery uwzględnia pełne modele i logiczne pozycje znaczników także w headless. Odbiór698:4CPU4GPU.
+
+
+### 2026-10-30 - transformacje eksportu i historia edytora
+
+Podgląd własnych modeli odczytuje pełny Transform3D zapisany w skompilowanych scenach, zachowując położenie koron drzew i pozostałych części. Nadal nie tworzy encji ani kolizji. Edytor warstwy i3D obsługuje Ctrl+Z, Ctrl+Y oraz Ctrl+Shift+Z we wspólnej historii. Pola tekstowe zachowują własne Cofnij; otwarte operacje plików i przeglądarka blokują skróty projektu. Cofnięcie podczas trzymanego pociągnięcia najpierw je anuluje, a puszczenie myszy nie zatwierdza anulowanej zmiany.
+
+
+### 2026-10-30 - pobieranie materiału i naprawa mapy
+
+Tryb Pobierz materiał wybiera materiał widocznej komórki dopiero po puszczeniu myszy; aktualizuje obie palety bez zmiany projektu ani historii. Escape anuluje wybór. Nieudana rzeczywista walidacja mapy podaje wskazówkę dotyczącą drzew, kamienia lub rozdzielonych startów. Ekran błędu dopasowuje tekst do widoku i ukrywa HUD rozgrywki; powrót zachowuje dokładny szkic i historię.
+
+
+### 2026-10-30 - reguly proby przypisane do projektu mapy
+
+Projekt moze zapamietac Sandbox lub istniejacy profil Inwazji. Wybor dziala we wspolnej historii i przechodzi przez zapis, odczyt oraz przegladarke map. Domyslne Z menu gry zachowuje format1; jawne reguly korzystaja z wersji2. Proba nie zmienia ustawien zwyklej gry ani zapisow rozgrywki.
+
+
+### 2026-10-30 — edytowalny projekt z ziarna i układu
+
+Generuj z ziarna tworzy pełny teren, roślinność i znaczniki istniejącego układu bez uruchamiania partii. Potwierdzenie pokazuje zamrożone ziarno i układ; anulowanie zachowuje poprzedni szkic i historię. Praca odbywa się w tle, a nowsze zmiany szkicu chronią się przed spóźnionym wynikiem. Gotową mapę można zmienić, zapisać i uruchomić jako izolowaną próbę.
+
+
+Window42 MAIN718 accepted6CPU3GPU24newactualimages; Windows718318CPU352GPU388PCK. Original upper Dirt surface palettes Lato/Pustynia/Zima, strict portable projectv3/authored-sourcev2; exact old defaults, shared history, frozen file/browser/3D/trial and ordinary save restore; invalid restore atomic, physics unchanged. Fullbiomes and M10 remain open.
