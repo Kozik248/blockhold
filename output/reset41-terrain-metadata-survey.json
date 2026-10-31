@@ -1,0 +1,1361 @@
+[
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "type": "Brix.Engine.VoxelSurface",
+    "fields": [
+      {
+        "name": "value__",
+        "signature": "0608"
+      },
+      {
+        "name": "Empty",
+        "signature": "06119794"
+      },
+      {
+        "name": "Stone",
+        "signature": "06119794"
+      },
+      {
+        "name": "Brick",
+        "signature": "06119794"
+      },
+      {
+        "name": "Grass",
+        "signature": "06119794"
+      },
+      {
+        "name": "Sand",
+        "signature": "06119794"
+      },
+      {
+        "name": "Dirt",
+        "signature": "06119794"
+      },
+      {
+        "name": "Wood",
+        "signature": "06119794"
+      },
+      {
+        "name": "Plants",
+        "signature": "06119794"
+      },
+      {
+        "name": "Snow",
+        "signature": "06119794"
+      },
+      {
+        "name": "Iron",
+        "signature": "06119794"
+      },
+      {
+        "name": "Brimstone",
+        "signature": "06119794"
+      },
+      {
+        "name": "Boulder",
+        "signature": "06119794"
+      },
+      {
+        "name": "Crystal",
+        "signature": "06119794"
+      },
+      {
+        "name": "ThickGrass",
+        "signature": "06119794"
+      },
+      {
+        "name": "Clover",
+        "signature": "06119794"
+      }
+    ],
+    "methods": []
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "type": "Brix.Input.WorldEditor.BrushHighlight",
+    "fields": [
+      {
+        "name": "active",
+        "signature": "0602"
+      },
+      {
+        "name": "position",
+        "signature": "06118095"
+      },
+      {
+        "name": "DefaultBrushColor",
+        "signature": "06115d"
+      },
+      {
+        "name": "DesertBrushColor",
+        "signature": "06115d"
+      },
+      {
+        "name": "DefaultRemoverColor",
+        "signature": "06115d"
+      },
+      {
+        "name": "DesertRemoverColor",
+        "signature": "06115d"
+      },
+      {
+        "name": "CircleHighlight",
+        "signature": "061281d9"
+      },
+      {
+        "name": "SquareHighlight",
+        "signature": "061281d9"
+      },
+      {
+        "name": "_size",
+        "signature": "060c"
+      },
+      {
+        "name": "_circleRenderer",
+        "signature": "06128225"
+      },
+      {
+        "name": "_squareRenderer",
+        "signature": "06128225"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 1414904
+      },
+      {
+        "name": "get_Size",
+        "signature": "20000c",
+        "rva": 1414912
+      },
+      {
+        "name": "set_Size",
+        "signature": "2001010c",
+        "rva": 1414920
+      },
+      {
+        "name": "get_BrushColor",
+        "signature": "2000115d",
+        "rva": 1414984
+      },
+      {
+        "name": "set_BrushColor",
+        "signature": "200101115d",
+        "rva": 1415008
+      },
+      {
+        "name": "Start",
+        "signature": "200001",
+        "rva": 1415056
+      },
+      {
+        "name": "Update",
+        "signature": "200001",
+        "rva": 1415140
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "type": "Brix.Input.WorldEditor.GrassBrushSettings",
+    "fields": [
+      {
+        "name": "terrainType",
+        "signature": "0608"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 1415980
+      },
+      {
+        "name": "get_TerrainType",
+        "signature": "200008",
+        "rva": 1415996
+      },
+      {
+        "name": "set_TerrainType",
+        "signature": "20010108",
+        "rva": 1416004
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "type": "Brix.Input.WorldEditor.GrassBrush",
+    "fields": [
+      {
+        "name": "<>f__am$cache0",
+        "signature": "061512882503151180dd021188810815127d0211888111979802"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 1419160
+      },
+      {
+        "name": "get_brushSettings",
+        "signature": "200012b03c",
+        "rva": 1419168
+      },
+      {
+        "name": "set_brushSettings",
+        "signature": "20010112b03c",
+        "rva": 1419200
+      },
+      {
+        "name": "CreateSettings",
+        "signature": "200001",
+        "rva": 1419228
+      },
+      {
+        "name": "OnActionTerrain",
+        "signature": "200201151182390111809512adf4",
+        "rva": 1419244
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "signature": "200001",
+        "rva": 1419936
+      },
+      {
+        "name": "<OnActionTerrain>m__0",
+        "signature": "000202151180dd021188810815127d02118881119798",
+        "rva": 1419996
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "type": "Brix.Input.WorldEditor.RemoveGrassBrush",
+    "fields": [],
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 1425468
+      },
+      {
+        "name": "get_brushSettings",
+        "signature": "200012b03c",
+        "rva": 1425476
+      },
+      {
+        "name": "set_brushSettings",
+        "signature": "20010112b03c",
+        "rva": 1425508
+      },
+      {
+        "name": "CreateSettings",
+        "signature": "200001",
+        "rva": 1425536
+      },
+      {
+        "name": "OnActionTerrain",
+        "signature": "200201151182390111809512adf4",
+        "rva": 1425552
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "signature": "200001",
+        "rva": 1425800
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "type": "Brix.Input.WorldEditor.WorldGridController",
+    "fields": [
+      {
+        "name": "BoundsBuffer",
+        "signature": "06118095"
+      },
+      {
+        "name": "MinBounds",
+        "signature": "06118095"
+      },
+      {
+        "name": "MaxBounds",
+        "signature": "06118095"
+      },
+      {
+        "name": "defaultGridPosition",
+        "signature": "06118095"
+      },
+      {
+        "name": "DefaultBrushColor",
+        "signature": "06115d"
+      },
+      {
+        "name": "RemoverColor",
+        "signature": "06115d"
+      },
+      {
+        "name": "_renderer",
+        "signature": "06128225"
+      },
+      {
+        "name": "_activeByUser",
+        "signature": "0602"
+      },
+      {
+        "name": "_activeByBrush",
+        "signature": "0602"
+      },
+      {
+        "name": "_activeByUndersideMenu",
+        "signature": "0602"
+      },
+      {
+        "name": "_useHeightOverride",
+        "signature": "0602"
+      },
+      {
+        "name": "_heightOverride",
+        "signature": "0608"
+      },
+      {
+        "name": "_customGuide",
+        "signature": "061269"
+      },
+      {
+        "name": "_opacityByUser",
+        "signature": "060c"
+      },
+      {
+        "name": "_opacityByUndersideMenu",
+        "signature": "060c"
+      },
+      {
+        "name": "_opacityByCreateIsland",
+        "signature": "060c"
+      },
+      {
+        "name": "RefreshSignal",
+        "signature": "06128851"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 1431372
+      },
+      {
+        "name": "get_Active",
+        "signature": "200002",
+        "rva": 1431472
+      },
+      {
+        "name": "get_ActiveByUser",
+        "signature": "200002",
+        "rva": 1431508
+      },
+      {
+        "name": "set_ActiveByUser",
+        "signature": "20010102",
+        "rva": 1431516
+      },
+      {
+        "name": "get_ActiveByUndersideMenu",
+        "signature": "200002",
+        "rva": 1431560
+      },
+      {
+        "name": "set_ActiveByUndersideMenu",
+        "signature": "20010102",
+        "rva": 1431568
+      },
+      {
+        "name": "get_ActiveByBrush",
+        "signature": "200002",
+        "rva": 1431600
+      },
+      {
+        "name": "set_ActiveByBrush",
+        "signature": "20010102",
+        "rva": 1431608
+      },
+      {
+        "name": "get_UseHeightOverride",
+        "signature": "200002",
+        "rva": 1431640
+      },
+      {
+        "name": "set_UseHeightOverride",
+        "signature": "20010102",
+        "rva": 1431648
+      },
+      {
+        "name": "get_HeightOverride",
+        "signature": "200008",
+        "rva": 1431668
+      },
+      {
+        "name": "set_HeightOverride",
+        "signature": "20010108",
+        "rva": 1431676
+      },
+      {
+        "name": "get_HeightMin",
+        "signature": "200008",
+        "rva": 1431696
+      },
+      {
+        "name": "get_HeightMax",
+        "signature": "200008",
+        "rva": 1431728
+      },
+      {
+        "name": "get_Height",
+        "signature": "200008",
+        "rva": 1431760
+      },
+      {
+        "name": "get_BrushPosition",
+        "signature": "2000118095",
+        "rva": 1431796
+      },
+      {
+        "name": "set_BrushPosition",
+        "signature": "200101118095",
+        "rva": 1431824
+      },
+      {
+        "name": "get_Size",
+        "signature": "20000c",
+        "rva": 1431856
+      },
+      {
+        "name": "set_Size",
+        "signature": "2001010c",
+        "rva": 1431888
+      },
+      {
+        "name": "get_OpacityByUser",
+        "signature": "20000c",
+        "rva": 1431920
+      },
+      {
+        "name": "set_OpacityByUser",
+        "signature": "2001010c",
+        "rva": 1431928
+      },
+      {
+        "name": "UpdateOpacity",
+        "signature": "200001",
+        "rva": 1431956
+      },
+      {
+        "name": "get_BrushColor",
+        "signature": "2000115d",
+        "rva": 1432044
+      },
+      {
+        "name": "set_BrushColor",
+        "signature": "200101115d",
+        "rva": 1432068
+      },
+      {
+        "name": "UpdateCameraMode",
+        "signature": "200001",
+        "rva": 1432092
+      },
+      {
+        "name": "Start",
+        "signature": "200001",
+        "rva": 1432096
+      },
+      {
+        "name": "Update",
+        "signature": "200001",
+        "rva": 1432176
+      },
+      {
+        "name": "GetClosestHeightInBounds",
+        "signature": "2001118095118095",
+        "rva": 1432364
+      },
+      {
+        "name": "SetGuide",
+        "signature": "2001011269",
+        "rva": 1432488
+      },
+      {
+        "name": "GetGuide",
+        "signature": "20001269",
+        "rva": 1432520
+      },
+      {
+        "name": "OverrideActive",
+        "signature": "20020112af7812af78",
+        "rva": 1432528
+      },
+      {
+        "name": ".cctor",
+        "signature": "000001",
+        "rva": 1432636
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "type": ".VoxelMeshInfo",
+    "fields": [
+      {
+        "name": "logger",
+        "signature": "061287d1"
+      },
+      {
+        "name": "xyz",
+        "signature": "0608"
+      },
+      {
+        "name": "typeVariante",
+        "signature": "0605"
+      },
+      {
+        "name": "faceConfig",
+        "signature": "0605"
+      },
+      {
+        "name": "niveauxDessus",
+        "signature": "0605"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200a0108080808080808080808",
+        "rva": 1456680
+      },
+      {
+        "name": "CompacterNiveaux",
+        "signature": "00010808",
+        "rva": 1456840
+      },
+      {
+        "name": "DecompacterNiveaux",
+        "signature": "00010808",
+        "rva": 1456872
+      },
+      {
+        "name": "GetSommetConfigFromFaceConfig",
+        "signature": "00010808",
+        "rva": 1456904
+      },
+      {
+        "name": "get_type",
+        "signature": "200008",
+        "rva": 1457060
+      },
+      {
+        "name": "get_variante",
+        "signature": "200008",
+        "rva": 1457076
+      },
+      {
+        "name": "get_config",
+        "signature": "200008",
+        "rva": 1457088
+      },
+      {
+        "name": "get_mode",
+        "signature": "200008",
+        "rva": 1457096
+      },
+      {
+        "name": "get_niveaux",
+        "signature": "200008",
+        "rva": 1457128
+      },
+      {
+        "name": "get_x",
+        "signature": "200008",
+        "rva": 1457148
+      },
+      {
+        "name": "get_y",
+        "signature": "200008",
+        "rva": 1457164
+      },
+      {
+        "name": "get_z",
+        "signature": "200008",
+        "rva": 1457184
+      },
+      {
+        "name": "GetCentre",
+        "signature": "20010110118095",
+        "rva": 1457196
+      },
+      {
+        "name": "GetHauteurs",
+        "signature": "20011d0c1d0c",
+        "rva": 1457240
+      },
+      {
+        "name": "GetUv",
+        "signature": "2002011011809908",
+        "rva": 1457368
+      },
+      {
+        "name": ".cctor",
+        "signature": "000001",
+        "rva": 1457492
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "type": ".GrassBrush",
+    "fields": [],
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 2088260
+      }
+    ]
+  },
+  {
+    "assembly": "Brix.Core.dll",
+    "type": "Brix.Engine.Volumes.VoxelSurfaceConfig",
+    "fields": [
+      {
+        "name": "p",
+        "signature": "06118878"
+      },
+      {
+        "name": "config",
+        "signature": "0608"
+      }
+    ],
+    "methods": [
+      {
+        "name": "CompareTo",
+        "signature": "2001081188b8",
+        "rva": 423224
+      },
+      {
+        "name": "Equals",
+        "signature": "2001021188b8",
+        "rva": 423284
+      }
+    ]
+  },
+  {
+    "assembly": "Brix.Core.dll",
+    "type": "Brix.Engine.Volumes.VoxelSurfaceElement",
+    "fields": [
+      {
+        "name": "p",
+        "signature": "06118878"
+      },
+      {
+        "name": "faceIndex",
+        "signature": "0608"
+      }
+    ],
+    "methods": [
+      {
+        "name": "get_InnerVoxel",
+        "signature": "2000118878",
+        "rva": 423344
+      },
+      {
+        "name": "get_OuterVoxel",
+        "signature": "2000118878",
+        "rva": 423368
+      },
+      {
+        "name": "get_Normal",
+        "signature": "2000118878",
+        "rva": 423416
+      },
+      {
+        "name": "get_Tangent",
+        "signature": "2000118878",
+        "rva": 423452
+      },
+      {
+        "name": "get_Tangent2",
+        "signature": "2000118878",
+        "rva": 423488
+      },
+      {
+        "name": "get_Inverse",
+        "signature": "20001188bc",
+        "rva": 423524
+      },
+      {
+        "name": "CompareTo",
+        "signature": "2001081188bc",
+        "rva": 423604
+      },
+      {
+        "name": "Equals",
+        "signature": "2001021188bc",
+        "rva": 423664
+      }
+    ]
+  },
+  {
+    "assembly": "Brix.Core.dll",
+    "type": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine",
+    "fields": [
+      {
+        "name": "logger",
+        "signature": "06128298"
+      },
+      {
+        "name": "test",
+        "signature": "06128a1c"
+      },
+      {
+        "name": "_heightmapLayer",
+        "signature": "061289e0"
+      },
+      {
+        "name": "_fillRangeLayer",
+        "signature": "061289dc"
+      },
+      {
+        "name": "_negativeLayer",
+        "signature": "06128a10"
+      },
+      {
+        "name": "_terrainSurfaceLayer",
+        "signature": "06128a18"
+      },
+      {
+        "name": "exForceSynchronousUpdate",
+        "signature": "0602"
+      },
+      {
+        "name": "isChanging",
+        "signature": "0602"
+      },
+      {
+        "name": "p2i",
+        "signature": "06151280a10211887808"
+      },
+      {
+        "name": "types",
+        "signature": "06151280e50108"
+      },
+      {
+        "name": "volumes",
+        "signature": "06151280e50108"
+      },
+      {
+        "name": "removeGrass",
+        "signature": "061512821101118878"
+      },
+      {
+        "name": "dirtyTerrainResources",
+        "signature": "0602"
+      },
+      {
+        "name": "handleError",
+        "signature": "0608"
+      },
+      {
+        "name": "c2i",
+        "signature": "06151280a10208118189"
+      },
+      {
+        "name": "addedColumns",
+        "signature": "06151280e5011511827d0211887c118189"
+      }
+    ],
+    "methods": [
+      {
+        "name": "get_heightmapLayer",
+        "signature": "20001289e0",
+        "rva": 540420
+      },
+      {
+        "name": "get_fillRangeLayer",
+        "signature": "20001289dc",
+        "rva": 540476
+      },
+      {
+        "name": "get_negativeLayer",
+        "signature": "2000128a10",
+        "rva": 540532
+      },
+      {
+        "name": "get_terrainSurfaceLayer",
+        "signature": "2000128a18",
+        "rva": 540588
+      },
+      {
+        "name": ".ctor",
+        "signature": "200101128a1c",
+        "rva": 540644
+      },
+      {
+        "name": "IsValidVoxelHandle",
+        "signature": "200102128a04",
+        "rva": 540752
+      },
+      {
+        "name": "GetVoxelHandle",
+        "signature": "2001128868118878",
+        "rva": 540796
+      },
+      {
+        "name": "GetSpecializedVoxelHandle",
+        "signature": "2001128a04118878",
+        "rva": 540824
+      },
+      {
+        "name": "AssignVoxelHandle",
+        "signature": "200301128a0411887802",
+        "rva": 540859
+      },
+      {
+        "name": "BeginChanges",
+        "signature": "200001",
+        "rva": 540876
+      },
+      {
+        "name": "ApplyChanges",
+        "signature": "20010102",
+        "rva": 540944
+      },
+      {
+        "name": "ClearNegativeLayer",
+        "signature": "200001",
+        "rva": 542232
+      },
+      {
+        "name": "ClearTerrainSurfaceLayer",
+        "signature": "200001",
+        "rva": 542516
+      },
+      {
+        "name": "DirtyVoxel",
+        "signature": "200108128a04",
+        "rva": 542800
+      },
+      {
+        "name": "SetVoxelData",
+        "signature": "200401128a04080808",
+        "rva": 542872
+      },
+      {
+        "name": "SetVoxelType",
+        "signature": "200201128a0408",
+        "rva": 542922
+      },
+      {
+        "name": "SetVoxelVolume",
+        "signature": "200201128a0408",
+        "rva": 542961
+      },
+      {
+        "name": "RemoveVoxel",
+        "signature": "200101128a04",
+        "rva": 543000
+      },
+      {
+        "name": "RemoveGrass",
+        "signature": "200101128a04",
+        "rva": 543075
+      },
+      {
+        "name": "CompactCrust",
+        "signature": "200101128a04",
+        "rva": 543096
+      },
+      {
+        "name": "GetBasicTerrainResource",
+        "signature": "200301128a0410081008",
+        "rva": 543196
+      },
+      {
+        "name": "GetBasicTerrainResourceAmount",
+        "signature": "200108128a04",
+        "rva": 543320
+      },
+      {
+        "name": "AddTerrainResources",
+        "signature": "200301128a040808",
+        "rva": 543364
+      },
+      {
+        "name": "AddTerrainResources",
+        "signature": "200201128a04128830",
+        "rva": 543604
+      },
+      {
+        "name": "GetTerrainResources",
+        "signature": "200301128a04151282410108151282410108",
+        "rva": 543700
+      },
+      {
+        "name": "GetVoxelPosition",
+        "signature": "2001118878128a04",
+        "rva": 543852
+      },
+      {
+        "name": "GetVoxelType",
+        "signature": "200108128a04",
+        "rva": 543876
+      },
+      {
+        "name": "GetVoxelVolume",
+        "signature": "200108128a04",
+        "rva": 543956
+      },
+      {
+        "name": "EstimateVoxelLegacyLevels",
+        "signature": "200108128a04",
+        "rva": 544036
+      },
+      {
+        "name": "EstimateVoxelLevels",
+        "signature": "200108128a04",
+        "rva": 544104
+      },
+      {
+        "name": "EstimateVoxelConfig",
+        "signature": "200108128a04",
+        "rva": 544168
+      },
+      {
+        "name": "EstimateVoxelDeepType",
+        "signature": "200108128a04",
+        "rva": 544260
+      },
+      {
+        "name": "Error",
+        "signature": "2001010e",
+        "rva": 544304
+      },
+      {
+        "name": "Error",
+        "signature": "3001021e001e000e",
+        "rva": 544364
+      },
+      {
+        "name": "PrepareTerrainComputation",
+        "signature": "200101128a04",
+        "rva": 544391
+      },
+      {
+        "name": "ComputeVoxelLegacyLevels",
+        "signature": "200108128a04",
+        "rva": 544428
+      },
+      {
+        "name": "ComputeVoxelLevels",
+        "signature": "200108128a04",
+        "rva": 544468
+      },
+      {
+        "name": "ComputeVoxelConfig",
+        "signature": "200108128a04",
+        "rva": 544508
+      },
+      {
+        "name": "ComputeVoxelDeepType",
+        "signature": "200108128a04",
+        "rva": 544548
+      },
+      {
+        "name": "IsVoxelNonEmpty",
+        "signature": "200102118878",
+        "rva": 544604
+      },
+      {
+        "name": "IsVoxelEmpty",
+        "signature": "200102118878",
+        "rva": 544636
+      },
+      {
+        "name": "IsVoxelEmpty",
+        "signature": "200102128a04",
+        "rva": 544664
+      },
+      {
+        "name": "IsVoxelNonEmpty",
+        "signature": "200102128a04",
+        "rva": 544696
+      },
+      {
+        "name": "IsVoxelVisible",
+        "signature": "200102128a04",
+        "rva": 544728
+      },
+      {
+        "name": "IsVoxelInternal",
+        "signature": "200102128a04",
+        "rva": 544756
+      },
+      {
+        "name": "IsVoxelSmooth",
+        "signature": "200102128a04",
+        "rva": 544796
+      },
+      {
+        "name": "EstimateVisibleVoxelsInMap",
+        "signature": "2001080e",
+        "rva": 544868
+      },
+      {
+        "name": "EstimateMapCenter",
+        "signature": "20011188780e",
+        "rva": 545116
+      },
+      {
+        "name": "LoadMap",
+        "signature": "2001010e",
+        "rva": 545220
+      },
+      {
+        "name": "SaveMap",
+        "signature": "2001010e",
+        "rva": 545236
+      },
+      {
+        "name": "ConvertOldFormat",
+        "signature": "2001010e",
+        "rva": 545252
+      },
+      {
+        "name": "RenderMap",
+        "signature": "200001",
+        "rva": 545263
+      },
+      {
+        "name": "ClearMap",
+        "signature": "200001",
+        "rva": 545273
+      },
+      {
+        "name": "FinishWork",
+        "signature": "200001",
+        "rva": 545288
+      },
+      {
+        "name": "IsWorking",
+        "signature": "200002",
+        "rva": 545304
+      },
+      {
+        "name": "OnFinishedWorking",
+        "signature": "20010112824d",
+        "rva": 545360
+      },
+      {
+        "name": "_WaitForWorker",
+        "signature": "200112808512824d",
+        "rva": 545382
+      },
+      {
+        "name": "IsEditingHeightmap",
+        "signature": "200002",
+        "rva": 545404
+      },
+      {
+        "name": "IsGrassAutoRemoved",
+        "signature": "200002",
+        "rva": 545424
+      },
+      {
+        "name": "GetGeneratedBottomBounds",
+        "signature": "200311810d0c0c08",
+        "rva": 545444
+      },
+      {
+        "name": "GenerateDefaultBottom",
+        "signature": "2004011188780c0c08",
+        "rva": 545688
+      },
+      {
+        "name": "get_PreferSynchronousUpdate",
+        "signature": "200002",
+        "rva": 545816
+      },
+      {
+        "name": "set_PreferSynchronousUpdate",
+        "signature": "20010102",
+        "rva": 545845
+      },
+      {
+        "name": "get_PreferSynchronousDrawing",
+        "signature": "200002",
+        "rva": 545860
+      },
+      {
+        "name": "set_PreferSynchronousDrawing",
+        "signature": "20010102",
+        "rva": 545889
+      },
+      {
+        "name": "get_UseDeepTypeNoise",
+        "signature": "200002",
+        "rva": 545916
+      },
+      {
+        "name": "set_UseDeepTypeNoise",
+        "signature": "20010102",
+        "rva": 545945
+      },
+      {
+        "name": "get_RenderMaterial",
+        "signature": "2000126d",
+        "rva": 545960
+      },
+      {
+        "name": "set_RenderMaterial",
+        "signature": "200101126d",
+        "rva": 545999
+      },
+      {
+        "name": "SetSoftAlgos",
+        "signature": "20010108",
+        "rva": 546028
+      },
+      {
+        "name": "SetLateSoftAlgos",
+        "signature": "20010108",
+        "rva": 546068
+      },
+      {
+        "name": "SetLodMax",
+        "signature": "20010108",
+        "rva": 546095
+      },
+      {
+        "name": "GetLodMax",
+        "signature": "200008",
+        "rva": 546112
+      },
+      {
+        "name": "SetLodQuality",
+        "signature": "20010108",
+        "rva": 546144
+      },
+      {
+        "name": "GetLodTerrainObject",
+        "signature": "200112814508",
+        "rva": 546200
+      },
+      {
+        "name": "IsOutside",
+        "signature": "2002020808",
+        "rva": 546236
+      },
+      {
+        "name": "HeightData",
+        "signature": "20021181890808",
+        "rva": 546376
+      },
+      {
+        "name": "GetColumnBottom",
+        "signature": "2002080808",
+        "rva": 546560
+      },
+      {
+        "name": "GetColumnTop",
+        "signature": "2002080808",
+        "rva": 546608
+      },
+      {
+        "name": "GetColumnCrustType",
+        "signature": "2002080808",
+        "rva": 546656
+      },
+      {
+        "name": "GetColumnCrustVolume",
+        "signature": "2002080808",
+        "rva": 546704
+      },
+      {
+        "name": "SetColumnBottom",
+        "signature": "200301080808",
+        "rva": 546760
+      },
+      {
+        "name": "SetColumnTop",
+        "signature": "200301080808",
+        "rva": 546828
+      },
+      {
+        "name": "SetColumnCrustType",
+        "signature": "200301080808",
+        "rva": 546896
+      },
+      {
+        "name": "SetColumnCrustVolume",
+        "signature": "200301080808",
+        "rva": 546964
+      },
+      {
+        "name": "GetColumnData",
+        "signature": "200401080810081008",
+        "rva": 547044
+      },
+      {
+        "name": "GetColumnData",
+        "signature": "20060108081008100810081008",
+        "rva": 547108
+      },
+      {
+        "name": "SetColumnData",
+        "signature": "200601080808080808",
+        "rva": 547196
+      },
+      {
+        "name": "AddColumnData",
+        "signature": "200601080808080808",
+        "rva": 547276
+      },
+      {
+        "name": "GetEmptyVoxels",
+        "signature": "2001151280c10112886811810d",
+        "rva": 356649
+      },
+      {
+        "name": "GetEngineHandles",
+        "signature": "2002151280c101128868151280c101118878151280c90211887802",
+        "rva": 547373
+      },
+      {
+        "name": "GetVisibleVoxels",
+        "signature": "2000151280c101128868",
+        "rva": 547404
+      },
+      {
+        "name": "GetVisibleVoxels",
+        "signature": "2001151280c10112886811810d",
+        "rva": 547468
+      },
+      {
+        "name": "GetSurfaceVoxels",
+        "signature": "2000151280c101128868",
+        "rva": 547532
+      },
+      {
+        "name": "GetSurfaceVoxels",
+        "signature": "2001151280c10112886811810d",
+        "rva": 547596
+      },
+      {
+        "name": "GetVisibleVoxelPositions",
+        "signature": "2000151280c101118878",
+        "rva": 547660
+      },
+      {
+        "name": "GetVisibleVoxelPositions",
+        "signature": "2001151280c10111887811810d",
+        "rva": 547692
+      },
+      {
+        "name": "GetVisibleVoxelPositions",
+        "signature": "2002151280c10111887811810d08",
+        "rva": 547748
+      },
+      {
+        "name": "GetSurfaceVoxelPositions",
+        "signature": "2000151280c101118878",
+        "rva": 547804
+      },
+      {
+        "name": "GetSurfaceVoxelPositions",
+        "signature": "2001151280c10111887811810d",
+        "rva": 547836
+      },
+      {
+        "name": "GetSurfaceVoxelPositions",
+        "signature": "2002151280c10111887811810d08",
+        "rva": 547892
+      },
+      {
+        "name": "get_PreferredOccupiedVoxelRegionSize",
+        "signature": "2000118878",
+        "rva": 547948
+      },
+      {
+        "name": "IsOccupiedVoxelRegion",
+        "signature": "200102118878",
+        "rva": 547980
+      },
+      {
+        "name": "IsOccupiedVoxelRegion",
+        "signature": "200202118878118878",
+        "rva": 548012
+      },
+      {
+        "name": "GetOccupiedVoxelRegions",
+        "signature": "2001151280c101118878118878",
+        "rva": 548044
+      },
+      {
+        "name": "GetOccupiedVoxelRegions",
+        "signature": "2002151280c10111887811887811810d",
+        "rva": 548076
+      },
+      {
+        "name": "GetAllVoxels",
+        "signature": "2001151280c10112886811810d",
+        "rva": 548130
+      },
+      {
+        "name": "GetVisibleVoxelPositionsFromLayers",
+        "signature": "2000151280c101118878",
+        "rva": 548156
+      },
+      {
+        "name": "GetTopVoxelPositionsFromLayers",
+        "signature": "2000151280c101118878",
+        "rva": 548196
+      },
+      {
+        "name": "GetNaturalBottomVoxelPositionsFromLayers",
+        "signature": "2000151280c101118878",
+        "rva": 548236
+      },
+      {
+        "name": "ComputeOccupiedBounds",
+        "signature": "200011810d",
+        "rva": 548276
+      },
+      {
+        "name": "GetClosestNonEmptyVoxel",
+        "signature": "2001118878118878",
+        "rva": 548396
+      },
+      {
+        "name": "GetClosestNonEmptyVoxelLowRes",
+        "signature": "200211887811887808",
+        "rva": 548448
+      },
+      {
+        "name": "GetClosestNonEmptyVoxelEnumerator",
+        "signature": "200312886c1188780808",
+        "rva": 548500
+      },
+      {
+        "name": "TerrainRaycast",
+        "signature": "2002118095118095118095",
+        "rva": 548540
+      },
+      {
+        "name": ".cctor",
+        "signature": "000001",
+        "rva": 548571
+      }
+    ]
+  }
+]

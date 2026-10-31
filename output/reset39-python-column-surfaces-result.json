@@ -1,0 +1,16 @@
+{
+  "completed": true,
+  "passed": true,
+  "new_python_tests": 18,
+  "all_python_tests": 767,
+  "reference_reports": 41,
+  "reference_sources": 80,
+  "complete_methods_verified": 7,
+  "closed_paint_callsites_verified": 1,
+  "source_and_report_recheck_identical": true,
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "rendered_atlas_mapping": null,
+  "evidence_sha256": "457bd3357836608b06d1ebf3b6180bf319876abed2c79b3a38c0242f5a12bc67",
+  "whole_plan_completed": false
+}

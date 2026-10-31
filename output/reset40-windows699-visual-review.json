@@ -1,0 +1,62 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "32318843ebfa8e9263abaf0fcc1e5cc404065368094be1ab5a0b02a82087258e",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-brush-feedback.png": "ef149ff0d1696fdd026866d39c4d6f286156834a756639726c0cf2e1061a1695",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-editor-playtest.png": "ec15175f6f99ac7e53e65665fa9f047e1e53ad25cc3c1bee8a4cf03b63bb551b",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-editor-return.png": "d07b2018930f5d93b1fc3742fdd1ec50e133bfafd2f6eca7881269edb635893c",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-game.png": "ff96c4ba1faba1feca0b4e39de80146f9ee4a6e255fdc0c9692f7e87dad81ab2",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-map-browser.png": "a7aed070268b6f1903ecdf0a4d5e83c7c682c10b72b170abd6ed6a7b007c4488",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-map-preset.png": "f2308b5fe0fbe49ecaf0b4cca5ab8046d0c4035ea14812be0b11202f05a35197",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-object-preview.png": "40af16d16337df1a9a21e097f055cec227dd06b192be12f8c8441a1d3ffb0ff2",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-siege.png": "0143809e68e766d0b74f445dc9e27815823ccb0c02c5eedeaf7cdd4c41e29407",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-spatial-markers.png": "7ed5b157e88cce2cfa12c3ea58f22e18ed5dd00bf7d300a9c040a62bb63b4d67",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-spatial-preview.png": "aeeb53e49c97131aab1cdea9aad8ddb9eaf5dafa7317cd1871cdb7ac60c6b36a",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-spatial-sculpt.png": "49aab23efc5244d2b1dd6ef0459ce92dbc8b9df2339fff476af5ae660e1f338e",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-terrain-brush.png": "c08f55dbca5adfba5aea3068f5cce7a64c8602d8eb9795ac0000355472445ea7",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-terrain-editor.png": "64143814493b1ca18d1b48a4d107a07b42c4be351ca4ef4b0719dbc31550962c",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-training-details.png": "4107784c16c2acee702005ce8dfa81e17e9277442fac731b7a0e16d8483d94e9",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "280f2b09e88ceab0f44475bc400259e594b176b9dc004d08f9d8cdb25745fe02",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\normal-boot\\frame00000000.png": "c94daa131707ca7df66f5b1b1bb28d22d0b5c6459a2db548a53208fa26667852"
+  },
+  "directly_reviewed": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "32318843ebfa8e9263abaf0fcc1e5cc404065368094be1ab5a0b02a82087258e",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-brush-feedback.png": "ef149ff0d1696fdd026866d39c4d6f286156834a756639726c0cf2e1061a1695",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-editor-playtest.png": "ec15175f6f99ac7e53e65665fa9f047e1e53ad25cc3c1bee8a4cf03b63bb551b",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-game.png": "ff96c4ba1faba1feca0b4e39de80146f9ee4a6e255fdc0c9692f7e87dad81ab2",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-map-browser.png": "a7aed070268b6f1903ecdf0a4d5e83c7c682c10b72b170abd6ed6a7b007c4488",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-object-preview.png": "40af16d16337df1a9a21e097f055cec227dd06b192be12f8c8441a1d3ffb0ff2",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-siege.png": "0143809e68e766d0b74f445dc9e27815823ccb0c02c5eedeaf7cdd4c41e29407",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-spatial-markers.png": "7ed5b157e88cce2cfa12c3ea58f22e18ed5dd00bf7d300a9c040a62bb63b4d67",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-spatial-preview.png": "aeeb53e49c97131aab1cdea9aad8ddb9eaf5dafa7317cd1871cdb7ac60c6b36a",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-spatial-sculpt.png": "49aab23efc5244d2b1dd6ef0459ce92dbc8b9df2339fff476af5ae660e1f338e",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-training-details.png": "4107784c16c2acee702005ce8dfa81e17e9277442fac731b7a0e16d8483d94e9"
+  },
+  "identical_to_prior_review": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-editor-return.png": {
+      "sha256": "d07b2018930f5d93b1fc3742fdd1ec50e133bfafd2f6eca7881269edb635893c",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows695-brush-feedback-v1\\evidence\\smoke-gpu\\exported-editor-return.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-map-preset.png": {
+      "sha256": "f2308b5fe0fbe49ecaf0b4cca5ab8046d0c4035ea14812be0b11202f05a35197",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows695-brush-feedback-v1\\evidence\\smoke-gpu\\exported-map-preset.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-terrain-brush.png": {
+      "sha256": "c08f55dbca5adfba5aea3068f5cce7a64c8602d8eb9795ac0000355472445ea7",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows695-brush-feedback-v1\\evidence\\smoke-gpu\\exported-terrain-brush.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-terrain-editor.png": {
+      "sha256": "64143814493b1ca18d1b48a4d107a07b42c4be351ca4ef4b0719dbc31550962c",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows695-brush-feedback-v1\\evidence\\smoke-gpu\\exported-terrain-editor.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\smoke-gpu\\exported-training-menu.png": {
+      "sha256": "280f2b09e88ceab0f44475bc400259e594b176b9dc004d08f9d8cdb25745fe02",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows695-brush-feedback-v1\\evidence\\smoke-gpu\\exported-training-menu.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\evidence\\normal-boot\\frame00000000.png": {
+      "sha256": "c94daa131707ca7df66f5b1b1bb28d22d0b5c6459a2db548a53208fa26667852",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows695-brush-feedback-v1\\evidence\\normal-boot\\frame00000000.png"
+    }
+  },
+  "scope": "All11 changed/new actual images viewed,6 exact-byte inherited reviewed695; all12normalframes hash checked. Correct tree crown and four static civilians visible in exported object preview."
+}

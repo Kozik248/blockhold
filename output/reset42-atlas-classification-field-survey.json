@@ -1,0 +1,29 @@
+{
+  "Brix.Engine.MondeAtlas::mapping": {
+    "signature": "061d128844",
+    "type": {
+      "kind": "array",
+      "element": {
+        "kind": "class",
+        "type": "Brix.Engine.MondeAtlasEntry"
+      }
+    },
+    "static": false
+  },
+  "Brix.Engine.MondeAtlasEntry::densityLevel": {
+    "signature": "06118840",
+    "type": {
+      "kind": "value",
+      "type": "Brix.Engine.DensityLevel"
+    },
+    "static": false
+  },
+  "Brix.Engine.MondeAtlasEntry::visuals": {
+    "signature": "061288d8",
+    "type": {
+      "kind": "class",
+      "type": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry"
+    },
+    "static": false
+  }
+}

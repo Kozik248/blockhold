@@ -1,0 +1,22 @@
+{
+  "controller_pid": 93224,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\windows698-current-source-reset39",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset39-windows698-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset39-windows698-scene-state-diagnostic-v3",
+    "--smoke"
+  ],
+  "harness_sha256": "e20dfc3b0c04f850b8baf5cba50c8302d5068dd7bce21100616d1d141a1dfe98",
+  "completed": false,
+  "started_utc": "2026-10-29T21:44:26.553510+00:00"
+}

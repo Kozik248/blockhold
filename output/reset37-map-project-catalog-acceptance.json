@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "passed": true,
+  "cpu_suites": 3,
+  "summaries": {
+    "map_project_catalog_test.gd": [
+      "PASS: local map project catalog (14 checks, 0 failures)."
+    ],
+    "map_project_test.gd": [
+      "PASS: portable map project (37 checks, 0 failures)."
+    ],
+    "terrain_document_test.gd": [
+      "PASS: full terrain draft document (40 checks, 0 failures)."
+    ]
+  },
+  "source_count": 674,
+  "evidence_sha256": "7ae8b4c4d0c5ceb4b4246a7cdd0f5e5d377664df28eca9573c54170c53302061",
+  "source_archive_sha256": "5fec5b92c0a0ba1ccea5948a9b3a01e0b374917229da915458ff3d6c6798c93b",
+  "ui_browser_implemented": false,
+  "runtime_playability_proven": false,
+  "whole_plan_completed": false
+}

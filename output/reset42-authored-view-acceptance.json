@@ -1,0 +1,81 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 722,
+  "auxiliary_count": 671,
+  "cpu_suites": 6,
+  "gpu_suites": 3,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "authored_start_view_math_test.gd",
+      "summary": [
+        "PASS: authored starting camera math (64 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "authored_start_view_test.gd",
+      "summary": [
+        "PASS: unobscured authored starting view (52 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "rts_camera_test.gd",
+      "summary": [
+        "PASS: RTS camera (73 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "editor_playtest_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (27 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "custom_map_session_test.gd",
+      "summary": [
+        "PASS: authored map runtime session (28 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_generate_project_test.gd",
+      "summary": [
+        "PASS: generated project workflow (21 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "authored_start_view_render_test.gd",
+      "summary": [
+        "PASS: unobscured authored starting view (212 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_biome_playtest_render_test.gd",
+      "summary": [
+        "PASS: biome project workflow (145 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "custom_map_render_test.gd",
+      "summary": [
+        "PASS: authored map runtime session (50 checks, 0 failures)."
+      ]
+    }
+  ],
+  "png_integrity_verified": 34,
+  "images_directly_reviewed": 18,
+  "images_identical_previous_review": 16,
+  "initial_import_parse_failure_preserved": true,
+  "source_archive_sha256": "2be8a881c02dc754e544e3b594c47cb9a8daf805cc57acbd257f6fab9f345a36",
+  "evidence_sha256": "4794649cd86229d72c8ad3e9577c13bf4b72122c163686b57ad20c05c77b6c86",
+  "whole_plan_completed": false,
+  "scope": "Authored starting neighborhood fits largest actual HUD-free rectangle with frustum inequalities; settled native75/100/125/150views unobscured. Deferred2frame layout wait respects intervening manual camera target. Ordinary procedural camera unchanged, terrain/palette/actors/save isolation and exact editor return retained. Immediate old biome frames occur before fit; not fullmap or wholeparty acceptance."
+}

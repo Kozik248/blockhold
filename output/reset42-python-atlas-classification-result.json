@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "passed": true,
+  "new_python_tests": 21,
+  "all_python_tests": 873,
+  "reference_reports": 47,
+  "reference_sources": 82,
+  "complete_methods_verified": 6,
+  "selected_fields_verified": 3,
+  "density_enum_fields_verified": 6,
+  "density_enum_declared_constants": 5,
+  "source_and_report_recheck_identical": true,
+  "initial_wrong_density_type_rejected_and_preserved": true,
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "active_runtime_atlas": null,
+  "effective_rendered_colors": null,
+  "evidence_sha256": "9f92d9c653eec1580c33fffc9cf0ad2bcb1248af6490a28463741dd35a218880",
+  "whole_plan_completed": false
+}

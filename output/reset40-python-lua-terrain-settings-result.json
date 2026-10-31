@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "passed": true,
+  "new_python_tests": 16,
+  "all_python_tests": 783,
+  "reference_reports": 42,
+  "reference_sources": 80,
+  "complete_ui_wrappers": 2,
+  "closed_terrain_settings_branches": 2,
+  "source_and_report_recheck_identical": true,
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "whole_settings_methods_interpreted": false,
+  "registered_global_ui_functions": null,
+  "active_brush_implementation": null,
+  "rendered_atlas_mapping": null,
+  "evidence_sha256": "1eb94526657978ec2483b8023fe8b78dd05ec6df9b95c37eff64a7af7fbde29c",
+  "whole_plan_completed": false
+}

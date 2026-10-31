@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 695,
+  "cpu_checks": 186,
+  "gpu_checks": 203,
+  "old114_cpu_127_gpu_checks_preserved": true,
+  "pack_entries": 378,
+  "normal_boot_frames": 12,
+  "reviewed_images": 16,
+  "visual_direct_review": 7,
+  "visual_identical_previous": 9,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows695-brush-feedback-v1\\reset39-windows695-brush-feedback-v1.zip",
+    "sha256": "38962980281058713cd8d99ed12938b2a93f9477be2bbba201572ef53e70e8d4",
+    "bytes": 40497250
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows695-brush-feedback-v1\\build-manifest.json",
+  "evidence_sha256": "5cadffd2172bd07a2a9ff89f333dc1361171e73beb19d17b4af709e2f3736ee2",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

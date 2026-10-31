@@ -1,0 +1,19 @@
+{
+  "controller_pid": 113288,
+  "started_utc": "2026-10-30T21:43:17.604021+00:00",
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\.godot\\run_reset43_current724_all_native_tests.py"
+  ],
+  "script_sha256": "1dffaf3f5cc84c8d24febe02569a50d44dad11c83d05681a3566ed8fcf6d4668",
+  "completed": false,
+  "sources": 724,
+  "total": 511,
+  "headless": 354,
+  "gpu": 152,
+  "long": 5,
+  "scope": "Actual full724 matrix; original714503 and722509 terminal preserved. No parallel duplicate matrix."
+}

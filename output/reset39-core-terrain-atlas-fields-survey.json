@@ -1,0 +1,323 @@
+[
+  {
+    "owner": "Brix.Engine.TerrainAtlas.TerrainAtlasMergeSettings",
+    "fields": [
+      {
+        "name": "padding",
+        "sig": "061288d4"
+      },
+      {
+        "name": "tiles",
+        "sig": "061d1288d8"
+      },
+      {
+        "name": "splitTexturesPath",
+        "sig": "060e"
+      },
+      {
+        "name": "mergedTexturesPath",
+        "sig": "060e"
+      },
+      {
+        "name": "refreshOnlyOneTile",
+        "sig": "0602"
+      },
+      {
+        "name": "tileToRefresh",
+        "sig": "061288d8"
+      },
+      {
+        "name": "originalTextures",
+        "sig": "061288e0"
+      },
+      {
+        "name": "overwriteSplitTextures",
+        "sig": "0602"
+      }
+    ],
+    "methods": [
+      {
+        "name": "SplitAtlas",
+        "sig": "200001",
+        "rva": 425288
+      },
+      {
+        "name": "ReadTextureSection",
+        "sig": "2006011279080808081279",
+        "rva": 425696
+      },
+      {
+        "name": "MergeAtlas",
+        "sig": "200001",
+        "rva": 425872
+      },
+      {
+        "name": "CreateEmptyTexture",
+        "sig": "200212790808",
+        "rva": 426716
+      },
+      {
+        "name": "CreateEmptyNormals",
+        "sig": "200212790808",
+        "rva": 426780
+      },
+      {
+        "name": "LoadExistingTexture",
+        "sig": "20020112790e",
+        "rva": 426892
+      },
+      {
+        "name": "WriteTextureSection",
+        "sig": "200d011279080808081d11818d080808080808128fdc",
+        "rva": 427036
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 427938
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainAtlas.TerrainAtlasPaddingSettings",
+    "fields": [
+      {
+        "name": "uvAtlasWidth",
+        "sig": "0608"
+      },
+      {
+        "name": "uvInnerDecal",
+        "sig": "0608"
+      },
+      {
+        "name": "uvOuterDecal",
+        "sig": "0608"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 427958
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "fields": [
+      {
+        "name": "uv",
+        "sig": "06118099"
+      },
+      {
+        "name": "useTransitions",
+        "sig": "0602"
+      },
+      {
+        "name": "uvTransition",
+        "sig": "06118099"
+      },
+      {
+        "name": "layer",
+        "sig": "0608"
+      },
+      {
+        "name": "useSpecial",
+        "sig": "0602"
+      },
+      {
+        "name": "uvSpecial",
+        "sig": "06118099"
+      },
+      {
+        "name": "useWeightedNoise",
+        "sig": "0602"
+      },
+      {
+        "name": "weightedNoise",
+        "sig": "061288dc"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 427992
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainAtlas.WeightedNoiseData",
+    "fields": [
+      {
+        "name": "row0",
+        "sig": "0608"
+      },
+      {
+        "name": "row1",
+        "sig": "0608"
+      },
+      {
+        "name": "row2",
+        "sig": "0608"
+      },
+      {
+        "name": "row3",
+        "sig": "0608"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 428012
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainAtlas.TextureData",
+    "fields": [
+      {
+        "name": "diffuse",
+        "sig": "061279"
+      },
+      {
+        "name": "normals",
+        "sig": "061279"
+      },
+      {
+        "name": "transitionsDiffuse",
+        "sig": "061279"
+      },
+      {
+        "name": "transitionsNormals",
+        "sig": "061279"
+      },
+      {
+        "name": "transitionsSpecular",
+        "sig": "061279"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.FlatWorld.Layers.TerrainSurfaceLayer",
+    "fields": [
+      {
+        "name": "logger",
+        "sig": "06128298"
+      },
+      {
+        "name": "addedSet",
+        "sig": "061289d4"
+      },
+      {
+        "name": "p2resources",
+        "sig": "06151280a102118878128830"
+      }
+    ],
+    "methods": [
+      {
+        "name": "get_Sand",
+        "sig": "200005",
+        "rva": 552224
+      },
+      {
+        "name": "get_pResourcesArray",
+        "sig": "20001d151180cd02118878128830",
+        "rva": 552256
+      },
+      {
+        "name": "set_pResourcesArray",
+        "sig": "2001011d151180cd02118878128830",
+        "rva": 552288
+      },
+      {
+        "name": "Load",
+        "sig": "2001010e",
+        "rva": 552376
+      },
+      {
+        "name": "Save",
+        "sig": "2001010e",
+        "rva": 552432
+      },
+      {
+        "name": "Destroy",
+        "sig": "200001",
+        "rva": 552473
+      },
+      {
+        "name": "IsNonEmpty",
+        "sig": "2002011188781002",
+        "rva": 552496
+      },
+      {
+        "name": "GetVoxelData",
+        "sig": "20020111887810118189",
+        "rva": 552540
+      },
+      {
+        "name": "GetPotentialTopVoxels",
+        "sig": "2001011512824101118878",
+        "rva": 552616
+      },
+      {
+        "name": "GetPotentialBottomVoxels",
+        "sig": "2001011512824101118878",
+        "rva": 552704
+      },
+      {
+        "name": "GetPotentialVisibleVoxels",
+        "sig": "2001011512824101118878",
+        "rva": 552792
+      },
+      {
+        "name": "Filling",
+        "sig": "2004011289b01289b0118878118878",
+        "rva": 552880
+      },
+      {
+        "name": "Filling_PositiveColumn",
+        "sig": "2002118189118189128090",
+        "rva": 552896
+      },
+      {
+        "name": "Filling_PositiveLookupCheck",
+        "sig": "2004011289b01289b0118878118878",
+        "rva": 553276
+      },
+      {
+        "name": "InitialData",
+        "sig": "2005011289b01289b01289b011887808",
+        "rva": 553534
+      },
+      {
+        "name": "InitialData_AddedSet",
+        "sig": "2005011289b01289b01289b011887808",
+        "rva": 553552
+      },
+      {
+        "name": "NewLowRes",
+        "sig": "2000128a08",
+        "rva": 553868
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 553891
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 553922
+      }
+    ]
+  }
+]

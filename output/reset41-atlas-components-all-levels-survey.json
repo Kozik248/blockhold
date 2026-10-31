@@ -1,0 +1,292 @@
+{
+  "scope": "Exploratory selected built-in scene metadata only, no runtime/pixels/shaders/models/user saves.",
+  "sources": {
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level0": "80eca333dc2356d5523404826e459c0f82b81e6e5809e9ab9726f641940106ed",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level1": "5a59e57e29eaf43b3740d318c02d496631209960a8d10a59d9a815070fbaee99",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level10": "e8f89beba78d8b869a52f6ed4e6b40dd97a4775030dad862f725a058f71b557e",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level11": "565af037afe99f20d471b9c5a65768207587dfd296291d5d330fabe7d2ed06ee",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level12": "62fd69e8328be9de0c2582de132b728f112561274c3f7b0ffa07c67ca46b9743",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level13": "7c84c3051d2ebd8be2dc15e1c86e36c310483de7c1a31ec02d2b5308072ec838",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level14": "3a6dc3b19e2faa601e2edc085153764f9410b00838b3094c5c58ea5bc0d13742",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level15": "254688a619833a03aa0f32e969aa150c79a7df8b0e94e6136ddc5a9abd168ee8",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level16": "9e446754aa7f7e604064b96c3c637131fa2b70ab4c6ef3aab6d62d429ac2aeab",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level17": "8b04009b451f38452a28363f60372732896a2c6ff3c7d0d2fbd3a4a3f75fc10d",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level18": "7cb7ee66ffb871a0abac94b54d090efc4e8babe140c29064ebb6243b1fe3ffc7",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level19": "cc07be05445520cc15f195183d50d6edfed51eac8f0263b46874c84984009bb0",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level2": "96609837f17f154700116efc5db795bfa8e20695778ae5e690b18303065db5be",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level20": "0c4766547bc3303791e843b1a7d3614e498bfb85d075cc942d490e6bec259a68",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level21": "c05a1af807cd151672fd30655aa7207b316e8fa40d468895afb74eb9e8e482c8",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level22": "0d4c6b0710818d44c4fd6e18ce57e984ecc9c17201f775dab6ada36d18635b3f",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level23": "db782503a8ea93d5bafb7964d42415a68feb4e4492f25e41c0efb9b0cf9f53ab",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level3": "26323b264164089fd390e4d716d9e42ffc68eb503f662c1523fe688b20d2a289",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level4": "4be593d8c3896923558f252a9da920febcb3d0bc86801775443072c20c75ab14",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level5": "874c5de8f4d43bf3db32714bb5aa0802e16e68d3b748f6874e72a90b60c6f2ca",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level6": "14fd6049ac476eeb4654755d01f403affccc644b0a6ea89b27765d2cbc9ccbca",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level7": "70cf68582ba20ecd3a17a5ba08176aeaec2d832b1496bc32035d38e80879d368",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level8": "1c7de9708679d655862121065cd4472fd430f5087ec488a6e14b3572fa25d423",
+    "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level9": "2b3e64a9ecb5de2b5c8381a468faa193163553d5b716f3265e15fb3902f4b9fe"
+  },
+  "atlas_components": [
+    {
+      "file": "level20",
+      "path_id": 116,
+      "byte_size_verified": 592,
+      "script": "Brix.Engine.MondeAtlasComponent",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 29
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 2588
+        },
+        "m_Name": "",
+        "atlas": {
+          "name": "Terrain_LOD0",
+          "deepTypeTex": {
+            "m_FileID": 5,
+            "m_PathID": 6
+          },
+          "deepTypeColors": [
+            {
+              "color": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+              },
+              "type": 6
+            },
+            {
+              "color": {
+                "r": 0.19117647409439087,
+                "g": 0.0,
+                "b": 0.01006197277456522,
+                "a": 0.0
+              },
+              "type": 8
+            },
+            {
+              "color": {
+                "r": 0.19215688109397888,
+                "g": 0.0,
+                "b": 0.011764707043766975,
+                "a": 0.0
+              },
+              "type": 8
+            },
+            {
+              "color": {
+                "r": 0.0,
+                "g": 0.003955343272536993,
+                "b": 0.5735294222831726,
+                "a": 0.0
+              },
+              "type": 38
+            },
+            {
+              "color": {
+                "r": 0.8235294222831726,
+                "g": 0.6645030379295349,
+                "b": 0.0,
+                "a": 0.0
+              },
+              "type": 44
+            },
+            {
+              "color": {
+                "r": 0.0,
+                "g": 0.47058820724487305,
+                "b": 0.061663344502449036,
+                "a": 0.0
+              },
+              "type": 54
+            }
+          ],
+          "mapping": [
+            {
+              "terrainType": 0,
+              "densityLevel": 0,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 77
+              }
+            },
+            {
+              "terrainType": 2,
+              "densityLevel": 1,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 78
+              }
+            },
+            {
+              "terrainType": 4,
+              "densityLevel": 1,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 80
+              }
+            },
+            {
+              "terrainType": 6,
+              "densityLevel": 2,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 76
+              }
+            },
+            {
+              "terrainType": 8,
+              "densityLevel": 3,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 82
+              }
+            },
+            {
+              "terrainType": 38,
+              "densityLevel": 3,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 73
+              }
+            },
+            {
+              "terrainType": 44,
+              "densityLevel": 3,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 81
+              }
+            },
+            {
+              "terrainType": 54,
+              "densityLevel": 3,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 79
+              }
+            },
+            {
+              "terrainType": 55,
+              "densityLevel": 1,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 73
+              }
+            },
+            {
+              "terrainType": 57,
+              "densityLevel": 1,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 81
+              }
+            },
+            {
+              "terrainType": 59,
+              "densityLevel": 1,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 79
+              }
+            },
+            {
+              "terrainType": 3,
+              "densityLevel": 1,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 83
+              }
+            },
+            {
+              "terrainType": 5,
+              "densityLevel": 1,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 75
+              }
+            },
+            {
+              "terrainType": 7,
+              "densityLevel": 1,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 84
+              }
+            },
+            {
+              "terrainType": 9,
+              "densityLevel": 1,
+              "visuals": {
+                "m_FileID": 5,
+                "m_PathID": 74
+              }
+            }
+          ],
+          "crustTypeConversions": [
+            {
+              "lightType": 2,
+              "denseType": 6
+            },
+            {
+              "lightType": 4,
+              "denseType": 6
+            },
+            {
+              "lightType": 3,
+              "denseType": 6
+            },
+            {
+              "lightType": 5,
+              "denseType": 6
+            },
+            {
+              "lightType": 7,
+              "denseType": 6
+            },
+            {
+              "lightType": 9,
+              "denseType": 6
+            },
+            {
+              "lightType": 55,
+              "denseType": 38
+            },
+            {
+              "lightType": 57,
+              "denseType": 44
+            },
+            {
+              "lightType": 59,
+              "denseType": 54
+            }
+          ],
+          "paddingSettings": {
+            "m_FileID": 5,
+            "m_PathID": 85
+          },
+          "GrassType": 2,
+          "SandType": 4,
+          "EarthType": 6,
+          "DefaultDeepType": 6
+        }
+      }
+    }
+  ],
+  "related": [
+    {
+      "file": "level20",
+      "path_id": 109,
+      "type": "Brix.Engine.FlatWorld.Layers.TestWorldConfig3"
+    },
+    {
+      "file": "level20",
+      "path_id": 116,
+      "type": "Brix.Engine.MondeAtlasComponent"
+    }
+  ]
+}

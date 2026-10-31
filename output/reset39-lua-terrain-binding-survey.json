@@ -1,0 +1,15 @@
+{
+  "source": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+  "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
+  "lua_methods_scanned": 1214,
+  "matches": [
+    {
+      "method": "Brix.Lua.LuaLibs::BigLib",
+      "rva": 1568600,
+      "signature": "0001011287fd",
+      "offset": 339,
+      "string": "TerrainType"
+    }
+  ],
+  "runtime_observed": false
+}

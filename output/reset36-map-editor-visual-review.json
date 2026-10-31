@@ -1,0 +1,78 @@
+{
+  "reviewed": true,
+  "images": [
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-100.png",
+      "sha256": "4404f849c8a12b07c317c53be327c8f3663c187f61b182aaf3241ae4e656483b"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-125.png",
+      "sha256": "8901d9bce011699d906855501e2b10c2302e6232a3bade49351ec6b0c8bfb18b"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-150.png",
+      "sha256": "a8bed668bc90bbb36bcb524f19e09323f8e16b5d905b3ec7a2499df469467d48"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-75.png",
+      "sha256": "e52e516c96c1e27d04eeb9d8bc05ecbfb08993acb0fa17fa6fdf4eef1ba5703e"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-editor-painted.png",
+      "sha256": "2e2bad8134ca9109a258ead243e4b34351af6328f79f243ca4da76e37024ad02"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-file-invalid.png",
+      "sha256": "17a5200562848c8429fa9d9de5e1d3f348361b4dd2413b17b39ab10c939c48fd"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-file-loaded-100.png",
+      "sha256": "4a47da1739a61358e21af402e502d6799151c91bfc1053738d4f878a01f0ee16"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-file-loaded-125.png",
+      "sha256": "70c7dd83104059d4e167c34134ad6c202ae7e507ad4ec50408f872288bfcef8d"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-file-loaded-150.png",
+      "sha256": "e1784f6da133b04542363ec7220811fe43d63be4624dee41cc7c1e4329abfd6e"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-file-loaded-75.png",
+      "sha256": "7e6830297f949b7cfddcf0a072f6f8303b10025db7a16d95addd17c36ed8e253"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-file-picker-100.png",
+      "sha256": "dbd1db5589765bac7b900d75cb84968dd2bf9e4c03399093e005f4b55ab7d49e"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-file-picker-125.png",
+      "sha256": "0c05348816fe305cde7958ea2e0a8d892c236fbce6d31f0dc8cf4cf260999fa0"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-file-picker-150.png",
+      "sha256": "cc144a4030012c104117bddaa23c5bc28aaaac16a2c1708e187fbf819a107ed2"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\output\\terrain-file-picker-75.png",
+      "sha256": "aaeb1fc1f24dd6620abf0e3e97afb8984c1c61cfc53839a1bb727ab197853648"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\popup-focus\\output\\map-editor-markers-100.png",
+      "sha256": "1c40be8b4e7725958f03da003ee28aeb114fc0a4a1d5dcb14a7de0305002b74d"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\popup-focus\\output\\map-editor-markers-125.png",
+      "sha256": "4a9cdc4e01af8e47f0465167f6c904158a0ed62e68573d1eb3a96b9d922ceeec"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\popup-focus\\output\\map-editor-markers-150.png",
+      "sha256": "8a2219b794415e29733c87b32432d14a77483bb7c4f8f58d8b052f3c05300afe"
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\map-editor-ui-red-reset36\\.godot\\green\\.godot\\native\\.godot\\popup-focus\\output\\map-editor-markers-75.png",
+      "sha256": "67fa7e799eb0bdd0b9603e4a16c56e577561361f5080cc1806c36da19310d443"
+    }
+  ],
+  "scope": "Eighteen actual images viewed: markers K/1/D at all four scales, native project picker/loaded/error screens, existing terrain strokes. All controls visible; at150% Name label and input wrap apart, grouping remains a usability follow-up. Not complete editor playtest workflow."
+}

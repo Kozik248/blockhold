@@ -1,0 +1,5 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] idle_return_rearm_physics_test.gd (11,99s)
+CHECKPOINT headless 1/1 idle_return_rearm_physics_test.gd PASS
+PASS [1/1] idle_return_rearm_render_test.gd (19,78s)
+CHECKPOINT gpu 1/1 idle_return_rearm_render_test.gd PASS

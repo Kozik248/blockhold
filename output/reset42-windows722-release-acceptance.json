@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 722,
+  "cpu_checks": 538,
+  "gpu_checks": 576,
+  "pack_entries": 390,
+  "normal_boot_frames": 12,
+  "reviewed_images": 37,
+  "visual_direct_review": 13,
+  "visual_identical_previous": 24,
+  "all_previous718_harness_preserved": true,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset42-windows722-authored-view-v2\\reset42-windows722-authored-view-v2.zip",
+    "sha256": "f90dd38e3e960bfcb76038ddeaa1b9af08bd8d29337827de730b96dcb13e1dae",
+    "bytes": 40527284
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset42-windows722-authored-view-v2\\build-manifest.json",
+  "evidence_sha256": "0cfb2d86808699dee7af722603f64a059b212d0ca2dbdd57a749933db47de27c",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

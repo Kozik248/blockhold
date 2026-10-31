@@ -1,0 +1,18 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "daad94bedfd71369e8aadfad6069848808637192ff296159ee35775dcf7385cc",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-editor-playtest.png": "27d2f44e82d12b77a483c382660adfbab83a2c5e26c7da6af6ceb623c94819a9",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-editor-return.png": "ec9b156331086507e7c2af9defbd6445c8c0b705192e7bd6d06d0f40c138489a",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-game.png": "6c554ea952e287392a0a07896378f130486d29258271d52fa41820a0aa7c86b0",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-map-browser.png": "830fb21d19d81f54ced3061c3f0cc862bfce2becb9cf80fda0156c5a8ec4d7ee",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-map-preset.png": "f2308b5fe0fbe49ecaf0b4cca5ab8046d0c4035ea14812be0b11202f05a35197",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-siege.png": "1f70f1626b2bf5ac23e89324cf019d4e8893920a93100abfd3150bbc82a2d7df",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-terrain-brush.png": "2a171514aca1bd33d0d50bfaad080e1af8d00609b33fe26bab4a65dd70720bbf",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-terrain-editor.png": "3709bbd0e591ad8d50164013ebc45f551ccd7cffd7e366f33bb6707bce87b58b",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-training-details.png": "9d3f7f53dc30eecf586eb3265bd877ff223849f050717c08c933e829b61ba32a",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "280f2b09e88ceab0f44475bc400259e594b176b9dc004d08f9d8cdb25745fe02",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\evidence\\normal-boot\\frame00000000.png": "c94daa131707ca7df66f5b1b1bb28d22d0b5c6459a2db548a53208fa26667852"
+  },
+  "scope": "12actualimages viewed: compiled browser secondpage, brush, draft editor, trial and return, map preset, archipelago/siege, pause save, Training menu/details and normal boot. Controller calls in export; native4scale coverage separate. No FPS/second-computer/whole-plan claim."
+}

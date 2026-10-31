@@ -1,0 +1,181 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 724,
+  "auxiliary_count": 673,
+  "cpu_suites": 14,
+  "cpu_includes_one_natural_long_scenario": true,
+  "gpu_suites": 6,
+  "rows": [
+    {
+      "snapshot": "typed",
+      "group": "headless",
+      "test": "equipping_traffic_physics_test.gd",
+      "summary": [
+        "PASS: equipping traffic courtesy (13 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "typed",
+      "group": "headless",
+      "test": "worker_traffic_return_physics_test.gd",
+      "summary": [
+        "PASS: worker traffic return native (24 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "typed",
+      "group": "headless",
+      "test": "worker_traffic_siding_physics_test.gd",
+      "summary": [
+        "PASS: worker traffic siding native (9 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "typed",
+      "group": "headless",
+      "test": "worker_traffic_cycle_physics_test.gd",
+      "summary": [
+        "PASS: worker traffic cycle native (8 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "typed",
+      "group": "headless",
+      "test": "worker_traffic_stairs_physics_test.gd",
+      "summary": [
+        "PASS: worker traffic stairs physics (10 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "typed",
+      "group": "headless",
+      "test": "worker_traffic_goal_test.gd",
+      "summary": [
+        "PASS: traffic occupied destination (5 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "typed",
+      "group": "headless",
+      "test": "natural_first_defender_test.gd",
+      "summary": [
+        "PASS: natural first defender (128 checks,0 failures)"
+      ]
+    },
+    {
+      "snapshot": "observed",
+      "group": "headless",
+      "test": "idle_return_rearm_physics_test.gd",
+      "summary": [
+        "PASS: equipping traffic courtesy (14 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "observed",
+      "group": "gpu",
+      "test": "idle_return_rearm_render_test.gd",
+      "summary": [
+        "PASS: equipping traffic courtesy (15 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "headless",
+      "test": "worker_traffic_test.gd",
+      "summary": [
+        "PASS: worker traffic (10 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "headless",
+      "test": "worker_traffic_physics_test.gd",
+      "summary": [
+        "PASS: worker traffic physics (14 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "headless",
+      "test": "worker_traffic_haul_physics_test.gd",
+      "summary": [
+        "PASS: worker traffic haul physics (5 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "headless",
+      "test": "military_traffic_siding_physics_test.gd",
+      "summary": [
+        "PASS: paid military junction (42 checks,0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "headless",
+      "test": "game_command_test.gd",
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "headless",
+      "test": "unit_order_test.gd",
+      "summary": [
+        "PASS: unit orders (26 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "gpu",
+      "test": "equipping_traffic_render_test.gd",
+      "summary": [
+        "PASS: equipping traffic courtesy (14 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "gpu",
+      "test": "worker_traffic_return_render_test.gd",
+      "summary": [
+        "PASS: worker traffic return native (27 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "gpu",
+      "test": "worker_traffic_siding_render_test.gd",
+      "summary": [
+        "PASS: worker traffic siding native (10 checks, 0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "gpu",
+      "test": "military_traffic_siding_render_test.gd",
+      "summary": [
+        "PASS: paid military junction (43 checks,0 failures)."
+      ]
+    },
+    {
+      "snapshot": "regression",
+      "group": "gpu",
+      "test": "natural_first_defender_render_test.gd",
+      "summary": [
+        "PASS: natural first defender (125 checks,0 failures)"
+      ]
+    }
+  ],
+  "original_runtime_same_final_fixture_red_checks": 10,
+  "original_runtime_same_final_fixture_red_failures": 2,
+  "typed_original_fixture_failed_observation_preserved": true,
+  "typed_passed_original_suites_runtime_and_fixture_identical_to_final": true,
+  "png_integrity_verified": 6,
+  "directly_reviewed": 6,
+  "source_archive_sha256": "0f83c8ad95d59e8c485799f9e389f33a142b22408d01af4b04f6ee080a9acc18",
+  "evidence_sha256": "62059ff567407b7f5f02fffa5e2cc154783b93233f3c2bb896ccd5f093934542",
+  "whole_plan_completed": false,
+  "scope": "Autonomous taskless IDLE return joins existing physical courtesy protocol. Original targets/orders/paid sword IDs/SaveLoad/spacing retained. Natural CPU and GPU no grants/time changes; original full722 failure remains historical. No full511/export724/wholeplan claim."
+}

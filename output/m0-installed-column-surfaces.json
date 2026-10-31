@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "origin": "installed_column_surface_metadata",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+      "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+    }
+  ],
+  "methods": {
+    "Brix.Input.WorldEditor.GrassBrushSettings::.ctor": {
+      "rva": 1415980,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "initial_terrain_type_int": 2
+      }
+    },
+    "Brix.Input.WorldEditor.GrassBrushSettings::get_TerrainType": {
+      "rva": 1415996,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "reads": "Brix.Input.WorldEditor.GrassBrushSettings::terrainType"
+      }
+    },
+    "Brix.Input.WorldEditor.GrassBrushSettings::set_TerrainType": {
+      "rva": 1416004,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "stores_argument": 1,
+        "range_validation_in_this_method": false
+      }
+    },
+    "Brix.Engine.VoxelEngine::GetColumnType": {
+      "rva": 605912,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "delegates_to": "Impl.GetColumnCrustType(x,z)"
+      }
+    },
+    "Brix.Engine.VoxelEngine::SetColumnType": {
+      "rva": 605708,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "delegates_to": "Impl.SetColumnCrustType(x,z,type)"
+      }
+    },
+    "Brix.Input.WorldEditor.GrassBrush::OnActionTerrain": {
+      "rva": 1419244,
+      "facts": {
+        "scope": "one closed argument-producing block, not interpretation of whole brush method",
+        "start_offset": 204,
+        "end_offset_exclusive": 234,
+        "call": "VoxelEngine.SetColumnType(candidate.x,candidate.z,brushSettings.TerrainType)",
+        "all_trigger_conditions_interpreted": false,
+        "exception_entries_checked": true
+      }
+    },
+    "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::GetColumnCrustType": {
+      "rva": 546656,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "when_IsOutside_returns_true": 0,
+        "otherwise_reads": "HeightData(x,z).b"
+      }
+    },
+    "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::SetColumnCrustType": {
+      "rva": 546896,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "when_IsOutside_returns_true": "no write",
+        "key_formula": "x | (z << 16)",
+        "value_change": "HeightData(x,z).b = unchecked byte(type)",
+        "write": "c2i[key] = changed Color32",
+        "other_color_channels_changed_in_this_method": false
+      }
+    }
+  },
+  "settings_field": {
+    "owner": "Brix.Input.WorldEditor.GrassBrushSettings",
+    "name": "terrainType",
+    "cli_type": "Int32"
+  },
+  "complete_methods_verified": 7,
+  "closed_paint_callsite_verified": true,
+  "active_impl_instance": null,
+  "rendered_atlas_mapping": null,
+  "serialization_format": null,
+  "coordinate_dimensions_and_limits": null,
+  "notes": [
+    "Seven complete method instruction flows, no exception handlers, plus one closed brush argument-producing block checked against every outside branch and exception/filter entry.",
+    "The column API has x,z and type, not a voxel y coordinate; LayerVoxelEngine stores its type as Color32.b under x | (z << 16).",
+    "Color32.b is packed metadata storage, not evidence of a blue rendered color.",
+    "No brush-size units, active engine instance, save serialization, atlas tile or rendered biome appearance inferred. No game methods, Lua, assets or user saves executed/exported."
+  ]
+}

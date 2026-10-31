@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    ".GameParam::GetBiomeName": {
+      "rva": 505508,
+      "facts": [
+        {
+          "op": "call",
+          "value": ".GameParam::get_Map",
+          "offset": 1,
+          "signature": "00001292c0"
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Assets.Asset_Map::biomeName",
+          "offset": 6
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 11
+        }
+      ]
+    },
+    ".GameParam::GetBiomeType": {
+      "rva": 505520,
+      "facts": [
+        {
+          "op": "call",
+          "value": ".GameParam::get_Map",
+          "offset": 12,
+          "signature": "00001292c0"
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Assets.Asset_Map::biomeName",
+          "offset": 17
+        },
+        {
+          "op": "ldstr",
+          "value": "Green",
+          "offset": 22
+        },
+        {
+          "op": "call",
+          "value": "System.String::op_Equality",
+          "offset": 27,
+          "signature": "0002020e0e"
+        },
+        {
+          "op": "brfalse",
+          "value": 39,
+          "offset": 32
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 37
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 38
+        },
+        {
+          "op": "call",
+          "value": ".GameParam::get_Map",
+          "offset": 39,
+          "signature": "00001292c0"
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Assets.Asset_Map::biomeName",
+          "offset": 44
+        },
+        {
+          "op": "ldstr",
+          "value": "Desert",
+          "offset": 49
+        },
+        {
+          "op": "call",
+          "value": "System.String::op_Equality",
+          "offset": 54,
+          "signature": "0002020e0e"
+        },
+        {
+          "op": "brfalse",
+          "value": 66,
+          "offset": 59
+        },
+        {
+          "op": "ldc.i4.1",
+          "value": null,
+          "offset": 64
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 65
+        },
+        {
+          "op": "call",
+          "value": ".GameParam::get_Map",
+          "offset": 66,
+          "signature": "00001292c0"
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Assets.Asset_Map::biomeName",
+          "offset": 71
+        },
+        {
+          "op": "ldstr",
+          "value": "Winter",
+          "offset": 76
+        },
+        {
+          "op": "call",
+          "value": "System.String::op_Equality",
+          "offset": 81,
+          "signature": "0002020e0e"
+        },
+        {
+          "op": "brfalse",
+          "value": 93,
+          "offset": 86
+        },
+        {
+          "op": "ldc.i4.2",
+          "value": null,
+          "offset": 91
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 92
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 93
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 94
+        }
+      ]
+    },
+    ".GameParam::BiomeToLoad": {
+      "rva": 505428,
+      "facts": [
+        {
+          "op": "ldsfld",
+          "value": "Brix.External.Factories.Environment::BiomeIndex",
+          "offset": 12
+        },
+        {
+          "op": "call",
+          "value": "Brix.External.Factories.Factory::Peek",
+          "offset": 17,
+          "signature": "00011281d9128819"
+        },
+        {
+          "op": "callvirt",
+          "value": "UnityEngine.GameObject::GetComponent",
+          "offset": 22,
+          "signature": "3001001e00",
+          "generic_signature": "0a01129458",
+          "generic_type": "Brix.Engine.Environment.BiomeIndex"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 27
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 28
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.Environment.BiomeIndex::Biomes",
+          "offset": 29
+        },
+        {
+          "op": "call",
+          "value": "Smooth.Slinq.Slinqable::Slinq",
+          "offset": 34,
+          "signature": "100101151187b5021e00151187b9011e00151284b5011e00",
+          "generic_signature": "0a0112945c",
+          "generic_type": "Brix.Engine.Environment.Biome"
+        },
+        {
+          "op": "stloc.2",
+          "value": null,
+          "offset": 39
+        },
+        {
+          "op": "ldloca.s",
+          "value": 2,
+          "offset": 40
+        },
+        {
+          "op": "ldsfld",
+          "value": ".GameParam::<>f__am$cache0",
+          "offset": 42
+        },
+        {
+          "op": "brtrue.s",
+          "value": 66,
+          "offset": 47
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 49
+        },
+        {
+          "op": "ldftn",
+          "value": ".GameParam::<BiomeToLoad>m__0",
+          "offset": 50,
+          "signature": "00010212945c",
+          "target_rva": 513112
+        },
+        {
+          "op": "newobj",
+          "value": "Smooth.Delegates.DelegateFunc`2::.ctor",
+          "offset": 56,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "stsfld",
+          "value": ".GameParam::<>f__am$cache0",
+          "offset": 61
+        },
+        {
+          "op": "ldsfld",
+          "value": ".GameParam::<>f__am$cache0",
+          "offset": 66
+        },
+        {
+          "op": "call",
+          "value": "Smooth.Slinq.Slinq`2::First",
+          "offset": 71,
+          "signature": "20011300151287c102130002"
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 76
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 77
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 78
+        }
+      ]
+    },
+    ".GameParam::<BiomeToLoad>m__0": {
+      "rva": 513112,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.Environment.Biome::Name",
+          "offset": 2
+        },
+        {
+          "op": "call",
+          "value": ".GameParam::get_Map",
+          "offset": 7,
+          "signature": "00001292c0"
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Assets.Asset_Map::biomeName",
+          "offset": 12
+        },
+        {
+          "op": "call",
+          "value": "System.String::op_Equality",
+          "offset": 17,
+          "signature": "0002020e0e"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 22
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

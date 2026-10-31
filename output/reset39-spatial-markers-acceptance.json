@@ -1,0 +1,81 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 692,
+  "cpu_suites": 4,
+  "gpu_suites": 4,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_spatial_marker_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (85 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_sculpt_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (42 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_preview_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (26 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "editor_playtest_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (25 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_spatial_marker_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (212 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_sculpt_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (210 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_preview_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (71 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "editor_playtest_render_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (29 checks, 0 failures)."
+      ]
+    }
+  ],
+  "png_integrity_verified": 33,
+  "png_visual_reviewed": [
+    "map-spatial-marker-placed-75.png",
+    "map-spatial-marker-clear-75.png",
+    "map-spatial-marker-placed-100.png",
+    "map-spatial-marker-clear-100.png",
+    "map-spatial-marker-placed-125.png",
+    "map-spatial-marker-clear-125.png",
+    "map-spatial-marker-placed-150.png",
+    "map-spatial-marker-clear-150.png"
+  ],
+  "scope": "Actual top-face placement of crystal, four civilian starts, trees/fibers/anchors/enemy entry and clear; shared history and existing MapProjectv1. Native four scales; markers are colored pins, not full object models. No side-face placement.",
+  "source_archive_sha256": "c78b350e9d7a9c84ec1c8668e7da37e0363577f8ea6224cace1458a9e13c5857",
+  "evidence_sha256": "3af508e98e59c67976d9fedb5a37ac25fc27a5dc49dd89bda10f8efc34eee604",
+  "full486_completed": false,
+  "whole_plan_completed": false
+}

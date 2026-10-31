@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "passed": true,
+  "new_python_tests": 16,
+  "all_python_tests": 749,
+  "reference_reports": 40,
+  "reference_sources": 80,
+  "complete_methods_verified": 2,
+  "generic_bindings_verified": 3,
+  "bound_enum": "Brix.Engine.VoxelTerrainType",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "source_and_report_recheck_identical": true,
+  "enum_to_rendered_uv_mapping": null,
+  "evidence_sha256": "4325a1d501015037b556bd4567c2cc9a21e3efea95778f4c8f2ba4fe3024f92a",
+  "whole_plan_completed": false
+}

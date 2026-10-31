@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "passed": true,
+  "cpu_suites": 1,
+  "gpu_suites": 1,
+  "summaries": {
+    "map_editor_tools_test.gd": [
+      "PASS: map editor authoring controls (13 checks, 0 failures)."
+    ],
+    "editor_playtest_render_test.gd": [
+      "PASS: editor isolated playtest return (29 checks, 0 failures)."
+    ]
+  },
+  "image_reviewed": "D:\\GoDot\\blockhold\\.godot\\map-overlap-reset37\\output\\editor-playtest-return.png",
+  "image_sha256": "4813ae250c0011f25132252b75699b0a826dc9f2b7bbbed172dc512c0885a536",
+  "visual_scope": "Returned editor at1280x720, crystal and anchor both visible as separate colored strips. Other images preserved but no new review claim.",
+  "evidence_sha256": "7b8ac3ad104ca5813f471247f54944b30c279bca1b9124a6b37748cede62c77e",
+  "source_archive_sha256": "c9e0189b00ae4207c491a865a3385a32f4303a84cee3b08e2407f6d384f41bef",
+  "whole_plan_completed": false
+}

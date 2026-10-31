@@ -1,0 +1,6 @@
+BUILD snapshot prepared; importing runtime resources.
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+BUILD exporting actual Windows release template.
+BUILD preparing separate instrumented release pack.
+BUILD running real release smoke headless.
+FAIL: Windows release: Export command failed; see D:\GoDot\blockhold\output\builds\windows\reset40-windows709-project-rules-v1\evidence\smoke-headless\process.log

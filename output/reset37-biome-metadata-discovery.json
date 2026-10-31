@@ -1,0 +1,486 @@
+[
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "owner": "Brix.Engine.Environment.BiomeIndex",
+    "methods": [],
+    "fields": [
+      {
+        "name": "Biomes",
+        "signature": "061512090112945c"
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "owner": "Brix.Engine.Environment.Biome",
+    "methods": [],
+    "fields": [
+      {
+        "name": "Name",
+        "signature": "060e"
+      },
+      {
+        "name": "BiomeMat",
+        "signature": "061265"
+      },
+      {
+        "name": "Plants",
+        "signature": "0615120901128139"
+      },
+      {
+        "name": "Trees",
+        "signature": "06128139"
+      },
+      {
+        "name": "Boulders",
+        "signature": "06128139"
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "owner": "Brix.Engine.Environment.BiomeType",
+    "methods": [],
+    "fields": [
+      {
+        "name": "value__",
+        "signature": "0608"
+      },
+      {
+        "name": "Green",
+        "signature": "06119460"
+      },
+      {
+        "name": "Desert",
+        "signature": "06119460"
+      },
+      {
+        "name": "Winter",
+        "signature": "06119460"
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "owner": ".GameParam",
+    "methods": [
+      {
+        "name": "BiomeToLoad",
+        "signature": "000012945c",
+        "rva": 505428
+      },
+      {
+        "name": "GetBiomeName",
+        "signature": "00000e",
+        "rva": 505508
+      },
+      {
+        "name": "GetBiomeType",
+        "signature": "0000119460",
+        "rva": 505520
+      },
+      {
+        "name": "<BiomeToLoad>m__0",
+        "signature": "00010212945c",
+        "rva": 513112
+      }
+    ],
+    "fields": [
+      {
+        "name": "HostLoadedAllFactions",
+        "signature": "0602"
+      },
+      {
+        "name": "HostLoaded",
+        "signature": "0602"
+      },
+      {
+        "name": "HostReady",
+        "signature": "0602"
+      },
+      {
+        "name": "Parameters",
+        "signature": "06119504"
+      },
+      {
+        "name": "_isInitialized",
+        "signature": "0602"
+      },
+      {
+        "name": "mapChecksum",
+        "signature": "060e"
+      },
+      {
+        "name": "logger",
+        "signature": "061287d1"
+      },
+      {
+        "name": "EventPlayLoadingAnimation",
+        "signature": "06129508"
+      },
+      {
+        "name": "_waitingForAnim",
+        "signature": "0602"
+      },
+      {
+        "name": "OnSetMapSignal",
+        "signature": "06129528"
+      },
+      {
+        "name": "_map",
+        "signature": "061292c0"
+      },
+      {
+        "name": "OnSetModeSignal",
+        "signature": "06129528"
+      },
+      {
+        "name": "_gamemode",
+        "signature": "06129294"
+      },
+      {
+        "name": "OnSetPresetSignal",
+        "signature": "06129528"
+      },
+      {
+        "name": "_preset",
+        "signature": "061292a8"
+      },
+      {
+        "name": "OnSetSelectedMapSignal",
+        "signature": "06129528"
+      },
+      {
+        "name": "_selectedMap",
+        "signature": "061292c0"
+      },
+      {
+        "name": "OnSetSelectedModeSignal",
+        "signature": "06129528"
+      },
+      {
+        "name": "_selectedGamemode",
+        "signature": "06129294"
+      },
+      {
+        "name": "OnSetSelectedPresetSignal",
+        "signature": "06129528"
+      },
+      {
+        "name": "_selectedPreset",
+        "signature": "061292a8"
+      },
+      {
+        "name": "OnSyncLimitsSignal",
+        "signature": "06129528"
+      },
+      {
+        "name": "OnAfterPlayLoadingAnimation",
+        "signature": "06128119"
+      },
+      {
+        "name": "_currentFactionInfos",
+        "signature": "061d12950c"
+      },
+      {
+        "name": "CurrentTeamInfos",
+        "signature": "061d129510"
+      },
+      {
+        "name": "<>f__am$cache0",
+        "signature": "06151287c10212945c02"
+      },
+      {
+        "name": "<>f__am$cache1",
+        "signature": "0615128825031292c012950002"
+      },
+      {
+        "name": "<>f__am$cache2",
+        "signature": "0615128825031292c012950002"
+      },
+      {
+        "name": "<>f__am$cache3",
+        "signature": "061512817901129500"
+      },
+      {
+        "name": "<>f__am$cache4",
+        "signature": "061512817901129500"
+      },
+      {
+        "name": "<>f__am$cache5",
+        "signature": "06151288250312b4e80802"
+      },
+      {
+        "name": "<>f__am$cache6",
+        "signature": "06151287c10211929802"
+      },
+      {
+        "name": "<>f__am$cache7",
+        "signature": "06151287c10211a8b002"
+      },
+      {
+        "name": "<>f__mg$cache0",
+        "signature": "061512896903081512090112b4e81512090112b4e8"
+      },
+      {
+        "name": "<>f__am$cache8",
+        "signature": "06151281a90212b4e808"
+      },
+      {
+        "name": "<>f__mg$cache1",
+        "signature": "061512896903081512090112b4e81512090112b4e8"
+      },
+      {
+        "name": "<>f__am$cache9",
+        "signature": "06151281a90212b4e808"
+      },
+      {
+        "name": "<>f__mg$cache2",
+        "signature": "061512896903081512090112b4e81512090112b4e8"
+      },
+      {
+        "name": "<>f__mg$cache3",
+        "signature": "061512896903081512090112b4e81512090112b4e8"
+      },
+      {
+        "name": "<>f__mg$cache4",
+        "signature": "061512825d011512090108"
+      },
+      {
+        "name": "<>f__am$cacheA",
+        "signature": "06151287c102151180dd0208151209010808"
+      },
+      {
+        "name": "<>f__am$cacheB",
+        "signature": "061512882101151180dd02081512090108"
+      },
+      {
+        "name": "<>f__am$cacheC",
+        "signature": "061512882101151180dd02081512090112b4e8"
+      },
+      {
+        "name": "<>f__mg$cache5",
+        "signature": "061512896903081512090112b4e81512090112b4e8"
+      },
+      {
+        "name": "<>f__am$cacheD",
+        "signature": "06151281a90212b4e808"
+      },
+      {
+        "name": "<>f__am$cacheE",
+        "signature": "06151281350212b4e808"
+      },
+      {
+        "name": "<>f__mg$cache6",
+        "signature": "061512896903081512090112b4e81512090112b4e8"
+      },
+      {
+        "name": "<>f__am$cacheF",
+        "signature": "06151281a90212b4e808"
+      },
+      {
+        "name": "<>f__am$cache10",
+        "signature": "06151281350212b4e808"
+      },
+      {
+        "name": "<>f__am$cache11",
+        "signature": "06151288250312b4e80802"
+      },
+      {
+        "name": "kEventEventPlayLoadingAnimation",
+        "signature": "0608"
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "owner": ".SaveUpdater24to25",
+    "methods": [
+      {
+        "name": "FixBiome",
+        "signature": "2002128a6d128a6d12973c",
+        "rva": 577452
+      }
+    ],
+    "fields": [
+      {
+        "name": "logger",
+        "signature": "061287d1"
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "owner": "Brix.Engine.VoxelTerrainType",
+    "methods": [],
+    "fields": [
+      {
+        "name": "value__",
+        "signature": "0608"
+      },
+      {
+        "name": "Empty",
+        "signature": "06119798"
+      },
+      {
+        "name": "Grass",
+        "signature": "06119798"
+      },
+      {
+        "name": "Snow",
+        "signature": "06119798"
+      },
+      {
+        "name": "Sand",
+        "signature": "06119798"
+      },
+      {
+        "name": "Pavement",
+        "signature": "06119798"
+      },
+      {
+        "name": "Earth",
+        "signature": "06119798"
+      },
+      {
+        "name": "ThickGrass",
+        "signature": "06119798"
+      },
+      {
+        "name": "Stone",
+        "signature": "06119798"
+      },
+      {
+        "name": "Clover",
+        "signature": "06119798"
+      },
+      {
+        "name": "Internal",
+        "signature": "06119798"
+      },
+      {
+        "name": "Brick",
+        "signature": "06119798"
+      },
+      {
+        "name": "BlueCrystal",
+        "signature": "06119798"
+      },
+      {
+        "name": "OrangeCrystal",
+        "signature": "06119798"
+      },
+      {
+        "name": "Iron",
+        "signature": "06119798"
+      },
+      {
+        "name": "BlueCrystalCrust",
+        "signature": "06119798"
+      },
+      {
+        "name": "OrangeCrystalCrust",
+        "signature": "06119798"
+      },
+      {
+        "name": "IronCrust",
+        "signature": "06119798"
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "owner": "Brix.Input.WorldEditor.ITerrainType",
+    "methods": [],
+    "fields": []
+  },
+  {
+    "assembly": "Brix.Core.dll",
+    "owner": "Brix.Engine.VoxelTerrainTypeAttribute",
+    "methods": [],
+    "fields": [
+      {
+        "name": "MissingType",
+        "signature": "061280b9"
+      }
+    ]
+  },
+  {
+    "assembly": "Brix.Core.dll",
+    "owner": "Brix.Engine.FlatWorld.TerrainType",
+    "methods": [],
+    "fields": [
+      {
+        "name": "value__",
+        "signature": "0608"
+      },
+      {
+        "name": "Empty",
+        "signature": "061189a8"
+      },
+      {
+        "name": "Grass",
+        "signature": "061189a8"
+      },
+      {
+        "name": "Snow",
+        "signature": "061189a8"
+      },
+      {
+        "name": "Sand",
+        "signature": "061189a8"
+      },
+      {
+        "name": "Pavement",
+        "signature": "061189a8"
+      },
+      {
+        "name": "Earth",
+        "signature": "061189a8"
+      },
+      {
+        "name": "ThickGrass",
+        "signature": "061189a8"
+      },
+      {
+        "name": "Stone",
+        "signature": "061189a8"
+      },
+      {
+        "name": "Clover",
+        "signature": "061189a8"
+      },
+      {
+        "name": "BlueCrystal",
+        "signature": "061189a8"
+      },
+      {
+        "name": "OrangeCrystal",
+        "signature": "061189a8"
+      },
+      {
+        "name": "Internal",
+        "signature": "061189a8"
+      }
+    ]
+  },
+  {
+    "assembly": "Brix.Core.dll",
+    "owner": "Brix.Engine.FlatWorld.Layers.TerrainSurfaceLayer",
+    "methods": [],
+    "fields": [
+      {
+        "name": "logger",
+        "signature": "06128298"
+      },
+      {
+        "name": "addedSet",
+        "signature": "061289d4"
+      },
+      {
+        "name": "p2resources",
+        "signature": "06151280a102118878128830"
+      }
+    ]
+  }
+]

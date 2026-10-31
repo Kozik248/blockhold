@@ -1,0 +1,14 @@
+{
+  "controller_pid": 90816,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\.godot\\run_reset40_current701_all_native_tests.py"
+  ],
+  "script_sha256": "8d5b2c388560a222c9f765ebd86f969b7ca869785b095991a3467560b59c56bd",
+  "started_utc": "2026-10-30T01:27:23.437136+00:00",
+  "inventory": "output\\reset40-current701-full-test-inventory.json",
+  "completed": false
+}

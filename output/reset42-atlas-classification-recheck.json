@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "origin": "installed_atlas_classification_metadata",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+      "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+    }
+  ],
+  "methods": {
+    "Brix.Engine.MondeAtlas::IsCroute#20010208": {
+      "name": "Brix.Engine.MondeAtlas::IsCroute",
+      "signature": "20010208",
+      "rva": 403028,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "densityLevel == 1",
+        "active_runtime_observed": false
+      }
+    },
+    "Brix.Engine.MondeAtlas::IsCroute#2002020808": {
+      "name": "Brix.Engine.MondeAtlas::IsCroute",
+      "signature": "2002020808",
+      "rva": 403064,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "densityLevel <= 1 OR (arg2 > 0 AND densityLevel <= 3)",
+        "active_runtime_observed": false
+      }
+    },
+    "Brix.Engine.MondeAtlas::IsCroute#2002020802": {
+      "name": "Brix.Engine.MondeAtlas::IsCroute",
+      "signature": "2002020802",
+      "rva": 403116,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "densityLevel <= 1 OR (arg2 AND densityLevel <= 2)",
+        "active_runtime_observed": false
+      }
+    },
+    "Brix.Engine.MondeAtlas::IsCroute#200302080208": {
+      "name": "Brix.Engine.MondeAtlas::IsCroute",
+      "signature": "200302080208",
+      "rva": 403168,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "densityLevel <= 1 OR (arg2 AND densityLevel <= 2) OR (arg3 > 0 AND densityLevel <= 3)",
+        "active_runtime_observed": false
+      }
+    },
+    "Brix.Engine.MondeAtlas::IsEmpty#20010208": {
+      "name": "Brix.Engine.MondeAtlas::IsEmpty",
+      "signature": "20010208",
+      "rva": 403228,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "Call UnityEngine.Object.op_Equality(GetVisuals(type), mapping[0].visuals); not type-ID, name or UV equality.",
+        "active_runtime_observed": false
+      }
+    },
+    "Brix.Engine.MondeAtlas::GetTypeName#20010e08": {
+      "name": "Brix.Engine.MondeAtlas::GetTypeName",
+      "signature": "20010e08",
+      "rva": 403276,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "Call UnityEngine.Object.get_name on GetVisuals(type).",
+        "active_runtime_observed": false
+      }
+    }
+  },
+  "complete_methods_verified": 6,
+  "selected_fields": {
+    "Brix.Engine.MondeAtlas::mapping": {
+      "signature": "061d128844",
+      "type": {
+        "kind": "array",
+        "element": {
+          "kind": "class",
+          "type": "Brix.Engine.MondeAtlasEntry"
+        }
+      },
+      "static": false
+    },
+    "Brix.Engine.MondeAtlasEntry::densityLevel": {
+      "signature": "06118840",
+      "type": {
+        "kind": "value",
+        "type": "Brix.Engine.DensityLevel"
+      },
+      "static": false
+    },
+    "Brix.Engine.MondeAtlasEntry::visuals": {
+      "signature": "061288d8",
+      "type": {
+        "kind": "class",
+        "type": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry"
+      },
+      "static": false
+    }
+  },
+  "declaration_facts": {
+    "selected_fields": 3,
+    "density_storage": "DensityLevel enum instance field with System.Int32 underlying storage",
+    "complete_density_value_domain_known": false
+  },
+  "density_enum": {
+    "base": "System.Enum",
+    "fields": [
+      {
+        "name": "value__",
+        "signature": "0608",
+        "static": false,
+        "literal": false,
+        "special": true,
+        "runtime_special": true,
+        "constants": []
+      },
+      {
+        "name": "Empty",
+        "signature": "06118840",
+        "static": true,
+        "literal": true,
+        "special": false,
+        "runtime_special": false,
+        "constants": [
+          {
+            "type": 8,
+            "hex": "00000000"
+          }
+        ]
+      },
+      {
+        "name": "Crust",
+        "signature": "06118840",
+        "static": true,
+        "literal": true,
+        "special": false,
+        "runtime_special": false,
+        "constants": [
+          {
+            "type": 8,
+            "hex": "01000000"
+          }
+        ]
+      },
+      {
+        "name": "Packed",
+        "signature": "06118840",
+        "static": true,
+        "literal": true,
+        "special": false,
+        "runtime_special": false,
+        "constants": [
+          {
+            "type": 8,
+            "hex": "02000000"
+          }
+        ]
+      },
+      {
+        "name": "Solid",
+        "signature": "06118840",
+        "static": true,
+        "literal": true,
+        "special": false,
+        "runtime_special": false,
+        "constants": [
+          {
+            "type": 8,
+            "hex": "03000000"
+          }
+        ]
+      },
+      {
+        "name": "Core",
+        "signature": "06118840",
+        "static": true,
+        "literal": true,
+        "special": false,
+        "runtime_special": false,
+        "constants": [
+          {
+            "type": 8,
+            "hex": "04000000"
+          }
+        ]
+      }
+    ]
+  },
+  "enum_facts": {
+    "type": "Brix.Engine.DensityLevel",
+    "underlying": "System.Int32",
+    "declared_values": {
+      "Empty": 0,
+      "Crust": 1,
+      "Packed": 2,
+      "Solid": 3,
+      "Core": 4
+    },
+    "runtime_values_range_validated": false
+  },
+  "active_runtime_atlas": null,
+  "shader_program_interpreted": false,
+  "effective_rendered_colors": null,
+  "notes": [
+    "Four IsCroute overloads have distinct contracts: one argument tests equality1; multiple arguments admit density<=1 and selected additional ranges.",
+    "Positive integer arguments enable a fixed density<=3 branch; they are not arbitrary density thresholds. DensityLevel has signedInt32 storage and five verified declared constants; runtime values are not proven range-checked.",
+    "IsEmpty calls UnityEngine.Object.op_Equality on selected visual descriptors. Equal baseUV, a name Empty, or integer0 alone is not the checked flow.",
+    "GetTypeName calls the selected visual object's name getter. Names/density do not prove active scene execution, shader pixels or rendered colors.",
+    "No reference methods or texture pixels executed/read/exported; no Blockhold parameters changed. Target1.1.10a remains unverified."
+  ]
+}

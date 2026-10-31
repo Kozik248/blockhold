@@ -1,0 +1,25 @@
+{
+  "controller_pid": 105388,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\windows690-material-return-source-reset38",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset38-windows690-material-return-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset38-windows690-material-return-v2",
+    "--smoke"
+  ],
+  "builder_sha256": "083603e41b28721581f100c8007bb67df724672a4dae6140ca0821194fa392b1",
+  "harness_sha256": "e3a52cb92c6b1dc7e3a240f66f468880ed65533808624b02a5e9e68ae1373769",
+  "source_manifest": "output\\reset38-windows690-material-return-source-manifest.json",
+  "build_name": "reset38-windows690-material-return-v2",
+  "started_utc": "2026-10-29T17:26:18.773270+00:00",
+  "completed": false
+}

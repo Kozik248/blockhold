@@ -1,0 +1,86 @@
+[
+  {
+    "owner": "Brix.Lua.ScriptExtension",
+    "methods": []
+  },
+  {
+    "owner": ".LuaCraftingStationRegistrar",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 968192
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Lua.BrixScriptLoader",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "2001010e",
+        "rva": 1544300
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 1544984
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Lua.LuaDriverDescriptor",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200101128129",
+        "rva": 1555252
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Lua.LuaObjectStaticProxyDescriptor",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 1585256
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 1585508
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Lua.LuaObjectDescriptor`1",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200101128129",
+        "rva": 1585532
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 1586772
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Lua.LuaRegistry",
+    "methods": [
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 1589116
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 1589464
+      }
+    ]
+  }
+]

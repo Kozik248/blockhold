@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 709,
+  "cpu_checks": 271,
+  "gpu_checks": 295,
+  "pack_entries": 382,
+  "normal_boot_frames": 12,
+  "reviewed_images": 23,
+  "visual_direct_review": 12,
+  "visual_identical_previous": 11,
+  "original_height_assertion_preserved": true,
+  "compiled_model_top_y": 23.8999996185303,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows709-project-rules-v2\\reset40-windows709-project-rules-v2.zip",
+    "sha256": "2845a6fc53a7351064faff03ade7c3d64bee88a2692b756ee03fef7c3d97f528",
+    "bytes": 40508135
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows709-project-rules-v2\\build-manifest.json",
+  "evidence_sha256": "70af2a4981d5ea988ec6975c36ced97db3090dfe4a9676e129966999b121fffd",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

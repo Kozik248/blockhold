@@ -1,0 +1,6 @@
+{
+  "ProcessId": 98432,
+  "ParentProcessId": 89424,
+  "CreationDate": "2026-10-29T11:28:41.324681+01:00",
+  "CommandLine": "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -X utf8 -B D:\\GoDot\\blockhold\\.godot\\run_reset37_current672_all_native_tests.py"
+}

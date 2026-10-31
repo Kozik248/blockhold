@@ -1,0 +1,18 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\terrain-brush-round-75.png": "c071b4229bf80018e4ff04dbd5840108920aa3787ef0a3cfa59263f98590ad54",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\terrain-brush-round-100.png": "bc2a9c27873522324aa4e5f40741659a0129a692f70de084721d8fe005021dac",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\terrain-brush-round-125.png": "005f7582c567d8fe6061f3af6ef845e7c0db0b7e8449e4156b5af362dc5e8ad1",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\terrain-brush-round-150.png": "42b85c19ce8c544e7a12c5ea9389f0e85798caa5451dd91dcd8d1e03f6903960",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\terrain-brush-stroke-75.png": "a2fa497af4dca5164c8a027fb384fbb214396a0d58ac506e68533d47d5f699a5",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\terrain-brush-stroke-100.png": "a73013a7e039b5b8435226da834e84bf2102f016e614057fd667b1f5255f8932",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\terrain-brush-stroke-125.png": "08d2629e4a07cfec7b72d9f47f93820376ed874b84f29fdb5062a27cf393dd38",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\terrain-brush-stroke-150.png": "560594b36357891179a35efce288ef9b932420b34b9feaefab289d59ccf70979",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\editor-playtest-world.png": "32493792ae6fb80404d974fa9fad83767c15f4305ad4da214df2c5a50f2ef502",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\editor-playtest-pause.png": "5b297628ddeec0f305ee86bfd7de2571d1d34562773c8a5510e559bb8c763a21",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\editor-playtest-return.png": "83cb98b8a7de5312f49e3d84508199138ac90927fd98d9eee5381552872ebe8f",
+    "D:\\GoDot\\blockhold\\.godot\\terrain-brush-reset37\\.godot\\native\\output\\editor-playtest-invalid.png": "c234aa361a67d1f06d091c6679d0fad9c36db19e4330f5e8c9dade03d22aa3d4"
+  },
+  "scope": "12 actual images viewed: round and continuous square drag in4scales, actual trial world/pause/return/error. Existing camera hint overlay remains a separate follow-up."
+}

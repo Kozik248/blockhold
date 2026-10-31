@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 692,
+  "cpu_checks": 175,
+  "gpu_checks": 191,
+  "old114_cpu_127_gpu_checks_preserved": true,
+  "pack_entries": 376,
+  "normal_boot_frames": 12,
+  "reviewed_images": 15,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\reset39-windows692-spatial-markers-v1.zip",
+    "sha256": "79391bdf4cfb3ad4fe5fe024d8e7a1e83bb25421a3ab803f59bb6e9e0e8d9d30",
+    "bytes": 40494592
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\build-manifest.json",
+  "evidence_sha256": "679d3cc1c6864cc2ac1d5f7ef0becafbd0879ab41b6753c73e1e706d19d14479",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

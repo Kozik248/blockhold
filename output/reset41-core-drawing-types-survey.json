@@ -1,0 +1,2600 @@
+[
+  {
+    "type": ".MeshAbstrait",
+    "methods": [
+      {
+        "name": "Transcrire",
+        "signature": "20011280ac1280ac",
+        "rva": 0
+      },
+      {
+        "name": "GetVertexCount",
+        "signature": "200008",
+        "rva": 0
+      },
+      {
+        "name": "GetTriangleCount",
+        "signature": "200008",
+        "rva": 0
+      },
+      {
+        "name": "GetModifiable",
+        "signature": "20001280ac",
+        "rva": 197836
+      },
+      {
+        "name": "Rendre",
+        "signature": "200112691269",
+        "rva": 197884
+      },
+      {
+        "name": "Rendre",
+        "signature": "2003126912691181351180a8",
+        "rva": 197916
+      },
+      {
+        "name": "Rendre",
+        "signature": "200101128139",
+        "rva": 197948
+      },
+      {
+        "name": "RendreShared",
+        "signature": "200101128139",
+        "rva": 197996
+      },
+      {
+        "name": "RendreCollider",
+        "signature": "200101128139",
+        "rva": 198044
+      },
+      {
+        "name": "Rendre",
+        "signature": "200201125d02",
+        "rva": 198104
+      },
+      {
+        "name": "Rendre",
+        "signature": "2001011261",
+        "rva": 198188
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "type": ".MeshRendreOptions",
+    "methods": []
+  },
+  {
+    "type": ".MeshModifiable",
+    "methods": [
+      {
+        "name": "GetVertices",
+        "signature": "20001d118095",
+        "rva": 0
+      },
+      {
+        "name": "GetNormals",
+        "signature": "20001d118095",
+        "rva": 0
+      },
+      {
+        "name": "GetUv",
+        "signature": "20001d118099",
+        "rva": 0
+      },
+      {
+        "name": "GetUv2",
+        "signature": "20001d118099",
+        "rva": 0
+      },
+      {
+        "name": "GetTangents",
+        "signature": "20001d11809d",
+        "rva": 0
+      },
+      {
+        "name": "GetTriangles",
+        "signature": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "SetVertices",
+        "signature": "2001011d118095",
+        "rva": 0
+      },
+      {
+        "name": "SetNormals",
+        "signature": "2001011d118095",
+        "rva": 0
+      },
+      {
+        "name": "SetUv",
+        "signature": "2001011d118099",
+        "rva": 0
+      },
+      {
+        "name": "SetUv2",
+        "signature": "2001011d118099",
+        "rva": 0
+      },
+      {
+        "name": "SetTangents",
+        "signature": "2001011d11809d",
+        "rva": 0
+      },
+      {
+        "name": "SetTriangles",
+        "signature": "2001011d08",
+        "rva": 0
+      },
+      {
+        "name": "Clear",
+        "signature": "200001",
+        "rva": 198260
+      },
+      {
+        "name": "Clear",
+        "signature": "20010102",
+        "rva": 198271
+      },
+      {
+        "name": "HasTangents",
+        "signature": "200002",
+        "rva": 198316
+      },
+      {
+        "name": "HasTangents",
+        "signature": "000102151280c10111809d",
+        "rva": 198348
+      },
+      {
+        "name": "HasUv2",
+        "signature": "200002",
+        "rva": 198380
+      },
+      {
+        "name": "HasUv2",
+        "signature": "000102151280c101118099",
+        "rva": 198412
+      },
+      {
+        "name": "Transcrire",
+        "signature": "20011280ac1280ac",
+        "rva": 198444
+      },
+      {
+        "name": "Lire",
+        "signature": "20011280ac1269",
+        "rva": 198548
+      },
+      {
+        "name": "Lire",
+        "signature": "20011280ac1218",
+        "rva": 198652
+      },
+      {
+        "name": "Rendre",
+        "signature": "200112691269",
+        "rva": 198772
+      },
+      {
+        "name": "Rendre",
+        "signature": "2003126912691181351180a8",
+        "rva": 198896
+      },
+      {
+        "name": "Clone",
+        "signature": "20001280ac",
+        "rva": 198968
+      },
+      {
+        "name": "Transform",
+        "signature": "200101118135",
+        "rva": 199143
+      },
+      {
+        "name": "Transform",
+        "signature": "200201118135118095",
+        "rva": 199156
+      },
+      {
+        "name": "Transform",
+        "signature": "200201118135118135",
+        "rva": 199204
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 199503
+      }
+    ]
+  },
+  {
+    "type": ".MeshAugmentable",
+    "methods": [
+      {
+        "name": "Sommet",
+        "signature": "200308118095118095118099",
+        "rva": 199512
+      },
+      {
+        "name": "Sommet",
+        "signature": "200408118095118095118099118099",
+        "rva": 0
+      },
+      {
+        "name": "Sommet",
+        "signature": "20050811809511809511809911809911809d",
+        "rva": 0
+      },
+      {
+        "name": "Triangle",
+        "signature": "200308080808",
+        "rva": 0
+      },
+      {
+        "name": "AddVertices",
+        "signature": "2001011d118095",
+        "rva": 0
+      },
+      {
+        "name": "AddNormals",
+        "signature": "2001011d118095",
+        "rva": 0
+      },
+      {
+        "name": "AddUv",
+        "signature": "2001011d118099",
+        "rva": 0
+      },
+      {
+        "name": "AddUv2",
+        "signature": "2001011d118099",
+        "rva": 0
+      },
+      {
+        "name": "AddTangents",
+        "signature": "2001011d11809d",
+        "rva": 0
+      },
+      {
+        "name": "AddTriangles",
+        "signature": "2001011d08",
+        "rva": 0
+      },
+      {
+        "name": "InitTangents",
+        "signature": "20010108",
+        "rva": 199544
+      },
+      {
+        "name": "DoubleTriangle",
+        "signature": "200308080808",
+        "rva": 199592
+      },
+      {
+        "name": "Quad",
+        "signature": "20040808080808",
+        "rva": 199632
+      },
+      {
+        "name": "DoubleQuad",
+        "signature": "20040808080808",
+        "rva": 199672
+      },
+      {
+        "name": "AddMesh",
+        "signature": "2001011280ac",
+        "rva": 199716
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 200091
+      }
+    ]
+  },
+  {
+    "type": ".MeshInfoSimple",
+    "methods": [
+      {
+        "name": "GetVertexCount",
+        "signature": "200008",
+        "rva": 200100
+      },
+      {
+        "name": "GetTriangleCount",
+        "signature": "200008",
+        "rva": 200128
+      },
+      {
+        "name": "GetVertices",
+        "signature": "20001d118095",
+        "rva": 200156
+      },
+      {
+        "name": "GetNormals",
+        "signature": "20001d118095",
+        "rva": 200180
+      },
+      {
+        "name": "GetUv",
+        "signature": "20001d118099",
+        "rva": 200204
+      },
+      {
+        "name": "GetUv2",
+        "signature": "20001d118099",
+        "rva": 200228
+      },
+      {
+        "name": "GetTangents",
+        "signature": "20001d11809d",
+        "rva": 200252
+      },
+      {
+        "name": "GetTriangles",
+        "signature": "20001d08",
+        "rva": 200276
+      },
+      {
+        "name": "SetVertices",
+        "signature": "2001011d118095",
+        "rva": 200300
+      },
+      {
+        "name": "SetNormals",
+        "signature": "2001011d118095",
+        "rva": 200310
+      },
+      {
+        "name": "SetUv",
+        "signature": "2001011d118099",
+        "rva": 200320
+      },
+      {
+        "name": "SetUv2",
+        "signature": "2001011d118099",
+        "rva": 200330
+      },
+      {
+        "name": "SetTangents",
+        "signature": "2001011d11809d",
+        "rva": 200340
+      },
+      {
+        "name": "SetTriangles",
+        "signature": "2001011d08",
+        "rva": 200350
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 200091
+      }
+    ]
+  },
+  {
+    "type": ".MeshAugmentableSimple",
+    "methods": [
+      {
+        "name": "GetVertexCount",
+        "signature": "200008",
+        "rva": 200360
+      },
+      {
+        "name": "GetTriangleCount",
+        "signature": "200008",
+        "rva": 200392
+      },
+      {
+        "name": "GetVertices",
+        "signature": "20001d118095",
+        "rva": 200424
+      },
+      {
+        "name": "GetNormals",
+        "signature": "20001d118095",
+        "rva": 200456
+      },
+      {
+        "name": "GetUv",
+        "signature": "20001d118099",
+        "rva": 200488
+      },
+      {
+        "name": "GetUv2",
+        "signature": "20001d118099",
+        "rva": 200520
+      },
+      {
+        "name": "GetTangents",
+        "signature": "20001d11809d",
+        "rva": 200552
+      },
+      {
+        "name": "GetTriangles",
+        "signature": "20001d08",
+        "rva": 200584
+      },
+      {
+        "name": "SetVertices",
+        "signature": "2001011d118095",
+        "rva": 200613
+      },
+      {
+        "name": "SetNormals",
+        "signature": "2001011d118095",
+        "rva": 200628
+      },
+      {
+        "name": "SetUv",
+        "signature": "2001011d118099",
+        "rva": 200643
+      },
+      {
+        "name": "SetUv2",
+        "signature": "2001011d118099",
+        "rva": 200658
+      },
+      {
+        "name": "SetTangents",
+        "signature": "2001011d11809d",
+        "rva": 200673
+      },
+      {
+        "name": "SetTriangles",
+        "signature": "2001011d08",
+        "rva": 200688
+      },
+      {
+        "name": "AddVertices",
+        "signature": "2001011d118095",
+        "rva": 200704
+      },
+      {
+        "name": "AddNormals",
+        "signature": "2001011d118095",
+        "rva": 200764
+      },
+      {
+        "name": "AddUv",
+        "signature": "2001011d118099",
+        "rva": 200824
+      },
+      {
+        "name": "AddUv2",
+        "signature": "2001011d118099",
+        "rva": 200884
+      },
+      {
+        "name": "AddTangents",
+        "signature": "2001011d11809d",
+        "rva": 200944
+      },
+      {
+        "name": "AddTriangles",
+        "signature": "2001011d08",
+        "rva": 201016
+      },
+      {
+        "name": "Clear",
+        "signature": "20010102",
+        "rva": 201076
+      },
+      {
+        "name": "Sommet",
+        "signature": "200408118095118095118099118099",
+        "rva": 201184
+      },
+      {
+        "name": "Sommet",
+        "signature": "20050811809511809511809911809911809d",
+        "rva": 201268
+      },
+      {
+        "name": "Triangle",
+        "signature": "200308080808",
+        "rva": 201336
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 201406
+      }
+    ]
+  },
+  {
+    "type": ".MeshAugmentablePrudent",
+    "methods": [
+      {
+        "name": "Bind",
+        "signature": "1001021d1e001d1e0008",
+        "rva": 201472
+      },
+      {
+        "name": "AddVertices",
+        "signature": "2001011d118095",
+        "rva": 201527
+      },
+      {
+        "name": "AddNormals",
+        "signature": "2001011d118095",
+        "rva": 201560
+      },
+      {
+        "name": "AddUv",
+        "signature": "2001011d118099",
+        "rva": 201593
+      },
+      {
+        "name": "AddUv2",
+        "signature": "2001011d118099",
+        "rva": 201626
+      },
+      {
+        "name": "AddTangents",
+        "signature": "2001011d11809d",
+        "rva": 9483
+      },
+      {
+        "name": "AddTriangles",
+        "signature": "2001011d08",
+        "rva": 201659
+      },
+      {
+        "name": "Sommet",
+        "signature": "20050811809511809511809911809911809d",
+        "rva": 201692
+      },
+      {
+        "name": "Sommet",
+        "signature": "200408118095118095118099118099",
+        "rva": 201764
+      },
+      {
+        "name": "Triangle",
+        "signature": "200308080808",
+        "rva": 201836
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 201904
+      }
+    ]
+  },
+  {
+    "type": ".MeshAugmentableDebordant",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "2001010c",
+        "rva": 201913
+      },
+      {
+        "name": "PrepareArray",
+        "signature": "3001011d1e0015128094011e00",
+        "rva": 201944
+      },
+      {
+        "name": "PrepareTriangles",
+        "signature": "20011d08128090",
+        "rva": 202004
+      },
+      {
+        "name": "GetVertices",
+        "signature": "20001d118095",
+        "rva": 202088
+      },
+      {
+        "name": "GetNormals",
+        "signature": "20001d118095",
+        "rva": 202120
+      },
+      {
+        "name": "GetUv",
+        "signature": "20001d118099",
+        "rva": 202152
+      },
+      {
+        "name": "GetUv2",
+        "signature": "20001d118099",
+        "rva": 202184
+      },
+      {
+        "name": "GetTangents",
+        "signature": "20001d11809d",
+        "rva": 202216
+      },
+      {
+        "name": "GetTriangles",
+        "signature": "20001d08",
+        "rva": 202260
+      },
+      {
+        "name": "Clear",
+        "signature": "200001",
+        "rva": 202290
+      }
+    ]
+  },
+  {
+    "type": ".MeshAugmentablePrealloue",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 202301
+      },
+      {
+        "name": ".ctor",
+        "signature": "2002010802",
+        "rva": 202325
+      },
+      {
+        "name": ".ctor",
+        "signature": "200301080802",
+        "rva": 202358
+      },
+      {
+        "name": "AllocVertices",
+        "signature": "2002010802",
+        "rva": 202400
+      },
+      {
+        "name": "AllocTriangles",
+        "signature": "20010108",
+        "rva": 202484
+      },
+      {
+        "name": "GetVertexCount",
+        "signature": "200008",
+        "rva": 202500
+      },
+      {
+        "name": "GetTriangleCount",
+        "signature": "200008",
+        "rva": 202524
+      },
+      {
+        "name": "GetVertices",
+        "signature": "20001d118095",
+        "rva": 202548
+      },
+      {
+        "name": "GetNormals",
+        "signature": "20001d118095",
+        "rva": 202572
+      },
+      {
+        "name": "GetUv",
+        "signature": "20001d118099",
+        "rva": 202596
+      },
+      {
+        "name": "GetUv2",
+        "signature": "20001d118099",
+        "rva": 202620
+      },
+      {
+        "name": "GetTangents",
+        "signature": "20001d11809d",
+        "rva": 202644
+      },
+      {
+        "name": "GetTriangles",
+        "signature": "20001d08",
+        "rva": 202668
+      },
+      {
+        "name": "SetVertices",
+        "signature": "2001011d118095",
+        "rva": 202692
+      },
+      {
+        "name": "SetNormals",
+        "signature": "2001011d118095",
+        "rva": 202702
+      },
+      {
+        "name": "SetUv",
+        "signature": "2001011d118099",
+        "rva": 202712
+      },
+      {
+        "name": "SetUv2",
+        "signature": "2001011d118099",
+        "rva": 202722
+      },
+      {
+        "name": "SetTangents",
+        "signature": "2001011d11809d",
+        "rva": 202732
+      },
+      {
+        "name": "SetTriangles",
+        "signature": "2001011d08",
+        "rva": 202742
+      },
+      {
+        "name": "AddVertices",
+        "signature": "2001011d118095",
+        "rva": 202752
+      },
+      {
+        "name": "AddNormals",
+        "signature": "2001011d118095",
+        "rva": 202798
+      },
+      {
+        "name": "AddUv",
+        "signature": "2001011d118099",
+        "rva": 202828
+      },
+      {
+        "name": "AddUv2",
+        "signature": "2001011d118099",
+        "rva": 202858
+      },
+      {
+        "name": "AddTangents",
+        "signature": "2001011d11809d",
+        "rva": 202888
+      },
+      {
+        "name": "AddTriangles",
+        "signature": "2001011d08",
+        "rva": 202942
+      },
+      {
+        "name": "Clear",
+        "signature": "20010102",
+        "rva": 202988
+      },
+      {
+        "name": "Sommet",
+        "signature": "200408118095118095118099118099",
+        "rva": 203084
+      },
+      {
+        "name": "Sommet",
+        "signature": "20050811809511809511809911809911809d",
+        "rva": 203192
+      },
+      {
+        "name": "Triangle",
+        "signature": "200308080808",
+        "rva": 203240
+      }
+    ]
+  },
+  {
+    "type": ".MeshPool",
+    "methods": [
+      {
+        "name": "GetPooledMesh",
+        "signature": "20031280c4080802",
+        "rva": 203344
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 203576
+      },
+      {
+        "name": "<GetPooledMesh>b__6_0",
+        "signature": "20011280c408",
+        "rva": 203658
+      },
+      {
+        "name": "<GetPooledMesh>b__6_1",
+        "signature": "20011d0808",
+        "rva": 203684
+      },
+      {
+        "name": "<GetPooledMesh>b__6_2",
+        "signature": "20011d11809d08",
+        "rva": 203717
+      }
+    ]
+  },
+  {
+    "type": ".MeshMultiple",
+    "methods": [
+      {
+        "name": "InitProfile",
+        "signature": "2002080e126d",
+        "rva": 204420
+      },
+      {
+        "name": "Clear",
+        "signature": "200001",
+        "rva": 204508
+      },
+      {
+        "name": "Rendre",
+        "signature": "2001128139128139",
+        "rva": 0
+      },
+      {
+        "name": "get_Item",
+        "signature": "2001128b6008",
+        "rva": 204568
+      },
+      {
+        "name": "get_Item",
+        "signature": "2001128b600e",
+        "rva": 204636
+      },
+      {
+        "name": "get_Count",
+        "signature": "200008",
+        "rva": 204736
+      },
+      {
+        "name": "GetVertexCount",
+        "signature": "200008",
+        "rva": 204768
+      },
+      {
+        "name": "GetTriangleCount",
+        "signature": "200008",
+        "rva": 204804
+      },
+      {
+        "name": "GetVertices",
+        "signature": "20001d118095",
+        "rva": 204840
+      },
+      {
+        "name": "GetNormals",
+        "signature": "20001d118095",
+        "rva": 204876
+      },
+      {
+        "name": "GetUv",
+        "signature": "20001d118099",
+        "rva": 204912
+      },
+      {
+        "name": "GetUv2",
+        "signature": "20001d118099",
+        "rva": 204948
+      },
+      {
+        "name": "GetTangents",
+        "signature": "20001d11809d",
+        "rva": 204984
+      },
+      {
+        "name": "GetTriangles",
+        "signature": "20001d08",
+        "rva": 205020
+      },
+      {
+        "name": "SetVertices",
+        "signature": "2001011d118095",
+        "rva": 205055
+      },
+      {
+        "name": "SetNormals",
+        "signature": "2001011d118095",
+        "rva": 205077
+      },
+      {
+        "name": "SetUv",
+        "signature": "2001011d118099",
+        "rva": 205099
+      },
+      {
+        "name": "SetUv2",
+        "signature": "2001011d118099",
+        "rva": 205121
+      },
+      {
+        "name": "SetTangents",
+        "signature": "2001011d11809d",
+        "rva": 205143
+      },
+      {
+        "name": "SetTriangles",
+        "signature": "2001011d08",
+        "rva": 205165
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 205187
+      }
+    ]
+  },
+  {
+    "type": ".MeshCombineMaison",
+    "methods": [
+      {
+        "name": "Combine",
+        "signature": "00021280ac151280c1011280ac1280ac",
+        "rva": 205220
+      },
+      {
+        "name": "Split",
+        "signature": "0001151280c1011280ac1280ac",
+        "rva": 205895
+      },
+      {
+        "name": "SplitToMeshes_Internal",
+        "signature": "0002151280c10112691280ac151280c1011269",
+        "rva": 205911
+      },
+      {
+        "name": "SplitToMeshes",
+        "signature": "0003151280c10112691280ac151280c101126902",
+        "rva": 205936
+      },
+      {
+        "name": "MeshFromObject",
+        "signature": "00021269128139128139",
+        "rva": 205976
+      },
+      {
+        "name": "PopulateMeshes",
+        "signature": "0002151280c101126912813908",
+        "rva": 206144
+      },
+      {
+        "name": "ClearMeshes",
+        "signature": "0003011281390802",
+        "rva": 206168
+      },
+      {
+        "name": "Clear",
+        "signature": "00020112813902",
+        "rva": 206316
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "type": "Brix.Shell.Drawer",
+    "methods": [
+      {
+        "name": "SwitchProfile",
+        "signature": "200001",
+        "rva": 294044
+      },
+      {
+        "name": "GetProfileFromLanguage",
+        "signature": "2001128dc40e",
+        "rva": 294404
+      },
+      {
+        "name": "OnGUI",
+        "signature": "200001",
+        "rva": 294548
+      },
+      {
+        "name": "DrawProfileChoices",
+        "signature": "200001",
+        "rva": 294964
+      },
+      {
+        "name": "DrawToolbar",
+        "signature": "200001",
+        "rva": 295104
+      },
+      {
+        "name": "DrawInput",
+        "signature": "200001",
+        "rva": 295624
+      },
+      {
+        "name": "DrawOutput",
+        "signature": "200001",
+        "rva": 295768
+      },
+      {
+        "name": "DrawInputWithPreview",
+        "signature": "200001",
+        "rva": 295896
+      },
+      {
+        "name": "SetInputPreviewIfHovered",
+        "signature": "200302118099151280bd010e02",
+        "rva": 296044
+      },
+      {
+        "name": "SetInputPreviewIfHovered",
+        "signature": "200402118081118099151280bd010e02",
+        "rva": 296076
+      },
+      {
+        "name": "InvokeQuickRef",
+        "signature": "2002010802",
+        "rva": 296252
+      },
+      {
+        "name": "DrawQuickRefs",
+        "signature": "200001",
+        "rva": 296404
+      },
+      {
+        "name": "GetResizedRect",
+        "signature": "2002118081118081118099",
+        "rva": 297064
+      },
+      {
+        "name": "DrawTooltip",
+        "signature": "200001",
+        "rva": 297164
+      },
+      {
+        "name": "DrawOptions",
+        "signature": "200001",
+        "rva": 297528
+      },
+      {
+        "name": "DrawCodeDatabase",
+        "signature": "200001",
+        "rva": 298264
+      },
+      {
+        "name": "DrawDatabaseDirectoryContent",
+        "signature": "200101128388",
+        "rva": 298448
+      },
+      {
+        "name": "DrawHistory",
+        "signature": "200001",
+        "rva": 299064
+      },
+      {
+        "name": "HandleEvents",
+        "signature": "200001",
+        "rva": 299600
+      },
+      {
+        "name": "RefreshInput",
+        "signature": "200001",
+        "rva": 300128
+      },
+      {
+        "name": "RefreshOutput",
+        "signature": "200001",
+        "rva": 300296
+      },
+      {
+        "name": "FocusInput",
+        "signature": "200001",
+        "rva": 300426
+      },
+      {
+        "name": "FocusOutput",
+        "signature": "200001",
+        "rva": 300446
+      },
+      {
+        "name": "InputHasFocus",
+        "signature": "200002",
+        "rva": 300468
+      },
+      {
+        "name": "OutputHasFocus",
+        "signature": "200002",
+        "rva": 300504
+      },
+      {
+        "name": "RecallPrevious",
+        "signature": "200001",
+        "rva": 300540
+      },
+      {
+        "name": "RecallNext",
+        "signature": "200001",
+        "rva": 300656
+      },
+      {
+        "name": "ClearOutput",
+        "signature": "200001",
+        "rva": 300772
+      },
+      {
+        "name": "ClearHistory",
+        "signature": "200001",
+        "rva": 300823
+      },
+      {
+        "name": "CopyLastOutput",
+        "signature": "200001",
+        "rva": 300844
+      },
+      {
+        "name": "EvalCurrent",
+        "signature": "200001",
+        "rva": 300900
+      },
+      {
+        "name": "FormatResult",
+        "signature": "20010e1c",
+        "rva": 301476
+      },
+      {
+        "name": "ColorText",
+        "signature": "20020e0e118189",
+        "rva": 301760
+      },
+      {
+        "name": "ColorText",
+        "signature": "20020e0e0e",
+        "rva": 301828
+      },
+      {
+        "name": "EscapeText",
+        "signature": "20010e0e",
+        "rva": 301880
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 301956
+      },
+      {
+        "name": "<FormatResult>b__53_0",
+        "signature": "20010e1c",
+        "rva": 302386
+      }
+    ]
+  },
+  {
+    "type": "Brix.Shell.GameShell",
+    "methods": [
+      {
+        "name": "OnEnable",
+        "signature": "200001",
+        "rva": 303172
+      },
+      {
+        "name": "OnDisable",
+        "signature": "200001",
+        "rva": 303320
+      },
+      {
+        "name": "OnGUI",
+        "signature": "200001",
+        "rva": 303468
+      },
+      {
+        "name": "HandleEvents",
+        "signature": "200001",
+        "rva": 303648
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 303746
+      },
+      {
+        "name": ".cctor",
+        "signature": "000001",
+        "rva": 303791
+      }
+    ]
+  },
+  {
+    "type": "Brix.Pathfinding.PathDrawer",
+    "methods": [
+      {
+        "name": "Update",
+        "signature": "200001",
+        "rva": 310188
+      },
+      {
+        "name": "RecalculateIfNeeded",
+        "signature": "200001",
+        "rva": 310256
+      },
+      {
+        "name": "GetWalkable",
+        "signature": "2001128410118095",
+        "rva": 310780
+      },
+      {
+        "name": "ShowWalkable",
+        "signature": "20020112813902",
+        "rva": 310821
+      },
+      {
+        "name": "SelectAlgorithm",
+        "signature": "2001128e1c118e18",
+        "rva": 310872
+      },
+      {
+        "name": "Recalculate",
+        "signature": "200001",
+        "rva": 311016
+      },
+      {
+        "name": "Search",
+        "signature": "200001",
+        "rva": 311228
+      },
+      {
+        "name": "ConcludeSearch",
+        "signature": "200001",
+        "rva": 311392
+      },
+      {
+        "name": "Redraw",
+        "signature": "200001",
+        "rva": 311904
+      },
+      {
+        "name": "Debug",
+        "signature": "200001",
+        "rva": 312108
+      },
+      {
+        "name": "DrawSearched",
+        "signature": "200001",
+        "rva": 312428
+      },
+      {
+        "name": "CreateChild",
+        "signature": "20011281450e",
+        "rva": 312632
+      },
+      {
+        "name": "CreateCube",
+        "signature": "20041281391188780812814511818d",
+        "rva": 312712
+      },
+      {
+        "name": "TestMemory",
+        "signature": "200001",
+        "rva": 312896
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 313084
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.MondeAtlas",
+    "methods": [
+      {
+        "name": "get_uvAtlasWidth",
+        "signature": "200008",
+        "rva": 402192
+      },
+      {
+        "name": "get_uvInnerDecal",
+        "signature": "200008",
+        "rva": 402244
+      },
+      {
+        "name": "get_uvOuterDecal",
+        "signature": "200008",
+        "rva": 402292
+      },
+      {
+        "name": "Init",
+        "signature": "200001",
+        "rva": 402340
+      },
+      {
+        "name": "Clear",
+        "signature": "200001",
+        "rva": 402524
+      },
+      {
+        "name": "GetVoxelTypes",
+        "signature": "2000151280c10108",
+        "rva": 402572
+      },
+      {
+        "name": "GetEntry",
+        "signature": "200112884408",
+        "rva": 402644
+      },
+      {
+        "name": "GetVisuals",
+        "signature": "20011288d808",
+        "rva": 402696
+      },
+      {
+        "name": "GetUv",
+        "signature": "200111809908",
+        "rva": 402728
+      },
+      {
+        "name": "HasUvTransition",
+        "signature": "20010208",
+        "rva": 402760
+      },
+      {
+        "name": "GetUvTransition",
+        "signature": "200111809908",
+        "rva": 402792
+      },
+      {
+        "name": "HasUvSpecial",
+        "signature": "20010208",
+        "rva": 402840
+      },
+      {
+        "name": "GetUvSpecial",
+        "signature": "200111809908",
+        "rva": 402872
+      },
+      {
+        "name": "UsesWeightedNoise",
+        "signature": "20010208",
+        "rva": 402920
+      },
+      {
+        "name": "GetNoiseRowWeights",
+        "signature": "20011288dc08",
+        "rva": 402952
+      },
+      {
+        "name": "GetLayer",
+        "signature": "20010808",
+        "rva": 402984
+      },
+      {
+        "name": "IsCroute",
+        "signature": "20010208",
+        "rva": 403028
+      },
+      {
+        "name": "IsCroute",
+        "signature": "2002020808",
+        "rva": 403064
+      },
+      {
+        "name": "IsCroute",
+        "signature": "2002020802",
+        "rva": 403116
+      },
+      {
+        "name": "IsCroute",
+        "signature": "200302080208",
+        "rva": 403168
+      },
+      {
+        "name": "IsEmpty",
+        "signature": "20010208",
+        "rva": 403228
+      },
+      {
+        "name": "GetTypeName",
+        "signature": "20010e08",
+        "rva": 403276
+      },
+      {
+        "name": "PackResources",
+        "signature": "200101128830",
+        "rva": 403306
+      },
+      {
+        "name": "RenderVoxel",
+        "signature": "200501080808128a501280b0",
+        "rva": 403324
+      },
+      {
+        "name": "InitTypeSampleTex",
+        "signature": "2002021289ac1289ac",
+        "rva": 403368
+      },
+      {
+        "name": "InitTypeAtlasTexture",
+        "signature": "2001021289ac",
+        "rva": 403520
+      },
+      {
+        "name": "GetAtlas",
+        "signature": "000112883c0e",
+        "rva": 403864
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 403897
+      },
+      {
+        "name": ".cctor",
+        "signature": "000001",
+        "rva": 403959
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.MondeAtlasEntry",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.MondeAtlasComponent",
+    "methods": [
+      {
+        "name": "Start",
+        "signature": "200001",
+        "rva": 403971
+      },
+      {
+        "name": "OnEnable",
+        "signature": "200001",
+        "rva": 403971
+      },
+      {
+        "name": "Awake",
+        "signature": "200001",
+        "rva": 403971
+      },
+      {
+        "name": "OnDestroy",
+        "signature": "200001",
+        "rva": 403981
+      },
+      {
+        "name": "Init",
+        "signature": "200001",
+        "rva": 403991
+      },
+      {
+        "name": "Clear",
+        "signature": "200001",
+        "rva": 404022
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 404052
+      },
+      {
+        "name": ".cctor",
+        "signature": "000001",
+        "rva": 404072
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.TerrainAtlas.TerrainAtlasMergeSettings",
+    "methods": [
+      {
+        "name": "SplitAtlas",
+        "signature": "200001",
+        "rva": 425288
+      },
+      {
+        "name": "ReadTextureSection",
+        "signature": "2006011279080808081279",
+        "rva": 425696
+      },
+      {
+        "name": "MergeAtlas",
+        "signature": "200001",
+        "rva": 425872
+      },
+      {
+        "name": "CreateEmptyTexture",
+        "signature": "200212790808",
+        "rva": 426716
+      },
+      {
+        "name": "CreateEmptyNormals",
+        "signature": "200212790808",
+        "rva": 426780
+      },
+      {
+        "name": "LoadExistingTexture",
+        "signature": "20020112790e",
+        "rva": 426892
+      },
+      {
+        "name": "WriteTextureSection",
+        "signature": "200d011279080808081d11818d080808080808128fdc",
+        "rva": 427036
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 427938
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.TerrainAtlas.TerrainAtlasPaddingSettings",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 427958
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 427992
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.TerrainAtlas.WeightedNoiseData",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 428012
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.TerrainAtlas.TextureData",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.Geometrie.CubeDrawer",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 430492
+      },
+      {
+        "name": "SetUvDecals",
+        "signature": "20040108080808",
+        "rva": 430584
+      },
+      {
+        "name": "InitSommets",
+        "signature": "200301128a501288e4118095",
+        "rva": 430780
+      },
+      {
+        "name": "InitNormales",
+        "signature": "200201128a501288e4",
+        "rva": 430852
+      },
+      {
+        "name": "InitTangentes",
+        "signature": "200201128a501288e4",
+        "rva": 430920
+      },
+      {
+        "name": "AddSommets",
+        "signature": "2005011280b01288e411809911809902",
+        "rva": 430988
+      },
+      {
+        "name": "AddSommetsWithTangents",
+        "signature": "2005011280b01288e411809911809902",
+        "rva": 431116
+      },
+      {
+        "name": "AddTriangles",
+        "signature": "2003011280b01288e408",
+        "rva": 431300
+      },
+      {
+        "name": "Render",
+        "signature": "200701128a501280b01180951180991180991288e402",
+        "rva": 431380
+      },
+      {
+        "name": "RenderWithTangents",
+        "signature": "200701128a501280b01180951180991180991288e402",
+        "rva": 431452
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.Geometrie.CubeMesh1",
+    "methods": [
+      {
+        "name": "get_SharedVertices",
+        "signature": "20001d118095",
+        "rva": 431532
+      },
+      {
+        "name": "get_SharedUvs",
+        "signature": "20001d118099",
+        "rva": 431556
+      },
+      {
+        "name": "get_SharedNormals",
+        "signature": "20001d118095",
+        "rva": 431580
+      },
+      {
+        "name": "get_SharedTangents",
+        "signature": "20001d11809d",
+        "rva": 431604
+      },
+      {
+        "name": "get_SharedTangents2",
+        "signature": "20001d11809d",
+        "rva": 431628
+      },
+      {
+        "name": "get_SharedTriangles",
+        "signature": "20001d08",
+        "rva": 431652
+      },
+      {
+        "name": "get_FaceTriangles",
+        "signature": "20001d08",
+        "rva": 431676
+      },
+      {
+        "name": "get_FaceVertexIndices",
+        "signature": "20001d08",
+        "rva": 431700
+      },
+      {
+        "name": "get_FaceEdgeIndices",
+        "signature": "20001d08",
+        "rva": 431724
+      },
+      {
+        "name": "get_VertexFaceIndices",
+        "signature": "20001d08",
+        "rva": 431748
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      },
+      {
+        "name": ".cctor",
+        "signature": "000001",
+        "rva": 431772
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.Geometrie.CubeMesh2",
+    "methods": [
+      {
+        "name": "get_SharedVertices",
+        "signature": "20001d118095",
+        "rva": 432804
+      },
+      {
+        "name": "get_SharedUvs",
+        "signature": "20001d118099",
+        "rva": 432828
+      },
+      {
+        "name": "get_SharedNormals",
+        "signature": "20001d118095",
+        "rva": 432852
+      },
+      {
+        "name": "get_SharedTangents",
+        "signature": "20001d11809d",
+        "rva": 432876
+      },
+      {
+        "name": "get_SharedTangents2",
+        "signature": "20001d11809d",
+        "rva": 432900
+      },
+      {
+        "name": "get_SharedTriangles",
+        "signature": "20001d08",
+        "rva": 432924
+      },
+      {
+        "name": "get_FaceTriangles",
+        "signature": "20001d08",
+        "rva": 432948
+      },
+      {
+        "name": "get_FaceVertexIndices",
+        "signature": "20001d08",
+        "rva": 432972
+      },
+      {
+        "name": "get_FaceEdgeIndices",
+        "signature": "20001d08",
+        "rva": 432996
+      },
+      {
+        "name": "get_VertexFaceIndices",
+        "signature": "20001d08",
+        "rva": 433020
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      },
+      {
+        "name": ".cctor",
+        "signature": "000001",
+        "rva": 433044
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.Geometrie.ICubeMeshDescriptor",
+    "methods": [
+      {
+        "name": "get_SharedVertices",
+        "signature": "20001d118095",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedUvs",
+        "signature": "20001d118099",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedNormals",
+        "signature": "20001d118095",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedTangents",
+        "signature": "20001d11809d",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedTangents2",
+        "signature": "20001d11809d",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedTriangles",
+        "signature": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "get_FaceTriangles",
+        "signature": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "get_FaceVertexIndices",
+        "signature": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "get_FaceEdgeIndices",
+        "signature": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "get_VertexFaceIndices",
+        "signature": "20001d08",
+        "rva": 0
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.Geometrie.VoxelizedMeshDescriptor",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9954
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.Geometrie.VoxelizedMesh",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "type": "Brix.Engine.FlatWorld.Layers.LayersDrawer",
+    "methods": [
+      {
+        "name": "get_Ready",
+        "signature": "200002",
+        "rva": 538236
+      },
+      {
+        "name": "Clear",
+        "signature": "200001",
+        "rva": 538264
+      },
+      {
+        "name": "InitLayers",
+        "signature": "2002011289f0118878",
+        "rva": 538452
+      },
+      {
+        "name": "FindNearestRedrawPositions",
+        "signature": "2002151280c10111887811887808",
+        "rva": 538680
+      },
+      {
+        "name": "FindNearestRedrawPosition",
+        "signature": "200211887811887808",
+        "rva": 538724
+      },
+      {
+        "name": "InitInfo",
+        "signature": "200112912c118878",
+        "rva": 538756
+      },
+      {
+        "name": "GetCachedWorldIfExists",
+        "signature": "200112894c118878",
+        "rva": 538972
+      },
+      {
+        "name": "GetCachedWorld",
+        "signature": "200112894c118878",
+        "rva": 539004
+      },
+      {
+        "name": "ReleaseCachedWorld",
+        "signature": "200101118878",
+        "rva": 539056
+      },
+      {
+        "name": "IsOccupied",
+        "signature": "200102118878",
+        "rva": 539112
+      },
+      {
+        "name": "CheckOccupied",
+        "signature": "200102118878",
+        "rva": 539196
+      },
+      {
+        "name": "InitOccupied",
+        "signature": "200001",
+        "rva": 539228
+      },
+      {
+        "name": "InitOccupied",
+        "signature": "200201118878118878",
+        "rva": 539376
+      },
+      {
+        "name": "GetOccupied",
+        "signature": "2000151280c101118878",
+        "rva": 539504
+      },
+      {
+        "name": "GetOccupied",
+        "signature": "2001011512821101118878",
+        "rva": 539540
+      },
+      {
+        "name": "GetOccupied",
+        "signature": "2002151280c101118878118878118878",
+        "rva": 539611
+      },
+      {
+        "name": "CheckDirty",
+        "signature": "200102118878",
+        "rva": 539644
+      },
+      {
+        "name": "NeedsDrawConfirmation",
+        "signature": "200102118878",
+        "rva": 539680
+      },
+      {
+        "name": "MarkAsDrawn",
+        "signature": "200101118878",
+        "rva": 539720
+      },
+      {
+        "name": "MarkAsDirty",
+        "signature": "200101118878",
+        "rva": 539764
+      },
+      {
+        "name": "MarkAsDrawConfirmed",
+        "signature": "200101118878",
+        "rva": 539880
+      },
+      {
+        "name": "GetDirty",
+        "signature": "2001011512824101118878",
+        "rva": 539912
+      },
+      {
+        "name": "GetDirty",
+        "signature": "2003011188781188781512824101118878",
+        "rva": 540060
+      },
+      {
+        "name": "GetNeedingDrawConfirmation",
+        "signature": "2001011512824101118878",
+        "rva": 540244
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 540392
+      }
+    ]
+  },
+  {
+    "type": "Brix.Core.DrawableDictionary",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "type": ".<SplitToMeshes_Internal>d__4",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 595032
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 595064
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 595128
+      },
+      {
+        "name": "<>m__Finally1",
+        "signature": "200001",
+        "rva": 595440
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<UnityEngine.Mesh>.get_Current",
+        "signature": "20001269",
+        "rva": 595469
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 595469
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<UnityEngine.Mesh>.GetEnumerator",
+        "signature": "200015128091011269",
+        "rva": 595480
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "signature": "2000128085",
+        "rva": 595564
+      }
+    ]
+  },
+  {
+    "type": ".<PopulateMeshes>d__7",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 595572
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 595604
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 595668
+      },
+      {
+        "name": "<>m__Finally1",
+        "signature": "200001",
+        "rva": 596248
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<UnityEngine.Mesh>.get_Current",
+        "signature": "20001269",
+        "rva": 596290
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 596290
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<UnityEngine.Mesh>.GetEnumerator",
+        "signature": "200015128091011269",
+        "rva": 596300
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "signature": "2000128085",
+        "rva": 596384
+      }
+    ]
+  },
+  {
+    "type": ".MeshInfo",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 625930
+      }
+    ]
+  },
+  {
+    "type": ".MeshDescriptor",
+    "methods": []
+  },
+  {
+    "type": ".LodBatchDrawer",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 645460
+      },
+      {
+        "name": "Get",
+        "signature": "0000129084",
+        "rva": 645556
+      },
+      {
+        "name": "Init",
+        "signature": "2002129084128a1c02",
+        "rva": 645580
+      },
+      {
+        "name": "ResetObject",
+        "signature": "200001",
+        "rva": 9483
+      },
+      {
+        "name": "Dispose",
+        "signature": "200001",
+        "rva": 645613
+      },
+      {
+        "name": "GetPaddedLowerMvs",
+        "signature": "200401151280e501118878151280e501118878151280e50111887808",
+        "rva": 645624
+      },
+      {
+        "name": "QuickDrawLods",
+        "signature": "200101151280e501118878",
+        "rva": 646104
+      },
+      {
+        "name": "QuickDrawLods_Coroutine",
+        "signature": "2001128085151280e501118878",
+        "rva": 646120
+      },
+      {
+        "name": "_QuickDrawLods",
+        "signature": "2000128085",
+        "rva": 646199
+      },
+      {
+        "name": "GetFinerWorld",
+        "signature": "200112894c118878",
+        "rva": 646216
+      },
+      {
+        "name": "InitDrawer",
+        "signature": "20020108151280a102118878128950",
+        "rva": 646295
+      },
+      {
+        "name": "InitLodData",
+        "signature": "200201151280e501118878151280a102118878128950",
+        "rva": 646336
+      },
+      {
+        "name": "RenderLod",
+        "signature": "200201151280e501118878151280a102118878128950",
+        "rva": 646536
+      }
+    ]
+  },
+  {
+    "type": ".LodDrawer",
+    "methods": [
+      {
+        "name": "get_MvSize",
+        "signature": "2000118878",
+        "rva": 646628
+      },
+      {
+        "name": "get_Border",
+        "signature": "2000118878",
+        "rva": 646660
+      },
+      {
+        "name": "get_Common",
+        "signature": "2000128940",
+        "rva": 646692
+      },
+      {
+        "name": "get_Atlas",
+        "signature": "200012883c",
+        "rva": 646724
+      },
+      {
+        "name": "Init",
+        "signature": "200401128a1c08151280c90211887812894c151280c90211887812894c",
+        "rva": 646758
+      },
+      {
+        "name": "InsideFillingAndMergeData",
+        "signature": "200101151280a102118878119080",
+        "rva": 646792
+      },
+      {
+        "name": "BorderFillingAndInitRender",
+        "signature": "200301151280a1021188781190801289cc1289d0",
+        "rva": 646860
+      },
+      {
+        "name": "GetFinerWorlds",
+        "signature": "200201151280e501118878151280e50112894c",
+        "rva": 646888
+      },
+      {
+        "name": "Filling",
+        "signature": "200201151280e501118878151280e50112894c",
+        "rva": 647016
+      },
+      {
+        "name": "BorderFilling",
+        "signature": "200001",
+        "rva": 647624
+      },
+      {
+        "name": "MergedTypes",
+        "signature": "200301151280e501118878151280e50112894c151280a102118878119080",
+        "rva": 648128
+      },
+      {
+        "name": "TypesAndVolumes",
+        "signature": "2002011289cc151280a102118878119080",
+        "rva": 648496
+      },
+      {
+        "name": "InitRender",
+        "signature": "2001011289d0",
+        "rva": 649064
+      },
+      {
+        "name": "Render",
+        "signature": "200001",
+        "rva": 649152
+      },
+      {
+        "name": "IsEmptyColumn",
+        "signature": "200102118189",
+        "rva": 649240
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      },
+      {
+        "name": ".cctor",
+        "signature": "000001",
+        "rva": 649275
+      }
+    ]
+  },
+  {
+    "type": ".<QuickDraw_Coroutine>d__14",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 649716
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 649732
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 649832
+      },
+      {
+        "name": "<>m__Finally1",
+        "signature": "200001",
+        "rva": 650152
+      },
+      {
+        "name": "<>m__Finally2",
+        "signature": "200001",
+        "rva": 650181
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+        "signature": "20001c",
+        "rva": 650211
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 650211
+      }
+    ]
+  },
+  {
+    "type": ".DrawInfo",
+    "methods": [
+      {
+        "name": "get_Occupied",
+        "signature": "200002",
+        "rva": 659952
+      },
+      {
+        "name": "RecalculateUsedLayers",
+        "signature": "2002011289f8118878",
+        "rva": 659984
+      },
+      {
+        "name": "RecalculateChecksum",
+        "signature": "2001011289f8",
+        "rva": 660080
+      },
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "type": ".<QuickDrawWorld_Coroutine>d__103",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 667054
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 580749
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 667072
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+        "signature": "20001c",
+        "rva": 667467
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 667467
+      }
+    ]
+  },
+  {
+    "type": ".<QuickDrawAsFull_Coroutine>d__104",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 667475
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 580749
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 667492
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+        "signature": "20001c",
+        "rva": 668182
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 668182
+      }
+    ]
+  },
+  {
+    "type": ".<QuickDrawIndividually_Coroutine>d__105",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 668190
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 580749
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 668208
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+        "signature": "20001c",
+        "rva": 668343
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 668343
+      }
+    ]
+  },
+  {
+    "type": ".<QuickDrawLods_Coroutine>d__106",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 668351
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 580749
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 668368
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+        "signature": "20001c",
+        "rva": 668599
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 668599
+      }
+    ]
+  },
+  {
+    "type": ".<DrawMegaVoxels_Coroutine>d__111",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 668607
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 668624
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 668688
+      },
+      {
+        "name": "<>m__Finally1",
+        "signature": "200001",
+        "rva": 668928
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+        "signature": "20001c",
+        "rva": 668957
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 668957
+      }
+    ]
+  },
+  {
+    "type": ".<DrawMegaVoxelsLod_Coroutine>d__112",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 668986
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 669004
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 669068
+      },
+      {
+        "name": "<>m__Finally1",
+        "signature": "200001",
+        "rva": 669456
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+        "signature": "20001c",
+        "rva": 669485
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 669485
+      }
+    ]
+  },
+  {
+    "type": ".<Draw_Coroutine>d__131",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 669812
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 580749
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 669828
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+        "signature": "20001c",
+        "rva": 670385
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 670385
+      }
+    ]
+  },
+  {
+    "type": ".<_QuickDrawLods>d__17",
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "20010108",
+        "rva": 682275
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "signature": "200001",
+        "rva": 682292
+      },
+      {
+        "name": "MoveNext",
+        "signature": "200002",
+        "rva": 682356
+      },
+      {
+        "name": "<>m__Finally1",
+        "signature": "200001",
+        "rva": 683380
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+        "signature": "20001c",
+        "rva": 683409
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "signature": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "signature": "20001c",
+        "rva": 683409
+      }
+    ]
+  }
+]

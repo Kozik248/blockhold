@@ -1,0 +1,23 @@
+{
+  "controller_pid": 112940,
+  "started_utc": "2026-10-30T21:43:18.171654+00:00",
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\windows724-idle-return-reset43",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset43-windows724-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset43-windows724-idle-return-v1",
+    "--smoke"
+  ],
+  "harness_sha256": "e066232fd39250bbacbb3a4faba99c9a05b1f1ebba342e4bb77753bff18ab65b",
+  "completed": false,
+  "scope": "Frozen runtime724; entire accepted722 harness unchanged. No explicit compiled idle-return scenario; native CPU/GPU is separate. Pending export."
+}

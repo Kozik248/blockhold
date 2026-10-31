@@ -1,0 +1,23 @@
+{
+  "controller_pid": 109960,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\windows722",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset42-windows722-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset42-windows722-authored-view-v1",
+    "--smoke"
+  ],
+  "started_utc": "2026-10-30T12:32:05.790976+00:00",
+  "manifest": "output\\reset42-windows722-source-manifest.json",
+  "harness_sha256": "b6b597741d029bfb311f6cc82170bb3c72eef54408c78d7256055ab3010d87e7",
+  "completed": false
+}

@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "report": ".godot\\current722-headless-reset42\\output\\reset42-current722-headless.json",
+      "selected": 353,
+      "passed": 353,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current722-gpu-reset42\\output\\reset42-current722-gpu.json",
+      "selected": 151,
+      "passed": 150,
+      "failed": 1,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current722-headless-reset42\\output\\reset42-current722-long-headless.json",
+      "selected": 5,
+      "passed": 5,
+      "failed": 0,
+      "source_changed": false
+    }
+  ],
+  "total": 509,
+  "failed": 1,
+  "sources": 722,
+  "scope": "All registered native CPU/GPU/long suites of frozen722; not export or natural full-party acceptance, not whole plan.",
+  "evidence_sha256": "3fc57f00512639401f0bdebfdfc16584dd30754c653cde12b72569e598a24e69",
+  "whole_plan_completed": false
+}

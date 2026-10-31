@@ -1,0 +1,15 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] map_editor_tools_test.gd (3,76s)
+CHECKPOINT headless 1/5 map_editor_tools_test.gd PASS
+PASS [1/1] terrain_file_ui_test.gd (5,11s)
+CHECKPOINT headless 2/5 terrain_file_ui_test.gd PASS
+PASS [1/1] map_draft_test.gd (3,4s)
+CHECKPOINT headless 3/5 map_draft_test.gd PASS
+PASS [1/1] map_project_test.gd (5,99s)
+CHECKPOINT headless 4/5 map_project_test.gd PASS
+PASS [1/1] game_flow_test.gd (71,8s)
+CHECKPOINT headless 5/5 game_flow_test.gd PASS
+PASS [1/1] terrain_editor_input_test.gd (24,36s)
+CHECKPOINT gpu 1/2 terrain_editor_input_test.gd PASS
+PASS [1/1] terrain_file_input_test.gd (23,81s)
+CHECKPOINT gpu 2/2 terrain_file_input_test.gd PASS

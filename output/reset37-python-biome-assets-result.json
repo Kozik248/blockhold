@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "python_tests": 705,
+  "new_tests": 10,
+  "biome_materials": 3,
+  "plant_slots": 18,
+  "tree_and_boulder_links": 6,
+  "index_reports": 37,
+  "index_sources": 80,
+  "evidence_sha256": "e77179a37e4224ad49788bddb92c479f1974f3aa1b58418891930fff2818206c",
+  "runtime_observed": false,
+  "effective_colors_measured": false,
+  "whole_plan_completed": false
+}

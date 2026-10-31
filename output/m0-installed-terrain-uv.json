@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "origin": "installed_packed_terrain_uv_metadata",
+  "runtime_observed": false,
+  "methods": {
+    ".VoxelMeshInfo::get_type": {
+      "rva": 1457060,
+      "facts": {
+        "formula": "(typeVariante >> 4) & 15"
+      }
+    },
+    ".VoxelMeshInfo::get_variante": {
+      "rva": 1457076,
+      "facts": {
+        "formula": "typeVariante & 15"
+      }
+    },
+    ".VoxelMeshInfo::GetUv": {
+      "rva": 1457368,
+      "facts": {
+        "mode_zero": {
+          "x": "typeVariante & 15",
+          "y": "typeVariante >> 4"
+        },
+        "mode_nonzero": {
+          "x": "(typeVariante & 3) | ((typeVariante >> 2) & 12)",
+          "y": "((typeVariante >> 2) & 3) | ((typeVariante >> 4) & 12)"
+        },
+        "coordinate_space": "integer packed coordinates before shader/material transform",
+        "mode_semantic_name": null,
+        "actual_runtime_mode": null,
+        "enum_to_packed_type_mapping": null,
+        "texture_pixel_layout": null
+      }
+    }
+  },
+  "notes": [
+    "Three complete signature-selected method flows and packed Byte field verified; no game code executed.",
+    "Integer UV bit layout does not prove TerrainType-to-packed-type assignment, actual mode selection, normalized material transform or rendered biome appearance.",
+    "No reference textures, models, shader programs or user saves exported."
+  ],
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "storage": {
+    "field": ".VoxelMeshInfo::typeVariante",
+    "cli_type": "Byte",
+    "minimum": 0,
+    "maximum": 255
+  },
+  "target_game_version_verified": false,
+  "shader_programs_exported": false,
+  "texture_pixels_exported": false
+}

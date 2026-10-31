@@ -1,0 +1,9 @@
+{
+  "scope": "Exploratory callsite inventory only, not active runtime or whole-method proof. Parse errors are retained.",
+  "targets": [
+    100693022,
+    100693036
+  ],
+  "callsites": [],
+  "parse_errors": []
+}

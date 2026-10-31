@@ -1,0 +1,28 @@
+{
+  "images": {
+    "editor-playtest-world.png": "4bf2d3243c32d5f7a0e2c2beede886432ac9265bd1a6346d2ad72b9d8d7eb9a5",
+    "editor-playtest-pause.png": "63be8c287a57627c220667b0556204163e3990ace74021cc096c127f13a64d8b",
+    "editor-playtest-return.png": "da88539df74f04e83e603ba8e97465e9a31912a18f602e7d13640c0928e2e2ed",
+    "editor-playtest-invalid.png": "78a8b4b2ee29ff74c1a5aaff8a2519440943dfa14d4d2607a7d6e0ae9c032aa4",
+    "map-editor-markers-75.png": "6153e507fc0ba03f12a3136a21e7ebfe037424c04e32b6ed6da956fd7e4197dd",
+    "map-editor-markers-100.png": "92f243792143e0c8f98d851dfb28b745611b6dfeaf2217032df1f495c37819a7",
+    "map-editor-markers-125.png": "4b80d656d3ea231e6ade00211a53ac2e0aea0df726968fc516f71d8b371fa172",
+    "map-editor-markers-150.png": "972fd85642a6226b1b9dba75fbe67192799a41200f1c76feadee50ab6a20f66b",
+    "terrain-file-picker-75.png": "ff9e6604d028c21d3585708d8e029f20974ee6f0e27ab657f19062921519b3ed",
+    "terrain-file-picker-100.png": "84e2865aa8f69a8daa95849fa7185ca8d73f6de7ecf93c7791c62c0ad41be845",
+    "terrain-file-picker-125.png": "efdc7c708c73266b6669e0022457ec4f07fd6c094637d7fe59a0663d7d5f1055",
+    "terrain-file-picker-150.png": "fa4b33c447965142d8903d4b60cb74ba6a37e2196dc88a3ad036bb62ed5f84c4",
+    "terrain-file-loaded-75.png": "80a965e16f6a4e8069262c6cc0d9cb91c4c75f95dc6b5045853c5eaef51339d0",
+    "terrain-file-loaded-100.png": "833dd9a73563d7ab45424152dd44acecd39bb36e497320cd82a56acab8af8f81",
+    "terrain-file-loaded-125.png": "8768ca49848c4a4f8bb3abf86459ada1f3bea9b2e7a9a720474262e140ee630b",
+    "terrain-file-loaded-150.png": "c85f8dc1497763f00748a189080d46d53e73a6447d3c153af96621b3a7dca7fc",
+    "terrain-file-invalid.png": "21d23112aafa0175c8753816ef84ca9eda137f458fbad246dff0c43c83572091"
+  },
+  "reviewed": true,
+  "findings": [
+    "Trial world shows crystal and four workers. Pause and failure screens offer return to editor.",
+    "Returned draft retains view and title. Name label stays with field at150%. All four scales reviewed.",
+    "Overlapping anchor and crystal currently show only last glyph; metadata preserved. HUD top camera hint overlaps headings; separate UI follow-up."
+  ],
+  "whole_ui_verified": false
+}

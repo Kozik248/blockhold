@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] equipping_traffic_physics_test.gd (17,38s)
+CHECKPOINT headless 1/1 equipping_traffic_physics_test.gd FAIL

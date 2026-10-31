@@ -1,0 +1,14 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\.godot\\map-project-rules-numeric-reset40\\.godot\\regression\\20261030-033808-755\\map_project_rules_playtest_render_test\\artifacts\\map-project-rules-editor-1-100.png": "f44e3d65ffafb250d7336070f65b7fb29c5f2f417b2f27ea5ab6fc0401abf514",
+    "D:\\GoDot\\blockhold\\.godot\\map-project-rules-numeric-reset40\\.godot\\regression\\20261030-033808-755\\map_project_rules_playtest_render_test\\artifacts\\map-project-rules-editor-1-125.png": "939bec5a4f0983a142663cd9a972e242970f336ef3d5d7d0d668c90a7ecd2b3f",
+    "D:\\GoDot\\blockhold\\.godot\\map-project-rules-numeric-reset40\\.godot\\regression\\20261030-033808-755\\map_project_rules_playtest_render_test\\artifacts\\map-project-rules-editor-1-150.png": "dc96462e687611170938027fedc22d235f46fe6dc7e5cda3c8fa508e3e129adf",
+    "D:\\GoDot\\blockhold\\.godot\\map-project-rules-numeric-reset40\\.godot\\regression\\20261030-033808-755\\map_project_rules_playtest_render_test\\artifacts\\map-project-rules-editor-1-75.png": "e05bfc1b4e02546d650ec9e4f84a636f88ee6a9afc9392115fbc42d9da078f1b",
+    "D:\\GoDot\\blockhold\\.godot\\map-project-rules-numeric-reset40\\.godot\\regression\\20261030-033808-755\\map_project_rules_playtest_render_test\\artifacts\\map-project-rules-editor-3-100.png": "b089e644169df4ae92a6e37dd9c952aacfcdf72c557ad3945774135b27e67fb6",
+    "D:\\GoDot\\blockhold\\.godot\\map-project-rules-numeric-reset40\\.godot\\regression\\20261030-033808-755\\map_project_rules_playtest_render_test\\artifacts\\map-project-rules-editor-3-125.png": "12b412c7cba8dab920e677c409dbd909e32238906e824cd1ed9972071a85f1b7",
+    "D:\\GoDot\\blockhold\\.godot\\map-project-rules-numeric-reset40\\.godot\\regression\\20261030-033808-755\\map_project_rules_playtest_render_test\\artifacts\\map-project-rules-editor-3-150.png": "ebdabeb6df70a35fae427b440e8ec3bfd7e8e4172c2c5b6639b085bd4662a704",
+    "D:\\GoDot\\blockhold\\.godot\\map-project-rules-numeric-reset40\\.godot\\regression\\20261030-033808-755\\map_project_rules_playtest_render_test\\artifacts\\map-project-rules-editor-3-75.png": "1ef2de14b08ee91acbad27bd821c3c0d8f7e1d760a74de70b77f42530a59c5e2"
+  },
+  "scope": "Eight actual native screenshots viewed at75/100/125/150percent for Sandbox and Invasion/Training. Rule selector, title, buttons and canvas fit without clipping. Other existing-regression screenshots are integrity-only unless separately reviewed."
+}

@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 680,
+  "cpu_checks": 114,
+  "gpu_checks": 127,
+  "pack_entries": 372,
+  "normal_boot_frames": 12,
+  "reviewed_images": 12,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\reset37-windows680-map-browser-brush-v1.zip",
+    "sha256": "9098b206d3942a34e6387531cd3a1887404c15cc606ff366576fa48503764c78",
+    "bytes": 40476441
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset37-windows680-map-browser-brush-v1\\build-manifest.json",
+  "evidence_sha256": "4b681cc9f2fa46d42616e83a70f07a6bf06212de2a764c973d8e7fd1b00fe2fa",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

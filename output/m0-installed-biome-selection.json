@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "origin": "installed_biome_selection_metadata",
+  "runtime_observed": false,
+  "methods": {
+    ".GameParam::GetBiomeName": {
+      "rva": 505508,
+      "facts": {
+        "source_field": "Brix.Assets.Asset_Map::biomeName"
+      }
+    },
+    ".GameParam::GetBiomeType": {
+      "rva": 505520,
+      "facts": {
+        "exact_name_codes": {
+          "Green": 0,
+          "Desert": 1,
+          "Winter": 2
+        },
+        "unmatched_code": 0,
+        "proves_renderer_fallback": false
+      }
+    },
+    ".GameParam::BiomeToLoad": {
+      "rva": 505428,
+      "facts": {
+        "source": "Environment.BiomeIndex -> BiomeIndex.Biomes",
+        "selection": "First using verified exact-name predicate",
+        "missing_name_behavior_verified": false
+      }
+    },
+    ".GameParam::<BiomeToLoad>m__0": {
+      "rva": 513112,
+      "facts": {
+        "predicate": "Biome.Name == GameParam.Map.biomeName",
+        "comparison": "System.String::op_Equality"
+      }
+    }
+  },
+  "notes": [
+    "Four complete method-local flows and three enum declarations verified; no game methods executed.",
+    "GetBiomeType unmatched code0 does not prove missing-name fallback of BiomeToLoad or renderer.",
+    "Named enum values do not prove Lua global TerrainType registration or equality to Blockhold voxel IDs.",
+    "Biome materials, prefab lists, actual chosen biome and runtime colors remain unobserved."
+  ],
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+      "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+    }
+  ],
+  "enums": {
+    "Brix.Engine.Environment.BiomeType": {
+      "Green": 0,
+      "Desert": 1,
+      "Winter": 2
+    },
+    "Brix.Engine.VoxelTerrainType": {
+      "Empty": 0,
+      "Grass": 2,
+      "Snow": 3,
+      "Sand": 4,
+      "Pavement": 5,
+      "Earth": 6,
+      "ThickGrass": 7,
+      "Stone": 8,
+      "Clover": 9,
+      "Internal": 255,
+      "Brick": 1,
+      "BlueCrystal": 38,
+      "OrangeCrystal": 44,
+      "Iron": 54,
+      "BlueCrystalCrust": 55,
+      "OrangeCrystalCrust": 57,
+      "IronCrust": 59
+    },
+    "Brix.Engine.FlatWorld.TerrainType": {
+      "Empty": 0,
+      "Grass": 2,
+      "Snow": 3,
+      "Sand": 4,
+      "Pavement": 5,
+      "Earth": 6,
+      "ThickGrass": 7,
+      "Stone": 8,
+      "Clover": 9,
+      "BlueCrystal": 38,
+      "OrangeCrystal": 44,
+      "Internal": 255
+    }
+  },
+  "target_game_version_verified": false,
+  "lua_global_TerrainType_binding_verified": false,
+  "runtime_material_colors": null
+}

@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "report": ".godot\\current690-headless-reset38\\output\\reset38-current690-headless.json",
+      "selected": 338,
+      "passed": 338,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current690-gpu-reset38\\output\\reset38-current690-gpu.json",
+      "selected": 141,
+      "passed": 141,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current690-headless-reset38\\output\\reset38-current690-long-headless.json",
+      "selected": 5,
+      "passed": 5,
+      "failed": 0,
+      "source_changed": false
+    }
+  ],
+  "total": 484,
+  "failed": 0,
+  "sources": 690,
+  "scope": "All registered native CPU/GPU/long suites of frozen690; not export or natural full-party acceptance, not whole plan.",
+  "evidence_sha256": "4c057de812e66e0186537fb930c36fb1618b3c4d65d187954a75ccc972253951",
+  "whole_plan_completed": false
+}

@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "passed": true,
+  "new_python_tests": 14,
+  "all_python_tests": 811,
+  "reference_reports": 44,
+  "reference_sources": 80,
+  "complete_methods_verified": 7,
+  "selected_fields_verified": 10,
+  "dispatch_declarations_rechecked": true,
+  "source_and_report_recheck_identical": true,
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "world_space_unit": null,
+  "actual_brush_footprint": null,
+  "shader_program_interpreted": false,
+  "evidence_sha256": "ffc242d554cb01975bfc66e87c0afb85418db79be4969bcc78ab659912d8bd2f",
+  "whole_plan_completed": false
+}

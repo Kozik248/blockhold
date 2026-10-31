@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+    "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+  },
+  "methods": {
+    "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::GetColumnCrustType": {
+      "rva": 546656,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "ldarg.2",
+          "value": null,
+          "offset": 15
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::IsOutside",
+          "offset": 16,
+          "signature": "2002020808"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 22
+        },
+        {
+          "op": "brfalse.s",
+          "value": 29,
+          "offset": 23
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 25
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 26
+        },
+        {
+          "op": "br.s",
+          "value": 45,
+          "offset": 27
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 29
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 30
+        },
+        {
+          "op": "ldarg.2",
+          "value": null,
+          "offset": 31
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::HeightData",
+          "offset": 32,
+          "signature": "20021181890808"
+        },
+        {
+          "op": "ldfld",
+          "value": "UnityEngine.Color32::b",
+          "offset": 37
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 42
+        },
+        {
+          "op": "br.s",
+          "value": 45,
+          "offset": 43
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 45
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 46
+        }
+      ]
+    },
+    "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::SetColumnCrustType": {
+      "rva": 546896,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "ldarg.2",
+          "value": null,
+          "offset": 15
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::IsOutside",
+          "offset": 16,
+          "signature": "2002020808"
+        },
+        {
+          "op": "stloc.2",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 22
+        },
+        {
+          "op": "brfalse.s",
+          "value": 27,
+          "offset": 23
+        },
+        {
+          "op": "br.s",
+          "value": 66,
+          "offset": 25
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 27
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 28
+        },
+        {
+          "op": "ldarg.2",
+          "value": null,
+          "offset": 29
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::HeightData",
+          "offset": 30,
+          "signature": "20021181890808"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 35
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 36
+        },
+        {
+          "op": "ldarg.2",
+          "value": null,
+          "offset": 37
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 16,
+          "offset": 38
+        },
+        {
+          "op": "shl",
+          "value": null,
+          "offset": 40
+        },
+        {
+          "op": "or",
+          "value": null,
+          "offset": 41
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 42
+        },
+        {
+          "op": "ldloca.s",
+          "value": 0,
+          "offset": 43
+        },
+        {
+          "op": "ldarg.3",
+          "value": null,
+          "offset": 45
+        },
+        {
+          "op": "conv.u1",
+          "value": null,
+          "offset": 46
+        },
+        {
+          "op": "stfld",
+          "value": "UnityEngine.Color32::b",
+          "offset": 47
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 52
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::c2i",
+          "offset": 53
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 58
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 59
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::set_Item",
+          "offset": 60,
+          "signature": "20020113001301"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 66
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

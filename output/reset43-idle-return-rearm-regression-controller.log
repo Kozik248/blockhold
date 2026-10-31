@@ -1,0 +1,22 @@
+PASS [1/1] worker_traffic_test.gd (4,14s)
+CHECKPOINT headless 1/6 worker_traffic_test.gd PASS
+PASS [1/1] worker_traffic_physics_test.gd (11,27s)
+CHECKPOINT headless 2/6 worker_traffic_physics_test.gd PASS
+PASS [1/1] worker_traffic_haul_physics_test.gd (10,71s)
+CHECKPOINT headless 3/6 worker_traffic_haul_physics_test.gd PASS
+PASS [1/1] military_traffic_siding_physics_test.gd (19,07s)
+CHECKPOINT headless 4/6 military_traffic_siding_physics_test.gd PASS
+PASS [1/1] game_command_test.gd (5,7s)
+CHECKPOINT headless 5/6 game_command_test.gd PASS
+PASS [1/1] unit_order_test.gd (8,48s)
+CHECKPOINT headless 6/6 unit_order_test.gd PASS
+PASS [1/1] equipping_traffic_render_test.gd (21,32s)
+CHECKPOINT gpu 1/5 equipping_traffic_render_test.gd PASS
+PASS [1/1] worker_traffic_return_render_test.gd (22,64s)
+CHECKPOINT gpu 2/5 worker_traffic_return_render_test.gd PASS
+PASS [1/1] worker_traffic_siding_render_test.gd (21,11s)
+CHECKPOINT gpu 3/5 worker_traffic_siding_render_test.gd PASS
+PASS [1/1] military_traffic_siding_render_test.gd (31,66s)
+CHECKPOINT gpu 4/5 military_traffic_siding_render_test.gd PASS
+PASS [1/1] natural_first_defender_render_test.gd (255,19s)
+CHECKPOINT gpu 5/5 natural_first_defender_render_test.gd PASS

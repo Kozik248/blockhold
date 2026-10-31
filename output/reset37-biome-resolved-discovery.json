@@ -1,0 +1,419 @@
+[
+  {
+    "biome": "Green",
+    "material": {
+      "source": "sharedassets2.assets",
+      "path_id": 26,
+      "name": "TerrainNextGen",
+      "colors": [
+        {
+          "name": "_Color",
+          "rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "_Factor",
+          "rgba": [
+            0.0,
+            0.0,
+            0.0625,
+            0.0625
+          ]
+        },
+        {
+          "name": "_SpecColor",
+          "rgba": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "_XRayFilling",
+          "rgba": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "name": "_XRayFocus",
+          "rgba": [
+            493.5,
+            139.5,
+            476.5,
+            0.0
+          ]
+        },
+        {
+          "name": "_XRayRange",
+          "rgba": [
+            30.999000549316406,
+            30.999000549316406,
+            30.999000549316406,
+            0.0
+          ]
+        }
+      ],
+      "floats": [
+        [
+          "_Gloss",
+          1.1428570747375488
+        ],
+        [
+          "_Offset",
+          0.0
+        ],
+        [
+          "_Shininess",
+          0.26366809010505676
+        ],
+        [
+          "_SpecularLevel",
+          0.4457142949104309
+        ]
+      ],
+      "texture_properties": [
+        "_MainTex",
+        "_NormalTex",
+        "_SpecularTex",
+        "_TransNormalTex",
+        "_TransTex"
+      ]
+    },
+    "plants": [
+      {
+        "path_id": 214,
+        "type": "Transform",
+        "game_object_path_id": 103,
+        "name": "Plant_F"
+      },
+      {
+        "path_id": 173,
+        "type": "Transform",
+        "game_object_path_id": 37,
+        "name": "Plant_A"
+      },
+      {
+        "path_id": 215,
+        "type": "Transform",
+        "game_object_path_id": 16,
+        "name": "Plant_B"
+      },
+      {
+        "path_id": 176,
+        "type": "Transform",
+        "game_object_path_id": 73,
+        "name": "Plant_C"
+      },
+      {
+        "path_id": 166,
+        "type": "Transform",
+        "game_object_path_id": 89,
+        "name": "Plant_D"
+      },
+      {
+        "path_id": 154,
+        "type": "Transform",
+        "game_object_path_id": 65,
+        "name": "Plant_E"
+      }
+    ],
+    "Trees": {
+      "path_id": 188,
+      "type": "Transform",
+      "name": "Sapin",
+      "game_object_path_id": 70
+    },
+    "Boulders": {
+      "path_id": 199,
+      "type": "Transform",
+      "name": "BoulderMat",
+      "game_object_path_id": 31
+    }
+  },
+  {
+    "biome": "Desert",
+    "material": {
+      "source": "sharedassets8.assets",
+      "path_id": 10,
+      "name": "DesertBiome",
+      "colors": [
+        {
+          "name": "_Color",
+          "rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "_Factor",
+          "rgba": [
+            0.0,
+            0.0,
+            0.0625,
+            0.0625
+          ]
+        },
+        {
+          "name": "_SpecColor",
+          "rgba": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "_XRayFilling",
+          "rgba": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "name": "_XRayFocus",
+          "rgba": [
+            493.5,
+            139.5,
+            476.5,
+            0.0
+          ]
+        },
+        {
+          "name": "_XRayRange",
+          "rgba": [
+            30.999000549316406,
+            30.999000549316406,
+            30.999000549316406,
+            0.0
+          ]
+        }
+      ],
+      "floats": [
+        [
+          "_Gloss",
+          1.1428570747375488
+        ],
+        [
+          "_Offset",
+          0.0
+        ],
+        [
+          "_Shininess",
+          0.26366809010505676
+        ],
+        [
+          "_SpecularLevel",
+          0.4457142949104309
+        ]
+      ],
+      "texture_properties": [
+        "_MainTex",
+        "_NormalTex",
+        "_SpecularTex",
+        "_TransNormalTex",
+        "_TransTex"
+      ]
+    },
+    "plants": [
+      {
+        "path_id": 125,
+        "type": "Transform",
+        "game_object_path_id": 98,
+        "name": "DesertPlant_F"
+      },
+      {
+        "path_id": 178,
+        "type": "Transform",
+        "game_object_path_id": 20,
+        "name": "DesertPlant_A"
+      },
+      {
+        "path_id": 168,
+        "type": "Transform",
+        "game_object_path_id": 81,
+        "name": "DesertPlant_B"
+      },
+      {
+        "path_id": 144,
+        "type": "Transform",
+        "game_object_path_id": 44,
+        "name": "DesertPlant_C"
+      },
+      {
+        "path_id": 116,
+        "type": "Transform",
+        "game_object_path_id": 80,
+        "name": "DesertPlant_D"
+      },
+      {
+        "path_id": 134,
+        "type": "Transform",
+        "game_object_path_id": 40,
+        "name": "DesertPlant_E"
+      }
+    ],
+    "Trees": {
+      "path_id": 160,
+      "type": "Transform",
+      "name": "DesertSapin",
+      "game_object_path_id": 88
+    },
+    "Boulders": {
+      "path_id": 162,
+      "type": "Transform",
+      "name": "BoulderDesertMat",
+      "game_object_path_id": 3
+    }
+  },
+  {
+    "biome": "Winter",
+    "material": {
+      "source": "sharedassets8.assets",
+      "path_id": 19,
+      "name": "WinterBiome",
+      "colors": [
+        {
+          "name": "_Color",
+          "rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "_Factor",
+          "rgba": [
+            0.0,
+            0.0,
+            0.0625,
+            0.0625
+          ]
+        },
+        {
+          "name": "_SpecColor",
+          "rgba": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "_XRayFilling",
+          "rgba": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "name": "_XRayFocus",
+          "rgba": [
+            493.5,
+            139.5,
+            476.5,
+            0.0
+          ]
+        },
+        {
+          "name": "_XRayRange",
+          "rgba": [
+            30.999000549316406,
+            30.999000549316406,
+            30.999000549316406,
+            0.0
+          ]
+        }
+      ],
+      "floats": [
+        [
+          "_Gloss",
+          1.1428570747375488
+        ],
+        [
+          "_Offset",
+          0.0
+        ],
+        [
+          "_Shininess",
+          0.26366809010505676
+        ],
+        [
+          "_SpecularLevel",
+          0.4457142949104309
+        ]
+      ],
+      "texture_properties": [
+        "_MainTex",
+        "_NormalTex",
+        "_SpecularTex",
+        "_TransNormalTex",
+        "_TransTex"
+      ]
+    },
+    "plants": [
+      {
+        "path_id": 131,
+        "type": "Transform",
+        "game_object_path_id": 68,
+        "name": "WinterPlant_F"
+      },
+      {
+        "path_id": 186,
+        "type": "Transform",
+        "game_object_path_id": 49,
+        "name": "WinterPlant_A"
+      },
+      {
+        "path_id": 217,
+        "type": "Transform",
+        "game_object_path_id": 95,
+        "name": "WinterPlant_B"
+      },
+      {
+        "path_id": 202,
+        "type": "Transform",
+        "game_object_path_id": 67,
+        "name": "WinterPlant_C"
+      },
+      {
+        "path_id": 118,
+        "type": "Transform",
+        "game_object_path_id": 59,
+        "name": "WinterPlant_D"
+      },
+      {
+        "path_id": 196,
+        "type": "Transform",
+        "game_object_path_id": 82,
+        "name": "WinterPlant_E"
+      }
+    ],
+    "Trees": {
+      "path_id": 133,
+      "type": "Transform",
+      "name": "WinterSapin",
+      "game_object_path_id": 22
+    },
+    "Boulders": {
+      "path_id": 199,
+      "type": "Transform",
+      "name": "BoulderMat",
+      "game_object_path_id": 31
+    }
+  }
+]

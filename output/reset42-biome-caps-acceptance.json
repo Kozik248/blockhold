@@ -1,0 +1,181 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 718,
+  "auxiliary_count": 667,
+  "cpu_suites": 6,
+  "gpu_suites": 3,
+  "preliminary_cpu_suites": 11,
+  "preliminary_gpu_suites": 3,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_biome_project_test.gd",
+      "summary": [
+        "PASS: authored biome schema and geometry (482 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_biome_playtest_test.gd",
+      "summary": [
+        "PASS: biome project workflow (28 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_generate_project_test.gd",
+      "summary": [
+        "PASS: generated project workflow (21 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_draft_test.gd",
+      "summary": [
+        "PASS: combined map authoring draft (24 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "terrain_file_ui_test.gd",
+      "summary": [
+        "PASS: terrain file UI contract (10 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_project_catalog_test.gd",
+      "summary": [
+        "PASS: local map project catalog (16 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_biome_playtest_render_test.gd",
+      "summary": [
+        "PASS: biome project workflow (145 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_generate_project_input_test.gd",
+      "summary": [
+        "PASS: generated project workflow (108 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_project_rules_playtest_render_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (124 checks, 0 failures)."
+      ]
+    }
+  ],
+  "preliminary_rows": [
+    {
+      "group": "headless",
+      "test": "map_biome_project_test.gd",
+      "summary": [
+        "PASS: authored biome schema and geometry (482 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_biome_playtest_test.gd",
+      "summary": [
+        "PASS: biome project workflow (25 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_project_rules_test.gd",
+      "summary": [
+        "PASS: portable map trial rules (38 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_project_rules_playtest_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (28 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_generate_project_test.gd",
+      "summary": [
+        "PASS: generated project workflow (21 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_generation_source_test.gd",
+      "summary": [
+        "PASS: generated portable map source (24 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "editor_playtest_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (27 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "custom_map_session_test.gd",
+      "summary": [
+        "PASS: authored map runtime session (28 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "custom_generation_job_test.gd",
+      "summary": [
+        "PASS: custom map generation job (13 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_definition_test.gd",
+      "summary": [
+        "PASS: map definition metadata (43 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_project_test.gd",
+      "summary": [
+        "PASS: portable map project (37 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_biome_playtest_render_test.gd",
+      "summary": [
+        "PASS: biome project workflow (136 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_generate_project_input_test.gd",
+      "summary": [
+        "PASS: generated project workflow (108 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_project_rules_playtest_render_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (124 checks, 0 failures)."
+      ]
+    }
+  ],
+  "png_integrity_verified": 48,
+  "new_images_directly_reviewed": 24,
+  "source_archive_sha256": "ba29f63ca0e7efd71bc9f39483b73f3f55b879cd30ecd72f8984a908b6828258",
+  "evidence_sha256": "ff5eae344b427f2c57b02da4c3213eb18859135dccdd66427b3b58de8c582f17",
+  "whole_plan_completed": false,
+  "scope": "Original Blockhold exposed Dirt cap palettes; unchanged default legacy envelopes and physics; strict projectv3/sourcev2, shared history, frozen export/import/browser, private3D exact terrain, real trials/return, ordinary save palette restore, corrupted restore preflight, maximum-height layer behavior. Not full biomes, measured reference pixels, vegetation variants, whole party or whole plan."
+}

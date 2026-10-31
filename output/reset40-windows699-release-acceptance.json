@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 699,
+  "cpu_checks": 201,
+  "gpu_checks": 219,
+  "pack_entries": 380,
+  "normal_boot_frames": 12,
+  "reviewed_images": 17,
+  "visual_direct_review": 11,
+  "visual_identical_previous": 6,
+  "original_height_assertion_preserved": true,
+  "compiled_model_top_y": 23.8999996185303,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\reset40-windows699-scene-transforms-v1.zip",
+    "sha256": "295870d4706c51b3955bec8922f9a5ffc30bfc6bfaf55326497e249da1b5d9dd",
+    "bytes": 40501361
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows699-scene-transforms-v1\\build-manifest.json",
+  "evidence_sha256": "375e680c5789ccc8973d4bb455f53127a065728cc810626a7bc4e1dee8d16d52",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

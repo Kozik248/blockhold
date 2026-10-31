@@ -1,0 +1,16 @@
+{
+  "reviewed_images": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\evidence\\smoke-gpu\\exported-map-preset.png": "f2308b5fe0fbe49ecaf0b4cca5ab8046d0c4035ea14812be0b11202f05a35197",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\evidence\\smoke-gpu\\exported-terrain-editor.png": "80d94d6ae8579781ed8a63ea87572aadac66d5c8cc96bb2b851ffaf4d65fe5b5",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\evidence\\smoke-gpu\\exported-editor-playtest.png": "514724625f7389532060b940bbe5410a290eea6880f84613a527ce60d7171e80",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\evidence\\smoke-gpu\\exported-editor-return.png": "45a48d14e26216096ce0719056e1990c5e58da0305120fbefe814b0f16fbc957",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\evidence\\smoke-gpu\\exported-archipelago.png": "b948d5da3f774655801e77b3a16b698c1c58c76c8036fc1e54af15d46934c012",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\evidence\\smoke-gpu\\exported-game.png": "d7b902d20d97d5f6edc35cbc34f57f99c824848e5a8a5416b1672d835fbcc335",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\evidence\\smoke-gpu\\exported-siege.png": "0143809e68e766d0b74f445dc9e27815823ccb0c02c5eedeaf7cdd4c41e29407",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\evidence\\smoke-gpu\\exported-training-details.png": "8d6a30ce5eec7dc284e09a2e6ca6b4bff4f8343d94d9843022c526a226d33f5d",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\evidence\\smoke-gpu\\exported-training-menu.png": "280f2b09e88ceab0f44475bc400259e594b176b9dc004d08f9d8cdb25745fe02"
+  },
+  "reviewed_count": 9,
+  "complete": false,
+  "remaining": "Actual normal boot frame not yet created/viewed; wait terminal, preserve original v1 failure."
+}

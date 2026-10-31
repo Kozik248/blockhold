@@ -1,0 +1,2264 @@
+[
+  {
+    "owner": ".MeshAbstrait",
+    "methods": [
+      {
+        "name": "Transcrire",
+        "sig": "20011280ac1280ac",
+        "rva": 0
+      },
+      {
+        "name": "GetVertexCount",
+        "sig": "200008",
+        "rva": 0
+      },
+      {
+        "name": "GetTriangleCount",
+        "sig": "200008",
+        "rva": 0
+      },
+      {
+        "name": "GetModifiable",
+        "sig": "20001280ac",
+        "rva": 197836
+      },
+      {
+        "name": "Rendre",
+        "sig": "200112691269",
+        "rva": 197884
+      },
+      {
+        "name": "Rendre",
+        "sig": "2003126912691181351180a8",
+        "rva": 197916
+      },
+      {
+        "name": "Rendre",
+        "sig": "200101128139",
+        "rva": 197948
+      },
+      {
+        "name": "RendreShared",
+        "sig": "200101128139",
+        "rva": 197996
+      },
+      {
+        "name": "RendreCollider",
+        "sig": "200101128139",
+        "rva": 198044
+      },
+      {
+        "name": "Rendre",
+        "sig": "200201125d02",
+        "rva": 198104
+      },
+      {
+        "name": "Rendre",
+        "sig": "2001011261",
+        "rva": 198188
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "owner": ".MeshRendreOptions",
+    "methods": []
+  },
+  {
+    "owner": ".MeshModifiable",
+    "methods": [
+      {
+        "name": "GetVertices",
+        "sig": "20001d118095",
+        "rva": 0
+      },
+      {
+        "name": "GetNormals",
+        "sig": "20001d118095",
+        "rva": 0
+      },
+      {
+        "name": "GetUv",
+        "sig": "20001d118099",
+        "rva": 0
+      },
+      {
+        "name": "GetUv2",
+        "sig": "20001d118099",
+        "rva": 0
+      },
+      {
+        "name": "GetTangents",
+        "sig": "20001d11809d",
+        "rva": 0
+      },
+      {
+        "name": "GetTriangles",
+        "sig": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "SetVertices",
+        "sig": "2001011d118095",
+        "rva": 0
+      },
+      {
+        "name": "SetNormals",
+        "sig": "2001011d118095",
+        "rva": 0
+      },
+      {
+        "name": "SetUv",
+        "sig": "2001011d118099",
+        "rva": 0
+      },
+      {
+        "name": "SetUv2",
+        "sig": "2001011d118099",
+        "rva": 0
+      },
+      {
+        "name": "SetTangents",
+        "sig": "2001011d11809d",
+        "rva": 0
+      },
+      {
+        "name": "SetTriangles",
+        "sig": "2001011d08",
+        "rva": 0
+      },
+      {
+        "name": "Clear",
+        "sig": "200001",
+        "rva": 198260
+      },
+      {
+        "name": "Clear",
+        "sig": "20010102",
+        "rva": 198271
+      },
+      {
+        "name": "HasTangents",
+        "sig": "200002",
+        "rva": 198316
+      },
+      {
+        "name": "HasTangents",
+        "sig": "000102151280c10111809d",
+        "rva": 198348
+      },
+      {
+        "name": "HasUv2",
+        "sig": "200002",
+        "rva": 198380
+      },
+      {
+        "name": "HasUv2",
+        "sig": "000102151280c101118099",
+        "rva": 198412
+      },
+      {
+        "name": "Transcrire",
+        "sig": "20011280ac1280ac",
+        "rva": 198444
+      },
+      {
+        "name": "Lire",
+        "sig": "20011280ac1269",
+        "rva": 198548
+      },
+      {
+        "name": "Lire",
+        "sig": "20011280ac1218",
+        "rva": 198652
+      },
+      {
+        "name": "Rendre",
+        "sig": "200112691269",
+        "rva": 198772
+      },
+      {
+        "name": "Rendre",
+        "sig": "2003126912691181351180a8",
+        "rva": 198896
+      },
+      {
+        "name": "Clone",
+        "sig": "20001280ac",
+        "rva": 198968
+      },
+      {
+        "name": "Transform",
+        "sig": "200101118135",
+        "rva": 199143
+      },
+      {
+        "name": "Transform",
+        "sig": "200201118135118095",
+        "rva": 199156
+      },
+      {
+        "name": "Transform",
+        "sig": "200201118135118135",
+        "rva": 199204
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 199503
+      }
+    ]
+  },
+  {
+    "owner": ".MeshAugmentable",
+    "methods": [
+      {
+        "name": "Sommet",
+        "sig": "200308118095118095118099",
+        "rva": 199512
+      },
+      {
+        "name": "Sommet",
+        "sig": "200408118095118095118099118099",
+        "rva": 0
+      },
+      {
+        "name": "Sommet",
+        "sig": "20050811809511809511809911809911809d",
+        "rva": 0
+      },
+      {
+        "name": "Triangle",
+        "sig": "200308080808",
+        "rva": 0
+      },
+      {
+        "name": "AddVertices",
+        "sig": "2001011d118095",
+        "rva": 0
+      },
+      {
+        "name": "AddNormals",
+        "sig": "2001011d118095",
+        "rva": 0
+      },
+      {
+        "name": "AddUv",
+        "sig": "2001011d118099",
+        "rva": 0
+      },
+      {
+        "name": "AddUv2",
+        "sig": "2001011d118099",
+        "rva": 0
+      },
+      {
+        "name": "AddTangents",
+        "sig": "2001011d11809d",
+        "rva": 0
+      },
+      {
+        "name": "AddTriangles",
+        "sig": "2001011d08",
+        "rva": 0
+      },
+      {
+        "name": "InitTangents",
+        "sig": "20010108",
+        "rva": 199544
+      },
+      {
+        "name": "DoubleTriangle",
+        "sig": "200308080808",
+        "rva": 199592
+      },
+      {
+        "name": "Quad",
+        "sig": "20040808080808",
+        "rva": 199632
+      },
+      {
+        "name": "DoubleQuad",
+        "sig": "20040808080808",
+        "rva": 199672
+      },
+      {
+        "name": "AddMesh",
+        "sig": "2001011280ac",
+        "rva": 199716
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 200091
+      }
+    ]
+  },
+  {
+    "owner": ".MeshInfoSimple",
+    "methods": [
+      {
+        "name": "GetVertexCount",
+        "sig": "200008",
+        "rva": 200100
+      },
+      {
+        "name": "GetTriangleCount",
+        "sig": "200008",
+        "rva": 200128
+      },
+      {
+        "name": "GetVertices",
+        "sig": "20001d118095",
+        "rva": 200156
+      },
+      {
+        "name": "GetNormals",
+        "sig": "20001d118095",
+        "rva": 200180
+      },
+      {
+        "name": "GetUv",
+        "sig": "20001d118099",
+        "rva": 200204
+      },
+      {
+        "name": "GetUv2",
+        "sig": "20001d118099",
+        "rva": 200228
+      },
+      {
+        "name": "GetTangents",
+        "sig": "20001d11809d",
+        "rva": 200252
+      },
+      {
+        "name": "GetTriangles",
+        "sig": "20001d08",
+        "rva": 200276
+      },
+      {
+        "name": "SetVertices",
+        "sig": "2001011d118095",
+        "rva": 200300
+      },
+      {
+        "name": "SetNormals",
+        "sig": "2001011d118095",
+        "rva": 200310
+      },
+      {
+        "name": "SetUv",
+        "sig": "2001011d118099",
+        "rva": 200320
+      },
+      {
+        "name": "SetUv2",
+        "sig": "2001011d118099",
+        "rva": 200330
+      },
+      {
+        "name": "SetTangents",
+        "sig": "2001011d11809d",
+        "rva": 200340
+      },
+      {
+        "name": "SetTriangles",
+        "sig": "2001011d08",
+        "rva": 200350
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 200091
+      }
+    ]
+  },
+  {
+    "owner": ".MeshAugmentableSimple",
+    "methods": [
+      {
+        "name": "GetVertexCount",
+        "sig": "200008",
+        "rva": 200360
+      },
+      {
+        "name": "GetTriangleCount",
+        "sig": "200008",
+        "rva": 200392
+      },
+      {
+        "name": "GetVertices",
+        "sig": "20001d118095",
+        "rva": 200424
+      },
+      {
+        "name": "GetNormals",
+        "sig": "20001d118095",
+        "rva": 200456
+      },
+      {
+        "name": "GetUv",
+        "sig": "20001d118099",
+        "rva": 200488
+      },
+      {
+        "name": "GetUv2",
+        "sig": "20001d118099",
+        "rva": 200520
+      },
+      {
+        "name": "GetTangents",
+        "sig": "20001d11809d",
+        "rva": 200552
+      },
+      {
+        "name": "GetTriangles",
+        "sig": "20001d08",
+        "rva": 200584
+      },
+      {
+        "name": "SetVertices",
+        "sig": "2001011d118095",
+        "rva": 200613
+      },
+      {
+        "name": "SetNormals",
+        "sig": "2001011d118095",
+        "rva": 200628
+      },
+      {
+        "name": "SetUv",
+        "sig": "2001011d118099",
+        "rva": 200643
+      },
+      {
+        "name": "SetUv2",
+        "sig": "2001011d118099",
+        "rva": 200658
+      },
+      {
+        "name": "SetTangents",
+        "sig": "2001011d11809d",
+        "rva": 200673
+      },
+      {
+        "name": "SetTriangles",
+        "sig": "2001011d08",
+        "rva": 200688
+      },
+      {
+        "name": "AddVertices",
+        "sig": "2001011d118095",
+        "rva": 200704
+      },
+      {
+        "name": "AddNormals",
+        "sig": "2001011d118095",
+        "rva": 200764
+      },
+      {
+        "name": "AddUv",
+        "sig": "2001011d118099",
+        "rva": 200824
+      },
+      {
+        "name": "AddUv2",
+        "sig": "2001011d118099",
+        "rva": 200884
+      },
+      {
+        "name": "AddTangents",
+        "sig": "2001011d11809d",
+        "rva": 200944
+      },
+      {
+        "name": "AddTriangles",
+        "sig": "2001011d08",
+        "rva": 201016
+      },
+      {
+        "name": "Clear",
+        "sig": "20010102",
+        "rva": 201076
+      },
+      {
+        "name": "Sommet",
+        "sig": "200408118095118095118099118099",
+        "rva": 201184
+      },
+      {
+        "name": "Sommet",
+        "sig": "20050811809511809511809911809911809d",
+        "rva": 201268
+      },
+      {
+        "name": "Triangle",
+        "sig": "200308080808",
+        "rva": 201336
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 201406
+      }
+    ]
+  },
+  {
+    "owner": ".MeshAugmentablePrudent",
+    "methods": [
+      {
+        "name": "Bind",
+        "sig": "1001021d1e001d1e0008",
+        "rva": 201472
+      },
+      {
+        "name": "AddVertices",
+        "sig": "2001011d118095",
+        "rva": 201527
+      },
+      {
+        "name": "AddNormals",
+        "sig": "2001011d118095",
+        "rva": 201560
+      },
+      {
+        "name": "AddUv",
+        "sig": "2001011d118099",
+        "rva": 201593
+      },
+      {
+        "name": "AddUv2",
+        "sig": "2001011d118099",
+        "rva": 201626
+      },
+      {
+        "name": "AddTangents",
+        "sig": "2001011d11809d",
+        "rva": 9483
+      },
+      {
+        "name": "AddTriangles",
+        "sig": "2001011d08",
+        "rva": 201659
+      },
+      {
+        "name": "Sommet",
+        "sig": "20050811809511809511809911809911809d",
+        "rva": 201692
+      },
+      {
+        "name": "Sommet",
+        "sig": "200408118095118095118099118099",
+        "rva": 201764
+      },
+      {
+        "name": "Triangle",
+        "sig": "200308080808",
+        "rva": 201836
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 201904
+      }
+    ]
+  },
+  {
+    "owner": ".MeshAugmentableDebordant",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "2001010c",
+        "rva": 201913
+      },
+      {
+        "name": "PrepareArray",
+        "sig": "3001011d1e0015128094011e00",
+        "rva": 201944
+      },
+      {
+        "name": "PrepareTriangles",
+        "sig": "20011d08128090",
+        "rva": 202004
+      },
+      {
+        "name": "GetVertices",
+        "sig": "20001d118095",
+        "rva": 202088
+      },
+      {
+        "name": "GetNormals",
+        "sig": "20001d118095",
+        "rva": 202120
+      },
+      {
+        "name": "GetUv",
+        "sig": "20001d118099",
+        "rva": 202152
+      },
+      {
+        "name": "GetUv2",
+        "sig": "20001d118099",
+        "rva": 202184
+      },
+      {
+        "name": "GetTangents",
+        "sig": "20001d11809d",
+        "rva": 202216
+      },
+      {
+        "name": "GetTriangles",
+        "sig": "20001d08",
+        "rva": 202260
+      },
+      {
+        "name": "Clear",
+        "sig": "200001",
+        "rva": 202290
+      }
+    ]
+  },
+  {
+    "owner": ".MeshAugmentablePrealloue",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 202301
+      },
+      {
+        "name": ".ctor",
+        "sig": "2002010802",
+        "rva": 202325
+      },
+      {
+        "name": ".ctor",
+        "sig": "200301080802",
+        "rva": 202358
+      },
+      {
+        "name": "AllocVertices",
+        "sig": "2002010802",
+        "rva": 202400
+      },
+      {
+        "name": "AllocTriangles",
+        "sig": "20010108",
+        "rva": 202484
+      },
+      {
+        "name": "GetVertexCount",
+        "sig": "200008",
+        "rva": 202500
+      },
+      {
+        "name": "GetTriangleCount",
+        "sig": "200008",
+        "rva": 202524
+      },
+      {
+        "name": "GetVertices",
+        "sig": "20001d118095",
+        "rva": 202548
+      },
+      {
+        "name": "GetNormals",
+        "sig": "20001d118095",
+        "rva": 202572
+      },
+      {
+        "name": "GetUv",
+        "sig": "20001d118099",
+        "rva": 202596
+      },
+      {
+        "name": "GetUv2",
+        "sig": "20001d118099",
+        "rva": 202620
+      },
+      {
+        "name": "GetTangents",
+        "sig": "20001d11809d",
+        "rva": 202644
+      },
+      {
+        "name": "GetTriangles",
+        "sig": "20001d08",
+        "rva": 202668
+      },
+      {
+        "name": "SetVertices",
+        "sig": "2001011d118095",
+        "rva": 202692
+      },
+      {
+        "name": "SetNormals",
+        "sig": "2001011d118095",
+        "rva": 202702
+      },
+      {
+        "name": "SetUv",
+        "sig": "2001011d118099",
+        "rva": 202712
+      },
+      {
+        "name": "SetUv2",
+        "sig": "2001011d118099",
+        "rva": 202722
+      },
+      {
+        "name": "SetTangents",
+        "sig": "2001011d11809d",
+        "rva": 202732
+      },
+      {
+        "name": "SetTriangles",
+        "sig": "2001011d08",
+        "rva": 202742
+      },
+      {
+        "name": "AddVertices",
+        "sig": "2001011d118095",
+        "rva": 202752
+      },
+      {
+        "name": "AddNormals",
+        "sig": "2001011d118095",
+        "rva": 202798
+      },
+      {
+        "name": "AddUv",
+        "sig": "2001011d118099",
+        "rva": 202828
+      },
+      {
+        "name": "AddUv2",
+        "sig": "2001011d118099",
+        "rva": 202858
+      },
+      {
+        "name": "AddTangents",
+        "sig": "2001011d11809d",
+        "rva": 202888
+      },
+      {
+        "name": "AddTriangles",
+        "sig": "2001011d08",
+        "rva": 202942
+      },
+      {
+        "name": "Clear",
+        "sig": "20010102",
+        "rva": 202988
+      },
+      {
+        "name": "Sommet",
+        "sig": "200408118095118095118099118099",
+        "rva": 203084
+      },
+      {
+        "name": "Sommet",
+        "sig": "20050811809511809511809911809911809d",
+        "rva": 203192
+      },
+      {
+        "name": "Triangle",
+        "sig": "200308080808",
+        "rva": 203240
+      }
+    ]
+  },
+  {
+    "owner": ".MeshPool",
+    "methods": [
+      {
+        "name": "GetPooledMesh",
+        "sig": "20031280c4080802",
+        "rva": 203344
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 203576
+      },
+      {
+        "name": "<GetPooledMesh>b__6_0",
+        "sig": "20011280c408",
+        "rva": 203658
+      },
+      {
+        "name": "<GetPooledMesh>b__6_1",
+        "sig": "20011d0808",
+        "rva": 203684
+      },
+      {
+        "name": "<GetPooledMesh>b__6_2",
+        "sig": "20011d11809d08",
+        "rva": 203717
+      }
+    ]
+  },
+  {
+    "owner": ".MeshMultiple",
+    "methods": [
+      {
+        "name": "InitProfile",
+        "sig": "2002080e126d",
+        "rva": 204420
+      },
+      {
+        "name": "Clear",
+        "sig": "200001",
+        "rva": 204508
+      },
+      {
+        "name": "Rendre",
+        "sig": "2001128139128139",
+        "rva": 0
+      },
+      {
+        "name": "get_Item",
+        "sig": "2001128b6008",
+        "rva": 204568
+      },
+      {
+        "name": "get_Item",
+        "sig": "2001128b600e",
+        "rva": 204636
+      },
+      {
+        "name": "get_Count",
+        "sig": "200008",
+        "rva": 204736
+      },
+      {
+        "name": "GetVertexCount",
+        "sig": "200008",
+        "rva": 204768
+      },
+      {
+        "name": "GetTriangleCount",
+        "sig": "200008",
+        "rva": 204804
+      },
+      {
+        "name": "GetVertices",
+        "sig": "20001d118095",
+        "rva": 204840
+      },
+      {
+        "name": "GetNormals",
+        "sig": "20001d118095",
+        "rva": 204876
+      },
+      {
+        "name": "GetUv",
+        "sig": "20001d118099",
+        "rva": 204912
+      },
+      {
+        "name": "GetUv2",
+        "sig": "20001d118099",
+        "rva": 204948
+      },
+      {
+        "name": "GetTangents",
+        "sig": "20001d11809d",
+        "rva": 204984
+      },
+      {
+        "name": "GetTriangles",
+        "sig": "20001d08",
+        "rva": 205020
+      },
+      {
+        "name": "SetVertices",
+        "sig": "2001011d118095",
+        "rva": 205055
+      },
+      {
+        "name": "SetNormals",
+        "sig": "2001011d118095",
+        "rva": 205077
+      },
+      {
+        "name": "SetUv",
+        "sig": "2001011d118099",
+        "rva": 205099
+      },
+      {
+        "name": "SetUv2",
+        "sig": "2001011d118099",
+        "rva": 205121
+      },
+      {
+        "name": "SetTangents",
+        "sig": "2001011d11809d",
+        "rva": 205143
+      },
+      {
+        "name": "SetTriangles",
+        "sig": "2001011d08",
+        "rva": 205165
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 205187
+      }
+    ]
+  },
+  {
+    "owner": ".MeshCombineMaison",
+    "methods": [
+      {
+        "name": "Combine",
+        "sig": "00021280ac151280c1011280ac1280ac",
+        "rva": 205220
+      },
+      {
+        "name": "Split",
+        "sig": "0001151280c1011280ac1280ac",
+        "rva": 205895
+      },
+      {
+        "name": "SplitToMeshes_Internal",
+        "sig": "0002151280c10112691280ac151280c1011269",
+        "rva": 205911
+      },
+      {
+        "name": "SplitToMeshes",
+        "sig": "0003151280c10112691280ac151280c101126902",
+        "rva": 205936
+      },
+      {
+        "name": "MeshFromObject",
+        "sig": "00021269128139128139",
+        "rva": 205976
+      },
+      {
+        "name": "PopulateMeshes",
+        "sig": "0002151280c101126912813908",
+        "rva": 206144
+      },
+      {
+        "name": "ClearMeshes",
+        "sig": "0003011281390802",
+        "rva": 206168
+      },
+      {
+        "name": "Clear",
+        "sig": "00020112813902",
+        "rva": 206316
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Shell.GameShell",
+    "methods": [
+      {
+        "name": "OnEnable",
+        "sig": "200001",
+        "rva": 303172
+      },
+      {
+        "name": "OnDisable",
+        "sig": "200001",
+        "rva": 303320
+      },
+      {
+        "name": "OnGUI",
+        "sig": "200001",
+        "rva": 303468
+      },
+      {
+        "name": "HandleEvents",
+        "sig": "200001",
+        "rva": 303648
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 303746
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 303791
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Pathfinding.PathTerrainLod",
+    "methods": [
+      {
+        "name": "get_PathTerrainNodes",
+        "sig": "2000151280c101128454",
+        "rva": 321972
+      },
+      {
+        "name": "get_PathDirectNodes",
+        "sig": "2000151280c101128418",
+        "rva": 322004
+      },
+      {
+        "name": "Init",
+        "sig": "200201128460128400",
+        "rva": 322036
+      },
+      {
+        "name": "GetPathNode",
+        "sig": "2001128410118878",
+        "rva": 322276
+      },
+      {
+        "name": "WantsNodeAt",
+        "sig": "200102118878",
+        "rva": 322320
+      },
+      {
+        "name": "GetTerrainIterator",
+        "sig": "2000128e4c",
+        "rva": 322508
+      },
+      {
+        "name": "GetIterator",
+        "sig": "20001283d0",
+        "rva": 322532
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 322556
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Pathfinding.PathTerrainNode",
+    "methods": [
+      {
+        "name": "get_RepresentativePosition",
+        "sig": "2000118878",
+        "rva": 322568
+      },
+      {
+        "name": "get_ObstacleCount",
+        "sig": "200008",
+        "rva": 322592
+      },
+      {
+        "name": "set_ObstacleCount",
+        "sig": "20010108",
+        "rva": 322616
+      },
+      {
+        "name": "get_AccessCount",
+        "sig": "200008",
+        "rva": 322676
+      },
+      {
+        "name": "set_AccessCount",
+        "sig": "20010108",
+        "rva": 322700
+      },
+      {
+        "name": "get_ParentNode",
+        "sig": "2000128410",
+        "rva": 322760
+      },
+      {
+        "name": "set_ParentNode",
+        "sig": "200101128410",
+        "rva": 322784
+      },
+      {
+        "name": "get_WeightToParent",
+        "sig": "200008",
+        "rva": 322796
+      },
+      {
+        "name": "set_WeightToParent",
+        "sig": "20010108",
+        "rva": 322820
+      },
+      {
+        "name": "get_WeightFromParent",
+        "sig": "200008",
+        "rva": 322832
+      },
+      {
+        "name": "set_WeightFromParent",
+        "sig": "20010108",
+        "rva": 322856
+      },
+      {
+        "name": "Init",
+        "sig": "200201118878128450",
+        "rva": 322868
+      },
+      {
+        "name": "GetBranchType",
+        "sig": "2002118e58118878128450",
+        "rva": 322968
+      },
+      {
+        "name": "GetRelativeNeighbor",
+        "sig": "2001118878118e58",
+        "rva": 323140
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 323250
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 323284
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.CalculateurDeSurfaceParColonne`1",
+    "methods": [
+      {
+        "name": "GetVideDessusY",
+        "sig": "2000151280c101151180cd020808",
+        "rva": 392188
+      },
+      {
+        "name": "GetVideDessousY",
+        "sig": "2000151280c101151180cd020808",
+        "rva": 392260
+      },
+      {
+        "name": "GetVideMursY",
+        "sig": "2000151280c101151180cd0208151280c10108",
+        "rva": 392332
+      },
+      {
+        "name": "MapNodeToY",
+        "sig": "300102151280c101151180cd02081e00151280c101151180cd020815128f9c011300151280c90215128f9c0113001e00",
+        "rva": 392392
+      },
+      {
+        "name": "GetColonnes",
+        "sig": "2000151280c101151180cd020815128f9c011300",
+        "rva": 392444
+      },
+      {
+        "name": "GetColonnes",
+        "sig": "2001151280a1020815128f9c011300151280c1011300",
+        "rva": 392476
+      },
+      {
+        "name": "GetVoisinsVides",
+        "sig": "2001151280a1020815128f9c011300151280a1020815128f9c011300",
+        "rva": 392736
+      },
+      {
+        "name": "GetYBasEnHaut",
+        "sig": "2001151280c1010815128f9c011300",
+        "rva": 393156
+      },
+      {
+        "name": "GetYHautEnBas",
+        "sig": "2001151280c1010815128f9c011300",
+        "rva": 393376
+      },
+      {
+        "name": "GetYComplet",
+        "sig": "2001151280c1010815128f9c011300",
+        "rva": 393408
+      },
+      {
+        "name": "GetYUnique",
+        "sig": "2001151280c1010815128f9c011300",
+        "rva": 393450
+      },
+      {
+        "name": "GetYHaut",
+        "sig": "20010815128f9c011300",
+        "rva": 393476
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 393502
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.VoxelTerrainResources",
+    "methods": [
+      {
+        "name": "Clear",
+        "sig": "200001",
+        "rva": 393686
+      },
+      {
+        "name": "Add",
+        "sig": "2002010808",
+        "rva": 393716
+      },
+      {
+        "name": "Convert",
+        "sig": "200201151280a102080802",
+        "rva": 393888
+      },
+      {
+        "name": "get_MostCommonType",
+        "sig": "200008",
+        "rva": 394076
+      },
+      {
+        "name": "get_TotalAmount",
+        "sig": "200008",
+        "rva": 394112
+      },
+      {
+        "name": "get_TotalVolume",
+        "sig": "200008",
+        "rva": 394148
+      },
+      {
+        "name": "get_All",
+        "sig": "2000151280c101151180cd020808",
+        "rva": 394192
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 394233
+      },
+      {
+        "name": "<get_All>b__13_0",
+        "sig": "2002151180cd0208080808",
+        "rva": 394266
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainLodProvider",
+    "methods": [
+      {
+        "name": "GetVoxelCheck",
+        "sig": "200102118878",
+        "rva": 0
+      },
+      {
+        "name": "SetVoxel",
+        "sig": "20020111887808",
+        "rva": 0
+      },
+      {
+        "name": "InitAllLods",
+        "sig": "200001",
+        "rva": 0
+      },
+      {
+        "name": "UpdateLod",
+        "sig": "200101151281e5041180950c0808",
+        "rva": 0
+      },
+      {
+        "name": "DiscardUnusedLod",
+        "sig": "200001",
+        "rva": 0
+      },
+      {
+        "name": "RenderMissingLod",
+        "sig": "200001",
+        "rva": 0
+      },
+      {
+        "name": "GetAtlas",
+        "sig": "200012883c",
+        "rva": 0
+      },
+      {
+        "name": "FinishWork",
+        "sig": "200001",
+        "rva": 0
+      },
+      {
+        "name": "DrawDirtyMegaVoxels",
+        "sig": "200001",
+        "rva": 0
+      },
+      {
+        "name": "GetLodSorter",
+        "sig": "2000128984",
+        "rva": 0
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 9954
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.VoxelTerrainTypeAttribute",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 408114
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 408123
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.Volumes.VoxelSurfaceConfig",
+    "methods": [
+      {
+        "name": "CompareTo",
+        "sig": "2001081188b8",
+        "rva": 423224
+      },
+      {
+        "name": "Equals",
+        "sig": "2001021188b8",
+        "rva": 423284
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.Volumes.VoxelSurfaceElement",
+    "methods": [
+      {
+        "name": "get_InnerVoxel",
+        "sig": "2000118878",
+        "rva": 423344
+      },
+      {
+        "name": "get_OuterVoxel",
+        "sig": "2000118878",
+        "rva": 423368
+      },
+      {
+        "name": "get_Normal",
+        "sig": "2000118878",
+        "rva": 423416
+      },
+      {
+        "name": "get_Tangent",
+        "sig": "2000118878",
+        "rva": 423452
+      },
+      {
+        "name": "get_Tangent2",
+        "sig": "2000118878",
+        "rva": 423488
+      },
+      {
+        "name": "get_Inverse",
+        "sig": "20001188bc",
+        "rva": 423524
+      },
+      {
+        "name": "CompareTo",
+        "sig": "2001081188bc",
+        "rva": 423604
+      },
+      {
+        "name": "Equals",
+        "sig": "2001021188bc",
+        "rva": 423664
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainAtlas.TerrainAtlasMergeSettings",
+    "methods": [
+      {
+        "name": "SplitAtlas",
+        "sig": "200001",
+        "rva": 425288
+      },
+      {
+        "name": "ReadTextureSection",
+        "sig": "2006011279080808081279",
+        "rva": 425696
+      },
+      {
+        "name": "MergeAtlas",
+        "sig": "200001",
+        "rva": 425872
+      },
+      {
+        "name": "CreateEmptyTexture",
+        "sig": "200212790808",
+        "rva": 426716
+      },
+      {
+        "name": "CreateEmptyNormals",
+        "sig": "200212790808",
+        "rva": 426780
+      },
+      {
+        "name": "LoadExistingTexture",
+        "sig": "20020112790e",
+        "rva": 426892
+      },
+      {
+        "name": "WriteTextureSection",
+        "sig": "200d011279080808081d11818d080808080808128fdc",
+        "rva": 427036
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 427938
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainAtlas.TerrainAtlasPaddingSettings",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 427958
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 427992
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainAtlas.WeightedNoiseData",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 428012
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.TerrainAtlas.TextureData",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.Geometrie.CubeMesh1",
+    "methods": [
+      {
+        "name": "get_SharedVertices",
+        "sig": "20001d118095",
+        "rva": 431532
+      },
+      {
+        "name": "get_SharedUvs",
+        "sig": "20001d118099",
+        "rva": 431556
+      },
+      {
+        "name": "get_SharedNormals",
+        "sig": "20001d118095",
+        "rva": 431580
+      },
+      {
+        "name": "get_SharedTangents",
+        "sig": "20001d11809d",
+        "rva": 431604
+      },
+      {
+        "name": "get_SharedTangents2",
+        "sig": "20001d11809d",
+        "rva": 431628
+      },
+      {
+        "name": "get_SharedTriangles",
+        "sig": "20001d08",
+        "rva": 431652
+      },
+      {
+        "name": "get_FaceTriangles",
+        "sig": "20001d08",
+        "rva": 431676
+      },
+      {
+        "name": "get_FaceVertexIndices",
+        "sig": "20001d08",
+        "rva": 431700
+      },
+      {
+        "name": "get_FaceEdgeIndices",
+        "sig": "20001d08",
+        "rva": 431724
+      },
+      {
+        "name": "get_VertexFaceIndices",
+        "sig": "20001d08",
+        "rva": 431748
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 9975
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 431772
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.Geometrie.CubeMesh2",
+    "methods": [
+      {
+        "name": "get_SharedVertices",
+        "sig": "20001d118095",
+        "rva": 432804
+      },
+      {
+        "name": "get_SharedUvs",
+        "sig": "20001d118099",
+        "rva": 432828
+      },
+      {
+        "name": "get_SharedNormals",
+        "sig": "20001d118095",
+        "rva": 432852
+      },
+      {
+        "name": "get_SharedTangents",
+        "sig": "20001d11809d",
+        "rva": 432876
+      },
+      {
+        "name": "get_SharedTangents2",
+        "sig": "20001d11809d",
+        "rva": 432900
+      },
+      {
+        "name": "get_SharedTriangles",
+        "sig": "20001d08",
+        "rva": 432924
+      },
+      {
+        "name": "get_FaceTriangles",
+        "sig": "20001d08",
+        "rva": 432948
+      },
+      {
+        "name": "get_FaceVertexIndices",
+        "sig": "20001d08",
+        "rva": 432972
+      },
+      {
+        "name": "get_FaceEdgeIndices",
+        "sig": "20001d08",
+        "rva": 432996
+      },
+      {
+        "name": "get_VertexFaceIndices",
+        "sig": "20001d08",
+        "rva": 433020
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 9975
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 433044
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.Geometrie.ICubeMeshDescriptor",
+    "methods": [
+      {
+        "name": "get_SharedVertices",
+        "sig": "20001d118095",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedUvs",
+        "sig": "20001d118099",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedNormals",
+        "sig": "20001d118095",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedTangents",
+        "sig": "20001d11809d",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedTangents2",
+        "sig": "20001d11809d",
+        "rva": 0
+      },
+      {
+        "name": "get_SharedTriangles",
+        "sig": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "get_FaceTriangles",
+        "sig": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "get_FaceVertexIndices",
+        "sig": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "get_FaceEdgeIndices",
+        "sig": "20001d08",
+        "rva": 0
+      },
+      {
+        "name": "get_VertexFaceIndices",
+        "sig": "20001d08",
+        "rva": 0
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.Geometrie.VoxelizedMeshDescriptor",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 9954
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.Geometrie.VoxelizedMesh",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 9975
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.FlatWorld.TerrainType",
+    "methods": []
+  },
+  {
+    "owner": "Brix.Engine.FlatWorld.Layers.TerrainSurfaceLayer",
+    "methods": [
+      {
+        "name": "get_Sand",
+        "sig": "200005",
+        "rva": 552224
+      },
+      {
+        "name": "get_pResourcesArray",
+        "sig": "20001d151180cd02118878128830",
+        "rva": 552256
+      },
+      {
+        "name": "set_pResourcesArray",
+        "sig": "2001011d151180cd02118878128830",
+        "rva": 552288
+      },
+      {
+        "name": "Load",
+        "sig": "2001010e",
+        "rva": 552376
+      },
+      {
+        "name": "Save",
+        "sig": "2001010e",
+        "rva": 552432
+      },
+      {
+        "name": "Destroy",
+        "sig": "200001",
+        "rva": 552473
+      },
+      {
+        "name": "IsNonEmpty",
+        "sig": "2002011188781002",
+        "rva": 552496
+      },
+      {
+        "name": "GetVoxelData",
+        "sig": "20020111887810118189",
+        "rva": 552540
+      },
+      {
+        "name": "GetPotentialTopVoxels",
+        "sig": "2001011512824101118878",
+        "rva": 552616
+      },
+      {
+        "name": "GetPotentialBottomVoxels",
+        "sig": "2001011512824101118878",
+        "rva": 552704
+      },
+      {
+        "name": "GetPotentialVisibleVoxels",
+        "sig": "2001011512824101118878",
+        "rva": 552792
+      },
+      {
+        "name": "Filling",
+        "sig": "2004011289b01289b0118878118878",
+        "rva": 552880
+      },
+      {
+        "name": "Filling_PositiveColumn",
+        "sig": "2002118189118189128090",
+        "rva": 552896
+      },
+      {
+        "name": "Filling_PositiveLookupCheck",
+        "sig": "2004011289b01289b0118878118878",
+        "rva": 553276
+      },
+      {
+        "name": "InitialData",
+        "sig": "2005011289b01289b01289b011887808",
+        "rva": 553534
+      },
+      {
+        "name": "InitialData_AddedSet",
+        "sig": "2005011289b01289b01289b011887808",
+        "rva": 553552
+      },
+      {
+        "name": "NewLowRes",
+        "sig": "2000128a08",
+        "rva": 553868
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 553891
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 553922
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Core.ITerrainInfo",
+    "methods": [
+      {
+        "name": "Cube",
+        "sig": "20070108080808080808",
+        "rva": 0
+      },
+      {
+        "name": "Cube",
+        "sig": "200901080808080808080209",
+        "rva": 0
+      },
+      {
+        "name": "Clear",
+        "sig": "200001",
+        "rva": 0
+      },
+      {
+        "name": "ConstruireLOD0",
+        "sig": "20011280ac1280ac",
+        "rva": 0
+      },
+      {
+        "name": "ConstruireLOD2",
+        "sig": "20011280ac1280ac",
+        "rva": 0
+      },
+      {
+        "name": "ConstruireCollider",
+        "sig": "20011280ac1280ac",
+        "rva": 0
+      }
+    ]
+  },
+  {
+    "owner": ".<SplitToMeshes_Internal>d__4",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "20010108",
+        "rva": 595032
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "sig": "200001",
+        "rva": 595064
+      },
+      {
+        "name": "MoveNext",
+        "sig": "200002",
+        "rva": 595128
+      },
+      {
+        "name": "<>m__Finally1",
+        "sig": "200001",
+        "rva": 595440
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<UnityEngine.Mesh>.get_Current",
+        "sig": "20001269",
+        "rva": 595469
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "sig": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "sig": "20001c",
+        "rva": 595469
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<UnityEngine.Mesh>.GetEnumerator",
+        "sig": "200015128091011269",
+        "rva": 595480
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "sig": "2000128085",
+        "rva": 595564
+      }
+    ]
+  },
+  {
+    "owner": ".<PopulateMeshes>d__7",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "20010108",
+        "rva": 595572
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "sig": "200001",
+        "rva": 595604
+      },
+      {
+        "name": "MoveNext",
+        "sig": "200002",
+        "rva": 595668
+      },
+      {
+        "name": "<>m__Finally1",
+        "sig": "200001",
+        "rva": 596248
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<UnityEngine.Mesh>.get_Current",
+        "sig": "20001269",
+        "rva": 596290
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "sig": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "sig": "20001c",
+        "rva": 596290
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<UnityEngine.Mesh>.GetEnumerator",
+        "sig": "200015128091011269",
+        "rva": 596300
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "sig": "2000128085",
+        "rva": 596384
+      }
+    ]
+  },
+  {
+    "owner": ".MeshInfo",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 625930
+      }
+    ]
+  },
+  {
+    "owner": ".<GetSurface>d__5",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "20010108",
+        "rva": 625972
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "sig": "200001",
+        "rva": 580749
+      },
+      {
+        "name": "MoveNext",
+        "sig": "200002",
+        "rva": 626004
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<Brix.Engine.XYZ>.get_Current",
+        "sig": "2000118878",
+        "rva": 627038
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "sig": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "sig": "20001c",
+        "rva": 627046
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<Brix.Engine.XYZ>.GetEnumerator",
+        "sig": "20001512809101118878",
+        "rva": 627060
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "sig": "2000128085",
+        "rva": 627156
+      }
+    ]
+  },
+  {
+    "owner": ".<get_Surface>d__25",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "20010108",
+        "rva": 634859
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "sig": "200001",
+        "rva": 580749
+      },
+      {
+        "name": "MoveNext",
+        "sig": "200002",
+        "rva": 634892
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<Brix.Engine.Volumes.VoxelSurfaceElement>.get_Current",
+        "sig": "20001188bc",
+        "rva": 636515
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "sig": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "sig": "20001c",
+        "rva": 636523
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<Brix.Engine.Volumes.VoxelSurfaceElement>.GetEnumerator",
+        "sig": "200015128091011188bc",
+        "rva": 636536
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "sig": "2000128085",
+        "rva": 636608
+      }
+    ]
+  },
+  {
+    "owner": ".<ComputeSurface>d__4",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "20010108",
+        "rva": 636692
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "sig": "200001",
+        "rva": 636724
+      },
+      {
+        "name": "MoveNext",
+        "sig": "200002",
+        "rva": 636788
+      },
+      {
+        "name": "<>m__Finally1",
+        "sig": "200001",
+        "rva": 637576
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<Brix.Engine.Volumes.VoxelSurfaceElement>.get_Current",
+        "sig": "20001188bc",
+        "rva": 637605
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "sig": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "sig": "20001c",
+        "rva": 637613
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<Brix.Engine.Volumes.VoxelSurfaceElement>.GetEnumerator",
+        "sig": "200015128091011188bc",
+        "rva": 637628
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "sig": "2000128085",
+        "rva": 637700
+      }
+    ]
+  },
+  {
+    "owner": ".MeshDescriptor",
+    "methods": []
+  },
+  {
+    "owner": ".<GetSurfaceOffsets>d__38",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "20010108",
+        "rva": 653940
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "sig": "200001",
+        "rva": 580749
+      },
+      {
+        "name": "MoveNext",
+        "sig": "200002",
+        "rva": 653972
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Collections.Generic.KeyValuePair<System.Int32,Brix.Engine.XYZ>>.get_Current",
+        "sig": "2000151180cd0208118878",
+        "rva": 654572
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "sig": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "sig": "20001c",
+        "rva": 654580
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.Int32,Brix.Engine.XYZ>>.GetEnumerator",
+        "sig": "20001512809101151180cd0208118878",
+        "rva": 654596
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "sig": "2000128085",
+        "rva": 654692
+      }
+    ]
+  },
+  {
+    "owner": ".<GetSurfaceOffsets>d__39",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "20010108",
+        "rva": 654700
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "sig": "200001",
+        "rva": 580749
+      },
+      {
+        "name": "MoveNext",
+        "sig": "200002",
+        "rva": 654732
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<System.Collections.Generic.KeyValuePair<System.Int32,Brix.Engine.XYZ>>.get_Current",
+        "sig": "2000151180cd0208118878",
+        "rva": 655737
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "sig": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "sig": "20001c",
+        "rva": 655745
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.Int32,Brix.Engine.XYZ>>.GetEnumerator",
+        "sig": "20001512809101151180cd0208118878",
+        "rva": 655760
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "sig": "2000128085",
+        "rva": 655880
+      }
+    ]
+  },
+  {
+    "owner": ".LowResTerrainSurface",
+    "methods": [
+      {
+        "name": "Init",
+        "sig": "2002011289e4118878",
+        "rva": 665676
+      },
+      {
+        "name": "Destroy",
+        "sig": "200001",
+        "rva": 665884
+      },
+      {
+        "name": "OnParentAdd",
+        "sig": "200101118878",
+        "rva": 665918
+      },
+      {
+        "name": "OnParentClear",
+        "sig": "200001",
+        "rva": 665945
+      },
+      {
+        "name": "IsOccupiedOrUncertain",
+        "sig": "200102118878",
+        "rva": 665960
+      },
+      {
+        "name": "GetOccupiedOrUncertain",
+        "sig": "2000151280c101118878",
+        "rva": 666004
+      },
+      {
+        "name": "GetOccupiedOrUncertain",
+        "sig": "2002151280c101118878118878118878",
+        "rva": 666040
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 666130
+      }
+    ]
+  },
+  {
+    "owner": ".<GetSurfaceVoxels>d__167",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "20010108",
+        "rva": 672130
+      },
+      {
+        "name": "System.IDisposable.Dispose",
+        "sig": "200001",
+        "rva": 672164
+      },
+      {
+        "name": "MoveNext",
+        "sig": "200002",
+        "rva": 672308
+      },
+      {
+        "name": "<>m__Finally1",
+        "sig": "200001",
+        "rva": 673140
+      },
+      {
+        "name": "<>m__Finally2",
+        "sig": "200001",
+        "rva": 673169
+      },
+      {
+        "name": "<>m__Finally3",
+        "sig": "200001",
+        "rva": 673199
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerator<Brix.Engine.XYZ>.get_Current",
+        "sig": "2000118878",
+        "rva": 673229
+      },
+      {
+        "name": "System.Collections.IEnumerator.Reset",
+        "sig": "200001",
+        "rva": 580917
+      },
+      {
+        "name": "System.Collections.IEnumerator.get_Current",
+        "sig": "20001c",
+        "rva": 673237
+      },
+      {
+        "name": "System.Collections.Generic.IEnumerable<Brix.Engine.XYZ>.GetEnumerator",
+        "sig": "20001512809101118878",
+        "rva": 673252
+      },
+      {
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "sig": "2000128085",
+        "rva": 673360
+      }
+    ]
+  }
+]

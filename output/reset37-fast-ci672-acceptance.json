@@ -1,0 +1,347 @@
+{
+  "completed": true,
+  "passed": true,
+  "cpu_suites": 37,
+  "source_count": 672,
+  "source_changed": false,
+  "wrapper_sha256": "88925803A0ACD2F38AFA903083F61F5220EB5842AEDA598387975707208D3DF8",
+  "old30_preserved": true,
+  "results": [
+    {
+      "test": "blueprint_duplicate_test.gd",
+      "test_sha256": "CE20D2465309B475A40BC5F20CC3651A7DF30273131D21514E0626B3E7CA1DA7",
+      "log_sha256": "9bdb99253c9637996a221e26da9815ffa267067806d17d37ac99a109a6238335",
+      "engine_log_sha256": "882fea32f3ce83095630f9bff2ea3c227f82233d9a2f5923515779df05124715",
+      "summary": [
+        "PASS: duplicate saved project (28 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "blueprint_exchange_test.gd",
+      "test_sha256": "87266F8B3607ED8924908F44A0B35CCBAD98CA6ABDC6627F43F7A8859D211C10",
+      "log_sha256": "72ed699378b28d68de70eb20323b9c50778bda29d7d4baffa0f153f975ba86fa",
+      "engine_log_sha256": "e5d67f81ecc9ae115010020f7ebb5a13653e3c3e03b83d8b3804f2c518e127cb",
+      "summary": [
+        "PASS: blueprint exchange (32 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "blueprint_library_recovery_test.gd",
+      "test_sha256": "ED62751BB772288EEF19F4A643FAEE3ECF7768FD3365B97F52642CE6C6120193",
+      "log_sha256": "5811158c7572ce2a5005b86203c7dcf343eeb9f0615b4d1314e06d9d1a9dba78",
+      "engine_log_sha256": "c8cc66098c60afb135c5e19fc4a1933a336e9322723ff89520728fff1d8e0d10",
+      "summary": [
+        "PASS: library recovery (12 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "blueprint_library_test.gd",
+      "test_sha256": "4818FC7C8540B2443A642BAD8E2AE5BA49B3476938F9AF1DF094ADEFCF78B749",
+      "log_sha256": "cfaa097c9f5d580d20d373b6927fbdc54b51cbcef3db874608974413fd48611a",
+      "engine_log_sha256": "b0bbe73935a62eb6a8775b1a399db64d75e2f3ca9561ebb9febacfb39cfcfa30",
+      "summary": [
+        "PASS: blueprint library (38 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "blueprint_rename_test.gd",
+      "test_sha256": "D655BC0A7F4110C382E6CA6A865B1496086203C22AE201A8BBD1D93003DDE4F8",
+      "log_sha256": "081bdf1a76d80478eaaaa2223bc89f54b8b7a65602c37619bcc889a4cc269ed1",
+      "engine_log_sha256": "218abc5d25105ca833fc7580343680c34ff45d78af3310a40e79022cedb04b6d",
+      "summary": [
+        "PASS: blueprint rename (40 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "blueprint_stale_library_test.gd",
+      "test_sha256": "D408D0632D32DF820034B4DB876CD2E543EAC6FE60966B4F8B0A4D50F7726A97",
+      "log_sha256": "5caa930acc4e6b520912b319e8dab8420b610d888a7f7194f3b578f46c4eef9b",
+      "engine_log_sha256": "e7b914dc43c6fca822ecc19adb193116548bda193749095b4d1f7b52a1a65502",
+      "summary": [
+        "PASS: stale library (18 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "combat_group_contact_physics_test.gd",
+      "test_sha256": "744B0C207072998B74D42770D678961647A44E4BDB4D3A238B4BC9EDD09AF34D",
+      "log_sha256": "dbce405eb8391965acbef74cf4335893c68a8cc9ae677f4ad6bd61169897bbb5",
+      "engine_log_sha256": "25528998ead9deeb45376116d4653ecab98e0ee018dc05c3dd62dff606591643",
+      "summary": [
+        "PASS: physical group melee contacts (35 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "defend_occupied_anchor_physics_test.gd",
+      "test_sha256": "CBD9E37A770C9DAAC1386B8D75DBEBC7719AF70C3B08FA74FA5AF1790F863DFB",
+      "log_sha256": "33727adbf18edf44960973135f8755a4d270ba63ad22dbe368600b1c872a3398",
+      "engine_log_sha256": "abf1b3bfb87efdf44acb2ac817f06e22b64b3fb96418adc83b982f42d8e9c0f7",
+      "summary": [
+        "PASS: defend occupied anchor (20 checks,0 failures)"
+      ]
+    },
+    {
+      "test": "economy_catalog_test.gd",
+      "test_sha256": "3E34D1522879514F5DE6B938C9747BD64F515CADCA5593516F9D877CEA19C997",
+      "log_sha256": "cbade28a69e4b2003c796b1e24c1dcb84098cbc456884971c1a490e3ea6499eb",
+      "engine_log_sha256": "626c4b9baf74c5c1b31e0ca5ebc5b0005657e2dc0c5711ef88fb94dad0323a90",
+      "summary": [
+        "PASS: economy catalog (30 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "editor_playtest_test.gd",
+      "test_sha256": "F38920836BECBADFCAB7D0393C13A313C7D43A377F5171D9E179CA13B5297495",
+      "log_sha256": "73e840dfa4d175e247c2b51abd94096980fb64877cb1e0a213c39dd9339e695f",
+      "engine_log_sha256": "54d486cde84b4810f5ab2344dbc62b63317954e8d407190b51ccc6df8404dfb5",
+      "summary": [
+        "PASS: editor isolated playtest return (25 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "escrow_exit_physics_test.gd",
+      "test_sha256": "B8EA70AD74779E9864B1A75D79D4E85F38FFCA0701C7D509DAC8C8A4180F8DEE",
+      "log_sha256": "7fa269f2cb286c8357ecc0e5eb4b7fe53f67415aee9c7724d02d5c63e97a9edc",
+      "engine_log_sha256": "873435648ad8e1e1d8f003d6fd69baf8c594bb984f39aa8cef6761d99a86c634",
+      "summary": [
+        "PASS: escrow exit lifecycle (30 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "fetch_access_physics_test.gd",
+      "test_sha256": "2A1A7489D41EAF929A51F451BAA7045F36DD31B6A14F38101880BD2BC54C92E3",
+      "log_sha256": "2da01951280914ab56ffbdda1078838e487f1531a8cb9672bbd0b128be69386c",
+      "engine_log_sha256": "abd591c584ab01e500dc6465bf6bafd4f8dfcc70266bf2cd066aa71714403887",
+      "summary": [
+        "PASS: changed fetch contact (19 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "furnace_lifecycle_physics_test.gd",
+      "test_sha256": "118B9CA2188C2AEAD854382E12E66BD9C32D4330EFE2A620674B9FD4B3DF2550",
+      "log_sha256": "7f99df48cdd588635f8d70aebe0a576e99a69e3f27b376a65df2e5dda5a4fd83",
+      "engine_log_sha256": "c8b015b41103585f8b2fbd229fd2c00186339ccb200ef1b6773f2bbf7e6e2509",
+      "summary": [
+        "PASS: furnace interruptions and capacity (92 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "game_command_test.gd",
+      "test_sha256": "C5D37FEB1C450A466320A75DF017C026158F6C2545BC61D7011A66C75F329643",
+      "log_sha256": "f8a1cb15ace56b0ede259dfb5b3e6a9ee3df57eb9715c1fb711d487bfd0dd45c",
+      "engine_log_sha256": "e0374ed434ace5cb6c0236c5056bcbe41fb5c731244a3081d36319cca14a9a04",
+      "summary": [
+        "PASS: game commands/identity (31 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "game_session_test.gd",
+      "test_sha256": "7914AE84E09F6E1A78D4FF6D30217833A6776FE22F288F058EC690126D4E0D13",
+      "log_sha256": "1d605109167e14dea5e6a566e436e3c07f6695fa6d027dfba28555f37a10c458",
+      "engine_log_sha256": "39d35ab1a690ebf05deb2e88a57c8f0820857813b095d1d3cd60d8bcbb8eaf9d",
+      "summary": [
+        "PASS: game session (50 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "halberdier_loadout_physics_test.gd",
+      "test_sha256": "9A33D9661692AF6E0B9FEA21937993DEC0D17FD30AAAC9210863F71340FAE3E7",
+      "log_sha256": "4f49d347bf7f686497c35052b099eca835c80efeffc3eada79750a50b087e228",
+      "engine_log_sha256": "5d97fe36a4430c17cd62075249c67455d743d1d3a7927172ae26e71b2123faea",
+      "summary": [
+        "PASS: halberdier loadout physics (53 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "hold_position_physics_test.gd",
+      "test_sha256": "C838C19A2C61929F3588AC618DFC71C012914F4B828B04B88CE305C44BC1B9A6",
+      "log_sha256": "e2c5eb7320b27abc67b314c005c309ed8aa109f379802c7089680460d6ecdd49",
+      "engine_log_sha256": "e1c4776ab8fcb086a57a654ecfc9e270b07153ad689d85d60e4c2bdf1e0a4973",
+      "summary": [
+        "PASS: hold position paid contact (25 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "hold_ranged_physics_test.gd",
+      "test_sha256": "AB0ECAAE8FFDAD8F40F68086906D7969E74132758F1C3F8B8F5588DE5EF2BBDB",
+      "log_sha256": "b388b47e56f9bdfc459d884d56f2147e6dea17b21511ec95706440f289595b76",
+      "engine_log_sha256": "0de42f1c99f2f930f4dd2ec16f77e4a0297ec4a347e0b0b7b64429dea100e1e2",
+      "summary": [
+        "PASS: hold ranged physical round (19 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "hold_tutorial_physics_test.gd",
+      "test_sha256": "9F2DE6C5D2AA438495427DAB8E427AF507BFCD927B77241E85BA2310C63E089B",
+      "log_sha256": "086360eaf141a47a9cc3df7569f2f681584df519541662f88a2d1b34e477f275",
+      "engine_log_sha256": "492722716354016e72f0ab3a8ef4445832106234925c650880c754de07cb330e",
+      "summary": [
+        "PASS: paid Hold tutorial progress (14 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "invasion_profile_flow_test.gd",
+      "test_sha256": "8DDFEBD693DBCEE4C78C101543E17E5C9F79F616D656DB80793DC355050BF6A6",
+      "log_sha256": "c7eb5596f187c50a65be06ec99f6b4d6c180fc24b4bc5332ba22d9dd01914bd9",
+      "engine_log_sha256": "903e6331d658af8139cb50bacb50c1216e662d84217b65eca59bd5f2a95d5b2c",
+      "summary": [
+        "PASS: CPU training menu/save/restart flow (32 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "invasion_profile_values_test.gd",
+      "test_sha256": "2FB5E94320C90A7256EF084B0A17E2E93F5AEEEE1ACFF309924BF56611491DB3",
+      "log_sha256": "2cf0069797d89a6a162303a78a18884a35eab858ca3930957789550603f8399d",
+      "engine_log_sha256": "ba20f04bb3109cec874095000c57093efe0fb126f8d6b111186c122ee5f663ad",
+      "summary": [
+        "PASS: registered invasion profile values (36 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "invasion_profile_world_test.gd",
+      "test_sha256": "28CA45889654D74E4A57FE48A0C9FACBADC91E67ECA7B3A66392CEA7151698B9",
+      "log_sha256": "3c491a1817017009d803602ba8e7e3194554b88f29989b36bb796b9233c14279",
+      "engine_log_sha256": "6c6a38b77aee94e8ea7e18302a6d69d6594f967ef6c201b130bb8c9d9d825ef6",
+      "summary": [
+        "PASS: profiled world save contract (17 checks,0 failures)."
+      ]
+    },
+    {
+      "test": "map_definition_test.gd",
+      "test_sha256": "2F965CD734412C4FD3C6DD6324FC7A6311AAD62B94236202848903B68D10591A",
+      "log_sha256": "34810e6ee4c91a1cfcb97f33894d76043a32b5ec1c9b1a7c5fed6150d2c765e0",
+      "engine_log_sha256": "9e9e9b824449315eaf3baf0af6a05c4dd520ffc4c8eae0700a15a424e1baf1f6",
+      "summary": [
+        "PASS: map definition metadata (43 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "map_draft_test.gd",
+      "test_sha256": "915471E5EA2FAFE80B29DA2CD95B1A698EB751A0CE3E254F3F336EA409872320",
+      "log_sha256": "4329288570ce95550103655046b6ea2ffbe23bb12c1b28fc5fa337c3849c8542",
+      "engine_log_sha256": "14c1d017653228e38e30fb798fddab58d06dd59410c9d2a9cf97939365f4eb3f",
+      "summary": [
+        "PASS: combined map authoring draft (24 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "map_editor_tools_test.gd",
+      "test_sha256": "4703ABE4E931BA9114304544795F632CCEE82C125135C78026E9A6DAE9E4D8FC",
+      "log_sha256": "53a9afcec46698733758faecd4bb0582fb12af560f69f9d4448b056b6eed9315",
+      "engine_log_sha256": "59b77832231f72cc0af86cdee3046c84892a4db3e0195083f02574dcdc09114b",
+      "summary": [
+        "PASS: map editor authoring controls (13 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "map_preset_cancel_test.gd",
+      "test_sha256": "A8F70E5EA1F3767C1EAE1CCADBB609BCE79A59306AA06EA54FDE11DCABBFEF55",
+      "log_sha256": "5d7e9e9228a489308f15e09cb28c6758ee633e1eeeeb337706273552c39c0de3",
+      "engine_log_sha256": "1fedba3691600e2ac5fc5fc805926a5a2656c3074709c3dad6b66bbc5737fcf2",
+      "summary": [
+        "PASS: map preset canceled selection (4 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "map_preset_reason_test.gd",
+      "test_sha256": "95E2F40A20D456F0692DB8EC290E4FC47FAFF48EC42A0129AC8E50EC4F1F4D84",
+      "log_sha256": "a310f582b32f0177ba1637632dd17551f3538b912b5ef0867c0350e3234c7292",
+      "engine_log_sha256": "add303a7ce6ba73b6e591c5816610536c4a18bcb6e803d0c9f7780e6c0f02343",
+      "summary": [
+        "PASS: generated map preset reasons (25 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "map_preset_test.gd",
+      "test_sha256": "55892C9C1BF53B07D82A3883DD3CA820B69224AC516E5D397B228477D708C00C",
+      "log_sha256": "241cdc1e035ca47c26597cc73debd1099e132ebf9144fed9aa75004323193f86",
+      "engine_log_sha256": "7e74ca2aeef88d35f134700abf10a3483c22cb4454bcf05912a50669230d99ab",
+      "summary": [
+        "PASS: portable generated map preset (60 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "map_project_test.gd",
+      "test_sha256": "7D41EF9289DA123C3E024D8CA51124E1857AA517AB5D60EFEA9D11E4D2D061EA",
+      "log_sha256": "35478368957b6196adce979b3b370f0de4cdfeab45c40dc4f4555e58aa5e3b95",
+      "engine_log_sha256": "a4be1ad68626bdaea6e3aa536d490ac70b4c8225d3e1d2200f8e022370781c4d",
+      "summary": [
+        "PASS: portable map project (37 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "menu_feedback_test.gd",
+      "test_sha256": "0CD4ECF86FF6F4E94F7D6018D9FBAAA7B1E5D4DA512240DD94E9BA500FFB533E",
+      "log_sha256": "9211485aa51b169bee3c248fa40832db56164ef4253ae9c66755d6044713bd16",
+      "engine_log_sha256": "81e80805fcd802a287f2f03018909594fc3e354022b965f62e0c168d6333590d",
+      "summary": [
+        "PASS: menu operation feedback (6 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "prefab_catalog_test.gd",
+      "test_sha256": "BE1B636AA3BCC9B9D37417FC699CDD138C1CC5CCABCDCE7E16FFDD6F757CB7C8",
+      "log_sha256": "d4c58341bebeea1746ee12c6b1862f7ae5d1fbaae0db3349d60f8cf69e65dd05",
+      "engine_log_sha256": "961b2eb5d7bc89d1ae68b3190d553978df7b11e09fbee637622f34b199de7ae2",
+      "summary": [
+        "PASS: prefab catalogue (150 checks)."
+      ]
+    },
+    {
+      "test": "save_entities_test.gd",
+      "test_sha256": "D38A85988BEF4BD30FCE5FC44CEBA1CF1151DAB7953351496996E83DA7FC6DA0",
+      "log_sha256": "08bdd4ba898864ee744924d347eb4b5dc1891f42866692efed35a70918cda8d6",
+      "engine_log_sha256": "7c7022ba0548dd8883750cd7bf725330a748bdac46aef1712bf79f38266bebb0",
+      "summary": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "terrain_document_test.gd",
+      "test_sha256": "8D735661E6328AE1CD5489C03954E04BA07E3EF13F3F8BCC8671540078094486",
+      "log_sha256": "adc6973b9bbfa0729bf4d94d4dd87112e2529d3c8622c5534a4893a163e30046",
+      "engine_log_sha256": "093509aff672de163532aaa9287ded6845b02cd80cbf1406369f8dbc4eb1ce8d",
+      "summary": [
+        "PASS: full terrain draft document (40 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "terrain_draft_test.gd",
+      "test_sha256": "D3D46051884ABAA658ACD74FBC748DFC16C3C0D4E45717309F34E517785E6DFC",
+      "log_sha256": "4867b2296b7ab2cd3d91eef07fd68d2bbde3fab3f5a6b959d4cd94515c3d3346",
+      "engine_log_sha256": "1a59374fdd84bde5c1d84afdd5b97b79018675d8f007828c5e3d1f29f2c8a2b7",
+      "summary": [
+        "PASS: reversible terrain authoring draft (37 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "tutorial_progress_test.gd",
+      "test_sha256": "8F48F45C8ED6D378AB3AD85581601931F8A877B7A9701A9751ACEFA6A7C16215",
+      "log_sha256": "45853905fd337701dc82c57b286dd30af1490c673833bd6c8b77ce48c5f5de67",
+      "engine_log_sha256": "2746bde0f7a4cdc1ef117b3d1d2cac8154a77aeca1440f5eb434010f222c80ce",
+      "summary": [
+        "PASS: tutorial progress (27 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "unit_order_test.gd",
+      "test_sha256": "BBE0E22769ED89C826C1EB12640D1DE045751CEB3A8437388560B51EDD37A11E",
+      "log_sha256": "f9d4c998a2df69cbf8cb38e21ece76439e6edc43471a15972ebe9b81b1e32425",
+      "engine_log_sha256": "319490f4722ef34217bdf9789a29dcd2f58b401d8e6abd43eef93a4f7a055c6b",
+      "summary": [
+        "PASS: unit orders (26 checks, 0 failures)."
+      ]
+    },
+    {
+      "test": "wave_director_test.gd",
+      "test_sha256": "AFAE76DC02EF470726B110AAA9319582284EBF17CE556AD0AE221968BF165D3C",
+      "log_sha256": "f1a161ea32f9c90e47fd43a560ca9c294ed2101b6141ef5d16454bafc8b77b7c",
+      "engine_log_sha256": "793c029f9f04aba2b8cb3adaeb4866d474414455c1d208f4008a11a39576df88",
+      "summary": [
+        "PASS: wave director (33 checks, 0 failures)."
+      ]
+    }
+  ],
+  "evidence_sha256": "081c3fbf21e506c9f810d48cf5e2e3449e2510764a0b099e3bbb7f1f0743921c",
+  "gpu_tested": false,
+  "whole_plan_completed": false
+}

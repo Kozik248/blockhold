@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\tools\read_reference_atlas_classification.py", line 204, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "D:\GoDot\blockhold\tools\read_reference_atlas_classification.py", line 203, in main
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--installation",type=Path,required=True);p.add_argument("--output",type=Path,required=True);a=p.parse_args();d=read(a.installation);a.output.write_text(json.dumps(d,indent=2)+"\n",encoding="utf-8");print("Verified6 complete atlas classification/name/empty flows; renderer remains unobserved.")
+                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tools\read_reference_atlas_classification.py", line 195, in read
+    path=Path(source["path"]);pe=dnfile.dnPE(str(path));fields=read_fields(pe);facts=verify_declarations(fields);wanted={m["rva"] for m in methods.values()};seen=set()
+                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tools\read_reference_atlas_classification.py", line 172, in verify_declarations
+    if value!=DECLARATIONS:raise ValueError("Classification field type/storage/signature changed")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Classification field type/storage/signature changed

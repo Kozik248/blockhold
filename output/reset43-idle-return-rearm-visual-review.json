@@ -1,0 +1,12 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\.godot\\idle-return-rearm-green-reset43\\.godot\\typed\\.godot\\observed\\.godot\\regression\\20261030-223402-192\\idle_return_rearm_render_test\\artifacts\\equipping-traffic.png": "328faa1298f7389ef83299b474f56da9ef68707c3f0878123f6f2799863a85ab",
+    "D:\\GoDot\\blockhold\\.godot\\idle-return-rearm-green-reset43\\.godot\\typed\\.godot\\observed\\.godot\\regression\\20261030-223542-603\\equipping_traffic_render_test\\artifacts\\equipping-traffic.png": "8d66d382ad35b206777e116d99e123df15c8aa6eefb7ffc9c6fe7fefd71c6230",
+    "D:\\GoDot\\blockhold\\.godot\\idle-return-rearm-green-reset43\\.godot\\typed\\.godot\\observed\\.godot\\regression\\20261030-223606-057\\worker_traffic_return_render_test\\artifacts\\traffic-return.png": "1d79290a5aa0fc8a5560a285ca122618aa1fe455ecdb5e4b6d1732842f93c121",
+    "D:\\GoDot\\blockhold\\.godot\\idle-return-rearm-green-reset43\\.godot\\typed\\.godot\\observed\\.godot\\regression\\20261030-223630-745\\worker_traffic_siding_render_test\\artifacts\\traffic-idle-courtesy.png": "6f0b674d60385fbcf0d2d5346f25c3a74281d66d215f55f377e7a8bfbefd0f4c",
+    "D:\\GoDot\\blockhold\\.godot\\idle-return-rearm-green-reset43\\.godot\\typed\\.godot\\observed\\.godot\\regression\\20261030-223654-101\\military_traffic_siding_render_test\\artifacts\\military-junction.png": "9373df275c105477d6881656f763f0b427c668c63678906c7164725beabe3c15",
+    "D:\\GoDot\\blockhold\\.godot\\idle-return-rearm-green-reset43\\.godot\\typed\\.godot\\observed\\.godot\\regression\\20261030-223727-864\\natural_first_defender_render_test\\artifacts\\natural_first_defender_render_test-paid.png": "9a2d0392b061cfa60a9eedf6e36e37dba631d05efd62bde9f62066179c0e12da"
+  },
+  "notes": "Six actual native frames directly inspected. Controlled rearm actors partly occluded by debugHUD; corridor/guarding visible. Siding and paid military gate/stairs visible. Natural paid blue knight244 clearly stands at real rack; after Load debug count still shows4civilians0army at this early frame, despite verified exact one-knight roster. Potential HUD poll freshness issue remains; no fullUI acceptance."
+}

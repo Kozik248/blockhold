@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    ".VoxelMeshInfo::.ctor": {
+      "rva": 1456680,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 12
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldc.i4",
+          "value": 767,
+          "offset": 14
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 19
+        },
+        {
+          "op": "ldarg.2",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "ldc.i4",
+          "value": 767,
+          "offset": 21
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 26
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 10,
+          "offset": 27
+        },
+        {
+          "op": "shl",
+          "value": null,
+          "offset": 29
+        },
+        {
+          "op": "or",
+          "value": null,
+          "offset": 30
+        },
+        {
+          "op": "ldarg.3",
+          "value": null,
+          "offset": 31
+        },
+        {
+          "op": "ldc.i4",
+          "value": 767,
+          "offset": 32
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 37
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 20,
+          "offset": 38
+        },
+        {
+          "op": "shl",
+          "value": null,
+          "offset": 40
+        },
+        {
+          "op": "or",
+          "value": null,
+          "offset": 41
+        },
+        {
+          "op": "stfld",
+          "value": ".VoxelMeshInfo::xyz",
+          "offset": 42
+        },
+        {
+          "op": "ldarg.s",
+          "value": 4,
+          "offset": 47
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 49
+        },
+        {
+          "op": "bgt",
+          "value": 64,
+          "offset": 51
+        },
+        {
+          "op": "ldarg.s",
+          "value": 4,
+          "offset": 56
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 58
+        },
+        {
+          "op": "bge",
+          "value": 79,
+          "offset": 59
+        },
+        {
+          "op": "ldsfld",
+          "value": ".VoxelMeshInfo::logger",
+          "offset": 64
+        },
+        {
+          "op": "ldstr",
+          "value": "VoxelMeshInfo type overflow",
+          "offset": 69
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Utils.Logging.BrixLogger::Info",
+          "offset": 74,
+          "signature": "2001011c"
+        },
+        {
+          "op": "ldarg.s",
+          "value": 5,
+          "offset": 79
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 81
+        },
+        {
+          "op": "bgt",
+          "value": 96,
+          "offset": 83
+        },
+        {
+          "op": "ldarg.s",
+          "value": 5,
+          "offset": 88
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 90
+        },
+        {
+          "op": "bge",
+          "value": 111,
+          "offset": 91
+        },
+        {
+          "op": "ldsfld",
+          "value": ".VoxelMeshInfo::logger",
+          "offset": 96
+        },
+        {
+          "op": "ldstr",
+          "value": "VoxelMeshInfo variante overflow",
+          "offset": 101
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Utils.Logging.BrixLogger::Info",
+          "offset": 106,
+          "signature": "2001011c"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 111
+        },
+        {
+          "op": "ldarg.s",
+          "value": 4,
+          "offset": 112
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 114
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 116
+        },
+        {
+          "op": "ldc.i4.4",
+          "value": null,
+          "offset": 117
+        },
+        {
+          "op": "shl",
+          "value": null,
+          "offset": 118
+        },
+        {
+          "op": "ldarg.s",
+          "value": 5,
+          "offset": 119
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 121
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 123
+        },
+        {
+          "op": "or",
+          "value": null,
+          "offset": 124
+        },
+        {
+          "op": "conv.u1",
+          "value": null,
+          "offset": 125
+        },
+        {
+          "op": "stfld",
+          "value": ".VoxelMeshInfo::typeVariante",
+          "offset": 126
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 131
+        },
+        {
+          "op": "ldarg.s",
+          "value": 6,
+          "offset": 132
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 63,
+          "offset": 134
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 136
+        },
+        {
+          "op": "conv.u1",
+          "value": null,
+          "offset": 137
+        },
+        {
+          "op": "stfld",
+          "value": ".VoxelMeshInfo::faceConfig",
+          "offset": 138
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 143
+        },
+        {
+          "op": "ldarg.s",
+          "value": 8,
+          "offset": 144
+        },
+        {
+          "op": "call",
+          "value": ".VoxelMeshInfo::CompacterNiveaux",
+          "offset": 146,
+          "signature": "00010808"
+        },
+        {
+          "op": "conv.u1",
+          "value": null,
+          "offset": 151
+        },
+        {
+          "op": "stfld",
+          "value": ".VoxelMeshInfo::niveauxDessus",
+          "offset": 152
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 157
+        }
+      ]
+    },
+    ".VoxelMeshInfo::get_type": {
+      "rva": 1457060,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": ".VoxelMeshInfo::typeVariante",
+          "offset": 2
+        },
+        {
+          "op": "ldc.i4.4",
+          "value": null,
+          "offset": 7
+        },
+        {
+          "op": "shr",
+          "value": null,
+          "offset": 8
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 9
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 11
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 12
+        }
+      ]
+    },
+    ".VoxelMeshInfo::get_variante": {
+      "rva": 1457076,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": ".VoxelMeshInfo::typeVariante",
+          "offset": 2
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 7
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 9
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 10
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

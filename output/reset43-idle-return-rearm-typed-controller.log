@@ -1,0 +1,17 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] idle_return_rearm_physics_test.gd (9,96s)
+CHECKPOINT headless 1/8 idle_return_rearm_physics_test.gd FAIL
+PASS [1/1] equipping_traffic_physics_test.gd (13,68s)
+CHECKPOINT headless 2/8 equipping_traffic_physics_test.gd PASS
+PASS [1/1] worker_traffic_return_physics_test.gd (14,3s)
+CHECKPOINT headless 3/8 worker_traffic_return_physics_test.gd PASS
+PASS [1/1] worker_traffic_siding_physics_test.gd (8,29s)
+CHECKPOINT headless 4/8 worker_traffic_siding_physics_test.gd PASS
+PASS [1/1] worker_traffic_cycle_physics_test.gd (5,8s)
+CHECKPOINT headless 5/8 worker_traffic_cycle_physics_test.gd PASS
+PASS [1/1] worker_traffic_stairs_physics_test.gd (17,81s)
+CHECKPOINT headless 6/8 worker_traffic_stairs_physics_test.gd PASS
+PASS [1/1] worker_traffic_goal_test.gd (4,81s)
+CHECKPOINT headless 7/8 worker_traffic_goal_test.gd PASS
+PASS [1/1] natural_first_defender_test.gd (310,42s)
+CHECKPOINT headless 8/8 natural_first_defender_test.gd PASS

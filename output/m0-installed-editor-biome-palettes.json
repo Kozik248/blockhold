@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "origin": "installed_static_editor_biome_palettes",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Menus\\WorldEditor\\WeTerrainBrushSettingsMenu.lua",
+      "sha256": "8e578e2c29cc2b278469640faa0b55ac1b3e39dc4c9ce4544229c1a5f8bc7fa2"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_SummerTerrainType.lua",
+      "sha256": "c5e8eda31506bd4a39e9e5a87651dadf11f86b010e96105bd85a1001cffeaa2f"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_SummerPlantType.lua",
+      "sha256": "6e7f92b091ebd241df285241177de97ee182602dec6fd8aa3c34a2e5e5b93604"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_DesertTerrainType.lua",
+      "sha256": "22ae286f245c6d45f0be36ae1aeaead0353f1acea5947c51739a27d7149e21ac"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_DesertPlantType.lua",
+      "sha256": "a820692cedc529ee671c6ab4f8219a1fa4bd897e5d2c405055b2b8fc984ba99b"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_WinterTerrainType.lua",
+      "sha256": "5d1eba9f100794e991606f7d5f2a5343601159e0143e1eb2f8e49032f67068fe"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_WinterPlantType.lua",
+      "sha256": "5c163ef340907a415eba809adb585f41f305372c615803b87fd8e733108d953e"
+    }
+  ],
+  "biomes": [
+    {
+      "name": "Green",
+      "terrain_palette": "SummerTerrainType",
+      "plant_palette": "SummerPlantType",
+      "terrain": [
+        {
+          "key": "TerrainType.Grass",
+          "name_key": "##mode_worldeditor_terrain_grass",
+          "icon_symbol": "_Terrain_Grass"
+        },
+        {
+          "key": "TerrainType.Snow",
+          "name_key": "##mode_worldeditor_terrain_snow",
+          "icon_symbol": "_Terrain_Snow"
+        },
+        {
+          "key": "TerrainType.Pavement",
+          "name_key": "##mode_worldeditor_terrain_pavement",
+          "icon_symbol": "_Terrain_Pavement"
+        },
+        {
+          "key": "TerrainType.ThickGrass",
+          "name_key": "##mode_worldeditor_terrain_thickgrass",
+          "icon_symbol": "_Terrain_ThickGrass"
+        },
+        {
+          "key": "TerrainType.Clover",
+          "name_key": "##mode_worldeditor_terrain_clover",
+          "icon_symbol": "_Terrain_Clover"
+        }
+      ],
+      "plants": [
+        {
+          "key": 1,
+          "name_key": "##mode_worldeditor_terrain_plant1",
+          "icon_symbol": "_Plant"
+        },
+        {
+          "key": 2,
+          "name_key": "##mode_worldeditor_terrain_plant2",
+          "icon_symbol": "_Plant_05"
+        },
+        {
+          "key": 3,
+          "name_key": "##mode_worldeditor_terrain_plant3",
+          "icon_symbol": "_Plant_01"
+        },
+        {
+          "key": 4,
+          "name_key": "##mode_worldeditor_terrain_plant4",
+          "icon_symbol": "_Plant_04"
+        },
+        {
+          "key": 5,
+          "name_key": "##mode_worldeditor_terrain_plant5",
+          "icon_symbol": "_Plant_03"
+        },
+        {
+          "key": 6,
+          "name_key": "##mode_worldeditor_terrain_plant6",
+          "icon_symbol": "_Plant_02"
+        }
+      ]
+    },
+    {
+      "name": "Desert",
+      "terrain_palette": "DesertTerrainType",
+      "plant_palette": "DesertPlantType",
+      "terrain": [
+        {
+          "key": "TerrainType.Grass",
+          "name_key": "##mode_worldeditor_terrain_parchedearth",
+          "icon_symbol": "_Terrain_ParchedEarth"
+        },
+        {
+          "key": "TerrainType.Snow",
+          "name_key": "##mode_worldeditor_terrain_coarsesand",
+          "icon_symbol": "_Terrain_CoarseSand"
+        },
+        {
+          "key": "TerrainType.Pavement",
+          "name_key": "##mode_worldeditor_terrain_pavement",
+          "icon_symbol": "_Terrain_Pavement"
+        },
+        {
+          "key": "TerrainType.ThickGrass",
+          "name_key": "##mode_worldeditor_terrain_sand",
+          "icon_symbol": "_Terrain_Sand"
+        },
+        {
+          "key": "TerrainType.Clover",
+          "name_key": "##mode_worldeditor_terrain_finesand",
+          "icon_symbol": "_Terrain_FineSand"
+        }
+      ],
+      "plants": [
+        {
+          "key": 1,
+          "name_key": "##mode_worldeditor_terrain_desertplant1",
+          "icon_symbol": "_Desert_Plant_01"
+        },
+        {
+          "key": 2,
+          "name_key": "##mode_worldeditor_terrain_desertplant2",
+          "icon_symbol": "_Desert_Plant_05"
+        },
+        {
+          "key": 3,
+          "name_key": "##mode_worldeditor_terrain_desertplant3",
+          "icon_symbol": "_Desert_Plant_06"
+        },
+        {
+          "key": 4,
+          "name_key": "##mode_worldeditor_terrain_desertplant4",
+          "icon_symbol": "_Desert_Plant_04"
+        },
+        {
+          "key": 5,
+          "name_key": "##mode_worldeditor_terrain_desertplant5",
+          "icon_symbol": "_Desert_Plant_03"
+        },
+        {
+          "key": 6,
+          "name_key": "##mode_worldeditor_terrain_desertplant6",
+          "icon_symbol": "_Desert_Plant_02"
+        }
+      ]
+    },
+    {
+      "name": "Winter",
+      "terrain_palette": "WinterTerrainType",
+      "plant_palette": "WinterPlantType",
+      "terrain": [
+        {
+          "key": "TerrainType.Grass",
+          "name_key": "##mode_worldeditor_terrain_compactedsnow",
+          "icon_symbol": "_Terrain_FrostedPath"
+        },
+        {
+          "key": "TerrainType.Snow",
+          "name_key": "##mode_worldeditor_terrain_powderysnow",
+          "icon_symbol": "_Terrain_BlizzardDunes"
+        },
+        {
+          "key": "TerrainType.Pavement",
+          "name_key": "##mode_worldeditor_terrain_pavement",
+          "icon_symbol": "_Terrain_Pavement"
+        },
+        {
+          "key": "TerrainType.ThickGrass",
+          "name_key": "##mode_worldeditor_terrain_crunchysnow",
+          "icon_symbol": "_Terrain_PackedPowder"
+        },
+        {
+          "key": "TerrainType.Clover",
+          "name_key": "##mode_worldeditor_terrain_stickysnow",
+          "icon_symbol": "_Terrain_Snow"
+        }
+      ],
+      "plants": [
+        {
+          "key": 1,
+          "name_key": "##mode_worldeditor_terrain_winterplant1",
+          "icon_symbol": "_Plant"
+        },
+        {
+          "key": 2,
+          "name_key": "##mode_worldeditor_terrain_winterplant2",
+          "icon_symbol": "_Winter_Plant_02"
+        },
+        {
+          "key": 3,
+          "name_key": "##mode_worldeditor_terrain_winterplant3",
+          "icon_symbol": "_Winter_Plant_03"
+        },
+        {
+          "key": 4,
+          "name_key": "##mode_worldeditor_terrain_winterplant4",
+          "icon_symbol": "_Plant_04"
+        },
+        {
+          "key": 5,
+          "name_key": "##mode_worldeditor_terrain_winterplant5",
+          "icon_symbol": "_Winter_Plant_01"
+        },
+        {
+          "key": 6,
+          "name_key": "##mode_worldeditor_terrain_winterplant6",
+          "icon_symbol": "_Plant_02"
+        }
+      ]
+    }
+  ],
+  "terrain_enum_numeric_values": null,
+  "runtime_materials_and_colors": null,
+  "plant_prefab_links_and_resource_yields": null,
+  "notes": [
+    "Literal editor Lua dispatch and UI name/icon symbols only. Lua was not executed.",
+    "Green dispatches to Summer metadata; Desert and Winter have their own metadata.",
+    "TerrainType symbols are surface selections, not proof of equality to Blockhold voxel IDs.",
+    "Labels are localization keys, not measured translated UI or runtime behavior. No saves or account data accessed."
+  ]
+}

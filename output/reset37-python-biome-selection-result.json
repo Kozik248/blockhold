@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "python_tests": 695,
+  "new_tests": 12,
+  "methods": 4,
+  "enums": 3,
+  "index_reports": 36,
+  "index_sources": 77,
+  "evidence_sha256": "cfd7041008b5fc716a72a3e1c8824f259499480a8c52a55b23c274e864a67eff",
+  "runtime_observed": false,
+  "lua_TerrainType_binding_verified": false,
+  "whole_plan_completed": false
+}

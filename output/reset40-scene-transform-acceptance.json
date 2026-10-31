@@ -1,0 +1,96 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 699,
+  "cpu_suites": 5,
+  "gpu_suites": 4,
+  "red_suites": 1,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_object_scene_state_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (7 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_object_preview_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (36 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_preview_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (26 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_spatial_marker_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (85 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_brush_feedback_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (21 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_object_preview_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (88 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_preview_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (71 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_spatial_marker_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (212 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_brush_feedback_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (52 checks, 0 failures)."
+      ]
+    }
+  ],
+  "visual_review": {
+    "D:\\GoDot\\blockhold\\.godot\\object-transform-red-reset40\\.godot\\green\\.godot\\regression\\20261030-021802-561\\map_object_preview_input_test\\artifacts\\map-object-preview-models-100.png": {
+      "sha256": "9f11e0d345533a5f8fa61df0acaff5ef5962d5a9950b0764fccb98d8213007bd",
+      "identical_to_reviewed": "D:\\GoDot\\blockhold\\.godot\\object-preview-logical-reset39\\.godot\\regression\\20261029-221341-238\\map_object_preview_input_test\\artifacts\\map-object-preview-models-100.png"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\object-transform-red-reset40\\.godot\\green\\.godot\\regression\\20261030-021802-561\\map_object_preview_input_test\\artifacts\\map-object-preview-models-125.png": {
+      "sha256": "bb124318ce2869458560720267a716335e19899271339e6b03fc0764fb982376",
+      "identical_to_reviewed": "D:\\GoDot\\blockhold\\.godot\\object-preview-logical-reset39\\.godot\\regression\\20261029-221341-238\\map_object_preview_input_test\\artifacts\\map-object-preview-models-125.png"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\object-transform-red-reset40\\.godot\\green\\.godot\\regression\\20261030-021802-561\\map_object_preview_input_test\\artifacts\\map-object-preview-models-150.png": {
+      "sha256": "b0566bbc8b0317e7b8bd46a3b6cc13c18941c6c813f6eadb94938b549a177386",
+      "identical_to_reviewed": "D:\\GoDot\\blockhold\\.godot\\object-preview-logical-reset39\\.godot\\regression\\20261029-221341-238\\map_object_preview_input_test\\artifacts\\map-object-preview-models-150.png"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\object-transform-red-reset40\\.godot\\green\\.godot\\regression\\20261030-021802-561\\map_object_preview_input_test\\artifacts\\map-object-preview-models-75.png": {
+      "sha256": "3490526f64d63fd1508d3214311287522b38cf1765a68c4c0f3e260e1ba4c6cf",
+      "identical_to_reviewed": "D:\\GoDot\\blockhold\\.godot\\object-preview-logical-reset39\\.godot\\regression\\20261029-221341-238\\map_object_preview_input_test\\artifacts\\map-object-preview-models-75.png"
+    }
+  },
+  "png_integrity_verified": 25,
+  "scope": "Supports full Transform3D stored by binary scene export and separate position/rotation/scale in source scenes; no actor instantiation. Semantic rotated/nonuniform-scale/hidden/nested fixture. Original compiled height assertion retained; Windows699 acceptance pending.",
+  "source_archive_sha256": "f851949b752ad08478c8c13cad41fba69c63dd08c233075cf21db888250f8c41",
+  "evidence_sha256": "34e93a71c762a9e161fd76fcdb1f9773275c1741ab160b3a744be4c87658788c",
+  "whole_plan_completed": false
+}

@@ -1,0 +1,47 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 672,
+  "cpu_suites": 7,
+  "gpu_suites": 3,
+  "summaries": {
+    "reset36-editor-playtest-identifiers:editor_playtest_test.gd": [
+      "PASS: editor isolated playtest return (25 checks, 0 failures)."
+    ],
+    "reset36-editor-playtest-identifiers:game_flow_test.gd": [
+      "PASS: game flow (48 checks, 0 failures)."
+    ],
+    "reset36-editor-playtest-identifiers:custom_map_session_test.gd": [
+      "PASS: authored map runtime session (28 checks, 0 failures)."
+    ],
+    "reset36-editor-playtest-identifiers:map_editor_tools_test.gd": [
+      "PASS: map editor authoring controls (11 checks, 0 failures)."
+    ],
+    "reset36-editor-playtest-identifiers:save_entities_test.gd": [
+      "PASS: save entity checkpoints (34 checks, 0 failures)."
+    ],
+    "reset36-editor-playtest-identifiers:editor_playtest_render_test.gd": [
+      "PASS: editor isolated playtest return (29 checks, 0 failures)."
+    ],
+    "reset36-editor-playtest-identifiers:map_editor_input_test.gd": [
+      "PASS: full map editor native input (120 checks, 0 failures)."
+    ],
+    "reset36-editor-playtest-identifiers:terrain_file_input_test.gd": [
+      "PASS: terrain file native input (74 checks, 0 failures)."
+    ],
+    "reset36-playtest-save-regression:save_slots_test.gd": [
+      "PASS: save slots (23 checks, 0 failures)."
+    ],
+    "reset36-playtest-save-regression:save_recovery_test.gd": [
+      "PASS: save recovery (29 checks, 0 failures)."
+    ]
+  },
+  "images_reviewed": 17,
+  "evidence_sha256": "b0a902225eb686fd03ffe6c2b0b902c9c4d164778897c944fe13cdd9100d7918",
+  "source_archive_sha256": "d5ee798a3d1cc89d410ec9db8838adc13dd83df940f4bfeb199ecb990041b5d0",
+  "same_draft_history_return": true,
+  "private_existing_save_bytes_preserved": true,
+  "whole_plan_completed": false,
+  "full_current_matrix_run": false,
+  "windows_export_current": false
+}

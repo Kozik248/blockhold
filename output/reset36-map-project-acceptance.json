@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 666,
+  "cpu_suites": 4,
+  "summaries": {
+    "red:map_project_test.gd": [
+      "FAIL: portable map project (1 checks, 1 failures).",
+      "FAIL: portable full authoring project file service exists"
+    ],
+    "green:map_project_test.gd": [
+      "FAIL: portable map project (35 checks, 1 failures).",
+      "FAIL: real project file preserves full terrain and unfinished markers"
+    ],
+    "green:map_draft_test.gd": [
+      "PASS: combined map authoring draft (22 checks, 0 failures)."
+    ],
+    "green:terrain_document_test.gd": [
+      "PASS: full terrain draft document (40 checks, 0 failures)."
+    ],
+    "green:map_definition_test.gd": [
+      "PASS: map definition metadata (43 checks, 0 failures)."
+    ],
+    "diagnostic:map_project_test.gd": [
+      "FAIL: portable map project (35 checks, 1 failures).",
+      "FAIL: real project file preserves full terrain and unfinished markers"
+    ],
+    "canonical:map_project_test.gd": [
+      "PASS: portable map project (37 checks, 0 failures)."
+    ],
+    "canonical:map_draft_test.gd": [
+      "PASS: combined map authoring draft (22 checks, 0 failures)."
+    ],
+    "canonical:terrain_document_test.gd": [
+      "PASS: full terrain draft document (40 checks, 0 failures)."
+    ],
+    "canonical:map_definition_test.gd": [
+      "PASS: map definition metadata (43 checks, 0 failures)."
+    ]
+  },
+  "evidence_sha256": "4f34e95b7be755caaa356dd9537d78353c81fb06b19be914af2f75336c5bd29e",
+  "source_archive_sha256": "28058359d49acb830d6c55a774cd970a89ef0b04b16ce3690375e82e0a7e562e",
+  "unfinished_metadata_preserved": true,
+  "legacy_terrain_import": true,
+  "canonical_integer_coordinates": true,
+  "existing_restored_source_bytes_preserved": true,
+  "editor_wired": false,
+  "whole_plan_completed": false
+}

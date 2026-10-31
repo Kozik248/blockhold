@@ -1,0 +1,25 @@
+{
+  "controller_pid": 61576,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\windows690-current-source-reset38",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset38-windows690-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset38-windows690-spatial-editor-v1",
+    "--smoke"
+  ],
+  "builder_sha256": "083603e41b28721581f100c8007bb67df724672a4dae6140ca0821194fa392b1",
+  "harness_sha256": "6e1805210537d062046c1acfed3f59cab69726ada8dc1408bbec9223a09f433c",
+  "source_manifest": "output\\reset38-windows690-source-manifest.json",
+  "build_name": "reset38-windows690-spatial-editor-v1",
+  "started_utc": "2026-10-29T16:47:12.410968+00:00",
+  "completed": false
+}

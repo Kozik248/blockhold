@@ -1,0 +1,29 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 677,
+  "cpu_suites": 3,
+  "gpu_suites": 1,
+  "summaries": {
+    "map_project_browser_test.gd": [
+      "PASS: map project browser UI (9 checks, 0 failures)."
+    ],
+    "map_editor_tools_test.gd": [
+      "PASS: map editor authoring controls (14 checks, 0 failures)."
+    ],
+    "map_project_catalog_test.gd": [
+      "PASS: local map project catalog (14 checks, 0 failures)."
+    ],
+    "map_project_browser_input_test.gd": [
+      "PASS: map browser native input (75 checks, 0 failures)."
+    ]
+  },
+  "images_reviewed": 16,
+  "evidence_sha256": "8fe992452fd173ba9060413ab6d3d2bb4c72bcb37345354e467827f03b2853d5",
+  "source_archive_sha256": "a827fe436318ad986c3f5bd168b65fed4a92b20e324840741ab575b3cf5f375d",
+  "folder_scan_background_thread": true,
+  "scan_limit": 32,
+  "pagination": false,
+  "runtime_playability_proven": false,
+  "whole_plan_completed": false
+}

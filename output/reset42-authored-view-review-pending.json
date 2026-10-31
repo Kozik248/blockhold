@@ -1,0 +1,89 @@
+{
+  "direct": {
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132522-805\\authored_start_view_render_test\\artifacts\\authored-start-view-100.png": "c5fd6b9117815320b3bc64dbc4338c8af8e19a358bdf01c8e578a8ccee43996c",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132522-805\\authored_start_view_render_test\\artifacts\\authored-start-view-125.png": "aea96b23aa8dc5db3d6357ca83b05b91772bc3bce0f97e944d998ba1a2c9e502",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132522-805\\authored_start_view_render_test\\artifacts\\authored-start-view-150.png": "1254a4dfa523289422ec5afafb2cee2d8e56b8e9f56bc0dbb6aee8c7880b8c0d",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132522-805\\authored_start_view_render_test\\artifacts\\authored-start-view-75.png": "f4dd57b0f0687cf6eb70c9b40fdaacdba10f33b83df1a8b5af881631772bd32f",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-trial-1-100.png": "1b38372eaa41f7e0a4e09bd06a4cb40becf2d13ab35660d826cf64c06236963b",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-trial-1-125.png": "c2f82cf91502b9d256ebbbc100ff9effe4cf7c80cec1097677cf54095462c421",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-trial-1-150.png": "893c516d1f8b3a2877ce9ea0341f98a6a7afbda97a88280e238b9a5b9238194a",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-trial-1-75.png": "7b1abb1ace69a427dde0b02d729fa12aec32ae928df952d7c8aac350928a21bd",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-trial-2-100.png": "a7f22e1fbdb76deaa922d2535b1faebc518bf9e15182140e08791e3efeb35793",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-trial-2-125.png": "d68a990dbdd04c66850e7345b353b7bcc3714682ec39b81271eb1d0d5da6f44b",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-trial-2-150.png": "e5a8c3db44fa28a5d97b74a195faf5c2046e6cb94b65a428244fd34476dcaf1d",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-trial-2-75.png": "4fd3d92df780e5b597cbf687d5c6fd4af35f12cb1f8ab9f5cb0df03542b85714",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132940-831\\custom_map_render_test\\artifacts\\custom-map-error-100.png": "3215aba1c34c897f79d2d67ad1630149697409f9ce587d668c096c1bb11ebe1c",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132940-831\\custom_map_render_test\\artifacts\\custom-map-error-125.png": "00ec6974df612a0182db927c2440d89790d7a5dc3ce3ad2b97f5cca34579a9fb",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132940-831\\custom_map_render_test\\artifacts\\custom-map-error-150.png": "d12b254032a77b8d3fcfc3f91f07700691882ce01864b732a723078514499175",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132940-831\\custom_map_render_test\\artifacts\\custom-map-error-75.png": "3513a10ad2d2bb554f6e454b1fac3c313a79c0c7a8f52f7d23c20a4d53446ba0",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132940-831\\custom_map_render_test\\artifacts\\custom-map-preflight-error.png": "3215aba1c34c897f79d2d67ad1630149697409f9ce587d668c096c1bb11ebe1c",
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132940-831\\custom_map_render_test\\artifacts\\custom-map-runtime.png": "dc11d8e018decb3713c0c7b6dd6d87cef5d34064fa3996049ebab0fac262f4b8"
+  },
+  "same": {
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-editor-1-100.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-1-100.png",
+      "sha256": "7d57b9679404454dd4126a76a45bab002c5cb1538f81769605d3985471e35367"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-editor-1-125.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-1-125.png",
+      "sha256": "81ba3d7dab9ea3a4a8e96d2403897ff1afa12c110aca345faa3dc84b0b30f4ef"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-editor-1-150.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-1-150.png",
+      "sha256": "b530d999a1354bfafa2e56ad9beba99d34c1c35f8946e97b2a4059aa100e9b92"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-editor-1-75.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-1-75.png",
+      "sha256": "ee365a989fca52b6d4e939edba8bf0b09e66df950292b7d5325fa98e40049e8f"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-editor-2-100.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-2-100.png",
+      "sha256": "9fdab2d37fac1814eb148e66b2e4bf8fd3e7ddcc69072cebc81f64d4181c074e"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-editor-2-125.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-2-125.png",
+      "sha256": "ad04b8965a6efe9620559b4438584c85b4bfcb4c2753b2b39e19dfd2784ae42a"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-editor-2-150.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-2-150.png",
+      "sha256": "b306ea454bab62111076260ef391f0c9604890535cd46ea24c589dbe67249065"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-editor-2-75.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-2-75.png",
+      "sha256": "79dafb2d85d265e0507b38f7ee33aa418fcece5c2bf919d3f4e4a2ecca63c6c1"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-preview-1-100.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-1-100.png",
+      "sha256": "18b4d0c56128d7e32116eec587f74de1ff1857762bcc1228131a8b1fc2d5b440"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-preview-1-125.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-1-125.png",
+      "sha256": "6471fec121a7afbe4dc85caa29a594671bd7b1d94d6755cf97b43a8ff178d3d4"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-preview-1-150.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-1-150.png",
+      "sha256": "0b8957cdc624b1328ecf1ad399457119a274fa42d279244c836d3768de606957"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-preview-1-75.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-1-75.png",
+      "sha256": "63ecb75f2fc898663bfc90da98a4b40e4d9e57a3a286529c0abe33d82ac5b607"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-preview-2-100.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-2-100.png",
+      "sha256": "b4785222a65866ef715278823c3372c6804a4c2685f412a5e4a870da89e2e52e"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-preview-2-125.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-2-125.png",
+      "sha256": "63c2074b32a4eef194982886cca24441ca3c5ed71133f22019e24139bfd9eefc"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-preview-2-150.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-2-150.png",
+      "sha256": "002ec782ee20dcfbdd4b3e53b76241e6f77e9ffc204cbcce932fb05320be5fa0"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\authored-view-fixed-reset42\\.godot\\regression\\20261030-132702-110\\map_biome_playtest_render_test\\artifacts\\biome-preview-2-75.png": {
+      "previous": "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-2-75.png",
+      "sha256": "f45b43aad7d2fea1f2bdabade00d5278e3f305b04da7e6e3cf00f74f765e8007"
+    }
+  },
+  "reviewed": false
+}

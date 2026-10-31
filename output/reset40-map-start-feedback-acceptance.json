@@ -1,0 +1,92 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 703,
+  "cpu_suites": 4,
+  "gpu_suites": 2,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_start_failure_feedback_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: map start repair feedback (12 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_start_validator_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: map start validator (17 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "editor_playtest_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: editor isolated playtest return (27 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "game_flow_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: game flow (48 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_start_failure_feedback_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: editor isolated playtest return (88 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "editor_playtest_render_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: editor isolated playtest return (31 checks, 0 failures)."
+      ]
+    }
+  ],
+  "png_integrity_verified": 12,
+  "visual_direct_review": {
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030119-548\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-split-150.png": "47a30cfc9d6b23991c0842cbd1c84cbf0f2c611d14711dcef589c9989fc3796e",
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030119-548\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-split-75.png": "9f2c2e663cd9f68f97fea4a0d557e58af730ecc1cdc36991680cbb64c12e2423",
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030119-548\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-wood-150.png": "b1629edbc474062efea35ed6905e38d1670e721101176f5881060a80cfe0c5c9",
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030119-548\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-wood-75.png": "c8518f006f3ac87b5dcce0eba34e943370aa69b6b94785d64e3f5b32e7edbc3f",
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030416-432\\editor_playtest_render_test\\artifacts\\editor-playtest-invalid.png": "3fc863504f76a59016d98a42d86a082e7abacbd0874ddedbbb7a701ada79c8e6",
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030416-432\\editor_playtest_render_test\\artifacts\\editor-playtest-pause.png": "330be33c4ee7a057f0510dfd89bb4f232803b1c2d869eddf4d27b0498cbc0a1f",
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030416-432\\editor_playtest_render_test\\artifacts\\editor-playtest-return.png": "0756353d7b0e195c909cbeda272cf252f95cd38086144b5a9a87c60574581d38",
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030416-432\\editor_playtest_render_test\\artifacts\\editor-playtest-world.png": "4a0c2aac73c7c2dfc96908f0b2f66aaa334ef35190e2687b5f2bfd22d0665429"
+  },
+  "visual_identical_previous": {
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030119-548\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-split-100.png": {
+      "sha256": "c8610615f0ad4c0b13f05e45c57cd9c96ef257a04d5d1730e4a5832ff464aaa6",
+      "previous": "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\regression\\20261030-023810-003\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-split-100.png"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030119-548\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-split-125.png": {
+      "sha256": "c53ef48a753f6543a085688699e82d83dd3ab82170f50893d96d83f7276dd4d4",
+      "previous": "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\regression\\20261030-023810-003\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-split-125.png"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030119-548\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-wood-100.png": {
+      "sha256": "de36b5bd88c95e8dd44a646036659e662b51161cd438bd355cdf6d2085011a04",
+      "previous": "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\regression\\20261030-023810-003\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-wood-100.png"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\hud-red\\.godot\\green\\.godot\\regression\\20261030-030119-548\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-wood-125.png": {
+      "sha256": "e7fc6c0f189b04c4122ecd41442f3c45a217ab4b7440f27d0cb2ffe4b78827d8",
+      "previous": "D:\\GoDot\\blockhold\\.godot\\map-start-feedback-red-reset40\\.godot\\green\\.godot\\regression\\20261030-023810-003\\map_start_failure_feedback_input_test\\artifacts\\map-start-feedback-wood-125.png"
+    }
+  },
+  "red_suites": 2,
+  "preliminary_3cpu_2gpu_preserved": true,
+  "scope": "Actual no-wood and disconnected-start preflights give specific repair guidance, four-scale text/return controls and exact draft/history/save isolation. HUD hidden only LOADING; visual75scale minimap tooltip defect fixed and final images reviewed. No gameplay rule or format change.",
+  "source_archive_sha256": "dba92da819f23761e90acdc7fb2bbf200b73bd6dddcba3159212312e579e8eee",
+  "evidence_sha256": "36cd70f03b9f62cbe0b33a5706c7f11a3b508e91ed520b34b63f2d5eceaa5513",
+  "whole_plan_completed": false
+}

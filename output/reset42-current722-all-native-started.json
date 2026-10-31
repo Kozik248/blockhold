@@ -1,0 +1,16 @@
+{
+  "controller_pid": 109512,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\.godot\\run_reset42_current722_all_native_tests.py"
+  ],
+  "script_sha256": "89bebefe5c6e6e80fbf2575b86edfbca9dedaf9683c60b4b262c791058f07c80",
+  "started_utc": "2026-10-30T12:37:54.332388+00:00",
+  "inventory": "output\\reset42-current722-full-test-inventory.json",
+  "waiting_after_controller": 107540,
+  "waiting_after_created_utc": "2026-10-30T11:25:40.464381+00:00",
+  "completed": false
+}

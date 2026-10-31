@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Input.WorldEditor.BrushSettings::.ctor": {
+      "rva": 1415288,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldc.r4",
+          "value": -1.0,
+          "offset": 2
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Input.WorldEditor.BrushSettings::sizeRatio",
+          "offset": 7
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 12
+        },
+        {
+          "op": "call",
+          "value": "System.Object::.ctor",
+          "offset": 13,
+          "signature": "200001"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 18
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.BrushSettings::get_defaultSizeRatio": {
+      "rva": 1415308,
+      "facts": [
+        {
+          "op": "ldc.r4",
+          "value": 0.4000000059604645,
+          "offset": 1
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 6
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.BrushSettings::get_maxSize": {
+      "rva": 1415316,
+      "facts": [
+        {
+          "op": "ldc.i4.s",
+          "value": 20,
+          "offset": 1
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 3
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.BrushSettings::get_minSize": {
+      "rva": 1415320,
+      "facts": [
+        {
+          "op": "ldc.i4.1",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 2
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.BrushSettings::get_Size": {
+      "rva": 1415324,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.BrushSettings::sizeRatio",
+          "offset": 2
+        },
+        {
+          "op": "ldc.r4",
+          "value": 0.0,
+          "offset": 7
+        },
+        {
+          "op": "bge.un",
+          "value": 29,
+          "offset": 12
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 17
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 18
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_defaultSizeRatio",
+          "offset": 19,
+          "signature": "20000c"
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Input.WorldEditor.BrushSettings::sizeRatio",
+          "offset": 24
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 29
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.BrushSettings::sizeRatio",
+          "offset": 30
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Mathf::Clamp01",
+          "offset": 35,
+          "signature": "00010c0c"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 40
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.BrushSettings::set_Size": {
+      "rva": 1415368,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 2
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Input.WorldEditor.BrushSettings::sizeRatio",
+          "offset": 3
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.Picking::Instance",
+          "offset": 8
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.Picking::BrushHighlight",
+          "offset": 13
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 18
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_ConvertedSize",
+          "offset": 19,
+          "signature": "200008"
+        },
+        {
+          "op": "conv.r4",
+          "value": null,
+          "offset": 24
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::set_Size",
+          "offset": 25,
+          "signature": "2001010c"
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.Picking::Instance",
+          "offset": 30
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.Picking::WorldEditorGrid",
+          "offset": 35
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 40
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_ConvertedSize",
+          "offset": 41,
+          "signature": "200008"
+        },
+        {
+          "op": "conv.r4",
+          "value": null,
+          "offset": 46
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.WorldGridController::set_Size",
+          "offset": 47,
+          "signature": "2001010c"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 52
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.BrushSettings::get_ConvertedSize": {
+      "rva": 1415424,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_maxSize",
+          "offset": 2,
+          "signature": "200008"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 7
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_minSize",
+          "offset": 8,
+          "signature": "200008"
+        },
+        {
+          "op": "sub",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "conv.r4",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 15
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_Size",
+          "offset": 16,
+          "signature": "20000c"
+        },
+        {
+          "op": "mul",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Mathf::RoundToInt",
+          "offset": 22,
+          "signature": "0001080c"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 27
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_minSize",
+          "offset": 28,
+          "signature": "200008"
+        },
+        {
+          "op": "add",
+          "value": null,
+          "offset": 33
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 34
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.BrushSettings::get_SliderString": {
+      "rva": 1415460,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 12
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_ConvertedSize",
+          "offset": 13,
+          "signature": "200008"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 18
+        },
+        {
+          "op": "ldloca.s",
+          "value": 0,
+          "offset": 19
+        },
+        {
+          "op": "constrained.",
+          "value": "System.Int32",
+          "offset": 21
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Object::ToString",
+          "offset": 27,
+          "signature": "20000e"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 32
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

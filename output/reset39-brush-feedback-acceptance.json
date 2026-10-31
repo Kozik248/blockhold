@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 695,
+  "cpu_suites": 4,
+  "gpu_suites": 4,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_brush_feedback_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (21 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_sculpt_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (42 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_preview_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (26 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_spatial_marker_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (85 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_brush_feedback_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (52 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_sculpt_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (210 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_preview_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (71 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_spatial_marker_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (212 checks, 0 failures)."
+      ]
+    }
+  ],
+  "png_integrity_verified": 33,
+  "png_visual_reviewed": [
+    "map-brush-feedback-held-75.png",
+    "map-brush-feedback-held-100.png",
+    "map-brush-feedback-held-125.png",
+    "map-brush-feedback-held-150.png"
+  ],
+  "scope": "Render-only prospective and held terrain brush preview. Exact affected cells, bounded4096, no collision bodies or draft/history mutation before release. Four native UI scales, Escape cancellation and shared history; existing markers preserved.",
+  "source_archive_sha256": "23b3333b097e3000cb98928346aa26f499a88d8b5fb5f714f9686e130c33facd",
+  "evidence_sha256": "80984e08a6f8d31549ec9079b1ea803e7167b74f2df7d50cc805c954ffc20507",
+  "full488_completed": false,
+  "whole_plan_completed": false
+}

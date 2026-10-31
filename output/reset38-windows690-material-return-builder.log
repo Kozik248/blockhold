@@ -1,0 +1,8 @@
+BUILD snapshot prepared; importing runtime resources.
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+BUILD exporting actual Windows release template.
+BUILD preparing separate instrumented release pack.
+BUILD running real release smoke headless.
+BUILD running real release smoke gpu.
+BUILD capturing normal release startup.
+PASS: local Windows release exported, audited and exercised without editor; D:\GoDot\blockhold\output\builds\windows\reset38-windows690-material-return-v2\build-manifest.json

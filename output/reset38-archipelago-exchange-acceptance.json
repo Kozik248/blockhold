@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "passed": true,
+  "cpu_suites": 4,
+  "gpu_suites": 2,
+  "profiles": [
+    "D:/GoDot/blockhold/.godot/authored-archipelago-reset38/.godot/economy/.godot/focus-modes/.godot/regression/20261029-162044-779/authored_archipelago_test/Godot/app_userdata/blockhold",
+    "D:/GoDot/blockhold/.godot/authored-archipelago-reset38/.godot/economy/.godot/focus-modes/.godot/regression/20261029-162050-893/authored_archipelago_test/Godot/app_userdata/blockhold",
+    "D:/GoDot/blockhold/.godot/authored-archipelago-reset38/.godot/economy/.godot/focus-modes/.godot/regression/20261029-162149-580/authored_archipelago_input_test/Godot/app_userdata/blockhold",
+    "D:/GoDot/blockhold/.godot/authored-archipelago-reset38/.godot/economy/.godot/focus-modes/.godot/regression/20261029-162208-699/authored_archipelago_input_test/Godot/app_userdata/blockhold"
+  ],
+  "rows": [
+    {
+      "group": "headless",
+      "role": "producer",
+      "checks": 8
+    },
+    {
+      "group": "headless",
+      "role": "consumer",
+      "checks": 55
+    },
+    {
+      "group": "gpu",
+      "role": "producer",
+      "checks": 33
+    },
+    {
+      "group": "gpu",
+      "role": "consumer",
+      "checks": 68
+    }
+  ],
+  "modes": [
+    "sandbox",
+    "invasion",
+    "training"
+  ],
+  "actual_worker_harvest": true,
+  "authored_terrain_cells": 651,
+  "authored_surface_components": [
+    63,
+    63,
+    91
+  ],
+  "actual_images_reviewed": 7,
+  "source_count": 682,
+  "production_runtime_unchanged": true,
+  "source_archive_sha256": "57e4b540f77cafa18525663464bb0aa19be1392b95aa4577cf0e10763c00e582",
+  "evidence_sha256": "736896a8682bc25a2a411a42264551b88e85a5bd02ff2ac149c3851d5b1af768",
+  "failed_attempts_preserved": [
+    "reset38-archipelago-economy-manifest.json"
+  ],
+  "scope": "Separate private local profiles on this computer, not another physical computer, not multiplayer, not full games in every mode.",
+  "whole_plan_completed": false
+}

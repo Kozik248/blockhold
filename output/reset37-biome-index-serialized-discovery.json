@@ -1,0 +1,143 @@
+{
+  "game_object": 92,
+  "component": 575,
+  "script": 713,
+  "byte_size": 408,
+  "tree": {
+    "m_GameObject": {
+      "m_FileID": 0,
+      "m_PathID": 92
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+      "m_FileID": 1,
+      "m_PathID": 713
+    },
+    "m_Name": "",
+    "Biomes": [
+      {
+        "Name": "Green",
+        "BiomeMat": {
+          "m_FileID": 8,
+          "m_PathID": 26
+        },
+        "Plants": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 214
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 173
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 215
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 176
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 166
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 154
+          }
+        ],
+        "Trees": {
+          "m_FileID": 0,
+          "m_PathID": 188
+        },
+        "Boulders": {
+          "m_FileID": 0,
+          "m_PathID": 199
+        }
+      },
+      {
+        "Name": "Desert",
+        "BiomeMat": {
+          "m_FileID": 2,
+          "m_PathID": 10
+        },
+        "Plants": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 125
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 178
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 168
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 144
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 116
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 134
+          }
+        ],
+        "Trees": {
+          "m_FileID": 0,
+          "m_PathID": 160
+        },
+        "Boulders": {
+          "m_FileID": 0,
+          "m_PathID": 162
+        }
+      },
+      {
+        "Name": "Winter",
+        "BiomeMat": {
+          "m_FileID": 2,
+          "m_PathID": 19
+        },
+        "Plants": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 131
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 186
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 217
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 202
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 118
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 196
+          }
+        ],
+        "Trees": {
+          "m_FileID": 0,
+          "m_PathID": 133
+        },
+        "Boulders": {
+          "m_FileID": 0,
+          "m_PathID": 199
+        }
+      }
+    ]
+  }
+}

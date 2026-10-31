@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "python_tests": 683,
+  "new_tests": 11,
+  "seconds": 5.607,
+  "biome_dispatches": 3,
+  "terrain_rows": 15,
+  "plant_rows": 18,
+  "index_reports": 35,
+  "index_sources": 77,
+  "evidence_sha256": "d62b52830b594f598068d2976edf2c557d2e72fad791d10c72b0020b948cd2f3",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "whole_plan_completed": false
+}

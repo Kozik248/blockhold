@@ -1,0 +1,214 @@
+[
+  {
+    "owner": "Brix.Engine.VoxelTerrainResources",
+    "fields": [
+      {
+        "name": "types",
+        "sig": "061d08"
+      },
+      {
+        "name": "amounts",
+        "sig": "061d08"
+      },
+      {
+        "name": "MaxAmountPerVoxel",
+        "sig": "0608"
+      }
+    ],
+    "methods": [
+      {
+        "name": "Clear",
+        "sig": "200001",
+        "rva": 393686
+      },
+      {
+        "name": "Add",
+        "sig": "2002010808",
+        "rva": 393716
+      },
+      {
+        "name": "Convert",
+        "sig": "200201151280a102080802",
+        "rva": 393888
+      },
+      {
+        "name": "get_MostCommonType",
+        "sig": "200008",
+        "rva": 394076
+      },
+      {
+        "name": "get_TotalAmount",
+        "sig": "200008",
+        "rva": 394112
+      },
+      {
+        "name": "get_TotalVolume",
+        "sig": "200008",
+        "rva": 394148
+      },
+      {
+        "name": "get_All",
+        "sig": "2000151280c101151180cd020808",
+        "rva": 394192
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 394233
+      },
+      {
+        "name": "<get_All>b__13_0",
+        "sig": "2002151180cd0208080808",
+        "rva": 394266
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Engine.VoxelTerrainTypeAttribute",
+    "fields": [
+      {
+        "name": "MissingType",
+        "sig": "061280b9"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 408114
+      },
+      {
+        "name": ".cctor",
+        "sig": "000001",
+        "rva": 408123
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Core.ITerrainInfo",
+    "fields": [],
+    "methods": [
+      {
+        "name": "Cube",
+        "sig": "20070108080808080808",
+        "rva": 0
+      },
+      {
+        "name": "Cube",
+        "sig": "200901080808080808080209",
+        "rva": 0
+      },
+      {
+        "name": "Clear",
+        "sig": "200001",
+        "rva": 0
+      },
+      {
+        "name": "ConstruireLOD0",
+        "sig": "20011280ac1280ac",
+        "rva": 0
+      },
+      {
+        "name": "ConstruireLOD2",
+        "sig": "20011280ac1280ac",
+        "rva": 0
+      },
+      {
+        "name": "ConstruireCollider",
+        "sig": "20011280ac1280ac",
+        "rva": 0
+      }
+    ]
+  },
+  {
+    "owner": ".VoxelData",
+    "fields": [
+      {
+        "name": "position",
+        "sig": "06118878"
+      },
+      {
+        "name": "faces",
+        "sig": "061d129004"
+      },
+      {
+        "name": "partialMeshes",
+        "sig": "061d1269"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 639611
+      }
+    ]
+  },
+  {
+    "owner": ".LowResTerrainSurface",
+    "fields": [
+      {
+        "name": "_addedSet",
+        "sig": "061512821101118878"
+      },
+      {
+        "name": "_parentLayer",
+        "sig": "06128a18"
+      },
+      {
+        "name": "_scale",
+        "sig": "06118878"
+      },
+      {
+        "name": "_parentAddConnection",
+        "sig": "061186f4"
+      },
+      {
+        "name": "_parentClearConnection",
+        "sig": "061186f4"
+      }
+    ],
+    "methods": [
+      {
+        "name": "Init",
+        "sig": "2002011289e4118878",
+        "rva": 665676
+      },
+      {
+        "name": "Destroy",
+        "sig": "200001",
+        "rva": 665884
+      },
+      {
+        "name": "OnParentAdd",
+        "sig": "200101118878",
+        "rva": 665918
+      },
+      {
+        "name": "OnParentClear",
+        "sig": "200001",
+        "rva": 665945
+      },
+      {
+        "name": "IsOccupiedOrUncertain",
+        "sig": "200102118878",
+        "rva": 665960
+      },
+      {
+        "name": "GetOccupiedOrUncertain",
+        "sig": "2000151280c101118878",
+        "rva": 666004
+      },
+      {
+        "name": "GetOccupiedOrUncertain",
+        "sig": "2002151280c101118878118878118878",
+        "rva": 666040
+      },
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 666130
+      }
+    ]
+  }
+]

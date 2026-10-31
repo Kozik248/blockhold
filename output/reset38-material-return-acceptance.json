@@ -1,0 +1,33 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 690,
+  "cpu_suites": 1,
+  "gpu_suites": 1,
+  "rows": [
+    {
+      "group": "headless",
+      "summary": [
+        "PASS: editor isolated playtest return (25 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "summary": [
+        "PASS: editor isolated playtest return (29 checks, 0 failures)."
+      ]
+    }
+  ],
+  "red_failed_suites": 1,
+  "red_script_errors": [],
+  "png_integrity_verified": 4,
+  "png_visual_reviewed": [
+    "editor-playtest-return.png"
+  ],
+  "visual_observation": "Ruda selected after return; enemy entrance tool and circle5 brush retained.",
+  "source_archive_sha256": "05daeb309bfbb3034673b7a535b0c249aaf1babc18450b9537d654cd4da9db56",
+  "evidence_sha256": "9352e0142ec8de1154df78ef63ce2fb80859736b583b02590a89604611197919",
+  "windows_package_updated": false,
+  "full484_scope": "Running frozen pre-material-return spatial690 sources; not coverage of this later two-file patch.",
+  "whole_plan_completed": false
+}

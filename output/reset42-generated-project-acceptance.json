@@ -1,0 +1,121 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 714,
+  "auxiliary_count": 663,
+  "cpu_suites": 7,
+  "gpu_suites": 4,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_generation_source_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: generated portable map source (24 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "map_generate_project_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: generated project workflow (21 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "map_project_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: portable map project (37 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "map_project_rules_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: portable map trial rules (38 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "terrain_file_ui_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: terrain file UI contract (10 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "map_project_browser_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: map project browser UI (19 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "editor_playtest_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: editor isolated playtest return (27 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "gpu",
+      "test": "map_generate_project_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: generated project workflow (108 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "gpu",
+      "test": "terrain_file_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: terrain file native input (74 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "gpu",
+      "test": "map_history_shortcut_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (96 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "gpu",
+      "test": "map_project_rules_playtest_render_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: editor isolated playtest return (124 checks, 0 failures)."
+      ],
+      "script_errors": []
+    }
+  ],
+  "preliminary_source_cpu_suites": 3,
+  "png_integrity_verified": 37,
+  "new_images_directly_reviewed": 16,
+  "original_imported_red_suites": 1,
+  "first_ui_parse_failed_suites": 1,
+  "first_ui_passed_suites": 6,
+  "bootstrap_source_failed_suites": 3,
+  "bootstrap_red_failed_suites": 1,
+  "scope": "Materialize existing three procedural layouts as full editable portable terrain/vegetation/markers using unchanged generation/resource parameters. Strict explicit seed, deterministic source, frozen confirmation, real asynchronous work/cancel, Redo and stale-draft protection, actual file roundtrip/private3D snapshot/archipelago trial with four civilians and exact return. No full-party, secondPC, biome or reference-parameter claim. Initial missing class-cache bootstrap and void check-return test errors preserved explicitly, not functional product failures.",
+  "source_archive_sha256": "7afffb850f2e4bec2511fa65044ba6d31dcc54dab6ee98890560b9a1c55e5028",
+  "evidence_sha256": "ef5e6b0a37b40eb261ad201822a93ee47e5f3ee8483a8471f8d1b38eb73ab192",
+  "whole_plan_completed": false
+}

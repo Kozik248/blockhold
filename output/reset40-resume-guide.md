@@ -1,0 +1,64 @@
+# Current authoritative update — MAIN709 accepted
+
+output/reset40-map-project-rules-acceptance.json verifies8CPU5GPU,8newactualimages, all source709/auxiliary658/parts/logs/PNGs/ZIP CRC+SHA. Canonical output/reset40-current709-map-project-rules-manifest.json/sources.zip; inventory500 ONLY347CPU148GPU5long. Native controller96832/session99526 terminalPASS. Integrator .godot/accept_reset40_map_project_rules.py already ran successfully; DO NOT rerun exclusive artifacts. Main now709, optional MapProjectv2 integrated; default exactv1 preserved. Failedfirst2PASS6FAIL plus originalRED1 fully preserved. See docs/project/MAP_PROJECT_RULES.md.
+
+Windows709v2 builder107472 has271CPU PASS; GPU pending/running sharedmutex. Normal boot/ZIP/actualimage review and independent acceptance still required. README705 remains. First709v1 CPU249/1FAIL is preserved; test fixture incorrectly wrote into protecteduserdata, productionguard was correct. V2 only moves fixture to separate evidence folder. Currentharness SHA58f7e7fb09c4167ffae9ec745936fd0d9da2bf69de4c26fcf5fcc774df74f1cf. Source709 frozen export manifest output/reset40-windows709v2-source-manifest.json. Native500 full matrix not started; preserve running701493.
+
+The following earlier checkpoint and chronological notes are historical; current state above supersedes its pending709/Main705 statements.
+
+# Authoritative checkpoint — window40
+
+Accepted MAIN705: output/reset40-current705-material-sampler-manifest.json and sources.zip; inventory497 ONLY (345CPU147GPU5long). Actual auxiliary SHA count654. Latest native acceptance output/reset40-material-sampler-acceptance.json4CPU4GPU;703feedback4CPU2GPU accepted separately. Models/SceneState transform699, history shortcuts701, failure guidance/HUD703, material sampler705 integrated. Preserve all earlier source archives and failed results.
+
+Accepted Windows705: output/reset40-windows705-release-acceptance.json246CPU268GPU380PCK12normalframes21contentreview(13direct8exact-byte701). README705 stays until independent later acceptance. Original tree height assertion passes23.8999996185303; older698 failures preserved. No clean secondPC/wholeplan claim.
+
+Pending709 optional portable trial rules: output/reset40-map-project-rules-numeric-manifest.json. Source709, actual auxiliary658 (compute from dictionary; earlier estimated655 was wrong).8CPU PASS;5GPU sequential, partial progress in candidate root/output/reset40-map-project-rules-numeric-gpu.json. Controller96832, script .godot/run_reset40_map_project_rules_numeric.py, tool session99526. New8real images viewed at four scales and hashes output/reset40-map-project-rules-visual-review.json. DO NOT mutate running/frozen candidate. If all5GPU PASS, independently run .godot/accept_reset40_map_project_rules.py: verifies source/UID/parts/logs/PNG, archives original failed candidate and final sources, then integrates against main705 and creates canonical709/inventory500. Do not run a second time after success because artifacts are exclusive. Default menu uses exactMapProjectv1; explicit mode/profile uses strictv2, sharedUndo, frozen file callback, real file/browser load, actual opposite-menu Training/Sandbox trial, exactreturn/saveisolation. Firstgreen8CPU2PASS6FAIL and consequential ScriptErrors preserved: typed membership rejected whole floating JSON version/mode. Numeric equality fixed with original type/domain guards. Original RED1 clean expected missingfeatureFAIL. Docs/project/MAP_PROJECT_RULES.md describes contract. No new reference tuning/match-save migration.
+
+Pending Windows709v2: builder107472, output/reset40-windows709v2-started.json/log, frozen manifest output/reset40-windows709v2-source-manifest.json; build reset40-windows709-project-rules-v2. All accepted705 smoke prefix preserved; new helper actualTraining/Sandbox with v2 file/browser roundtrip and frozen save. V1 completedCPU249checks1FAIL, noGPU/normalboot: fixture mistakenly wrote authoring project into activeuserdata, correct productionguard rejected it. Allv1 pack/harness/reports preserved; output/reset40-release-smoke-project-rules-v1-failed.gd. V2 changes ONLY fixturefolder to smoke evidence directory, does not weaken guard/assertions. No package709 accepted yet. Wait for full CPU/GPU/normalboot/ZIP/images and actual content review before promoting README. Source main remains705 until native709 acceptance.
+
+Frozen692 full486/486PASS independently verified output/reset40-frozen692-full-verification.json. Full701493 still running controller90816, script .godot/run_reset40_current701_all_native_tests.py. Separate CPU/GPU roots current701-headless/gpu-reset40; long5 after both. Preserve process identity and reports, no duplicate. Current progress is partial in state; all accepted completed parts pass. These fingerprints predate709.
+
+M0 latest accepted797Python43reports80sources: output/reset40-python-brush-size-result.json. Prior783Lua-settings separate. Base virtual brush min1/max20/defaultFloat32.4 and normalizedLua suffixpx do not prove alltools/activeinstance/voxel diameter/worldradius. New highlight/grid consumer survey is exploratory ONLY, not accepted report44. Target installed Castle Story1.1.10a remains unverified. No copied reference assets or invented runtime measurements.
+
+Quota primary1793340881 ->2026-10-30T06:14:41Z. Same automation already scheduled reset+1second2026-10-30T06:14:42Z; never create duplicate or delete before whole verified plan. At end recheck actualprimary and update same automation if reset changes. Current unfinished goal has historical quota-only blocked status; user authorized continuation, no duplicate. AllCPU/GPU/long/export authorized; GPU sharedmutex Local\Blockhold.Regression.DesktopGpu.v1. Noagents/newchats/push/publication/usersaves. Wholeplan/M10 remain open. Keep quiet except meaningful failure/decision/wholecompletion.
+
+## Preserved chronological window40 notes
+
+# Window40
+
+Reset confirmed91 to0%, new primary1793340881; same unfinished goal retained under explicit continuation authority.
+Prior complete guide: output/reset39-resume-guide.md. Current main698 native accepted. Latest accepted Windows695. Compiled698v1/v2/v3 each fail original expected tree height assertion. Diagnosticv3 PROVES exported SceneState uses transform instead of position; current map_object_preview.gd ignores transform. Implement support for this serialization with semantic CPU fixture and native/compiled proof; keep original height assertion. No actor instantiation.
+Full692 terminal486/486 reported; independent verification pending. Preserve original source/UID/archive/report evidence. No parallel agents/newchats/push/publication/user saves.
+
+FULL frozen spatial692486 independently verified:339CPU142GPU5long allPASS, source/UID/parts/logs/PNG integrity/ZIP CRC+SHA checked. output/reset40-frozen692-full-verification.json. Main692material-return is later two-file patch, separately1CPU1GPU plus Windowsv2140CPU155GPU; do not conflate fingerprints. No claim all historical images visually reviewed.
+
+MAIN699 transform reader accepted5CPU4GPU,1red,4modelimages byte-identical to reviewed698. output/reset40-scene-transform-acceptance.json; source699/inventory491 only. Compiled699 builder99952 pending. Full692486 independently verified output/reset40-frozen692-full-verification.json.
+
+Windows699 ACCEPTED output/reset40-windows699-release-acceptance.json:201CPU219GPU380PCK12normalframes17contentreview(11direct,6exact-byte previous). Compiled tree top23.8999996185303 now passes original assertion; all8modelcorners visible. Complete ZIP/source/report/log/image/audio/note hashes+CRC verified. README promoted699. No full491/secondPC/wholeplan claim.
+
+MAIN701 keyboard history accepted4CPU4GPU,4new actual images reviewed. output/reset40-map-history-shortcuts-acceptance.json; source archive699 predecessor retained, new701/inventory493 only. CtrlZ/CtrlY/CtrlShiftZ, same shared layer/3D history; text Undo protected; held3D canceled then undo, release does not commit. Windows699 accepted but predates shortcuts.
+
+Full701493 launched PID90816:343CPU145GPU5long. output/reset40-current701-all-native-started.json, immutable roots current701-{headless,gpu}-reset40. GPU shared mutex; preserve. Previous692486 independently accepted terminal, no duplicate older controller.
+
+Windows701 ACCEPTED output/reset40-windows701-release-acceptance.json:218CPU237GPU380PCK12normalframes18contentreview(7direct,11exact-byte previous). Compiled tree top23.8999996185303 now passes original assertion; all8modelcorners visible. Complete ZIP/source/report/log/image/audio/note hashes+CRC verified. README promoted699. No full491/secondPC/wholeplan claim.
+
+M0 Lua terrain settings ACCEPTED783Python42reports80sources:2completeUIwrappers+2closed guarded ITerrainType branches; nested table path terrainType.terrainType boxInt32/getNumber conv.i4. Prefix source GetBrushSettings/root identity checked; no global UI registration or activebrush/rendering/wholemethods claim. output/reset40-python-lua-terrain-settings-result.json. State Windows699/701 acceptance links separately corrected; latest701218CPU237GPU.
+
+Feedback703 first candidate3CPU2GPU terminalPASS but visual QA75scale shows underlying minimap tooltip above loading/failure overlay. Preserve v1; HUD-isolation RED/green refinement started before promotion. Main remains701. Pipette704red prepared under v1; rebase flow/test files onto final accepted703 before promoting pipette.
+
+M0 brush-size ACCEPTED797Python43reports80sources,9completeflows+LuaSize+dispatch/inheritance. Base virtual min1max20/defaultFloat32.4, normalizedSize0..1; ConvertedSize callsRoundToInt((max-min)*Size)+min. Lua literal px does NOT prove voxel diameter/worldunit/activeclass. GrassSettings directbase/no ownsizeoverride only. output/reset40-python-brush-size-result.json. No runtime brush parameters changed.
+
+MAIN703 feedback accepted4CPU2GPU,12images contentreview8direct+4exact-byte v1; final75scale tooltip gone. RED2 and preliminary3CPU2GPU preserved. output/reset40-map-start-feedback-acceptance.json. Canonical auxiliary counts corrected649, no accepted older evidence mutated.
+
+MAIN705 material sampler accepted4CPU4GPU,24PNG hashes/4new actualimages reviewed, RED1 preserved. output/reset40-material-sampler-acceptance.json; source705/inventory497 only345CPU147GPU5long. Canonical aux651 correct. Frozen701 full493 stays separate. Windows705 terminalbuilderPASS pending independent acceptance and actual image review; README701 stays until then.
+
+Windows705 ACCEPTED output/reset40-windows705-release-acceptance.json:246CPU268GPU380PCK12normalframes21contentreview(13direct,8exact-byte previous). Compiled tree top23.8999996185303 now passes original assertion; all8modelcorners visible. Complete ZIP/source/report/log/image/audio/note hashes+CRC verified. README promoted699. No full491/secondPC/wholeplan claim.
+
+NEW709 trial-rules candidate: first8CPU had2PASS6FAIL, no GPU started; full source/reports preserved output/reset40-map-project-rules-green-manifest.json. Found Godot Array membership rejects JSON floating1.0/2.0 despite numeric equality. Fixed version/mode validation to numeric comparison with explicit int/float guards; new regression isolated whole-float canonicalization. New numeric candidate output/reset40-map-project-rules-numeric-manifest.json8CPU5GPU; browser v2 real load path now covered. Main remains accepted705; no formatv2 promoted yet.
+
+Windows709v1 CPU249checks1FAIL, noGPU/normalboot. Harness tried writing map project under active userdata; correct production guard rejected it. Preserved output/reset40-release-smoke-project-rules-v1-failed.gd and whole failed build. V2 harness changes fixturefolder only to report evidence directory; no schema/production/assertion change. New builder 107472 output/reset40-windows709v2-started.json. README705 remains.
+
+
+## End of window40 —91percent used,9percent remaining
+
+Stopped new work at required threshold. Actualprimary remains1793340881; existing same automation nextwake2026-10-30T06:14:42Z(reset+1second), no duplicate/deletion. MAIN709 accepted8CPU5GPU; inventory500 only; latest acceptedWindows705. Windows709v2 originalbuilder107472 preserved; do not restart without process identity/report checks. All22GPU screenshots already content-reviewed11actualdirect+11exact-byte705, record output/reset40-windows709v2-partial-visual-review.json. Normal boot frame, final manifest, pack/ZIP/source/audio/note hashes and independent acceptance still required; README705 unchanged. CPU271PASS; latest GPU/build state and full701 partial counts are in autonomous-resume-state.json. Full701 controller90816 preserved. Do not rerun successful709native integrator or old failed jobs. Goal still unfinished quota-blocked historicalstatus, user authorizes next-reset resume. No agents/newchats/push/publication/usersaves.

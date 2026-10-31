@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] editor_playtest_test.gd (3,19s)
+CHECKPOINT headless 1/1 editor_playtest_test.gd FAIL

@@ -1,0 +1,24 @@
+{
+  "pid": 107412,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\map-project-rules-numeric-reset40\\.godot\\windows709",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset40-windows709-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset40-windows709-project-rules-v1",
+    "--smoke"
+  ],
+  "source_manifest": "D:\\GoDot\\blockhold\\output\\reset40-windows709-source-manifest.json",
+  "harness_sha256": "ed28f3dbfb69f5a7c9b5bffe808e55df578bafce803c977707ee1000a4ce683b",
+  "started_utc": "2026-10-30T02:44:45.131514+00:00",
+  "log": "D:\\GoDot\\blockhold\\output\\reset40-windows709-builder.log",
+  "completed": false
+}

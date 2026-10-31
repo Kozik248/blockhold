@@ -1,0 +1,25 @@
+{
+  "controller_pid": 102160,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\windows698-current-source-reset39",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset39-windows698-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset39-windows698-object-preview-v1",
+    "--smoke"
+  ],
+  "builder_sha256": "083603e41b28721581f100c8007bb67df724672a4dae6140ca0821194fa392b1",
+  "harness_sha256": "1596055a38a88a985576c9a7de6bbe60a5ffca281dd3b37971170b78786d0fce",
+  "source_manifest": "output\\reset39-windows698-source-manifest.json",
+  "build_name": "reset39-windows698-object-preview-v1",
+  "started_utc": "2026-10-29T21:26:03.953517+00:00",
+  "completed": false
+}

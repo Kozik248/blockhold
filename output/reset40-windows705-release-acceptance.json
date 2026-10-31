@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 705,
+  "cpu_checks": 246,
+  "gpu_checks": 268,
+  "pack_entries": 380,
+  "normal_boot_frames": 12,
+  "reviewed_images": 21,
+  "visual_direct_review": 13,
+  "visual_identical_previous": 8,
+  "original_height_assertion_preserved": true,
+  "compiled_model_top_y": 23.8999996185303,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\reset40-windows705-sampling-feedback-v1.zip",
+    "sha256": "b05b9ad5d9d19b5fe02e43c0b43aec4b4c1a1dff649f946325e0c5aae8a70446",
+    "bytes": 40504895
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\build-manifest.json",
+  "evidence_sha256": "6cb894c986363037b65bb29d801964263f363d1eff1332585eb3af86f693b518",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

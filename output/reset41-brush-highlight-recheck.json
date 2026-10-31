@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "origin": "installed_brush_highlight_consumers_metadata",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "methods": {
+    "Brix.Input.WorldEditor.BrushHighlight::get_Size": {
+      "rva": 1414912,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "read stored Single _size"
+      }
+    },
+    "Brix.Input.WorldEditor.BrushHighlight::set_Size": {
+      "rva": 1414920,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "store Single _size; assign Vector3(value,value,value) to CircleHighlight and SquareHighlight localScale",
+        "transform_space": "localScale",
+        "world_space_extent_proven": false
+      }
+    },
+    "Brix.Input.WorldEditor.WorldGridController::get_Size": {
+      "rva": 1431856,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "renderer.material.GetFloat(\"_Radius\") * Single(2.0)",
+        "shader_parameter": "_Radius"
+      }
+    },
+    "Brix.Input.WorldEditor.WorldGridController::set_Size": {
+      "rva": 1431888,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "renderer.material.SetFloat(\"_Radius\", value / Single(2.0))",
+        "shader_parameter": "_Radius",
+        "shader_interpretation_proven": false
+      }
+    },
+    "Brix.Input.WorldEditor.GrassBrush::UpdateBrushHighlight": {
+      "rva": 1419936,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "call base UpdateBrushHighlight; when Active && !StandBy set highlight.BrushColor from selected field",
+        "selected_color_field": "Brix.Input.WorldEditor.BrushHighlight::DefaultBrushColor",
+        "literal_color_or_biome_appearance_proven": false
+      }
+    },
+    "Brix.Input.WorldEditor.RemoveGrassBrush::UpdateBrushHighlight": {
+      "rva": 1425800,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "call base UpdateBrushHighlight; when Active && !StandBy set highlight.BrushColor from selected field",
+        "selected_color_field": "Brix.Input.WorldEditor.BrushHighlight::DefaultRemoverColor",
+        "literal_color_or_biome_appearance_proven": false
+      }
+    },
+    "Brix.Input.WorldEditor.BrushComponent::UpdateBrushHighlight": {
+      "rva": 1413668,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "flow": "set highlight.active from Active && !StandBy; always set highlight.Size from virtual brushSettings.ConvertedSize",
+        "size_assignment_conditional_on_active": false
+      }
+    }
+  },
+  "complete_methods_verified": 7,
+  "selected_fields": {
+    "Brix.Input.Picking::Instance": {
+      "kind": "class",
+      "type": "Brix.Input.Picking",
+      "static": true
+    },
+    "Brix.Input.Picking::BrushHighlight": {
+      "kind": "class",
+      "type": "Brix.Input.WorldEditor.BrushHighlight",
+      "static": false
+    },
+    "Brix.Input.Picking::WorldEditorGrid": {
+      "kind": "class",
+      "type": "Brix.Input.WorldEditor.WorldGridController",
+      "static": false
+    },
+    "Brix.Input.WorldEditor.BrushHighlight::active": {
+      "kind": "primitive",
+      "type": "System.Boolean",
+      "static": false
+    },
+    "Brix.Input.WorldEditor.BrushHighlight::DefaultBrushColor": {
+      "kind": "value",
+      "type": "UnityEngine.Color",
+      "static": false
+    },
+    "Brix.Input.WorldEditor.BrushHighlight::DefaultRemoverColor": {
+      "kind": "value",
+      "type": "UnityEngine.Color",
+      "static": false
+    },
+    "Brix.Input.WorldEditor.BrushHighlight::CircleHighlight": {
+      "kind": "class",
+      "type": "UnityEngine.GameObject",
+      "static": false
+    },
+    "Brix.Input.WorldEditor.BrushHighlight::SquareHighlight": {
+      "kind": "class",
+      "type": "UnityEngine.GameObject",
+      "static": false
+    },
+    "Brix.Input.WorldEditor.BrushHighlight::_size": {
+      "kind": "primitive",
+      "type": "System.Single",
+      "static": false
+    },
+    "Brix.Input.WorldEditor.WorldGridController::_renderer": {
+      "kind": "class",
+      "type": "UnityEngine.Renderer",
+      "static": false
+    }
+  },
+  "field_facts": {
+    "scope": "ten selected fields only; other fields not constrained",
+    "single_size_storage": true,
+    "uniform_local_transform": true,
+    "active_and_color_types_verified": true
+  },
+  "dispatch_and_grass_inheritance": {
+    "base": "Brix.Input.WorldEditor.BrushSettings",
+    "field_type": "Single",
+    "grass_settings_direct_base": "Brix.Input.WorldEditor.BrushSettings",
+    "grass_settings_declares_size_override": false,
+    "other_runtime_subclasses_checked": false,
+    "size_getters_and_setter_virtual": true
+  },
+  "world_space_unit": null,
+  "actual_brush_footprint": null,
+  "shader_program_interpreted": false,
+  "notes": [
+    "The base update forwards virtual ConvertedSize to highlight even when inactive; active controls the separate visibility flag.",
+    "Circle and square child localScale are uniformly assigned. This does not prove world-space radius/diameter without prefab geometry, ancestry transforms and the active renderer.",
+    "Grid getter and setter are an inverse numeric pair around the shader parameter named _Radius. No shader interpretation or rendered footprint claim.",
+    "Grass and removal updates use typed default color fields under Active && !StandBy, not measured literal colors or biome appearance.",
+    "No reference methods, Lua, shaders, pixels, models or saves executed/exported. Installed target1.1.10a remains unverified; Blockhold brush sizes unchanged."
+  ]
+}

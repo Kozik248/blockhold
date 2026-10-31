@@ -1,0 +1,67 @@
+{
+  "source": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+  "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
+  "runtime_observed": false,
+  "rows": [
+    {
+      "owner": "Brix.Engine.Blocks.DefaultVoxelDisplayDataGenerator",
+      "methods": [
+        {
+          "name": "ResolveDamageMaterial",
+          "signature": "20011d1265129390",
+          "rva": 478952
+        }
+      ]
+    },
+    {
+      "owner": "Brix.Engine.Voxel",
+      "methods": [
+        {
+          "name": "GetSurfaceType",
+          "signature": "000111979411883d",
+          "rva": 603068
+        },
+        {
+          "name": "GetSurfaceName",
+          "signature": "00010e119794",
+          "rva": 603196
+        },
+        {
+          "name": "GetSurfaceName",
+          "signature": "00010e11883d",
+          "rva": 603220
+        },
+        {
+          "name": "ComputeSurfaceHeightFromNiveaux",
+          "signature": "00030c080c0c",
+          "rva": 603624
+        },
+        {
+          "name": "ComputeSurfaceHeightFromNiveauxWithCenter",
+          "signature": "00030c080c0c",
+          "rva": 603868
+        }
+      ]
+    },
+    {
+      "owner": "Brix.Pathfinding.Test.TerrainPathNode",
+      "methods": [
+        {
+          "name": "GetSurfaceHeightDelta",
+          "signature": "20020c0c0c",
+          "rva": 819212
+        }
+      ]
+    },
+    {
+      "owner": ".VoxelMeshInfo",
+      "methods": [
+        {
+          "name": "GetUv",
+          "signature": "2002011011809908",
+          "rva": 1457368
+        }
+      ]
+    }
+  ]
+}

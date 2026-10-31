@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "origin": "installed_lua_terrain_enum_binding_metadata",
+  "runtime_observed": false,
+  "methods": {
+    "Brix.Lua.LuaLibs::BigLib": {
+      "rva": 1568600,
+      "facts": {
+        "assignment": "script.Globals[TerrainType] = _enumTerrainType.CreateDynValue()",
+        "target_table": "MoonSharp.Interpreter.Script.get_Globals",
+        "runtime_observed": false
+      }
+    },
+    "Brix.Lua.LuaLibs::.cctor": {
+      "rva": 1567160,
+      "facts": {
+        "descriptor_field": "Brix.Lua.LuaLibs::_enumTerrainType",
+        "runtime_observed": false
+      }
+    }
+  },
+  "notes": [
+    "Complete BigLib and initializer flows verified, plus three independent generic type signatures and all enum constants.",
+    "This proves the assignment present in BigLib and its descriptor enum; no Lua/script/game methods were run.",
+    "Does not establish that every script uses BigLib, later globals are unchanged, or enum values map to a rendered atlas tile."
+  ],
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+      "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+    }
+  ],
+  "generic_bindings": {
+    "field": {
+      "descriptor": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1",
+      "enum": "Brix.Engine.VoxelTerrainType"
+    },
+    "constructor": {
+      "descriptor": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1",
+      "enum": "Brix.Engine.VoxelTerrainType"
+    },
+    "value_creation": {
+      "descriptor": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1",
+      "enum": "Brix.Engine.VoxelTerrainType"
+    }
+  },
+  "enum_values": {
+    "Empty": 0,
+    "Grass": 2,
+    "Snow": 3,
+    "Sand": 4,
+    "Pavement": 5,
+    "Earth": 6,
+    "ThickGrass": 7,
+    "Stone": 8,
+    "Clover": 9,
+    "Internal": 255,
+    "Brick": 1,
+    "BlueCrystal": 38,
+    "OrangeCrystal": 44,
+    "Iron": 54,
+    "BlueCrystalCrust": 55,
+    "OrangeCrystalCrust": 57,
+    "IronCrust": 59
+  },
+  "target_game_version_verified": false,
+  "all_lua_instances_use_biglib": null,
+  "later_global_overrides": null,
+  "enum_to_rendered_uv_mapping": null
+}

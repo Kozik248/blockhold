@@ -1,0 +1,40 @@
+{
+  "completed": true,
+  "passed": true,
+  "new_python_tests": 16,
+  "all_python_tests": 721,
+  "reference_reports": 38,
+  "reference_sources": 80,
+  "biomes": 3,
+  "shared_shaders": 1,
+  "shader_properties": 10,
+  "texture_metadata_links": 15,
+  "texture_dimensions": [
+    2048,
+    2048
+  ],
+  "texture_mips": 12,
+  "texture_format": "DXT5",
+  "serialized_uv_transforms": [
+    [
+      0.0625,
+      -0.0625,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "serialized_bundle_version": "1.0",
+  "unity_version": "5.6.5f1",
+  "game_version": null,
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "source_and_report_recheck_identical": true,
+  "evidence_sha256": "1d2252d2fa3a6f7b3591467ab2dbf64324bb3889cfa33c47ca1c17610c3aa0fd",
+  "whole_plan_completed": false
+}

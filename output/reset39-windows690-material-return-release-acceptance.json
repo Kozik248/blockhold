@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 690,
+  "cpu_checks": 140,
+  "gpu_checks": 155,
+  "old114_cpu_127_gpu_checks_preserved": true,
+  "pack_entries": 376,
+  "normal_boot_frames": 12,
+  "reviewed_images": 14,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\reset38-windows690-material-return-v2.zip",
+    "sha256": "413c36f9c4acd499b1a8714115961f3d1727dc99db75339af7e3f787b231f505",
+    "bytes": 40493117
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\build-manifest.json",
+  "evidence_sha256": "e9fbbef258379561e2eafa835075d4b0098e762663d93636f9cd1944b24c58fe",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

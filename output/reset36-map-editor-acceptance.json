@@ -1,0 +1,69 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 669,
+  "cpu_suites": 5,
+  "gpu_suites": 3,
+  "summaries": {
+    "reset36-map-editor-ui-red:map_editor_tools_test.gd": [
+      "FAIL: map editor authoring controls (1 checks, 1 failures).",
+      "FAIL: ordinary editor integrates full map authoring controls"
+    ],
+    "reset36-map-editor-ui-green:map_editor_tools_test.gd": [
+      "PASS: map editor authoring controls (11 checks, 0 failures)."
+    ],
+    "reset36-map-editor-ui-green:terrain_file_ui_test.gd": [
+      "PASS: terrain file UI contract (10 checks, 0 failures)."
+    ],
+    "reset36-map-editor-ui-green:map_draft_test.gd": [
+      "PASS: combined map authoring draft (22 checks, 0 failures)."
+    ],
+    "reset36-map-editor-ui-green:map_project_test.gd": [
+      "PASS: portable map project (37 checks, 0 failures)."
+    ],
+    "reset36-map-editor-ui-green:game_flow_test.gd": [
+      "PASS: game flow (48 checks, 0 failures)."
+    ],
+    "reset36-map-editor-ui-green:terrain_editor_input_test.gd": [
+      "PASS: terrain editor native input (102 checks, 0 failures)."
+    ],
+    "reset36-map-editor-ui-green:terrain_file_input_test.gd": [
+      "PASS: terrain file native input (74 checks, 0 failures)."
+    ],
+    "reset36-map-editor-native:map_editor_tools_test.gd": [
+      "PASS: map editor authoring controls (11 checks, 0 failures)."
+    ],
+    "reset36-map-editor-native:terrain_file_ui_test.gd": [
+      "PASS: terrain file UI contract (10 checks, 0 failures)."
+    ],
+    "reset36-map-editor-native:map_draft_test.gd": [
+      "PASS: combined map authoring draft (24 checks, 0 failures)."
+    ],
+    "reset36-map-editor-native:map_project_test.gd": [
+      "PASS: portable map project (37 checks, 0 failures)."
+    ],
+    "reset36-map-editor-native:game_flow_test.gd": [
+      "PASS: game flow (48 checks, 0 failures)."
+    ],
+    "reset36-map-editor-native:map_editor_input_test.gd": [
+      "FAIL: full map editor native input (100 checks, 26 failures)."
+    ],
+    "reset36-map-editor-native:terrain_editor_input_test.gd": [
+      "PASS: terrain editor native input (102 checks, 0 failures)."
+    ],
+    "reset36-map-editor-native:terrain_file_input_test.gd": [
+      "PASS: terrain file native input (74 checks, 0 failures)."
+    ],
+    "reset36-map-editor-popup:map_editor_input_test.gd": [
+      "PASS: full map editor native input (120 checks, 0 failures)."
+    ]
+  },
+  "reviewed_images": 18,
+  "evidence_sha256": "8de69134742d3ea739a8183ed76d6fb8326ddf34a66c7803d2c6baf5df672321",
+  "source_archive_sha256": "f80675172677d5958e65ec8c3a62c7215defb6a882ea19dd3da7d50d612aa306",
+  "native_project_markers_save_load": true,
+  "legacy_terrain_import": true,
+  "name_field_grouping_followup_at150": true,
+  "editor_test_return_workflow": false,
+  "whole_plan_completed": false
+}

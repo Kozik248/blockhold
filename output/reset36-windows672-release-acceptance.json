@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 672,
+  "cpu_checks": 101,
+  "gpu_checks": 112,
+  "pack_entries": 366,
+  "normal_boot_frames": 12,
+  "reviewed_images": 10,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\reset36-windows672-map-project-v2.zip",
+    "sha256": "dbd458161b916fc1d947a27e144c99f2d961019c345169e202bb615879a9d6dc",
+    "bytes": 40464805
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset36-windows672-map-project-v2\\build-manifest.json",
+  "evidence_sha256": "1638fad24f4283ce577750a5da65aaa6c598f22824257c0f6fb1da61865280b8",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

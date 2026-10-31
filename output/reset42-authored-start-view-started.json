@@ -1,0 +1,14 @@
+{
+  "controller_pid": 110900,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\.godot\\run_reset42_authored_start_view.py"
+  ],
+  "started_utc": "2026-10-30T12:19:02.749678+00:00",
+  "manifest": "output\\reset42-authored-start-view-manifest.json",
+  "script_sha256": "592034e2c91718e5fbdbbae656261a820cf66d705566f39802bcdfbba4ed9654",
+  "completed": false
+}

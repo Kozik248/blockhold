@@ -1,0 +1,112 @@
+{
+  "Brix.Input.WorldEditor.BrushSettings": {
+    "base": "System.Object",
+    "fields": [
+      {
+        "name": "sizeRatio",
+        "signature": "060c"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "virtual": false,
+        "new_slot": false,
+        "final": false,
+        "static": false
+      },
+      {
+        "name": "get_defaultSizeRatio",
+        "signature": "20000c",
+        "virtual": true,
+        "new_slot": true,
+        "final": false,
+        "static": false
+      },
+      {
+        "name": "get_maxSize",
+        "signature": "200008",
+        "virtual": true,
+        "new_slot": true,
+        "final": false,
+        "static": false
+      },
+      {
+        "name": "get_minSize",
+        "signature": "200008",
+        "virtual": true,
+        "new_slot": true,
+        "final": false,
+        "static": false
+      },
+      {
+        "name": "get_Size",
+        "signature": "20000c",
+        "virtual": true,
+        "new_slot": true,
+        "final": false,
+        "static": false
+      },
+      {
+        "name": "set_Size",
+        "signature": "2001010c",
+        "virtual": true,
+        "new_slot": true,
+        "final": false,
+        "static": false
+      },
+      {
+        "name": "get_ConvertedSize",
+        "signature": "200008",
+        "virtual": true,
+        "new_slot": true,
+        "final": false,
+        "static": false
+      },
+      {
+        "name": "get_SliderString",
+        "signature": "20000e",
+        "virtual": true,
+        "new_slot": true,
+        "final": false,
+        "static": false
+      }
+    ]
+  },
+  "Brix.Input.WorldEditor.GrassBrushSettings": {
+    "base": "Brix.Input.WorldEditor.BrushSettings",
+    "fields": [
+      {
+        "name": "terrainType",
+        "signature": "0608"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "signature": "200001",
+        "virtual": false,
+        "new_slot": false,
+        "final": false,
+        "static": false
+      },
+      {
+        "name": "get_TerrainType",
+        "signature": "200008",
+        "virtual": true,
+        "new_slot": true,
+        "final": true,
+        "static": false
+      },
+      {
+        "name": "set_TerrainType",
+        "signature": "20010108",
+        "virtual": true,
+        "new_slot": true,
+        "final": true,
+        "static": false
+      }
+    ]
+  }
+}

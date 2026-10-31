@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "passed": true,
+  "new_python_tests": 12,
+  "all_python_tests": 733,
+  "reference_reports": 39,
+  "reference_sources": 80,
+  "methods_verified": 3,
+  "storage": "Byte",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "source_and_report_recheck_identical": true,
+  "enum_to_packed_type_mapping": null,
+  "actual_runtime_mode": null,
+  "texture_pixel_layout": null,
+  "evidence_sha256": "c5991e7eb9800cc5081a66e4905e2b9314f30b0cd6bd1b219f39ee236d501303",
+  "whole_plan_completed": false
+}

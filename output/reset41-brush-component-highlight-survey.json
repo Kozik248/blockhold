@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Input.WorldEditor.BrushComponent::UpdateBrushHighlight": {
+      "rva": 1413668,
+      "facts": [
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.Picking::Instance",
+          "offset": 12
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.Picking::BrushHighlight",
+          "offset": 17
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 22
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.PickerComponent::get_Active",
+          "offset": 23,
+          "signature": "200002"
+        },
+        {
+          "op": "brfalse",
+          "value": 44,
+          "offset": 28
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 33
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.PickerComponent::get_StandBy",
+          "offset": 34,
+          "signature": "200002"
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 39
+        },
+        {
+          "op": "ceq",
+          "value": null,
+          "offset": 40
+        },
+        {
+          "op": "br.s",
+          "value": 45,
+          "offset": 42
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 44
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::active",
+          "offset": 45
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.Picking::Instance",
+          "offset": 50
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.Picking::BrushHighlight",
+          "offset": 55
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 60
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.BrushComponent::get_brushSettings",
+          "offset": 61,
+          "signature": "200012b024"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_ConvertedSize",
+          "offset": 66,
+          "signature": "200008"
+        },
+        {
+          "op": "conv.r4",
+          "value": null,
+          "offset": 71
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::set_Size",
+          "offset": 72,
+          "signature": "2001010c"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 77
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

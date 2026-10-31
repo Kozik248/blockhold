@@ -1,0 +1,2483 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    ".UIGameObserver::lua_GetTerrainBrushSettings": {
+      "rva": 1859824,
+      "facts": [
+        {
+          "op": "call",
+          "value": "Brix.UI.Builder.Menu.WeTerrain::GetLuaBrushSettings",
+          "offset": 1,
+          "signature": "0000118809"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 6
+        }
+      ]
+    },
+    ".UIGameObserver::lua_SetTerrainBrushSettings": {
+      "rva": 1859832,
+      "facts": [
+        {
+          "op": "ldarga.s",
+          "value": 1,
+          "offset": 12
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "ldc.i4.1",
+          "value": null,
+          "offset": 15
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.CallbackArguments::RawGet",
+          "offset": 16,
+          "signature": "20021188090802"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 22
+        },
+        {
+          "op": "call",
+          "value": "Brix.UI.Builder.Menu.WeTerrain::SetLuaBrushSettings",
+          "offset": 23,
+          "signature": "000101118809"
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Void",
+          "offset": 28,
+          "signature": "0000118809"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 33
+        }
+      ]
+    },
+    "Brix.UI.Builder.Menu.WeTerrain::GetLuaBrushSettings": {
+      "rva": 1802980,
+      "facts": [
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 12,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 17
+        },
+        {
+          "op": "ldloca.s",
+          "value": 0,
+          "offset": 18
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 20,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 25
+        },
+        {
+          "op": "call",
+          "value": "Brix.UI.Builder.Menu.WeTerrain::GetBrushSettings",
+          "offset": 26,
+          "signature": "000012b024"
+        },
+        {
+          "op": "stloc.2",
+          "value": null,
+          "offset": 31
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 32
+        },
+        {
+          "op": "brtrue",
+          "value": 40,
+          "offset": 33
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 38
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 39
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 40
+        },
+        {
+          "op": "brfalse",
+          "value": 118,
+          "offset": 41
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 46
+        },
+        {
+          "op": "stloc.3",
+          "value": null,
+          "offset": 47
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 48,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.s",
+          "value": 5,
+          "offset": 53
+        },
+        {
+          "op": "ldloca.s",
+          "value": 5,
+          "offset": 55
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 57,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.s",
+          "value": 4,
+          "offset": 62
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 64
+        },
+        {
+          "op": "ldstr",
+          "value": "size",
+          "offset": 65
+        },
+        {
+          "op": "ldloc.s",
+          "value": 4,
+          "offset": 70
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 72,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 4,
+          "offset": 77
+        },
+        {
+          "op": "ldstr",
+          "value": "size",
+          "offset": 79
+        },
+        {
+          "op": "ldloc.3",
+          "value": null,
+          "offset": 84
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ISize::get_Size",
+          "offset": 85,
+          "signature": "20000c"
+        },
+        {
+          "op": "box",
+          "value": "System.Single",
+          "offset": 90
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 95,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 4,
+          "offset": 100
+        },
+        {
+          "op": "ldstr",
+          "value": "sizeString",
+          "offset": 102
+        },
+        {
+          "op": "ldloc.3",
+          "value": null,
+          "offset": 107
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ISize::get_SliderString",
+          "offset": 108,
+          "signature": "20000e"
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 113,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 118
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IIntensity",
+          "offset": 119
+        },
+        {
+          "op": "brfalse",
+          "value": 190,
+          "offset": 124
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 129
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IIntensity",
+          "offset": 130
+        },
+        {
+          "op": "stloc.s",
+          "value": 6,
+          "offset": 135
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 137,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.s",
+          "value": 8,
+          "offset": 142
+        },
+        {
+          "op": "ldloca.s",
+          "value": 8,
+          "offset": 144
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 146,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.s",
+          "value": 7,
+          "offset": 151
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 153
+        },
+        {
+          "op": "ldstr",
+          "value": "intensity",
+          "offset": 154
+        },
+        {
+          "op": "ldloc.s",
+          "value": 7,
+          "offset": 159
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 161,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 7,
+          "offset": 166
+        },
+        {
+          "op": "ldstr",
+          "value": "intensity",
+          "offset": 168
+        },
+        {
+          "op": "ldloc.s",
+          "value": 6,
+          "offset": 173
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.IIntensity::get_Intensity",
+          "offset": 175,
+          "signature": "20000c"
+        },
+        {
+          "op": "box",
+          "value": "System.Single",
+          "offset": 180
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 185,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 190
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ICreateIsland",
+          "offset": 191
+        },
+        {
+          "op": "brfalse",
+          "value": 310,
+          "offset": 196
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 201
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ICreateIsland",
+          "offset": 202
+        },
+        {
+          "op": "stloc.s",
+          "value": 9,
+          "offset": 207
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 209,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.s",
+          "value": 11,
+          "offset": 214
+        },
+        {
+          "op": "ldloca.s",
+          "value": 11,
+          "offset": 216
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 218,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.s",
+          "value": 10,
+          "offset": 223
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 225
+        },
+        {
+          "op": "ldstr",
+          "value": "createIsland",
+          "offset": 226
+        },
+        {
+          "op": "ldloc.s",
+          "value": 10,
+          "offset": 231
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 233,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 10,
+          "offset": 238
+        },
+        {
+          "op": "ldstr",
+          "value": "dontCreate",
+          "offset": 240
+        },
+        {
+          "op": "ldloc.s",
+          "value": 9,
+          "offset": 245
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ICreateIsland::get_DontCreate",
+          "offset": 247,
+          "signature": "200002"
+        },
+        {
+          "op": "box",
+          "value": "System.Boolean",
+          "offset": 252
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 257,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 10,
+          "offset": 262
+        },
+        {
+          "op": "ldstr",
+          "value": "dontLower",
+          "offset": 264
+        },
+        {
+          "op": "ldloc.s",
+          "value": 9,
+          "offset": 269
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ICreateIsland::get_DontLower",
+          "offset": 271,
+          "signature": "200002"
+        },
+        {
+          "op": "box",
+          "value": "System.Boolean",
+          "offset": 276
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 281,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 10,
+          "offset": 286
+        },
+        {
+          "op": "ldstr",
+          "value": "dontRaise",
+          "offset": 288
+        },
+        {
+          "op": "ldloc.s",
+          "value": 9,
+          "offset": 293
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ICreateIsland::get_DontRaise",
+          "offset": 295,
+          "signature": "200002"
+        },
+        {
+          "op": "box",
+          "value": "System.Boolean",
+          "offset": 300
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 305,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 310
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ILockHeight",
+          "offset": 311
+        },
+        {
+          "op": "brfalse",
+          "value": 382,
+          "offset": 316
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 321
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ILockHeight",
+          "offset": 322
+        },
+        {
+          "op": "stloc.s",
+          "value": 12,
+          "offset": 327
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 329,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.s",
+          "value": 14,
+          "offset": 334
+        },
+        {
+          "op": "ldloca.s",
+          "value": 14,
+          "offset": 336
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 338,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.s",
+          "value": 13,
+          "offset": 343
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 345
+        },
+        {
+          "op": "ldstr",
+          "value": "lockHeight",
+          "offset": 346
+        },
+        {
+          "op": "ldloc.s",
+          "value": 13,
+          "offset": 351
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 353,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 13,
+          "offset": 358
+        },
+        {
+          "op": "ldstr",
+          "value": "lockHeight",
+          "offset": 360
+        },
+        {
+          "op": "ldloc.s",
+          "value": 12,
+          "offset": 365
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ILockHeight::get_LockHeight",
+          "offset": 367,
+          "signature": "200002"
+        },
+        {
+          "op": "box",
+          "value": "System.Boolean",
+          "offset": 372
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 377,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 382
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ITerrainType",
+          "offset": 383
+        },
+        {
+          "op": "brfalse",
+          "value": 454,
+          "offset": 388
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 393
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ITerrainType",
+          "offset": 394
+        },
+        {
+          "op": "stloc.s",
+          "value": 15,
+          "offset": 399
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 401,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.s",
+          "value": 17,
+          "offset": 406
+        },
+        {
+          "op": "ldloca.s",
+          "value": 17,
+          "offset": 408
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 410,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.s",
+          "value": 16,
+          "offset": 415
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 417
+        },
+        {
+          "op": "ldstr",
+          "value": "terrainType",
+          "offset": 418
+        },
+        {
+          "op": "ldloc.s",
+          "value": 16,
+          "offset": 423
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 425,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 16,
+          "offset": 430
+        },
+        {
+          "op": "ldstr",
+          "value": "terrainType",
+          "offset": 432
+        },
+        {
+          "op": "ldloc.s",
+          "value": 15,
+          "offset": 437
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ITerrainType::get_TerrainType",
+          "offset": 439,
+          "signature": "200008"
+        },
+        {
+          "op": "box",
+          "value": "System.Int32",
+          "offset": 444
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 449,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 454
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IPlantType",
+          "offset": 455
+        },
+        {
+          "op": "brfalse",
+          "value": 526,
+          "offset": 460
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 465
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IPlantType",
+          "offset": 466
+        },
+        {
+          "op": "stloc.s",
+          "value": 18,
+          "offset": 471
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 473,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.s",
+          "value": 20,
+          "offset": 478
+        },
+        {
+          "op": "ldloca.s",
+          "value": 20,
+          "offset": 480
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 482,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.s",
+          "value": 19,
+          "offset": 487
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 489
+        },
+        {
+          "op": "ldstr",
+          "value": "plantType",
+          "offset": 490
+        },
+        {
+          "op": "ldloc.s",
+          "value": 19,
+          "offset": 495
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 497,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 19,
+          "offset": 502
+        },
+        {
+          "op": "ldstr",
+          "value": "plantType",
+          "offset": 504
+        },
+        {
+          "op": "ldloc.s",
+          "value": 18,
+          "offset": 509
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.IPlantType::get_PlantType",
+          "offset": 511,
+          "signature": "200008"
+        },
+        {
+          "op": "box",
+          "value": "System.Int32",
+          "offset": 516
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 521,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 526
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IDistanceToEdge",
+          "offset": 527
+        },
+        {
+          "op": "brfalse",
+          "value": 598,
+          "offset": 532
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 537
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IDistanceToEdge",
+          "offset": 538
+        },
+        {
+          "op": "stloc.s",
+          "value": 21,
+          "offset": 543
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 545,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.s",
+          "value": 23,
+          "offset": 550
+        },
+        {
+          "op": "ldloca.s",
+          "value": 23,
+          "offset": 552
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 554,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.s",
+          "value": 22,
+          "offset": 559
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 561
+        },
+        {
+          "op": "ldstr",
+          "value": "distanceToEdge",
+          "offset": 562
+        },
+        {
+          "op": "ldloc.s",
+          "value": 22,
+          "offset": 567
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 569,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 22,
+          "offset": 574
+        },
+        {
+          "op": "ldstr",
+          "value": "distanceToEdge",
+          "offset": 576
+        },
+        {
+          "op": "ldloc.s",
+          "value": 21,
+          "offset": 581
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.IDistanceToEdge::get_DistanceToEdge",
+          "offset": 583,
+          "signature": "200008"
+        },
+        {
+          "op": "box",
+          "value": "System.Int32",
+          "offset": 588
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 593,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 598
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ILevelOverride",
+          "offset": 599
+        },
+        {
+          "op": "brfalse",
+          "value": 694,
+          "offset": 604
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 609
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ILevelOverride",
+          "offset": 610
+        },
+        {
+          "op": "stloc.s",
+          "value": 24,
+          "offset": 615
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 617,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.s",
+          "value": 26,
+          "offset": 622
+        },
+        {
+          "op": "ldloca.s",
+          "value": 26,
+          "offset": 624
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 626,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.s",
+          "value": 25,
+          "offset": 631
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 633
+        },
+        {
+          "op": "ldstr",
+          "value": "levelOverride",
+          "offset": 634
+        },
+        {
+          "op": "ldloc.s",
+          "value": 25,
+          "offset": 639
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 641,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 25,
+          "offset": 646
+        },
+        {
+          "op": "ldstr",
+          "value": "levelOverride",
+          "offset": 648
+        },
+        {
+          "op": "ldloc.s",
+          "value": 24,
+          "offset": 653
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ILevelOverride::get_LevelOverride",
+          "offset": 655,
+          "signature": "200008"
+        },
+        {
+          "op": "box",
+          "value": "System.Int32",
+          "offset": 660
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 665,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 25,
+          "offset": 670
+        },
+        {
+          "op": "ldstr",
+          "value": "useLevelOverride",
+          "offset": 672
+        },
+        {
+          "op": "ldloc.s",
+          "value": 24,
+          "offset": 677
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ILevelOverride::get_UseLevelOverride",
+          "offset": 679,
+          "signature": "200002"
+        },
+        {
+          "op": "box",
+          "value": "System.Boolean",
+          "offset": 684
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 689,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 694
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IValidate",
+          "offset": 695
+        },
+        {
+          "op": "brfalse",
+          "value": 785,
+          "offset": 700
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 705
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IValidate",
+          "offset": 706
+        },
+        {
+          "op": "stloc.s",
+          "value": 27,
+          "offset": 711
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewPrimeTable",
+          "offset": 713,
+          "signature": "0000118809"
+        },
+        {
+          "op": "stloc.s",
+          "value": 29,
+          "offset": 718
+        },
+        {
+          "op": "ldloca.s",
+          "value": 29,
+          "offset": 720
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 722,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.s",
+          "value": 28,
+          "offset": 727
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 729
+        },
+        {
+          "op": "ldstr",
+          "value": "validate",
+          "offset": 730
+        },
+        {
+          "op": "ldloc.s",
+          "value": 28,
+          "offset": 735
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 737,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 28,
+          "offset": 742
+        },
+        {
+          "op": "ldstr",
+          "value": "validate",
+          "offset": 744
+        },
+        {
+          "op": "ldloc.s",
+          "value": 27,
+          "offset": 749
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.IValidate::get_Validate",
+          "offset": 751,
+          "signature": "200002"
+        },
+        {
+          "op": "box",
+          "value": "System.Boolean",
+          "offset": 756
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 761,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 28,
+          "offset": 766
+        },
+        {
+          "op": "ldstr",
+          "value": "validationName",
+          "offset": 768
+        },
+        {
+          "op": "ldloc.s",
+          "value": 27,
+          "offset": 773
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.IValidate::get_ValidationName",
+          "offset": 775,
+          "signature": "20000e"
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::set_Item",
+          "offset": 780,
+          "signature": "2002011c1c"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 785
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 786
+        }
+      ]
+    },
+    "Brix.UI.Builder.Menu.WeTerrain::SetLuaBrushSettings": {
+      "rva": 1803768,
+      "facts": [
+        {
+          "op": "call",
+          "value": "Brix.UI.Builder.Menu.WeTerrain::GetBrushSettings",
+          "offset": 12,
+          "signature": "000012b024"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 17
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 18
+        },
+        {
+          "op": "brtrue",
+          "value": 25,
+          "offset": 19
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 24
+        },
+        {
+          "op": "ldarga.s",
+          "value": 0,
+          "offset": 25
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 27,
+          "signature": "2000128801"
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 32
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 33
+        },
+        {
+          "op": "brfalse",
+          "value": 86,
+          "offset": 34
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 39
+        },
+        {
+          "op": "stloc.2",
+          "value": null,
+          "offset": 40
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 41
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 42
+        },
+        {
+          "op": "ldstr",
+          "value": "size",
+          "offset": 43
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 48,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.3",
+          "value": null,
+          "offset": 53
+        },
+        {
+          "op": "ldloca.s",
+          "value": 3,
+          "offset": 54
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 56,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "size",
+          "offset": 61
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 66,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 4,
+          "offset": 71
+        },
+        {
+          "op": "ldloca.s",
+          "value": 4,
+          "offset": 73
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Number",
+          "offset": 75,
+          "signature": "20000d"
+        },
+        {
+          "op": "conv.r4",
+          "value": null,
+          "offset": 80
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ISize::set_Size",
+          "offset": 81,
+          "signature": "2001010c"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 86
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IIntensity",
+          "offset": 87
+        },
+        {
+          "op": "brfalse",
+          "value": 152,
+          "offset": 92
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 97
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IIntensity",
+          "offset": 98
+        },
+        {
+          "op": "stloc.s",
+          "value": 5,
+          "offset": 103
+        },
+        {
+          "op": "ldloc.s",
+          "value": 5,
+          "offset": 105
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 107
+        },
+        {
+          "op": "ldstr",
+          "value": "intensity",
+          "offset": 108
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 113,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 6,
+          "offset": 118
+        },
+        {
+          "op": "ldloca.s",
+          "value": 6,
+          "offset": 120
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 122,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "intensity",
+          "offset": 127
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 132,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 7,
+          "offset": 137
+        },
+        {
+          "op": "ldloca.s",
+          "value": 7,
+          "offset": 139
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Number",
+          "offset": 141,
+          "signature": "20000d"
+        },
+        {
+          "op": "conv.r4",
+          "value": null,
+          "offset": 146
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.IIntensity::set_Intensity",
+          "offset": 147,
+          "signature": "2001010c"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 152
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ICreateIsland",
+          "offset": 153
+        },
+        {
+          "op": "brfalse",
+          "value": 309,
+          "offset": 158
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 163
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ICreateIsland",
+          "offset": 164
+        },
+        {
+          "op": "stloc.s",
+          "value": 8,
+          "offset": 169
+        },
+        {
+          "op": "ldloc.s",
+          "value": 8,
+          "offset": 171
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 173
+        },
+        {
+          "op": "ldstr",
+          "value": "createIsland",
+          "offset": 174
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 179,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 9,
+          "offset": 184
+        },
+        {
+          "op": "ldloca.s",
+          "value": 9,
+          "offset": 186
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 188,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "dontCreate",
+          "offset": 193
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 198,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 10,
+          "offset": 203
+        },
+        {
+          "op": "ldloca.s",
+          "value": 10,
+          "offset": 205
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Boolean",
+          "offset": 207,
+          "signature": "200002"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ICreateIsland::set_DontCreate",
+          "offset": 212,
+          "signature": "20010102"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 8,
+          "offset": 217
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 219
+        },
+        {
+          "op": "ldstr",
+          "value": "createIsland",
+          "offset": 220
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 225,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 11,
+          "offset": 230
+        },
+        {
+          "op": "ldloca.s",
+          "value": 11,
+          "offset": 232
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 234,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "dontLower",
+          "offset": 239
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 244,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 12,
+          "offset": 249
+        },
+        {
+          "op": "ldloca.s",
+          "value": 12,
+          "offset": 251
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Boolean",
+          "offset": 253,
+          "signature": "200002"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ICreateIsland::set_DontLower",
+          "offset": 258,
+          "signature": "20010102"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 8,
+          "offset": 263
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 265
+        },
+        {
+          "op": "ldstr",
+          "value": "createIsland",
+          "offset": 266
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 271,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 13,
+          "offset": 276
+        },
+        {
+          "op": "ldloca.s",
+          "value": 13,
+          "offset": 278
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 280,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "dontRaise",
+          "offset": 285
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 290,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 14,
+          "offset": 295
+        },
+        {
+          "op": "ldloca.s",
+          "value": 14,
+          "offset": 297
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Boolean",
+          "offset": 299,
+          "signature": "200002"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ICreateIsland::set_DontRaise",
+          "offset": 304,
+          "signature": "20010102"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 309
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ILockHeight",
+          "offset": 310
+        },
+        {
+          "op": "brfalse",
+          "value": 374,
+          "offset": 315
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 320
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ILockHeight",
+          "offset": 321
+        },
+        {
+          "op": "stloc.s",
+          "value": 15,
+          "offset": 326
+        },
+        {
+          "op": "ldloc.s",
+          "value": 15,
+          "offset": 328
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 330
+        },
+        {
+          "op": "ldstr",
+          "value": "lockHeight",
+          "offset": 331
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 336,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 16,
+          "offset": 341
+        },
+        {
+          "op": "ldloca.s",
+          "value": 16,
+          "offset": 343
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 345,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "lockHeight",
+          "offset": 350
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 355,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 17,
+          "offset": 360
+        },
+        {
+          "op": "ldloca.s",
+          "value": 17,
+          "offset": 362
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Boolean",
+          "offset": 364,
+          "signature": "200002"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ILockHeight::set_LockHeight",
+          "offset": 369,
+          "signature": "20010102"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 374
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ITerrainType",
+          "offset": 375
+        },
+        {
+          "op": "brfalse",
+          "value": 440,
+          "offset": 380
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 385
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ITerrainType",
+          "offset": 386
+        },
+        {
+          "op": "stloc.s",
+          "value": 18,
+          "offset": 391
+        },
+        {
+          "op": "ldloc.s",
+          "value": 18,
+          "offset": 393
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 395
+        },
+        {
+          "op": "ldstr",
+          "value": "terrainType",
+          "offset": 396
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 401,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 19,
+          "offset": 406
+        },
+        {
+          "op": "ldloca.s",
+          "value": 19,
+          "offset": 408
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 410,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "terrainType",
+          "offset": 415
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 420,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 20,
+          "offset": 425
+        },
+        {
+          "op": "ldloca.s",
+          "value": 20,
+          "offset": 427
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Number",
+          "offset": 429,
+          "signature": "20000d"
+        },
+        {
+          "op": "conv.i4",
+          "value": null,
+          "offset": 434
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ITerrainType::set_TerrainType",
+          "offset": 435,
+          "signature": "20010108"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 440
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IPlantType",
+          "offset": 441
+        },
+        {
+          "op": "brfalse",
+          "value": 506,
+          "offset": 446
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 451
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IPlantType",
+          "offset": 452
+        },
+        {
+          "op": "stloc.s",
+          "value": 21,
+          "offset": 457
+        },
+        {
+          "op": "ldloc.s",
+          "value": 21,
+          "offset": 459
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 461
+        },
+        {
+          "op": "ldstr",
+          "value": "plantType",
+          "offset": 462
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 467,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 22,
+          "offset": 472
+        },
+        {
+          "op": "ldloca.s",
+          "value": 22,
+          "offset": 474
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 476,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "plantType",
+          "offset": 481
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 486,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 23,
+          "offset": 491
+        },
+        {
+          "op": "ldloca.s",
+          "value": 23,
+          "offset": 493
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Number",
+          "offset": 495,
+          "signature": "20000d"
+        },
+        {
+          "op": "conv.i4",
+          "value": null,
+          "offset": 500
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.IPlantType::set_PlantType",
+          "offset": 501,
+          "signature": "20010108"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 506
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IDistanceToEdge",
+          "offset": 507
+        },
+        {
+          "op": "brfalse",
+          "value": 572,
+          "offset": 512
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 517
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IDistanceToEdge",
+          "offset": 518
+        },
+        {
+          "op": "stloc.s",
+          "value": 24,
+          "offset": 523
+        },
+        {
+          "op": "ldloc.s",
+          "value": 24,
+          "offset": 525
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 527
+        },
+        {
+          "op": "ldstr",
+          "value": "distanceToEdge",
+          "offset": 528
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 533,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 25,
+          "offset": 538
+        },
+        {
+          "op": "ldloca.s",
+          "value": 25,
+          "offset": 540
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 542,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "distanceToEdge",
+          "offset": 547
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 552,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 26,
+          "offset": 557
+        },
+        {
+          "op": "ldloca.s",
+          "value": 26,
+          "offset": 559
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Number",
+          "offset": 561,
+          "signature": "20000d"
+        },
+        {
+          "op": "conv.i4",
+          "value": null,
+          "offset": 566
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.IDistanceToEdge::set_DistanceToEdge",
+          "offset": 567,
+          "signature": "20010108"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 572
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ILevelOverride",
+          "offset": 573
+        },
+        {
+          "op": "brfalse",
+          "value": 684,
+          "offset": 578
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 583
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.ILevelOverride",
+          "offset": 584
+        },
+        {
+          "op": "stloc.s",
+          "value": 27,
+          "offset": 589
+        },
+        {
+          "op": "ldloc.s",
+          "value": 27,
+          "offset": 591
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 593
+        },
+        {
+          "op": "ldstr",
+          "value": "levelOverride",
+          "offset": 594
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 599,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 28,
+          "offset": 604
+        },
+        {
+          "op": "ldloca.s",
+          "value": 28,
+          "offset": 606
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 608,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "levelOverride",
+          "offset": 613
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 618,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 29,
+          "offset": 623
+        },
+        {
+          "op": "ldloca.s",
+          "value": 29,
+          "offset": 625
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Number",
+          "offset": 627,
+          "signature": "20000d"
+        },
+        {
+          "op": "conv.i4",
+          "value": null,
+          "offset": 632
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ILevelOverride::set_LevelOverride",
+          "offset": 633,
+          "signature": "20010108"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 27,
+          "offset": 638
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 640
+        },
+        {
+          "op": "ldstr",
+          "value": "levelOverride",
+          "offset": 641
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 646,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 30,
+          "offset": 651
+        },
+        {
+          "op": "ldloca.s",
+          "value": 30,
+          "offset": 653
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 655,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "useLevelOverride",
+          "offset": 660
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 665,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 31,
+          "offset": 670
+        },
+        {
+          "op": "ldloca.s",
+          "value": 31,
+          "offset": 672
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Boolean",
+          "offset": 674,
+          "signature": "200002"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.ILevelOverride::set_UseLevelOverride",
+          "offset": 679,
+          "signature": "20010102"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 684
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IValidate",
+          "offset": 685
+        },
+        {
+          "op": "brfalse",
+          "value": 749,
+          "offset": 690
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 695
+        },
+        {
+          "op": "isinst",
+          "value": "Brix.Input.WorldEditor.IValidate",
+          "offset": 696
+        },
+        {
+          "op": "stloc.s",
+          "value": 32,
+          "offset": 701
+        },
+        {
+          "op": "ldloc.s",
+          "value": 32,
+          "offset": 703
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 705
+        },
+        {
+          "op": "ldstr",
+          "value": "validate",
+          "offset": 706
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 711,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 33,
+          "offset": 716
+        },
+        {
+          "op": "ldloca.s",
+          "value": 33,
+          "offset": 718
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Table",
+          "offset": 720,
+          "signature": "2000128801"
+        },
+        {
+          "op": "ldstr",
+          "value": "validate",
+          "offset": 725
+        },
+        {
+          "op": "callvirt",
+          "value": "MoonSharp.Interpreter.Table::Get",
+          "offset": 730,
+          "signature": "20011188090e"
+        },
+        {
+          "op": "stloc.s",
+          "value": 34,
+          "offset": 735
+        },
+        {
+          "op": "ldloca.s",
+          "value": 34,
+          "offset": 737
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::get_Boolean",
+          "offset": 739,
+          "signature": "200002"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.IValidate::set_Validate",
+          "offset": 744,
+          "signature": "20010102"
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.UI.Builder.Menu.WeTerrain::AfterChangeBrushSettingsSignal",
+          "offset": 749
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.External.Signals.Signal::Invoke",
+          "offset": 754,
+          "signature": "200001"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 759
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

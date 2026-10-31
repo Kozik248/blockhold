@@ -1,0 +1,76 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "13a66cb6a3e23945dd275f9b7fe9d7ff3f3ddae0c1f3d0ae7652a603b17c02ee",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-brush-feedback.png": "b5252afc5cf2b495b40fc542b71884407cbfbcf842bbddc0b6045a9ce41a850b",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-editor-playtest.png": "edee65c6ceaced6b19bae9401ecd6022bd0ffa2d918544a3d4449898c904656f",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-editor-return.png": "d07b2018930f5d93b1fc3742fdd1ec50e133bfafd2f6eca7881269edb635893c",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-game.png": "0312249ce0e0922cd1e5c7c47b915048ae1cfa6f8f23ccf87712ea07d1349a69",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-map-browser.png": "f8ae6b7b5f83704d94983458b9adc7c68a2d9e4bb177987b44b8a6c5e86e3bc5",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-map-history-shortcuts.png": "22ba0df256978ea21534a960a5f93c0d47f14baf4a266841ecb962bd45565794",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-map-preset.png": "f2308b5fe0fbe49ecaf0b4cca5ab8046d0c4035ea14812be0b11202f05a35197",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-material-sampler.png": "1931f896f9d1f6e9446fbfdf76c8c1cbf22583564bdef8dd7b575744bd27d68b",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-object-preview.png": "3448b7a9b690e6ef50ea5d49e4fe21be9353689b80332257bd37f4c6724e319a",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-siege.png": "acf4dd4ffc32c0ff6675ae7867db80981113291564c6bdc1e6875e779ae006c9",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-spatial-markers.png": "253c95c5b123c4b523684e2312fb6276e148795a2c2b3eed6041a25ac8b30e63",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-spatial-preview.png": "457e3ee34886130a2497f705d805d4774dd14d43e6016b8e6f9805ddeb6971f4",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-spatial-sculpt.png": "ca4bb3601ba1f468c6c2f6a0ea08e52432acfbba452ff3823bc498259250b37e",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-start-failure-split.png": "da207255c3d4cfc1e88d2766d5c7816576537a5e6ad8344b261bbe1b4747b6cb",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-start-failure-wood.png": "5123880b693a0b1762312da0e2f5255e502ba50683a8a2a6d7f755d34ed4c5d1",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-terrain-brush.png": "c08f55dbca5adfba5aea3068f5cce7a64c8602d8eb9795ac0000355472445ea7",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-terrain-editor.png": "64143814493b1ca18d1b48a4d107a07b42c4be351ca4ef4b0719dbc31550962c",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-training-details.png": "95448b6379ab890e82c3fcd1852b7dfd7dffd2fae6f4c3250670207455f048fa",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "280f2b09e88ceab0f44475bc400259e594b176b9dc004d08f9d8cdb25745fe02",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\normal-boot\\frame00000000.png": "c94daa131707ca7df66f5b1b1bb28d22d0b5c6459a2db548a53208fa26667852"
+  },
+  "directly_reviewed": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-brush-feedback.png": "b5252afc5cf2b495b40fc542b71884407cbfbcf842bbddc0b6045a9ce41a850b",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-editor-playtest.png": "edee65c6ceaced6b19bae9401ecd6022bd0ffa2d918544a3d4449898c904656f",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-map-browser.png": "f8ae6b7b5f83704d94983458b9adc7c68a2d9e4bb177987b44b8a6c5e86e3bc5",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-map-history-shortcuts.png": "22ba0df256978ea21534a960a5f93c0d47f14baf4a266841ecb962bd45565794",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-material-sampler.png": "1931f896f9d1f6e9446fbfdf76c8c1cbf22583564bdef8dd7b575744bd27d68b",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-object-preview.png": "3448b7a9b690e6ef50ea5d49e4fe21be9353689b80332257bd37f4c6724e319a",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-siege.png": "acf4dd4ffc32c0ff6675ae7867db80981113291564c6bdc1e6875e779ae006c9",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-spatial-markers.png": "253c95c5b123c4b523684e2312fb6276e148795a2c2b3eed6041a25ac8b30e63",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-spatial-preview.png": "457e3ee34886130a2497f705d805d4774dd14d43e6016b8e6f9805ddeb6971f4",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-spatial-sculpt.png": "ca4bb3601ba1f468c6c2f6a0ea08e52432acfbba452ff3823bc498259250b37e",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-start-failure-split.png": "da207255c3d4cfc1e88d2766d5c7816576537a5e6ad8344b261bbe1b4747b6cb",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-start-failure-wood.png": "5123880b693a0b1762312da0e2f5255e502ba50683a8a2a6d7f755d34ed4c5d1",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-training-details.png": "95448b6379ab890e82c3fcd1852b7dfd7dffd2fae6f4c3250670207455f048fa"
+  },
+  "identical_to_prior_review": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-archipelago.png": {
+      "sha256": "13a66cb6a3e23945dd275f9b7fe9d7ff3f3ddae0c1f3d0ae7652a603b17c02ee",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\evidence\\smoke-gpu\\exported-archipelago.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-editor-return.png": {
+      "sha256": "d07b2018930f5d93b1fc3742fdd1ec50e133bfafd2f6eca7881269edb635893c",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\evidence\\smoke-gpu\\exported-editor-return.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-game.png": {
+      "sha256": "0312249ce0e0922cd1e5c7c47b915048ae1cfa6f8f23ccf87712ea07d1349a69",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\evidence\\smoke-gpu\\exported-game.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-map-preset.png": {
+      "sha256": "f2308b5fe0fbe49ecaf0b4cca5ab8046d0c4035ea14812be0b11202f05a35197",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\evidence\\smoke-gpu\\exported-map-preset.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-terrain-brush.png": {
+      "sha256": "c08f55dbca5adfba5aea3068f5cce7a64c8602d8eb9795ac0000355472445ea7",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\evidence\\smoke-gpu\\exported-terrain-brush.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-terrain-editor.png": {
+      "sha256": "64143814493b1ca18d1b48a4d107a07b42c4be351ca4ef4b0719dbc31550962c",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\evidence\\smoke-gpu\\exported-terrain-editor.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\smoke-gpu\\exported-training-menu.png": {
+      "sha256": "280f2b09e88ceab0f44475bc400259e594b176b9dc004d08f9d8cdb25745fe02",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\evidence\\smoke-gpu\\exported-training-menu.png"
+    },
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows705-sampling-feedback-v1\\evidence\\normal-boot\\frame00000000.png": {
+      "sha256": "c94daa131707ca7df66f5b1b1bb28d22d0b5c6459a2db548a53208fa26667852",
+      "previous": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\evidence\\normal-boot\\frame00000000.png"
+    }
+  },
+  "scope": "All13 changed/new actual images viewed,8 exact-byte inherited reviewed701; all12normalframes hash checked. Correct tree crown and four static civilians visible in exported object preview."
+}

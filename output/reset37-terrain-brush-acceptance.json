@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 680,
+  "cpu_suites": 4,
+  "gpu_suites": 2,
+  "summaries": {
+    "terrain_brush_test.gd": [
+      "PASS: terrain brush footprints (20 checks, 0 failures)."
+    ],
+    "map_draft_test.gd": [
+      "PASS: combined map authoring draft (24 checks, 0 failures)."
+    ],
+    "map_editor_tools_test.gd": [
+      "PASS: map editor authoring controls (14 checks, 0 failures)."
+    ],
+    "editor_playtest_test.gd": [
+      "PASS: editor isolated playtest return (25 checks, 0 failures)."
+    ],
+    "terrain_brush_input_test.gd": [
+      "PASS: terrain brush native input (200 checks, 0 failures)."
+    ],
+    "editor_playtest_render_test.gd": [
+      "PASS: editor isolated playtest return (29 checks, 0 failures)."
+    ]
+  },
+  "images_reviewed": 12,
+  "evidence_sha256": "be71a9804272fcd8aa9406f026bace65ece536cf071ecaa29f7d2bd11fd2c5eb",
+  "source_archive_sha256": "c676b16a9449b1c7b17fdd0e031a0e740edc37fdd9d86de3f704abf40e03b134",
+  "reference_brush_dimensions_measured": false,
+  "whole_plan_completed": false
+}

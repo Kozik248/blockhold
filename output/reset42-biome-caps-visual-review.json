@@ -1,0 +1,31 @@
+{
+  "reviewed": true,
+  "directly_reviewed": {
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-1-100.png": "7d57b9679404454dd4126a76a45bab002c5cb1538f81769605d3985471e35367",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-1-125.png": "81ba3d7dab9ea3a4a8e96d2403897ff1afa12c110aca345faa3dc84b0b30f4ef",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-1-150.png": "b530d999a1354bfafa2e56ad9beba99d34c1c35f8946e97b2a4059aa100e9b92",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-1-75.png": "ee365a989fca52b6d4e939edba8bf0b09e66df950292b7d5325fa98e40049e8f",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-2-100.png": "9fdab2d37fac1814eb148e66b2e4bf8fd3e7ddcc69072cebc81f64d4181c074e",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-2-125.png": "ad04b8965a6efe9620559b4438584c85b4bfcb4c2753b2b39e19dfd2784ae42a",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-2-150.png": "b306ea454bab62111076260ef391f0c9604890535cd46ea24c589dbe67249065",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-editor-2-75.png": "79dafb2d85d265e0507b38f7ee33aa418fcece5c2bf919d3f4e4a2ecca63c6c1",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-1-100.png": "18b4d0c56128d7e32116eec587f74de1ff1857762bcc1228131a8b1fc2d5b440",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-1-125.png": "6471fec121a7afbe4dc85caa29a594671bd7b1d94d6755cf97b43a8ff178d3d4",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-1-150.png": "0b8957cdc624b1328ecf1ad399457119a274fa42d279244c836d3768de606957",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-1-75.png": "63ecb75f2fc898663bfc90da98a4b40e4d9e57a3a286529c0abe33d82ac5b607",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-2-100.png": "b4785222a65866ef715278823c3372c6804a4c2685f412a5e4a870da89e2e52e",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-2-125.png": "63c2074b32a4eef194982886cca24441ca3c5ed71133f22019e24139bfd9eefc",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-2-150.png": "002ec782ee20dcfbdd4b3e53b76241e6f77e9ffc204cbcce932fb05320be5fa0",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-preview-2-75.png": "f45b43aad7d2fea1f2bdabade00d5278e3f305b04da7e6e3cf00f74f765e8007",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-trial-1-100.png": "a05f66d04ff69176cb9d52dc9ae8bf82b88064ffe51a87effc320b32617b3a8f",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-trial-1-125.png": "1a13325aa1a5ce5ce246d8e08ff3170aac10de2db834d4779ee95ae6c4b7bee7",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-trial-1-150.png": "23d9b971504db3847e9469efc41974e06b22d8af8b3aa99a5862e985f3b39a1c",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-trial-1-75.png": "8d8d6b54c5bced505b491ccd48af76025fe099969b50b0f784f83f4368e6a0e5",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-trial-2-100.png": "d6d4cf714fe1184a7388bb3e8137f4ec6c66749a0816dd5a34ec095b0b6c3770",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-trial-2-125.png": "e74071b8b572b2cac4122cb8c11977f3657d975b69a0518461b35954ff05b1bb",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-trial-2-150.png": "eb0d4108aa9160552cf30d07675b638ef1c0936643a3ddd0e1f20e53d89e50f1",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\output\\biome-trial-2-75.png": "fa20442bb95e638ae6263181bbccc96fcc60a9504af02ed59211a807a9cb33d5"
+  },
+  "scope": "All24 actual final candidate images viewed: layer selector and broad cap patch, private3D preview, actual trial at75/100/125/150percent. Layer and3D controls fit. Desert/yellow and winter/white caps visible in private3D. Trial75/100 shows small authored island; existing high-scale125/150 gameplay HUD occludes its tiny starting camera framing. These trial images do not prove readable runtime cap appearance at highscale; functional world/source/save isolation assertions are separate. No whole UI/fullbiome/referencepixel claim.",
+  "follow_up": "Improve authored small-map starting camera and unobscured viewport evidence in a separate change; preserve these original images."
+}

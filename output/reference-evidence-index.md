@@ -1,6 +1,6 @@
 # Indeks dowodów zainstalowanej referencji
 
-Raporty: 34; unikalne sprawdzone pliki źródłowe: 70.
+Raporty: 47; unikalne sprawdzone pliki źródłowe: 82.
 Wersja gry i wyniki runtime pozostają niepotwierdzone. Liczniki dziedzin nie są sumą unikalnych przedmiotów.
 
 | Zakres | Liczba wpisów | Raport |
@@ -39,6 +39,19 @@ Wersja gry i wyniki runtime pozostają niepotwierdzone. Liczniki dziedzin nie s�
 | lua-timer-construction | 2 | [m0-installed-lua-timer-construction.json](m0-installed-lua-timer-construction.json) |
 | lua-timer-running | 3 | [m0-installed-lua-timer-running.json](m0-installed-lua-timer-running.json) |
 | lua-timer-mutators | 7 | [m0-installed-lua-timer-mutators.json](m0-installed-lua-timer-mutators.json) |
+| editor-biomes | 3 | [m0-installed-editor-biome-palettes.json](m0-installed-editor-biome-palettes.json) |
+| biome-selection | 4 | [m0-installed-biome-selection.json](m0-installed-biome-selection.json) |
+| biome-assets | 3 | [m0-installed-biome-assets.json](m0-installed-biome-assets.json) |
+| biome-materials | 3 | [m0-installed-biome-materials.json](m0-installed-biome-materials.json) |
+| terrain-uv | 3 | [m0-installed-terrain-uv.json](m0-installed-terrain-uv.json) |
+| lua-terrain-binding | 2 | [m0-installed-lua-terrain-binding.json](m0-installed-lua-terrain-binding.json) |
+| column-surfaces | 8 | [m0-installed-column-surfaces.json](m0-installed-column-surfaces.json) |
+| lua-terrain-settings | 4 | [m0-installed-lua-terrain-settings.json](m0-installed-lua-terrain-settings.json) |
+| brush-size | 9 | [m0-installed-brush-size.json](m0-installed-brush-size.json) |
+| brush-highlight | 7 | [m0-installed-brush-highlight.json](m0-installed-brush-highlight.json) |
+| terrain-atlas | 15 | [m0-installed-terrain-atlas.json](m0-installed-terrain-atlas.json) |
+| atlas-lookup | 15 | [m0-installed-atlas-lookup.json](m0-installed-atlas-lookup.json) |
+| atlas-classification | 6 | [m0-installed-atlas-classification.json](m0-installed-atlas-classification.json) |
 
 SHA-256 Assembly-CSharp-firstpass.dll: `6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31`.
 

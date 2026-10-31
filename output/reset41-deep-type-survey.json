@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+    "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+  },
+  "methods": {
+    "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::ComputeVoxelDeepType": {
+      "rva": 544548,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::PrepareTerrainComputation",
+          "offset": 15,
+          "signature": "200101128a04"
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldflda",
+          "value": "Brix.Engine.FlatWorld.Layers.VoxelHandle::h",
+          "offset": 22
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 27
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::test",
+          "offset": 28
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.TestWorldConfig3::atlasComponent",
+          "offset": 33
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.MondeAtlasComponent::atlas",
+          "offset": 38
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.FlatWorld.FlatWorldHandle::GetProcessedType",
+          "offset": 43,
+          "signature": "20010812883c"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 48
+        },
+        {
+          "op": "br.s",
+          "value": 51,
+          "offset": 49
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 51
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 52
+        }
+      ]
+    },
+    "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::EstimateVoxelDeepType": {
+      "rva": 544260,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::test",
+          "offset": 14
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 19
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.VoxelHandle::p",
+          "offset": 20
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Engine.FlatWorld.Layers.TestWorldConfig3::GetVoxelDataFromLayers",
+          "offset": 25,
+          "signature": "2001118189118878"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 30
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 31
+        },
+        {
+          "op": "ldfld",
+          "value": "UnityEngine.Color32::r",
+          "offset": 32
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 37
+        },
+        {
+          "op": "br.s",
+          "value": 40,
+          "offset": 38
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 40
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 41
+        }
+      ]
+    },
+    "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::GetVoxelType": {
+      "rva": 543876,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::p2i",
+          "offset": 14
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 19
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.VoxelHandle::p",
+          "offset": 20
+        },
+        {
+          "op": "ldloca.s",
+          "value": 0,
+          "offset": 25
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::TryGetValue",
+          "offset": 27,
+          "signature": "2002021300101301"
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 32
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 33
+        },
+        {
+          "op": "brfalse.s",
+          "value": 51,
+          "offset": 34
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 36
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::types",
+          "offset": 37
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 42
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.List`1::get_Item",
+          "offset": 43,
+          "signature": "2001130008"
+        },
+        {
+          "op": "stloc.2",
+          "value": null,
+          "offset": 48
+        },
+        {
+          "op": "br.s",
+          "value": 76,
+          "offset": 49
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 51
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::test",
+          "offset": 52
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 57
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.VoxelHandle::p",
+          "offset": 58
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Engine.FlatWorld.Layers.TestWorldConfig3::GetVoxelDataFromLayers",
+          "offset": 63,
+          "signature": "2001118189118878"
+        },
+        {
+          "op": "ldfld",
+          "value": "UnityEngine.Color32::r",
+          "offset": 68
+        },
+        {
+          "op": "stloc.2",
+          "value": null,
+          "offset": 73
+        },
+        {
+          "op": "br.s",
+          "value": 76,
+          "offset": 74
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 76
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 77
+        }
+      ]
+    },
+    "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::SetVoxelType": {
+      "rva": 542922,
+      "facts": [
+        {
+          "op": "ldsfld",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::logger",
+          "offset": 2
+        },
+        {
+          "op": "ldstr",
+          "value": "LayerVoxelEngine.SetVoxelType is not fully supported.",
+          "offset": 7
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Utils.Logging.BrixLogger::Warn",
+          "offset": 12,
+          "signature": "2001011c"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 18
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::types",
+          "offset": 19
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 24
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 25
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::DirtyVoxel",
+          "offset": 26,
+          "signature": "200108128a04"
+        },
+        {
+          "op": "ldarg.2",
+          "value": null,
+          "offset": 31
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.List`1::set_Item",
+          "offset": 32,
+          "signature": "200201081300"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 38
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

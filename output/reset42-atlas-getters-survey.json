@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+    "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+  },
+  "methods": {
+    "Brix.Engine.MondeAtlas::Clear": {
+      "rva": 402524,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.MondeAtlas::terrainType2entry",
+          "offset": 14
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 19
+        },
+        {
+          "op": "cgt.un",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 22
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 23
+        },
+        {
+          "op": "brfalse.s",
+          "value": 38,
+          "offset": 24
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 26
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.MondeAtlas::terrainType2entry",
+          "offset": 27
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::Clear",
+          "offset": 32,
+          "signature": "200001"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 38
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 39
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Engine.MondeAtlas::terrainType2entry",
+          "offset": 40
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 45
+        }
+      ]
+    },
+    "Brix.Engine.MondeAtlas::GetLayer": {
+      "rva": 402984,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.MondeAtlas::GetVisuals",
+          "offset": 15,
+          "signature": "20011288d808"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::useTransitions",
+          "offset": 22
+        },
+        {
+          "op": "brtrue.s",
+          "value": 32,
+          "offset": 27
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 29
+        },
+        {
+          "op": "br.s",
+          "value": 38,
+          "offset": 30
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 32
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::layer",
+          "offset": 33
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 38
+        },
+        {
+          "op": "br.s",
+          "value": 41,
+          "offset": 39
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 41
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 42
+        }
+      ]
+    },
+    "Brix.Engine.MondeAtlas::HasUvTransition": {
+      "rva": 402760,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.MondeAtlas::GetVisuals",
+          "offset": 15,
+          "signature": "20011288d808"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::useTransitions",
+          "offset": 22
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 27
+        },
+        {
+          "op": "br.s",
+          "value": 30,
+          "offset": 28
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 30
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 31
+        }
+      ]
+    },
+    "Brix.Engine.MondeAtlas::GetUvTransition": {
+      "rva": 402792,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.MondeAtlas::GetVisuals",
+          "offset": 15,
+          "signature": "20011288d808"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::useTransitions",
+          "offset": 22
+        },
+        {
+          "op": "brtrue.s",
+          "value": 36,
+          "offset": 27
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Vector2::get_one",
+          "offset": 29,
+          "signature": "0000118099"
+        },
+        {
+          "op": "br.s",
+          "value": 42,
+          "offset": 34
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 36
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::uvTransition",
+          "offset": 37
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 42
+        },
+        {
+          "op": "br.s",
+          "value": 45,
+          "offset": 43
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 45
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 46
+        }
+      ]
+    },
+    "Brix.Engine.MondeAtlas::HasUvSpecial": {
+      "rva": 402840,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.MondeAtlas::GetVisuals",
+          "offset": 15,
+          "signature": "20011288d808"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::useSpecial",
+          "offset": 22
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 27
+        },
+        {
+          "op": "br.s",
+          "value": 30,
+          "offset": 28
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 30
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 31
+        }
+      ]
+    },
+    "Brix.Engine.MondeAtlas::GetUvSpecial": {
+      "rva": 402872,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.MondeAtlas::GetVisuals",
+          "offset": 15,
+          "signature": "20011288d808"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::useSpecial",
+          "offset": 22
+        },
+        {
+          "op": "brtrue.s",
+          "value": 36,
+          "offset": 27
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Vector2::get_one",
+          "offset": 29,
+          "signature": "0000118099"
+        },
+        {
+          "op": "br.s",
+          "value": 42,
+          "offset": 34
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 36
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::uvSpecial",
+          "offset": 37
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 42
+        },
+        {
+          "op": "br.s",
+          "value": 45,
+          "offset": 43
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 45
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 46
+        }
+      ]
+    },
+    ".Donnees::GetValueOrDefault": {
+      "rva": 180672,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 14
+        },
+        {
+          "op": "ldloca.s",
+          "value": 0,
+          "offset": 15
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::TryGetValue",
+          "offset": 17,
+          "signature": "2002021300101301"
+        },
+        {
+          "op": "brtrue.s",
+          "value": 35,
+          "offset": 22
+        },
+        {
+          "op": "ldloca.s",
+          "value": 1,
+          "offset": 24
+        },
+        {
+          "op": "initobj",
+          "value": "!!1",
+          "offset": 26
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 32
+        },
+        {
+          "op": "br.s",
+          "value": 36,
+          "offset": 33
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 35
+        },
+        {
+          "op": "stloc.2",
+          "value": null,
+          "offset": 36
+        },
+        {
+          "op": "br.s",
+          "value": 39,
+          "offset": 37
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 39
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 40
+        }
+      ]
+    },
+    ".<>c::<Init>b__19_0": {
+      "rva": 634756,
+      "facts": [
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.CrustTypeConversion::lightType",
+          "offset": 2
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 7
+        }
+      ]
+    },
+    ".<>c::<Init>b__19_1": {
+      "rva": 634764,
+      "facts": [
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.CrustTypeConversion::denseType",
+          "offset": 2
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 7
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

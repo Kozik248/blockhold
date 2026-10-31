@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "origin": "installed_atlas_lookup_metadata",
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "sources": [
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Brix.Core.dll",
+      "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2"
+    }
+  ],
+  "methods": {
+    "Brix.Engine.MondeAtlas::GetEntry": {
+      "rva": 402644,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [
+          "0a0208128844"
+        ],
+        "flow": "Call Init; lookup integer key through verified GetValueOrDefault; null result falls back to mapping[0]."
+      }
+    },
+    "Brix.Engine.MondeAtlas::GetVisuals": {
+      "rva": 402696,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "GetEntry(type).visuals"
+      }
+    },
+    "Brix.Engine.MondeAtlas::GetUv": {
+      "rva": 402728,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "GetVisuals(type).uv"
+      }
+    },
+    "Brix.Engine.MondeAtlas::get_uvAtlasWidth": {
+      "rva": 402192,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Return paddingSettings.uvAtlasWidth when UnityEngine.Object.op_Inequality(paddingSettings,null) returns true; otherwise literal1024."
+      }
+    },
+    "Brix.Engine.MondeAtlas::Init": {
+      "rva": 402340,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [
+          "0a0312884c0808"
+        ],
+        "flow": "Lazily build terrainType2entry from mapping keys; independently build lightType-to-denseType dictionary through verified delegates. Component Init instead assigns static dicoAtlas[atlas.name]=atlas.",
+        "entry_cache_built_only_when_null": true,
+        "conversion_cache_built_only_when_null": true
+      }
+    },
+    "Brix.Engine.MondeAtlasComponent::Init": {
+      "rva": 403991,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Assign static dicoAtlas[atlas.name] = atlas."
+      }
+    },
+    "Brix.Engine.MondeAtlas::Clear": {
+      "rva": 402524,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Clear and null terrainType2entry only; conversion dictionary is not cleared.",
+        "conversion_cache_cleared": false
+      }
+    },
+    "Brix.Engine.MondeAtlas::GetLayer": {
+      "rva": 402984,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "GetVisuals(type).layer only when useTransitions; otherwise0."
+      }
+    },
+    "Brix.Engine.MondeAtlas::HasUvTransition": {
+      "rva": 402760,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Read selected visual useTransitions."
+      }
+    },
+    "Brix.Engine.MondeAtlas::GetUvTransition": {
+      "rva": 402792,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Return selected transition_uv when enabled, otherwise UnityEngine.Vector2.one."
+      }
+    },
+    "Brix.Engine.MondeAtlas::HasUvSpecial": {
+      "rva": 402840,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Read selected visual useSpecial."
+      }
+    },
+    "Brix.Engine.MondeAtlas::GetUvSpecial": {
+      "rva": 402872,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Return selected special_uv when enabled, otherwise UnityEngine.Vector2.one."
+      }
+    },
+    ".Donnees::GetValueOrDefault": {
+      "rva": 180672,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Dictionary.TryGetValue returns found value; otherwise initobj method generic parameter !!1 then return default(TValue)."
+      }
+    },
+    ".<>c::<Init>b__19_0": {
+      "rva": 634756,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Read CrustTypeConversion.lightType."
+      }
+    },
+    ".<>c::<Init>b__19_1": {
+      "rva": 634764,
+      "facts": {
+        "scope": "complete normal instruction flow; no exception handlers",
+        "generic_signatures": [],
+        "flow": "Read CrustTypeConversion.denseType."
+      }
+    }
+  },
+  "complete_methods_verified": 15,
+  "selected_declarations": {
+    "bases": {
+      ".Donnees": "System.Object",
+      "Brix.Engine.MondeAtlas": "System.Object",
+      "Brix.Engine.MondeAtlasEntry": "System.Object",
+      "Brix.Engine.CrustTypeConversion": "System.Object",
+      "Brix.Engine.MondeAtlasComponent": "UnityEngine.MonoBehaviour",
+      "Brix.Engine.TerrainAtlas.TerrainAtlasPaddingSettings": "UnityEngine.ScriptableObject",
+      "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry": "UnityEngine.ScriptableObject"
+    },
+    "fields": {
+      "Brix.Engine.MondeAtlas::name": {
+        "signature": "060e",
+        "type": {
+          "kind": "primitive",
+          "type": "System.String"
+        },
+        "static": false
+      },
+      "Brix.Engine.MondeAtlas::mapping": {
+        "signature": "061d128844",
+        "type": {
+          "kind": "array",
+          "element": {
+            "kind": "class",
+            "type": "Brix.Engine.MondeAtlasEntry"
+          }
+        },
+        "static": false
+      },
+      "Brix.Engine.MondeAtlas::crustTypeConversions": {
+        "signature": "061d12884c",
+        "type": {
+          "kind": "array",
+          "element": {
+            "kind": "class",
+            "type": "Brix.Engine.CrustTypeConversion"
+          }
+        },
+        "static": false
+      },
+      "Brix.Engine.MondeAtlas::paddingSettings": {
+        "signature": "061288d4",
+        "type": {
+          "kind": "class",
+          "type": "Brix.Engine.TerrainAtlas.TerrainAtlasPaddingSettings"
+        },
+        "static": false
+      },
+      "Brix.Engine.MondeAtlas::terrainType2entry": {
+        "signature": "06151280a10208128844",
+        "type": {
+          "kind": "generic",
+          "definition": {
+            "kind": "class",
+            "type": "System.Collections.Generic.Dictionary`2"
+          },
+          "arguments": [
+            {
+              "kind": "primitive",
+              "type": "System.Int32"
+            },
+            {
+              "kind": "class",
+              "type": "Brix.Engine.MondeAtlasEntry"
+            }
+          ]
+        },
+        "static": false
+      },
+      "Brix.Engine.MondeAtlas::crustToPackedTypeDico": {
+        "signature": "06151280a1020808",
+        "type": {
+          "kind": "generic",
+          "definition": {
+            "kind": "class",
+            "type": "System.Collections.Generic.Dictionary`2"
+          },
+          "arguments": [
+            {
+              "kind": "primitive",
+              "type": "System.Int32"
+            },
+            {
+              "kind": "primitive",
+              "type": "System.Int32"
+            }
+          ]
+        },
+        "static": false
+      },
+      "Brix.Engine.MondeAtlasEntry::terrainType": {
+        "signature": "0608",
+        "type": {
+          "kind": "primitive",
+          "type": "System.Int32"
+        },
+        "static": false
+      },
+      "Brix.Engine.MondeAtlasEntry::visuals": {
+        "signature": "061288d8",
+        "type": {
+          "kind": "class",
+          "type": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry"
+        },
+        "static": false
+      },
+      "Brix.Engine.CrustTypeConversion::lightType": {
+        "signature": "0608",
+        "type": {
+          "kind": "primitive",
+          "type": "System.Int32"
+        },
+        "static": false
+      },
+      "Brix.Engine.CrustTypeConversion::denseType": {
+        "signature": "0608",
+        "type": {
+          "kind": "primitive",
+          "type": "System.Int32"
+        },
+        "static": false
+      },
+      "Brix.Engine.MondeAtlasComponent::dicoAtlas": {
+        "signature": "06151280a1020e12883c",
+        "type": {
+          "kind": "generic",
+          "definition": {
+            "kind": "class",
+            "type": "System.Collections.Generic.Dictionary`2"
+          },
+          "arguments": [
+            {
+              "kind": "primitive",
+              "type": "System.String"
+            },
+            {
+              "kind": "class",
+              "type": "Brix.Engine.MondeAtlas"
+            }
+          ]
+        },
+        "static": true
+      },
+      "Brix.Engine.MondeAtlasComponent::atlas": {
+        "signature": "0612883c",
+        "type": {
+          "kind": "class",
+          "type": "Brix.Engine.MondeAtlas"
+        },
+        "static": false
+      },
+      "Brix.Engine.TerrainAtlas.TerrainAtlasPaddingSettings::uvAtlasWidth": {
+        "signature": "0608",
+        "type": {
+          "kind": "primitive",
+          "type": "System.Int32"
+        },
+        "static": false
+      },
+      "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::uv": {
+        "signature": "06118099",
+        "type": {
+          "kind": "value",
+          "type": "UnityEngine.Vector2"
+        },
+        "static": false
+      },
+      "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::useTransitions": {
+        "signature": "0602",
+        "type": {
+          "kind": "primitive",
+          "type": "System.Boolean"
+        },
+        "static": false
+      },
+      "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::uvTransition": {
+        "signature": "06118099",
+        "type": {
+          "kind": "value",
+          "type": "UnityEngine.Vector2"
+        },
+        "static": false
+      },
+      "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::layer": {
+        "signature": "0608",
+        "type": {
+          "kind": "primitive",
+          "type": "System.Int32"
+        },
+        "static": false
+      },
+      "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::useSpecial": {
+        "signature": "0602",
+        "type": {
+          "kind": "primitive",
+          "type": "System.Boolean"
+        },
+        "static": false
+      },
+      "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry::uvSpecial": {
+        "signature": "06118099",
+        "type": {
+          "kind": "value",
+          "type": "UnityEngine.Vector2"
+        },
+        "static": false
+      },
+      "atlas-closure::<>9": {
+        "signature": "06128fac",
+        "type": {
+          "kind": "class",
+          "type": ".<>c"
+        },
+        "static": true
+      },
+      "atlas-closure::<>9__19_0": {
+        "signature": "06151280c90212884c08",
+        "type": {
+          "kind": "generic",
+          "definition": {
+            "kind": "class",
+            "type": "System.Func`2"
+          },
+          "arguments": [
+            {
+              "kind": "class",
+              "type": "Brix.Engine.CrustTypeConversion"
+            },
+            {
+              "kind": "primitive",
+              "type": "System.Int32"
+            }
+          ]
+        },
+        "static": true
+      },
+      "atlas-closure::<>9__19_1": {
+        "signature": "06151280c90212884c08",
+        "type": {
+          "kind": "generic",
+          "definition": {
+            "kind": "class",
+            "type": "System.Func`2"
+          },
+          "arguments": [
+            {
+              "kind": "class",
+              "type": "Brix.Engine.CrustTypeConversion"
+            },
+            {
+              "kind": "primitive",
+              "type": "System.Int32"
+            }
+          ]
+        },
+        "static": true
+      }
+    },
+    "closure_parent": "Brix.Engine.MondeAtlas"
+  },
+  "declaration_facts": {
+    "selected_fields": 22,
+    "closure_parent": "Brix.Engine.MondeAtlas",
+    "generic_dictionary_and_delegate_types_verified": true
+  },
+  "concrete_generic_arguments": {
+    "lookup": [
+      {
+        "kind": "primitive",
+        "type": "System.Int32"
+      },
+      {
+        "kind": "class",
+        "type": "Brix.Engine.MondeAtlasEntry"
+      }
+    ],
+    "conversions": [
+      {
+        "kind": "class",
+        "type": "Brix.Engine.CrustTypeConversion"
+      },
+      {
+        "kind": "primitive",
+        "type": "System.Int32"
+      },
+      {
+        "kind": "primitive",
+        "type": "System.Int32"
+      }
+    ]
+  },
+  "generic_facts": {
+    "lookup_key_type": "System.Int32",
+    "lookup_value_type": "Brix.Engine.MondeAtlasEntry",
+    "missing_value_default_is_reference_null": true,
+    "conversion_key_and_value": "System.Int32"
+  },
+  "active_runtime_atlas": null,
+  "shader_program_interpreted": false,
+  "effective_rendered_colors": null,
+  "notes": [
+    "Complete selected CIL paths and typed dictionaries/delegates are verified, including null fallback, cache initialization, typed missing default and callback owners.",
+    "Clear resets only the entry cache. It does not prove every mapping/conversion update is reflected or that runtime overrides are absent.",
+    "GetUv, transition/special getters and layer flags return selected descriptor metadata, not final shader coordinates, pixels or rendered colors.",
+    "Static dicoAtlas[atlas.name] assignment is a method-level registration proof, not evidence the level20 component or any particular method was executed in the observed game.",
+    "The old VoxelMeshInfo four-bit packing is not connected to this renderer by this report. No reference methods/assets executed/exported and no Blockhold biome parameters changed."
+  ]
+}

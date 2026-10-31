@@ -1,0 +1,24 @@
+{
+  "controller_pid": 101444,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\windows701-current-source-reset40",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset40-windows701-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset40-windows701-map-history-shortcuts-v1",
+    "--smoke"
+  ],
+  "harness_sha256": "9a4a1ffdeeb982cfc0dd8a5276a252e08b59f352347190565405f9a048e93bce",
+  "source_manifest": "output\\reset40-windows701-source-manifest.json",
+  "build_name": "reset40-windows701-map-history-shortcuts-v1",
+  "started_utc": "2026-10-30T01:28:35.755173+00:00",
+  "completed": false
+}

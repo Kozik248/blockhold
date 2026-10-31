@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 714,
+  "cpu_checks": 290,
+  "gpu_checks": 318,
+  "pack_entries": 386,
+  "normal_boot_frames": 12,
+  "reviewed_images": 27,
+  "visual_direct_review": 15,
+  "visual_identical_previous": 12,
+  "all_previous709_harness_preserved": true,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset41-windows714-generated-project-v1\\reset41-windows714-generated-project-v1.zip",
+    "sha256": "49c9f870e5bc78a6a6e53d638dc83b01b680e2176ffd200a4d54b37a67f068b4",
+    "bytes": 40517618
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset41-windows714-generated-project-v1\\build-manifest.json",
+  "evidence_sha256": "f2a0c6a3f6e21e9d28650853ba61c82a7c36aaeb37869d48a61020dd203937f0",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

@@ -1,0 +1,637 @@
+[
+  {
+    "owner": "Brix.Input.Picker",
+    "methods": [
+      {
+        "name": "LoadBrushSettings",
+        "sig": "200001",
+        "rva": 1383276
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.BoulderBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b04c",
+        "rva": 1412032
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b04c",
+        "rva": 1412064
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1412364
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.BrushComponent",
+    "methods": [
+      {
+        "name": "IsInsideBrushRange",
+        "sig": "20020211809508",
+        "rva": 1413352
+      },
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b024",
+        "rva": 1413472
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b024",
+        "rva": 1413500
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1413668
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.BrushHighlight",
+    "methods": [
+      {
+        "name": "get_BrushColor",
+        "sig": "2000115d",
+        "rva": 1414984
+      },
+      {
+        "name": "set_BrushColor",
+        "sig": "200101115d",
+        "rva": 1415008
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.CreateIslandBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b028",
+        "rva": 1418864
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b028",
+        "rva": 1418896
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1419068
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.GrassBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b03c",
+        "rva": 1419168
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b03c",
+        "rva": 1419200
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1419936
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.IronBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b048",
+        "rva": 1420084
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b048",
+        "rva": 1420116
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1420364
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.LowerTerrainBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b030",
+        "rva": 1420664
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b030",
+        "rva": 1420696
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1421364
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.PlantBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b044",
+        "rva": 1421444
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b044",
+        "rva": 1421476
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1421744
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.PlateauBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b034",
+        "rva": 1422240
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b034",
+        "rva": 1422272
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1423244
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.PyriteBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b048",
+        "rva": 1423324
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b048",
+        "rva": 1423356
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1423604
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.RaiseTerrainBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b030",
+        "rva": 1423904
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b030",
+        "rva": 1423936
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1424512
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.RemoveBoulderBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b04c",
+        "rva": 1424624
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b04c",
+        "rva": 1424656
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1425408
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.RemoveGrassBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b03c",
+        "rva": 1425476
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b03c",
+        "rva": 1425508
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1425800
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.RemoveIronBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b048",
+        "rva": 1425880
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b048",
+        "rva": 1425912
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1426316
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.RemoveIslandBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b028",
+        "rva": 1426384
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b028",
+        "rva": 1426416
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1426588
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.RemovePlantBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b044",
+        "rva": 1426700
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b044",
+        "rva": 1426732
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1427124
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.RemovePyriteBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b048",
+        "rva": 1427204
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b048",
+        "rva": 1427236
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1427640
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.RemoveTreeBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b040",
+        "rva": 1427732
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b040",
+        "rva": 1427764
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1428408
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.SmoothBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b038",
+        "rva": 1428492
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b038",
+        "rva": 1428524
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1429764
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.TerrainHeightBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b02c",
+        "rva": 1429832
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b02c",
+        "rva": 1429864
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1430036
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.TreeBrush",
+    "methods": [
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b040",
+        "rva": 1430148
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b040",
+        "rva": 1430180
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1430432
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.WorldGridController",
+    "methods": [
+      {
+        "name": "get_ActiveByBrush",
+        "sig": "200002",
+        "rva": 1431600
+      },
+      {
+        "name": "set_ActiveByBrush",
+        "sig": "20010102",
+        "rva": 1431608
+      },
+      {
+        "name": "get_BrushPosition",
+        "sig": "2000118095",
+        "rva": 1431796
+      },
+      {
+        "name": "set_BrushPosition",
+        "sig": "200101118095",
+        "rva": 1431824
+      },
+      {
+        "name": "get_BrushColor",
+        "sig": "2000115d",
+        "rva": 1432044
+      },
+      {
+        "name": "set_BrushColor",
+        "sig": "200101115d",
+        "rva": 1432068
+      }
+    ]
+  },
+  {
+    "owner": "Brix.UI.Builder.Menu.WeTerrain",
+    "methods": [
+      {
+        "name": "ReceiveBrush",
+        "sig": "00010111bd38",
+        "rva": 1802668
+      },
+      {
+        "name": "ReceiveSubBrush",
+        "sig": "00010111bd3c",
+        "rva": 1802684
+      },
+      {
+        "name": "SendBrush",
+        "sig": "00010111bd38",
+        "rva": 1802776
+      },
+      {
+        "name": "GetBrushSettings",
+        "sig": "000012b024",
+        "rva": 1802908
+      },
+      {
+        "name": "GetLuaBrushSettings",
+        "sig": "0000118809",
+        "rva": 1802980
+      },
+      {
+        "name": "SetLuaBrushSettings",
+        "sig": "000101118809",
+        "rva": 1803768
+      },
+      {
+        "name": "get_CurrentSubBrush",
+        "sig": "000011bd3c",
+        "rva": 1804528
+      },
+      {
+        "name": "get_CurrentBrush",
+        "sig": "000011bd38",
+        "rva": 1804536
+      },
+      {
+        "name": "GetBrushFromPickerKey",
+        "sig": "000111bd38128819",
+        "rva": 1804548
+      },
+      {
+        "name": "GetLabelFromBrush",
+        "sig": "00010e11bd38",
+        "rva": 1804668
+      },
+      {
+        "name": "GetIconFromBrush",
+        "sig": "00011283bd11bd38",
+        "rva": 1804708
+      },
+      {
+        "name": "GetInfoFromSubBrush",
+        "sig": "00010e11bd3c",
+        "rva": 1804744
+      },
+      {
+        "name": "GetHelpFromSubBrush",
+        "sig": "00010e11bd3c",
+        "rva": 1804784
+      },
+      {
+        "name": "ToBrush",
+        "sig": "000111bd3811bd3c",
+        "rva": 1804824
+      },
+      {
+        "name": "ToSubBrush",
+        "sig": "000211bd3c11bd3811bd40",
+        "rva": 1804840
+      },
+      {
+        "name": "ToSubBrushPrefixMap",
+        "sig": "000115127d0211bd4011bd3c11bd3c",
+        "rva": 1804912
+      },
+      {
+        "name": "GetInfoMessageFromSubBrush",
+        "sig": "00010e11bd3c",
+        "rva": 1804932
+      },
+      {
+        "name": "GetSubBrushPrefix",
+        "sig": "000011bd40",
+        "rva": 1805464
+      }
+    ]
+  },
+  {
+    "owner": ".UIGameObserver",
+    "methods": [
+      {
+        "name": "lua_GetTerrainBrush",
+        "sig": "00021188091188cd1188c9",
+        "rva": 1859700
+      },
+      {
+        "name": "lua_SetTerrainBrush",
+        "sig": "00021188091188cd1188c9",
+        "rva": 1859720
+      },
+      {
+        "name": "lua_GetTerrainSubBrush",
+        "sig": "00021188091188cd1188c9",
+        "rva": 1859760
+      },
+      {
+        "name": "lua_SetTerrainSubBrush",
+        "sig": "00021188091188cd1188c9",
+        "rva": 1859780
+      },
+      {
+        "name": "lua_GetTerrainBrushSettings",
+        "sig": "00021188091188cd1188c9",
+        "rva": 1859824
+      },
+      {
+        "name": "lua_SetTerrainBrushSettings",
+        "sig": "00021188091188cd1188c9",
+        "rva": 1859832
+      }
+    ]
+  },
+  {
+    "owner": "Brix.UI.SphereHighlight",
+    "methods": [
+      {
+        "name": "get_BrushMaterial",
+        "sig": "20001265",
+        "rva": 2053140
+      },
+      {
+        "name": "set_BrushMaterial",
+        "sig": "2001011265",
+        "rva": 2053156
+      },
+      {
+        "name": "get_BrushColor",
+        "sig": "2000115d",
+        "rva": 2053172
+      },
+      {
+        "name": "set_BrushColor",
+        "sig": "200101115d",
+        "rva": 2053196
+      }
+    ]
+  },
+  {
+    "owner": ".Spawner",
+    "methods": [
+      {
+        "name": "get_BrushColor",
+        "sig": "2000115d",
+        "rva": 2053632
+      },
+      {
+        "name": "set_BrushColor",
+        "sig": "200101115d",
+        "rva": 2053672
+      }
+    ]
+  }
+]

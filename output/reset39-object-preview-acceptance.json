@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 698,
+  "cpu_suites": 4,
+  "gpu_suites": 4,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_object_preview_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (36 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_preview_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (26 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_spatial_marker_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (85 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_brush_feedback_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (21 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_object_preview_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (88 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_preview_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (71 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_spatial_marker_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (212 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_brush_feedback_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (52 checks, 0 failures)."
+      ]
+    }
+  ],
+  "png_integrity_verified": 25,
+  "png_visual_reviewed": [
+    "map-object-preview-models-75.png",
+    "map-object-preview-models-100.png",
+    "map-object-preview-models-125.png",
+    "map-object-preview-models-150.png"
+  ],
+  "scope": "Static existing Blockhold scene meshes for trees/fiber/crystal and civilian rest-pose art, read from SceneState only; no actor scenes instantiated, no AI/colliders. Orbit-only toggle hides redundant pins; edit modes retain every pin. Full model extents and logical marker positions drive fit without renderer readback.",
+  "source_archive_sha256": "0c77f0673f7238327ca32ece9436f14ee09c96a3becbf7f0d93713018fe0d486",
+  "evidence_sha256": "522ff4d3a4b76e4d482bec036c9b9311adecdfa0b4e56ed1e2d301065b59bb16",
+  "full490_completed": false,
+  "whole_plan_completed": false
+}

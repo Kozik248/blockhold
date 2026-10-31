@@ -1,0 +1,25 @@
+{
+  "controller_pid": 63724,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\windows692-current-source-reset39",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset39-windows692-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset39-windows692-spatial-markers-v1",
+    "--smoke"
+  ],
+  "builder_sha256": "083603e41b28721581f100c8007bb67df724672a4dae6140ca0821194fa392b1",
+  "harness_sha256": "9bed104ccdc2d29ec88c42e854f3e3be708ecddb8eb860e2b967b056e424f644",
+  "source_manifest": "output\\reset39-windows692-source-manifest.json",
+  "build_name": "reset39-windows692-spatial-markers-v1",
+  "started_utc": "2026-10-29T20:24:26.119473+00:00",
+  "completed": false
+}

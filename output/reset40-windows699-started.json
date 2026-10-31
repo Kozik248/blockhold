@@ -1,0 +1,25 @@
+{
+  "controller_pid": 99952,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\object-transform-red-reset40\\.godot\\green\\.godot\\windows699",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset40-windows699-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset40-windows699-scene-transforms-v1",
+    "--smoke"
+  ],
+  "builder_sha256": "083603e41b28721581f100c8007bb67df724672a4dae6140ca0821194fa392b1",
+  "harness_sha256": "9481697c1805947e6daa4e19928844c776716d98fc260d037a5a2cc40fdcfb34",
+  "source_manifest": "output\\reset40-windows699-source-manifest.json",
+  "build_name": "reset40-windows699-scene-transforms-v1",
+  "started_utc": "2026-10-30T01:18:19.376726+00:00",
+  "completed": false
+}

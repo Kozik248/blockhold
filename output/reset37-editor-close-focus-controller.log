@@ -1,0 +1,8 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] map_editor_tools_test.gd (3,45s)
+CHECKPOINT headless 1/1 map_editor_tools_test.gd PASS
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] map_editor_tools_test.gd (3,65s)
+CHECKPOINT headless 1/1 map_editor_tools_test.gd PASS
+PASS [1/1] editor_playtest_render_test.gd (53,71s)
+CHECKPOINT gpu 1/1 editor_playtest_render_test.gd PASS

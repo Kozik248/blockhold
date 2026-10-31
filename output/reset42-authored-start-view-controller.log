@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\.godot\run_reset42_authored_start_view.py", line 5, in <module>
+    mp=R/'output/reset42-authored-start-view-manifest.json';m=read(mp);P=Path(m['root']);E=Path(r'D:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe');import_runtime(E,P,P/'.godot/import-user',P/'output/import.log');result={}
+                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tools\build_windows_release.py", line 56, in import_runtime
+    command(args,snapshot,profile,log)
+  File "D:\GoDot\blockhold\tools\build_windows_release.py", line 44, in command
+    if result.returncode!=0 or re.search(r'SCRIPT ERROR|(?m:^\s*(?:ERROR|Parse Error|Compile Error):)',diagnostics):raise RuntimeError('Export command failed; see '+str(log))
+                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Export command failed; see D:\GoDot\blockhold\.godot\authored-start-view-reset42\output\import.log

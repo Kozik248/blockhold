@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 701,
+  "cpu_checks": 218,
+  "gpu_checks": 237,
+  "pack_entries": 380,
+  "normal_boot_frames": 12,
+  "reviewed_images": 18,
+  "visual_direct_review": 7,
+  "visual_identical_previous": 11,
+  "original_height_assertion_preserved": true,
+  "compiled_model_top_y": 23.8999996185303,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\reset40-windows701-map-history-shortcuts-v1.zip",
+    "sha256": "29215a91609a0bf02cb0edb93f7f4e656493f7e28967bf10d6b03fe07a2952e1",
+    "bytes": 40502933
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset40-windows701-map-history-shortcuts-v1\\build-manifest.json",
+  "evidence_sha256": "a3a36a9e18f79ae981f2daaaf15e761e00c4ef3777cb023bfbbb76927a590bc2",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

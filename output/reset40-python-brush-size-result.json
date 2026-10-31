@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "passed": true,
+  "new_python_tests": 14,
+  "all_python_tests": 797,
+  "reference_reports": 43,
+  "reference_sources": 80,
+  "complete_methods_verified": 9,
+  "lua_size_widget_verified": true,
+  "virtual_dispatch_and_grass_inheritance_verified": true,
+  "source_and_report_recheck_identical": true,
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "world_space_unit": null,
+  "converted_size_is_radius_or_diameter": null,
+  "evidence_sha256": "cf82aaf222a632c7610bea8be722dad0de06ed28b6d734dc722106f4ae76c97a",
+  "whole_plan_completed": false
+}

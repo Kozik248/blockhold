@@ -1,0 +1,138 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 690,
+  "cpu_suites": 8,
+  "gpu_suites": 5,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "terrain_raycast_test.gd",
+      "summary": [
+        "PASS: editor voxel ray traversal (52 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_sculpt_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (42 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "terrain_volume_brush_test.gd",
+      "summary": [
+        "PASS: volume terrain brush (28 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_preview_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (26 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "terrain_brush_test.gd",
+      "summary": [
+        "PASS: terrain brush footprints (20 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_editor_tools_test.gd",
+      "summary": [
+        "PASS: map editor authoring controls (14 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "editor_playtest_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (25 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "authored_archipelago_test.gd",
+      "summary": [
+        "PASS: authored archipelago exchange (62 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_sculpt_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (210 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_preview_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (71 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "terrain_brush_input_test.gd",
+      "summary": [
+        "PASS: terrain brush native input (200 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "editor_playtest_render_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (29 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "authored_archipelago_input_test.gd",
+      "summary": [
+        "PASS: authored archipelago exchange (100 checks, 0 failures)."
+      ]
+    }
+  ],
+  "displayed_grid_picking": true,
+  "rapid_click_red_failures": 2,
+  "rapid_click_red_script_errors": [],
+  "rapid_click_fix": "Completed gestures commit synchronously; only immutable mesh rebuilds coalesce. Exact displayed voxel grid avoids Jolt-space input locks.",
+  "png_integrity_verified": 40,
+  "png_visual_reviewed": [
+    "map-sculpt-sphere-75.png",
+    "map-sculpt-paint-75.png",
+    "map-sculpt-erase-75.png",
+    "map-sculpt-sphere-100.png",
+    "map-sculpt-paint-100.png",
+    "map-sculpt-erase-100.png",
+    "map-sculpt-sphere-125.png",
+    "map-sculpt-paint-125.png",
+    "map-sculpt-erase-125.png",
+    "map-sculpt-sphere-150.png",
+    "map-sculpt-paint-150.png",
+    "map-sculpt-erase-150.png",
+    "map-preview-fit-75.png",
+    "map-preview-orbit-75.png",
+    "map-preview-fit-100.png",
+    "map-preview-orbit-100.png",
+    "map-preview-fit-125.png",
+    "map-preview-orbit-125.png",
+    "map-preview-fit-150.png",
+    "map-preview-orbit-150.png",
+    "map-preview-empty-150.png"
+  ],
+  "visual_scope": "Controls and geometry at four scales; exact material/cell edits additionally checked in native tests. Marker pins overlap the tiny fixture target, so images alone do not prove every material value.",
+  "evidence_sha256": "0caffd026f855c1bb5dbd68d9a60befb574b682533a12f7a16650bd52fc9f1a6",
+  "source_archive_sha256": "c946a36a69b004a51ea674896aca6ed3d1350091e799f3be821f55a7f2f20267",
+  "reference_brush_dimensions_measured": false,
+  "failed_attempts_preserved": [
+    "reset38-map-sculpt-manifest.json",
+    "reset38-map-sculpt-world-fix-manifest.json",
+    "reset38-sculpt-rapid-red-manifest.json"
+  ],
+  "whole_plan_completed": false
+}

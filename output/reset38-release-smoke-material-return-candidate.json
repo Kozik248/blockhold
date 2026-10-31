@@ -1,0 +1,7 @@
+{
+  "tested": false,
+  "installed": false,
+  "candidate": "D:\\GoDot\\blockhold\\output\\reset38-release-smoke-material-return-candidate.gd",
+  "baseline_sha256": "6e1805210537d062046c1acfed3f59cab69726ada8dc1408bbec9223a09f433c",
+  "scope": "Preserves every old check and adds one exact selected-material check; must compile/run CPU and GPU in next Windows690v2 build before installing or claiming PASS."
+}

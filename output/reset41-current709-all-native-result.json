@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "report": ".godot\\current709-headless-reset41\\output\\reset41-current709-headless.json",
+      "selected": 347,
+      "passed": 347,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current709-gpu-reset41\\output\\reset41-current709-gpu.json",
+      "selected": 148,
+      "passed": 148,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current709-headless-reset41\\output\\reset41-current709-long-headless.json",
+      "selected": 5,
+      "passed": 5,
+      "failed": 0,
+      "source_changed": false
+    }
+  ],
+  "total": 500,
+  "failed": 0,
+  "sources": 709,
+  "scope": "All registered native CPU/GPU/long suites of frozen709; not export or natural full-party acceptance, not whole plan.",
+  "evidence_sha256": "1ef9aee1eacf93176bdad81e35f27eb4f43bbd132ed342340fbd1ba7f674e7cc",
+  "whole_plan_completed": false
+}

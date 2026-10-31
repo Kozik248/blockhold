@@ -1,0 +1,10 @@
+{
+  "archive": "D:\\GoDot\\blockhold\\output\\reset43-natural-first722-original-failure-diagnostics.zip",
+  "sha256": "013d004804fa07670de1c39cad33cba19fd179b98ff59e794d50fd64481202cd",
+  "files": {
+    "D:\\GoDot\\blockhold\\.godot\\current722-gpu-reset42\\output\\natural_first_defender_render_test-supply.json": "d46dcec01ec1b273fdaf2d07caaff827d7e744c730a2faf6d196ac65d4cd03e6",
+    "D:\\GoDot\\blockhold\\.godot\\current722-gpu-reset42\\output\\natural_first_defender_render_test-terminal.var": "3bd6a225f8d620ee91a22d9fd93ab08848dd29280366018f972acfddff8d1849",
+    "D:\\GoDot\\blockhold\\.godot\\current722-gpu-reset42\\output\\natural_first_defender_render_test.json": "42eacc40a829c9b6c2d6b128235a1b7f6523a4887cac0b2e6d6a2d8a995cf831"
+  },
+  "scope": "Original failed natural GPU722 run; preserved, no rerun or mutation."
+}

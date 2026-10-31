@@ -6,8 +6,8 @@
   "installation_root": "D:\\SteamLibrary\\steamapps\\common\\Castle Story",
   "assembly_sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
   "sources_currently_match": true,
-  "report_count": 34,
-  "source_count": 70,
+  "report_count": 47,
+  "source_count": 82,
   "reports": [
     {
       "id": "recipes",
@@ -1026,6 +1026,231 @@
         "Brix.Lua.LuaTimer::set_useUnscaledTime"
       ],
       "source_count": 1
+    },
+    {
+      "id": "editor-biomes",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-editor-biome-palettes.json",
+      "report_sha256": "d1f175b1a26fcd7379734601e7dc785066ab41c4d88104de099ecbe4158e1afa",
+      "origin": "installed_static_editor_biome_palettes",
+      "runtime_observed": false,
+      "subject_count": 3,
+      "subjects": [
+        "Desert",
+        "Green",
+        "Winter"
+      ],
+      "source_count": 7
+    },
+    {
+      "id": "biome-selection",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-biome-selection.json",
+      "report_sha256": "604a7484e43d2b462c11575f7a338025dc9445a4a482f13df51ca234190a2d35",
+      "origin": "installed_biome_selection_metadata",
+      "runtime_observed": false,
+      "subject_count": 4,
+      "subjects": [
+        ".GameParam::<BiomeToLoad>m__0",
+        ".GameParam::BiomeToLoad",
+        ".GameParam::GetBiomeName",
+        ".GameParam::GetBiomeType"
+      ],
+      "source_count": 2
+    },
+    {
+      "id": "biome-assets",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-biome-assets.json",
+      "report_sha256": "4e1d4c23a39f7403efe45769c62ccc3262738062e5a963639bb368ddeed5663c",
+      "origin": "installed_serialized_biome_index",
+      "runtime_observed": false,
+      "subject_count": 3,
+      "subjects": [
+        "Desert",
+        "Green",
+        "Winter"
+      ],
+      "source_count": 43
+    },
+    {
+      "id": "biome-materials",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-biome-materials.json",
+      "report_sha256": "bd60768dcc4b69e051527c723be0199a817885ad740b451d0312b38e68f62649",
+      "origin": "installed_serialized_biome_material_metadata",
+      "runtime_observed": false,
+      "subject_count": 3,
+      "subjects": [
+        "Desert",
+        "Green",
+        "Winter"
+      ],
+      "source_count": 44
+    },
+    {
+      "id": "terrain-uv",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-terrain-uv.json",
+      "report_sha256": "d5542d746b596e1b702976e13a42de0d0b7c5a0aba50fb30c0398372c989cadb",
+      "origin": "installed_packed_terrain_uv_metadata",
+      "runtime_observed": false,
+      "subject_count": 3,
+      "subjects": [
+        ".VoxelMeshInfo::GetUv",
+        ".VoxelMeshInfo::get_type",
+        ".VoxelMeshInfo::get_variante"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "lua-terrain-binding",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-lua-terrain-binding.json",
+      "report_sha256": "73d06ad644c3dc97f26190a9d98c38c592b3ee9f9e6a55c915754e2558a2afb3",
+      "origin": "installed_lua_terrain_enum_binding_metadata",
+      "runtime_observed": false,
+      "subject_count": 2,
+      "subjects": [
+        "Brix.Lua.LuaLibs::.cctor",
+        "Brix.Lua.LuaLibs::BigLib"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "column-surfaces",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-column-surfaces.json",
+      "report_sha256": "ac5044cf3907b63dcb2f85d9dd27f840dd3edad24259f66a7b05e9320d522f41",
+      "origin": "installed_column_surface_metadata",
+      "runtime_observed": false,
+      "subject_count": 8,
+      "subjects": [
+        "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::GetColumnCrustType",
+        "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine::SetColumnCrustType",
+        "Brix.Engine.VoxelEngine::GetColumnType",
+        "Brix.Engine.VoxelEngine::SetColumnType",
+        "Brix.Input.WorldEditor.GrassBrush::OnActionTerrain",
+        "Brix.Input.WorldEditor.GrassBrushSettings::.ctor",
+        "Brix.Input.WorldEditor.GrassBrushSettings::get_TerrainType",
+        "Brix.Input.WorldEditor.GrassBrushSettings::set_TerrainType"
+      ],
+      "source_count": 2
+    },
+    {
+      "id": "lua-terrain-settings",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-lua-terrain-settings.json",
+      "report_sha256": "3d44b0208d4e030a8a58f66ce9a5c8e226468dfe1bf71c34c61fd7e8c5c60361",
+      "origin": "installed_lua_terrain_settings_bridge_metadata",
+      "runtime_observed": false,
+      "subject_count": 4,
+      "subjects": [
+        ".UIGameObserver::lua_GetTerrainBrushSettings",
+        ".UIGameObserver::lua_SetTerrainBrushSettings",
+        "Brix.UI.Builder.Menu.WeTerrain::GetLuaBrushSettings",
+        "Brix.UI.Builder.Menu.WeTerrain::SetLuaBrushSettings"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "brush-size",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-brush-size.json",
+      "report_sha256": "6625c61e471669f7cc7dc23b44913cb64dc649b49bc5aec9c5c2425bd8e15864",
+      "origin": "installed_base_brush_size_metadata",
+      "runtime_observed": false,
+      "subject_count": 9,
+      "subjects": [
+        "Brix.Input.WorldEditor.BrushSettings::.ctor",
+        "Brix.Input.WorldEditor.BrushSettings::get_ConvertedSize",
+        "Brix.Input.WorldEditor.BrushSettings::get_Size",
+        "Brix.Input.WorldEditor.BrushSettings::get_SliderString",
+        "Brix.Input.WorldEditor.BrushSettings::get_defaultSizeRatio",
+        "Brix.Input.WorldEditor.BrushSettings::get_maxSize",
+        "Brix.Input.WorldEditor.BrushSettings::get_minSize",
+        "Brix.Input.WorldEditor.BrushSettings::set_Size",
+        "Brix.Input.WorldEditor.GrassBrushSettings::.ctor"
+      ],
+      "source_count": 2
+    },
+    {
+      "id": "brush-highlight",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-brush-highlight.json",
+      "report_sha256": "0a88f7bc4b989dd33a922b1720337709b9d1b856d0a3161fa4c8c57b9fb71996",
+      "origin": "installed_brush_highlight_consumers_metadata",
+      "runtime_observed": false,
+      "subject_count": 7,
+      "subjects": [
+        "Brix.Input.WorldEditor.BrushComponent::UpdateBrushHighlight",
+        "Brix.Input.WorldEditor.BrushHighlight::get_Size",
+        "Brix.Input.WorldEditor.BrushHighlight::set_Size",
+        "Brix.Input.WorldEditor.GrassBrush::UpdateBrushHighlight",
+        "Brix.Input.WorldEditor.RemoveGrassBrush::UpdateBrushHighlight",
+        "Brix.Input.WorldEditor.WorldGridController::get_Size",
+        "Brix.Input.WorldEditor.WorldGridController::set_Size"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "terrain-atlas",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-terrain-atlas.json",
+      "report_sha256": "b4f5091673f5624588d243eea60b752988a9b3058a2dcf78170683d43c4c1eb7",
+      "origin": "installed_serialized_terrain_atlas_metadata",
+      "runtime_observed": false,
+      "subject_count": 15,
+      "subjects": [
+        "terrain-type-0",
+        "terrain-type-2",
+        "terrain-type-3",
+        "terrain-type-38",
+        "terrain-type-4",
+        "terrain-type-44",
+        "terrain-type-5",
+        "terrain-type-54",
+        "terrain-type-55",
+        "terrain-type-57",
+        "terrain-type-59",
+        "terrain-type-6",
+        "terrain-type-7",
+        "terrain-type-8",
+        "terrain-type-9"
+      ],
+      "source_count": 42
+    },
+    {
+      "id": "atlas-lookup",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-atlas-lookup.json",
+      "report_sha256": "a45a2cda82d1105dcb217ed3c598c5d34a9a3edc598f71425ed06d3c98db07fa",
+      "origin": "installed_atlas_lookup_metadata",
+      "runtime_observed": false,
+      "subject_count": 15,
+      "subjects": [
+        ".<>c::<Init>b__19_0",
+        ".<>c::<Init>b__19_1",
+        ".Donnees::GetValueOrDefault",
+        "Brix.Engine.MondeAtlas::Clear",
+        "Brix.Engine.MondeAtlas::GetEntry",
+        "Brix.Engine.MondeAtlas::GetLayer",
+        "Brix.Engine.MondeAtlas::GetUv",
+        "Brix.Engine.MondeAtlas::GetUvSpecial",
+        "Brix.Engine.MondeAtlas::GetUvTransition",
+        "Brix.Engine.MondeAtlas::GetVisuals",
+        "Brix.Engine.MondeAtlas::HasUvSpecial",
+        "Brix.Engine.MondeAtlas::HasUvTransition",
+        "Brix.Engine.MondeAtlas::Init",
+        "Brix.Engine.MondeAtlas::get_uvAtlasWidth",
+        "Brix.Engine.MondeAtlasComponent::Init"
+      ],
+      "source_count": 1
+    },
+    {
+      "id": "atlas-classification",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-atlas-classification.json",
+      "report_sha256": "bb29a7f2fe0db1c136ca437aa3917f01457019d088c79aaf6a1465addb2b6a1c",
+      "origin": "installed_atlas_classification_metadata",
+      "runtime_observed": false,
+      "subject_count": 6,
+      "subjects": [
+        "Brix.Engine.MondeAtlas::GetTypeName#20010e08",
+        "Brix.Engine.MondeAtlas::IsCroute#20010208",
+        "Brix.Engine.MondeAtlas::IsCroute#2002020802",
+        "Brix.Engine.MondeAtlas::IsCroute#2002020808",
+        "Brix.Engine.MondeAtlas::IsCroute#200302080208",
+        "Brix.Engine.MondeAtlas::IsEmpty#20010208"
+      ],
+      "source_count": 1
     }
   ],
   "sources": [
@@ -1206,6 +1431,10 @@
       "sha256": "8b04009b451f38452a28363f60372732896a2c6ff3c7d0d2fbd3a4a3f75fc10d"
     },
     {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level20",
+      "sha256": "0c4766547bc3303791e843b1a7d3614e498bfb85d075cc942d490e6bec259a68"
+    },
+    {
       "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level21",
       "sha256": "c05a1af807cd151672fd30655aa7207b316e8fa40d468895afb74eb9e8e482c8"
     },
@@ -1222,8 +1451,24 @@
       "sha256": "70cf68582ba20ecd3a17a5ba08176aeaec2d832b1496bc32035d38e80879d368"
     },
     {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level8",
+      "sha256": "1c7de9708679d655862121065cd4472fd430f5087ec488a6e14b3572fa25d423"
+    },
+    {
       "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level9",
       "sha256": "2b3e64a9ecb5de2b5c8381a468faa193163553d5b716f3265e15fb3902f4b9fe"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\sharedassets2.assets",
+      "sha256": "d94e3bde53703dbfd35d1f201704dfab5a2b9a1b65207f4345db9dc106ec5baa"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\sharedassets20.assets",
+      "sha256": "6b5eff942efabaaa63557f40324289cdbce76de90a155cb34f366c518ae6b63d"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\sharedassets8.assets",
+      "sha256": "c747df3408f7f901f8426c3faa5ed60c5baadba5620d073390089ae67befb981"
     },
     {
       "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\Gamemodes\\conquest\\Presets\\COOPEasy.json",
@@ -1306,8 +1551,36 @@
       "sha256": "a0e236d5208cb2c8f838b4e78a01ca3b1074c4f81e9e647d48451b4f6efaded7"
     },
     {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Menus\\WorldEditor\\WeTerrainBrushSettingsMenu.lua",
+      "sha256": "8e578e2c29cc2b278469640faa0b55ac1b3e39dc4c9ce4544229c1a5f8bc7fa2"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_DesertPlantType.lua",
+      "sha256": "a820692cedc529ee671c6ab4f8219a1fa4bd897e5d2c405055b2b8fc984ba99b"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_DesertTerrainType.lua",
+      "sha256": "22ae286f245c6d45f0be36ae1aeaead0353f1acea5947c51739a27d7149e21ac"
+    },
+    {
       "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_Operable.lua",
       "sha256": "7804cadd243999c170a0c1ef5726ed2693b25f6b85a6303e6e50247f2a3cbeda"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_SummerPlantType.lua",
+      "sha256": "6e7f92b091ebd241df285241177de97ee182602dec6fd8aa3c34a2e5e5b93604"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_SummerTerrainType.lua",
+      "sha256": "c5e8eda31506bd4a39e9e5a87651dadf11f86b010e96105bd85a1001cffeaa2f"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_WinterPlantType.lua",
+      "sha256": "5c163ef340907a415eba809adb585f41f305372c615803b87fd8e733108d953e"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Info\\Lua\\LUI\\Meta\\Meta_WinterTerrainType.lua",
+      "sha256": "5d1eba9f100794e991606f7d5f2a5343601159e0143e1eb2f8e49032f67068fe"
     }
   ],
   "notes": [

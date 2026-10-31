@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 718,
+  "cpu_checks": 318,
+  "gpu_checks": 352,
+  "pack_entries": 388,
+  "normal_boot_frames": 12,
+  "reviewed_images": 33,
+  "visual_direct_review": 20,
+  "visual_identical_previous": 13,
+  "all_previous714_harness_preserved": true,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset42-windows718-biome-caps-v1\\reset42-windows718-biome-caps-v1.zip",
+    "sha256": "1ff9b3777e7315c9d3efcb6e85eb3d54575aa7e85b8d63c30b3c40a12bd9b9bb",
+    "bytes": 40522172
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset42-windows718-biome-caps-v1\\build-manifest.json",
+  "evidence_sha256": "06fde52b9ab3eab9e6ba93f6c2d42f04e89033c70aee0fdf1a7e3db3fabf569b",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

@@ -1,0 +1,23 @@
+{
+  "controller_pid": 110152,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\biome-caps-final-reset42\\.godot\\windows718",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset42-windows718-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset42-windows718-biome-caps-v1",
+    "--smoke"
+  ],
+  "started_utc": "2026-10-30T12:04:03.436621+00:00",
+  "manifest": "output\\reset42-windows718-source-manifest.json",
+  "harness_sha256": "5de2ba08adcb495c2d4cfc22be15846f3f2a8d9e3f9f1c79c9ac35e556b72e6d",
+  "completed": false
+}

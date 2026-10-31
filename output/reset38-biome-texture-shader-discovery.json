@@ -1,0 +1,889 @@
+{
+  "scope": "Discovery metadata only; no texture pixels or shader programs exported; runtime unobserved.",
+  "biomes": [
+    {
+      "biome": "Green",
+      "material": "TerrainNextGen",
+      "shader": {
+        "type": "Shader",
+        "source": "sharedassets2.assets",
+        "path_id": 110,
+        "name": "",
+        "parsed_name": "Castle Story/Terrain/Terrain 2 MultiTrans",
+        "parsed_fields": [
+          "m_CustomEditorForRenderPipelines",
+          "m_CustomEditorName",
+          "m_Dependencies",
+          "m_DisableNoSubshadersMessage",
+          "m_FallbackName",
+          "m_KeywordFlags",
+          "m_KeywordNames",
+          "m_Name",
+          "m_PropInfo",
+          "m_SubShaders"
+        ],
+        "property_info_fields": [
+          "m_Props"
+        ]
+      },
+      "textures": [
+        {
+          "property": "_MainTex",
+          "scale": {
+            "x": 0.0625,
+            "y": -0.0625
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 51,
+          "type": "Texture2D",
+          "source": "sharedassets2.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Diffuse",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_NormalTex",
+          "scale": {
+            "x": 0.0625,
+            "y": -0.0625
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 84,
+          "type": "Texture2D",
+          "source": "sharedassets2.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Normals",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_SpecularTex",
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 49,
+          "type": "Texture2D",
+          "source": "sharedassets2.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Transitions_Specular",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_TransNormalTex",
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 53,
+          "type": "Texture2D",
+          "source": "sharedassets2.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Transitions_Normals",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_TransTex",
+          "scale": {
+            "x": 0.0625,
+            "y": -0.0625
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 77,
+          "type": "Texture2D",
+          "source": "sharedassets2.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Transitions_Diffuse",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "biome": "Desert",
+      "material": "DesertBiome",
+      "shader": {
+        "type": "Shader",
+        "source": "sharedassets2.assets",
+        "path_id": 110,
+        "name": "",
+        "parsed_name": "Castle Story/Terrain/Terrain 2 MultiTrans",
+        "parsed_fields": [
+          "m_CustomEditorForRenderPipelines",
+          "m_CustomEditorName",
+          "m_Dependencies",
+          "m_DisableNoSubshadersMessage",
+          "m_FallbackName",
+          "m_KeywordFlags",
+          "m_KeywordNames",
+          "m_Name",
+          "m_PropInfo",
+          "m_SubShaders"
+        ],
+        "property_info_fields": [
+          "m_Props"
+        ]
+      },
+      "textures": [
+        {
+          "property": "_MainTex",
+          "scale": {
+            "x": 0.0625,
+            "y": -0.0625
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 47,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Diffuse",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_NormalTex",
+          "scale": {
+            "x": 0.0625,
+            "y": -0.0625
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 69,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Normals",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_SpecularTex",
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 97,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Transitions_Specular",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_TransNormalTex",
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 88,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Transitions_Normals",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_TransTex",
+          "scale": {
+            "x": 0.0625,
+            "y": -0.0625
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 100,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Transitions_Diffuse",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "biome": "Winter",
+      "material": "WinterBiome",
+      "shader": {
+        "type": "Shader",
+        "source": "sharedassets2.assets",
+        "path_id": 110,
+        "name": "",
+        "parsed_name": "Castle Story/Terrain/Terrain 2 MultiTrans",
+        "parsed_fields": [
+          "m_CustomEditorForRenderPipelines",
+          "m_CustomEditorName",
+          "m_Dependencies",
+          "m_DisableNoSubshadersMessage",
+          "m_FallbackName",
+          "m_KeywordFlags",
+          "m_KeywordNames",
+          "m_Name",
+          "m_PropInfo",
+          "m_SubShaders"
+        ],
+        "property_info_fields": [
+          "m_Props"
+        ]
+      },
+      "textures": [
+        {
+          "property": "_MainTex",
+          "scale": {
+            "x": 0.0625,
+            "y": -0.0625
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 54,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Diffuse",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_NormalTex",
+          "scale": {
+            "x": 0.0625,
+            "y": -0.0625
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 59,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Normals",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_SpecularTex",
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 58,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Transitions_Specular",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_TransNormalTex",
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 57,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Transitions_Normals",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        },
+        {
+          "property": "_TransTex",
+          "scale": {
+            "x": 0.0625,
+            "y": -0.0625
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "file_id": 0,
+          "path_id": 43,
+          "type": "Texture2D",
+          "source": "sharedassets8.assets",
+          "fields": [
+            "m_ColorSpace",
+            "m_CompleteImageSize",
+            "m_DownscaleFallback",
+            "m_ForcedFallbackFormat",
+            "m_Height",
+            "m_IgnoreMasterTextureLimit",
+            "m_IgnoreMipmapLimit",
+            "m_ImageCount",
+            "m_IsAlphaChannelOptional",
+            "m_IsPreProcessed",
+            "m_IsReadable",
+            "m_LightmapFormat",
+            "m_MipCount",
+            "m_MipMap",
+            "m_MipmapLimitGroupName",
+            "m_MipsStripped",
+            "m_Name",
+            "m_PlatformBlob",
+            "m_ReadAllowed",
+            "m_StreamData",
+            "m_StreamingMipmaps",
+            "m_StreamingMipmapsPriority",
+            "m_TextureDimension",
+            "m_TextureFormat",
+            "m_TextureSettings",
+            "m_Width"
+          ],
+          "metadata": {
+            "m_Name": "Transitions_Diffuse",
+            "m_Width": 2048,
+            "m_Height": 2048,
+            "m_TextureFormat": 12,
+            "m_MipCount": 12,
+            "m_TextureDimension": 2,
+            "m_ImageCount": 1
+          }
+        }
+      ]
+    }
+  ],
+  "serialized_version_fields": [
+    {
+      "type": "PlayerSettings",
+      "path_id": 1,
+      "fields": {
+        "companyName": "Sauropod Studio",
+        "productName": "Castle Story",
+        "bundleVersion": "1.0"
+      }
+    },
+    {
+      "type": "BuildSettings",
+      "path_id": 11,
+      "fields": {
+        "hasPROVersion": true,
+        "hasAdvancedVersion": true,
+        "m_Version": "5.6.5f1"
+      }
+    }
+  ]
+}

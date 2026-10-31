@@ -1,0 +1,90 @@
+[
+  {
+    "owner": "Brix.Input.WorldEditor.GrassBrushSettings",
+    "fields": [
+      {
+        "name": "terrainType",
+        "sig": "0608"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 1415980
+      },
+      {
+        "name": "get_TerrainType",
+        "sig": "200008",
+        "rva": 1415996
+      },
+      {
+        "name": "set_TerrainType",
+        "sig": "20010108",
+        "rva": 1416004
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.ITerrainType",
+    "fields": [],
+    "methods": [
+      {
+        "name": "get_TerrainType",
+        "sig": "200008",
+        "rva": 0
+      },
+      {
+        "name": "set_TerrainType",
+        "sig": "20010108",
+        "rva": 0
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.GrassBrush",
+    "fields": [
+      {
+        "name": "<>f__am$cache0",
+        "sig": "061512882503151180dd021188810815127d0211888111979802"
+      }
+    ],
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 1419160
+      },
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b03c",
+        "rva": 1419168
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b03c",
+        "rva": 1419200
+      },
+      {
+        "name": "CreateSettings",
+        "sig": "200001",
+        "rva": 1419228
+      },
+      {
+        "name": "OnActionTerrain",
+        "sig": "200201151182390111809512adf4",
+        "rva": 1419244
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1419936
+      },
+      {
+        "name": "<OnActionTerrain>m__0",
+        "sig": "000202151180dd021188810815127d02118881119798",
+        "rva": 1419996
+      }
+    ]
+  }
+]

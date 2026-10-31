@@ -1,0 +1,22 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+PASS [1/1] map_biome_project_test.gd (7,55s)
+CHECKPOINT headless 1/6 map_biome_project_test.gd PASS
+PASS [1/1] map_biome_playtest_test.gd (62,64s)
+CHECKPOINT headless 2/6 map_biome_playtest_test.gd PASS
+PASS [1/1] map_generate_project_test.gd (37,74s)
+CHECKPOINT headless 3/6 map_generate_project_test.gd PASS
+PASS [1/1] map_draft_test.gd (4,45s)
+CHECKPOINT headless 4/6 map_draft_test.gd PASS
+PASS [1/1] terrain_file_ui_test.gd (5,96s)
+CHECKPOINT headless 5/6 terrain_file_ui_test.gd PASS
+PASS [1/1] map_project_catalog_test.gd (6,36s)
+CHECKPOINT headless 6/6 map_project_catalog_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] map_biome_playtest_render_test.gd (161,72s)
+CHECKPOINT gpu 1/3 map_biome_playtest_render_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] map_generate_project_input_test.gd (124,3s)
+CHECKPOINT gpu 2/3 map_generate_project_input_test.gd PASS
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] map_project_rules_playtest_render_test.gd (163,37s)
+CHECKPOINT gpu 3/3 map_project_rules_playtest_render_test.gd PASS

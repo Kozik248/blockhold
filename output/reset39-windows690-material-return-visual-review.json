@@ -1,0 +1,20 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-archipelago.png": "daad94bedfd71369e8aadfad6069848808637192ff296159ee35775dcf7385cc",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-editor-playtest.png": "686e534c1c87b4195425d6b0a37bbd5956edfcf6c28eb321ec331afb7ba2bcc0",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-editor-return.png": "ce3ffb01304d668890fe78e59e63691d0a58b2bc13efe8b63030af19955a9d5b",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-game.png": "1aede4df0f6da620cc601a2be83449004f7fc03be48c5c80fdc850904b4412df",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-map-browser.png": "1a08629e4de10d3df9535a79aa0f75c52544e3e3c467f411d547f2c661fb58d2",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-map-preset.png": "f2308b5fe0fbe49ecaf0b4cca5ab8046d0c4035ea14812be0b11202f05a35197",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-siege.png": "9e98040b698eab6109efcf681c8381b853097c8b2401bc2e52311c8a9f3e8e5d",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-spatial-preview.png": "83ea516b31427883b5b85fa3c46512a331f2528e8c108fce62e8cd5409b70ac7",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-spatial-sculpt.png": "a0d2602c72b06dc3b7153dc7c7f4119a6d9d1b5735e3a15884cbff4a4b91611e",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-terrain-brush.png": "c08f55dbca5adfba5aea3068f5cce7a64c8602d8eb9795ac0000355472445ea7",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-terrain-editor.png": "64143814493b1ca18d1b48a4d107a07b42c4be351ca4ef4b0719dbc31550962c",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-training-details.png": "b5c24a591b510b85b7143a99bffad02978defe0fa24c25077418649cb86cd8cd",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\smoke-gpu\\exported-training-menu.png": "280f2b09e88ceab0f44475bc400259e594b176b9dc004d08f9d8cdb25745fe02",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-material-return-v2\\evidence\\normal-boot\\frame00000000.png": "c94daa131707ca7df66f5b1b1bb28d22d0b5c6459a2db548a53208fa26667852"
+  },
+  "scope": "All13 actual compiled smoke images plus first normal boot frame viewed; all12 normal frame hashes checked. No clean-second-PC/FPS/whole-plan claim."
+}

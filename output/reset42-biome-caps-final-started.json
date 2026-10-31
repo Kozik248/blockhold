@@ -1,0 +1,14 @@
+{
+  "controller_pid": 109912,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\.godot\\run_reset42_biome_caps_final.py"
+  ],
+  "started_utc": "2026-10-30T12:01:32.720957+00:00",
+  "manifest": "output\\reset42-biome-caps-final-manifest.json",
+  "script_sha256": "6143099f77b2c7a2051d154fd0e64b7f6aec9f55181874f8c2d9cf953aed9f20",
+  "completed": false
+}

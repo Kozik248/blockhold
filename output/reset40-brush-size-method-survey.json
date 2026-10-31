@@ -1,0 +1,107 @@
+[
+  {
+    "owner": "Brix.Input.WorldEditor.BrushSettings",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 1415288
+      },
+      {
+        "name": "get_defaultSizeRatio",
+        "sig": "20000c",
+        "rva": 1415308
+      },
+      {
+        "name": "get_maxSize",
+        "sig": "200008",
+        "rva": 1415316
+      },
+      {
+        "name": "get_minSize",
+        "sig": "200008",
+        "rva": 1415320
+      },
+      {
+        "name": "get_Size",
+        "sig": "20000c",
+        "rva": 1415324
+      },
+      {
+        "name": "set_Size",
+        "sig": "2001010c",
+        "rva": 1415368
+      },
+      {
+        "name": "get_ConvertedSize",
+        "sig": "200008",
+        "rva": 1415424
+      },
+      {
+        "name": "get_SliderString",
+        "sig": "20000e",
+        "rva": 1415460
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.GrassBrushSettings",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 1415980
+      },
+      {
+        "name": "get_TerrainType",
+        "sig": "200008",
+        "rva": 1415996
+      },
+      {
+        "name": "set_TerrainType",
+        "sig": "20010108",
+        "rva": 1416004
+      }
+    ]
+  },
+  {
+    "owner": "Brix.Input.WorldEditor.GrassBrush",
+    "methods": [
+      {
+        "name": ".ctor",
+        "sig": "200001",
+        "rva": 1419160
+      },
+      {
+        "name": "get_brushSettings",
+        "sig": "200012b03c",
+        "rva": 1419168
+      },
+      {
+        "name": "set_brushSettings",
+        "sig": "20010112b03c",
+        "rva": 1419200
+      },
+      {
+        "name": "CreateSettings",
+        "sig": "200001",
+        "rva": 1419228
+      },
+      {
+        "name": "OnActionTerrain",
+        "sig": "200201151182390111809512adf4",
+        "rva": 1419244
+      },
+      {
+        "name": "UpdateBrushHighlight",
+        "sig": "200001",
+        "rva": 1419936
+      },
+      {
+        "name": "<OnActionTerrain>m__0",
+        "sig": "000202151180dd021188810815127d02118881119798",
+        "rva": 1419996
+      }
+    ]
+  }
+]

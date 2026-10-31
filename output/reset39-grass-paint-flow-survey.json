@@ -1,0 +1,1265 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Input.WorldEditor.GrassBrushSettings::.ctor": {
+      "rva": 1415980,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldc.i4.2",
+          "value": null,
+          "offset": 2
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Input.WorldEditor.GrassBrushSettings::terrainType",
+          "offset": 3
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 8
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.BrushSettings::.ctor",
+          "offset": 9,
+          "signature": "200001"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 14
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.GrassBrushSettings::get_TerrainType": {
+      "rva": 1415996,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.GrassBrushSettings::terrainType",
+          "offset": 2
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 7
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.GrassBrushSettings::set_TerrainType": {
+      "rva": 1416004,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 2
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Input.WorldEditor.GrassBrushSettings::terrainType",
+          "offset": 3
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 8
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.GrassBrush::OnActionTerrain": {
+      "rva": 1419244,
+      "facts": [
+        {
+          "op": "ldarg.2",
+          "value": null,
+          "offset": 12
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.ClickInfo::actionName",
+          "offset": 13
+        },
+        {
+          "op": "ldstr",
+          "value": "cam_action1",
+          "offset": 18
+        },
+        {
+          "op": "call",
+          "value": "System.String::op_Equality",
+          "offset": 23,
+          "signature": "0002020e0e"
+        },
+        {
+          "op": "brfalse",
+          "value": 660,
+          "offset": 28
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.PickingUtility::isInViewMode",
+          "offset": 33,
+          "signature": "000002"
+        },
+        {
+          "op": "brtrue",
+          "value": 660,
+          "offset": 38
+        },
+        {
+          "op": "ldc.i4.1",
+          "value": null,
+          "offset": 43
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.BrushUtils::BeginChanges",
+          "offset": 44,
+          "signature": "00010111b078"
+        },
+        {
+          "op": "call",
+          "value": "Brix.Utils.CollectionPool::RequestDictionary",
+          "offset": 49,
+          "signature": "10020015127d021e001e01",
+          "generic_signature": "0a0211888108"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 54
+        },
+        {
+          "op": "call",
+          "value": "Brix.Utils.CollectionPool::RequestDictionary",
+          "offset": 55,
+          "signature": "10020015127d021e001e01",
+          "generic_signature": "0a02118881119798"
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 60
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 61
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.GrassBrush::get_brushSettings",
+          "offset": 62,
+          "signature": "200012b03c"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushSettings::get_ConvertedSize",
+          "offset": 67,
+          "signature": "200008"
+        },
+        {
+          "op": "ldc.i4.2",
+          "value": null,
+          "offset": 72
+        },
+        {
+          "op": "div",
+          "value": null,
+          "offset": 73
+        },
+        {
+          "op": "conv.r4",
+          "value": null,
+          "offset": 74
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Mathf::CeilToInt",
+          "offset": 75,
+          "signature": "0001080c"
+        },
+        {
+          "op": "stloc.2",
+          "value": null,
+          "offset": 80
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 81
+        },
+        {
+          "op": "neg",
+          "value": null,
+          "offset": 82
+        },
+        {
+          "op": "stloc.3",
+          "value": null,
+          "offset": 83
+        },
+        {
+          "op": "br",
+          "value": 287,
+          "offset": 84
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 89
+        },
+        {
+          "op": "neg",
+          "value": null,
+          "offset": 90
+        },
+        {
+          "op": "stloc.s",
+          "value": 4,
+          "offset": 91
+        },
+        {
+          "op": "br",
+          "value": 275,
+          "offset": 93
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 98
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.PickerComponent::_voxelRayHit",
+          "offset": 99
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.VoxelRaycastHit::get_VoxelPosition",
+          "offset": 104,
+          "signature": "200011883d"
+        },
+        {
+          "op": "ldloc.3",
+          "value": null,
+          "offset": 109
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 110
+        },
+        {
+          "op": "ldloc.s",
+          "value": 4,
+          "offset": 111
+        },
+        {
+          "op": "newobj",
+          "value": "Brix.Engine.XYZ::.ctor",
+          "offset": 113,
+          "signature": "200301080808"
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.XYZ::op_Addition",
+          "offset": 118,
+          "signature": "000211883d11883d11883d"
+        },
+        {
+          "op": "stloc.s",
+          "value": 5,
+          "offset": 123
+        },
+        {
+          "op": "ldloca.s",
+          "value": 5,
+          "offset": 125
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XYZ::x",
+          "offset": 127
+        },
+        {
+          "op": "ldloca.s",
+          "value": 5,
+          "offset": 132
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XYZ::z",
+          "offset": 134
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.BrushUtils::GetTerrainTopInColumn",
+          "offset": 139,
+          "signature": "000211883d0808"
+        },
+        {
+          "op": "stloc.s",
+          "value": 6,
+          "offset": 144
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 146
+        },
+        {
+          "op": "ldloca.s",
+          "value": 6,
+          "offset": 147
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.XYZ::ToVector3",
+          "offset": 149,
+          "signature": "2000118095"
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 154
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.BrushComponent::IsInsideBrushRange",
+          "offset": 155,
+          "signature": "20020211809508"
+        },
+        {
+          "op": "brfalse",
+          "value": 269,
+          "offset": 160
+        },
+        {
+          "op": "ldloca.s",
+          "value": 6,
+          "offset": 165
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XYZ::x",
+          "offset": 167
+        },
+        {
+          "op": "ldloca.s",
+          "value": 6,
+          "offset": 172
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XYZ::z",
+          "offset": 174
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.VoxelEngine::GetColumnType",
+          "offset": 179,
+          "signature": "00021197980808"
+        },
+        {
+          "op": "stloc.s",
+          "value": 7,
+          "offset": 184
+        },
+        {
+          "op": "ldloc.s",
+          "value": 7,
+          "offset": 186
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 188
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.GrassBrush::get_brushSettings",
+          "offset": 189,
+          "signature": "200012b03c"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.GrassBrushSettings::get_TerrainType",
+          "offset": 194,
+          "signature": "200008"
+        },
+        {
+          "op": "beq",
+          "value": 269,
+          "offset": 199
+        },
+        {
+          "op": "ldloca.s",
+          "value": 6,
+          "offset": 204
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XYZ::x",
+          "offset": 206
+        },
+        {
+          "op": "ldloca.s",
+          "value": 6,
+          "offset": 211
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XYZ::z",
+          "offset": 213
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 218
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.GrassBrush::get_brushSettings",
+          "offset": 219,
+          "signature": "200012b03c"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.GrassBrushSettings::get_TerrainType",
+          "offset": 224,
+          "signature": "200008"
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.VoxelEngine::SetColumnType",
+          "offset": 229,
+          "signature": "0003010808119798"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 234
+        },
+        {
+          "op": "ldloc.s",
+          "value": 6,
+          "offset": 235
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.XZ::FromXYZ",
+          "offset": 237,
+          "signature": "000111888111883d"
+        },
+        {
+          "op": "ldloca.s",
+          "value": 6,
+          "offset": 242
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XYZ::y",
+          "offset": 244
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::Add",
+          "offset": 249,
+          "signature": "20020113001301"
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 254
+        },
+        {
+          "op": "ldloc.s",
+          "value": 6,
+          "offset": 255
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.XZ::FromXYZ",
+          "offset": 257,
+          "signature": "000111888111883d"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 7,
+          "offset": 262
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::Add",
+          "offset": 264,
+          "signature": "20020113001301"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 4,
+          "offset": 269
+        },
+        {
+          "op": "ldc.i4.1",
+          "value": null,
+          "offset": 271
+        },
+        {
+          "op": "add",
+          "value": null,
+          "offset": 272
+        },
+        {
+          "op": "stloc.s",
+          "value": 4,
+          "offset": 273
+        },
+        {
+          "op": "ldloc.s",
+          "value": 4,
+          "offset": 275
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 277
+        },
+        {
+          "op": "ble",
+          "value": 98,
+          "offset": 278
+        },
+        {
+          "op": "ldloc.3",
+          "value": null,
+          "offset": 283
+        },
+        {
+          "op": "ldc.i4.1",
+          "value": null,
+          "offset": 284
+        },
+        {
+          "op": "add",
+          "value": null,
+          "offset": 285
+        },
+        {
+          "op": "stloc.3",
+          "value": null,
+          "offset": 286
+        },
+        {
+          "op": "ldloc.3",
+          "value": null,
+          "offset": 287
+        },
+        {
+          "op": "ldloc.2",
+          "value": null,
+          "offset": 288
+        },
+        {
+          "op": "ble",
+          "value": 89,
+          "offset": 289
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 294
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.GrassBrush::get_brushSettings",
+          "offset": 295,
+          "signature": "200012b03c"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.GrassBrushSettings::get_TerrainType",
+          "offset": 300,
+          "signature": "200008"
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.BlockInfo::GetFromID",
+          "offset": 305,
+          "signature": "00011293a008"
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.BlockInfo::IsTerrainOverlay",
+          "offset": 310
+        },
+        {
+          "op": "brfalse",
+          "value": 440,
+          "offset": 315
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 320
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::GetEnumerator",
+          "offset": 321,
+          "signature": "2000151180e10213001301"
+        },
+        {
+          "op": "stloc.s",
+          "value": 9,
+          "offset": 326
+        },
+        {
+          "op": "br",
+          "value": 409,
+          "offset": 328
+        },
+        {
+          "op": "ldloca.s",
+          "value": 9,
+          "offset": 333
+        },
+        {
+          "op": "call",
+          "value": ".Enumerator::get_Current",
+          "offset": 335,
+          "signature": "2000151180dd0213001301"
+        },
+        {
+          "op": "stloc.s",
+          "value": 8,
+          "offset": 340
+        },
+        {
+          "op": "ldloca.s",
+          "value": 10,
+          "offset": 342
+        },
+        {
+          "op": "ldloca.s",
+          "value": 8,
+          "offset": 344
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Key",
+          "offset": 346,
+          "signature": "20001300"
+        },
+        {
+          "op": "stloc.s",
+          "value": 11,
+          "offset": 351
+        },
+        {
+          "op": "ldloca.s",
+          "value": 11,
+          "offset": 353
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XZ::x",
+          "offset": 355
+        },
+        {
+          "op": "ldloca.s",
+          "value": 8,
+          "offset": 360
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Value",
+          "offset": 362,
+          "signature": "20001301"
+        },
+        {
+          "op": "ldloca.s",
+          "value": 8,
+          "offset": 367
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Key",
+          "offset": 369,
+          "signature": "20001300"
+        },
+        {
+          "op": "stloc.s",
+          "value": 12,
+          "offset": 374
+        },
+        {
+          "op": "ldloca.s",
+          "value": 12,
+          "offset": 376
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XZ::z",
+          "offset": 378
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.XYZ::.ctor",
+          "offset": 383,
+          "signature": "200301080808"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 10,
+          "offset": 388
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 390
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 391
+        },
+        {
+          "op": "ldloca.s",
+          "value": 8,
+          "offset": 392
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Key",
+          "offset": 394,
+          "signature": "20001300"
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::get_Item",
+          "offset": 399,
+          "signature": "200113011300"
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.BrushUtils::FixGrass",
+          "offset": 404,
+          "signature": "00030111883d15127d0211888108119798"
+        },
+        {
+          "op": "ldloca.s",
+          "value": 9,
+          "offset": 409
+        },
+        {
+          "op": "call",
+          "value": ".Enumerator::MoveNext",
+          "offset": 411,
+          "signature": "200002"
+        },
+        {
+          "op": "brtrue",
+          "value": 333,
+          "offset": 416
+        },
+        {
+          "op": "leave",
+          "value": 440,
+          "offset": 421
+        },
+        {
+          "op": "ldloca.s",
+          "value": 9,
+          "offset": 426
+        },
+        {
+          "op": "constrained.",
+          "value": ".Enumerator",
+          "offset": 428
+        },
+        {
+          "op": "callvirt",
+          "value": "System.IDisposable::Dispose",
+          "offset": 434,
+          "signature": "200001"
+        },
+        {
+          "op": "endfinally",
+          "value": null,
+          "offset": 439
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 440
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.GrassBrush::get_brushSettings",
+          "offset": 441,
+          "signature": "200012b03c"
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.GrassBrushSettings::get_TerrainType",
+          "offset": 446,
+          "signature": "200008"
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.BlockInfo::GetFromID",
+          "offset": 451,
+          "signature": "00011293a008"
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.BlockInfo::AcceptNature",
+          "offset": 456
+        },
+        {
+          "op": "brfalse",
+          "value": 572,
+          "offset": 461
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 466
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::GetEnumerator",
+          "offset": 467,
+          "signature": "2000151180e10213001301"
+        },
+        {
+          "op": "stloc.s",
+          "value": 14,
+          "offset": 472
+        },
+        {
+          "op": "br",
+          "value": 541,
+          "offset": 474
+        },
+        {
+          "op": "ldloca.s",
+          "value": 14,
+          "offset": 479
+        },
+        {
+          "op": "call",
+          "value": ".Enumerator::get_Current",
+          "offset": 481,
+          "signature": "2000151180dd0213001301"
+        },
+        {
+          "op": "stloc.s",
+          "value": 13,
+          "offset": 486
+        },
+        {
+          "op": "ldloca.s",
+          "value": 15,
+          "offset": 488
+        },
+        {
+          "op": "ldloca.s",
+          "value": 13,
+          "offset": 490
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Key",
+          "offset": 492,
+          "signature": "20001300"
+        },
+        {
+          "op": "stloc.s",
+          "value": 16,
+          "offset": 497
+        },
+        {
+          "op": "ldloca.s",
+          "value": 16,
+          "offset": 499
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XZ::x",
+          "offset": 501
+        },
+        {
+          "op": "ldloca.s",
+          "value": 13,
+          "offset": 506
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Value",
+          "offset": 508,
+          "signature": "20001301"
+        },
+        {
+          "op": "ldloca.s",
+          "value": 13,
+          "offset": 513
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Key",
+          "offset": 515,
+          "signature": "20001300"
+        },
+        {
+          "op": "stloc.s",
+          "value": 17,
+          "offset": 520
+        },
+        {
+          "op": "ldloca.s",
+          "value": 17,
+          "offset": 522
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XZ::z",
+          "offset": 524
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.XYZ::.ctor",
+          "offset": 529,
+          "signature": "200301080808"
+        },
+        {
+          "op": "ldloc.s",
+          "value": 15,
+          "offset": 534
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.Nature.PlantRegistry::Remove",
+          "offset": 536,
+          "signature": "00010111883d"
+        },
+        {
+          "op": "ldloca.s",
+          "value": 14,
+          "offset": 541
+        },
+        {
+          "op": "call",
+          "value": ".Enumerator::MoveNext",
+          "offset": 543,
+          "signature": "200002"
+        },
+        {
+          "op": "brtrue",
+          "value": 479,
+          "offset": 548
+        },
+        {
+          "op": "leave",
+          "value": 572,
+          "offset": 553
+        },
+        {
+          "op": "ldloca.s",
+          "value": 14,
+          "offset": 558
+        },
+        {
+          "op": "constrained.",
+          "value": ".Enumerator",
+          "offset": 560
+        },
+        {
+          "op": "callvirt",
+          "value": "System.IDisposable::Dispose",
+          "offset": 566,
+          "signature": "200001"
+        },
+        {
+          "op": "endfinally",
+          "value": null,
+          "offset": 571
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 572
+        },
+        {
+          "op": "call",
+          "value": "Smooth.Slinq.Slinqable::Slinq",
+          "offset": 573,
+          "signature": "100201151187b502151180dd021e001e011511881d021e001e0115127d021e001e01",
+          "generic_signature": "0a0211888108"
+        },
+        {
+          "op": "stloc.s",
+          "value": 18,
+          "offset": 578
+        },
+        {
+          "op": "ldloca.s",
+          "value": 18,
+          "offset": 580
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.WorldEditor.GrassBrush::<>f__am$cache0",
+          "offset": 582
+        },
+        {
+          "op": "brtrue.s",
+          "value": 606,
+          "offset": 587
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 589
+        },
+        {
+          "op": "ldftn",
+          "value": "Brix.Input.WorldEditor.GrassBrush::<OnActionTerrain>m__0",
+          "offset": 590,
+          "signature": "000202151180dd021188810815127d02118881119798",
+          "target_rva": 1419996
+        },
+        {
+          "op": "newobj",
+          "value": "Smooth.Delegates.DelegateFunc`3::.ctor",
+          "offset": 596,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Input.WorldEditor.GrassBrush::<>f__am$cache0",
+          "offset": 601
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.WorldEditor.GrassBrush::<>f__am$cache0",
+          "offset": 606
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 611
+        },
+        {
+          "op": "call",
+          "value": "Smooth.Slinq.Slinq`2::Any",
+          "offset": 612,
+          "signature": "30010202151288250313001e00021e00",
+          "generic_signature": "0a0115127d02118881119798"
+        },
+        {
+          "op": "brfalse",
+          "value": 632,
+          "offset": 617
+        },
+        {
+          "op": "ldstr",
+          "value": "WorldEditor_Terrain_Grass_Add",
+          "offset": 622
+        },
+        {
+          "op": "call",
+          "value": "Brix.Audio.SoundEngine::Play",
+          "offset": 627,
+          "signature": "0001010e"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 632
+        },
+        {
+          "op": "call",
+          "value": "Brix.Utils.CollectionPool::Dispose",
+          "offset": 633,
+          "signature": "1002010115127d021e001e01",
+          "generic_signature": "0a0211888108"
+        },
+        {
+          "op": "ldloc.1",
+          "value": null,
+          "offset": 638
+        },
+        {
+          "op": "call",
+          "value": "Brix.Utils.CollectionPool::Dispose",
+          "offset": 639,
+          "signature": "1002010115127d021e001e01",
+          "generic_signature": "0a02118881119798"
+        },
+        {
+          "op": "ldc.i4.1",
+          "value": null,
+          "offset": 644
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.BrushUtils::ApplyChanges",
+          "offset": 645,
+          "signature": "00010111b078"
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Engine.GameSignals::OnTerrainEdited",
+          "offset": 650
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.GameSignals::Invoke",
+          "offset": 655,
+          "signature": "000101129528"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 660
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.GrassBrush::<OnActionTerrain>m__0": {
+      "rva": 1419996,
+      "facts": [
+        {
+          "op": "ldarga.s",
+          "value": 0,
+          "offset": 12
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Key",
+          "offset": 14,
+          "signature": "20001300"
+        },
+        {
+          "op": "stloc.0",
+          "value": null,
+          "offset": 19
+        },
+        {
+          "op": "ldloca.s",
+          "value": 0,
+          "offset": 20
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XZ::x",
+          "offset": 22
+        },
+        {
+          "op": "ldarga.s",
+          "value": 0,
+          "offset": 27
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Key",
+          "offset": 29,
+          "signature": "20001300"
+        },
+        {
+          "op": "stloc.1",
+          "value": null,
+          "offset": 34
+        },
+        {
+          "op": "ldloca.s",
+          "value": 1,
+          "offset": 35
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Engine.XZ::z",
+          "offset": 37
+        },
+        {
+          "op": "call",
+          "value": "Brix.Engine.VoxelEngine::GetColumnType",
+          "offset": 42,
+          "signature": "00021197980808"
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 47
+        },
+        {
+          "op": "ldarga.s",
+          "value": 0,
+          "offset": 48
+        },
+        {
+          "op": "call",
+          "value": "System.Collections.Generic.KeyValuePair`2::get_Key",
+          "offset": 50,
+          "signature": "20001300"
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Collections.Generic.Dictionary`2::get_Item",
+          "offset": 55,
+          "signature": "200113011300"
+        },
+        {
+          "op": "ceq",
+          "value": null,
+          "offset": 60
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 62
+        },
+        {
+          "op": "ceq",
+          "value": null,
+          "offset": 63
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 65
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

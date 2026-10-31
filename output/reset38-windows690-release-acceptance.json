@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 690,
+  "cpu_checks": 139,
+  "gpu_checks": 154,
+  "old114_cpu_127_gpu_checks_preserved": true,
+  "pack_entries": 376,
+  "normal_boot_frames": 12,
+  "reviewed_images": 14,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-spatial-editor-v1\\reset38-windows690-spatial-editor-v1.zip",
+    "sha256": "3b4a6889817cc5b060a46655a487bb9cd4b74d42b29c95210b83af68a8233542",
+    "bytes": 40492616
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset38-windows690-spatial-editor-v1\\build-manifest.json",
+  "evidence_sha256": "c563477420943ff2c87a38d9d133858dfc9178692094be4ba28ffd4b8d094b3a",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

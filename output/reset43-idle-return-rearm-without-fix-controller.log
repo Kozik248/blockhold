@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] idle_return_rearm_physics_test.gd (17,72s)
+CHECKPOINT headless 1/1 idle_return_rearm_physics_test.gd FAIL

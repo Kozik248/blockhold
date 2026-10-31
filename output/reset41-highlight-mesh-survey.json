@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Input.WorldEditor.BrushHighlight::get_Size": {
+      "rva": 1414912,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::_size",
+          "offset": 2
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 7
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.BrushHighlight::set_Size": {
+      "rva": 1414920,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 12
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "stfld",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::_size",
+          "offset": 14
+        },
+        {
+          "op": "ldloca.s",
+          "value": 0,
+          "offset": 19
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 21
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 22
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 23
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.Vector3::.ctor",
+          "offset": 24,
+          "signature": "2003010c0c0c"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 29
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::CircleHighlight",
+          "offset": 30
+        },
+        {
+          "op": "callvirt",
+          "value": "UnityEngine.GameObject::get_transform",
+          "offset": 35,
+          "signature": "2000128139"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 40
+        },
+        {
+          "op": "callvirt",
+          "value": "UnityEngine.Transform::set_localScale",
+          "offset": 41,
+          "signature": "200101118095"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 46
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::SquareHighlight",
+          "offset": 47
+        },
+        {
+          "op": "callvirt",
+          "value": "UnityEngine.GameObject::get_transform",
+          "offset": 52,
+          "signature": "2000128139"
+        },
+        {
+          "op": "ldloc.0",
+          "value": null,
+          "offset": 57
+        },
+        {
+          "op": "callvirt",
+          "value": "UnityEngine.Transform::set_localScale",
+          "offset": 58,
+          "signature": "200101118095"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 63
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.WorldGridController::get_Size": {
+      "rva": 1431856,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.WorldGridController::_renderer",
+          "offset": 2
+        },
+        {
+          "op": "callvirt",
+          "value": "UnityEngine.Renderer::get_material",
+          "offset": 7,
+          "signature": "20001265"
+        },
+        {
+          "op": "ldstr",
+          "value": "_Radius",
+          "offset": 12
+        },
+        {
+          "op": "callvirt",
+          "value": "UnityEngine.Material::GetFloat",
+          "offset": 17,
+          "signature": "20010c0e"
+        },
+        {
+          "op": "ldc.r4",
+          "value": 2.0,
+          "offset": 22
+        },
+        {
+          "op": "mul",
+          "value": null,
+          "offset": 27
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 28
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.WorldGridController::set_Size": {
+      "rva": 1431888,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.WorldGridController::_renderer",
+          "offset": 2
+        },
+        {
+          "op": "callvirt",
+          "value": "UnityEngine.Renderer::get_material",
+          "offset": 7,
+          "signature": "20001265"
+        },
+        {
+          "op": "ldstr",
+          "value": "_Radius",
+          "offset": 12
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 17
+        },
+        {
+          "op": "ldc.r4",
+          "value": 2.0,
+          "offset": 18
+        },
+        {
+          "op": "div",
+          "value": null,
+          "offset": 23
+        },
+        {
+          "op": "callvirt",
+          "value": "UnityEngine.Material::SetFloat",
+          "offset": 24,
+          "signature": "2002010e0c"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 29
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.GrassBrush::UpdateBrushHighlight": {
+      "rva": 1419936,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.BrushComponent::UpdateBrushHighlight",
+          "offset": 2,
+          "signature": "200001"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 7
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.PickerComponent::get_Active",
+          "offset": 8,
+          "signature": "200002"
+        },
+        {
+          "op": "brfalse",
+          "value": 59,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 18
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.PickerComponent::get_StandBy",
+          "offset": 19,
+          "signature": "200002"
+        },
+        {
+          "op": "brtrue",
+          "value": 59,
+          "offset": 24
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.Picking::Instance",
+          "offset": 29
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.Picking::BrushHighlight",
+          "offset": 34
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.Picking::Instance",
+          "offset": 39
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.Picking::BrushHighlight",
+          "offset": 44
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::DefaultBrushColor",
+          "offset": 49
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::set_BrushColor",
+          "offset": 54,
+          "signature": "200101115d"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 59
+        }
+      ]
+    },
+    "Brix.Input.WorldEditor.RemoveGrassBrush::UpdateBrushHighlight": {
+      "rva": 1425800,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 1
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.WorldEditor.BrushComponent::UpdateBrushHighlight",
+          "offset": 2,
+          "signature": "200001"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 7
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.PickerComponent::get_Active",
+          "offset": 8,
+          "signature": "200002"
+        },
+        {
+          "op": "brfalse",
+          "value": 59,
+          "offset": 13
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 18
+        },
+        {
+          "op": "call",
+          "value": "Brix.Input.PickerComponent::get_StandBy",
+          "offset": 19,
+          "signature": "200002"
+        },
+        {
+          "op": "brtrue",
+          "value": 59,
+          "offset": 24
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.Picking::Instance",
+          "offset": 29
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.Picking::BrushHighlight",
+          "offset": 34
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Input.Picking::Instance",
+          "offset": 39
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.Picking::BrushHighlight",
+          "offset": 44
+        },
+        {
+          "op": "ldfld",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::DefaultRemoverColor",
+          "offset": 49
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Input.WorldEditor.BrushHighlight::set_BrushColor",
+          "offset": 54,
+          "signature": "200101115d"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 59
+        }
+      ]
+    },
+    ".VoxelMeshInfo::.ctor": {
+      "rva": 1456680,
+      "facts": [
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 12
+        },
+        {
+          "op": "ldarg.1",
+          "value": null,
+          "offset": 13
+        },
+        {
+          "op": "ldc.i4",
+          "value": 767,
+          "offset": 14
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 19
+        },
+        {
+          "op": "ldarg.2",
+          "value": null,
+          "offset": 20
+        },
+        {
+          "op": "ldc.i4",
+          "value": 767,
+          "offset": 21
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 26
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 10,
+          "offset": 27
+        },
+        {
+          "op": "shl",
+          "value": null,
+          "offset": 29
+        },
+        {
+          "op": "or",
+          "value": null,
+          "offset": 30
+        },
+        {
+          "op": "ldarg.3",
+          "value": null,
+          "offset": 31
+        },
+        {
+          "op": "ldc.i4",
+          "value": 767,
+          "offset": 32
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 37
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 20,
+          "offset": 38
+        },
+        {
+          "op": "shl",
+          "value": null,
+          "offset": 40
+        },
+        {
+          "op": "or",
+          "value": null,
+          "offset": 41
+        },
+        {
+          "op": "stfld",
+          "value": ".VoxelMeshInfo::xyz",
+          "offset": 42
+        },
+        {
+          "op": "ldarg.s",
+          "value": 4,
+          "offset": 47
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 49
+        },
+        {
+          "op": "bgt",
+          "value": 64,
+          "offset": 51
+        },
+        {
+          "op": "ldarg.s",
+          "value": 4,
+          "offset": 56
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 58
+        },
+        {
+          "op": "bge",
+          "value": 79,
+          "offset": 59
+        },
+        {
+          "op": "ldsfld",
+          "value": ".VoxelMeshInfo::logger",
+          "offset": 64
+        },
+        {
+          "op": "ldstr",
+          "value": "VoxelMeshInfo type overflow",
+          "offset": 69
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Utils.Logging.BrixLogger::Info",
+          "offset": 74,
+          "signature": "2001011c"
+        },
+        {
+          "op": "ldarg.s",
+          "value": 5,
+          "offset": 79
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 81
+        },
+        {
+          "op": "bgt",
+          "value": 96,
+          "offset": 83
+        },
+        {
+          "op": "ldarg.s",
+          "value": 5,
+          "offset": 88
+        },
+        {
+          "op": "ldc.i4.0",
+          "value": null,
+          "offset": 90
+        },
+        {
+          "op": "bge",
+          "value": 111,
+          "offset": 91
+        },
+        {
+          "op": "ldsfld",
+          "value": ".VoxelMeshInfo::logger",
+          "offset": 96
+        },
+        {
+          "op": "ldstr",
+          "value": "VoxelMeshInfo variante overflow",
+          "offset": 101
+        },
+        {
+          "op": "callvirt",
+          "value": "Brix.Utils.Logging.BrixLogger::Info",
+          "offset": 106,
+          "signature": "2001011c"
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 111
+        },
+        {
+          "op": "ldarg.s",
+          "value": 4,
+          "offset": 112
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 114
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 116
+        },
+        {
+          "op": "ldc.i4.4",
+          "value": null,
+          "offset": 117
+        },
+        {
+          "op": "shl",
+          "value": null,
+          "offset": 118
+        },
+        {
+          "op": "ldarg.s",
+          "value": 5,
+          "offset": 119
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 15,
+          "offset": 121
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 123
+        },
+        {
+          "op": "or",
+          "value": null,
+          "offset": 124
+        },
+        {
+          "op": "conv.u1",
+          "value": null,
+          "offset": 125
+        },
+        {
+          "op": "stfld",
+          "value": ".VoxelMeshInfo::typeVariante",
+          "offset": 126
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 131
+        },
+        {
+          "op": "ldarg.s",
+          "value": 6,
+          "offset": 132
+        },
+        {
+          "op": "ldc.i4.s",
+          "value": 63,
+          "offset": 134
+        },
+        {
+          "op": "and",
+          "value": null,
+          "offset": 136
+        },
+        {
+          "op": "conv.u1",
+          "value": null,
+          "offset": 137
+        },
+        {
+          "op": "stfld",
+          "value": ".VoxelMeshInfo::faceConfig",
+          "offset": 138
+        },
+        {
+          "op": "ldarg.0",
+          "value": null,
+          "offset": 143
+        },
+        {
+          "op": "ldarg.s",
+          "value": 8,
+          "offset": 144
+        },
+        {
+          "op": "call",
+          "value": ".VoxelMeshInfo::CompacterNiveaux",
+          "offset": 146,
+          "signature": "00010808"
+        },
+        {
+          "op": "conv.u1",
+          "value": null,
+          "offset": 151
+        },
+        {
+          "op": "stfld",
+          "value": ".VoxelMeshInfo::niveauxDessus",
+          "offset": 152
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 157
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}

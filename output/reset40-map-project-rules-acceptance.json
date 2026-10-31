@@ -1,0 +1,137 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 709,
+  "auxiliary_count": 658,
+  "cpu_suites": 8,
+  "gpu_suites": 5,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_project_rules_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: portable map trial rules (38 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "map_draft_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: combined map authoring draft (24 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "map_project_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: portable map project (37 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "terrain_file_ui_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: terrain file UI contract (10 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "map_project_catalog_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: local map project catalog (16 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "map_project_browser_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: map project browser UI (19 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "map_project_rules_playtest_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: editor isolated playtest return (28 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "headless",
+      "test": "editor_playtest_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: editor isolated playtest return (27 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "gpu",
+      "test": "map_project_rules_playtest_render_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: editor isolated playtest return (124 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "gpu",
+      "test": "terrain_file_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: terrain file native input (74 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "gpu",
+      "test": "map_project_browser_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: map browser native input (115 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "gpu",
+      "test": "editor_playtest_render_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: editor isolated playtest return (31 checks, 0 failures)."
+      ],
+      "script_errors": []
+    },
+    {
+      "group": "gpu",
+      "test": "map_history_shortcut_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (96 checks, 0 failures)."
+      ],
+      "script_errors": []
+    }
+  ],
+  "png_integrity_verified": 45,
+  "new_images_directly_reviewed": 8,
+  "original_red_suites": 1,
+  "first_failed_cpu_suites": 6,
+  "first_failed_passed": 2,
+  "first_failed_scope": "Version and mode membership rejected floating JSON numbers. Consequential ScriptErrors preserved explicitly; corrected whole numeric equality retains strict domain/type/schema guards.",
+  "scope": "Optional supported trial mode/profile participates in draft shared history, strict portable version2, frozen save callback, real file/browser load, actual opposite-menu Training/Sandbox trials, exact return and save isolation. Default menu retains exact version1 schema. No new balance constants or match-save migration.",
+  "source_archive_sha256": "c76f28d30ae311d29076ceb4082d84b7034fbb2d900db998c439033cbd27a897",
+  "evidence_sha256": "449a51ddc5cbda79d8f091b3c552eeed437ee688abe6efa9b9a39c8efc13e93a",
+  "whole_plan_completed": false
+}

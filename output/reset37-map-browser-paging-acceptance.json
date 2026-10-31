@@ -1,0 +1,29 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 677,
+  "cpu_suites": 3,
+  "gpu_suites": 1,
+  "summaries": {
+    "map_project_browser_test.gd": [
+      "PASS: map project browser UI (19 checks, 0 failures)."
+    ],
+    "map_editor_tools_test.gd": [
+      "PASS: map editor authoring controls (14 checks, 0 failures)."
+    ],
+    "map_project_catalog_test.gd": [
+      "PASS: local map project catalog (16 checks, 0 failures)."
+    ],
+    "map_project_browser_input_test.gd": [
+      "PASS: map browser native input (115 checks, 0 failures)."
+    ]
+  },
+  "images_reviewed": 4,
+  "evidence_sha256": "ae0288b0da4cca4794f72cfcb6b321355ff7d9413678c9402d2c8e1d5a30e8dc",
+  "source_archive_sha256": "451c8d0e7f86d667a11a3f63ebd87d36be5da9fc31436ed33cbd30908a344eb2",
+  "early_gpu_selected": 0,
+  "early_gpu_not_a_pass": true,
+  "initial_cpu_fixture_failures": 2,
+  "fixture_correction": "Wait existing scan before scripted directory change; actual folder picker disabled during scan.",
+  "whole_plan_completed": false
+}

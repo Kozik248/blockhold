@@ -1,0 +1,21 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-archipelago.png": "445fdd758b75ae80b93cb6b613373d18528ec976ca759669964f971246567e6e",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-editor-playtest.png": "e9e28a12aa093fc9a13fb27578682e3b33e270c741fdd9ce05de824fb5e670db",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-editor-return.png": "ce3ffb01304d668890fe78e59e63691d0a58b2bc13efe8b63030af19955a9d5b",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-game.png": "63954fd1a0a9f3bacec8bb7c44c53ada3c66d91cb20c7cd7de6d731f4d0b49f9",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-map-browser.png": "c8bceafa595a0e34a743923112739ce64fdda84c573fa2f1e331040737fe2b2a",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-map-preset.png": "f2308b5fe0fbe49ecaf0b4cca5ab8046d0c4035ea14812be0b11202f05a35197",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-siege.png": "2162f1badb8e52108aad6ce878a48a7ddec0121422c6114954139129cb5f1d82",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-spatial-markers.png": "f884df8082550b89283bc129b0ef1eeddd89a7b6d51fa2be74f3844e7ea9c7a1",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-spatial-preview.png": "8b2cc902c1ce790c15c937991337438541c3ceddec474e8d2f69127a531de624",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-spatial-sculpt.png": "87bb77ba31339f55fc7fd7b3898a46d67978e9cf988a97a8e59288af9a264102",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-terrain-brush.png": "c08f55dbca5adfba5aea3068f5cce7a64c8602d8eb9795ac0000355472445ea7",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-terrain-editor.png": "64143814493b1ca18d1b48a4d107a07b42c4be351ca4ef4b0719dbc31550962c",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-training-details.png": "7a494926f298eedbfea86816b409dda4d009a5589a844538221d5447b166621a",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\smoke-gpu\\exported-training-menu.png": "280f2b09e88ceab0f44475bc400259e594b176b9dc004d08f9d8cdb25745fe02",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset39-windows692-spatial-markers-v1\\evidence\\normal-boot\\frame00000000.png": "c94daa131707ca7df66f5b1b1bb28d22d0b5c6459a2db548a53208fa26667852"
+  },
+  "scope": "All14 actual compiled smoke images plus first normal boot frame viewed; all12 normal frame hashes checked. No clean-second-PC/FPS/whole-plan claim."
+}

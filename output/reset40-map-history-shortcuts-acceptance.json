@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 701,
+  "cpu_suites": 4,
+  "gpu_suites": 4,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_history_shortcut_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (21 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_object_preview_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (36 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_spatial_marker_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (85 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_brush_feedback_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (21 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_history_shortcut_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (96 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_object_preview_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (88 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_spatial_marker_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (212 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_brush_feedback_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (52 checks, 0 failures)."
+      ]
+    }
+  ],
+  "red_suites": 1,
+  "png_integrity_verified": 20,
+  "png_visual_reviewed": {
+    "D:\\GoDot\\blockhold\\.godot\\map-history-shortcuts-red-reset40\\.godot\\green\\.godot\\regression\\20261030-022346-537\\map_history_shortcut_input_test\\artifacts\\map-history-shortcut-100.png": "deed4d345575c96a7e447b6e3c657a2c83860154d993b962fa4a7d0804734488",
+    "D:\\GoDot\\blockhold\\.godot\\map-history-shortcuts-red-reset40\\.godot\\green\\.godot\\regression\\20261030-022346-537\\map_history_shortcut_input_test\\artifacts\\map-history-shortcut-125.png": "8601dc7570ae9990fdef32f8e425230071c765a921a89dc5cd762832ffe08c02",
+    "D:\\GoDot\\blockhold\\.godot\\map-history-shortcuts-red-reset40\\.godot\\green\\.godot\\regression\\20261030-022346-537\\map_history_shortcut_input_test\\artifacts\\map-history-shortcut-150.png": "9b8ee966f818d17c6c55e64405f705ee95c2c8acfb1891448b90e532205ccd90",
+    "D:\\GoDot\\blockhold\\.godot\\map-history-shortcuts-red-reset40\\.godot\\green\\.godot\\regression\\20261030-022346-537\\map_history_shortcut_input_test\\artifacts\\map-history-shortcut-75.png": "642976bd968633a4cb6ad194c1966730ce0f9d57baea72efe8b8ba3a69c425b0"
+  },
+  "scope": "Ctrl+Z/Ctrl+Y/Ctrl+Shift+Z share layer/3D history; native four-scale keyboard input, text-local Undo preserved, pending held gesture canceled before shared Undo, late release never commits. Busy/hidden/file/browser guards. No MapProject format changes.",
+  "source_archive_sha256": "f2c8a139251231e6e54cfb81f006170ace00c245e315ca768b13db46882f74bb",
+  "evidence_sha256": "d469fc9bd27de08fc76582ba9f9946b7b34a8a81bc958dfd2e79d399d538cffb",
+  "whole_plan_completed": false
+}

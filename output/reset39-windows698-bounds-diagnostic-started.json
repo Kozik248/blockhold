@@ -1,0 +1,23 @@
+{
+  "controller_pid": 105408,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\windows698-current-source-reset39",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset39-windows698-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset39-windows698-bounds-diagnostic-v2",
+    "--smoke"
+  ],
+  "source_manifest": "output\\reset39-windows698-source-manifest.json",
+  "harness_sha256": "c2eff77569b31fe9feebd68ba877c8abc4e51b6f834736d5e1888b591aa32969",
+  "started_utc": "2026-10-29T21:39:01.901548+00:00",
+  "completed": false
+}

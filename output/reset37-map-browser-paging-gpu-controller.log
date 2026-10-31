@@ -1,0 +1,4 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+Waiting for the shared GPU regression desktop lock...
+PASS [1/1] map_project_browser_input_test.gd (24,19s)
+CHECKPOINT gpu 1/1 map_project_browser_input_test.gd PASS

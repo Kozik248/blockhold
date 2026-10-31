@@ -1,0 +1,3 @@
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+FAIL [1/1] load_population_physics_test.gd (8,44s)
+CHECKPOINT headless 1/1 load_population_physics_test.gd FAIL

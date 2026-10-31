@@ -1,0 +1,102 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 685,
+  "cpu_suites": 5,
+  "gpu_suites": 4,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_preview_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (22 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "terrain_brush_test.gd",
+      "summary": [
+        "PASS: terrain brush footprints (20 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_editor_tools_test.gd",
+      "summary": [
+        "PASS: map editor authoring controls (14 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "editor_playtest_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (25 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "authored_archipelago_test.gd",
+      "summary": [
+        "PASS: authored archipelago exchange (62 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_preview_input_test.gd",
+      "summary": [
+        "PASS: authoring 3D preview (63 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "terrain_brush_input_test.gd",
+      "summary": [
+        "PASS: terrain brush native input (200 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "editor_playtest_render_test.gd",
+      "summary": [
+        "PASS: editor isolated playtest return (29 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "authored_archipelago_input_test.gd",
+      "summary": [
+        "PASS: authored archipelago exchange (100 checks, 0 failures)."
+      ]
+    }
+  ],
+  "png_integrity_verified": 28,
+  "png_visual_reviewed": [
+    "map-preview-fit-75.png",
+    "map-preview-orbit-75.png",
+    "map-preview-fit-100.png",
+    "map-preview-orbit-100.png",
+    "map-preview-fit-125.png",
+    "map-preview-orbit-125.png",
+    "map-preview-fit-150.png",
+    "map-preview-orbit-150.png",
+    "map-preview-empty-150.png",
+    "terrain-brush-round-150.png",
+    "terrain-brush-stroke-150.png",
+    "editor-playtest-return.png",
+    "archipelago-producer-editor-producer.png",
+    "archipelago-sandbox-runtime-consumer.png",
+    "archipelago-invasion-runtime-consumer.png",
+    "archipelago-training-runtime-consumer.png"
+  ],
+  "evidence_sha256": "6d72c2b54e6b29ec9bd8eec960ef64f7a516eb1b554262a81ed237ac5fb6466c",
+  "source_archive_sha256": "de52e4b81ba000fd7898bea9c0e35ad293732621fbf4d99402a9b50141ecbd33",
+  "original_product_code_retained": true,
+  "failed_attempts_preserved": [
+    "reset38-map-preview-manifest.json",
+    "reset38-map-preview-fit-diagnostic-manifest.json",
+    "reset38-map-preview-input-isolation-manifest.json",
+    "reset38-preview-event-diagnostic-manifest.json"
+  ],
+  "failure_resolution": "Native wheel fixture omitted release; diagnostics showed subsequent fit-button click delivered to prior surface owner. Balanced wheel fixture passes original production code. Input-isolation experiment was not integrated.",
+  "whole_plan_completed": false
+}

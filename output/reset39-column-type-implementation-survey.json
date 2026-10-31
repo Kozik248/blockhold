@@ -1,0 +1,34 @@
+[
+  {
+    "assembly": "Brix.Core.dll",
+    "owner": "Brix.Engine.VoxelEngineImpl",
+    "name": "GetColumnCrustType",
+    "rva": 0,
+    "signature": "2002080808",
+    "abstract": true
+  },
+  {
+    "assembly": "Brix.Core.dll",
+    "owner": "Brix.Engine.VoxelEngineImpl",
+    "name": "SetColumnCrustType",
+    "rva": 0,
+    "signature": "200301080808",
+    "abstract": true
+  },
+  {
+    "assembly": "Brix.Core.dll",
+    "owner": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine",
+    "name": "GetColumnCrustType",
+    "rva": 546656,
+    "signature": "2002080808",
+    "abstract": false
+  },
+  {
+    "assembly": "Brix.Core.dll",
+    "owner": "Brix.Engine.FlatWorld.Layers.LayerVoxelEngine",
+    "name": "SetColumnCrustType",
+    "rva": 546896,
+    "signature": "200301080808",
+    "abstract": false
+  }
+]

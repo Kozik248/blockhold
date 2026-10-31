@@ -1,0 +1,24 @@
+{
+  "controller_pid": 105112,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\material-sampler-green-reset40\\.godot\\windows705",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset40-windows705-source-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset40-windows705-sampling-feedback-v1",
+    "--smoke"
+  ],
+  "harness_sha256": "3e7e12a5bcaf5d0a00a2c67f9a0bb531283511a6c2218fa8117e716a13fc5fc8",
+  "source_manifest": "output\\reset40-windows705-source-manifest.json",
+  "build_name": "reset40-windows705-sampling-feedback-v1",
+  "started_utc": "2026-10-30T02:04:31.805271+00:00",
+  "completed": false
+}

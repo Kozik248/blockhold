@@ -1,0 +1,86 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 705,
+  "cpu_suites": 4,
+  "gpu_suites": 4,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "map_material_sampler_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (14 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_sculpt_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (42 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_history_shortcut_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (21 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "map_object_preview_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (36 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_material_sampler_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (92 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_sculpt_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (210 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_history_shortcut_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (96 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "map_object_preview_input_test.gd",
+      "passed": true,
+      "summary": [
+        "PASS: authoring 3D preview (88 checks, 0 failures)."
+      ]
+    }
+  ],
+  "red_suites": 1,
+  "png_integrity_verified": 24,
+  "visual_direct_review": {
+    "D:\\GoDot\\blockhold\\.godot\\material-sampler-green-reset40\\.godot\\regression\\20261030-030057-598\\map_material_sampler_input_test\\artifacts\\map-material-sampler-100.png": "36c3b9150019a915993867d2b330c25c09ab6d3fa895f914f8d60362c3c080ff",
+    "D:\\GoDot\\blockhold\\.godot\\material-sampler-green-reset40\\.godot\\regression\\20261030-030057-598\\map_material_sampler_input_test\\artifacts\\map-material-sampler-125.png": "466bf709b921eeadcf6d0db1484e23c3149ef142190acdaee3a4cc472cdd0ccf",
+    "D:\\GoDot\\blockhold\\.godot\\material-sampler-green-reset40\\.godot\\regression\\20261030-030057-598\\map_material_sampler_input_test\\artifacts\\map-material-sampler-150.png": "ca6ed825b60d87b6f5747d6e63a66ce7de6af889ed43e6c67e4905894809b234",
+    "D:\\GoDot\\blockhold\\.godot\\material-sampler-green-reset40\\.godot\\regression\\20261030-030057-598\\map_material_sampler_input_test\\artifacts\\map-material-sampler-75.png": "cf89bb919ab120b14ba4248365b89f126c9d09ae5e094625e0df49dbab525583"
+  },
+  "other_png_scope": "Integrity verified; no claim all20 other historical regression images reviewed in this stage.",
+  "scope": "Mode5 samples exact displayed terrain snapshot on release, synchronizes layer/3D palettes, preserves metadata/revision/Redo; outside/NaN coordinates and Escape/late release safe. Native four scales and actual paint using sampled ore verified. Final HUD-isolated703 included.",
+  "source_archive_sha256": "7e5806ca4f152c144cb1ac31ff09a6e5f4c2178467cb6e1a20ef7e17692e6bba",
+  "evidence_sha256": "bdd02876d66de6f49b1d7617c25a3fb1fb2d7e09fe40457eaef8c1db8c2d256b",
+  "whole_plan_completed": false
+}

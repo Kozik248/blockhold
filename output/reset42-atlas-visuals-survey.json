@@ -1,0 +1,639 @@
+[
+  {
+    "slot": "visual-0",
+    "source": "sharedassets20.assets",
+    "path_id": 77,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 96,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Empty",
+      "uv": {
+        "x": 3.0,
+        "y": 3.0
+      },
+      "useTransitions": 0,
+      "uvTransition": {
+        "x": 3.0,
+        "y": 3.0
+      },
+      "layer": 0,
+      "useSpecial": 0,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-2",
+    "source": "sharedassets20.assets",
+    "path_id": 78,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 96,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Grass",
+      "uv": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useTransitions": 1,
+      "uvTransition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "layer": 3,
+      "useSpecial": 0,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-4",
+    "source": "sharedassets20.assets",
+    "path_id": 80,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 92,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Mud",
+      "uv": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "useTransitions": 1,
+      "uvTransition": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "layer": 2,
+      "useSpecial": 0,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useWeightedNoise": 1,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-6",
+    "source": "sharedassets20.assets",
+    "path_id": 76,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 96,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Earth",
+      "uv": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "useTransitions": 1,
+      "uvTransition": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "layer": 1,
+      "useSpecial": 0,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useWeightedNoise": 1,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-8",
+    "source": "sharedassets20.assets",
+    "path_id": 82,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 96,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Rocks",
+      "uv": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "useTransitions": 0,
+      "uvTransition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "layer": 0,
+      "useSpecial": 0,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-38",
+    "source": "sharedassets20.assets",
+    "path_id": 73,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 100,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "BlueCrystal",
+      "uv": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "useTransitions": 0,
+      "uvTransition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "layer": 0,
+      "useSpecial": 1,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 2.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-44",
+    "source": "sharedassets20.assets",
+    "path_id": 81,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 104,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "OrangeCrystal",
+      "uv": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "useTransitions": 0,
+      "uvTransition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "layer": 0,
+      "useSpecial": 1,
+      "uvSpecial": {
+        "x": 1.0,
+        "y": 2.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-54",
+    "source": "sharedassets20.assets",
+    "path_id": 79,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 92,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Iron",
+      "uv": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "useTransitions": 0,
+      "uvTransition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "layer": 0,
+      "useSpecial": 1,
+      "uvSpecial": {
+        "x": 2.0,
+        "y": 2.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-55",
+    "source": "sharedassets20.assets",
+    "path_id": 73,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 100,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "BlueCrystal",
+      "uv": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "useTransitions": 0,
+      "uvTransition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "layer": 0,
+      "useSpecial": 1,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 2.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-57",
+    "source": "sharedassets20.assets",
+    "path_id": 81,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 104,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "OrangeCrystal",
+      "uv": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "useTransitions": 0,
+      "uvTransition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "layer": 0,
+      "useSpecial": 1,
+      "uvSpecial": {
+        "x": 1.0,
+        "y": 2.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-59",
+    "source": "sharedassets20.assets",
+    "path_id": 79,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 92,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Iron",
+      "uv": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "useTransitions": 0,
+      "uvTransition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "layer": 0,
+      "useSpecial": 1,
+      "uvSpecial": {
+        "x": 2.0,
+        "y": 2.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-3",
+    "source": "sharedassets20.assets",
+    "path_id": 83,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 92,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Snow",
+      "uv": {
+        "x": 3.0,
+        "y": 3.0
+      },
+      "useTransitions": 1,
+      "uvTransition": {
+        "x": 3.0,
+        "y": 1.0
+      },
+      "layer": 7,
+      "useSpecial": 0,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useWeightedNoise": 0,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-5",
+    "source": "sharedassets20.assets",
+    "path_id": 75,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 100,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Cobblestone",
+      "uv": {
+        "x": 3.0,
+        "y": 1.0
+      },
+      "useTransitions": 1,
+      "uvTransition": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "layer": 6,
+      "useSpecial": 0,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useWeightedNoise": 1,
+      "weightedNoise": {
+        "row0": 8,
+        "row1": 4,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-7",
+    "source": "sharedassets20.assets",
+    "path_id": 84,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 100,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "ThickGrass",
+      "uv": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "useTransitions": 1,
+      "uvTransition": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "layer": 4,
+      "useSpecial": 0,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useWeightedNoise": 1,
+      "weightedNoise": {
+        "row0": 3,
+        "row1": 3,
+        "row2": 2,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "visual-9",
+    "source": "sharedassets20.assets",
+    "path_id": 74,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasVisualEntry",
+    "byte_size_verified": 96,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 113
+      },
+      "m_Name": "Clover",
+      "uv": {
+        "x": 2.0,
+        "y": 0.0
+      },
+      "useTransitions": 1,
+      "uvTransition": {
+        "x": 2.0,
+        "y": 0.0
+      },
+      "layer": 5,
+      "useSpecial": 0,
+      "uvSpecial": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "useWeightedNoise": 1,
+      "weightedNoise": {
+        "row0": 4,
+        "row1": 4,
+        "row2": 1,
+        "row3": 1
+      }
+    }
+  },
+  {
+    "slot": "padding",
+    "source": "sharedassets20.assets",
+    "path_id": 85,
+    "script": "Brix.Engine.TerrainAtlas.TerrainAtlasPaddingSettings",
+    "byte_size_verified": 64,
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 88
+      },
+      "m_Name": "UvPaddingSettings",
+      "uvAtlasWidth": 2048,
+      "uvInnerDecal": 8,
+      "uvOuterDecal": 0
+    }
+  }
+]

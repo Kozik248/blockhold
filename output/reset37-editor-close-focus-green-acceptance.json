@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "passed": true,
+  "cpu_suites": 1,
+  "gpu_suites": 1,
+  "summaries": {
+    "map_editor_tools_test.gd": [
+      "PASS: map editor authoring controls (14 checks, 0 failures)."
+    ],
+    "editor_playtest_render_test.gd": [
+      "PASS: editor isolated playtest return (29 checks, 0 failures)."
+    ]
+  },
+  "image_reviewed": "D:\\GoDot\\blockhold\\.godot\\editor-close-focus-red-reset37\\.godot\\green\\output\\editor-playtest-return.png",
+  "image_sha256": "4813ae250c0011f25132252b75699b0a826dc9f2b7bbbed172dc512c0885a536",
+  "visual_scope": "Returned editor1280x720 actually reviewed; focus lifecycle change. No claim of reviewing all standalone images.",
+  "compiled_cpu_checks": 101,
+  "compiled_gpu_checks": 112,
+  "same_harness_as_historical_failed_export": true,
+  "editor_red_reproduced": false,
+  "ordinary_editor_red_and_immediate_cpu_passed": true,
+  "evidence_sha256": "6a1b10eb5dc71d71608e621f7443d16db4d9db952f33c74ed90604ec300ee281",
+  "source_archive_sha256": "ef5d50a982e9ed0f0b9792ca3939e527d9b5a8fbf20a1be99db3e8099236c3cd",
+  "whole_plan_completed": false
+}

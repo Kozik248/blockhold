@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "origin": "installed_combat_clock_metadata",
+  "runtime_observed": false,
+  "source": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\Managed\\Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31"
+  },
+  "methods": {
+    "Brix.Lua.LuaLibs::.cctor": {
+      "rva": 1567160,
+      "facts": [
+        {
+          "op": "ldtoken",
+          "value": "Brix.Lua.LuaLibs",
+          "offset": 12
+        },
+        {
+          "op": "call",
+          "value": "System.Type::GetTypeFromHandle",
+          "offset": 17,
+          "signature": "000112812911812d"
+        },
+        {
+          "op": "callvirt",
+          "value": "System.Type::get_FullName",
+          "offset": 22,
+          "signature": "20000e"
+        },
+        {
+          "op": "newobj",
+          "value": "Brix.Utils.Logging.BrixLogger::.ctor",
+          "offset": 27,
+          "signature": "2001010e"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::logger",
+          "offset": 32
+        },
+        {
+          "op": "newobj",
+          "value": "System.Collections.Generic.List`1::.ctor",
+          "offset": 37,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_userDataRegistered",
+          "offset": 42
+        },
+        {
+          "op": "newobj",
+          "value": "System.Collections.Generic.List`1::.ctor",
+          "offset": 47,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_scriptToClrRegistered",
+          "offset": 52
+        },
+        {
+          "op": "newobj",
+          "value": "System.Collections.Generic.List`1::.ctor",
+          "offset": 57,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_clrToScriptRegistered",
+          "offset": 62
+        },
+        {
+          "op": "newobj",
+          "value": "Brix.External.Signals.Signal::.ctor",
+          "offset": 67,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_OnSceneChanged",
+          "offset": 72
+        },
+        {
+          "op": "newobj",
+          "value": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1::.ctor",
+          "offset": 77,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_enumOccupationType",
+          "offset": 82
+        },
+        {
+          "op": "newobj",
+          "value": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1::.ctor",
+          "offset": 87,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_enumOccupationJob",
+          "offset": 92
+        },
+        {
+          "op": "newobj",
+          "value": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1::.ctor",
+          "offset": 97,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_enumDiggables",
+          "offset": 102
+        },
+        {
+          "op": "newobj",
+          "value": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1::.ctor",
+          "offset": 107,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_enumTaskType",
+          "offset": 112
+        },
+        {
+          "op": "newobj",
+          "value": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1::.ctor",
+          "offset": 117,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_enumRelations",
+          "offset": 122
+        },
+        {
+          "op": "newobj",
+          "value": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1::.ctor",
+          "offset": 127,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_enumDamageType",
+          "offset": 132
+        },
+        {
+          "op": "newobj",
+          "value": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1::.ctor",
+          "offset": 137,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_enumSelectionType",
+          "offset": 142
+        },
+        {
+          "op": "newobj",
+          "value": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1::.ctor",
+          "offset": 147,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_enumNatureType",
+          "offset": 152
+        },
+        {
+          "op": "newobj",
+          "value": "MoonSharp.Interpreter.Interop.LuaEnumDescriptor`1::.ctor",
+          "offset": 157,
+          "signature": "200001"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_enumTerrainType",
+          "offset": 162
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 167
+        },
+        {
+          "op": "newobj",
+          "value": "Brix.Lua.LuaObjectDescriptor`1::.ctor",
+          "offset": 168,
+          "signature": "200101128129"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::spriteDesc",
+          "offset": 173
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 178
+        },
+        {
+          "op": "ldftn",
+          "value": "Brix.Lua.LuaLibs::<_BeginSample>m__0",
+          "offset": 179,
+          "signature": "00021188091188cd1188c9",
+          "target_rva": 1574148
+        },
+        {
+          "op": "newobj",
+          "value": "System.Func`3::.ctor",
+          "offset": 185,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 190
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewCallback",
+          "offset": 191,
+          "signature": "000211880915128969031188cd1188c91188090e"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_BeginSample",
+          "offset": 196
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 201
+        },
+        {
+          "op": "ldftn",
+          "value": "Brix.Lua.LuaLibs::<_EndSample>m__1",
+          "offset": 202,
+          "signature": "00021188091188cd1188c9",
+          "target_rva": 1574156
+        },
+        {
+          "op": "newobj",
+          "value": "System.Func`3::.ctor",
+          "offset": 208,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 213
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewCallback",
+          "offset": 214,
+          "signature": "000211880915128969031188cd1188c91188090e"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::_EndSample",
+          "offset": 219
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache0",
+          "offset": 224
+        },
+        {
+          "op": "brtrue.s",
+          "value": 248,
+          "offset": 229
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 231
+        },
+        {
+          "op": "ldftn",
+          "value": "Brix.Lua.LuaLibs::_IsNilOrReleased",
+          "offset": 232,
+          "signature": "00021188091188cd1188c9",
+          "target_rva": 1573172
+        },
+        {
+          "op": "newobj",
+          "value": "System.Func`3::.ctor",
+          "offset": 238,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache0",
+          "offset": 243
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache0",
+          "offset": 248
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 253
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewCallback",
+          "offset": 254,
+          "signature": "000211880915128969031188cd1188c91188090e"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::IsNilOrReleased",
+          "offset": 259
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache1",
+          "offset": 264
+        },
+        {
+          "op": "brtrue.s",
+          "value": 288,
+          "offset": 269
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 271
+        },
+        {
+          "op": "ldftn",
+          "value": "Brix.Lua.LuaLibs::_DisplayStartDialog",
+          "offset": 272,
+          "signature": "00021188091188cd1188c9",
+          "target_rva": 1573316
+        },
+        {
+          "op": "newobj",
+          "value": "System.Func`3::.ctor",
+          "offset": 278,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache1",
+          "offset": 283
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache1",
+          "offset": 288
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 293
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewCallback",
+          "offset": 294,
+          "signature": "000211880915128969031188cd1188c91188090e"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::DisplayStartDialog",
+          "offset": 299
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache2",
+          "offset": 304
+        },
+        {
+          "op": "brtrue.s",
+          "value": 328,
+          "offset": 309
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 311
+        },
+        {
+          "op": "ldftn",
+          "value": "Brix.Lua.LuaLibs::_DisplayDialog",
+          "offset": 312,
+          "signature": "00021188091188cd1188c9",
+          "target_rva": 1573564
+        },
+        {
+          "op": "newobj",
+          "value": "System.Func`3::.ctor",
+          "offset": 318,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache2",
+          "offset": 323
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache2",
+          "offset": 328
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 333
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewCallback",
+          "offset": 334,
+          "signature": "000211880915128969031188cd1188c91188090e"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::DisplayDialog",
+          "offset": 339
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache3",
+          "offset": 344
+        },
+        {
+          "op": "brtrue.s",
+          "value": 368,
+          "offset": 349
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 351
+        },
+        {
+          "op": "ldftn",
+          "value": "Brix.Lua.LuaLibs::_DisplayOkDialog",
+          "offset": 352,
+          "signature": "00021188091188cd1188c9",
+          "target_rva": 1573884
+        },
+        {
+          "op": "newobj",
+          "value": "System.Func`3::.ctor",
+          "offset": 358,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache3",
+          "offset": 363
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache3",
+          "offset": 368
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 373
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewCallback",
+          "offset": 374,
+          "signature": "000211880915128969031188cd1188c91188090e"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::DisplayOkDialog",
+          "offset": 379
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache4",
+          "offset": 384
+        },
+        {
+          "op": "brtrue.s",
+          "value": 408,
+          "offset": 389
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 391
+        },
+        {
+          "op": "ldftn",
+          "value": "Brix.Lua.LuaLibs::_LuaPrint",
+          "offset": 392,
+          "signature": "00021188091188cd1188c9",
+          "target_rva": 1574064
+        },
+        {
+          "op": "newobj",
+          "value": "System.Func`3::.ctor",
+          "offset": 398,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache4",
+          "offset": 403
+        },
+        {
+          "op": "ldsfld",
+          "value": "Brix.Lua.LuaLibs::<>f__mg$cache4",
+          "offset": 408
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 413
+        },
+        {
+          "op": "call",
+          "value": "MoonSharp.Interpreter.DynValue::NewCallback",
+          "offset": 414,
+          "signature": "000211880915128969031188cd1188c91188090e"
+        },
+        {
+          "op": "stsfld",
+          "value": "Brix.Lua.LuaLibs::LuaPrint",
+          "offset": 419
+        },
+        {
+          "op": "ldnull",
+          "value": null,
+          "offset": 424
+        },
+        {
+          "op": "ldftn",
+          "value": "Brix.Lua.LuaLibs::<LuaLibs>m__2",
+          "offset": 425,
+          "signature": "0002011181e11181e1",
+          "target_rva": 1574164
+        },
+        {
+          "op": "newobj",
+          "value": "UnityEngine.Events.UnityAction`2::.ctor",
+          "offset": 431,
+          "signature": "2002011c18"
+        },
+        {
+          "op": "call",
+          "value": "UnityEngine.SceneManagement.SceneManager::add_activeSceneChanged",
+          "offset": 436,
+          "signature": "000101151281dd021181e11181e1"
+        },
+        {
+          "op": "ret",
+          "value": null,
+          "offset": 441
+        }
+      ]
+    }
+  },
+  "cooldown_seconds": null,
+  "behavior_ticks_per_second": null,
+  "notes": [
+    "Only verified dataflow facts and method locators are exported; no game method bodies or assets.",
+    "Behavior tick units are established; runtime frequency and actual attack intervals are not observed.",
+    "Existing prototype combat timing is unchanged."
+  ]
+}
