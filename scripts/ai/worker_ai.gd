@@ -383,6 +383,11 @@ func set_selected(value: bool) -> void:
 ## teleportuje jednostki ani nie omija schodów/ścian. False = brak drogi
 ## lub jednostka martwa/spadająca; anulowane zadanie nie zostaje wznowione.
 func command_direct_move(target_cell: Vector3i) -> bool:
+	return _command_direct_move(target_cell)
+
+
+func _command_direct_move(target_cell: Vector3i, prepared: Array[Vector3i] = [],
+		still_current: Callable = Callable(), prepared_revision: int = -1) -> bool:
 	if not is_alive() or state == State.FALLING or not is_instance_valid(_world) \
 			or not is_instance_valid(_pathfinder):
 		return false
@@ -391,6 +396,7 @@ func command_direct_move(target_cell: Vector3i) -> bool:
 	if not movement_cancelled.is_connected(abort_task):
 		movement_cancelled.connect(abort_task)
 	abort_task("Rozkaz gracza — przerywam pracę i odkładam ładunek.")
+	if still_current.is_valid() and not still_current.call(): return false
 	_panic_enemies.clear()
 	_threat_scan_time = 0.0
 	_flee_retry_time = 0.0
@@ -401,7 +407,9 @@ func command_direct_move(target_cell: Vector3i) -> bool:
 	_build_pickup = Vector3i(-1, -1, -1)
 	state = State.DIRECT_MOVE
 	unit_order = Orders.create(Orders.Kind.MOVE, target_cell)
-	if not move_to(target_cell):
+	var moved := move_to(target_cell) if prepared.is_empty() else (prepared_revision < 0 or _pathfinder.graph_revision == prepared_revision) and _install_route(target_cell, prepared.duplicate(), true)
+	if still_current.is_valid() and not still_current.call(): return false
+	if not moved:
 		unit_order = Orders.create()
 		state = State.IDLE
 		_poll_time = 0.5
@@ -460,6 +468,34 @@ func command_stop() -> bool:
 	return true
 
 
+func _command_group_stop(still_current: Callable = Callable()) -> bool:
+	if not is_alive() or state == State.FALLING: return false
+	var anchor := _planning_start()
+	var route: Array[Vector3i] = [anchor]
+	_command_direct_move(anchor, route, still_current)
+	if still_current.is_valid() and not still_current.call(): return false
+	unit_order = Orders.create(Orders.Kind.STOP, anchor)
+	status_changed.emit("STOP: czekam na przygotowanie rozkazu grupy.")
+	return true
+
+
+func _command_prepared_group_order(kind: int, target: Vector3i, route: Array[Vector3i],
+		revision: int, start: Vector3i, route_hash: int, still_current: Callable) -> bool:
+	if faction_id != Faction.Id.PLAYER or kind not in [Orders.Kind.MOVE, Orders.Kind.DEFEND, Orders.Kind.ATTACK_MOVE] \
+			or kind != Orders.Kind.MOVE and not WorkerRole.is_military(role) \
+			or _pathfinder._ordinary_pending or _pathfinder.graph_revision != revision \
+			or _planning_start() != start or route.is_empty() or route[0] != start \
+			or route.back() != target or route.hash() != route_hash: return false
+	if not still_current.call() or not _command_direct_move(target, route, still_current, revision): return false
+	if not still_current.call(): return false
+	if kind == Orders.Kind.DEFEND:
+		unit_order = Orders.create(Orders.Kind.DEFEND, target)
+		_world.record_tutorial_goal(self, Tutorial.Goal.DEFENSE)
+		status_changed.emit("Obrona: pilnuję punktu %s." % target)
+	elif kind == Orders.Kind.ATTACK_MOVE: unit_order = Orders.create(Orders.Kind.ATTACK_MOVE, target)
+	return true
+
+
 func command_hold_position() -> bool:
 	if not WorkerRole.is_military(role) or not command_stop():
 		return false
@@ -481,10 +517,14 @@ func command_defend(anchor: Vector3i) -> bool:
 func command_attack(enemy: Node3D) -> bool:
 	if not is_alive() or state == State.FALLING or not WorkerRole.is_military(role) or not _valid_enemy(enemy):
 		return false
-	if not _pathfinder._ordinary_pending and _find_intercept_cell(enemy).x < 0 and not CombatRules.can_melee(self, enemy):
+	if not _pathfinder._ordinary_pending and not CombatRules.can_melee(self, enemy) \
+			and not Targeting.has_attack_route(self, enemy):
 		status_changed.emit("Cel ataku jest niedostępny.")
 		return false
 	command_stop()
+	# Stop notifications can remove the target before this order is published.
+	if not is_instance_valid(enemy) or not _valid_enemy(enemy):
+		return false
 	unit_order = Orders.create(Orders.Kind.ATTACK, Vector3i.ZERO, _world.get_entity_id(enemy))
 	return true
 
@@ -605,11 +645,20 @@ func move_to(target_cell: Vector3i, avoid_cells: Array[Vector3i] = []) -> bool:
 			return false
 		start = _segment_to
 	polling_metrics.path_queries += 1
-	var route := _pathfinder.find_path_from_occupied_start(start, target_cell, avoid_cells)
+	var blocked: Array[Vector3i] = avoid_cells.duplicate()
+	if _world.group_orders.keeps_move_goal(_world.get_entity_id(self), target_cell):
+		blocked.append_array(_world.group_orders.arrival_exclusions(self, true))
+	var route := _pathfinder.find_path_from_occupied_start(start, target_cell, blocked)
 	if route.is_empty():
 		status_changed.emit("Cel niedostępny. Poprzedni rozkaz pozostaje bez zmian.")
 		return false
+	return _install_route(target_cell, route)
+
+
+func _install_route(target_cell: Vector3i, route: Array[Vector3i], defer_start: bool = false) -> bool:
+	if route.is_empty() or route[0] != _planning_start() or route.back() != target_cell: return false
 	if not _at_anchor and not _returning_to_anchor:
+		if not _pathfinder.can_step(current_cell, _segment_to, true): return false
 		route.push_front(current_cell)
 	_path = route
 	_path_index = 0 if _returning_to_anchor else 1
@@ -619,7 +668,7 @@ func move_to(target_cell: Vector3i, avoid_cells: Array[Vector3i] = []) -> bool:
 		_finish()
 		return true
 	is_moving = true
-	if _at_anchor:
+	if _at_anchor and not defer_start:
 		_begin_segment(_path[_path_index])
 	status_changed.emit("Idę do %s. LPM na schodek przerywa drogę." % target_cell)
 	return true
@@ -655,9 +704,26 @@ func _clear_traffic_yield() -> void:
 	_traffic_yield_cell = Vector3i(-1,-1,-1)
 	_traffic_yield_seen = false
 
+func _traffic_resume_route(goal: Vector3i, recipient: WorkerAI) -> Array[Vector3i]:
+	var route: Array[Vector3i] = []
+	if _world.group_orders.keeps_move_goal(_world.get_entity_id(self), goal):
+		var blocked: Array[Vector3i] = _world.group_orders.arrival_exclusions(self, true)
+		if recipient != null:
+			var terminal: Vector3i = recipient._path.back() if not recipient._path.is_empty() else recipient.current_cell
+			if terminal != goal: blocked.append(terminal)
+		return _pathfinder.find_path_from_occupied_start(current_cell, goal, blocked)
+	if recipient != null:
+		var terminal: Vector3i = recipient._path.back() if not recipient._path.is_empty() else recipient.current_cell
+		route = _pathfinder.find_path_avoiding_cells(current_cell, goal, [terminal])
+	return route
+
+
 func _traffic_yield_released() -> bool:
 	var requester := _world.resolve_entity(_traffic_yield_for) as WorkerAI
 	if requester == null or not requester.is_alive(): return true
+	# A newly-ready cohort member must not stay parked for an ancestor
+	# whose own arrival is waiting for this member. Preserve ordinary leases.
+	if _world.group_orders.same_arrival_cohort(self, requester) and _world.group_orders.arrival_priority(self, requester): return true
 	if requester.current_cell == _traffic_yield_cell or not requester._at_anchor and requester._segment_to == _traffic_yield_cell:
 		_traffic_yield_seen = true
 		if not requester.is_moving and requester.unit_order.kind != Orders.Kind.STOP:
@@ -668,6 +734,10 @@ func _traffic_yield_released() -> bool:
 	return index < 0 or index < requester._path_index
 
 func _begin_segment(next_cell: Vector3i) -> bool:
+	if _world.group_orders.arrival_waiting(self):
+		_traffic_waiting = true
+		# Keep an existing collision cooldown, but do not restart it while waiting for the group.
+		return false
 	if _marker_navigation_waiting:
 		_hold_marker_navigation()
 		return false
@@ -686,6 +756,12 @@ func _begin_segment(next_cell: Vector3i) -> bool:
 			_traffic_waited = 0.0
 			if CraftingExecution.retry_occupied_pickup(self):
 				return not _at_anchor
+			# A lower-priority cohort body can actually clear this step. Ask it
+			# before taking another loop around the same waiting formation.
+			var peer: WorkerAI = _world.worker_traffic.blocker(self, next_cell)
+			if peer != null and (_world.group_orders.in_arrival_area(self) or _world.group_orders.in_arrival_area(peer)) and _world.group_orders.arrival_priority(self, peer):
+				_world.worker_traffic.request_step(self, next_cell, true)
+				return _traffic_resume_goal.x >= 0 and not _at_anchor
 			var detour: Array[Vector3i] = _world.worker_traffic.detour(self, _path.back(), next_cell)
 			if detour.size() > 1:
 				_path = detour
@@ -760,10 +836,7 @@ func _physics_process(delta: float) -> void:
 			if _traffic_retry <= 0.0 and not _pathfinder._ordinary_pending and _traffic_yield_released():
 				var goal := _traffic_resume_goal
 				var recipient := _world.resolve_entity(_traffic_yield_for) as WorkerAI
-				var route: Array[Vector3i] = []
-				if recipient != null:
-					var terminal: Vector3i = recipient._path.back() if not recipient._path.is_empty() else recipient.current_cell
-					route = _pathfinder.find_path_avoiding_cells(current_cell,goal,[terminal])
+				var route := _traffic_resume_route(goal, recipient)
 				_clear_traffic_yield()
 				_traffic_waiting = false
 				_traffic_waited = 0.0
@@ -1033,7 +1106,7 @@ func _finish() -> void:
 		state = State.IDLE
 		_poll_time = 0.5
 		_knight_scan_time = 0.0
-	if unit_order.kind == Orders.Kind.MOVE and current_cell == unit_order.cell:
+	if unit_order.kind == Orders.Kind.MOVE and current_cell == unit_order.cell and not _world.group_orders.keeps_move_goal(_world.get_entity_id(self), unit_order.cell):
 		unit_order = Orders.create()
 	destination_reached.emit(current_cell)
 	status_changed.emit("FLEEING: przy krysztale. Czekam na zniknięcie zagrożenia." \

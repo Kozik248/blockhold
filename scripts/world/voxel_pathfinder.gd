@@ -62,6 +62,8 @@ var last_slice_usec: int = 0
 var navigation_slice_count: int = 0
 var _solid_point_ids: Dictionary = {}
 var _ordinary_pending: bool = false
+var _contact_component_revision := -1
+var _contact_component_cache: Dictionary = {}
 var _raw_change_batches: Array = []
 var _raw_change_cursor: int = 0
 var _raw_change_seen: Dictionary = {}
@@ -674,10 +676,27 @@ func _clearance_cells(cell: Vector3i, feet_height: float) -> Array[Vector3i]:
 func find_path_avoiding_cells(from_cell: Vector3i, to_cell: Vector3i, blocked: Array[Vector3i],
 		blocked_first: Vector3i = Vector3i(-1, -1, -1)) -> Array[Vector3i]:
 	var route: Array[Vector3i] = []
+	for point_id: int in _path_ids_avoiding_cells(from_cell, to_cell, blocked, blocked_first):
+		route.append(_cell_from_id(point_id))
+	return route
+
+
+func has_contact_path(from_cell: Vector3i, contact: Vector3i, blocked: Array[Vector3i]) -> bool:
+	if is_stockpile_blocked(from_cell):
+		return not find_path_from_occupied_start(from_cell, contact, blocked).is_empty()
+	# A complete small component can prove disconnection before A*. Larger
+	# searches use the usual direction without decoding a path into cells.
+	return not _path_ids_avoiding_cells(from_cell, contact, blocked, Vector3i(-1, -1, -1), true).is_empty()
+
+
+func _path_ids_avoiding_cells(from_cell: Vector3i, to_cell: Vector3i, blocked: Array[Vector3i],
+		blocked_first: Vector3i, check_small_components: bool = false) -> PackedInt64Array:
+	var route := PackedInt64Array()
 	if _ordinary_pending or not Integrity.contains(from_cell) or not Integrity.contains(to_cell): return route
 	var start := Integrity.index_of(from_cell)
 	var goal := Integrity.index_of(to_cell)
 	if not astar.has_point(start) or not astar.has_point(goal): return route
+	if check_small_components and _contact_components_differ(start, goal): return route
 	var disabled: Dictionary = {}
 	for cell: Vector3i in blocked:
 		if cell == from_cell or not Integrity.contains(cell): continue
@@ -689,14 +708,68 @@ func find_path_avoiding_cells(from_cell: Vector3i, to_cell: Vector3i, blocked: A
 	var cut := first >= 0 and astar.has_point(first) and astar.are_points_connected(start, first, false)
 	if cut: astar.disconnect_points(start, first, false)
 	# Main-thread query with no yield or user callbacks. Restore before returning.
-	for id: int in astar.get_id_path(start, goal, false): route.append(_cell_from_id(id))
+	ordinary_path_search_count += 1
+	route = astar.get_id_path(start, goal, false)
 	if cut: astar.connect_points(start, first, false)
 	for id: int in disabled: astar.set_point_disabled(id, disabled[id])
 	return route
 
 
+# Cache only proofs about the ordinary terrain graph, before temporary
+# hostile-cell exclusions. Those exclusions may still disconnect a route
+# inside a component, so equal or unknown components always fall back to A*.
+func _contact_components_differ(start: int, goal: int) -> bool:
+	if _contact_component_revision != graph_revision:
+		_contact_component_cache.clear()
+		_contact_component_revision = graph_revision
+	if _contact_component_cache.size() >= 4096:
+		_contact_component_cache.clear()
+	return _contact_component(start) != _contact_component(goal)
+
+
+func _contact_component(start: int) -> int:
+	const LARGE_COMPONENT := -1
+	const MAX_VISITED := 16
+	if _contact_component_cache.has(start):
+		return _contact_component_cache[start]
+	var seen := {start: true}
+	var pending: Array[int] = [start]
+	var index := 0
+	while index < pending.size():
+		var point := pending[index]
+		index += 1
+		for neighbor: int in astar.get_point_connections(point):
+			if seen.has(neighbor):
+				continue
+			if pending.size() >= MAX_VISITED or _contact_component_cache.get(neighbor) == LARGE_COMPONENT:
+				for visited: int in pending:
+					_contact_component_cache[visited] = LARGE_COMPONENT
+				return LARGE_COMPONENT
+			seen[neighbor] = true
+			pending.append(neighbor)
+	var component: int = pending.min()
+	for visited: int in pending:
+		_contact_component_cache[visited] = component
+	return component
+
+
 func find_path(from_cell: Vector3i, to_cell: Vector3i) -> Array[Vector3i]:
 	var path: Array[Vector3i] = []
+	for point_id: int in _ordinary_path_ids(from_cell, to_cell):
+		path.append(_cell_from_id(point_id))
+	return path
+
+
+func find_path_point_count_from_occupied_start(from_cell: Vector3i, to_cell: Vector3i) -> int:
+	# Formation preflight needs only the exact chosen route length, not its cells.
+	# Occupied starts keep the existing cost-based escape selection unchanged.
+	if is_stockpile_blocked(from_cell):
+		return find_path_from_occupied_start(from_cell, to_cell).size()
+	return _ordinary_path_ids(from_cell, to_cell).size()
+
+
+func _ordinary_path_ids(from_cell: Vector3i, to_cell: Vector3i) -> PackedInt64Array:
+	var path := PackedInt64Array()
 	if _ordinary_pending:
 		return path # Partial graphs never publish or cache a route result.
 	if not Integrity.contains(from_cell) or not Integrity.contains(to_cell):
@@ -720,9 +793,7 @@ func find_path(from_cell: Vector3i, to_cell: Vector3i) -> Array[Vector3i]:
 		if _unreachable_paths.size() >= UNREACHABLE_PATH_LIMIT:
 			_unreachable_paths.erase(_unreachable_paths.keys()[0])
 		_unreachable_paths[pair] = true
-	else:
-		for point_id: int in route: path.append(_cell_from_id(point_id))
-	return path
+	return route
 
 
 func find_path_from_occupied_start(from_cell: Vector3i, to_cell: Vector3i, avoid_cells: Array[Vector3i] = []) -> Array[Vector3i]:

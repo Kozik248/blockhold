@@ -3,6 +3,9 @@ extends RefCounted
 const Orders = preload("res://scripts/combat/unit_order.gd")
 const C = preload("res://scripts/economy/block_catalog.gd")
 const Diagnostics = preload("res://scripts/ui/work_diagnostics.gd")
+const ModeRules = preload("res://scripts/system/mode_rules.gd")
+const Progress = preload("res://scripts/system/tutorial_progress.gd")
+const Policy = preload("res://scripts/economy/production_policy.gd")
 
 static func worker_reason(worker: WorkerAI, snapshot: Dictionary = {}) -> String:
 	if not is_instance_valid(worker) or not worker.is_alive():
@@ -73,6 +76,8 @@ static func worker_reason(worker: WorkerAI, snapshot: Dictionary = {}) -> String
 	return "Brak zleceń. Wybierz Kop / Ścinaj i kliknij drzewo lub blok albo zaplanuj budowlę."
 
 static func steps(world: VoxelWorldManager) -> Array[Dictionary]:
+	if world.game_session.mode == ModeRules.Mode.SANDBOX:
+		return _sandbox_steps(world)
 	var stockpile := false
 	var chopping := false
 	var forge := false
@@ -98,4 +103,24 @@ static func steps(world: VoxelWorldManager) -> Array[Dictionary]:
 		{"title": "3. Wykuj miecz", "text": "Zbuduj Kuźnię (2 kamienie). Pusty Stojak na broń automatycznie zamówi miecz: 1 ruda + 1 deska w magazynach → 1 miecz. Poczekaj na dostawy i produkcję; ręczne Zleć produkcję dodaje osobną partię. Oba składniki muszą trafić do gotowych magazynów. Zachowaj ostatnią deskę na miecz i wolne dojście do Kuźni, magazynów i stojaka.", "done": chopping and forge},
 		{"title": "4. Uzbrój cywila", "text": "Zbuduj Stojak na broń. Domyślny rycerz potrzebuje miecza. W menu pustego stojaka możesz wybrać halabardnika: Warsztat robi halabardę z deski i kapalin ze sztabki żelaza; Piec wytapia żelazo z rudy i kryształu opałowego. Cywil dostarczy cały zestaw. Zaznacz cywila i wybierz Uzbrój.", "done": charged or knight},
 		{"title": "5. Wyznacz obronę", "text": "Po uzbrojeniu od razu zaznacz obrońcę → Broń punktu → LPM przy Krysztale lub na dojściu wroga. Wydaj ten rozkaz przed dalszą rozbudową. PPM na wroga wskazuje cel ataku. Do pracy odzyskuje cywila i odkłada jego wyposażenie. Trzymaj pozycję pozwala walczyć w aktualnym zasięgu bez pościgu; Stop wstrzymuje działanie. W Inwazji chroń Kryształ przez trzy fale.", "done": defender}
+	]
+
+static func _sandbox_steps(world: VoxelWorldManager) -> Array[Dictionary]:
+	var progress := world.tutorial_progress
+	var structure := false
+	for block: Dictionary in world.block_states.values():
+		if not C.is_functional(block.id):
+			structure = true
+			break
+	var plank_target := false
+	for policy: Dictionary in world.get_task_manager().production_policies.values():
+		if policy.active and policy.mode == Policy.Mode.TARGET and world.get_voxel_material(policy.cell) == C.BlockType.CHOPPING_BLOCK:
+			plank_target = true
+			break
+	return [
+		{"title": "1. Zbierz surowce", "text": "W Sandbox możesz budować bez najazdów. Użyj Kop / Ścinaj, żeby zebrać kamień i ściąć drzewo. Zaznacz cywila i kliknij flagę prawym przyciskiem, aby przydzielić pracę.", "done": false, "complete": progress.achieved(Progress.Goal.HARVEST)},
+		{"title": "2. Przygotuj deski", "text": "Zbuduj Pień Cieśli za 1 kamień. Wybierz Zleć produkcję, wskaż Pień i zleć partię desek. Jedna kłoda daje 2 deski. Zostaw cywilom wolne dojście do surowców i stanowiska.", "done": false, "complete": progress.achieved(Progress.Goal.CHOPPING | Progress.Goal.PLANK)},
+		{"title": "3. Uruchom magazyn", "text": "Zbuduj Magazyn z jednej deski i ustaw filtr na wybrany surowiec. Gdy cywil dostarczy pierwszy ładunek, dodaj osobne stosy na materiały, których potrzebujesz do budowy.", "done": false, "complete": progress.achieved(Progress.Goal.STOCKPILE | Progress.Goal.DELIVERY)},
+		{"title": "4. Rozbuduj osadę", "text": "Zaplanuj kamienny lub drewniany blok na podpartym polu. Zostaw cywilowi miejsce do pracy i drogę powrotną. Na wyższy poziom poprowadź schody; długie ściany planuj narzędziem Linia.", "done": false, "complete": structure},
+		{"title": "5. Utrzymuj zapas desek", "text": "Otwórz panel produkcji i wybierz Do zapasu na Pniu Cieśli. Wpisz liczbę desek, którą chcesz mieć w magazynie. Zostaw miejsce na deski i zapewnij dostawy kłód.", "done": false, "complete": plank_target}
 	]

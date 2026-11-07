@@ -187,6 +187,15 @@ func run() -> void:
   flow._pause_menu.visible=pause_was_visible
  world.get_home_crystal().take_damage(10000)
  check(flow.state==flow.State.GAME_OVER,"real crystal defeat exposes exported siege restart")
+ var result_load:=flow.get_node("GameOverScreen/Center/Card/Content/Load") as Button
+ check(result_load.is_visible_in_tree() and not result_load.disabled,"exported result offers the selected checkpoint")
+ result_load.pressed.emit()
+ check(flow.state==flow.State.PAUSED and world.game_session.status==0 and tree.paused,"exported result restores active checkpoint into pause")
+ load_deadline=Time.get_ticks_msec()+120000
+ while world.is_world_loading() and Time.get_ticks_msec()<load_deadline:await tree.process_frame
+ check(not world.is_world_loading() and world.voxels==siege_terrain,"result-screen load restores the exported terrain")
+ world.get_home_crystal().take_damage(10000)
+ check(flow.state==flow.State.GAME_OVER,"restored siege can end again and exposes restart")
  flow.restart_game()
  world=await wait_world()
  if world==null:finish();return
@@ -218,7 +227,8 @@ func run() -> void:
  check(flow.pause_game() and manager.select_slot(3),"release pauses Training and selects separate isolated slot")
  check(manager.save_game(world)==OK and manager.slot_summary(3).get("rule_profile")=="training.v1","actual compressed Training slot preserves verified profile")
  flow.save_options.open_details();await tree.process_frame
- check(flow.save_options.details_label.text.contains("Profil: Trening"),"standalone slot details identify saved Training")
+ check(flow.save_options.details_label.text.contains("Profil: Trening\nFala 1/3 za ")
+  and flow.save_options.details_label.text.contains("liczba wrogów: 1"),"standalone slot details show Training and the saved first wave forecast")
  if DisplayServer.get_name()!="headless":
   await RenderingServer.frame_post_draw
   check(tree.root.get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-training-details.png")==OK,"actual standalone Training details captured")
@@ -244,6 +254,7 @@ func run() -> void:
  check(tree.current_scene.get_node("HUD/Panel/Text/ThreatStatus").text.contains("Invasion / Trening"),"actual standalone HUD identifies Training")
  facts.training_restarted_profile=world.game_session.rule_profile
  facts.training_preparation=world.game_session.invasion_profile().preparation
+ await smoke_group_movement()
  finish()
 func smoke_map_presets(menu:Node) -> void:
  if not check(menu.has_node("MapPresetTool") and menu.get_node("MapPresetTool").import_button.tooltip_text.contains("mapę") and menu.get_node("MapPresetTool").export_button.tooltip_text.contains("mapę"),"compiled normal menu exposes portable map preset controls"):return
@@ -843,3 +854,97 @@ func smoke_authored_start_view(menu:Node)->void:
  for i:int in range(4):await tree.process_frame
  tree.current_scene._seed_input.text=seed
  facts.authored_start_view={"scales":seen,"actual_free_hud_region":true,"all_starter_corners_in_frame":true,"legible_small_map":true,"manual_override_respected":true,"geometry_and_save_isolation":true,"scope":"Initial authored starter neighborhood only; procedural overview and later manual camera controls remain separate. Original Blockhold UX, not reference camera measurements."}
+
+
+func group_wait(world:Node, condition:Callable, deadline:int)->Dictionary:
+ var peak:int=0
+ var access_peak:int=0
+ while not condition.call() and Time.get_ticks_msec()<deadline:
+  await get_tree().physics_frame
+  peak=maxi(peak,int(world.group_orders.last_advance_searches))
+  access_peak=maxi(access_peak,int(world.group_orders.last_advance_access_nodes))
+ return {"ready":condition.call(),"peak":peak,"access_peak":access_peak}
+
+func smoke_group_movement()->void:
+ var tree:SceneTree=get_tree()
+ var previous:Node=tree.current_scene
+ if previous!=null and previous.has_node("GameFlowManager"):
+  previous.get_node("GameFlowManager").return_to_menu()
+  for frame:int in range(4):await tree.process_frame
+  previous=tree.current_scene
+ var scene:Node3D=load("res://scenes/main.tscn").instantiate() as Node3D
+ var world:Node=scene.get_node("VoxelWorldManager")
+ world.generate_on_ready=false;world.enable_controls=false;world.visual_feedback_enabled=false;world.threaded_chunk_updates=false;world.preset=3
+ tree.root.add_child(scene);tree.current_scene=scene
+ if previous!=null:previous.queue_free()
+ scene.get_node("PlayerController").set_physics_process(false);scene.get_node("CameraBase").controls_enabled=false
+ world.get_enemy_spawner().spawning_enabled=false;world.get_home_crystal().set_physics_process(false);world.get_warehouse().set_physics_process(true);world.set_physics_process(true)
+ var grid:Script=load("res://scripts/world/structural_integrity_manager.gd")
+ var catalog:Script=load("res://scripts/economy/block_catalog.gd")
+ var commands:Script=load("res://scripts/system/game_command.gd")
+ var orders:Script=load("res://scripts/combat/unit_order.gd")
+ for z:int in range(1,25):
+  for x:int in range(1,25):world.voxels[grid.index_of(Vector3i(x,0,z))]=catalog.BlockType.DIRT
+ world.base_cell=Vector3i(12,0,12);world.get_home_crystal().cell=world.base_cell;world.get_home_crystal().reset_crystal(true)
+ world._rebuild_static();world.flush_chunk_updates();world.get_node("VoxelPathfinder").rebuild(world.voxels)
+ var actors:Array=[];actors.append(world.get_workers()[0]);actors[0].reset_to(Vector3i(2,0,2));actors[0].set_physics_process(true)
+ for index:int in range(1,50):
+  var actor:Node=load("res://scenes/worker.tscn").instantiate()
+  if not check(world.initialize_worker(actor,Vector3i(2+index%8,0,2+index/8)),"compiled group uses production initialization for every extra physical worker"):actor.free();return
+  actor.set_physics_process(true);actors.append(actor)
+ var ids:Array[int]=[]
+ for actor:Node in actors:actor.autonomy_enabled=true;ids.append(world.get_entity_id(actor))
+ for frame:int in range(5):await tree.physics_frame
+ if not check(actors.size()==50 and actors.all(func(a:Node):return a.is_alive() and a._at_anchor),"compiled group starts50 real capsules at supported distinct anchors"):return
+ var nav:Node=world.get_node("VoxelPathfinder");var before:int=nav.ordinary_path_search_count
+ var result:Dictionary=world.execute_game_command(world.make_game_command(commands.Kind.MOVE,ids,Vector3i(18,0,18)))
+ check(result.accepted==50 and nav.ordinary_path_search_count-before<=8,"compiled50actor input yields without synchronous AStar burst")
+ for frame:int in range(3):await tree.physics_frame
+ check(world.group_orders.requests.size()==1 and actors.all(func(a:Node):return a.unit_order.kind!=orders.Kind.MOVE),"compiled group remains atomic during unfinished preparation")
+ var manager:Node=tree.root.get_node("SaveManager")
+ if not check(manager.select_slot(1) and manager.save_game(world)==OK,"compiled pending group writes real compressed isolated save"):return
+ if not check(manager.load_game(world)==OK,"compiled pending group reads production checksum/validator/restore transaction"):return
+ actors.clear()
+ for id:int in ids:actors.append(world.resolve_entity(id))
+ var peak:int=0;var access_peak:int=0;var prepared:Dictionary=await group_wait(world,func():return world.group_orders.requests.is_empty(),Time.get_ticks_msec()+10000);peak=maxi(peak,prepared.peak);access_peak=maxi(access_peak,prepared.access_peak)
+ if not check(prepared.ready and actors.all(func(a:Node):return a.unit_order.kind==orders.Kind.MOVE),"compiled pending restore republishes complete50actor Move cohort"):return
+ var goals:Dictionary={};var distinct:Dictionary={}
+ for actor:Node in actors:goals[world.get_entity_id(actor)]=actor.unit_order.cell;distinct[actor.unit_order.cell]=true
+ check(distinct.size()==50,"compiled cohort owns50 distinct fixed slots")
+ var started:int=Time.get_ticks_msec();var physics_started:int=Engine.get_physics_frames()
+ for frame:int in range(180):await tree.physics_frame;peak=maxi(peak,int(world.group_orders.last_advance_searches))
+ var moving:Dictionary=world.serialize()
+ check(moving.pending_group_orders.size()==1 and moving.pending_group_orders[0].version==4 and moving.pending_group_orders[0].destinations==goals,"compiled moving save contains exact version4 access forest without paths")
+ var positions:Dictionary={}
+ for actor:Node in actors:positions[world.get_entity_id(actor)]=actor.global_position
+ if not check(manager.save_game(world)==OK and manager.load_game(world)==OK,"compiled moving group survives actual compressed file SaveLoad"):return
+ actors.clear()
+ for id:int in ids:actors.append(world.resolve_entity(id))
+ check(actors.all(func(a:Node):return a.is_alive() and a.global_position.is_equal_approx(positions[world.get_entity_id(a)])),"compiled moving Load preserves exact physical positions and identities")
+ var saved:Dictionary=world.serialize()
+ check(saved.pending_group_orders.size()==1 and saved.pending_group_orders[0].destinations==goals,"compiled moving Load never reassigns destinations")
+ prepared=await group_wait(world,func():return world.group_orders.requests.is_empty(),mini(started+90000,Time.get_ticks_msec()+10000));peak=maxi(peak,prepared.peak);access_peak=maxi(access_peak,prepared.access_peak)
+ check(prepared.ready,"compiled moving routes reconstruct under the same global query cap")
+ var arrival:Dictionary=await group_wait(world,func():return actors.all(func(a:Node):return a.current_cell==goals[world.get_entity_id(a)] and a._at_anchor and not a.is_moving),started+90000);peak=maxi(peak,arrival.peak);access_peak=maxi(access_peak,arrival.access_peak)
+ var elapsed:int=Time.get_ticks_msec()-started;var arrived_count:int=0
+ for actor:Node in actors:
+  if actor.current_cell==goals[world.get_entity_id(actor)] and actor._at_anchor and not actor.is_moving:arrived_count+=1
+ check(arrival.ready and arrived_count==50,"compiled50 real capsules arrive at original slots within unchanged90s at time1")
+ check(access_peak>0 and access_peak<=128,"compiled approach discovery respects globally128 visited nodes per step")
+ check(peak<=8 and is_equal_approx(Engine.time_scale,1.0),"compiled preparation respects8-query cap without time scaling")
+ if arrival.ready:
+  for frame:int in range(3):await tree.physics_frame
+  check(world.group_orders._formations.is_empty() and actors.all(func(a:Node):return a.unit_order.kind==orders.Kind.AUTO),"compiled entire completed cohort returns to ordinary autonomy")
+ if DisplayServer.get_name()!="headless":
+  tree.root.size=Vector2i(1280,800);scene.get_node("CameraBase").set_view(world.to_global(Vector3(18,1,18)),45,-65,28,true)
+  for frame:int in range(4):await tree.process_frame
+  await RenderingServer.frame_post_draw
+  check(tree.root.get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-group50-arrival.png")==OK,"compiled renderer captures actual50actor arrival after both file checkpoints")
+  var hud:Node=scene.get_node("HUD");var main_hud:Node=scene.get_node("MainHUD")
+  var hud_visible:bool=hud.visible;var main_visible:bool=main_hud.visible
+  hud.hide();main_hud.hide()
+  for frame:int in range(4):await tree.process_frame
+  await RenderingServer.frame_post_draw
+  check(not hud.visible and not main_hud.visible and tree.root.get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-group50-arrival-world.png")==OK,"compiled unobstructed renderer captures all50 completed actors without HUD overlays")
+  hud.visible=hud_visible;main_hud.visible=main_visible
+ facts.group_movement={"actors":50,"arrived":arrived_count,"wall_msec":elapsed,"physics_frames":Engine.get_physics_frames()-physics_started,"peak_group_queries":peak,"peak_access_nodes":access_peak,"time_scale":Engine.time_scale,"pending_and_moving_file_save_load":true,"exact_ids_and_positions":true,"scope":"Controlled runtime flat24x24 scene with production capsules, commands, file SaveLoad and actual movement. No funding, battle, reference balance or full M7 FPS acceptance."}

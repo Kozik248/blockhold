@@ -174,6 +174,8 @@ static func execute_game_command(world: VoxelWorldManager, command: Dictionary, 
 	if marker != null and not marker.can_accept_workers(actors):
 		return {"accepted": 0, "reason": "marker_capacity"}
 	if command.kind == Commands.Kind.MOVE and command.version >= 8:
+		if actors.size() > world.group_orders.IMMEDIATE_LIMIT or actors.any(func(actor: WorkerAI): return world._pathfinder.is_stockpile_blocked(actor._planning_start())):
+			return _defer_group_order(world, command, actors)
 		var planned := GroupDestinations.plan(world, actors, command.cell, _uses_group_destinations(command))
 		if planned.reason != "":
 			return {"accepted": 0, "reason": planned.reason}
@@ -203,9 +205,9 @@ static func _defer_group_order(world: VoxelWorldManager, command: Dictionary, ac
 			return {"accepted": 0, "reason": "state"}
 	if not world.group_orders.enqueue(command, actors):
 		return {"accepted": 0, "reason": "formation_capacity"}
-	world._last_command_id = command.id
+	world._last_command_id = maxi(world._last_command_id, command.id)
 	world._next_command_id = maxi(world._next_command_id, command.id + 1)
-	return {"accepted": actors.size(), "reason": "navigation_pending"}
+	return {"accepted": actors.size(), "reason": "navigation_pending" if world._pathfinder._ordinary_pending else "planning_pending"}
 
 
 static func _execute_unit_order(world: VoxelWorldManager, command: Dictionary, sender: int) -> Dictionary:
@@ -231,6 +233,8 @@ static func _execute_unit_order(world: VoxelWorldManager, command: Dictionary, s
 			return {"accepted": 0, "reason": "target"}
 	var destinations: Dictionary = {}
 	if command.kind in [Commands.Kind.DEFEND, Commands.Kind.ATTACK_MOVE] and command.version >= 8:
+		if actors.size() > world.group_orders.IMMEDIATE_LIMIT or actors.any(func(actor: WorkerAI): return world._pathfinder.is_stockpile_blocked(actor._planning_start())):
+			return _defer_group_order(world, command, actors)
 		var planned := GroupDestinations.plan(world, actors, command.cell, _uses_group_destinations(command))
 		if planned.reason != "":
 			return {"accepted": 0, "reason": planned.reason}
@@ -240,13 +244,19 @@ static func _execute_unit_order(world: VoxelWorldManager, command: Dictionary, s
 	world._next_command_id = maxi(world._next_command_id, command.id + 1)
 	var accepted := 0
 	for worker: WorkerAI in actors:
+		# Earlier order notifications can remove or transfer a later actor.
+		if not is_instance_valid(worker) or worker._world != world or not worker.is_alive() or worker.faction_id != sender:
+			continue
 		var result := false
 		var destination: Vector3i = destinations.get(world.get_entity_id(worker), command.cell)
 		match int(command.kind):
 			Commands.Kind.HOLD_POSITION: result = worker.command_hold_position()
 			Commands.Kind.STOP: result = worker.command_stop()
 			Commands.Kind.DEFEND: result = worker.command_defend(destination)
-			Commands.Kind.ATTACK: result = worker.command_attack(enemy)
+			Commands.Kind.ATTACK:
+				if not is_instance_valid(enemy):
+					break
+				result = worker.command_attack(enemy)
 			Commands.Kind.ATTACK_MOVE: result = worker.command_attack_move(destination)
 			Commands.Kind.RETURN_WORK: result = worker.command_return_work()
 		accepted += int(result)

@@ -51,6 +51,7 @@ SPECS=[
  ('terrain-atlas','m0-installed-terrain-atlas.json','installed_serialized_terrain_atlas_metadata','entries','id','runtime_observed'),
  ('atlas-lookup','m0-installed-atlas-lookup.json','installed_atlas_lookup_metadata','methods',None,'runtime_observed'),
  ('atlas-classification','m0-installed-atlas-classification.json','installed_atlas_classification_metadata','methods',None,'runtime_observed'),
+ ('release-identity','m0-installed-release-identity.json','installed_serialized_release_identity','methods',None,'runtime_observed'),
 ]
 SHA=re.compile(r'^[0-9a-f]{64}$')
 def unique_object(pairs):

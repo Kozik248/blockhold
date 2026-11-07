@@ -68,6 +68,9 @@ func _run() -> void:
 	var spawner: Node = world.get_enemy_spawner()
 	_check(world.game_session.active and world.game_session.mode == Rules.Mode.SANDBOX
 		and not spawner.spawning_enabled and world.get_workers().size() == 4, "Sandbox starts a normal population without attackers")
+	var sandbox_status := current_scene.get_node("HUD/Panel/Text/ThreatStatus") as Label
+	_check("Kryształ: 100/100" in sandbox_status.text and "bez najazdów" in sandbox_status.text
+		and "Wrogowie:" not in sandbox_status.text, "Sandbox HUD shows crystal health and peaceful rules without wave telemetry")
 	await _capture("sandbox")
 	spawner.spawning_enabled = true
 	spawner._physics_process(100.0)
@@ -80,7 +83,7 @@ func _run() -> void:
 	selector = menu.get_node("Center/Card/Content/Mode")
 	selector.select(1)
 	selector.item_selected.emit(1)
-	_check("5 minut" in menu.get_node("Center/Card/Content/ModeDescription").text, "Invasion describes its preparation time")
+	_check("Przygotowanie: 5 min" in menu.get_node("Center/Card/Content/ModeDescription").text, "Invasion describes its preparation time")
 	menu.start_game()
 	world = await _wait_game()
 	flow = current_scene.get_node("GameFlowManager")
@@ -90,6 +93,9 @@ func _run() -> void:
 		"menu selection reaches Invasion without developer shortcuts")
 	_check(world.game_session.seed_value == world.last_island_seed and world.last_island_seed != 0,
 		"session records the actual generated seed")
+	var invasion_status := current_scene.get_node("HUD/Panel/Text/ThreatStatus") as Label
+	_check("Wrogowie:" in invasion_status.text and "Fala 1/3" in invasion_status.text,
+		"Invasion HUD keeps enemy telemetry and the wave forecast")
 	await _capture("invasion")
 	_check(flow.pause_game(), "session pauses through normal flow")
 	var elapsed: float = world.game_session.elapsed_seconds

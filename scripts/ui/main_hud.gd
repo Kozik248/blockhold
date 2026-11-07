@@ -36,6 +36,7 @@ signal production_policy_edit_requested(cell: Vector3i, target_id: int, mode: in
 signal stockpile_filter_requested(cell: Vector3i, target_id: int, material_key: String, max_count: int)
 const StockpileFilterPanel = preload("res://scripts/ui/stockpile_filter_panel.gd")
 var stockpile_filter_panel: PanelContainer
+const ProductionPolicy = preload("res://scripts/economy/production_policy.gd")
 const StationRecipePanel = preload("res://scripts/ui/station_recipe_panel.gd")
 var station_recipe_panel: PanelContainer
 const ProductionQueuePanel = preload("res://scripts/ui/production_queue_panel.gd")
@@ -49,6 +50,8 @@ const FirstGameHelp = preload("res://scripts/ui/first_game_help.gd")
 const WorkDiagnostics = preload("res://scripts/ui/work_diagnostics.gd")
 var first_game_panel: PanelContainer
 var craft_batches := 1
+var _batch_quantity := 1
+var _stock_target := 1
 var craft_batch_spin: SpinBox
 var production_mode_option: OptionButton
 var production_mode := 0 # UI: batches, continuous, target, disable.
@@ -616,9 +619,17 @@ func _create_bottom_bar() -> void:
 	for label: String in ["Partie", "Ciągle", "Do zapasu", "Wyłącz"]:
 		production_mode_option.add_item(label)
 	production_mode_option.item_selected.connect(func(index: int):
+		if production_mode == 0:
+			_batch_quantity = craft_batches
+		elif production_mode == 2:
+			_stock_target = craft_batches
 		production_mode = index
-		craft_batch_spin.max_value = 100 if index == 2 else 20
-		craft_batch_spin.visible = index in [0, 2])
+		var target_mode := index == 2
+		craft_batch_spin.max_value = ProductionPolicy.MAX_TARGET if target_mode else preload("res://scripts/system/game_command.gd").MAX_CRAFT_BATCHES
+		craft_batch_spin.value = _stock_target if target_mode else _batch_quantity
+		craft_batches = int(craft_batch_spin.value)
+		craft_batch_spin.tooltip_text = "Docelowa liczba sztuk wybranego produktu." if target_mode else "Liczba partii wybranej receptury."
+		craft_batch_spin.visible = index == 0 or target_mode)
 	_craft_batch_row.add_child(production_mode_option)
 	craft_batch_spin = SpinBox.new()
 	craft_batch_spin.name = "CraftBatches"
@@ -627,7 +638,7 @@ func _create_bottom_bar() -> void:
 	craft_batch_spin.step = 1
 	craft_batch_spin.value = 1
 	craft_batch_spin.custom_minimum_size.x = 86
-	craft_batch_spin.tooltip_text = "Liczba partii na jedno kliknięcie stacji. Pień: 2 deski na partię; Kuźnia: 1 miecz."
+	craft_batch_spin.tooltip_text = "Liczba partii wybranej receptury."
 	craft_batch_spin.value_changed.connect(func(value: float): craft_batches = int(value))
 	_craft_batch_row.add_child(craft_batch_spin)
 	production_queue_button = _button(_craft_batch_row, "OpenProductionQueue", "Kolejka", Vector2(92, 34))
@@ -654,7 +665,7 @@ func _create_bottom_bar() -> void:
 		button.toggle_mode = true
 		button.pressed.connect(_select_tool.bind(int(tool.id)))
 		_tool_buttons[int(tool.id)] = button
-	_tool_buttons[CRAFT].tooltip_text = "LPM na ukończoną stację. Pień: 1 kłoda → 2 deski. Kuźnia: 1 ruda + 1 deska → 1 miecz. Praca: 2 s."
+	_tool_buttons[CRAFT].tooltip_text = "Wybierz tryb produkcji i kliknij ukończone stanowisko. Jeśli ma kilka receptur, wybierz produkt."
 	_tool_buttons[SELECT].tooltip_text = "LPM: wybierz pracownika · przeciągnij LPM: zaznacz grupę · PPM na teren: bezpośredni ruch"
 	_tool_buttons[SUMMON].tooltip_text = "LPM bezpośrednio na żywy Kryształ. Koszt: 1 ruda. Cywil przynosi ją z magazynu lub ziemi i pracuje 3 s."
 

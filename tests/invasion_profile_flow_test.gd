@@ -32,12 +32,17 @@ func finish() -> void:
 		current_scene = null
 		scene.free()
 	await process_frame
-	print("%s: CPU training menu/save/restart flow (%d checks,%d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
+	print("%s: training menu/save/restart flow (%d checks,%d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)
+func capture_profile(name: String) -> void:
+	if DisplayServer.get_name() != "headless":
+		await process_frame
+		await RenderingServer.frame_post_draw
+		check(root.get_texture().get_image().save_png("res://output/invasion-profile-%s.png" % name) == OK,
+			"profile description rendered: " + name)
+
 func run() -> void:
-	if not check(DisplayServer.get_name() == "headless", "this integration contract uses CPU/headless only"):
-		await finish()
-		return
+	root.size = Vector2i(1024, 768)
 	check(change_scene_to_file("res://scenes/main_menu.tscn") == OK, "normal main menu loads")
 	await process_frame
 	await process_frame
@@ -48,12 +53,19 @@ func run() -> void:
 	if not check(profile != null and profile.visible, "Invasion exposes registered profile choice"):
 		await finish()
 		return
+	check(menu._mode_description.text == "Przygotowanie: 5 min · Przerwy: 60 s\nWrogowie w kolejnych falach: 2 / 4 / 6",
+		"Standard describes its preparation, breaks and actual wave composition")
+	await capture_profile("standard")
 	profile.select(1)
 	profile.item_selected.emit(1)
-	check(profile.get_item_metadata(profile.selected) == Rules.PROFILE_TRAINING and menu._mode_description.text.contains("15"), "training choice describes its own preparation time")
+	check(profile.get_item_metadata(profile.selected) == Rules.PROFILE_TRAINING
+		and menu._mode_description.text == "Przygotowanie: 15 min · Przerwy: 90 s\nWrogowie w kolejnych falach: 1 / 2 / 3",
+		"Training describes its distinct preparation, breaks and wave composition")
+	await capture_profile("training")
 	menu._mode.select(0)
 	menu._mode.item_selected.emit(0)
-	check(not profile.visible, "Sandbox hides wave-only profile configuration")
+	check(not profile.visible and menu._mode_description.text == "Buduj i rozwijaj osadę bez najazdów.",
+		"Sandbox hides the profile and restores the peaceful mode description")
 	menu._mode.select(1)
 	menu._mode.item_selected.emit(1)
 	menu._seed_input.text = "12345"
@@ -76,9 +88,13 @@ func run() -> void:
 	check(manager.save_game(world) == OK, "normal isolated slot writes generated training checkpoint")
 	var info: Dictionary = manager.slot_summary(manager.active_slot)
 	check(info.error == OK and info.get("rule_profile") == Rules.PROFILE_TRAINING, "verified slot summary carries registered training profile")
+	var seconds := ceili(saved.wave_director.remaining)
+	var forecast := "Fala 1/3 za %02d:%02d · liczba wrogów: 1" % [seconds / 60, seconds % 60]
+	check(info.get("wave_caption") == forecast, "verified slot summary forecasts from the saved preparation clock")
 	flow.save_options.open_details()
 	await process_frame
-	check(flow.save_options.details_label.text.contains("Profil: Trening"), "actual slot details identify Training")
+	check(flow.save_options.details_label.text.contains("Profil: Trening\n" + forecast), "actual slot details identify Training and display the saved forecast")
+	await capture_profile("saved-training")
 	flow.save_options.close_details()
 	flow.restart_game()
 	world = await await_world()

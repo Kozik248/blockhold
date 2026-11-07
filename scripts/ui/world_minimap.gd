@@ -10,6 +10,8 @@ var _rig: RTSCameraController
 var _image := Image.create(I.SIZE_X,I.SIZE_Z,false,Image.FORMAT_RGBA8)
 var _texture: ImageTexture
 var _full_cursor := -1
+var _initial_columns: Array[Vector2i] = []
+var _initial_cursor := 0
 var _batches: Array[Array] = []
 var _batch_cursor := 0
 var _dirty: Dictionary = {}
@@ -43,6 +45,25 @@ func request_full() -> void:
 	_batches.clear()
 	_batch_cursor = 0
 	_dirty.clear()
+	_initial_columns.clear()
+	_initial_cursor = 0
+	_image.fill(VOID)
+	if _texture != null: _texture.update(_image)
+	_markers.clear()
+	_marker_elapsed = 0.0
+	if is_instance_valid(_world):
+		# Reveal the real starting neighborhood before a row scan reaches it.
+		# Only a bounded local list is prepared; scanning keeps its slice budget.
+		var center := Vector2i(_world.base_cell.x,_world.base_cell.z)
+		for radius: int in range(5):
+			for z: int in range(-radius,radius+1):
+				for x: int in range(-radius,radius+1):
+					if maxi(absi(x),absi(z)) != radius: continue
+					var column := center + Vector2i(x,z)
+					if column.x >= 0 and column.x < I.SIZE_X and column.y >= 0 and column.y < I.SIZE_Z:
+						_initial_columns.append(column)
+		_refresh_markers()
+	queue_redraw()
 func request_columns(cells: Array[Vector3i]) -> void:
 	if cells.is_empty() or not is_visible_in_tree():
 		request_full()
@@ -50,7 +71,7 @@ func request_columns(cells: Array[Vector3i]) -> void:
 		# A changed column may already have been scanned in the full refresh.
 		_batches.append(cells.duplicate())
 func refresh_pending() -> bool:
-	return _full_cursor >= 0 or not _batches.is_empty() or not _dirty.is_empty()
+	return _initial_cursor < _initial_columns.size() or _full_cursor >= 0 or not _batches.is_empty() or not _dirty.is_empty()
 func map_rect() -> Rect2:
 	var side := maxf(1.0,minf(size.x-16.0,size.y-38.0))
 	return Rect2(Vector2((size.x-side)*0.5,28),Vector2(side,side))
@@ -81,6 +102,10 @@ func _process(delta: float) -> void:
 				var cell: Vector3i = batch[_batch_cursor]
 				_batch_cursor += 1
 				if I.contains(cell): _dirty[Vector2i(cell.x,cell.z)] = true
+		elif _initial_cursor < _initial_columns.size():
+			_scan_column(_initial_columns[_initial_cursor])
+			_initial_cursor += 1
+			last_column_count += 1
 		elif _full_cursor >= 0:
 			var column := Vector2i(_full_cursor%I.SIZE_X,_full_cursor/I.SIZE_X)
 			_scan_column(column)
@@ -128,7 +153,7 @@ func _point(local: Vector3) -> Vector2:
 	return map_rect().position+Vector2(local.x/I.SIZE_X,local.z/I.SIZE_Z)*map_rect().size
 func _draw() -> void:
 	draw_style_box(get_theme_stylebox("panel"),Rect2(Vector2.ZERO,size))
-	draw_string(get_theme_default_font(),Vector2(8,19),"Mapa",HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("e1e8ed"))
+	draw_string(get_theme_default_font(),Vector2(8,19),"Mapa…" if refresh_pending() else "Mapa",HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("e1e8ed"))
 	var area := map_rect()
 	if _texture != null: draw_texture_rect(_texture,area,false)
 	draw_rect(area,Color("405362"),false,1)

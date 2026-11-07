@@ -167,7 +167,7 @@ func set_mode(next_mode: int) -> void:
 	elif mode == Mode.QUARRY:
 		_hud.set_status("LPM: ustaw początek kamieniołomu")
 	elif mode == Mode.CRAFT:
-		_hud.set_status("LPM na pień: 1 kłoda → 2 deski · na kuźnię: 1 ruda + 1 deska → 1 miecz · PPM: zakończ · Esc: pauza")
+		_hud.set_status("LPM: wybierz ukończone stanowisko produkcji. PPM: zakończ. Esc: pauza.")
 	elif mode == Mode.SUMMON:
 		_hud.set_status("LPM na Kryształ: przyzwij cywila · koszt: 1 ruda · praca: 3 s · PPM: zakończ · Esc: pauza")
 	elif mode == Mode.DECONSTRUCT:
@@ -596,7 +596,7 @@ func _handle_world_click(click: Dictionary) -> void:
 		Mode.CRAFT:
 			var cell := _world.pick_mine_cell(screen)
 			if cell == VoxelWorldManager.NO_BUILD_HIT:
-				_hud.set_status("Wybierz ukończony Pień Cieśli lub Kuźnię")
+				_hud.set_status("Wybierz ukończone stanowisko produkcji")
 				return
 			var batches := int(click.get("batches", 1))
 			var production_mode := int(click.get("production_mode", 0))

@@ -433,6 +433,9 @@ static func _pending_group_orders(data: Dictionary, dimensions: Vector3i) -> boo
 	var assigned: Dictionary = {}
 	for record: Variant in records:
 		if not module.valid(record) or not _cell(record.cell, false, dimensions): return false
+		if record.version >= 3:
+			for target: Variant in record.destinations.values():
+				if not _cell(target, false, dimensions): return false
 		for id: int in record.actors:
 			var worker: Dictionary = workers.get(id, {})
 			if worker.is_empty() or worker.health <= 0 or worker.get("faction_id", Faction.Id.PLAYER) != Faction.Id.PLAYER \

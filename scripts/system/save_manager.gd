@@ -11,6 +11,7 @@ const MAGIC := 0x42485356 # BHSV, wewnątrz kontenera FileAccess ZSTD.
 const MAX_BYTES := 64 * 1024 * 1024
 const Validator = preload("res://scripts/system/save_state_validator.gd")
 const Preview = preload("res://scripts/system/save_preview.gd")
+const WaveDirector = preload("res://scripts/combat/wave_director.gd")
 @export var save_path := "user://savegame.sav"
 var active_slot := 1
 var autosave_enabled := true
@@ -146,11 +147,17 @@ func slot_summary(slot:int) -> Dictionary:
 		var state:Dictionary = decoded.data.world
 		result.seed = state.get("last_island_seed",0)
 		result.map_layout = state.get("map_layout","single.v1")
+		if state.has("authored_map"):
+			result.authored_map_title = state.authored_map.definition.title
 		var session:Dictionary = state.get("game_session",{})
 		if not session.is_empty():
 			result.mode = session.mode
 			result.rule_profile = session.get("rule_profile","standard.v1")
 			result.elapsed_seconds = session.elapsed_seconds
+		if state.has("wave_director"):
+			var director := WaveDirector.new()
+			director.restore(state.wave_director)
+			result.wave_caption = director.caption()
 	return result
 
 

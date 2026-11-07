@@ -1,4 +1,7 @@
 extends HBoxContainer
+const ModeRules = preload("res://scripts/system/mode_rules.gd")
+const MapDefinition = preload("res://scripts/system/map_definition.gd")
+
 signal selection_changed
 signal preference_error(message:String)
 signal preference_committed
@@ -131,11 +134,15 @@ func open_details() -> void:
 			details_label.text = "Sprawdzony zapis%s\n%s" % [" z kopii zapasowej" if summary.backup else "",date]
 			if summary.mode >= 0:
 				var seconds := int(summary.elapsed_seconds)
-				details_label.text += "\n%s · %02d:%02d · seed %d" % ["Invasion" if summary.mode == 1 else "Sandbox",seconds/60,seconds%60,summary.seed]
-	if summary.error==OK and summary.get("rule_profile","standard.v1")=="training.v1":
-		details_label.text += "\nProfil: Trening (15 minut; fale 1, 2, 3)."
-	if summary.get("map_layout","single.v1")!="single.v1" and summary.error==OK:
-		details_label.text += "\n"+preload("res://scripts/world/world_map_layout.gd").title(summary.map_layout)
+				details_label.text += "\n%s · %02d:%02d" % [ModeRules.title(summary.mode), seconds / 60, seconds % 60]
+				if not summary.has("authored_map_title"):
+					details_label.text += " · seed %d" % summary.seed
+			if summary.has("wave_caption"):
+				details_label.text += "\nProfil: %s\n%s" % [ModeRules.profile_title(summary.rule_profile), summary.wave_caption]
+			if summary.has("authored_map_title"):
+				details_label.text += "\n" + MapDefinition.display_title(summary.authored_map_title)
+			elif summary.map_layout != "single.v1":
+				details_label.text += "\n" + preload("res://scripts/world/world_map_layout.gd").title(summary.map_layout)
 	var image:Image = manager.Preview.decode(summary.preview_png)
 	preview_image.texture = ImageTexture.create_from_image(image) if image != null else null
 	preview_image.visible = image != null and get_viewport().get_visible_rect().size.y >= 400

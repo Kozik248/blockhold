@@ -2,6 +2,10 @@ extends SceneTree
 const T = preload("res://scripts/system/tutorial_progress.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const Validator = preload("res://scripts/system/save_state_validator.gd")
+const Help = preload("res://scripts/ui/first_game_help.gd")
+const Rules = preload("res://scripts/system/mode_rules.gd")
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const Policy = preload("res://scripts/economy/production_policy.gd")
 var checks := 0
 var failures := 0
 func _initialize() -> void:
@@ -80,6 +84,32 @@ func _run() -> void:
 	_check(world.deserialize(legacy) == OK and world.tutorial_progress.flags == 0
 		and world.tutorial_progress.step == 0 and not world.tutorial_progress.collapsed,
 		"legacy session without tutorial history starts unearned open guide")
+	var entries := Help.steps(world)
+	_check(entries[2].title == "3. Uruchom magazyn" and entries[4].title == "5. Utrzymuj zapas desek"
+		and not entries[4].complete, "Sandbox guide builds toward the warehouse and plank production")
+	var stone_cell := Vector3i(7, 1, 7)
+	_check(world.place_blueprint(stone_cell, Catalog.BlockType.STONE) and not Help.steps(world)[3].complete,
+		"a planned block does not complete the Sandbox construction step")
+	_check(world.commit_build(stone_cell, Catalog.BlockType.STONE) and Help.steps(world)[3].complete,
+		"a built stone block completes the Sandbox construction step")
+	var station := Vector3i(8, 1, 7)
+	_check(world.place_blueprint(station, Catalog.BlockType.CHOPPING_BLOCK)
+		and world.commit_build(station, Catalog.BlockType.STONE), "fixture builds a valid carpenter station")
+	_check(world.get_task_manager().set_production_policy(station, Policy.Mode.TARGET, 4, true)
+		and Help.steps(world)[4].complete, "only a configured active target completes the last Sandbox step")
+	hud.configure_task_tracking(world)
+	hud.first_game_panel.step = 4
+	hud.first_game_panel.refresh(world)
+	_check(hud.first_game_panel.instruction.text.contains("Utrzymuj zapas desek")
+		and hud.first_game_panel.instruction.text.contains("Ćwiczenie wykonane"), "Sandbox guide renders its own completion rules")
+	if DisplayServer.get_name() != "headless":
+		await process_frame
+		await RenderingServer.frame_post_draw
+		_check(root.get_texture().get_image().save_png("res://output/sandbox-first-game-guide.png") == OK,
+			"Sandbox production guide renders in the game HUD")
+	world.game_session.mode = Rules.Mode.INVASION
+	_check(Help.steps(world)[4].title == "5. Wyznacz obronę" and not Help.steps(world)[4].has("complete"),
+		"Invasion guide keeps its defense objective and original progress checks")
 	world.game_session.defeat()
 	world.record_tutorial_goal(world.get_workers()[0], T.Goal.SWORD)
 	_check(world.tutorial_progress.flags == 0, "terminal session does not earn new goals")

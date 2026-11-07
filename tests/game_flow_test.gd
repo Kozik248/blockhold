@@ -159,6 +159,13 @@ func _run() -> void:
 	_check(is_equal_approx(worker.get_node("MeshInstance3D").rotation.x, angle), "working Tween freezes while paused")
 	_check(is_equal_approx(effect._remaining, ttl) and is_equal_approx(spawner.seconds_remaining, wave_time), "particle lifetime and enemy countdown freeze")
 	_check(camera.global_transform.is_equal_approx(camera_transform), "camera processing also freezes")
+	if DisplayServer.get_name() != "headless":
+		var pause_card := flow.get_node("PauseMenu/Center/Card") as ScrollContainer
+		_check(pause_card.size.y < 720.0 and viewport_rect.encloses(pause_card.get_global_rect()),
+			"pause card settles to its content height after real ESC at 1280 x 800")
+		await RenderingServer.frame_post_draw
+		_check(root.get_texture().get_image().save_png("res://output/flow-pause-fitted.png") == OK,
+			"capture the fitted pause card")
 	await _save("pause")
 	await _escape(true)
 	_check(paused and flow.state == Flow.State.PAUSED, "held ESC echo cannot immediately toggle pause off")

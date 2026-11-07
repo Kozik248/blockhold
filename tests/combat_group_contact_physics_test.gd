@@ -48,8 +48,26 @@ func run() -> void:
  # Explicit tough stationary engineering dummy; this is not a natural
  # enemy-stat or reference-value assertion. Keep it alive for all arrivals.
  enemy.max_health=1000.0;enemy.health=1000.0;enemy.set_physics_process(false)
+ var nav:VoxelPathfinder=world.get_node("VoxelPathfinder")
+ var blockers:Array[WorkerAI]=[]
+ for direction:Vector3i in VoxelPathfinder.CARDINAL:
+  var contact:Vector3i=enemy.current_cell+direction
+  var blocker:WorkerAI=F.extra_worker(world,contact)
+  if not check(blocker!=null,"a separate worker occupies each supported melee contact"):
+   await finish(scene);return
+  blockers.append(blocker)
+  check(blocker.command_stop(),"explicit Stop makes the contact blocker ineligible to yield")
+ var nav_stable:bool=not nav._ordinary_pending
+ var blocked_approaches:bool=fighters.all(func(actor:WorkerAI):return actor._find_intercept_cell(enemy).x<0)
+ check(nav_stable and blocked_approaches,"coherent terrain remains connected while all live melee contact slots are occupied")
  var target_id:int=world.get_entity_id(enemy)
  check(world.execute_game_command(world.make_game_command(Cmd.Kind.ATTACK,ids,Vector3i.ZERO,target_id)).accepted==3,"ordinary group Attack accepts same visible enemy for all three knights")
+ for frame:int in range(30):await physics_frame
+ check(fighters.all(func(a:WorkerAI):return a.unit_order.kind==Orders.Kind.ATTACK and a.unit_order.target_id==target_id),"orders remain explicit while contact stays blocked")
+ check(enemy.health==enemy.max_health,"blocked melee contact does not deal damage")
+ for blocker:WorkerAI in blockers:
+  blocker.queue_free()
+ await process_frame
  check(await until(func():return fighters.all(func(a:WorkerAI):return not a._path.is_empty()),1.0),"native physics plans all three actual approach routes before first contact")
  var goals:Dictionary={};var goal_rows:Array=[]
  for actor:WorkerAI in fighters:

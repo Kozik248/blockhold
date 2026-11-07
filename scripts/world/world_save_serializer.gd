@@ -343,7 +343,8 @@ static func deserialize(world: VoxelWorldManager, data: Dictionary) -> Error:
 		rig.set_view(data.camera.position, data.camera.yaw, data.camera.pitch, data.camera.distance, true)
 	world.blueprints_changed.emit()
 	world.world_reset.emit()
-	world._show_task_counts()
+	# Publish the completed transaction even when Load runs in a paused physics frame.
+	world._refresh_task_counts()
 	world._show_threat_status()
 	if data.crystal.active and world._crystal.health <= 0:
 		world._crystal.crystal_destroyed.emit()

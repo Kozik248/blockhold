@@ -9,13 +9,19 @@ func configure(world: VoxelWorldManager) -> void:
 	_world = world
 
 func blocker(actor: WorkerAI, cell: Vector3i) -> WorkerAI:
-	for other: WorkerAI in _world.get_workers():
-		if other == actor or other.state == WorkerAI.State.FALLING: continue
-		if other.current_cell == cell or not other._at_anchor and other._segment_to == cell: return other
+	if not _world.is_inside_tree(): return null
+	for node in _world.get_tree().get_nodes_in_group("voxel_workers"):
+		var other := node as WorkerAI
+		if other == null or other == actor: continue
+		if other.current_cell != cell and (other._at_anchor or other._segment_to != cell): continue
+		if other._world != _world or other.state == WorkerAI.State.FALLING: continue
+		if other.is_inside_tree() and not other.is_queued_for_deletion() and other.is_alive():
+			return other
 	return null
 
 func request_step(actor: WorkerAI, cell: Vector3i, allow_courtesy: bool = false) -> bool:
-	if not _giving_way and _busy_waiter(actor,false) and actor.unit_order.kind == Orders.Kind.MOVE:
+	if not _giving_way and _world.group_orders.arrival_waiting(actor): return false
+	if not _giving_way and _busy_waiter(actor,false) and actor.unit_order.kind == Orders.Kind.MOVE and not _world.group_orders.has_arrival_cohort(actor):
 		var deeper := _deeper_goal_mover(actor)
 		if deeper != null:
 			var blocks_deeper := false
@@ -32,10 +38,31 @@ func request_step(actor: WorkerAI, cell: Vector3i, allow_courtesy: bool = false)
 	var other := blocker(actor, cell)
 	if other == null: return true
 	var goal: Vector3i = actor._path.back() if not actor._path.is_empty() else cell
+	if not _giving_way and allow_courtesy and _world.group_orders.arrival_priority(actor, other):
+		if other._at_anchor and other.unit_order.kind == Orders.Kind.MOVE \
+				and other.current_task.is_empty() and other.assigned_marker() == null:
+			var parking := _parking_route(other, actor)
+			if parking.size() > 1:
+				_giving_way = true
+				if other._traffic_resume_goal.x >= 0: other._follow_traffic_route(parking)
+				else: other.traffic_yield_to(parking, actor)
+				_giving_way = false
+				return false
+			if _shift_arrival_chain(other, actor): return false
+			# The requester can itself occupy the only exit from its goal.
+			# Clear that crossing temporarily; keep both original destinations.
+			if goal == other.current_cell and actor._traffic_resume_goal.x < 0:
+				var retreat: Array[Vector3i] = _parking_route(actor, other)
+				if retreat.size() > 1:
+					_giving_way = true
+					actor.traffic_yield_to(retreat, other)
+					_giving_way = false
+		return false # Completed goals never yield through this gate.
 	if not _giving_way and allow_courtesy and _can_busy_yield(other,actor):
 		var recipient := _chain_traverser(other.current_cell,blocker(other,other._path[other._path_index]))
-		var preferred := recipient if recipient != null else actor
+		var preferred := actor if _world.group_orders.arrival_priority(actor, other) else (recipient if recipient != null else actor)
 		var route := _parking_route(other,preferred)
+		if route.size() < 2 and _shift_arrival_chain(other, preferred): return false
 		if route.size() > 1:
 			_giving_way = true
 			other.traffic_yield_to(route,preferred)
@@ -57,8 +84,8 @@ func request_step(actor: WorkerAI, cell: Vector3i, allow_courtesy: bool = false)
 		var route := _parking_route(other,actor)
 		if route.size() > 1:
 			_giving_way = true
-			if goal == other.current_cell:
-				# The requester owns this destination: relinquish the idle stand.
+			if goal == other.current_cell and actor._traffic_resume_goal.x < 0:
+				# A borrowed siding never permanently owns another worker's stand.
 				other.command_direct_move(route.back())
 			else:
 				# A passing actor only borrows the stand. Resume the idle origin
@@ -76,6 +103,7 @@ func _deeper_goal_mover(actor: WorkerAI) -> WorkerAI:
 	if not nav.astar.has_point(id) or nav.astar.get_point_connections(id).size() > 2: return null
 	for peer: WorkerAI in _world.get_workers():
 		if peer == actor or peer.faction_id != actor.faction_id: continue
+		if _world.group_orders.arrival_priority(actor, peer): continue
 		var route: Array[Vector3i] = []
 		if peer._traffic_resume_goal.x >= 0:
 			if peer._traffic_yield_for == _world.get_entity_id(actor) and not peer._traffic_yield_released(): continue
@@ -88,8 +116,9 @@ func _deeper_goal_mover(actor: WorkerAI) -> WorkerAI:
 	return null
 
 func _can_busy_yield(other: WorkerAI, actor: WorkerAI) -> bool:
-	return other.faction_id == actor.faction_id and _busy_waiter(other) \
-		and _world.get_entity_id(actor) < _world.get_entity_id(other)
+	if other.faction_id != actor.faction_id or not _busy_waiter(other): return false
+	if _world.group_orders.same_arrival_cohort(actor, other): return _world.group_orders.arrival_priority(actor, other)
+	return _world.get_entity_id(actor) < _world.get_entity_id(other)
 
 func _busy_waiter(actor: WorkerAI, require_wait: bool = true) -> bool:
 	# Explicit military Move borrows the same temporary siding protocol as
@@ -126,40 +155,51 @@ func _chain_traverser(origin: Vector3i, first: WorkerAI) -> WorkerAI:
 func _parking_route(other: WorkerAI, requester: WorkerAI) -> Array[Vector3i]:
 	var nav := _world.get_node("VoxelPathfinder") as VoxelPathfinder
 	var blocked: Array[Vector3i] = []
+	var blocked_set: Dictionary = {}
+	var claimed: Dictionary = {}
 	for peer: WorkerAI in _world.get_workers():
 		if peer == other: continue
-		blocked.append(peer.current_cell)
-		if not peer._at_anchor: blocked.append(peer._segment_to)
-	var queue: Array[Dictionary] = [{"cell":other.current_cell,"depth":0}]
-	var seen: Dictionary = {other.current_cell:true}
+		var negotiable: bool = peer._at_anchor and peer.unit_order.kind == Orders.Kind.MOVE \
+			and peer.current_task.is_empty() and peer.assigned_marker() == null \
+			and _world.group_orders.arrival_priority(requester, peer)
+		if not negotiable:
+			blocked.append(peer.current_cell)
+			blocked_set[peer.current_cell] = true
+			if not peer._at_anchor:
+				blocked.append(peer._segment_to)
+				blocked_set[peer._segment_to] = true
+		if peer.is_moving and not peer._path.is_empty():
+			claimed[peer._traffic_resume_goal if peer._traffic_resume_goal.x >= 0 else peer._path.back()] = true
+	var requester_path: Dictionary = {}
+	for index in range(maxi(0, requester._path_index - 1), requester._path.size()): requester_path[requester._path[index]] = true
+	var same_cohort := _world.group_orders.same_arrival_cohort(other, requester)
+	var depth_limit := 10 if same_cohort else 4
+	var final_pair := same_cohort and not _world.group_orders.arrival_has_other_movers(other, requester)
+	var queue: Array[Dictionary] = [{"cell": other.current_cell, "depth": 0}]
+	var seen: Dictionary = {other.current_cell: true}
 	var cursor := 0
 	var fallback: Array[Vector3i] = []
-	var original_goal: Vector3i = other._path.back() if not other._path.is_empty() else other.current_cell
+	var original_goal: Vector3i = other._traffic_resume_goal if other._traffic_resume_goal.x >= 0 else (other._path.back() if not other._path.is_empty() else other.current_cell)
 	var requester_goal: Vector3i = requester._path.back() if not requester._path.is_empty() else requester.current_cell
-	while cursor < queue.size():
+	while cursor < queue.size() and cursor < 1024:
 		var entry: Dictionary = queue[cursor]
 		cursor += 1
-		if entry.depth >= 4: continue
+		if entry.depth >= depth_limit: continue
 		for direction: Vector3i in VoxelPathfinder.CARDINAL:
-			for dy: int in [0,-1,1]:
+			for dy: int in [0, -1, 1]:
 				var candidate: Vector3i = entry.cell + direction + Vector3i.UP * dy
-				if seen.has(candidate) or candidate in blocked or not nav.can_step(entry.cell,candidate,true): continue
+				if seen.has(candidate) or blocked_set.has(candidate) or not nav.can_step(entry.cell, candidate, true): continue
 				seen[candidate] = true
-				queue.append({"cell":candidate,"depth":entry.depth+1})
-				var on_requester_path := false
-				for index in range(maxi(0,requester._path_index-1),requester._path.size()):
-					if requester._path[index] == candidate: on_requester_path = true; break
-				if on_requester_path: continue
-				var claimed_goal := false
-				for peer: WorkerAI in _world.get_workers():
-					if peer == other or not peer.is_moving or peer._path.is_empty(): continue
-					var peer_goal: Vector3i = peer._traffic_resume_goal if peer._traffic_resume_goal.x >= 0 else peer._path.back()
-					if peer_goal == candidate: claimed_goal = true; break
-				if claimed_goal: continue
-				var route := nav.find_path_avoiding_cells(other.current_cell,candidate,blocked)
-				if route.size() > 1 and route.size() <= 5:
-					if other.is_moving and nav.find_path_avoiding_cells(candidate,original_goal,[requester_goal]).is_empty(): continue
-					if route.size() == 3: return route # Leave the immediate junction free for another retreat.
+				queue.append({"cell": candidate, "depth": entry.depth + 1})
+				if requester_path.has(candidate) or claimed.has(candidate) or _world.group_orders.arrival_goal_claimed(candidate): continue
+				# Once a fallback exists, only a two-step route can replace it.
+				var offset := candidate - other.current_cell
+				if not fallback.is_empty() and absi(offset.x) + absi(offset.z) > 2: continue
+				var route := nav.find_path_avoiding_cells(other.current_cell, candidate, blocked)
+				if route.size() > 1 and route.size() <= depth_limit + 1:
+					if not fallback.is_empty() and route.size() != 3: continue
+					if other.is_moving and nav.find_path_avoiding_cells(candidate, original_goal, [requester_goal]).is_empty(): continue
+					if route.size() == 3 or (final_pair and route.size() == 2): return route
 					if fallback.is_empty(): fallback = route
 	return fallback
 
@@ -187,7 +227,8 @@ func detour(actor: WorkerAI, goal: Vector3i, blocked_first: Vector3i) -> Array[V
 		# Stable ID resolves ordinary head-on traffic. If the winning actor's
 		# destination is exactly this actor's cell, it cannot detour around its
 		# occupied goal. Let this actor clear that goal while keeping its task.
-		if _world.get_entity_id(actor) > _world.get_entity_id(other) and other._path.back() != actor.current_cell:
+		var other_priority := _world.group_orders.arrival_priority(other, actor) if _world.group_orders.same_arrival_cohort(actor, other) else _world.get_entity_id(actor) > _world.get_entity_id(other)
+		if other_priority and other._path.back() != actor.current_cell:
 			# The preferred side may be enclosed by other waiting civilians.
 			# Give the opposite mover a turn if the preferred detour has no route.
 			if _detour_route(other, other._path.back(), actor.current_cell).size() > 1: return none
@@ -195,12 +236,69 @@ func detour(actor: WorkerAI, goal: Vector3i, blocked_first: Vector3i) -> Array[V
 
 func _detour_route(actor: WorkerAI, goal: Vector3i, blocked_first: Vector3i) -> Array[Vector3i]:
 	var blocked: Array[Vector3i] = []
+	# A temporary detour keeps the same access corridor as prepared movement.
+	blocked.append_array(_world.group_orders.arrival_exclusions(actor))
 	# Preserve the active melee target exclusion when friendly traffic replans.
 	var enemy: Node3D = actor._knight_target.get_ref() as Node3D if actor._knight_target != null else null
 	if actor.state == WorkerAI.State.INTERCEPTING and actor._valid_enemy(enemy):
 		blocked.append_array(actor.Targeting.occupied_contact_cells(enemy))
 	for peer: WorkerAI in _world.get_workers():
 		if peer == actor or peer.state == WorkerAI.State.FALLING: continue
+		# A willing lower-priority cohort member is a negotiable step, not a
+		# permanent wall. Plan up to it so request_step can actually ask it
+		# to clear the only exit instead of retrying a completed neighbor.
+		if peer._at_anchor and peer.unit_order.kind == Orders.Kind.MOVE and (_world.group_orders.in_arrival_area(actor) or _world.group_orders.in_arrival_area(peer)) and _world.group_orders.arrival_priority(actor, peer): continue
 		if peer.current_cell != goal or not peer.is_moving: blocked.append(peer.current_cell)
 		if not peer._at_anchor and (peer._segment_to != goal or not peer.is_moving): blocked.append(peer._segment_to)
 	return (_world.get_node("VoxelPathfinder") as VoxelPathfinder).find_path_avoiding_cells(actor.current_cell, goal, blocked, blocked_first)
+
+
+func _shift_arrival_chain(other: WorkerAI, requester: WorkerAI) -> bool:
+	if not _world.group_orders.arrival_priority(requester, other): return false
+	var nav := _world.get_node("VoxelPathfinder") as VoxelPathfinder
+	var occupied: Dictionary = {}
+	var willing: Dictionary = {}
+	for peer: WorkerAI in _world.get_workers():
+		if peer == other: continue
+		occupied[peer.current_cell] = peer
+		if not peer._at_anchor: occupied[peer._segment_to] = peer
+		if _world.group_orders.arrival_priority(requester, peer) and peer._at_anchor \
+				and peer.unit_order.kind == Orders.Kind.MOVE and peer.current_task.is_empty() \
+				and peer.assigned_marker() == null: willing[peer.current_cell] = peer
+	var avoided: Dictionary = {}
+	for index in range(maxi(0, requester._path_index - 1), requester._path.size()): avoided[requester._path[index]] = true
+	var queue: Array[Vector3i] = [other.current_cell]
+	var parents: Dictionary = {other.current_cell: other.current_cell}
+	var depths: Dictionary = {other.current_cell: 0}
+	var cursor := 0
+	var target := Vector3i(-1, -1, -1)
+	while cursor < queue.size() and cursor < 512 and target.x < 0:
+		var cell: Vector3i = queue[cursor]
+		cursor += 1
+		if int(depths[cell]) >= 8: continue
+		for direction: Vector3i in VoxelPathfinder.CARDINAL:
+			for dy: int in [0, -1, 1]:
+				var candidate := cell + direction + Vector3i.UP * dy
+				if parents.has(candidate) or avoided.has(candidate) or not nav.can_step(cell, candidate, true): continue
+				if occupied.has(candidate) and not willing.has(candidate): continue
+				if not occupied.has(candidate) and _world.group_orders.arrival_goal_claimed(candidate): continue
+				parents[candidate] = cell
+				depths[candidate] = int(depths[cell]) + 1
+				if not occupied.has(candidate): target = candidate; break
+				queue.append(candidate)
+			if target.x >= 0: break
+	if target.x < 0: return false
+	var cells: Array[Vector3i] = [target]
+	while cells[0] != other.current_cell: cells.push_front(parents[cells[0]])
+	var chain: Array[WorkerAI] = [other]
+	for index in range(1, cells.size() - 1): chain.append(willing[cells[index]])
+	_giving_way = true
+	for index in range(chain.size() - 1, -1, -1):
+		var peer: WorkerAI = chain[index]
+		var route: Array[Vector3i] = [cells[index], cells[index + 1]]
+		if peer._traffic_resume_goal.x >= 0: peer._follow_traffic_route(route)
+		else:
+			var inner: WorkerAI = requester if index == 0 else chain[index - 1]
+			peer.traffic_yield_to(route, inner, cells[index])
+	_giving_way = false
+	return true

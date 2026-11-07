@@ -57,7 +57,13 @@ static func occupied_contact_cells(enemy: Node3D) -> Array[Vector3i]:
 		cells.append(enemy.get("_segment_to"))
 	return cells
 
-static func intercept_cell(worker: Node3D, enemy: Node3D) -> Vector3i:
+static func has_attack_route(worker: Node3D, enemy: Node3D) -> bool:
+	# Explicit orders can wait for traffic. Terrain and hostile contact still
+	# need to allow a route before accepting the order.
+	return intercept_cell(worker, enemy, false).x >= 0
+
+
+static func intercept_cell(worker: Node3D, enemy: Node3D, require_free_contact: bool = true) -> Vector3i:
 	worker.polling_metrics.intercept_plans += 1
 	var start: Vector3i = worker.current_cell if worker._at_anchor else worker._segment_to
 	var best := Vector3i(-1, -1, -1)
@@ -70,10 +76,14 @@ static func intercept_cell(worker: Node3D, enemy: Node3D) -> Vector3i:
 				# Existing step ownership also includes another mover's announced
 				# endpoint. Keep group attackers from planning the same contact.
 				if (cell in centers and cell != start) or not worker._pathfinder.is_walkable(cell) \
-						or not worker._world.worker_traffic.stand_available(worker, cell) \
+						or (require_free_contact and not worker._world.worker_traffic.stand_available(worker, cell)) \
 						or not _planned_melee_contact(worker, cell, enemy):
 					continue
 				worker.polling_metrics.path_queries += 1
+				if not require_free_contact:
+					if worker._pathfinder.has_contact_path(start, cell, centers):
+						return cell
+					continue
 				var route: Array[Vector3i] = worker._pathfinder.find_path_from_occupied_start(start, cell, centers)
 				if route.is_empty():
 					continue

@@ -35,6 +35,9 @@ func run()->void:
  check(world.game_session.active and flow.state==flow.State.RUNNING,"actual generation completion starts a normal validated session")
  if not world.game_session.active:await shot("custom-map-start-failed");finish();return
  flow.pause_game()
+ var threat_status := scene.get_node("HUD/Panel/Text/ThreatStatus") as Label
+ var worker_status := scene.get_node("HUD/Panel/Text/WorkerStatus") as Label
+ check(threat_status.text.contains("Mapa autorska · Wyspa próbna") and not worker_status.text.contains("seed "),"actual authored HUD displays the map title without a procedural seed")
  var crystal:Node=world.get_home_crystal()
  check(crystal.get_node_or_null("CrystalTop") is MeshInstance3D and crystal.get_node("CrystalTop").is_visible_in_tree() and crystal.get_node("CrystalBottom").is_visible_in_tree() and crystal.get_node("GoldBase").is_visible_in_tree(),"actual authored scene displays existing crystal meshes at startup")
  check(crystal.global_position==world.to_global(Vector3(world.base_cell)+Vector3(0.5,1.0,0.5)),"visible crystal is placed at authored home location")
@@ -56,14 +59,25 @@ func run()->void:
  check(manager.select_slot(2) and manager.save_game(world)==OK,"actual isolated compressed Save accepts authored map")
  var saved:Dictionary=manager.read_save().data.world
  check(saved.has("authored_map") and saved.authored_map.terrain==terrain and saved.authored_map.definition==original,"checkpoint stores original authoring source separately from mutable current world")
+ var summary:Dictionary=manager.slot_summary(2)
+ check(summary.error==OK and summary.get("authored_map_title")==original.title,"validated save summary identifies the original authored map")
+ flow.save_options.open_details()
+ for i in range(2):await process_frame
+ var details:String=flow.save_options.details_label.text
+ check(details.contains("Sandbox ·") and details.contains("Mapa autorska · Wyspa próbna") and not details.contains("seed "),"actual Sandbox save details identify the authored map without a procedural seed label")
+ await shot("custom-map-save-details")
+ flow.save_options.close_details()
  var actor:Node=world.get_workers()[0]
  for key:String in ["version","terrain","definition"]:
   var broken:Dictionary=saved.duplicate(true);broken.authored_map[key]=false
   check(world.deserialize(broken)==ERR_FILE_CORRUPT and is_instance_valid(actor) and world.voxels==terrain,"corrupt original map source is rejected before live world teardown")
  world.authored_map={}
+ world._show_threat_status()
+ check(not threat_status.text.contains("Mapa autorska"),"HUD without authored source omits the map title")
  check(manager.load_game(world)==OK,"ordinary compressed Load restores authored map session")
  while world.is_world_loading():await process_frame
  check(world.authored_map.terrain==terrain and world.authored_map.definition==original,"Load retains original source needed by restart")
+ check(threat_status.text.contains("Mapa autorska · Wyspa próbna"),"compressed Load publishes the restored authored map title in the paused HUD")
  check(world.get_home_crystal().get_node("CrystalTop").is_visible_in_tree(),"compressed Load retains visible home crystal instance")
  world.get_home_crystal().take_damage(10000)
  check(flow.state==flow.State.GAME_OVER,"authored crystal defeat exposes ordinary Restart")

@@ -20,6 +20,7 @@ var tutorial_progress := TutorialProgress.new()
 const WaveDirector = preload("res://scripts/combat/wave_director.gd")
 var wave_director: RefCounted
 const ModeRules = preload("res://scripts/system/mode_rules.gd")
+const MapDefinition = preload("res://scripts/system/map_definition.gd")
 var game_session := GameSession.new()
 var new_game_mode: int = ModeRules.Mode.SANDBOX
 var new_game_rule_profile:String = ModeRules.PROFILE_STANDARD
@@ -332,7 +333,7 @@ func is_world_generating() -> bool:
 
 func configure_authored_map(raw:PackedByteArray,definition:Dictionary,biome:String=MapBiome.DEFAULT)->Error:
 	if is_inside_tree() or preset!=7:return ERR_BUSY
-	var source:Dictionary=preload("res://scripts/system/map_definition.gd").make_source(raw,definition,biome)
+	var source:Dictionary=MapDefinition.make_source(raw,definition,biome)
 	if source.is_empty():return ERR_INVALID_DATA
 	authored_map=source;map_biome=biome
 	return OK
@@ -344,7 +345,7 @@ func begin_world_generation() -> bool:
 	var prepared_job:RefCounted=GenerationJob.new()
 	map_biome=MapBiome.DEFAULT
 	if not authored_map.is_empty():
-		if not preload("res://scripts/system/map_definition.gd").valid_source(authored_map):return false
+		if not MapDefinition.valid_source(authored_map):return false
 		map_biome=authored_map.get("biome",MapBiome.DEFAULT)
 		if prepared_job.configure_custom_map(authored_map.terrain,authored_map.definition,map_biome)!=OK:return false
 	_authored_start_cells.clear()
@@ -690,7 +691,8 @@ func _finish_demo_startup() -> void:
 			_on_population_changed()
 		assert(starting_population == STARTING_CIVILIANS)
 		_spawner.spawn_cell = _authored_enemy_spawn if not _authored_start_cells.is_empty() else _island_enemy_spawn()
-		_show_worker_status("Wyspa · seed %d · 4 cywilów · Wydobądź kamień i zetnij drzewo. Pień Cieśli przetwarza kłody w deski." % last_island_seed)
+		var map_intro := "Wyspa · seed %d · " % last_island_seed if authored_map.is_empty() else ""
+		_show_worker_status(map_intro + "%d cywilów · Wydobądź kamień i zetnij drzewo. Pień Cieśli przetwarza kłody w deski." % starting_population)
 	if preset == 6:
 		for offset in range(3):
 			spawn_debris(Blocks.BlockType.STONE, to_global(Vector3(4.5 + offset * 0.45, 5.25, 8.5)))
@@ -1763,19 +1765,23 @@ func _show_threat_status(_health: float = 0.0, _maximum: float = 0.0) -> void:
 				break
 	if not _crystal.is_alive():
 		label.text = "Kryształ zniszczony — baza upadła. Spróbuj ponownie."
+	elif game_session.active and game_session.mode == ModeRules.Mode.SANDBOX:
+		label.text = "Kryształ: %d/%d\nSpokojna budowa · bez najazdów" % [_crystal.health, _crystal.max_health]
 	else:
 		label.text = "Kryształ: %d/%d | Wrogowie: %d\n%s" % [_crystal.health,
 			_crystal.max_health, _spawner.alive_count(),
 			"Następny wróg: %d s" % ceili(_spawner.seconds_remaining) if _spawner.spawning_enabled else
-			("Spokojna budowa" if game_session.active and game_session.mode == ModeRules.Mode.SANDBOX else "Zagrożenie wstrzymane")]
+			"Zagrożenie wstrzymane"]
 	if game_session.active:
 		var seconds := int(game_session.elapsed_seconds)
 		var session_title:String = ModeRules.title(game_session.mode)
 		if game_session.rule_profile==ModeRules.PROFILE_TRAINING:session_title += " / Trening"
-		label.text = "%s · %02d:%02d\n%s" % [session_title, seconds / 60, seconds % 60, label.text]
+		var session_header := "%s · %02d:%02d" % [session_title, seconds / 60, seconds % 60]
+		if not authored_map.is_empty():
+			session_header += "\n" + MapDefinition.display_title(authored_map.definition.title)
+		label.text = "%s\n%s" % [session_header, label.text]
 		if wave_director != null:
-			label.text = "%s · %02d:%02d\nKryształ: %d/%d | Wrogowie: %d\n%s" % [
-				session_title, seconds / 60, seconds % 60,
+			label.text = "%s\nKryształ: %d/%d | Wrogowie: %d\n%s" % [session_header,
 				_crystal.health, _crystal.max_health, _spawner.alive_count(), wave_director.caption()]
 
 

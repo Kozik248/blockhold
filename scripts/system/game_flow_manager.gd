@@ -26,6 +26,7 @@ var _options: Button
 var _settings: Control
 var _settings_open := false
 var _restart: Button
+var _result_load: Button
 var _errors: Array[Label] = []
 var _buttons: Array[Button] = []
 var _owns_pause := false
@@ -50,6 +51,7 @@ func _ready() -> void:
 	_game_over = _create_modal("GameOverScreen", "PORAŻKA", "Twój rdzeń został zniszczony", true)
 	var defeat_actions := _game_over.get_node("Center/Card/Content")
 	_restart = _button(defeat_actions, "Restart", "Spróbuj Ponownie (Restart)", restart_game)
+	_result_load = _button(defeat_actions, "Load", "Wczytaj zapis", load_game)
 	_button(defeat_actions, "MainMenu", "Menu Główne (Main Menu)", return_to_menu)
 	_settings = SettingsScene.instantiate() as Control
 	_settings.name = "SettingsMenu"
@@ -153,11 +155,17 @@ func _refresh_save_availability() -> void:
 	var manager := _save_manager()
 	var trial:bool=is_instance_valid(_world) and bool(_world.get_meta("_blockhold_editor_playtest",false))
 	_save.disabled = trial or _save_busy or manager == null or manager.active_slot == 0
-	_load.disabled = trial or _save_busy or manager == null or not manager.has_save()
+	var has_checkpoint: bool = not trial and manager != null and manager.has_save()
+	_load.disabled = _save_busy or not has_checkpoint
+	_result_load.visible = has_checkpoint
+	_result_load.disabled = _load.disabled
+	if has_checkpoint:
+		_result_load.tooltip_text = manager.get_slot_name(manager.active_slot)
 
 
 func _save_notice(message: String, failed: bool = false) -> void:
-	var label := _pause_menu.get_node("Center/Card/Content/Error") as Label
+	var menu := _game_over if state == State.GAME_OVER else _pause_menu
+	var label := menu.get_node("Center/Card/Content/Error") as Label
 	label.add_theme_color_override("font_color", MenuTheme.RED if failed else MenuTheme.GOLD)
 	label.text = message
 	label.show()
@@ -199,7 +207,7 @@ func save_game_with_preview() -> void:
 
 
 func load_game() -> void:
-	if not owns_game_scene() or state != State.PAUSED or _save_busy or _settings_open:
+	if not owns_game_scene() or state not in [State.PAUSED, State.GAME_OVER] or _save_busy or _settings_open:
 		return
 	var manager := _save_manager()
 	if manager == null:
@@ -219,7 +227,12 @@ func load_game() -> void:
 		else:
 			_set_state(State.PAUSED)
 	_refresh_save_availability()
-	_save_notice("Gra została wczytana. Wybierz Wznów." if error == OK else "Nie udało się wczytać zapisu. Obecna gra pozostaje bez zmian.", error != OK)
+	if error != OK:
+		_save_notice("Nie udało się wczytać zapisu. Obecna gra pozostaje bez zmian.", true)
+	elif state == State.GAME_OVER:
+		_save_notice("Wczytano wynik zapisanej partii.")
+	else:
+		_save_notice("Gra została wczytana. Wybierz Wznów.")
 
 
 func owns_game_scene() -> bool:
@@ -302,6 +315,7 @@ func _on_session_finished() -> void:
 
 func _show_result(victory: bool) -> void:
 	var content := _game_over.get_node("Center/Card/Content")
+	content.get_node("Error").hide()
 	var title := content.get_node("Title") as Label
 	title.text = "ZWYCIĘSTWO" if victory else "PORAŻKA"
 	title.add_theme_color_override("font_color", MenuTheme.GOLD if victory else MenuTheme.RED)
@@ -325,6 +339,8 @@ func _show_result(victory: bool) -> void:
 				_world.wave_director.completed_waves, _world.game_session.invasion_profile().wave_counts.size(),
 				_world.wave_director.total_defeated, _world.wave_director.total_spawned]
 	_set_state(State.GAME_OVER)
+	_refresh_save_availability()
+	_fit_modals.call_deferred()
 
 
 func _set_state(next: State) -> void:
@@ -440,6 +456,7 @@ func _create_modal(node_name: String, title: String, caption: String, defeat: bo
 	content.name = "Content"
 	content.add_theme_constant_override("separation", 18)
 	card.add_child(content)
+	content.minimum_size_changed.connect(_fit_modal_height.bind(card), CONNECT_DEFERRED)
 	_label(content, "Title", title, 48, MenuTheme.RED if defeat else MenuTheme.GOLD)
 	_label(content, "Caption", caption, 24 if defeat else 18, MenuTheme.RED if defeat else MenuTheme.MUTED)
 	var error := _label(content, "Error", "", 16, MenuTheme.RED)
@@ -491,17 +508,27 @@ func _fit_modals() -> void:
 		card.add_theme_stylebox_override("panel",MenuTheme.box(Color("0d1721"),Color("405362"),padding))
 		content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var preferred := 580.0 if overlay == _game_over else 480.0
-		var width := minf(preferred,maxf(240.0,available.x-24.0))
-		var height := minf(maxf(80.0,available.y-24.0),content.get_combined_minimum_size().y+padding*2.0)
-		card.custom_minimum_size = Vector2(width,height)
+		card.custom_minimum_size.x = minf(preferred,maxf(240.0,available.x-24.0))
+		_fit_modal_height(card)
 	if is_instance_valid(_loading_screen):
 		_loading_screen.get_node("Center/Content").custom_minimum_size.x=minf(640.0,maxf(240.0,available.x-48.0))
 
 
+func _fit_modal_height(card: ScrollContainer) -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
+	var content := card.get_node("Content") as VBoxContainer
+	var padding := card.get_theme_stylebox("panel").get_minimum_size().y
+	var available := maxf(80.0, get_viewport().get_visible_rect().size.y - 24.0)
+	card.custom_minimum_size.y = minf(available, content.get_combined_minimum_size().y + padding)
+
+
 func _reveal_save_notice() -> void:
 	if not is_inside_tree():return
-	var notice:Label = _pause_menu.get_node("Center/Card/Content/Error")
-	if notice.visible:MenuTheme.reveal_feedback(_pause_menu.get_node("Center/Card"),notice)
+	var menu := _game_over if state == State.GAME_OVER else _pause_menu
+	var notice: Label = menu.get_node("Center/Card/Content/Error")
+	if notice.visible:
+		_fit_modals()
+		MenuTheme.reveal_feedback(menu.get_node("Center/Card"), notice)
 
 func _focus_authored_start()->void:
 	if not owns_game_scene() or state!=State.RUNNING:return

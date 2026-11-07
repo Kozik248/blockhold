@@ -25,6 +25,10 @@ func _click(point: Vector2) -> void:
 	await process_frame
 	await physics_frame
 	await process_frame
+func _select_production_mode(hud: MainHUD, mode: int) -> void:
+	hud.production_mode_option.select(mode)
+	hud.production_mode_option.item_selected.emit(mode)
+
 func _run() -> void:
 	root.size = Vector2i(1280, 800)
 	var scene := Fixture.create(self)
@@ -43,12 +47,23 @@ func _run() -> void:
 	await process_frame
 	hud.production_mode_option.select(2)
 	hud.production_mode_option.item_selected.emit(2)
-	hud.craft_batch_spin.value = 6
+	hud.craft_batch_spin.value = 47
+	_select_production_mode(hud, 1)
+	_check(not hud.craft_batch_spin.visible, "continuous mode hides the quantity field")
+	_select_production_mode(hud, 0)
+	_check(hud.craft_batch_spin.value == 1, "stock target does not overwrite batch count")
+	hud.craft_batch_spin.value = 3
+	_select_production_mode(hud, 3)
+	_select_production_mode(hud, 2)
+	_check(hud.craft_batch_spin.value == 47, "returning to target mode restores the entered stock target")
+	_select_production_mode(hud, 0)
+	_check(hud.craft_batch_spin.value == 3, "returning to batch mode restores the entered count")
+	_select_production_mode(hud, 2)
 	_check(hud.production_mode == 2 and hud.craft_batch_spin.max_value == 100, "target mode exposes bounded target stock")
 	var screen := root.get_camera_3d().unproject_position(world.to_global(Vector3(STATION) + Vector3(0.5, 0.5, 0.5)))
 	_check(not hud.is_pointer_over_ui(screen), "target setup leaves physical station click accessible")
 	await _click(screen)
-	_check(manager.production_policies.has(STATION) and manager.production_policies[STATION].limit == 6
+	_check(manager.production_policies.has(STATION) and manager.production_policies[STATION].limit == 47
 		and manager.production_policies[STATION].active, "real station click installs desired-stock policy")
 	await _click(hud.production_queue_button.get_global_rect().get_center())
 	var panel := hud.production_queue_panel
@@ -58,7 +73,7 @@ func _run() -> void:
 	await process_frame
 	_check(panel.policy_view and panel.rows.get_child_count() == 1, "automation view lists actual policy rather than derived manual intent")
 	var row := panel.rows.get_child(0) as HBoxContainer
-	_check((row.get_node("Title") as Label).text.contains("cel 6"), "automation row shows target level")
+	_check((row.get_node("Title") as Label).text.contains("cel 47"), "automation row shows target level")
 	await _click((row.get_node("Pause") as Button).get_global_rect().get_center())
 	_check(not manager.production_policies[STATION].active and (row.get_node("Pause") as Button).text == "Wznów", "real policy Pause disables automatic demand")
 	await _click((row.get_node("Pause") as Button).get_global_rect().get_center())

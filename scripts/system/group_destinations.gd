@@ -19,20 +19,28 @@ static func plan(world: VoxelWorldManager, actors: Array[WorkerAI], center: Vect
 	if not Integrity.contains(center) or not nav.is_walkable(center):
 		result.reason = "target"
 		return result
-	var selected: Dictionary = {}
 	var travel: Dictionary = {}
-	var origin := Vector3.ZERO
 	var ordered: Array[WorkerAI] = actors.duplicate()
 	for worker: WorkerAI in ordered:
 		if not is_instance_valid(worker) or not worker.is_alive() or worker.state == WorkerAI.State.FALLING:
 			result.reason = "state"
 			return result
-		selected[world.get_entity_id(worker)] = true
-		var route := nav.find_path_from_occupied_start(worker._planning_start(), center)
-		if route.is_empty():
+		var route_size := nav.find_path_point_count_from_occupied_start(worker._planning_start(), center)
+		if route_size == 0:
 			result.reason = "path"
 			return result
-		travel[world.get_entity_id(worker)] = route.size()
+		travel[world.get_entity_id(worker)] = route_size
+	return assign_with_travel(world, actors, center, spread, travel, world.group_orders.prepared_goal_cells(travel))
+
+static func assign_with_travel(world: VoxelWorldManager, actors: Array[WorkerAI], center: Vector3i,
+		spread: bool, travel: Dictionary, prepared_claims: Dictionary = {}) -> Dictionary:
+	var result := {"cells": {}, "reason": ""}
+	var nav := world.get_node("VoxelPathfinder") as VoxelPathfinder
+	var selected: Dictionary = {}
+	var origin := Vector3.ZERO
+	var ordered: Array[WorkerAI] = actors.duplicate()
+	for worker: WorkerAI in ordered:
+		selected[world.get_entity_id(worker)] = true
 		origin += Vector3(worker._planning_start())
 	if not spread:
 		for worker: WorkerAI in ordered: result.cells[world.get_entity_id(worker)] = center
@@ -41,7 +49,7 @@ static func plan(world: VoxelWorldManager, actors: Array[WorkerAI], center: Vect
 		var a_id := world.get_entity_id(a)
 		var b_id := world.get_entity_id(b)
 		return a_id < b_id if travel[a_id] == travel[b_id] else travel[a_id] < travel[b_id])
-	var occupied: Dictionary = {}
+	var occupied: Dictionary = prepared_claims.duplicate()
 	for worker: WorkerAI in world.get_workers():
 		if selected.has(world.get_entity_id(worker)): continue
 		occupied[worker.current_cell] = true

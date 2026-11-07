@@ -5,6 +5,11 @@ const Grid=preload("res://scripts/world/structural_integrity_manager.gd")
 const Terrain=preload("res://scripts/system/terrain_document.gd")
 const FIELDS=["title","crystal","spawns","trees","fiber_plants","anchors","enemy_spawn"]
 const LIMIT=4096
+
+static func display_title(title: String) -> String:
+ var cleaned := title.replace("\n", " ").strip_escapes().strip_edges()
+ return "Mapa autorska" if cleaned.is_empty() else "Mapa autorska · " + cleaned
+
 static func _bad(reason:String)->Dictionary:return {"valid":false,"issues":[reason]}
 static func _cell(value:Variant)->Vector3i:
  if not value is Array or value.size()!=3:return Vector3i(-1,-1,-1)

@@ -44,6 +44,7 @@ static func tick_unit_order(worker: WorkerAI, delta: float) -> bool:
 			if worker.is_moving:
 				return true
 			if worker.current_cell == worker.unit_order.cell:
+				if worker._world.group_orders.keeps_move_goal(worker._world.get_entity_id(worker), worker.unit_order.cell): return true
 				worker.unit_order = Orders.create()
 				return false
 			if worker._order_retry <= 0.0:

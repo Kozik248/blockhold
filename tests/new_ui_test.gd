@@ -84,9 +84,10 @@ func _test_hud_and_marker() -> void:
 	hud._tool_buttons[Hud.CRAFT].pressed.emit()
 	_check(not hud._build_panel.visible and not hud._quarry_panel.visible
 		and hud._tool_buttons[Hud.CRAFT].button_pressed, "production tool hides unrelated panels and is selected exclusively")
-	_check(hud._tool_buttons[Hud.CRAFT].tooltip_text.contains("1 kłoda → 2 deski"), "production tooltip exposes recipe")
-	_check(hud._tool_buttons[Hud.CRAFT].tooltip_text.contains("1 ruda + 1 deska → 1 miecz"),
-		"production tooltip explains both sword inputs and its single output")
+	var craft_hint: String = hud._tool_buttons[Hud.CRAFT].tooltip_text
+	_check(craft_hint.contains("tryb produkcji") and craft_hint.contains("ukończone stanowisko"),
+		"production tooltip directs the player to choose a mode and station")
+	_check(craft_hint.contains("wybierz produkt"), "production tooltip explains how to choose among station recipes")
 	hud._tool_buttons[Hud.SUMMON].pressed.emit()
 	_check(hud._tool_buttons[Hud.SUMMON].button_pressed and not hud._tool_buttons[Hud.CRAFT].button_pressed
 		and not hud._build_panel.visible and not hud._quarry_panel.visible, "Summon selects exclusively and hides unrelated panels")
@@ -236,9 +237,11 @@ func _test_controller() -> void:
 	_check(player.mode == Controller.Mode.BUILD and player.selected_block == 14
 		and hud._status.text.contains("2 × kamień"), "forge selection routes correct ID and quantity to controller")
 	hud._tool_buttons[Hud.CRAFT].pressed.emit()
-	_check(player.mode == Controller.Mode.CRAFT and not player._preview.visible and hud._status.text.contains("1 kłoda → 2 deski"),
-		"production button selects controller mode and explains the recipe")
-	_check(hud._status.text.contains("1 ruda + 1 deska → 1 miecz"), "craft mode also explains forging")
+	_check(player.mode == Controller.Mode.CRAFT and not player._preview.visible
+		and hud._status.text.contains("ukończone stanowisko produkcji"),
+		"production button selects controller mode and directs the player to a completed station")
+	_check(hud._status.text.contains("PPM: zakończ") and hud._status.text.contains("Esc: pauza"),
+		"production mode explains how to exit or pause")
 	player._unhandled_input(_click(MOUSE_BUTTON_LEFT, true, Vector2(10, 10)))
 	_check(player._clicks.size() == 1 and player._clicks[0]["mode"] == Controller.Mode.CRAFT,
 		"production clicks preserve their mode while awaiting the physics tick")

@@ -145,11 +145,15 @@ func restore(data: Dictionary) -> void:
 	active_ids.assign(data.active_ids)
 
 func caption() -> String:
-	var prefix := "Fala %d/%d" % [wave_number, _rules().wave_counts.size()]
+	var counts: Array = _rules().wave_counts
+	var prefix := "Fala %d/%d" % [wave_number, counts.size()]
 	match phase:
-		Phase.PREPARATION: return "Przygotowanie: %d s" % ceili(remaining)
-		Phase.SPAWNING: return "%s · najazd %d/%d · następny za %d s" % [prefix, issued, _rules().wave_counts[wave_number - 1], ceili(remaining)]
+		Phase.PREPARATION, Phase.INTERMISSION:
+			var upcoming := wave_number + int(phase == Phase.INTERMISSION)
+			var seconds := ceili(remaining)
+			return "Fala %d/%d za %02d:%02d · liczba wrogów: %d" % [
+				upcoming, counts.size(), seconds / 60, seconds % 60, counts[upcoming - 1]]
+		Phase.SPAWNING: return "%s · najazd %d/%d · następny za %d s" % [prefix, issued, counts[wave_number - 1], ceili(remaining)]
 		Phase.CLEARING: return "%s · pozostało wrogów: %d" % [prefix, active_ids.size()]
-		Phase.INTERMISSION: return "%s ukończona · przerwa: %d s" % [prefix, ceili(remaining)]
 		Phase.VICTORY: return "Wszystkie fale odparte"
 		_: return "Kryształ zniszczony"

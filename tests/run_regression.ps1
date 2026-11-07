@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Godot = 'godot',
     [ValidateSet('headless', 'gpu', 'long', 'all')][string]$Group = 'headless',
     [string[]]$Test = @(),
@@ -30,6 +30,10 @@ $gpuTests += 'blueprint_duplicate_input_test.gd'
 $gpuTests += 'map_preset_input_test.gd'
 $gpuTests += 'equipping_traffic_render_test.gd'
 $gpuTests += 'idle_return_rearm_render_test.gd'
+$gpuTests += 'load_population_render_test.gd'
+$gpuTests += 'minimap_initial_world_render_test.gd'
+$gpuTests += 'group_planning_budget_render_test.gd'
+$gpuTests += 'group_access_stairs_render_test.gd'
 $gpuTests += 'blueprint_history_input_test.gd'
 $gpuTests += 'blueprint_move_input_test.gd'
 $gpuTests += 'build_shapes_input_test.gd'

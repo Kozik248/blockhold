@@ -89,6 +89,7 @@ func _create_mode_selector() -> void:
 	_mode_description = Label.new()
 	_mode_description.name = "ModeDescription"
 	_mode_description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_mode_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_mode_description.add_theme_font_size_override("font_size", 16)
 	content.add_child(_mode_description)
 	content.move_child(_mode_description, _start.get_index())
@@ -147,7 +148,7 @@ func _create_profile_selector() -> void:
 	for key:String in [ModeRules.PROFILE_STANDARD,ModeRules.PROFILE_TRAINING]:
 		_profile.add_item(ModeRules.profile_title(key))
 		_profile.set_item_metadata(_profile.item_count-1,key)
-	_profile.tooltip_text = "Autorskie scenariusze Blockhold. Standard: 5 minut i fale 2, 4, 6. Trening: 15 minut i fale 1, 2, 3."
+	_profile.tooltip_text = "Wybierz wariant obrony kryształu. Parametry wybranego profilu są pod listą."
 	var content := $Center/Card/Content
 	content.add_child(_profile)
 	content.move_child(_profile,_mode_description.get_index())
@@ -156,9 +157,19 @@ func _create_profile_selector() -> void:
 
 
 func _update_mode_description(index: int) -> void:
-	var training:bool = is_instance_valid(_profile) and _profile.get_item_metadata(_profile.selected)==ModeRules.PROFILE_TRAINING
-	if is_instance_valid(_profile):_profile.visible = index==1
-	_mode_description.text = "Buduj i rozwijaj osadę bez najazdów." if index==0 else "Trening: 15 minut przygotowania. Fale 1, 2, 3; przerwy 90 s." if training else "5 minut przygotowania. Odeprzyj 3 fale."
+	var invasion := _mode.get_item_id(index) == ModeRules.Mode.INVASION
+	if is_instance_valid(_profile):
+		_profile.visible = invasion
+	if invasion:
+		var profile_key: String = _profile.get_item_metadata(_profile.selected) if is_instance_valid(_profile) else ModeRules.PROFILE_STANDARD
+		var rules := ModeRules.profile_data(profile_key)
+		var counts := PackedStringArray()
+		for count: int in rules.wave_counts:
+			counts.append(str(count))
+		_mode_description.text = "Przygotowanie: %d min · Przerwy: %d s\nWrogowie w kolejnych falach: %s" % [
+			int(rules.preparation / 60.0), int(rules.break_seconds), " / ".join(counts)]
+	else:
+		_mode_description.text = "Buduj i rozwijaj osadę bez najazdów."
 	_fit_menu.call_deferred()
 
 

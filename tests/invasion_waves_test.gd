@@ -19,7 +19,12 @@ func _check(ok: bool, message: String) -> void:
 
 func _capture(name: String) -> void:
 	if DisplayServer.get_name() != "headless":
+		await process_frame
+		await process_frame
 		await RenderingServer.frame_post_draw
+		if name in ["victory", "defeat"]:
+			var card := current_scene.get_node("GameFlowManager/GameOverScreen/Center/Card") as ScrollContainer
+			_check(card.size.y < 600.0, "result card fits its content at 1280 x 800: " + name)
 		_check(root.get_texture().get_image().save_png("res://output/invasion-%s.png" % name) == OK, "result rendered: " + name)
 
 func _run() -> void:
@@ -38,6 +43,11 @@ func _run() -> void:
 	var preparation := world.serialize()
 	_check(world.deserialize(preparation) == OK and world.wave_director.serialize() == preparation.wave_director,
 		"preparation checkpoint preserves phase and countdown")
+	var threat_status := scene.get_node("HUD/Panel/Text/ThreatStatus") as Label
+	world._show_threat_status()
+	_check(threat_status.visible and threat_status.text.ends_with("Fala 1/3 za 05:00 · liczba wrogów: 2"),
+		"restored preparation shows the upcoming wave in the HUD")
+	await _capture("preparation")
 	spawner = world.get_enemy_spawner()
 	world.advance_session_waves(300.0)
 	world.set_physics_process(true)
@@ -81,6 +91,10 @@ func _run() -> void:
 	var intermission := world.serialize()
 	_check(world.deserialize(intermission) == OK and world.wave_director.serialize() == intermission.wave_director,
 		"break checkpoint preserves completed wave and statistics")
+	world._show_threat_status()
+	_check(threat_status.text.ends_with("Fala 2/3 za 01:00 · liczba wrogów: 4"),
+		"restored break shows the next wave in the HUD")
+	await _capture("intermission")
 	spawner = world.get_enemy_spawner()
 	var deadline := Time.get_ticks_msec() + 15000
 	while world.game_session.status == Session.Status.RUNNING and Time.get_ticks_msec() < deadline:
@@ -116,15 +130,15 @@ func _run() -> void:
 	manager.save_path = "user://invasion-waves-test.sav"
 	_check(manager.save_game(world) == OK, "victory writes through the compressed save envelope")
 	world.game_session.elapsed_seconds = 99.0
-	_check(manager.load_game(world) == OK and world.game_session.serialize() == victory.game_session,
-		"file load preserves the finished session")
-	manager.save_path = original
-	for suffix: String in ["", ".bak", ".tmp"]:
-		var file := "user://invasion-waves-test.sav" + suffix
-		if FileAccess.file_exists(file):
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(file))
+	var result_load := flow.get_node("GameOverScreen/Center/Card/Content/Load") as Button
+	flow._refresh_save_availability()
+	_check(result_load.is_visible_in_tree() and not result_load.disabled, "result offers the selected checkpoint")
+	result_load.pressed.emit()
+	_check(world.game_session.serialize() == victory.game_session and flow.state == Flow.State.GAME_OVER,
+		"loading a victory from the result screen restores its frozen outcome")
 	_check(world.deserialize(attack) == OK, "unfinished checkpoint may replace a result")
 	flow._set_state(Flow.State.RUNNING)
+	_check(manager.save_game(world) == OK, "active battle writes the selected checkpoint before defeat")
 	world.get_home_crystal().take_damage(10000)
 	_check(world.game_session.status == Session.Status.DEFEAT and world.wave_director.phase == Director.Phase.DEFEAT
 		and paused and flow.get_node("GameOverScreen/Center/Card/Content/Title").text == "PORAŻKA", "crystal death ends the active wave with defeat")
@@ -132,6 +146,29 @@ func _run() -> void:
 	var defeat := world.serialize()
 	_check(world.deserialize(defeat) == OK and world.wave_director.phase == Director.Phase.DEFEAT,
 		"unfinished defeated wave remains loadable")
+	var before_failed_load := world.serialize()
+	var checkpoint: PackedByteArray = FileAccess.get_file_as_bytes(manager.save_path)
+	var file := FileAccess.open(manager.save_path, FileAccess.WRITE)
+	file.store_string("corrupt checkpoint")
+	file.close()
+	result_load.pressed.emit()
+	var notice := flow.get_node("GameOverScreen/Center/Card/Content/Error") as Label
+	_check(notice.is_visible_in_tree() and notice.text.begins_with("Nie udało się wczytać zapisu")
+		and flow.state == Flow.State.GAME_OVER and paused and world.serialize() == before_failed_load,
+		"failed result-screen load explains the error and preserves the defeated session")
+	file = FileAccess.open(manager.save_path, FileAccess.WRITE)
+	file.store_buffer(checkpoint)
+	file.close()
+	result_load.pressed.emit()
+	_check(flow.state == Flow.State.PAUSED and paused and world.game_session.serialize() == attack.game_session
+		and world.wave_director.serialize() == attack.wave_director,
+		"result-screen load restores the saved battle and waits for explicit resume")
+	_check(flow.resume_game() and not paused, "recovered battle resumes through the ordinary pause menu")
+	manager.save_path = original
+	for suffix: String in ["", ".bak", ".tmp"]:
+		var path := "user://invasion-waves-test.sav" + suffix
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	var legacy := preparation.duplicate(true)
 	legacy.erase("wave_director")
 	legacy.game_session.version = 1
