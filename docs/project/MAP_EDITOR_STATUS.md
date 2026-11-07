@@ -1,8 +1,10 @@
-# Aktualny zakres edytora map - 30.10.2026
+# Aktualny zakres edytora map — 02.11.2026
 
-Bieżący kod722 ma odebrane czytelne kadrowanie początkowego obszaru własnej mapy poza panelami HUD:6CPU3GPU,34 obrazy (18 bezpośrednio obejrzanych,16 identycznych z718). [Zakres](AUTHORED_START_VIEW.md). Własne palety718, generator, historia i ścisłe formaty pozostają zachowane. Aktualny odebrany eksport to Windows722v2:538CPU576GPU390PCK12klatek37obrazów; [odbiór](../../output/reset42-windows722-release-acceptance.json). Pełny714503 przeszedł niezależną kontrolę integralności. Pełny722509 zakończony:353CPU,150/151GPU,5długich; natural_first_defender_render_test nie uzbroił pierwszego płatnego rycerza wskutek zakleszczenia ruchu. Oryginalne wyniki i diagnostyki zachowano, trwa izolowana poprawka. M0:873Python47raportów82źródła; M10 i cały plan pozostają otwarte.
+Aktualny kod729 zawiera kadrowanie własnej mapy poza HUD, palety, generator, historię i ścisłe formaty projektu. [Kadrowanie](AUTHORED_START_VIEW.md), [publikacja ludności po Load](../system/SAVE_POPULATION_PUBLICATION.md), [początkowy odczyt minimapy](../ui/MINIMAP_INITIAL_WORLD.md). Minimapka czyści poprzedni świat i pokazuje rzeczywistą okolicę kryształu przed końcem skanu; odbiór5CPU3GPU6obrazów.
 
-Aktualizacja43: MAIN724 zawiera również [naprawę powrotu cywila przy uzbrajaniu](../testing/IDLE_RETURN_REARM.md), odebraną14CPU(w tym naturalny długi)6GPU. Pełna macierz724511 i Windows724 trwają. Oryginalna722508/509 pozostaje zachowana, Windows722v2 nadal jest ostatnim niezależnie odebranym eksportem.
+Aktualny niezależnie odebrany [Windows728](../../output/reset44-windows728-release-acceptance.json):538CPU576GPU390PCK12klatek37obrazów(16bezpośrednio obejrzanych,21identycznych z726). Pełny724511 jest niezależnie zweryfikowany. Nowsze726513 oraz728515 zakończyły się pełnym PASS i niezależną weryfikacją dokładnych inwentarzy, części raportów, źródeł, UID, logów, obrazów i archiwów. [Pełny728](../../output/reset45-frozen728-full-verification.json). Świeża pełna naturalna partia Trening726 CPU zakończyła się195/0, zwycięstwem3fal i6pokonanymi wrogami, po rzeczywistym wydobyciu/produkcji/uzbrojeniu oraz Save/Load. To jedna mapa i profil, bez odbioru GPU lub wszystkich partii.
+
+M0:898Python48raportów84źródła. Związane statycznie pola wydania dają1.1.10a.98ca; faktycznie wyświetlona etykieta i aktywny renderer nadal niezaobserwowane. Późniejsza optymalizacja rozkazów729 ma osobny odbiór10CPU2GPU; Windows728 i pełne726/728 poprzedzają ją. M10 i cały plan pozostają otwarte. Poniżej zachowano historyczne odbiory poszczególnych funkcji; ich dawne statusy kolejek nie są bieżącym wynikiem.
 
 | Wymaganie | Zweryfikowany zakres | Pozostaje |
 | --- | --- | --- |

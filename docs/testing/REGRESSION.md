@@ -980,3 +980,18 @@ Window42 quota stop: primary91used/9remaining, nextresume2026-10-30T16:19:24Z. M
 
 
 2026-10-30 Window43 MAIN724 accepted14CPU(includes one natural long)6GPU,6direct actualPNG reviews. Deterministic same-final-fixture oldruntimeRED10/2; finalCPU14/0 GPU15/0. NaturalCPU128/0 GPU125/0 at original bounds/speed/no grants, exact sword244/246 and originalactorIDs preserved. Typed failed observation fixture and initial inferredbool import failure retained. Full714503 independently allPASS; full722508/509 independently verified with originalfailure diagnostics. Full724511 and Windows724 running, no full511/export724/wholeplan claim.
+
+
+01.11.2026 okno44: pełny724511(354CPU152GPU5długich) niezależnie zweryfikowany, Windows724 odebrany538CPU576GPU390PCK37obrazów13direct24same722; pierwotny ZIP dowodów z powtórzoną identyczną nazwą zachowano, nowy unikalny ZIP i raportv2 są kanoniczne. MAIN726 publikuje ludność i szczegóły HUD po kompletnej transakcji Load również w pauzie/klatce fizyki; RED12/2, GREEN12/0CPU13/0GPU, odbiór8CPU3GPU6obrazów. Pełny726513 i eksportWindows726 trwają. Cały plan, pełne docelowe partie i drugi komputer pozostają otwarte.
+
+
+01.11.2026 Window44 MAIN7285CPU3GPU6directPNG accepted; samefixtureRED9/3, GREEN9/0CPU10/0GPU,64columns/1ms retained. Inventory515 metadata repaired in canonicalacceptance-v2 with originalwrong726path/duplicate testnames preserved; restored726 byte-identical from priorarchive, real728source/results unchanged. M0898Python48reports84sources accepted: staticselected1.1.10a.98ca, runtimeunobserved. Windows726538CPU576GPU390PCK37images13direct24same724 independently accepted. Full726513 and freshnaturalTraining726CPU still independent running.
+
+
+02.11.2026 okno44: Windows728 niezależnie odebrany538CPU576GPU390PCK12klatek37obrazów(16direct21same726); źródła/UID/PCK/ZIP/PNG zweryfikowane, cały harness722 zachowany. Początkowe nietrafne przypisanie identyczności normalnej klatki odrzucone przed odbiorem; oryginalny weryfikator zachowano, nowy obraz obejrzano bez zmiany produktu. README wskazuje728. Świeży pełny naturalny Trening726 CPU odebrany195/0 VICTORY3fale6wrogów,kryształ100,time1,900s/90s,oryginalni8pomocników,rzeczywista płatna gospodarka i Save/Load. Pełne726513 i zakolejkowane728515 pozostają osobne i nieukończone. Cały plan otwarty.
+
+
+02.11.2026 M2/M7: MAIN729 usuwa tworzenie pełnych tablic komórek podczas samego liczenia dokładnej trasy dla formacji. Ten sam AStar, reguły wyjścia z palety i pamięć braku drogi. Odbiór output/reset44-group-scale-acceptance.json:10CPU2GPU2obrazy, nowy test27/0, dwa porównania361/0 z identycznym przypisaniem miejsc dla1/10/50/100/256jednostek. Kontrolowane mediany50:63,663→37,675ms,256:167,770→142,565ms na współdzielonym obciążeniu; bez odbioru FPS/M7, nadal konieczne dalsze ograniczenie kosztu dużych grup. Pierwszy fixture miał błąd argumentów i logi zachowano; brak nowej metody1/1 nie jest dowodem błędnych dawnych tras. Dokument docs/ai/GROUP_ROUTE_PREFLIGHT_COST.md. Inwentarz729516 tylko357CPU154GPU5long; Windows728 i pełne726513/zakolejkowane728515 to wcześniejsze fingerprinty. Cały plan otwarty.
+
+
+02.11.2026 okno45: pełny zamrożony726513/513(355CPU153GPU5long) i728515/515(356CPU154GPU5long) niezależnie zweryfikowane względem dokładnych inwentarzy, źródeł/UID, każdej części raportu i logów, skrótów obrazów oraz pełnych CRC/SHA archiwów. Raporty output/reset45-frozen726-full-verification.json i output/reset45-frozen728-full-verification.json. Nie oznacza to ponownego obejrzenia każdego historycznego obrazu ani całej partii/całego planu. Główny729 ma późniejszą optymalizację10CPU2GPU. Kandydat porcjowania grup pozostaje osobny i nieodebrany: CPU39/0, lecz fizyka50 jednostek ujawniła blokady ruchu i jest nadal naprawiana.

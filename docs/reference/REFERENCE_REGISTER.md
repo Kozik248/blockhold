@@ -284,3 +284,6 @@ M0 okno29: indeks obejmuje teraz27 raportów i70 aktualnie zgodnych plików inst
 M0 okno30: [tabele kategorii narzędzi i klas](REFERENCE_OCCUPATION_MAPS.md) rozróżniają Occupation.Type, Occupation.Job i surowe ID animacji. Zweryfikowano9 pól podklas CategorieOutil,21 wpisów trzech map oraz enumy, bez uruchamiania DLL. CrossbowTool→Archer(2)/Arbalist(4)/animacja3 to różne dziedziny, nie statystyki. Indeks28raportów/70plików zgodny;21nowych kontraktów, pełne592PythonPASS. M0 i runtime klas pozostają otwarte.
 
 Aktualizacja27.10.2026 opiera się na odbiorach output/reset33-blueprint-rename-acceptance.json, output/reset33-blueprint-duplicate-acceptance.json i output/reset33-windows637-release-acceptance.json. Są to przyrosty637, nie pełne ukończenie M10/M11. Kandydat wymiany konfiguracji generowanej mapy nie otrzymuje tu statusu wdrożonego przed odbiorem.
+
+
+01.11.2026 Nowy dowód statyczny: [VersionTracker i TextAsset](REFERENCE_VERSION_IDENTITY.md). Literalne release1/major1/minor10a odpowiadają1.1.10a, a pełne statyczne złożenie to1.1.10a.98ca. To silniejsze powiązanie niż luźny plikversionv1.8.8.898Python48raportów84źródła,10metod12pól, dwa identyczne odczyty i pełne źródła/ZIP sprawdzone. Aktywny numer w UI nadal nieobserwowany; globalny status runtime/target_game_version_verified pozostaje false. Nie wywnioskowano daty, gałęzi ani jednostek.

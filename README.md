@@ -2,7 +2,7 @@
 
 **Plan pełnej gry:** [PLAN_CASTLE_STORY.md](docs/project/PLAN_CASTLE_STORY.md) opisuje różnice względem Castle Story, kolejność etapów i warunki odbioru. Audyt historyczny z 11.10.2026 obejmował 68 z 70 zestawów: 64 PASS i 4 FAIL; [raport audytu](output/audit-2026-10-11.json). Aktualna realizacja BH-000 i walidacja większego świata są opisane w sekcji 12 planu. [Uruchamianie regresji](docs/testing/REGRESSION.md), [rejestr zgodności BH-001](docs/reference/REFERENCE_REGISTER.md).
 
-**Lokalna wersja Windows:** [Blockhold.exe](output/builds/windows/reset42-windows722-authored-view-v2/game/Blockhold.exe) i [ZIP](output/builds/windows/reset42-windows722-authored-view-v2/reset42-windows722-authored-view-v2.zip). Start własnej mapy pokazuje kryształ i cywilów poza panelami HUD przy75/100/125/150% UI. Zachowano palety, generator, historię i izolowane próby. Pełne biomy pozostają otwarte.538CPU576GPU; [odbiór](output/reset42-windows722-release-acceptance.json). Cały plan pozostaje otwarty.
+**Lokalna wersja Windows** — [Blockhold.exe](output/builds/windows/reset51-windows-singleplayer-fit/game/Blockhold.exe) i [ZIP](output/builds/windows/reset51-windows-singleplayer-fit/reset51-windows-singleplayer-fit.zip). Obejmuje wczytywanie zapisu z ekranu wyniku i prognozę fali w zapisach Invasion. Przeszła 607 kontroli CPU i 647 GPU. Pakiet powstał przed późniejszymi poprawkami tytułów map autorskich i wysokości menu pauzy. [Raport odbioru](output/reset51-windows-singleplayer-fit-acceptance.json).
 
 Projekt zweryfikowano w lokalnym Godot 4.7.2 z Jolt. Konfiguracja nowej sceny używa API tej wersji. Wystarcza zwykły edytor; wersja .NET nie jest wymagana.
 

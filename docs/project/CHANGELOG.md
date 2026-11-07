@@ -93,3 +93,12 @@ Generuj z ziarna tworzy pełny teren, roślinność i znaczniki istniejącego uk
 
 
 Window42 MAIN718 accepted6CPU3GPU24newactualimages; Windows718318CPU352GPU388PCK. Original upper Dirt surface palettes Lato/Pustynia/Zima, strict portable projectv3/authored-sourcev2; exact old defaults, shared history, frozen file/browser/3D/trial and ordinary save restore; invalid restore atomic, physics unchanged. Fullbiomes and M10 remain open.
+
+
+2026-11-01: cywil wracający po ustąpieniu potrafi ponownie zwolnić ciasne przejście dla uzbrajanej jednostki, zachowując cel i rzeczywisty miecz. Wczytanie w pauzie od razu publikuje zgodne liczniki ludności oraz szczegóły HUD. Poprawki724/726 odebrane14CPU6GPU i8CPU3GPU; pełny724511 niezależnie zweryfikowany, pełny726513 oraz aktualny eksport są oddzielnymi testami. Cały plan pozostaje otwarty.
+
+
+01.11.2026: minimapa po zmianie świata usuwa stary obraz i znaczniki oraz najpierw odczytuje rzeczywistą okolicę kryształu, zachowując budżet64kolumn/1ms na porcję. Wskaźnik Mapa… oznacza trwający skan.728 odebrano5CPU3GPU; pełne515 i eksport są osobne. Dotychczasowe reguły, mapa, kamera, zadania i identyfikatory nie są zmieniane przez odświeżanie.
+
+
+02.11.2026 M2/M7: MAIN729 usuwa tworzenie pełnych tablic komórek podczas samego liczenia dokładnej trasy dla formacji. Ten sam AStar, reguły wyjścia z palety i pamięć braku drogi. Odbiór output/reset44-group-scale-acceptance.json:10CPU2GPU2obrazy, nowy test27/0, dwa porównania361/0 z identycznym przypisaniem miejsc dla1/10/50/100/256jednostek. Kontrolowane mediany50:63,663→37,675ms,256:167,770→142,565ms na współdzielonym obciążeniu; bez odbioru FPS/M7, nadal konieczne dalsze ograniczenie kosztu dużych grup. Pierwszy fixture miał błąd argumentów i logi zachowano; brak nowej metody1/1 nie jest dowodem błędnych dawnych tras. Dokument docs/ai/GROUP_ROUTE_PREFLIGHT_COST.md. Inwentarz729516 tylko357CPU154GPU5long; Windows728 i pełne726513/zakolejkowane728515 to wcześniejsze fingerprinty. Cały plan otwarty.

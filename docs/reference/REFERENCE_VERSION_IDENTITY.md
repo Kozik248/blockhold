@@ -1,0 +1,9 @@
+# Wybrane metadane wersji referencji
+
+Komponent VersionTracker152 w level3 wskazuje na TextAsset37 w sharedassets3.assets. Zserializowane pola to release="1",major="1",minor="10a",rev="98ca",data="17",save_version="14",protocol_version="2",release_name="Internal". Pole date jest pominięte w JSON; sprawdzony konstruktor inicjalizuje je String.Empty. Pełny odczyt komponentu obejmuje44 bajty, a TextAsset172 bajty, łącznie z pustym m_PathName.
+
+[Odbiór](../../output/reset44-python-release-identity-result.json):25 nowych i898 wszystkich testów Python PASS,48 raportów84 źródła. Dziesięć kompletnych metod CIL, dwanaście typowanych pól, relacja zagnieżdżonej klasy Version, sygnatury i lokalizatory sprawdzone. Dwa odczyty identyczne; źródła, raporty i ZIP porównane SHA/CRC. Pierwsza próba ścisłego czytnika odrzuciła dodatkowe m_PathName; poprzedni kod, błąd i wcześniejsze895 testów zachowano. Ostateczna walidacja wymaga pełnych trzech pól TextAsset.
+
+Metody potwierdzają leniwe wczytanie i cache, JsonConvert.DeserializeObject<Version> oraz formatowanie czterech pól release.major.minor.rev. Dla wybranego dokumentu statyczne złożenie daje1.1.10a.98ca, a pierwsze trzy pola odpowiadają docelowemu1.1.10a. To źródło jest związane z konkretnym komponentem gry i nie jest niezależnym luźnym plikiem version zawierającymv1.8.8.
+
+Nadal nie obserwowano rzeczywistej etykiety w działającym UI ani aktywności tego komponentu we wszystkich scenach. Raport zachowuje runtime_observed=false i target_game_version_verified=false; osobny target_release_static_fields_match=true opisuje wyłącznie zgodność wskazanych pól. Nie utożsamia się rev z hashem Git, date z datą wydania, Internal z gałęzią Steam ani liczb17/14/2 z jednostkami lub parametrami rozgrywki. Nie wykonano metod referencji i nie zmieniono jej instalacji ani balansu Blockhold.

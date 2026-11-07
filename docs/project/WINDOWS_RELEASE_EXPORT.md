@@ -1,6 +1,19 @@
 # Lokalny eksport Windows x86_64
 
-## Aktualny pakiet722v2 - 30.10.2026
+## Aktualny odebrany pakiet728 — 02.11.2026
+
+[EXE](../../output/builds/windows/reset44-windows728-minimap-initial-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset44-windows728-minimap-initial-v1/reset44-windows728-minimap-initial-v1.zip), [odbiór](../../output/reset44-windows728-release-acceptance.json).538CPU576GPU390 wpisów PCK,12 klatek zwykłego startu i37 obrazów treści:16 obejrzanych bezpośrednio,21 identycznych z odebranym726. Źródła728, UID677, pełny niezmieniony harness722, logi, noty/audio, SHA/CRC archiwów i rzeczywiste wiersze PNG sprawdzono niezależnie.
+
+Pakiet zawiera ustępowanie cywila724, publikację ludności po Load726 i początkowy odczyt minimapy728. Wczesne porcje minimapy mają osobny odbiór natywny5CPU3GPU; nie dodawano nowej asercji minimapy do skompilowanego harnessu. Klatka zwykłego startu różniła się od722: pierwotne porównanie poprawnie ją odrzuciło, zachowano weryfikator i obejrzano rzeczywisty nowy obraz. Nie przypisuje się jej identyczności. Pełne726513 i728515 zakończyły się PASS i niezależną weryfikacją dokładnych inwentarzy, źródeł/UID, raportów/logów, obrazów oraz ZIP. [Weryfikacja728](../../output/reset45-frozen728-full-verification.json). Późniejsza optymalizacja729 ma osobny odbiór10CPU2GPU. Brak publikacji, drugiego komputera i ukończenia całego planu.
+
+
+## Historyczny pakiet724 — 01.11.2026
+
+[EXE](../../output/builds/windows/reset43-windows724-idle-return-v1/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset43-windows724-idle-return-v1/reset43-windows724-idle-return-v1.zip), [odbiór](../../output/reset44-windows724-release-acceptance-v2.json).538CPU576GPU390PCK,12 klatek zwykłego startu i37 obrazów treści(13 obejrzanych bezpośrednio,24 identyczne z722). Cały poprzedni skrypt722 jest identyczny. Źródła, UID, wpisy ZIP/PCK, logi, PNG CRC i zdekodowane wiersze sprawdzono niezależnie.
+
+724 naprawia ustępowanie cywila na drodze po rzeczywiste wyposażenie. Pełna natywna macierz724511 jest osobno zweryfikowana. Główny kod726 ma późniejszą poprawkę licznika ludności w pauzie, nieobecną w tym pakiecie; Windows726 jest w testach. Pierwsze archiwum dowodów724 zawierało dwukrotnie identyczny wpis harnessu; jest zachowane, a odbiórv2 odwołuje się do nowego archiwum z unikalnymi nazwami i pełną kontrolą CRC/SHA. Eksportu nie powtarzano z tego powodu. Brak publikacji, drugiego komputera i ukończenia całego planu.
+
+## Historyczny pakiet722v2 - 30.10.2026
 
 [EXE](../../output/builds/windows/reset42-windows722-authored-view-v2/game/Blockhold.exe), [ZIP](../../output/builds/windows/reset42-windows722-authored-view-v2/reset42-windows722-authored-view-v2.zip), [odbiór](../../output/reset42-windows722-release-acceptance.json).538CPU576GPU390PCK,12 klatek zwykłego startu i37 obrazów treści (13 bezpośrednio obejrzanych,24 identyczne z718). Własna paleta biomu oraz początkowy obszar mapy mieszczą się poza rzeczywistymi panelami HUD przy75/100/125/150% skali.
 
@@ -276,3 +289,13 @@ Native698 static own object art is accepted4CPU4GPU: orbit-only Models checkbox,
 Latest verified standalone Windows remains695 (186CPU203GPU378PCK12normalframes16image content reviews), which includes brush feedback but predates698 object models. Compiled698v1 and diagnosticv2 fail one of200 CPU assertions: expected model top>23.8, observed22.66, despite strict enclosure and all projected corners passing. Under diagnosis; neither package is accepted. Original failures preserved.
 
 Inventory698490 is not490PASS. Full692486 remains separate/running; frozen690484/484 independently verified. M0 now767PythonPASS,41reports80sources; column metadata verified statically, active rendering and reference version unverified. No MapProjectv1 schema change.
+
+
+## Lokalny pakiet z poprawką produkcji, 04.11.2026
+
+Pakiet v4 odpowiada źródłom po integracji poprawki produkcji. Przeszedł 603 kontrole CPU, 643 GPU oraz audyt 396 wpisów PCK. Zweryfikowano 12 klatek zwykłego uruchomienia i 39 obrazów interfejsu lub świata. [Odbiór pakietu](../../output/reset48-windows744-production-acceptance.json). Próba na drugim komputerze pozostaje otwarta.
+
+
+## Lokalny pakiet z poprawką przyjmowania ataku, 04.11.2026
+
+Windows v5 przeszedł 603 kontrole CPU i 643 GPU. Zweryfikowano 396 wpisów PCK, 12 klatek uruchomienia i 39 obrazów. Pakiet odpowiada źródłom sprawdzonym w świeżym Treningu CPU z wynikiem 195/195. Późniejsze poprawki nawigacji i obsługi usuwanych obiektów pozostają w źródłach. [Raport odbioru](../../output/reset48-windows744-attack-traffic-acceptance.json).

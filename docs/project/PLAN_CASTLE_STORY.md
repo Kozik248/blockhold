@@ -6,6 +6,12 @@ Data: **11 października 2026**. Audyt źródeł: commit **412e63f**, czysty kat
 zadania znajdują się w [sekcji 12](#12-realizacja-planu). Poniższy audyt pozostaje
 historycznym punktem startowym, nie opisem zmian wykonanych po commicie 412e63f.
 
+## Bieżący priorytet wdrożenia — 5 listopada 2026
+
+Prace skupiają się na dwóch trybach jednoosobowych. Sandbox ma zapewniać swobodną budowę i sprawną gospodarkę. Invasion (obrona kryształu) ma zapewniać czytelne przygotowanie, obronę i zbalansowane fale, również w profilu Trening. W obu trybach priorytetem są pełne rozgrywki na docelowych mapach, niezawodny zapis i odczyt, czytelny interfejs i wydajność większych osad.
+
+Kooperacja, PvP i pozostałe tryby są odłożone do odrębnej decyzji. Poniższe etapy nadal opisują docelowy zakres projektu.
+
 ## 1. Ocena aktualnego stanu
 
 **Blockhold jest zaawansowanym prototypem technicznym z działającą gospodarką i podstawami walki. Nie ma jeszcze kompletnej rozgrywki odpowiadającej Castle Story.** Największy brak to połączenie istniejących systemów w scenariusze z celami, przeciwnikami, rozwojem i zakończeniem. Kolejne duże obszary to sterowanie armią, zawartość, podbój, oprawa oraz multiplayer.
@@ -3894,3 +3900,122 @@ Window42 quota stop: primary91used/9remaining, nextresume2026-10-30T16:19:24Z. M
 
 
 2026-10-30 Okno43: M2 usuwa zakleszczenie ruchomego cywila IDLE wracającego po ustąpieniu naprzeciw uzbrajanej jednostki. MAIN724 odebrany14CPU(w tym naturalny długi)6GPU,6 obejrzanych obrazów; naturalna gospodarka CPU128/0 GPU125/0 bez darmowych zasobów i zmiany terminów. Oryginalne722508/509 zachowano. Pełny724511 i Windows724 trwają. M8 ma osobny otwarty błąd wczesnego licznika ludności po Load w pauzie. Cały plan pozostaje otwarty.
+
+
+01.11.2026 okno44: pełny724511(354CPU152GPU5długich) niezależnie zweryfikowany, Windows724 odebrany538CPU576GPU390PCK37obrazów13direct24same722; pierwotny ZIP dowodów z powtórzoną identyczną nazwą zachowano, nowy unikalny ZIP i raportv2 są kanoniczne. MAIN726 publikuje ludność i szczegóły HUD po kompletnej transakcji Load również w pauzie/klatce fizyki; RED12/2, GREEN12/0CPU13/0GPU, odbiór8CPU3GPU6obrazów. Pełny726513 i eksportWindows726 trwają. Cały plan, pełne docelowe partie i drugi komputer pozostają otwarte.
+
+
+01.11.2026 Okno44: MAIN728 poprawia początkowy odczyt minimapy5CPU3GPU6obrazów; RED9/3→GREEN9/0CPU10/0GPU, budżety64kolumn/1ms zachowane. Inwentarz728515 jest osobny; pierwotny błąd metadanych naprawiony z archiwum726, poprzedni raport zachowany, kanoniczny odbiórv2. M0 ma898Python48raportów84źródła i statycznie związane pola rodziny1.1.10a, pełna etykieta1.1.10a.98ca; aktywny UI i globalnytarget_game_version_verified nadal false. Pełny726513/freshTraining726 są w toku; Windows726 ma niezależny odbiór538CPU576GPU390PCK37obrazów. Cały plan pozostaje otwarty.
+
+
+02.11.2026 okno44: Windows728 niezależnie odebrany538CPU576GPU390PCK12klatek37obrazów(16direct21same726); źródła/UID/PCK/ZIP/PNG zweryfikowane, cały harness722 zachowany. Początkowe nietrafne przypisanie identyczności normalnej klatki odrzucone przed odbiorem; oryginalny weryfikator zachowano, nowy obraz obejrzano bez zmiany produktu. README wskazuje728. Świeży pełny naturalny Trening726 CPU odebrany195/0 VICTORY3fale6wrogów,kryształ100,time1,900s/90s,oryginalni8pomocników,rzeczywista płatna gospodarka i Save/Load. Pełne726513 i zakolejkowane728515 pozostają osobne i nieukończone. Cały plan otwarty.
+
+
+02.11.2026 M2/M7: MAIN729 usuwa tworzenie pełnych tablic komórek podczas samego liczenia dokładnej trasy dla formacji. Ten sam AStar, reguły wyjścia z palety i pamięć braku drogi. Odbiór output/reset44-group-scale-acceptance.json:10CPU2GPU2obrazy, nowy test27/0, dwa porównania361/0 z identycznym przypisaniem miejsc dla1/10/50/100/256jednostek. Kontrolowane mediany50:63,663→37,675ms,256:167,770→142,565ms na współdzielonym obciążeniu; bez odbioru FPS/M7, nadal konieczne dalsze ograniczenie kosztu dużych grup. Pierwszy fixture miał błąd argumentów i logi zachowano; brak nowej metody1/1 nie jest dowodem błędnych dawnych tras. Dokument docs/ai/GROUP_ROUTE_PREFLIGHT_COST.md. Inwentarz729516 tylko357CPU154GPU5long; Windows728 i pełne726513/zakolejkowane728515 to wcześniejsze fingerprinty. Cały plan otwarty.
+
+
+02.11.2026 okno45: pełny zamrożony726513/513(355CPU153GPU5long) i728515/515(356CPU154GPU5long) niezależnie zweryfikowane względem dokładnych inwentarzy, źródeł/UID, każdej części raportu i logów, skrótów obrazów oraz pełnych CRC/SHA archiwów. Raporty output/reset45-frozen726-full-verification.json i output/reset45-frozen728-full-verification.json. Nie oznacza to ponownego obejrzenia każdego historycznego obrazu ani całej partii/całego planu. Główny729 ma późniejszą optymalizację10CPU2GPU. Kandydat porcjowania grup pozostaje osobny i nieodebrany: CPU39/0, lecz fizyka50 jednostek ujawniła blokady ruchu i jest nadal naprawiana.
+
+
+02.11.2026 okno46, M2/M7 — nadal izolowany kandydat: naprawiono cykl nieaktualnego ustąpienia oraz utratę gałęzi dojścia przy ponawianiu ruchu. Wersja740 przeszła35CPU11GPU i fizyczne50 po dwóch Save/Load, ale nowe czyste testy wykazały niedostępne wejście na schody oraz nakładanie celów równoczesnych grup;740 nie zintegrowano.744 dodaje porcjowane128-węzłowe odkrywanie rzeczywistego dojścia, zachowuje8 prób AStar na krok oraz rozdziela cele przygotowanych i przywróconych żądań. Fizyczne6 na schodach przechodzi13/0 z Save/Load na podejściu i odstępem kapsuł, dwie grupy po5 przechodzą6/0, rezerwacje15/0. Pełny wybrany odbiór744 to38CPU PASS i11GPU PASS,1GPU FAIL:48/50 w90,008s przy4706 klatkach. Niezależny raport output/reset46-group744-failed-verification.json i archiwum niepowodzenia zachowują źródła/UID/części/logi/13PNG. Obraz sześciu i nieukończonej grupy obejrzano. To nie jest odbiór pozytywny.
+
+Odrębny wariant bez kopiowania niezmiennego rekordu w każdej klatce przeszedł niezależne8CPU1GPU,50/50 w89,278s (21/0,4942 klatki).722ms zapasu nie stanowi gwarancji stabilnej wydajności. Porównanie50 aktorów po1000 odświeżeń: mediany355487µs poprzednio i262264µs po zmianie, identyczny zapis i gotowość; bez roszczenia FPS. Kolejny zamrożony wariant ogranicza budowanie niezmiennych indeksów celów/przodków i wykluczeń, unieważnianych także po Stop. Weryfikacja9CPU/1GPU i dalszych29CPU/11GPU pozostaje osobna; nie zmieniono50 aktorów,90s, szybkości1,5 ani czasu1. Main729 i odebrany Windows728 pozostają aktualne;528 jest tylko inwentarzem kandydata. Smoke eksportu zachowuje stare asercje i ma nowe prawdziwe zapisy plikowe podczas planowania/ruchu, lecz nowy eksport nie został jeszcze uruchomiony. Cały plan pozostaje otwarty.
+
+02.11.2026 koniec okna46: osobny wariant najbliższego bezpiecznego ustąpienia został odrzucony:8CPU PASS,50CPU FAIL 35/50 w90008ms/5349klatkach; GPU nie uruchomiono. Raport output/reset46-cohort-parking-failed-verification.json. Nie zintegrowano żadnego prototypu; main729/678 i Windows728 zachowane. Pozostało9% limitu, automatyzacja ustawiona na rzeczywisty reset+1s:02.11.2026 23:19:32UTC. Cały plan otwarty.
+
+### Okno 47 — ruch grupowy w głównym katalogu
+
+Ograniczono zbędne zapytania o trasę do miejsca ustąpienia i uproszczono wyszukiwanie jednostki blokującej pole. Krótsze ustąpienie jest dopuszczalne po dotarciu pozostałych członków grupy i po sprawdzeniu zajętości, rezerwacji, trasy przechodzącej jednostki oraz możliwości powrotu. Wcześniejsze warianty z samą optymalizacją zapytań oraz z samą optymalizacją wykrywania blokady zakończyły próbę GPU z wynikiem 49/50.
+
+Przyjęty wariant przeszedł 38 prób CPU i 12 GPU w izolacji. Wszystkie 50 jednostek dotarło do celu w dwóch przebiegach GPU po 87,510 s i 87,858 s przy limicie 90 s. Zweryfikowano raporty, skróty i 15 obrazów. Po integracji przeszło kolejnych 12 prób CPU i 3 GPU. Dowody zapisano w `output/reset47-group-final-pair-candidate-acceptance.json` oraz `output/reset47-main744-cache-integration-controller.json`. Macierz 528 prób i eksport Windows mają osobne raporty.
+
+Po pierwszym wdrożeniu test pakietu Windows zatrzymał się na 49 z 50 jednostek po 90,263 s. W osobnym wariancie ograniczono odczyty encji podczas odświeżania formacji i przebudowę indeksu członków. Eksport tego wariantu przeszedł 603 kontrole CPU i 643 GPU, a 50 jednostek dotarło po 87,882 s w próbie GPU z zapisem i odczytem plików. Sprawdzono 396 wpisów PCK, 12 klatek uruchomienia oraz 39 obrazów, w tym 18 bezpośrednio. Po przeniesieniu tych dwóch zmian do głównego katalogu test GPU dał 48 z 50 po 90,006 s. Przywrócono dwa pliki z kopii poprzedniego odebranego kodu. Eksport pozostaje dowodem dla odrębnego wariantu. Brakujące 478 prób uruchomiono na zamrożonych źródłach odpowiadających przywróconemu kodowi.
+
+Następna próba odtworzyła zbędny postój po dotarciu jednostki zależnej. Bramka ruchu nakładała ponownie 0,2 s zwłoki w każdej klatce oczekiwania, mimo że nie wykonywała nowego zapytania o trasę. Test samej bramki dał 8/9 przed poprawką i 9/9 po niej. Poprawka zachowuje trwającą zwłokę po rzeczywistej blokadzie. Scenariusze fizyczne i renderowanie są sprawdzane osobno.
+
+Poprawka bramki ruchu weszła do głównego kodu po pozytywnych 38 próbach CPU, 12 GPU i powtórce GPU50 w izolacji oraz 3 CPU i 1 GPU po integracji. Lokalny pakiet Windows v3 odpowiada tym samym źródłom. Przeszedł 603 kontrole CPU i 643 GPU, w tym ruch 50 jednostek po zapisie i wczytaniu po 86,693 s w próbie GPU. Pełna macierz wcześniejszego zamrożonego wariantu oraz naturalny Trening biegną osobno.
+
+Kandydat M3/M8 przywraca osobno liczbę partii i docelowy zapas po zmianie trybu. Próba z celem 47 odtworzyła cztery błędy na 13 kontroli przed poprawką. Po poprawce przeszła próba CPU i cztery GPU, a obrazy potwierdziły cel 47 i komunikat obsługujący dowolne stanowisko. Integracja kandydata oczekuje po resecie limitu.
+
+### M3/M8 — ilości w trybach produkcji, 04.11.2026
+
+W głównym kodzie przełączanie trybów zachowuje niezależnie liczbę partii i docelowy zapas. Podpowiedź odróżnia partie receptury od sztuk produktu, a komunikaty wyboru obejmują wszystkie stanowiska. Świeża próba CPU i cztery próby GPU przeszły na głównych źródłach. Test polityki sprawdza także rzeczywiste kliknięcie stanowiska i cel 47 po przełączeniu trybów. Raporty znajdują się w output/reset48-main-production-quantity-headless.json i output/reset48-main-production-quantity-gpu.json.
+
+W odrębnej próbie naturalnego Treningu CPU na źródłach sprzed tej zmiany osiągnięto zwycięstwo, ale jedna ze 196 kontroli nie przeszła. Rozkaz ataku na przeciwnika w trakcie kroku przyjęło trzech z czterech rycerzy. Zachowano zapis i ślad rozkazu do dalszej diagnostyki.
+
+
+Lokalny eksport Windows z poprawką produkcji przeszedł 603 kontrole CPU i 643 GPU. W próbie ruchu po zapisie i wczytaniu dotarło 50 z 50 jednostek w 84,325 s. Sprawdzono 396 wpisów PCK i 39 obrazów. [Odbiór pakietu](../../output/reset48-windows744-production-acceptance.json).
+
+
+### M2/M5 — przyjęcie ataku przy chwilowo zajętym dojściu, 04.11.2026
+
+Rozkaz ataku sprawdza istnienie dojścia po terenie i może zaczekać na wolne miejsce przy przeciwniku. W trakcie pościgu jednostki nadal wybierają wolne pozycje i zadają obrażenia dopiero przy fizycznym kontakcie. Próby potwierdziły atak bez ponawiania rozkazu po zwolnieniu pozycji, odrzucenie celu odciętego terenem oraz zachowanie rozkazu po wczytaniu. W głównym katalogu przeszły 4 zestawy CPU i 2 GPU. Odtworzenie starszego zapisu przyjęło 4 z 4 rozkazów na poprzednim kodzie. Świeży naturalny Trening na poprawce pozostaje oddzielną próbą. [Raport integracji](../../output/reset48-main-attack-traffic-acceptance.json).
+
+
+### M7 — koszt wydania grupowego rozkazu ataku, 04.11.2026
+
+W kontrolowanej próbie CPU 50 jednostek przyjęło rozkaz na osiągalny cel. Samo wydanie rozkazu wykonało 100 zapytań o ścieżkę, a mediana trzech powtórzeń wyniosła 38,342 ms. Cel za fosą szeroką na dwa pola odrzuciło poprawnie wszystkich 50 jednostek. W tym przypadku wykonano 200 zapytań, z medianą 106,008 ms. Pomiar izoluje wywołanie rozkazu na syntetycznych rolach wojskowych. Próba wydajności całej partii pozostaje otwarta.
+
+
+W głównym kodzie zapamiętujemy małe odcięte obszary grafu terenu do kolejnej zmiany grafu. Gdy wynik nie rozstrzyga dojścia, walidacja nadal sprawdza trasę i omija pola zajęte przez wroga. W kontrolowanej próbie 50 jednostek cel odcięty odrzucano bez zapytań A*, z medianą 39,464 ms zamiast 106,008 ms. Cel osiągalny pozostał blisko 39 ms. Integracja przeszła 5 zestawów CPU i 2 GPU. [Raport](../../output/reset48-main-cached-reachability-acceptance.json).
+
+
+### M1/M2/M11 — świeży Trening po poprawce przyjmowania ataku, 04.11.2026
+
+Naturalny Trening CPU na ziarnie 12345 przeszedł 195 kontroli. Czterech rycerzy uzbrojono z własnej gospodarki. Rozgrywka objęła wczytanie stanu w trakcie uzbrajania oraz trzy fale i pokonanie sześciu przeciwników. Kryształ zakończył partię ze 100 HP. Wszystkie jednostki przyjęły rozkazy w sześciu zarejestrowanych atakach grupowych. Próba obejmuje kod sprzed optymalizacji grafu i zabezpieczenia znikającego celu. [Raport](../../output/reset48-attack-traffic-natural-training-acceptance.json).
+
+
+### M2 — przeciwnik usunięty podczas rozkazu grupowego, 04.11.2026
+
+Przed zapisaniem ataku gra ponownie sprawdza cel, ponieważ powiadomienie o zatrzymaniu jednostki może wywołać zmianę świata. Jeśli cel usunięto, rozkaz nie odwołuje się do zwolnionego obiektu. Wynik zawiera liczbę przyjętych poleceń, a jednostki, które nie otrzymały ataku, zachowują wcześniejsze rozkazy. Kontrolowana reprodukcja zgłaszała wcześniej dwa błędy skryptu. Główny katalog przeszedł 4 próby CPU i 1 GPU. [Raport](../../output/reset48-main-attack-target-lifecycle-acceptance.json).
+
+
+### M2 — jednostka usunięta w trakcie rozkazu grupowego, 04.11.2026
+
+Jeśli wcześniejsze powiadomienie usunie późniejszego członka grupy, dyspozytor pomija tę jednostkę i wydaje rozkaz pozostałym. Przed wykonaniem sprawdza również, czy jednostka nadal należy do świata i nadawcy. Test grupy z trzema rycerzami potwierdził prawidłowy wynik dwóch przyjętych rozkazów bez błędu skryptu. W głównym katalogu przeszły 3 zestawy CPU i 1 GPU. [Raport](../../output/reset48-main-attack-actor-lifecycle-acceptance.json).
+
+Wcześniejszy zamrożony wariant formacji przeszedł pełne 528 prób: 367 CPU, 156 GPU i 5 długotrwałych. Sprawdzono zgodność raportów z inwentarzem oraz sumy plików dowodowych. Pełna regresja bieżących źródeł jest osobnym przebiegiem. [Raport starszego wariantu](../../output/reset48-historical-final-pair-full-acceptance.json).
+
+
+Regresja zamrożonych źródeł zakończyła część CPU z wynikiem 363/364. Cztery asercje jednego testu oczekiwały dawnych podpowiedzi z dwiema recepturami. Zaktualizowany test sprawdza wybór trybu, stanowiska i produktu oraz wyjście z trybu. Przeszedł 88/88 kontroli w głównym katalogu. Zmiana dotyczy wyłącznie testu. Oryginalny raport CPU pozostaje zachowany, a próby GPU i długotrwałe biegną na zamrożonych źródłach.
+
+
+W Invasion podczas przygotowania i między falami HUD pokazuje numer nadchodzącej fali, czas w formacie mm:ss i liczbę wrogów. Dane pochodzą z bieżącego profilu, w tym Treningu. Próby CPU potwierdziły zapowiedzi i odczyt faz, a próba GPU wyświetliła zapowiedź przed pierwszą i drugą falą po wczytaniu. Sprawdzono obie klatki w 1280 × 800. [Raport](../../output/reset50-invasion-forecast-acceptance.json).
+
+
+Menu Invasion pokazuje przed startem czas przygotowania, przerwy i liczebność każdej fali. Opis korzysta z bieżących reguł profilu Standard lub Trening. Powrót do Sandbox przywraca opis spokojnej budowy. Dwa zestawy CPU i jeden GPU przeszły. Zweryfikowano oba profile w 1024 × 768 oraz zapis, odczyt i restart Treningu. Próba GPU zgłosiła przy zamknięciu dwa niezwrócone obiekty ObjectDB, których źródło pozostaje do ustalenia. [Raport](../../output/reset50-invasion-menu-acceptance.json).
+
+
+HUD Sandbox pokazuje stan kryształu i informację o spokojnej budowie bez najazdów. Invasion nadal pokazuje liczbę wrogów i zapowiedź fali. Próby sesji CPU i GPU przeszły, a oba widoki sprawdzono w 1280 × 800. W dodatkowych próbach Treningu CPU i GPU ostrzeżenie ObjectDB nie powtórzyło się. [Raport](../../output/reset50-sandbox-status-acceptance.json).
+
+Szczegóły zapisu Invasion pokazują nazwę profilu i stan fali z chwili zapisu. Podgląd korzysta ze sprawdzonej zawartości slotu. Przeszły dwa zestawy CPU i dwa GPU. Widok zapisu Treningu sprawdzono w 1024 × 768. [Raport](../../output/reset50-invasion-save-details-acceptance.json).
+
+### M1/M8 — powrót do zapisu z ekranu wyniku, 05.11.2026
+
+Ekran wyniku umożliwia wczytanie wybranego slotu, gdy istnieje zapis. Zapis trwającej partii otwiera się w pauzie. Zapis zakończonej partii przywraca jej wynik. Błąd wczytania jest widoczny na ekranie wyniku i zachowuje bieżący stan. Panel dopasowuje wysokość po zawinięciu tekstu. Próby renderowania obejmują zwycięstwo i porażkę w 1280 × 800. [Raport](../../output/reset50-result-load-fit-acceptance.json).
+
+Szczegóły slotu gry na mapie autorskiej pokazują tytuł z definicji dołączonej do sprawdzonego zapisu. Sloty map proceduralnych nadal pokazują ziarno generatora. Przeszły dwa zestawy CPU i dwa GPU, w tym zapis Sandbox na mapie autorskiej i przegląd jego okna szczegółów. [Raport](../../output/reset51-authored-save-title-acceptance.json).
+
+HUD gry na mapie autorskiej pokazuje ten sam tytuł podczas nowej partii i bezpośrednio po wczytaniu. Sprawdzono rzeczywistą rozgrywkę Sandbox na mapie autorskiej oraz sesje proceduralne Sandbox i Invasion. Przeszły dwa zestawy CPU i dwa GPU. [Raport](../../output/reset51-authored-hud-title-acceptance.json).
+
+Pełna próba Treningu CPU na ziarnie 12345 zakończyła się zwycięstwem w naturalnym tempie gry. Uzbrojono czterech rycerzy z własnej produkcji i wczytano zapis w trakcie uzbrajania. Odparto trzy fale i pokonano sześciu przeciwników, a kryształ zakończył partię ze 100 HP. Przeszło 195 z 195 kontroli. Próba dotyczy zamrożonej wersji z wczytywaniem z ekranu wyniku, sprzed zmian tytułów map autorskich. [Raport](../../output/reset51-singleplayer-natural-training-acceptance.json).
+
+Menu pauzy dopasowuje wysokość do zawartości po otwarciu i po zmianach rozmiaru tekstu. Próba CPU i dwie próby GPU objęły otwarcie klawiszem Escape, działanie przycisków oraz obsługę slotów na wszystkich czterech skalach UI. Sprawdzono klatkę pauzy w 1280 × 800. [Raport](../../output/reset51-pause-fit-acceptance.json).
+
+Lokalny eksport Windows ze źródeł użytych w pełnej próbie Treningu przeszedł 607 kontroli CPU i 647 GPU. Przetestowano wczytanie zapisu z ekranu wyniku i zapowiedź fali w szczegółach zapisu Treningu. Sprawdzono ZIP, zgodność źródeł, 396 wpisów PCK oraz 12 klatek startowych. Pakiet powstał przed zmianami tytułów map autorskich i menu pauzy. [Raport](../../output/reset51-windows-singleplayer-fit-acceptance.json).
+
+### M1 — pomiar obrony Standard na Przesmyku, 05.11.2026
+
+Świeża próba CPU na aktualnych źródłach, z ziarnem 12345, w normalnym tempie i bez dodatkowych murów. Pierwszy rycerz otrzymał rozkaz obrony po 256,30 s, około 44 s przed pierwszą falą. Trzech rycerzy uzbrojono po 460,47 s. Pierwsza fala została odparta, a druga zniszczyła kryształ po 543,17 s. Pokonano trzech z sześciu wydanych wrogów. Spośród 146 kontroli nie przeszedł warunek zwycięstwa. Zachowano zapis sprzed ustawienia pierwszego rycerza i końcowy zapis porażki. To wynik jednej strategii. [Raport](../../output/reset51-standard-siege-observed-outcome.json).
+
+Dwie próby CPU z tego samego zapisu, po uzbrojeniu pierwszego rycerza, porównały obronę punktu z obroną uzupełnioną grupowymi rozkazami ataku na widocznych wrogów. Drugi wariant przyjął wszystkie siedem poleceń dla jednostek w czterech grupowych atakach. Oba warianty odparły pierwszą falę i pokonały trzech z sześciu wydanych przeciwników. Porażka nastąpiła po 543,10 s i 544,15 s. Czasy uzbrojenia posiłków różniły się między przebiegami. Pierwszą, błędną próbę skryptu zachowano osobno. [Porównanie](../../output/reset51-standard-tactics-observed-comparison.json).
+
+Wariant późnej budowy osłony rozpoczął się po uzbrojeniu trzeciego rycerza w 419,78 s. Gra przyjęła pierwszy z dwóch kamiennych projektów, ale żaden blok nie został ukończony. Druga fala ponownie zniszczyła kryształ. Próba ujawniła opóźnienie budowy w tej strategii. Skuteczność ukończonej osłony pozostaje do sprawdzenia. [Raport](../../output/reset51-standard-fortification-observation.json).
+
+W osobnej próbie CPU z obserwacją zadań dostępne były dwie luźne sztuki kamienia. Cywil przyjął zlecenie, odebrał materiał i ukończył oba bloki po 418,32 s i 421,97 s, przed drugą falą. Kryształ padł po 541,80 s. Odparto jedną falę i pokonano dwóch z sześciu wydanych wrogów. Próba obejmuje konkretną dwublokową osłonę. Wcześniejszy postój nie powtórzył się, a jego przyczyna pozostaje nieustalona. [Próbki i zapis projektu](../../output/reset51-standard-fortification-diagnostics-observation.json).
+
+### M8 — osobny poradnik Sandbox, 06.11.2026
+
+Poradnik spokojnej gry prowadzi przez zbieranie surowców, pierwsze deski, magazyn, budowę i utrzymywanie zapasu. Sam projekt budowy nie zalicza kroku. Ukończony blok i aktywna polityka zapasu są sprawdzane na bieżąco. Zapis nadal używa dotychczasowego formatu postępu, a Invasion zachowuje ścieżkę przygotowania obrony. Przeszła jedna próba CPU i dwie GPU. [Raport](../../output/reset51-sandbox-guide-acceptance.json).
+
+Pełne próby gospodarki Sandbox na aktualnych źródłach, Przesmyku i ziarnie 12345 dały 128 kontroli CPU i 129 GPU bez błędów. Pierwsze deski powstały po około 44 s, a pierwszy rycerz otrzymał wytworzony miecz po około 265 s czasu gry. Sprawdzono tożsamość miecza po zapisie i odczycie oraz obejrzano klatkę z gry. [Raport](../../output/reset51-sandbox-natural-current-acceptance.json).
