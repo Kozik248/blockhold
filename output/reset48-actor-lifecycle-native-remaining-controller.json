@@ -1,0 +1,17 @@
+{
+  "pid": 104936,
+  "started_utc": "2026-11-04T15:03:40.632666+00:00",
+  "root": "D:\\GoDot\\blockhold\\.godot\\attack-actor-lifecycle-green-reset48",
+  "completed": false,
+  "groups": {},
+  "already_covered": {
+    "headless": [
+      "combat_group_contact_physics_test.gd",
+      "game_command_test.gd",
+      "group_planning_reentrancy_test.gd"
+    ],
+    "gpu": [
+      "combat_group_contact_render_test.gd"
+    ]
+  }
+}

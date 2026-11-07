@@ -1,0 +1,17 @@
+{
+  "byte_size": 172,
+  "fields": {
+    "m_Name": {
+      "type": "str",
+      "value": "version"
+    },
+    "m_Script": {
+      "type": "str",
+      "value": "<version JSON already surveyed>"
+    },
+    "m_PathName": {
+      "type": "str",
+      "value": ""
+    }
+  }
+}

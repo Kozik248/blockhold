@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "passed": true,
+  "main_integrated": true,
+  "source_count": 729,
+  "auxiliary_count": 678,
+  "cpu_suites": 10,
+  "gpu_suites": 2,
+  "direct_images": 2,
+  "exact_mapping_probe_checks_each": 361,
+  "route_count_checks": 27,
+  "evidence_sha256": "201d0d3727d7dfcb39c225e2ea25a4c4f369eecd8acbe8e695d979a425e8df9b",
+  "sources_zip_sha256": "5e43f001762ad47df9d745de6e4c3b3387435f3ee1ea8a94ed0ab159708309c3",
+  "whole_plan_completed": false,
+  "whole_match_fps_verified": false,
+  "scope": "Exact AStar route and occupied-start cost selection preserved; formation preflight avoids cell-array conversion. Shared-load timings are exploratory and remain above M7 target at large groups. Original invalid first fixture preserved, not RED product evidence."
+}

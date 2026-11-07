@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "manifest_sha256": "323d13efe7932308ceaf4fec7e069c5a15617b0e102e73d99fed27caf2521cd2",
+  "reports": {
+    "reset51-pause-fit-headless.json": "6c00db8a6e87429ca347b8baf51ac8f4127cc94f098310c27cdd22f96a68b893",
+    "reset51-pause-fit-gpu.json": "476d833413e536b6427332808b2deac92dfeb7f996ee91168cb473f59158fe81"
+  },
+  "reviewed_image": {
+    "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-225712-429\\game_flow_test\\artifacts\\flow-pause-fitted.png",
+    "sha256": "f6a2f465d63c9d082502f152aba52b0defa4a2be6668ed7af934a610b1a5e295"
+  },
+  "scope": "Fitted pause card at 1280x800 via ordinary Escape, gameplay pause, real flow clicks, and save slot actions at supported UI scales. Windows builder is on earlier accepted sources."
+}

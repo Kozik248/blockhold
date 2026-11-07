@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 726,
+  "cpu_checks": 538,
+  "gpu_checks": 576,
+  "pack_entries": 390,
+  "normal_boot_frames": 12,
+  "reviewed_images": 37,
+  "visual_direct_review": 13,
+  "visual_identical_previous": 24,
+  "all_previous718_harness_preserved": true,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset44-windows726-load-population-v1\\reset44-windows726-load-population-v1.zip",
+    "sha256": "9151f3eca1ca57860ff498808a1ae515b5617800aa19f4b0e82710bf96898b23",
+    "bytes": 40527446
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset44-windows726-load-population-v1\\build-manifest.json",
+  "evidence_sha256": "2687acfa6083a61b992ee18ed4a61f962d7cdd26fd2f3ae9b817cb13d9e806f9",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

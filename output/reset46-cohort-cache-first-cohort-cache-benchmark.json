@@ -1,0 +1,28 @@
+{
+  "actors": 50,
+  "checks": 2,
+  "failures": 0,
+  "rows": [
+    {
+      "baseline_usec": 188835,
+      "reuse_usec": 30180
+    },
+    {
+      "baseline_usec": 185597,
+      "reuse_usec": 29487
+    },
+    {
+      "baseline_usec": 190540,
+      "reuse_usec": 30816
+    },
+    {
+      "baseline_usec": 194664,
+      "reuse_usec": 29074
+    },
+    {
+      "baseline_usec": 187366,
+      "reuse_usec": 30786
+    }
+  ],
+  "scope": "Isolated controlled cohort refresh timings; not FPS or whole game."
+}

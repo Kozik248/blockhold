@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "build_manifest": "output/builds/windows/reset51-windows-singleplayer-fit/build-manifest.json",
+  "build_manifest_sha256": "20d95a3067c33eeedf8d29ed4175bdd1556d911d52553387eded4047efde56f1",
+  "source_manifest": "output/reset50-result-load-fit-manifest.json",
+  "source_manifest_sha256": "5a2278ac508f48ca858778ef3a9d67955123c144ae4a37fcca1572f084cced81",
+  "source_count": 744,
+  "checks": {
+    "headless": {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-singleplayer-fit\\evidence\\smoke-headless\\result.json",
+      "sha256": "a73cca6b42c13d3f5cabd8da7caa62f216c808d1cff4b5401933ecaf64b01f9d",
+      "checks": 607
+    },
+    "gpu": {
+      "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-singleplayer-fit\\evidence\\smoke-gpu\\result.json",
+      "sha256": "b2cef9867a435773f6b52c652fb6bff2b593a7fe5ddaa6c3ee59de36433bd3ee",
+      "checks": 647
+    }
+  },
+  "pack_audit": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-singleplayer-fit\\evidence\\pack-audit.json",
+    "sha256": "1fd87954586801c3b25bf9a24214639c598452a6beea846503b3f90a16ed96d2",
+    "entry_count": 396
+  },
+  "bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-singleplayer-fit\\reset51-windows-singleplayer-fit.zip",
+    "sha256": "a9007fba49c55e5cdea006a0a8e6d17b4df60784bbc2b2208b57d8f31cc1b1d0",
+    "bytes": 40560841
+  },
+  "boot_frame_count": 12,
+  "reviewed_images": {
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-singleplayer-fit\\evidence\\smoke-gpu\\exported-game.png": "086dd4628a15daf47c492427c261b888b29345cb8d22d50019c3070bf5ee79b7",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-singleplayer-fit\\evidence\\smoke-gpu\\exported-training-menu.png": "7024f13fe5e5c08e49723d3308d64455fcea22a4654d7722ab5a2ce4de60b124",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-singleplayer-fit\\evidence\\smoke-gpu\\exported-training-details.png": "32dda88505ad48ee67625711159a50e9cb76206409a7f0da30f8bea1f78a475e",
+    "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-singleplayer-fit\\evidence\\normal-boot\\frame00000011.png": "28f28fd02ef2010e5d4e3d20c4a8e3ae0b0223e87c5fdeeb9cd33f6b53a4ae4e"
+  },
+  "smoke_image_sha256": {
+    "exported-archipelago.png": "8b401934fea5ce66ba274708e7927a3fbcb37d1246d53d4cdb751d859360a451",
+    "exported-authored-start-view-100.png": "730ffe043042fba5ec3ce8378c3f5a9a6c33659ec909c696739351a979baa0e3",
+    "exported-authored-start-view-125.png": "9d156e6b13c02621e7f09622c7b57fbdd465745df47682006aa583baeb7586e9",
+    "exported-authored-start-view-150.png": "81b5c35fb20a6522f2e163d4445872dbea5b94b4aca903080967c8528e9786f2",
+    "exported-authored-start-view-75.png": "271b6d6c64401235aa965dfd1d75cb37f22f57cfe8b0af034d174a6a69d4837a",
+    "exported-biome-editor-1.png": "7a90587b8b9e7deb2351b2e85bf834639bb4d3ee93b22620de90a9ba71fc5a98",
+    "exported-biome-editor-2.png": "c574870466d71c930e235dc1cb1a5d2f4460539122568ee3a2c1f8d3fa73d580",
+    "exported-biome-preview-1.png": "c638e91c25095b5fb25b3763dcee0bed49cc8641b9c598d1daab77e9e16e42da",
+    "exported-biome-preview-2.png": "0fece11b47218082c028f5b1f3790cc7833c301672121880bdc7cb69860a09ec",
+    "exported-biome-trial-1.png": "65875dc27243e085c5053268e6699e25ada1401efa90f3448bbccaf21fb9a4a9",
+    "exported-biome-trial-2.png": "6f68d290d2235772172c8227b7ee74c3397cc01e39cba442723f97fd03062f28",
+    "exported-brush-feedback.png": "b5252afc5cf2b495b40fc542b71884407cbfbcf842bbddc0b6045a9ce41a850b",
+    "exported-editor-playtest.png": "c7d744ed2ea47a7a9bdc04aff98b3f39343952c52ad8433e4e8faab90d5e276c",
+    "exported-editor-return.png": "74c8e1f09622ffec62d418cac8a13b059f3a86ed00c0f5d8b0f055db8e0afe2e",
+    "exported-game.png": "086dd4628a15daf47c492427c261b888b29345cb8d22d50019c3070bf5ee79b7",
+    "exported-generated-project-editor.png": "d6c1d10411d9cb864118ece52e7df9487adb9930f1a13ca6db8aad85c8514126",
+    "exported-generated-project-preview.png": "94586aa294074e8c6dd494242bce212018920becf67cddeeb01914daf96826ee",
+    "exported-generated-project-trial.png": "25357438c857bab85033a44965fe1faaff93733eb1e6415667cd083670c261f4",
+    "exported-group50-arrival-world.png": "123a189a8dd4b111e79f57768ee1c29d224cf4eb8c155f52d6946dcf930160ec",
+    "exported-group50-arrival.png": "db24b11c0c69a08bbebdbea1328867208840d20d5bd61c58816a072c8758db2d",
+    "exported-map-browser.png": "943f1791d24144a2b7017ff998a8cbfac454fa163e372b341a44a353b41b983e",
+    "exported-map-history-shortcuts.png": "22ba0df256978ea21534a960a5f93c0d47f14baf4a266841ecb962bd45565794",
+    "exported-map-preset.png": "2b7d8344f7772651b0897c6103ca73c455dad758cd30189ff647785ce53daccb",
+    "exported-material-sampler.png": "1931f896f9d1f6e9446fbfdf76c8c1cbf22583564bdef8dd7b575744bd27d68b",
+    "exported-object-preview.png": "3448b7a9b690e6ef50ea5d49e4fe21be9353689b80332257bd37f4c6724e319a",
+    "exported-project-generation-progress.png": "5070b0bbb15e0b64eebaff66185a9bb5ea038829269e78c1e492dd3844daf611",
+    "exported-project-rules-editor-1.png": "85bc6dd1f04bc32b23071afe16a0143e2d3f06f2c54fdb6ac3d43f3642b94b77",
+    "exported-project-rules-editor-3.png": "1f5be1d96253d05b07fda2f7727df1c9c0b0de13e9b410f0fb29fedbf1b3db60",
+    "exported-siege.png": "bc71e744434d8df036657e20807f3012ef8f3ca63b2e4a318877fc4d2e6cdbf7",
+    "exported-spatial-markers.png": "253c95c5b123c4b523684e2312fb6276e148795a2c2b3eed6041a25ac8b30e63",
+    "exported-spatial-preview.png": "457e3ee34886130a2497f705d805d4774dd14d43e6016b8e6f9805ddeb6971f4",
+    "exported-spatial-sculpt.png": "ca4bb3601ba1f468c6c2f6a0ea08e52432acfbba452ff3823bc498259250b37e",
+    "exported-start-failure-split.png": "da207255c3d4cfc1e88d2766d5c7816576537a5e6ad8344b261bbe1b4747b6cb",
+    "exported-start-failure-wood.png": "5123880b693a0b1762312da0e2f5255e502ba50683a8a2a6d7f755d34ed4c5d1",
+    "exported-terrain-brush.png": "682468cb7b2b7779f90f80702c377dadaa75394e10da2ba83a518b573f6afc2d",
+    "exported-terrain-editor.png": "a9bf0370c64eb676ef25fb77ecadb890d14dcc44d780ca4e3a38fe307f76b9a2",
+    "exported-training-details.png": "32dda88505ad48ee67625711159a50e9cb76206409a7f0da30f8bea1f78a475e",
+    "exported-training-menu.png": "7024f13fe5e5c08e49723d3308d64455fcea22a4654d7722ab5a2ce4de60b124"
+  },
+  "identical_to_prior_v5": [
+    "exported-biome-editor-1.png",
+    "exported-biome-editor-2.png",
+    "exported-biome-preview-1.png",
+    "exported-biome-preview-2.png",
+    "exported-brush-feedback.png",
+    "exported-editor-return.png",
+    "exported-generated-project-editor.png",
+    "exported-generated-project-preview.png",
+    "exported-group50-arrival-world.png",
+    "exported-group50-arrival.png",
+    "exported-map-history-shortcuts.png",
+    "exported-material-sampler.png",
+    "exported-object-preview.png",
+    "exported-project-generation-progress.png",
+    "exported-project-rules-editor-1.png",
+    "exported-project-rules-editor-3.png",
+    "exported-spatial-markers.png",
+    "exported-spatial-preview.png",
+    "exported-spatial-sculpt.png",
+    "exported-start-failure-split.png",
+    "exported-start-failure-wood.png",
+    "exported-terrain-brush.png",
+    "exported-terrain-editor.png"
+  ],
+  "scope": "Local Windows package for the result-screen snapshot. Four focused visual frames reviewed, all other image hashes recorded. Later authored-map and pause-fit changes are outside this package. Second computer untested."
+}

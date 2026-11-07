@@ -1,0 +1,29 @@
+[
+  {
+    "type": "Brix.NewUI.CornerMenus.MenuCalls",
+    "fields": [
+      "logger",
+      "ScreenShotDirectory",
+      "QuickSavePath",
+      "_desc",
+      "state"
+    ],
+    "methods": [
+      ".ctor",
+      "RegisterClass",
+      "TakeScreenShot",
+      "TogglePause",
+      "ToggleMainMenu",
+      "QuickSave",
+      "ToggleXRay",
+      "ToggleFogOfWar",
+      "SetFogOfWar",
+      "ToggleDebugs",
+      "ToggleMinimap",
+      "ToggleSpeedX2",
+      "lua_SetAudioDebug",
+      "lua_GetAudioDebug",
+      ".cctor"
+    ]
+  }
+]

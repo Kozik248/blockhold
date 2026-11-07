@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "integrated": false,
+  "manifest": "D:\\GoDot\\blockhold\\output\\reset47-production-mode-quantity-v2-manifest.json",
+  "manifest_sha256": "a4e8d12e1710820327bd142ad1630006bc8de681513137d946deb50cc817ddba",
+  "reports": {
+    "headless": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\production-mode-quantity-reset47\\output\\reset47-production-mode-quantity-v2-headless.json",
+      "sha256": "eecb7cbd2ee2ce15f91654dfed0d4b1797a5fef43c2d7a9917ca8b38fd39f22c",
+      "passed": 1
+    },
+    "gpu": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\production-mode-quantity-reset47\\output\\reset47-production-mode-quantity-v2-gpu.json",
+      "sha256": "760562bcbb034bab6d52005c02c431cda8ebb2641320abf73d4b6678dfe85965",
+      "passed": 4
+    }
+  },
+  "visual_review_count": 4
+}

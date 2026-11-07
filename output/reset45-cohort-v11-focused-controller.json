@@ -1,0 +1,22 @@
+{
+  "pid": 115956,
+  "started_utc": "2026-11-02T10:54:14.960014+00:00",
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\run_checkpointed_regression.py",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset45-cohort-v11-focused-manifest.json",
+    "--group",
+    "headless",
+    "--name",
+    "reset45-cohort-v11-focused",
+    "--godot",
+    "D:\\SteamLibrary\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe",
+    "--powershell",
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe"
+  ],
+  "scope": "One original focused32CPU controller; no GPU queued."
+}

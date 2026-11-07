@@ -1,0 +1,18 @@
+{
+  "pid": 126592,
+  "started_utc": "2026-11-03T01:28:44.089126+00:00",
+  "candidate_manifest": "output/reset47-cohort-unhold-broad-manifest.json",
+  "before_manifest": "output/reset47-current744-group-planning-cache-manifest.json",
+  "before_archive": "D:\\GoDot\\blockhold\\output\\reset47-main744-before-unhold.zip",
+  "files": [
+    "scripts/ai/worker_ai.gd",
+    "tests/group_arrival_lease_test.gd"
+  ],
+  "copy_completed": true,
+  "completed": true,
+  "source_count": 744,
+  "auxiliary_count": 693,
+  "manifest": "D:\\GoDot\\blockhold\\output\\reset47-current744-group-unhold-manifest.json",
+  "headless_exit_code": 0,
+  "gpu_exit_code": 0
+}

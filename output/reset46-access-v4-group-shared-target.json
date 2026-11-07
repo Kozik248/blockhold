@@ -1,0 +1,121 @@
+{
+  "access_peak": 128,
+  "actors": [
+    {
+      "cell": "(11, 0, 8)",
+      "goal": "(11, 0, 8)",
+      "id": 2,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    },
+    {
+      "cell": "(12, 0, 7)",
+      "goal": "(12, 0, 7)",
+      "id": 4,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    },
+    {
+      "cell": "(12, 0, 8)",
+      "goal": "(12, 0, 8)",
+      "id": 5,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    },
+    {
+      "cell": "(12, 0, 9)",
+      "goal": "(12, 0, 9)",
+      "id": 6,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    },
+    {
+      "cell": "(13, 0, 8)",
+      "goal": "(13, 0, 8)",
+      "id": 7,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    },
+    {
+      "cell": "(11, 0, 7)",
+      "goal": "(11, 0, 7)",
+      "id": 8,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    },
+    {
+      "cell": "(11, 0, 9)",
+      "goal": "(11, 0, 9)",
+      "id": 9,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    },
+    {
+      "cell": "(13, 0, 7)",
+      "goal": "(13, 0, 7)",
+      "id": 10,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    },
+    {
+      "cell": "(13, 0, 9)",
+      "goal": "(13, 0, 9)",
+      "id": 11,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    },
+    {
+      "cell": "(14, 0, 8)",
+      "goal": "(14, 0, 8)",
+      "id": 12,
+      "lease": "(-1, -1, -1)",
+      "moving": false,
+      "yield_for": 0
+    }
+  ],
+  "arrived": true,
+  "checks": 6,
+  "failures": 0,
+  "peak": 5,
+  "records": [
+    {
+      "actors": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cell": "(12, 0, 8)",
+      "dependencies": {
+        "2": [
+          5
+        ],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": []
+      },
+      "destinations": {
+        "2": "(11, 0, 8)",
+        "4": "(12, 0, 7)",
+        "5": "(12, 0, 8)",
+        "6": "(12, 0, 9)",
+        "7": "(13, 0, 8)"
+      },
+      "kind": 0,
+      "spread": true,
+      "version": 4
+    }
+  ],
+  "wall_msec": 21694
+}

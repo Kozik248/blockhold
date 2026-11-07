@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "total": 528,
+  "cpu": 367,
+  "gpu": 156,
+  "long": 5,
+  "reports": [
+    {
+      "group": "headless",
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\output\\reset47-cohort-final-pair-headless.json",
+      "sha256": "38cd5aa9fd3ccd8c8334fa4f5e2a8636dd9972c937bad4ee9030b3d7424f5b72",
+      "passed": 9
+    },
+    {
+      "group": "gpu",
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\output\\reset47-cohort-final-pair-gpu.json",
+      "sha256": "70d7780ca400e700a6e390f4e2e6beece53670b4ab49ad5209b5e8a204b73ca7",
+      "passed": 1
+    },
+    {
+      "group": "headless",
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\output\\reset47-cohort-final-pair-broad-headless.json",
+      "sha256": "600080ff4846b76d1d96373b488a50b818abfd82a64d73d224f433067d72d8da",
+      "passed": 29
+    },
+    {
+      "group": "gpu",
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\output\\reset47-cohort-final-pair-broad-gpu.json",
+      "sha256": "41321023204b4449cd8874f57db06ed530ba4f26e12b98ba619d388588c53d58",
+      "passed": 11
+    },
+    {
+      "group": "headless",
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\output\\reset47-native744-remaining-cpu-headless.json",
+      "sha256": "9c839657c958b9075b86b7d497319565feee726d0c8777eeb1fdd3daf6f538dc",
+      "passed": 329
+    },
+    {
+      "group": "gpu",
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\output\\reset47-native744-remaining-gpu-gpu.json",
+      "sha256": "e69676129bc15558d28f08b443d1bb2cda0139eba9f662d4bc2bb50e92b8611d",
+      "passed": 144
+    },
+    {
+      "group": "long",
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\output\\reset47-native744-remaining-long-headless.json",
+      "sha256": "04a030ae237f0f4f426f6089f7650c7b286ac1d62240bca6731320a42546bec3",
+      "passed": 5
+    }
+  ],
+  "source_archive_sha256": "3b10e70cd8c4bf0877d7cb516d0103e4351c252ba146d64d81fc4548ceda4b95",
+  "scope": "Earlier frozen final-pair fingerprint. Exact test inventory and recorded logs/image hashes verified."
+}

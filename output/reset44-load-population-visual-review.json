@@ -1,0 +1,13 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\.godot\\load-population-green-reset43\\.godot\\regression\\20261030-225655-887\\load_population_render_test\\artifacts\\load-population.png": "09120dc698b9ed23e9c761e6ce42565a3b3f9f4eb5cd513ba4d29380e7aacb8d",
+    "D:\\GoDot\\blockhold\\.godot\\load-population-green-reset43\\.godot\\regression\\20261030-225843-444\\save_slots_input_test\\artifacts\\save-slots.png": "6ac81dc33b235e8537857d648fa48fa0c2ec5fdf82ad967b14b719af40a3f564",
+    "D:\\GoDot\\blockhold\\.godot\\load-population-green-reset43\\.godot\\regression\\20261030-225928-243\\authored_start_view_render_test\\artifacts\\authored-start-view-100.png": "f0fbbf680fde8e12742542e30f08059c7174f9d53972ce124c34e5f1e05ed2b3",
+    "D:\\GoDot\\blockhold\\.godot\\load-population-green-reset43\\.godot\\regression\\20261030-225928-243\\authored_start_view_render_test\\artifacts\\authored-start-view-125.png": "094124146bbc74a81ef28841c7e64f723c523c72beee68ecd7a58981e375afd3",
+    "D:\\GoDot\\blockhold\\.godot\\load-population-green-reset43\\.godot\\regression\\20261030-225928-243\\authored_start_view_render_test\\artifacts\\authored-start-view-150.png": "3923bd428e28e63f87e768d7c45dbee8d3dfc6cb4b5485c53005082f3d90798c",
+    "D:\\GoDot\\blockhold\\.godot\\load-population-green-reset43\\.godot\\regression\\20261030-225928-243\\authored_start_view_render_test\\artifacts\\authored-start-view-75.png": "058da41f63234f60ce495375769c1e7d7dc46f3cce603ffd432b1deaebb1ca3e"
+  },
+  "directly_reviewed": 6,
+  "notes": "Actual paused native frame shows blue paid knight and matching0civilians1military. Save-slot pause controls retain presentation. All four authored75/100/125/150views directly inspected; starter island outside HUD. Large-scale starter remains small within available space, not a fullUI/wholeparty acceptance."
+}

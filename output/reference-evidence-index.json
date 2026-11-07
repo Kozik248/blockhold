@@ -6,8 +6,8 @@
   "installation_root": "D:\\SteamLibrary\\steamapps\\common\\Castle Story",
   "assembly_sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
   "sources_currently_match": true,
-  "report_count": 47,
-  "source_count": 82,
+  "report_count": 48,
+  "source_count": 84,
   "reports": [
     {
       "id": "recipes",
@@ -1251,6 +1251,27 @@
         "Brix.Engine.MondeAtlas::IsEmpty#20010208"
       ],
       "source_count": 1
+    },
+    {
+      "id": "release-identity",
+      "report": "D:\\GoDot\\blockhold\\output\\m0-installed-release-identity.json",
+      "report_sha256": "19e259c1ab0506643b5b814972cfe22c8480e7e269c9476c0e23eaa473fca965",
+      "origin": "installed_serialized_release_identity",
+      "runtime_observed": false,
+      "subject_count": 10,
+      "subjects": [
+        ".Version::.ctor",
+        ".Version::CreateFromText",
+        ".Version::GetDisplayVersion",
+        ".Version::GetSemanticVersion",
+        "Brix.NewUI.VersionDisplay.VersionTracker::.ctor",
+        "Brix.NewUI.VersionDisplay.VersionTracker::get_DisplayVersion",
+        "Brix.NewUI.VersionDisplay.VersionTracker::get_ProtocolVersion",
+        "Brix.NewUI.VersionDisplay.VersionTracker::get_SaveVersion",
+        "Brix.NewUI.VersionDisplay.VersionTracker::get_SemanticVersion",
+        "Brix.NewUI.VersionDisplay.VersionTracker::get_version"
+      ],
+      "source_count": 42
     }
   ],
   "sources": [
@@ -1439,6 +1460,10 @@
       "sha256": "c05a1af807cd151672fd30655aa7207b316e8fa40d468895afb74eb9e8e482c8"
     },
     {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level3",
+      "sha256": "26323b264164089fd390e4d716d9e42ffc68eb503f662c1523fe688b20d2a289"
+    },
+    {
       "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\level5",
       "sha256": "874c5de8f4d43bf3db32714bb5aa0802e16e68d3b748f6874e72a90b60c6f2ca"
     },
@@ -1465,6 +1490,10 @@
     {
       "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\sharedassets20.assets",
       "sha256": "6b5eff942efabaaa63557f40324289cdbce76de90a155cb34f366c518ae6b63d"
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\sharedassets3.assets",
+      "sha256": "6cdf58becffbdceb6300bb2280d2d8b6e25d2c682cbfc20a517d7a3fc76ab4e1"
     },
     {
       "path": "D:\\SteamLibrary\\steamapps\\common\\Castle Story\\Castle Story_Data\\sharedassets8.assets",

@@ -1,0 +1,6 @@
+{
+  "old_sha256": "e066232fd39250bbacbb3a4faba99c9a05b1f1ebba342e4bb77753bff18ab65b",
+  "new_sha256": "7e199013619ceba048ae03f4a8b08bcc20f871721e991f57dddccb3ff588d5a2",
+  "old_harness_preserved_exactly": true,
+  "scope": "Only one awaited call appended before existing finish plus new controlled group function. Every old722-era assertion retained, new compiled50 physical/file checkpoint coverage. Not yet executed."
+}

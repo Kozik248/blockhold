@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "manifest_sha256": "3bf02d2d55640da2f98710ce5fa91d64f0ceb6f21d844475053eab4da148ba36",
+  "reports": {
+    "reset50-sandbox-status-headless.json": "651f400f62f3da3805cd578e23bcec2039f57e7d11b2edb65233e30da651ab77",
+    "reset50-sandbox-status-gpu.json": "6f42cbf5fcb529293277251edbed9c5cd50143b814000470e174465aa1bcf91c"
+  },
+  "reviewed_images": {
+    "session-invasion.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-215903-025\\game_session_test\\artifacts\\session-invasion.png",
+      "sha256": "db1890aed15b61d19ae350f33bef157e3aa90b2b8f02bbe34ac70e280365b54a"
+    },
+    "session-sandbox.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-215903-025\\game_session_test\\artifacts\\session-sandbox.png",
+      "sha256": "6ccb4a1695a8fd141b10c9891fbf2528175a493d448ecff469c0ea3d92765a67"
+    }
+  },
+  "scope": "Actual Sandbox and Invasion HUD at 1280x800. Separately, two verbose Training runs did not reproduce ObjectDB exit warning.",
+  "training_diagnostic_logs": {
+    "output\\reset50-training-objectdb\\headless.log": "eb7cedb70f268a6d17eebedcce6fb27754ac1b3c83a1c6256121b20d809c1753",
+    "output\\reset50-training-objectdb\\gpu.log": "498934ad1e718e01869c1f76fa8c2d9336cbdf3f78af305271659b4029d3ed2e"
+  }
+}

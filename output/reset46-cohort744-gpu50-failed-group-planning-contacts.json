@@ -1,0 +1,44 @@
+[
+  {
+    "contacts": [
+      {
+        "collider": "/root/Main/VoxelWorldManager/Chunk/StaticBody3D",
+        "depth": 0.00103664409834892,
+        "normal": "(0.0, 1.0, 0.0)",
+        "position": "(11.58428, 1.0, 6.5)"
+      },
+      {
+        "collider": "/root/Main/VoxelWorldManager/Chunk/StaticBody3D",
+        "depth": 0.00106251239776611,
+        "normal": "(0.0, 1.0, 0.0)",
+        "position": "(11.59131, 1.0, 6.5)"
+      }
+    ],
+    "id": 28,
+    "local_position": "(19.59991, 1.000877, 14.5)",
+    "target_surface": "(20.5, 1.0, 14.5)",
+    "velocity": "(1.499999, 0.0, 0.0)",
+    "waypoint_index": 0,
+    "waypoints": [
+      "(12.5, 1.0, 6.5)"
+    ]
+  },
+  {
+    "contacts": [
+      {
+        "collider": "/root/Main/VoxelWorldManager/Chunk/StaticBody3D",
+        "depth": 0.00103670358657837,
+        "normal": "(0.0, 1.0, 0.0)",
+        "position": "(11.49999, 1.0, 5.5)"
+      }
+    ],
+    "id": 29,
+    "local_position": "(19.49999, 1.000877, 13.5)",
+    "target_surface": "(19.5, 1.0, 13.5)",
+    "velocity": "(0.0, 0.0, 0.0)",
+    "waypoint_index": 1,
+    "waypoints": [
+      "(11.5, 1.0, 5.5)"
+    ]
+  }
+]

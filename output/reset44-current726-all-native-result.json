@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "report": ".godot\\current726-headless-reset44\\output\\reset44-current726-headless.json",
+      "selected": 355,
+      "passed": 355,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current726-gpu-reset44\\output\\reset44-current726-gpu.json",
+      "selected": 153,
+      "passed": 153,
+      "failed": 0,
+      "source_changed": false
+    },
+    {
+      "report": ".godot\\current726-headless-reset44\\output\\reset44-current726-long-headless.json",
+      "selected": 5,
+      "passed": 5,
+      "failed": 0,
+      "source_changed": false
+    }
+  ],
+  "total": 513,
+  "failed": 0,
+  "sources": 726,
+  "scope": "All registered native CPU/GPU/long suites of frozen726; not export or natural full-party acceptance, not whole plan.",
+  "evidence_sha256": "2e7fdca646334805b7f2c5634ad05f2b1b1cd78a5b41e5f281b94e3acc0c35f2",
+  "whole_plan_completed": false
+}

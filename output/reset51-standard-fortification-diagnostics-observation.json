@@ -1,0 +1,45 @@
+{
+  "completed": true,
+  "checkpoint_sha256": "ae3b80f4631c363489e4e43925e5435b71d769a54ea4a13f4e876afd54fd8506",
+  "source_manifest_sha256": "323d13efe7932308ceaf4fec7e069c5a15617b0e102e73d99fed27caf2521cd2",
+  "result": ".godot/standard-fortification-diagnostics-reset51/output/result.json",
+  "result_sha256": "e7f3c0adcee66b1994318d65b5eb498fd901039e2cc0b6a51967b48a853e8cd4",
+  "native": ".godot/standard-fortification-diagnostics-reset51/output/fortification-observe.json",
+  "native_sha256": "41f2959a88c6c5454c97522ea372dd02a2cb0ab51fb9f913c1eebb2dac44f470",
+  "earlier_unbuilt_observation": "output/reset51-standard-fortification-observation.json",
+  "placed": [
+    {
+      "cell": "(36, 40, 61)",
+      "time": 411.449999999954
+    },
+    {
+      "cell": "(36, 40, 62)",
+      "time": 418.316666666615
+    }
+  ],
+  "built": [
+    {
+      "cell": "(36, 40, 61)",
+      "time": 418.316666666615
+    },
+    {
+      "cell": "(36, 40, 62)",
+      "time": 421.966666666612
+    }
+  ],
+  "wave2_first_observed_seconds": 451.949999999918,
+  "outcome": "DEFEAT",
+  "defeat_seconds": 541.799999999836,
+  "completed_waves": 1,
+  "defeated": 2,
+  "spawned": 6,
+  "checks": 46,
+  "failed_checks": 1,
+  "samples": "D:\\GoDot\\blockhold\\.godot\\standard-fortification-diagnostics-reset51\\output\\construction-observations.json",
+  "samples_sha256": "73727709dc0836bd470b27369b4d365655330f7e9994cd55b7b179c67dce2b2d",
+  "sample_count": 66,
+  "snapshot": "D:\\GoDot\\blockhold\\.godot\\standard-fortification-diagnostics-reset51\\output\\accepted-wall-plan.var",
+  "snapshot_sha256": "e970aa39e77b5df27866fac9dcf61874b9504bf5e0b48dbc8413918dcd275b3f",
+  "log_sha256": "109a2f0067f7f4ee531a4918c6ed8a77560aba05ff87fbd996165ff5f581c33a",
+  "scope": "One CPU replay of ordinary construction. Both blocks consumed available stone and were completed before the second wave. The crystal still fell. Earlier failed construction was not reproduced and its cause is unknown."
+}

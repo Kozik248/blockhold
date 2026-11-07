@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "source_files_and_original_test_results_unchanged": true,
+  "prior_inventory_restored_from_verified_archive": "output/reset44-load-population-evidence.zip",
+  "prior_inventory_sha256": "e6826c463c79fa62f480794ebf3529d1db47370ba058ad0f27073a669cbfd60a",
+  "correct_inventory": "output\\reset44-current728-native-inventory.json",
+  "correct_inventory_sha256": "f8e3231196fe47e50a1332f28ac415b492431a2795ec6109ac63ef29f73fa3ba",
+  "incorrect_inventory_preserved": "output\\reset44-minimap-initial-inventory-before-repair.json",
+  "cause": "Acceptance adapter retained previous inventory path/test names and stale auxiliary count; no simulator/test assertion changed.",
+  "correct_counts": {
+    "source_count": 728,
+    "auxiliary_count": 677,
+    "headless": 356,
+    "gpu": 154,
+    "long": 5,
+    "total": 515
+  }
+}

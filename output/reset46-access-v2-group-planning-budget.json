@@ -1,0 +1,19 @@
+{
+  "actors": 50,
+  "checks": 41,
+  "failures": 0,
+  "input_queries": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "peak_access_nodes": 128,
+  "peak_advance_queries": 8,
+  "scope": "Controlled actual commands/SaveLoad/route preparation on24x24 terrain, plus engineering military roles. Query budget is own work cap, not reference balance, natural economy, full battle or FPS."
+}

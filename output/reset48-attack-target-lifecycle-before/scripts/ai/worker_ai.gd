@@ -1,0 +1,2261 @@
+class_name WorkerAI
+extends CharacterBody3D
+const Regeneration = preload("res://scripts/combat/unit_regeneration.gd")
+var _regeneration: Dictionary = Regeneration.create()
+const HealthValues = preload("res://scripts/combat/unit_health_values.gd")
+const DamageProfile = preload("res://scripts/combat/unit_damage_profile.gd")
+var _damage_profile: Dictionary = DamageProfile.create()
+var faction_id: int = Faction.Id.PLAYER
+
+const Catalog = preload("res://scripts/economy/block_catalog.gd")
+const EquipmentCommands = preload("res://scripts/ai/worker_equipment.gd")
+const Equipment = preload("res://scripts/economy/equipment_catalog.gd")
+const MeleeCombat = preload("res://scripts/ai/worker_melee_combat.gd")
+const Targeting = preload("res://scripts/ai/worker_targeting.gd")
+const HumanoidRig = preload("res://scripts/system/humanoid_visual_rig.gd")
+const _SELECTION_RING_SCENE := preload("res://scenes/selection_ring.tscn")
+const Orders = preload("res://scripts/combat/unit_order.gd")
+const Tutorial = preload("res://scripts/system/tutorial_progress.gd")
+const WorkerRole = preload("res://scripts/ai/worker_role.gd")
+const MarkerTracker = preload("res://scripts/ai/worker_marker_tracker.gd")
+const WorkerOrders = preload("res://scripts/ai/worker_orders_execution.gd")
+const CraftingExecution = preload("res://scripts/ai/worker_crafting_execution.gd")
+var unit_order := Orders.create()
+var automatic_targeting := true
+var _preserve_move_on_graph := false
+var _traffic_retry := 0.0
+var _traffic_waited := 0.0
+var _traffic_waiting := false
+var _traffic_resume_goal := Vector3i(-1,-1,-1)
+var _traffic_yield_for := 0
+var _traffic_yield_cell := Vector3i(-1,-1,-1)
+var _traffic_yield_seen := false
+var _storage_blocked_time := 0.0
+var _storage_waiting_for_clearance := false
+var _order_retry := 0.0
+## PoC ruchu po grafie. Origin = stopy; kapsułka zajmuje < 2 m wysokości.
+## Ruch przez CharacterBody3D; wspólny motor schodów i swobodnego spadania.
+
+signal movement_cancelled(reason: String)
+signal destination_reached(cell: Vector3i)
+signal status_changed(message: String)
+signal health_changed(current: float, maximum: float)
+signal role_changed(new_role: int)
+signal died
+
+const VisualFeedback = preload("res://scripts/system/unit_visual_feedback.gd")
+const SpatialAudio = preload("res://scripts/system/audio_manager.gd")
+const PollingSchedule = preload("res://scripts/ai/ai_polling_schedule.gd")
+const Locomotion = preload("res://scripts/ai/agent_locomotion.gd")
+const MOVEMENT_WATCHDOG_SECONDS := 1.0
+const MOVEMENT_WATCHDOG_DISTANCE := 0.1
+
+@export_range(0.1, 10.0) var move_speed := 1.5
+@export var autonomy_enabled := false
+@export var max_health: float = 100.0
+@export var knight_damage := 25
+@export var knight_attack_seconds := 1.5
+@export var knight_sense_radius := 8.0
+@export_range(1, 60, 1) var ai_tick_interval := 12
+@export var kill_z := -30.0
+@export_group("Visual feedback")
+@export_range(0.0, 0.2, 0.005) var walk_bob_height := 0.065
+@export_range(0.1, 6.0, 0.1) var walk_steps_per_second := 2.4
+@export_range(0.0, 30.0, 1.0) var work_tilt_degrees := 12.0
+@export_range(0.1, 2.0, 0.05) var work_cycle_seconds := 0.5
+
+enum Role { CIVILIAN = 0, KNIGHT = 1, ARCHER = 2, HALBERDIER = 3, ARBALIST = 4, ALCHEMIST = 5, ARTIFICER = 6 }
+enum State { IDLE, MOVING_TO_TASK, WORKING, HAULING, FETCHING_RESOURCE, FLEEING,
+	EQUIPPING, GUARDING, INTERCEPTING, IN_COMBAT, DEAD, FALLING, MARKER_WAITING, DIRECT_MOVE }
+const Loadout = preload("res://scripts/economy/equipment_loadout.gd")
+var _equipment_loadout: Dictionary = {}
+var _equipment_base_maximum := 0.0
+var _ranged_remaining := 0.0
+const RangedCombat = preload("res://scripts/ai/worker_ranged_combat.gd")
+var equipment_resource_id := 0
+var role: Role = Role.CIVILIAN:
+	set(value):
+		role = value
+		if role == Role.CIVILIAN:
+			equipment_resource_id = 0
+			_equipment_loadout.clear()
+var health: float = 100.0
+## Zaznaczenie i bezpośredni rozkaz są lokalnym stanem interfejsu, bez zapisu.
+var is_selected := false
+var _selection_visual: MeshInstance3D
+var state: State = State.IDLE:
+	set(value):
+		state = value
+		_sync_work_animation()
+var _feedback: VisualFeedback
+var current_task: Dictionary = {}
+var carried_resource_id: int = 0
+var carried_material: Catalog.BlockType = Catalog.BlockType.AIR:
+	set(value):
+		carried_material = value
+		if value == Catalog.BlockType.AIR:
+			carried_resource_id = 0
+var _tasks: TaskManager
+var _warehouse := Vector3i(-1, -1, -1)
+var _build_pickup := Vector3i(-1, -1, -1)
+var _poll_time := 0.0
+var _work_time := 0.0
+var _craft_work_units := 0
+var _craft_cycle_phase := 0.0
+const RecipeWorkCycle = preload("res://scripts/economy/recipe_work_cycle.gd")
+var _skipped_tasks: Dictionary = {}
+var _retry_round_time := 0.0
+var _carry_visual: MeshInstance3D
+var _committing_build := false
+var _chopping_tree := false
+var _home_crystal: Node3D
+var _threat_scan_time := 0.0
+var _flee_retry_time := 0.0
+var _panic_enemies: Dictionary = {} # WeakRef: panika trwa do zniknięcia zagrożenia.
+var _equip_rack: WeakRef
+var _knight_target: WeakRef
+var _knight_scan_time := 0.0
+var _intercept_time := 0.0
+var _combat_time := 0.0
+
+var current_cell := Vector3i.ZERO
+var is_moving := false
+var last_interrupt_reason := ""
+var _pathfinder: VoxelPathfinder
+var _world: Node3D
+var _path: Array[Vector3i] = []
+var _path_index := 1
+var _waypoints: Array[Vector3] = []
+var _waypoint_index := 0
+var _segment_to := Vector3i.ZERO
+var _at_anchor := true
+var _returning_to_anchor := false
+var _return_support := Vector3i.ZERO # Original live destination of a retraced step.
+var _occupancy_revision := 0
+var _restored_cargo_pending := false
+var _restored_step_pending := false
+var _ai_poll_slot := PollingSchedule.claim_slot()
+var _selected_intercept_cell := Vector3i(-1, -1, -1)
+var _contact_initialized := false
+var _movement_watchdog_time := 0.0
+var _movement_watchdog_position := Vector3.ZERO
+## Przydział do flagi jest oddzielny od pojedynczego MINE/HAUL i ręczny.
+## Nie zapisujemy rezerwacji: po odczycie ekipa czeka na nowy rozkaz PPM.
+var _assigned_marker: WeakRef
+var _auto_marker_assignment := false
+var _auto_marker_cooldowns: Dictionary = {}
+var _marker_revision := -1
+var _marker_mine_task_id := -1
+var _marker_spawn_pending := false
+var _marker_navigation_waiting := false
+var _marker_navigation_state: State = State.IDLE
+var _marker_retry_time := 0.0
+var _build_exit_cache: Dictionary = {}
+var _build_access_failure: Dictionary = {} # Transient evidence from actual planning, never saved.
+var _marker_excluded_cells: Array[Vector3i] = []
+## Liczniki diagnostyczne; nie są częścią zapisu stanu gry.
+var polling_metrics := {"task_polls": 0, "threat_scans": 0, "knight_scans": 0,
+	"path_queries": 0, "intercept_plans": 0}
+
+
+## Zapis zawiera fizyczny ładunek, ale nie zawiera zadania ani rezerwacji.
+## Checkpoint obejmuje tylko rozpoczęty krok, aby odczyt nie teleportował
+## jednostki ze środka schodka do środka poprzedniego kafelka.
+func serialize() -> Dictionary:
+	var record := {
+		"position": global_position, "transform": global_transform,
+		"cell": current_cell, "role": int(role), "health": HealthValues.save_number(health),
+		"max_health": HealthValues.save_number(max_health), "carried_material": carried_material,
+		"autonomy_enabled": autonomy_enabled, "automatic_targeting": automatic_targeting,
+		"work_cycle_seconds": work_cycle_seconds,
+		"falling": state == State.FALLING, "velocity": velocity,
+		"segment": {
+			"at_anchor": _at_anchor, "target": _segment_to,
+			"waypoints": _waypoints.duplicate(), "waypoint_index": _waypoint_index,
+			"returning": _returning_to_anchor, "return_support": _return_support,
+		},
+	}
+	if carried_material > Catalog.BlockType.AIR:
+		record.carried_resource_id = get_carried_resource_id()
+	record.equipment_resource_id = get_equipment_resource_id()
+	record.equipment_key = get_equipment_loadout().key if WorkerRole.is_military(role) and health > 0 else ""
+	if WorkerRole.is_ranged(role) and health > 0: record.ranged_cooldown_remaining = _ranged_remaining
+	if not _equipment_loadout.is_empty() and _equipment_loadout.key != Equipment.KNIGHT_KEY:
+		record.equipment_loadout = get_equipment_loadout()
+	if _equipment_base_maximum > 0.0:
+		record.equipment_health = {"version":1,"base_maximum":HealthValues.save_number(_equipment_base_maximum),"bonus":Equipment.health_bonus_for(_equipment_loadout)}
+	var order := unit_order.duplicate(true)
+	if _traffic_resume_goal.x >= 0 and state == State.IDLE and order.kind == Orders.Kind.AUTO:
+		order = Orders.create(Orders.Kind.MOVE,_traffic_resume_goal)
+	if order.kind == Orders.Kind.ATTACK and not _valid_enemy(_world.resolve_entity(order.target_id)):
+		order = Orders.create()
+	record.unit_order = order
+	if not _damage_profile.resistances.is_empty(): record.damage_profile = get_damage_profile()
+	if _regeneration.rate > 0.0: record.regeneration = _regeneration.duplicate(true)
+	return record
+
+
+func get_equipment_resource_id() -> int:
+	if not WorkerRole.is_military(role) or health <= 0: return 0
+	if role != Role.KNIGHT:
+		return Loadout.weapon_id(_equipment_loadout) if Loadout.valid_owned(_equipment_loadout) else 0
+	equipment_resource_id = _world.reserve_resource_id(equipment_resource_id)
+	return equipment_resource_id
+
+
+func get_equipment_loadout() -> Dictionary:
+	if not WorkerRole.is_military(role): return Loadout.create(Equipment.KNIGHT_KEY)
+	if not _equipment_loadout.is_empty(): return _equipment_loadout.duplicate(true)
+	if role != Role.KNIGHT: return Loadout.create(Equipment.key_for_role(role))
+	var id := equipment_resource_id
+	if id <= 0 and health > 0: id = get_equipment_resource_id()
+	return Loadout.create(Equipment.KNIGHT_KEY,[{"slot":"weapon","item":"sword","resource_id":id}] if id > 0 else [])
+
+
+func get_carried_resource_id() -> int:
+	if carried_material == Catalog.BlockType.AIR:
+		return 0
+	carried_resource_id = _world.reserve_resource_id(carried_resource_id)
+	return carried_resource_id
+
+
+## Wywołaj po configure/configure_tasks/configure_threats, przy zatrzymanej
+## symulacji. Materiał pozostaje przypięty do kapsułki; po odczycie wróci
+## do zwykłej logistyki, zamiast próbować wznowić nieistniejące zadanie.
+func deserialize(data: Dictionary) -> void:
+	_equipment_base_maximum = float(data.get("equipment_health",{}).get("base_maximum",0.0))
+	_regeneration = data.get("regeneration",Regeneration.create()).duplicate(true)
+	_damage_profile = DamageProfile.create()
+	if DamageProfile.valid(data.get("damage_profile")): _damage_profile = data.damage_profile.duplicate(true)
+	clear_assignment()
+	unit_order = data.get("unit_order", Orders.create()).duplicate(true)
+	_order_retry = 0.0
+	current_cell = data.get("cell", current_cell)
+	_segment_to = current_cell
+	max_health = maxf(1.0, float(data.get("max_health", max_health)))
+	health = clampf(float(data.get("health", max_health)), 0.0, max_health)
+	role = int(data.get("role", 0)) as Role
+	equipment_resource_id = int(data.get("equipment_resource_id", 0)) if WorkerRole.is_military(role) and health > 0 else 0
+	_equipment_loadout = data.get("equipment_loadout",{}).duplicate(true) if WorkerRole.is_military(role) and health > 0 else {}
+	if WorkerRole.is_military(role) and health > 0: get_equipment_resource_id()
+	autonomy_enabled = bool(data.get("autonomy_enabled", autonomy_enabled))
+	automatic_targeting = bool(data.get("automatic_targeting", true))
+	work_cycle_seconds = float(data.get("work_cycle_seconds",0.5))
+	var saved_transform: Transform3D = data.get("transform", global_transform)
+	global_transform = saved_transform
+	global_position = data.get("position", saved_transform.origin)
+	velocity = Vector3.ZERO
+	is_moving = false
+	_path.clear()
+	_waypoints.clear()
+	_at_anchor = true
+	_returning_to_anchor = false
+	_occupancy_revision = _pathfinder.occupancy_revision
+	carried_material = int(data.get("carried_material", Catalog.BlockType.AIR)) as Catalog.BlockType
+	if not BlockCatalog.is_resource_material(carried_material):
+		carried_material = Catalog.BlockType.AIR
+	carried_resource_id = int(data.get("carried_resource_id", 0)) if carried_material > Catalog.BlockType.AIR else 0
+	if carried_material > Catalog.BlockType.AIR:
+		get_carried_resource_id()
+	_restored_cargo_pending = carried_material > Catalog.BlockType.AIR
+	if carried_material > Catalog.BlockType.AIR and is_instance_valid(_carry_visual):
+		_show_carried_resource()
+	_apply_role_visual()
+	visible = health > 0
+	_ranged_remaining = float(data.get("ranged_cooldown_remaining", 0.0))
+	state = State.GUARDING if WorkerRole.is_military(role) else State.IDLE
+	if health == 0:
+		state = State.DEAD
+	_restore_step(data.get("segment", {}))
+	_contact_initialized = false
+	if bool(data.get("falling", false)) and health > 0:
+		state = State.FALLING
+		velocity.y = minf(0.0, Vector3(data.get("velocity", Vector3.ZERO)).y)
+		is_moving = false
+		_path.clear()
+		_waypoints.clear()
+		_at_anchor = true
+		_restored_step_pending = false
+	_poll_time = 0.0
+	role_changed.emit(role)
+	health_changed.emit(health, max_health)
+
+
+func _restore_step(segment: Dictionary) -> void:
+	_restored_step_pending = false
+	if health == 0 or bool(segment.get("at_anchor", true)):
+		return
+	var points: Array = segment.get("waypoints", [])
+	var index := int(segment.get("waypoint_index", 0))
+	var target: Vector3i = segment.get("target", current_cell)
+	if points.is_empty() or index < 0 or index >= points.size():
+		return
+	_at_anchor = false
+	_segment_to = target
+	_returning_to_anchor = bool(segment.get("returning", false))
+	_return_support = segment.get("return_support", target)
+	_waypoints.assign(points)
+	_waypoint_index = index
+	if not _returning_to_anchor and not _pathfinder.can_step(current_cell, target, true):
+		# Zapis może utrwalić anulowany krok. Cofamy tylko faktycznie przebyty
+		# fragment, tą samą drogą co przy zajęciu palety podczas marszu.
+		if not _pathfinder._is_walkable_support(current_cell):
+			return
+		var reverse: Array[Vector3] = []
+		for i in range(index - 1, -1, -1):
+			reverse.append(_waypoints[i])
+		reverse.append(_world.to_global(_pathfinder.surface_position(current_cell)))
+		_waypoints = reverse
+		_waypoint_index = 0
+		_return_support = target
+		_segment_to = current_cell
+		_returning_to_anchor = true
+	_path.assign([current_cell] if _returning_to_anchor else [current_cell, _segment_to])
+	_path_index = 0 if _returning_to_anchor else 1
+	is_moving = true
+	_restored_step_pending = true
+
+
+func _recover_restored_cargo() -> void:
+	if _pathfinder._ordinary_pending: return # Zachowaj ładunek, gdy przejścia jeszcze nie przyjmują A*.
+	_restored_cargo_pending = false
+	if carried_material <= Catalog.BlockType.AIR:
+		return
+	if WorkerRole.is_military(role):
+		abort_task("Odzyskany ładunek odkładam przed powrotem do obrony.")
+		return
+	_warehouse = _select_warehouse(_planning_start(), carried_material)
+	if _warehouse.x < 0:
+		if assigned_marker() != null:
+			state = State.HAULING
+			if _wait_for_marker_storage(): return
+			if not _world.get_warehouse().is_active():
+				# Bootstrap: make the exact old cargo available to global BUILD,
+				# retaining the restored crew rather than aborting its intent.
+				var material := carried_material
+				var logical_id := get_carried_resource_id()
+				carried_material = Catalog.BlockType.AIR
+				carried_resource_id = 0
+				_world.spawn_resource_with_id(material, global_position + Vector3.UP * 0.4, logical_id)
+				_carry_visual.hide()
+				state = State.MARKER_WAITING
+				_poll_time = 0.5
+				return
+		abort_task("Odczyt: brak wolnego magazynu — odkładam zachowany ładunek.")
+		return
+	state = State.HAULING
+	if not move_to(_warehouse_access()):
+		abort_task("Odczyt: droga do magazynu niedostępna — odkładam ładunek.")
+
+
+func _ready() -> void:
+	_feedback = VisualFeedback.new()
+	_feedback.name = "VisualFeedback"
+	add_child(_feedback)
+	_feedback.configure(self)
+	_feedback.work_stroke.connect(_on_work_stroke)
+	_create_selection_indicator()
+	_sync_work_animation()
+
+
+
+func _create_selection_indicator() -> void:
+	# Osobny rodzic chroni pierścień przed bobbingiem i pochyleniem modeli
+	# w UnitVisualFeedback. Nie dodajemy ani kolidera, ani maski nawigacji.
+	var holder := Node3D.new()
+	holder.name = "SelectionIndicator"
+	add_child(holder)
+	_selection_visual = _SELECTION_RING_SCENE.instantiate() as MeshInstance3D
+	_selection_visual.name = "Ring"
+	_selection_visual.visible = is_selected
+	holder.add_child(_selection_visual)
+
+
+func set_selected(value: bool) -> void:
+	is_selected = value and is_alive()
+	if is_instance_valid(_feedback): _feedback.set_health_selected(is_selected)
+	if is_instance_valid(_selection_visual):
+		_selection_visual.visible = is_selected
+
+
+## Rozkaz RTS zastępuje zadanie, flagę, przezbrajanie, panikę i walkę.
+## move_to zachowuje już rozpoczęty fizyczny krok, więc nowy rozkaz nie
+## teleportuje jednostki ani nie omija schodów/ścian. False = brak drogi
+## lub jednostka martwa/spadająca; anulowane zadanie nie zostaje wznowione.
+func command_direct_move(target_cell: Vector3i) -> bool:
+	return _command_direct_move(target_cell)
+
+
+func _command_direct_move(target_cell: Vector3i, prepared: Array[Vector3i] = [],
+		still_current: Callable = Callable(), prepared_revision: int = -1) -> bool:
+	if not is_alive() or state == State.FALLING or not is_instance_valid(_world) \
+			or not is_instance_valid(_pathfinder):
+		return false
+	# Także pracownik sterowany ręcznie, bez configure_tasks, musi zwolnić
+	# DIRECT_MOVE przy zmianie grafu lub utracie podłoża.
+	if not movement_cancelled.is_connected(abort_task):
+		movement_cancelled.connect(abort_task)
+	abort_task("Rozkaz gracza — przerywam pracę i odkładam ładunek.")
+	if still_current.is_valid() and not still_current.call(): return false
+	_panic_enemies.clear()
+	_threat_scan_time = 0.0
+	_flee_retry_time = 0.0
+	_intercept_time = 0.0
+	_selected_intercept_cell = Vector3i(-1, -1, -1)
+	_work_time = 0.0
+	_warehouse = Vector3i(-1, -1, -1)
+	_build_pickup = Vector3i(-1, -1, -1)
+	state = State.DIRECT_MOVE
+	unit_order = Orders.create(Orders.Kind.MOVE, target_cell)
+	var moved := move_to(target_cell) if prepared.is_empty() else (prepared_revision < 0 or _pathfinder.graph_revision == prepared_revision) and _install_route(target_cell, prepared.duplicate(), true)
+	if still_current.is_valid() and not still_current.call(): return false
+	if not moved:
+		unit_order = Orders.create()
+		state = State.IDLE
+		_poll_time = 0.5
+		status_changed.emit("Rozkaz ruchu: cel niedostępny.")
+		return false
+	if state == State.DIRECT_MOVE:
+		status_changed.emit("DIRECT_MOVE: idę do %s." % target_cell)
+	return true
+
+
+## PPM na flagę przełącza cywila z logistyki/ruchu do jej podzadań.
+## Walidacja PRZED abort_task chroni stary rozkaz przed kliknięciem martwej,
+## obcej lub usuwanej flagi. Rozpoczęty krok nadal kończy motor move_to.
+func command_assign_marker(marker: TaskMarker3D) -> bool:
+	if not is_inside_tree() or is_queued_for_deletion() or not is_alive() \
+			or role != Role.CIVILIAN or state == State.FALLING \
+			or not is_instance_valid(_world) or not is_instance_valid(_pathfinder) \
+			or not is_instance_valid(_tasks) or not is_instance_valid(marker) \
+			or not marker.is_inside_tree() or marker.is_queued_for_deletion() \
+			or marker._world != _world or marker._manager != _tasks \
+			or marker not in _tasks.get_markers():
+		return false
+	if assigned_marker() == marker:
+		_auto_marker_assignment = false # Ręczny PPM przejmuje już przypisanego cywila.
+		return true
+	if not marker.can_accept_workers([self]): return false
+	abort_task("Rozkaz flagi — przerywam pracę i odkładam ładunek.")
+	unit_order = Orders.create()
+	_panic_enemies.clear()
+	_threat_scan_time = 0.0
+	_flee_retry_time = 0.0
+	_intercept_time = 0.0
+	_selected_intercept_cell = Vector3i(-1, -1, -1)
+	_work_time = 0.0
+	_warehouse = Vector3i(-1, -1, -1)
+	_build_pickup = Vector3i(-1, -1, -1)
+	state = State.IDLE
+	_poll_time = 0.0
+	if not _tasks.assign_marker(self, marker):
+		return false
+	_attach_marker(marker)
+	# Ręczny rozkaz włącza pełny cykl MINE -> własny HAUL także dla jednostki,
+	# której autonomia była wyłączona przed zaznaczeniem przez gracza.
+	autonomy_enabled = true
+	_claim_marker_work()
+	return assigned_marker() == marker
+
+
+func command_stop() -> bool:
+	if not is_alive() or state == State.FALLING:
+		return false
+	var anchor := _planning_start()
+	command_direct_move(anchor) # Kończymy rozpoczęty krok, zamiast teleportować.
+	unit_order = Orders.create(Orders.Kind.STOP, anchor)
+	status_changed.emit("STOP: czekam na nowy rozkaz.")
+	return true
+
+
+func _command_group_stop(still_current: Callable = Callable()) -> bool:
+	if not is_alive() or state == State.FALLING: return false
+	var anchor := _planning_start()
+	var route: Array[Vector3i] = [anchor]
+	_command_direct_move(anchor, route, still_current)
+	if still_current.is_valid() and not still_current.call(): return false
+	unit_order = Orders.create(Orders.Kind.STOP, anchor)
+	status_changed.emit("STOP: czekam na przygotowanie rozkazu grupy.")
+	return true
+
+
+func _command_prepared_group_order(kind: int, target: Vector3i, route: Array[Vector3i],
+		revision: int, start: Vector3i, route_hash: int, still_current: Callable) -> bool:
+	if faction_id != Faction.Id.PLAYER or kind not in [Orders.Kind.MOVE, Orders.Kind.DEFEND, Orders.Kind.ATTACK_MOVE] \
+			or kind != Orders.Kind.MOVE and not WorkerRole.is_military(role) \
+			or _pathfinder._ordinary_pending or _pathfinder.graph_revision != revision \
+			or _planning_start() != start or route.is_empty() or route[0] != start \
+			or route.back() != target or route.hash() != route_hash: return false
+	if not still_current.call() or not _command_direct_move(target, route, still_current, revision): return false
+	if not still_current.call(): return false
+	if kind == Orders.Kind.DEFEND:
+		unit_order = Orders.create(Orders.Kind.DEFEND, target)
+		_world.record_tutorial_goal(self, Tutorial.Goal.DEFENSE)
+		status_changed.emit("Obrona: pilnuję punktu %s." % target)
+	elif kind == Orders.Kind.ATTACK_MOVE: unit_order = Orders.create(Orders.Kind.ATTACK_MOVE, target)
+	return true
+
+
+func command_hold_position() -> bool:
+	if not WorkerRole.is_military(role) or not command_stop():
+		return false
+	unit_order = Orders.create(Orders.Kind.HOLD, _planning_start())
+	_world.record_tutorial_goal(self, Tutorial.Goal.DEFENSE)
+	status_changed.emit("Trzymaj pozycję: walczę w zasięgu, bez pościgu.")
+	return true
+
+
+func command_defend(anchor: Vector3i) -> bool:
+	if not WorkerRole.is_military(role) or not command_direct_move(anchor):
+		return false
+	unit_order = Orders.create(Orders.Kind.DEFEND, anchor)
+	_world.record_tutorial_goal(self, Tutorial.Goal.DEFENSE)
+	status_changed.emit("Obrona: pilnuję punktu %s." % anchor)
+	return true
+
+
+func command_attack(enemy: Node3D) -> bool:
+	if not is_alive() or state == State.FALLING or not WorkerRole.is_military(role) or not _valid_enemy(enemy):
+		return false
+	if not _pathfinder._ordinary_pending and not CombatRules.can_melee(self, enemy) \
+			and not Targeting.has_attack_route(self, enemy):
+		status_changed.emit("Cel ataku jest niedostępny.")
+		return false
+	command_stop()
+	unit_order = Orders.create(Orders.Kind.ATTACK, Vector3i.ZERO, _world.get_entity_id(enemy))
+	return true
+
+
+func command_attack_move(target: Vector3i) -> bool:
+	if not WorkerRole.is_military(role) or not command_direct_move(target):
+		return false
+	unit_order = Orders.create(Orders.Kind.ATTACK_MOVE, target)
+	return true
+
+
+func command_return_work() -> bool:
+	return EquipmentCommands.return_to_work(self)
+
+
+func _inside_defense(enemy: Node3D) -> bool:
+	return WorkerOrders.inside_defense(self, enemy)
+
+
+func _tick_unit_order(delta: float) -> bool:
+	return WorkerOrders.tick_unit_order(self, delta)
+
+
+func _on_work_stroke() -> void:
+	if state != State.WORKING or is_moving or not is_alive() or current_task.is_empty() \
+			or not is_instance_valid(_world) or not _world.has_method("play_world_sound"):
+		return
+	var kind := ""
+	match current_task.get("type", -1):
+		TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT: kind = SpatialAudio.MINE_STONE
+		TaskManager.TaskType.CHOP_TREE: kind = SpatialAudio.CHOP_WOOD
+		_: return # Budowa brzmi dopiero po commit, nie przy samym planowaniu.
+	var target: Vector3i = current_task.get("target_cell", current_cell)
+	_world.play_world_sound(kind, _world.to_global(Vector3(target) + Vector3.ONE * 0.5))
+
+
+func _sync_work_animation() -> void:
+	if is_instance_valid(_feedback):
+		_feedback.bob_height = walk_bob_height
+		_feedback.steps_per_second = walk_steps_per_second
+		_feedback.work_angle_degrees = work_tilt_degrees
+		_feedback.work_cycle_seconds = work_cycle_seconds
+		var working := state == State.WORKING and not is_moving and is_alive() and not current_task.has("heat_state")
+		if working and is_instance_valid(_tasks):
+			var marker := _tasks.get_marker_for_task(current_task)
+			if marker != null and (not marker.work_enabled or _pathfinder._ordinary_pending): working = false
+		_feedback.set_working(working, working and _craft_unit_total() > 0)
+
+
+func _update_visual_feedback(delta: float, advanced: bool) -> void:
+	_sync_work_animation()
+	_feedback.set_panicking(state == State.FLEEING)
+	_feedback.update_motion(is_moving and advanced, delta)
+
+
+func configure(pathfinder: VoxelPathfinder, world: Node3D) -> void:
+	if is_instance_valid(_pathfinder):
+		_pathfinder.graph_changed.disconnect(_on_graph_changed)
+	if is_instance_valid(_world) and _world.has_signal("blueprints_changed") \
+			and _world.is_connected("blueprints_changed", _on_blueprints_changed):
+		_world.disconnect("blueprints_changed", _on_blueprints_changed)
+	_pathfinder = pathfinder
+	_world = world
+	if _world.has_method("get_entity_id"):
+		_world.get_entity_id(self)
+	_occupancy_revision = _pathfinder.occupancy_revision
+	_pathfinder.graph_changed.connect(_on_graph_changed)
+	if _world.has_signal("blueprints_changed"):
+		_world.connect("blueprints_changed", _on_blueprints_changed)
+	add_to_group("voxel_workers")
+	# Menedżer świata (priorytet 0) aktualizuje graf PRZED ruchem pracownika.
+	process_physics_priority = 10
+	Locomotion.configure(self)
+	_contact_initialized = false
+
+
+func reset_to(cell: Vector3i) -> bool:
+	automatic_targeting = true
+	unit_order = Orders.create()
+	clear_assignment() # Reset mapy usuwa też ładunek; nie tworzy nowego dropu.
+	role = Role.CIVILIAN
+	if _equipment_base_maximum > 0.0:
+		max_health = _equipment_base_maximum
+		_equipment_base_maximum = 0.0
+	health = max_health
+	_apply_role_visual()
+	role_changed.emit(role)
+	health_changed.emit(health, max_health)
+	# Jawny spawn/reset to jedyne miejsce, które teleportuje pracownika.
+	is_moving = false
+	velocity = Vector3.ZERO
+	_contact_initialized = false
+	_path.clear()
+	_waypoints.clear()
+	_at_anchor = true
+	_returning_to_anchor = false
+	last_interrupt_reason = ""
+	if _pathfinder == null or not _pathfinder.is_walkable(cell):
+		visible = false
+		return false
+	current_cell = cell
+	_segment_to = cell
+	global_position = _world.to_global(_pathfinder.surface_position(cell))
+	visible = true
+	status_changed.emit("Gotowy. PPM na złoty blok wyznacza cel.")
+	return true
+
+
+func move_to(target_cell: Vector3i, avoid_cells: Array[Vector3i] = []) -> bool:
+	if _pathfinder == null or not is_alive() or state == State.FALLING:
+		return false
+	# Zmiana rozkazu w połowie kroku zachowuje rozpoczęty odcinek.
+	# Nie szukamy 'najbliższego' punktu po drugiej stronie ściany/przepaści.
+	var start := current_cell
+	if not _at_anchor and not _returning_to_anchor:
+		if not _pathfinder.can_step(current_cell, _segment_to, true):
+			status_changed.emit("Brak podparcia rozpoczętego kroku. Home: reset.")
+			return false
+		start = _segment_to
+	polling_metrics.path_queries += 1
+	var blocked: Array[Vector3i] = avoid_cells.duplicate()
+	if _world.group_orders.keeps_move_goal(_world.get_entity_id(self), target_cell):
+		blocked.append_array(_world.group_orders.arrival_exclusions(self, true))
+	var route := _pathfinder.find_path_from_occupied_start(start, target_cell, blocked)
+	if route.is_empty():
+		status_changed.emit("Cel niedostępny. Poprzedni rozkaz pozostaje bez zmian.")
+		return false
+	return _install_route(target_cell, route)
+
+
+func _install_route(target_cell: Vector3i, route: Array[Vector3i], defer_start: bool = false) -> bool:
+	if route.is_empty() or route[0] != _planning_start() or route.back() != target_cell: return false
+	if not _at_anchor and not _returning_to_anchor:
+		if not _pathfinder.can_step(current_cell, _segment_to, true): return false
+		route.push_front(current_cell)
+	_path = route
+	_path_index = 0 if _returning_to_anchor else 1
+	_reset_movement_watchdog()
+	last_interrupt_reason = ""
+	if _path.size() == 1 and not _returning_to_anchor:
+		_finish()
+		return true
+	is_moving = true
+	if _at_anchor and not defer_start:
+		_begin_segment(_path[_path_index])
+	status_changed.emit("Idę do %s. LPM na schodek przerywa drogę." % target_cell)
+	return true
+
+
+func traffic_yield_to(route: Array[Vector3i], requester: WorkerAI, lease_cell := Vector3i(-1,-1,-1)) -> bool:
+	if not _at_anchor or route.size() < 2 or route[0] != current_cell or _traffic_resume_goal.x >= 0: return false
+	if _path.is_empty() and (state != State.IDLE or is_moving): return false
+	_traffic_resume_goal = _path.back() if not _path.is_empty() else current_cell
+	_traffic_yield_for = _world.get_entity_id(requester)
+	_traffic_yield_cell = lease_cell if lease_cell.x >= 0 else current_cell
+	_traffic_yield_seen = false
+	_traffic_retry = 0.0
+	_traffic_waited = 0.0
+	_traffic_waiting = false
+	return _follow_traffic_route(route)
+
+func _follow_traffic_route(route: Array[Vector3i]) -> bool:
+	if route.is_empty() or route[0] != current_cell: return false
+	_path = route.duplicate()
+	_path_index = 1
+	_reset_movement_watchdog()
+	if route.size() == 1:
+		_finish()
+	else:
+		is_moving = true
+		_begin_segment(_path[1])
+	return true
+
+func _clear_traffic_yield() -> void:
+	_traffic_resume_goal = Vector3i(-1,-1,-1)
+	_traffic_yield_for = 0
+	_traffic_yield_cell = Vector3i(-1,-1,-1)
+	_traffic_yield_seen = false
+
+func _traffic_resume_route(goal: Vector3i, recipient: WorkerAI) -> Array[Vector3i]:
+	var route: Array[Vector3i] = []
+	if _world.group_orders.keeps_move_goal(_world.get_entity_id(self), goal):
+		var blocked: Array[Vector3i] = _world.group_orders.arrival_exclusions(self, true)
+		if recipient != null:
+			var terminal: Vector3i = recipient._path.back() if not recipient._path.is_empty() else recipient.current_cell
+			if terminal != goal: blocked.append(terminal)
+		return _pathfinder.find_path_from_occupied_start(current_cell, goal, blocked)
+	if recipient != null:
+		var terminal: Vector3i = recipient._path.back() if not recipient._path.is_empty() else recipient.current_cell
+		route = _pathfinder.find_path_avoiding_cells(current_cell, goal, [terminal])
+	return route
+
+
+func _traffic_yield_released() -> bool:
+	var requester := _world.resolve_entity(_traffic_yield_for) as WorkerAI
+	if requester == null or not requester.is_alive(): return true
+	# A newly-ready cohort member must not stay parked for an ancestor
+	# whose own arrival is waiting for this member. Preserve ordinary leases.
+	if _world.group_orders.same_arrival_cohort(self, requester) and _world.group_orders.arrival_priority(self, requester): return true
+	if requester.current_cell == _traffic_yield_cell or not requester._at_anchor and requester._segment_to == _traffic_yield_cell:
+		_traffic_yield_seen = true
+		if not requester.is_moving and requester.unit_order.kind != Orders.Kind.STOP:
+			return not _pathfinder.find_path_avoiding_cells(current_cell,_traffic_resume_goal,[requester.current_cell]).is_empty()
+		return false
+	if _traffic_yield_seen or not requester.is_moving: return true
+	var index := requester._path.find(_traffic_yield_cell)
+	return index < 0 or index < requester._path_index
+
+func _begin_segment(next_cell: Vector3i) -> bool:
+	if _world.group_orders.arrival_waiting(self):
+		_traffic_waiting = true
+		# Keep an existing collision cooldown, but do not restart it while waiting for the group.
+		return false
+	if _marker_navigation_waiting:
+		_hold_marker_navigation()
+		return false
+	var points := _pathfinder.transition_waypoints(current_cell, next_cell, true)
+	if points.is_empty():
+		# A sliced graph rebuild can pause new steps; it cannot complete one.
+		_waypoints.clear()
+		_waypoint_index = 0
+		return false
+	if _traffic_retry > 0.0: return false
+	if not _world.worker_traffic.request_step(self, next_cell):
+		if _traffic_resume_goal.x >= 0 and not _at_anchor: return true
+		_traffic_waiting = true
+		_traffic_retry = 0.2
+		if _traffic_waited >= 0.5 and not _path.is_empty():
+			_traffic_waited = 0.0
+			if CraftingExecution.retry_occupied_pickup(self):
+				return not _at_anchor
+			# A lower-priority cohort body can actually clear this step. Ask it
+			# before taking another loop around the same waiting formation.
+			var peer: WorkerAI = _world.worker_traffic.blocker(self, next_cell)
+			if peer != null and (_world.group_orders.in_arrival_area(self) or _world.group_orders.in_arrival_area(peer)) and _world.group_orders.arrival_priority(self, peer):
+				_world.worker_traffic.request_step(self, next_cell, true)
+				return _traffic_resume_goal.x >= 0 and not _at_anchor
+			var detour: Array[Vector3i] = _world.worker_traffic.detour(self, _path.back(), next_cell)
+			if detour.size() > 1:
+				_path = detour
+				_path_index = 1
+				_traffic_retry = 0.0
+				return _begin_segment(_path[1])
+			_world.worker_traffic.request_step(self, next_cell, true)
+			if _traffic_resume_goal.x >= 0 and not _at_anchor: return true
+		return false
+	_traffic_waiting = false
+	_traffic_waited = 0.0
+	_traffic_retry = 0.0
+	_segment_to = next_cell
+	_at_anchor = false
+	_waypoints.clear()
+	_waypoint_index = 0
+	# Pathfinder odpowiada za rzeczywistą geometrię stopni i zwykłych bloków.
+	for waypoint in points:
+		_waypoints.append(_world.to_global(waypoint))
+	return true
+
+
+func _physics_process(delta: float) -> void:
+	if not get_tree().paused and is_alive():
+		_ranged_remaining = maxf(0.0, _ranged_remaining - delta)
+	_traffic_retry = maxf(0.0, _traffic_retry - delta)
+	if _traffic_waiting: _traffic_waited += delta
+	if not is_alive() or delta <= 0.0 or not is_instance_valid(_world) or not is_instance_valid(_pathfinder):
+		if is_instance_valid(_feedback):
+			_feedback.reset_pose()
+		return
+	if global_position.y < kill_z:
+		_die("Pracownik wpadł w przepaść.")
+		return
+	_tick_regeneration(delta)
+	_feedback.begin_tick()
+	var previous := global_position
+	var support := Locomotion.support_cell(self, _world)
+	var controlled_step := is_moving and Locomotion.allows_air_transition(
+		self, _world, _pathfinder, current_cell, _segment_to, _at_anchor)
+	if state != State.FALLING and not controlled_step \
+			and (support == Locomotion.INVALID or (_contact_initialized and not is_on_floor())):
+		_enter_falling()
+	if state == State.FALLING:
+		# Ładunek odczytany z zapisu w powietrzu też musi wrócić do fizyki.
+		if carried_material > Catalog.BlockType.AIR:
+			var saved_y := velocity.y
+			abort_task("Spadam — upuszczam ładunek.")
+			state = State.FALLING
+			velocity.y = saved_y
+		Locomotion.tick_falling(self, delta)
+		_contact_initialized = true
+		if global_position.y < kill_z:
+			_die("Pracownik wpadł w przepaść.")
+		elif is_on_floor():
+			var landing := Locomotion.support_cell(self, _world)
+			if landing != Locomotion.INVALID:
+				_recover_landing(landing)
+		_update_visual_feedback(delta, false)
+		return
+	if _tick_movement_watchdog(delta):
+		Locomotion.tick_idle(self, delta)
+		_update_visual_feedback(delta, false)
+		return
+	if _traffic_resume_goal.x >= 0 and not is_moving:
+		if autonomy_enabled and role == Role.CIVILIAN and unit_order.kind == Orders.Kind.AUTO:
+			_scan_threats(delta)
+		if _traffic_resume_goal.x >= 0:
+			if _traffic_retry <= 0.0 and not current_task.is_empty() and not _tasks.owns_task(current_task.id,get_instance_id()):
+				abort_task("Zlecenie anulowano podczas ustępowania — odkładam ładunek.")
+				return
+			if _traffic_retry <= 0.0 and not _pathfinder._ordinary_pending and _traffic_yield_released():
+				var goal := _traffic_resume_goal
+				var recipient := _world.resolve_entity(_traffic_yield_for) as WorkerAI
+				var route := _traffic_resume_route(goal, recipient)
+				_clear_traffic_yield()
+				_traffic_waiting = false
+				_traffic_waited = 0.0
+				_traffic_retry = 0.0
+				var resumed := _follow_traffic_route(route) if not route.is_empty() else move_to(goal)
+				if not resumed:
+					# The graph is complete: this is lost work access, not a peer
+					# still occupying the crossing. Return cargo/reservations once.
+					var reason := "Droga po ustąpieniu jest niedostępna."
+					if unit_order.kind == Orders.Kind.MOVE and current_task.is_empty():
+						last_interrupt_reason = reason + " Czekam na dojście do zapisanego celu."
+						_order_retry = 0.5
+						status_changed.emit(last_interrupt_reason)
+					else:
+						abort_task(reason + " Przerywam zadanie i odkładam ładunek.")
+					return
+			if not is_moving:
+				Locomotion.tick_idle(self,delta)
+				_update_visual_feedback(delta,false)
+				return
+	var manual_order := false
+	if _traffic_resume_goal.x < 0 and not _restored_step_pending and (not controlled_step or is_on_floor()):
+		manual_order = _tick_unit_order(delta)
+	if autonomy_enabled and not manual_order and not _restored_step_pending and state != State.DIRECT_MOVE:
+		if _restored_cargo_pending and not is_moving:
+			_recover_restored_cargo()
+		if WorkerRole.is_military(role):
+			# Don't cancel a riser halfway through to attack in midair.
+			if not controlled_step or is_on_floor():
+				_tick_knight(delta)
+		elif is_instance_valid(_tasks):
+			_scan_threats(delta)
+			if _traffic_resume_goal.x < 0: _tick_brain(delta)
+	if not is_moving:
+		Locomotion.tick_idle(self, delta)
+		_contact_initialized = true
+		_update_visual_feedback(delta, false)
+		return
+	if _at_anchor and not _begin_segment(_path[_path_index]):
+		Locomotion.tick_idle(self, delta)
+		_contact_initialized = true
+		_update_visual_feedback(delta, false)
+		return
+	var motion := Locomotion.advance_waypoints(self, _world, _pathfinder, current_cell,
+		_segment_to, _waypoints, _waypoint_index, move_speed, delta)
+	_contact_initialized = true
+	_waypoint_index = motion.index
+	if motion.falling:
+		_enter_falling()
+	elif _waypoint_index >= _waypoints.size():
+		current_cell = _segment_to
+		_at_anchor = true
+		_returning_to_anchor = false
+		_path_index += 1
+		if _path_index >= _path.size():
+			_finish()
+		elif not WorkerOrders.try_defend_intercept_at_anchor(self, delta):
+			_begin_segment(_path[_path_index])
+	_update_visual_feedback(delta, not global_position.is_equal_approx(previous))
+	if global_position.y < kill_z:
+		_die("Pracownik wpadł w przepaść.")
+
+
+func _reset_movement_watchdog() -> void:
+	_movement_watchdog_time = 0.0
+	_movement_watchdog_position = global_position
+
+
+func _tick_movement_watchdog(delta: float) -> bool:
+	# Transport i dojście po składnik mogą utknąć tak samo jak marsz na budowę.
+	if not is_moving or _traffic_waiting or state not in [State.MOVING_TO_TASK, State.FETCHING_RESOURCE, State.HAULING]:
+		_reset_movement_watchdog()
+		return false
+	# Tolerancja jest taka sama jak w motorze ruchu. Zablokowanie tuż PRZED
+	# końcem trasy nadal musi być wykrywane, dopóki motor nie osiągnie celu.
+	if not _path.is_empty() and global_position.distance_to(
+			_world.to_global(_pathfinder.surface_position(_path.back()))) <= Locomotion.ARRIVAL_EPSILON:
+		_reset_movement_watchdog()
+		return false
+	_movement_watchdog_time += delta
+	if _movement_watchdog_time < MOVEMENT_WATCHDOG_SECONDS:
+		return false
+	var distance := global_position.distance_to(_movement_watchdog_position)
+	# Zachowaj możliwość legalnego marszu również przy minimalnym move_speed.
+	var minimum_progress := minf(MOVEMENT_WATCHDOG_DISTANCE, move_speed * 0.5)
+	_reset_movement_watchdog()
+	if distance >= minimum_progress:
+		return false
+	_cancel_blocked_movement("Zaciąłem się!")
+	return true
+
+
+func _cancel_blocked_movement(reason: String) -> void:
+	# configure_tasks łączy sygnał z abort_task: zwolnienie zadania, materiałów
+	# i flagi oraz jeden fizyczny drop. Standalone agent też musi się zatrzymać.
+	if movement_cancelled.is_connected(abort_task):
+		movement_cancelled.emit(reason)
+	else:
+		abort_task(reason)
+		movement_cancelled.emit(reason)
+	_waypoints.clear()
+	_waypoint_index = 0
+	_path_index = 1
+	_returning_to_anchor = false
+	_at_anchor = true
+	# Porzucony półkrok nie może zostać początkiem nowej ścieżki. Odczytujemy
+	# rzeczywistą podporę bez teleportowania kapsułki do poprzedniej kotwicy.
+	var support := Locomotion.support_cell(self, _world)
+	if support != Locomotion.INVALID:
+		current_cell = support
+		_segment_to = support
+	else:
+		state = State.FALLING
+
+
+func _enter_falling() -> void:
+	if state == State.FALLING or not is_alive():
+		return
+	var falling_y := minf(velocity.y, 0.0)
+	var reason := "Utrata podłoża — spadam i porzucam zadanie."
+	if movement_cancelled.is_connected(abort_task):
+		movement_cancelled.emit(reason)
+	else:
+		abort_task(reason)
+		movement_cancelled.emit(reason)
+	_waypoints.clear()
+	_waypoint_index = 0
+	_at_anchor = true
+	_returning_to_anchor = false
+	state = State.FALLING
+	velocity = Vector3(0, falling_y, 0)
+
+
+func _recover_landing(cell: Vector3i) -> void:
+	current_cell = cell
+	_segment_to = cell
+	_at_anchor = true
+	_returning_to_anchor = false
+	_path.clear()
+	_waypoints.clear()
+	_waypoint_index = 0
+	_path_index = 1
+	velocity = Vector3.ZERO
+	_skipped_tasks.clear()
+	_poll_time = 0.0
+	state = State.GUARDING if WorkerRole.is_military(role) else State.IDLE
+	status_changed.emit("Wylądowałem na %s. Wracam do działania." % cell)
+
+
+func _heavy_poll_ready() -> bool:
+	return PollingSchedule.should_poll(self, _ai_poll_slot, ai_tick_interval)
+
+
+func _on_graph_changed() -> void:
+	if not is_inside_tree():
+		return
+	var occupancy_change := _occupancy_revision != _pathfinder.occupancy_revision
+	_occupancy_revision = _pathfinder.occupancy_revision
+	_skipped_tasks.clear()
+	if state == State.FALLING:
+		return # Nigdy nie zerujemy narastającej prędkości spadania.
+	# commit_build usuwa projekt i emituje graf synchronicznie. Dopiero po
+	# powrocie zatwierdzamy zużycie ładunku; własny sukces nie jest interruptem.
+	if _committing_build or _chopping_tree:
+		return
+	if _pathfinder._ordinary_pending and assigned_marker() != null:
+		if is_moving: _hold_marker_navigation()
+		_sync_work_animation()
+		return
+	# Walidujemy również AKTUALNY odcinek i same krawędzie (np. nowy sufit).
+	# Zmiana daleko od pozostałej trasy nie przerywa pracy.
+	if is_moving and not _pathfinder.is_path_valid(_path, maxi(0, _path_index - 1)):
+		if occupancy_change and _reroute_around_stockpile():
+			return
+		var support := Locomotion.support_cell(self, _world)
+		if support == Locomotion.INVALID:
+			_enter_falling()
+			return
+		is_moving = false
+		velocity = Vector3.ZERO
+		_feedback.update_motion(false, 0.0)
+		_path.clear()
+		var pending_move: bool = _pathfinder._ordinary_pending and unit_order.kind == Orders.Kind.MOVE
+		last_interrupt_reason = "Nawigacja jest przebudowywana — czekam na wznowienie ruchu." if pending_move else "Droga przerwana — ruch anulowany."
+		_preserve_move_on_graph = pending_move
+		movement_cancelled.emit(last_interrupt_reason)
+		_preserve_move_on_graph = false
+		status_changed.emit(last_interrupt_reason)
+		# A deleted destination must not leave a cancelled half-step as the
+		# planning origin forever. Keep the actual position on the live floor.
+		if is_on_floor() or not _contact_initialized:
+			current_cell = support
+			_segment_to = support
+			_at_anchor = true
+			_returning_to_anchor = false
+			_waypoints.clear()
+			_waypoint_index = 0
+	elif autonomy_enabled and state == State.WORKING:
+		if not _pathfinder.is_walkable(current_cell) or not _can_work_here():
+			abort_task("Utrata dostępu do miejsca pracy.")
+
+
+func _reroute_around_stockpile() -> bool:
+	if _path.is_empty():
+		return false
+	var destination: Vector3i = _path.back()
+	if state == State.HAULING:
+		# Inny cywil mógł zająć ostatni slot albo zablokować pustą paletę
+		# innym typem. Ładunek pozostaje przy nas podczas zmiany celu.
+		if not _world.get_warehouse().can_accept(_warehouse, carried_material):
+			_warehouse = _select_warehouse(_planning_start(), carried_material)
+			if _warehouse.x < 0 and _wait_for_marker_storage(): return true
+			destination = _warehouse_access()
+	if not _pathfinder.is_walkable(destination):
+		if state == State.HAULING:
+			destination = _warehouse_access()
+		elif state == State.FETCHING_RESOURCE:
+			_build_pickup = _find_build_pickup(current_task)
+			destination = _build_pickup
+	if destination.x < 0:
+		return false
+	if _at_anchor or _returning_to_anchor or _pathfinder.can_step(current_cell, _segment_to, true):
+		return move_to(destination)
+	# A deposit blocked the step being entered. Retrace only the already
+	# traversed part of that step, then follow the new route from its source.
+	polling_metrics.path_queries += 1
+	var route := _pathfinder.find_path_from_occupied_start(current_cell, destination)
+	if route.is_empty():
+		return false
+	var reverse: Array[Vector3] = []
+	for i in range(_waypoint_index - 1, -1, -1):
+		reverse.append(_waypoints[i])
+	reverse.append(_world.to_global(_pathfinder.surface_position(current_cell)))
+	_waypoints = reverse
+	_waypoint_index = 0
+	_return_support = _segment_to
+	_segment_to = current_cell
+	_returning_to_anchor = true
+	_path = route
+	_path_index = 0
+	status_changed.emit("Magazyn zajęty — obchodzę przeszkodę.")
+	return true
+
+
+func _on_blueprints_changed() -> void:
+	_skipped_tasks.clear()
+	if _committing_build or current_task.is_empty():
+		return
+	if current_task.type == TaskManager.TaskType.BUILD and not _world.has_blueprint(current_task.target_cell):
+		abort_task("Projekt stracił podparcie — przerywam budowę i upuszczam ładunek.")
+
+
+func _finish() -> void:
+	_reset_movement_watchdog()
+	_restored_step_pending = false
+	is_moving = false
+	velocity = Vector3.ZERO
+	_feedback.update_motion(false, 0.0)
+	_path.clear()
+	if _traffic_resume_goal.x >= 0:
+		_traffic_waiting = true
+		_traffic_retry = 0.2
+		return # A siding is never the completion of the original work/order.
+	if state == State.DIRECT_MOVE:
+		# Na końcu ramki obie role są IDLE. AI może wrócić do kolejki lub
+		# patrolowania dopiero przy kolejnym ticku, nigdy w trakcie rozkazu.
+		state = State.IDLE
+		_poll_time = 0.5
+		_knight_scan_time = 0.0
+	if unit_order.kind == Orders.Kind.MOVE and current_cell == unit_order.cell and not _world.group_orders.keeps_move_goal(_world.get_entity_id(self), unit_order.cell):
+		unit_order = Orders.create()
+	destination_reached.emit(current_cell)
+	status_changed.emit("FLEEING: przy krysztale. Czekam na zniknięcie zagrożenia." \
+		if state == State.FLEEING else "Cel osiągnięty: %s" % current_cell)
+
+
+func configure_tasks(manager: TaskManager, _legacy_warehouse: Vector3i) -> void:
+	_tasks = manager
+	_warehouse = Vector3i(-1, -1, -1)
+	if not movement_cancelled.is_connected(abort_task):
+		movement_cancelled.connect(abort_task)
+	_carry_visual = get_node_or_null("CarriedResource") as MeshInstance3D
+	if _carry_visual == null:
+		_carry_visual = MeshInstance3D.new()
+		_carry_visual.name = "CarriedResource"
+		_carry_visual.position = Vector3(0, 0.95, 0.4)
+		var box := BoxMesh.new()
+		box.size = Vector3.ONE * 0.35
+		_carry_visual.mesh = box
+		add_child(_carry_visual)
+	_carry_visual.hide()
+
+
+func clear_assignment() -> void:
+	_clear_traffic_yield()
+	_storage_blocked_time = 0.0
+	_storage_waiting_for_clearance = false
+	set_selected(false)
+	_reset_movement_watchdog()
+	_restored_cargo_pending = false
+	_restored_step_pending = false
+	# Wywoływane PRZED resetem świata, bez tworzenia surowca w usuwanej mapie.
+	if is_instance_valid(_feedback):
+		_feedback.reset_pose()
+	_release_equipment_reservation()
+	if is_instance_valid(_tasks) and not current_task.is_empty():
+		_tasks.release_task(current_task.id, get_instance_id())
+	_release_marker_assignment()
+	current_task = {}
+	carried_material = Catalog.BlockType.AIR
+	_warehouse = Vector3i(-1, -1, -1)
+	_build_pickup = Vector3i(-1, -1, -1)
+	state = State.IDLE
+	_poll_time = 0.5
+	_work_time = 0.0
+	_committing_build = false
+	_chopping_tree = false
+	_equip_rack = null
+	_knight_target = null
+	_knight_scan_time = 0.0
+	_intercept_time = 0.0
+	_combat_time = 0.0
+	_panic_enemies.clear()
+	_threat_scan_time = 0.0
+	_flee_retry_time = 0.0
+	_skipped_tasks.clear()
+	if is_instance_valid(_carry_visual):
+		_carry_visual.hide()
+
+
+func abort_task(reason: String) -> void:
+	_clear_traffic_yield()
+	_storage_blocked_time = 0.0
+	_storage_waiting_for_clearance = false
+	_traffic_retry = 0.0
+	_traffic_waited = 0.0
+	_traffic_waiting = false
+	if unit_order.kind == Orders.Kind.MOVE and not _preserve_move_on_graph:
+		unit_order = Orders.create() # Utrata trasy anuluje zwykły ruch, jak przed zapisem rozkazów.
+	_reset_movement_watchdog()
+	var was_falling := state == State.FALLING
+	var falling_y := velocity.y
+	_restored_cargo_pending = false
+	_restored_step_pending = false
+	var was_fleeing := state == State.FLEEING
+	_release_equipment_reservation()
+	# Rezerwacja wraca do kolejki. Podniesiony zasób już nie ma starego HAUL;
+	# nowy fizyczny drop zgłosi własne zadanie po wylądowaniu.
+	if not current_task.is_empty() and is_instance_valid(_tasks):
+		_skipped_tasks[current_task.id] = true
+		_tasks.release_task(current_task.id, get_instance_id())
+	_release_marker_assignment()
+	if carried_material > Catalog.BlockType.AIR:
+		var material := carried_material
+		var logical_id := get_carried_resource_id()
+		carried_material = Catalog.BlockType.AIR
+		_world.spawn_resource_with_id(material, global_position + Vector3.UP * 0.4, logical_id)
+		_carry_visual.hide()
+	current_task = {}
+	is_moving = false
+	velocity = Vector3.ZERO
+	_feedback.reset_pose()
+	_path.clear()
+	_equip_rack = null
+	_knight_target = null
+	_knight_scan_time = 0.0
+	_combat_time = 0.0
+	state = State.GUARDING if WorkerRole.is_military(role) else (State.FLEEING if was_fleeing else State.IDLE)
+	_flee_retry_time = 0.5
+	_poll_time = 0.5
+	last_interrupt_reason = reason
+	status_changed.emit(reason)
+	if was_falling:
+		state = State.FALLING
+		velocity.y = falling_y
+
+
+func _tick_brain(delta: float) -> void:
+	if _restored_cargo_pending: return # Najpierw rozstrzygnij zachowany ładunek, potem nowe zlecenie.
+	if state == State.EQUIPPING:
+		_tick_equipping()
+		return
+	if state == State.FLEEING:
+		_tick_flee(delta)
+		return # W panice nie rezerwujemy kolejnych zadań ani materiałów.
+	_retry_round_time = maxf(0.0, _retry_round_time - delta)
+	_marker_retry_time = maxf(0.0, _marker_retry_time - delta)
+	# Usunięcie flagi albo zwolnienie przydziału nie może zostawić cywila
+	# przypisanego do nieistniejącego zadania. Ładunek nadal trafia do magazynu.
+	var marker := assigned_marker()
+	if marker != null and not marker.is_assigned(self):
+		_on_marker_allocation_changed(marker)
+	if not current_task.is_empty() and not _tasks.owns_task(current_task.id, get_instance_id()):
+		abort_task("Cel zniknął albo zadanie zostało anulowane.")
+		return
+	if marker != null and _pathfinder._ordinary_pending: return
+	if marker != null and _marker_navigation_waiting and not is_moving:
+		_poll_time -= delta
+		if _poll_time <= 0.0 and _heavy_poll_ready():
+			_poll_time = 0.5
+			_resume_marker_navigation()
+		return
+	if state == State.HAULING and not _world.get_warehouse().can_accept(_warehouse, carried_material):
+		_warehouse = _select_warehouse(_planning_start(), carried_material)
+		if _warehouse.x < 0 and _wait_for_marker_storage(): return
+		if _warehouse.x < 0 or not move_to(_warehouse_access()):
+			abort_task("Brak wolnego magazynu na ten surowiec — upuszczam ładunek.")
+			return
+	match state:
+		State.IDLE:
+			_poll_time -= delta
+			if _poll_time <= 0.0 and not is_moving and _heavy_poll_ready():
+				_poll_time = 0.5
+				_claim_task()
+		State.MARKER_WAITING:
+			_poll_time -= delta
+			if _poll_time <= 0.0 and not is_moving and _heavy_poll_ready():
+				_poll_time = 0.5
+				_claim_marker_work()
+		State.MOVING_TO_TASK:
+			if is_moving:
+				return
+			if current_task.type == TaskManager.TaskType.SUPPLY_RACK:
+				_deliver_sword()
+				return
+			if current_task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.BUILD,
+					TaskManager.TaskType.CHOP_TREE, TaskManager.TaskType.CRAFT_PLANKS,
+					TaskManager.TaskType.CRAFT_SWORD, TaskManager.TaskType.SUMMON_WORKER,
+					TaskManager.TaskType.DECONSTRUCT]:
+				if _has_multiple_inputs() and not _deliver_and_continue():
+					return
+				if not _can_work_here():
+					abort_task("Brak dostępu do miejsca pracy.")
+					return
+				state = State.WORKING
+				_work_time = float(current_task.get("work_seconds", 0.0))
+				_craft_work_units = int(current_task.get("work_units",0))
+				_craft_cycle_phase = 0.0
+				if _is_craft_task():
+					var station_id := int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType
+					var recipe_key := str(current_task.get("recipe_key", ""))
+					status_changed.emit("WORKING: %s (%s)." % [BlockCatalog.craft_text(station_id, recipe_key), BlockCatalog.craft_work_text(station_id, recipe_key)])
+				elif current_task.type == TaskManager.TaskType.SUMMON_WORKER:
+					status_changed.emit("WORKING: przekazuję energię rudy Kryształowi przez 3 sekundy.")
+				elif current_task.type == TaskManager.TaskType.DECONSTRUCT:
+					status_changed.emit("WORKING: rozbieram konstrukcję przez 2 sekundy.")
+				else:
+					var action := "buduję" if current_task.type == TaskManager.TaskType.BUILD \
+						else ("rąbię drzewo" if current_task.type == TaskManager.TaskType.CHOP_TREE else "kopię")
+					status_changed.emit("WORKING: %s przez 1 sekundę." % action)
+			else:
+				_pick_up_resource()
+		State.WORKING:
+			var work_marker := _tasks.get_marker_for_task(current_task)
+			if work_marker != null and not work_marker.work_enabled:
+				return # Zachowaj roszczenie i czas; nie kop w pauzie flagi.
+			if not _can_work_here():
+				abort_task("Miejsce pracy stało się niedostępne.")
+				return
+			if current_task.has("heat_state"):
+				CraftingExecution.tick_craft_heat(self, delta)
+				return
+			var total_units := _craft_unit_total()
+			if total_units > 0:
+				_tick_craft_units(delta,total_units)
+				return
+			_work_time += delta
+			var duration := BlockCatalog.craft_seconds(int(current_task.get("station_id", Catalog.BlockType.AIR)) as Catalog.BlockType, str(current_task.get("recipe_key", ""))) if _is_craft_task() else 1.0
+			if current_task.type == TaskManager.TaskType.SUMMON_WORKER:
+				duration = 3.0
+			elif current_task.type == TaskManager.TaskType.DECONSTRUCT:
+				duration = 2.0
+			if current_task.has("intent_id") or current_task.has("policy_cell"):
+				current_task.work_seconds = minf(_work_time, duration)
+			if _work_time >= duration:
+				if current_task.type == TaskManager.TaskType.BUILD:
+					_commit_carried_block()
+				elif current_task.type == TaskManager.TaskType.CHOP_TREE:
+					_chop_tree()
+				elif _is_craft_task():
+					_finish_craft()
+				elif current_task.type == TaskManager.TaskType.SUMMON_WORKER:
+					_finish_summon()
+				elif current_task.type == TaskManager.TaskType.DECONSTRUCT:
+					_finish_deconstruction()
+				else:
+					if _tasks.get_marker_for_task(current_task) != null:
+						_finish_marker_mine()
+					else:
+						_world.request_remove_voxel(current_task.target_cell)
+						_tasks.complete_task(current_task.id, get_instance_id())
+						_return_idle("Wykopano. Czekam na kolejne zadanie.")
+		State.FETCHING_RESOURCE:
+			if not is_moving:
+				_fetch_build_resource()
+		State.HAULING:
+			if not is_moving:
+				if not _world.get_warehouse().can_access_from(_warehouse, current_cell, null, carried_material):
+					if not _retarget_warehouse():
+						abort_task("Magazyn jest niedostępny — upuszczam surowiec.")
+					return
+				# Wait while another actor is physically crossing the empty plate.
+				if not _world.is_stockpile_clear(_warehouse):
+					_storage_waiting_for_clearance = true
+					_storage_blocked_time += delta
+					if _storage_blocked_time >= 0.5 and _heavy_poll_ready():
+						_storage_blocked_time = 0.0
+						_retarget_warehouse(true)
+					return
+				_storage_blocked_time = 0.0
+				_storage_waiting_for_clearance = false
+				if not _deposit_carried_resource():
+					if not _retarget_warehouse():
+						abort_task("Magazyny są pełne lub zabudowane — upuszczam surowiec.")
+					return
+				carried_material = Catalog.BlockType.AIR
+				_carry_visual.hide()
+				if assigned_marker() != null:
+					state = State.MARKER_WAITING
+					_poll_time = 0.0
+					status_changed.emit("Surowiec odłożony. Wracam do zadania flagi.")
+				else:
+					_return_idle("Surowiec odłożony w magazynie.")
+
+
+func _deposit_carried_resource() -> bool:
+	var material := carried_material
+	var logical_id := get_carried_resource_id()
+	carried_material = Catalog.BlockType.AIR
+	if _world.deposit_resource(material, _warehouse, logical_id) != null:
+		_world.record_tutorial_goal(self, Tutorial.Goal.DELIVERY)
+		return true
+	carried_material = material
+	carried_resource_id = logical_id
+	return false
+
+
+func _claim_task() -> void:
+	polling_metrics.task_polls += 1
+	# Flaga rezerwuje PRACOWNIKA, nie tylko pojedynczy klocek. Cywil z takim
+	# przydziałem wykonuje wyłącznie kolejne podzadania i własny transport.
+	# Domyślne flagi są ręczne. Jawne Auto rekrutuje dopiero po przejrzeniu
+	# HAUL/CRAFT/BUILD i pozostałych zleceń globalnej kolejki.
+	if assigned_marker() != null:
+		_claim_marker_work()
+		return
+	var excluded: Array[int] = []
+	for id: int in _skipped_tasks:
+		excluded.append(id)
+	# Limit pracy na jedno odpytanie; nieosiągalny najbliższy cel nie zagłodzi reszty.
+	for attempt in range(8):
+		var task := _tasks.get_next_task(current_cell, get_instance_id(), excluded)
+		if task.is_empty():
+			# Najpierw pełna runda kolejki, potem ponowienie odrzuconych celów.
+			# Wygaszanie pojedynczych ID mogłoby zagłodzić dalsze zadania,
+			# gdy bliższych nieosiągalnych zadań jest więcej niż budżet 8.
+			if _retry_round_time <= 0.0:
+				_skipped_tasks.clear()
+				_retry_round_time = 2.0
+			if _tasks.claim_auto_marker(self) != null: _claim_marker_work()
+			return
+		current_task = task
+		# BUILD planujemy od konkretnego surowca; pierwszy magazyn powstaje z gruzu.
+		# Rezerwacja materiału jest już w TaskManager; przy porażce ją zwolnimy.
+		var building: bool = task.type in [TaskManager.TaskType.BUILD, TaskManager.TaskType.CRAFT_PLANKS,
+			TaskManager.TaskType.CRAFT_SWORD, TaskManager.TaskType.SUPPLY_RACK, TaskManager.TaskType.SUMMON_WORKER]
+		_build_pickup = _find_build_pickup(task) if building else Vector3i(-1, -1, -1)
+		var approach := _find_approach(task, _build_pickup) if building and _build_pickup.x >= 0 \
+			else (Vector3i(-1, -1, -1) if building else _find_approach(task))
+		if approach.x >= 0:
+			state = State.FETCHING_RESOURCE if building else State.MOVING_TO_TASK
+			if move_to(_build_pickup if building else approach):
+				status_changed.emit("FETCHING_RESOURCE: idę po zarezerwowany surowiec." if building \
+					else "MOVING_TO_TASK: %s" % TaskManager.TaskType.keys()[task.type])
+				return
+		excluded.append(task.id)
+		_skipped_tasks[task.id] = true
+		_tasks.release_task(task.id, get_instance_id())
+		current_task = {}
+		state = State.IDLE
+
+
+func assigned_marker() -> TaskMarker3D:
+	return MarkerTracker.assigned_marker(self)
+
+
+func _attach_marker(marker: TaskMarker3D) -> void:
+	MarkerTracker.attach_marker(self, marker)
+
+
+func _release_marker_assignment() -> void:
+	MarkerTracker.release_marker_assignment(self)
+
+
+func _cancel_marker_step(description: String) -> void:
+	MarkerTracker.cancel_marker_step(self, description)
+
+
+func _on_marker_zone_changed(marker: TaskMarker3D, revision: int) -> void:
+	MarkerTracker.on_marker_zone_changed(self, marker, revision)
+
+
+func _on_marker_allocation_changed(marker: TaskMarker3D) -> void:
+	MarkerTracker.on_marker_allocation_changed(self, marker)
+
+
+func _on_marker_removed(marker: TaskMarker3D) -> void:
+	MarkerTracker.on_marker_removed(self, marker)
+
+
+func _wait_for_marker_storage() -> bool:
+	return MarkerTracker.wait_for_marker_storage(self)
+
+
+func _hold_marker_navigation() -> void:
+	MarkerTracker.hold_marker_navigation(self)
+
+
+func _resume_marker_navigation() -> void:
+	MarkerTracker.resume_marker_navigation(self)
+
+
+func _claim_marker_work() -> void:
+	MarkerTracker.claim_marker_work(self)
+
+
+func _release_unreachable_marker() -> void:
+	MarkerTracker.release_unreachable_marker(self)
+
+
+func _finish_marker_mine() -> void:
+	MarkerTracker.finish_marker_mine(self)
+
+
+func is_waiting_marker_drop(marker: TaskMarker3D, revision: int, task_id: int) -> bool:
+	return MarkerTracker.is_waiting_marker_drop(self, marker, revision, task_id)
+
+
+func on_marker_mining_finished(marker: TaskMarker3D, revision: int, task_id: int) -> void:
+	MarkerTracker.on_marker_mining_finished(self, marker, revision, task_id)
+
+
+func _find_build_pickup(task: Dictionary) -> Vector3i:
+	var resource := _tasks.get_build_resource(task.id)
+	if resource == null:
+		return Vector3i(-1, -1, -1)
+	if _tasks.is_build_resource_loose(task.id):
+		return _find_approach(_build_pickup_task(task.id, resource), Vector3i(-1, -1, -1), false)
+	var cell: Vector3i = _tasks.get_build_resource_cell(task.id)
+	var start := _planning_start()
+	return _world.get_warehouse().get_access_cell(cell, start, resource, Catalog.BlockType.AIR, self)
+
+
+func _build_pickup_task(task_id: int, resource: Node3D) -> Dictionary:
+	return {"type": TaskManager.TaskType.HAUL, "resource": weakref(resource),
+		"resource_generation": _tasks._resource_generation(resource),
+		"build_pickup": true, "build_task_id": task_id}
+
+
+func _select_warehouse(from_cell: Vector3i, material_id: Catalog.BlockType = Catalog.BlockType.AIR,
+		excluded_cell := Vector3i(-1, -1, -1), clear_only := false) -> Vector3i:
+	if material_id == Catalog.BlockType.AIR:
+		material_id = carried_material # AIR represents no cargo / legacy wildcard in previews.
+	var best := Vector3i(-1, -1, -1)
+	var distance := INF
+	var inventory: WarehouseInventory = _world.get_warehouse()
+	for cell: Vector3i in inventory.get_stockpile_cells():
+		if cell == excluded_cell or not inventory.can_accept(cell, material_id):
+			continue
+		if clear_only and not _world.is_stockpile_clear(cell): continue
+		var access: Vector3i = inventory.get_access_cell(cell, from_cell, null, material_id, self)
+		if access.x < 0:
+			continue
+		polling_metrics.path_queries += 1
+		var route := _pathfinder.find_path(from_cell, access)
+		if not route.is_empty() and route.size() < distance:
+			distance = route.size()
+			best = cell
+	return best
+
+
+func _warehouse_access() -> Vector3i:
+	return _world.get_warehouse().get_access_cell(_warehouse, _planning_start(), null, carried_material, self)
+
+
+func _has_warehouse_capacity(material: Catalog.BlockType) -> bool:
+	var inventory: WarehouseInventory = _world.get_warehouse()
+	for cell: Vector3i in inventory.get_stockpile_cells():
+		if inventory.can_accept(cell, material):
+			return true
+	return false
+
+
+func _retarget_warehouse(clear_only := false) -> bool:
+	# Revalidate on delivery: choosing a destination never promises a slot.
+	# Retry another compatible reachable tile without consuming/spawning cargo.
+	var previous := _warehouse
+	var replacement := _select_warehouse(_planning_start(), carried_material, previous,clear_only)
+	if replacement.x < 0: return false
+	_warehouse = replacement
+	if not move_to(_warehouse_access()):
+		_warehouse = previous
+		return false
+	_storage_blocked_time = 0.0
+	_storage_waiting_for_clearance = false
+	status_changed.emit("Magazyn zajęty — niosę surowiec do innej palety.")
+	return true
+
+
+func _planning_start() -> Vector3i:
+	# A newly occupied service tile cannot be the start of its own detour.
+	# Plan from the anchor to which the interrupted step will be retraced.
+	if _at_anchor or _returning_to_anchor \
+			or not _pathfinder.can_step(current_cell, _segment_to, true):
+		return current_cell
+	return _segment_to
+
+
+func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1), allow_idle_yield := true) -> Vector3i:
+	var candidates: Array[Vector3i] = []
+	if task.type == TaskManager.TaskType.DECONSTRUCT and not _tasks.deconstruction_target_matches(task):
+		return Vector3i(-1, -1, -1)
+	if task.type == TaskManager.TaskType.SUMMON_WORKER:
+		var crystal := _tasks.get_summon_crystal(task)
+		return crystal.get_access_cell(from_cell if from_cell.x >= 0 else _planning_start(), self) \
+			if crystal != null else Vector3i(-1, -1, -1)
+	if task.type == TaskManager.TaskType.SUPPLY_RACK:
+		var rack := _tasks.get_supply_rack(task)
+		if rack == null:
+			return Vector3i(-1, -1, -1)
+		return rack.get_access_cell(from_cell if from_cell.x >= 0 else _planning_start(), self)
+	elif task.type == TaskManager.TaskType.CHOP_TREE:
+		# Pień blokuje własną kolumnę. Drwal pracuje wyłącznie z boku.
+		if _tasks.get_tree_target(task) == null:
+			return Vector3i(-1, -1, -1)
+		for direction: Vector3i in VoxelPathfinder.CARDINAL:
+			for dy in range(-1, 2):
+				candidates.append(task.target_cell + direction + Vector3i.UP * dy)
+	elif task.type == TaskManager.TaskType.BUILD:
+		# Nawis budujemy od fizycznie podpartego końca, nawet jeśli obrócony
+		# wielopolowy klocek ma kotwicę na swoim przeciwległym końcu.
+		var seen: Dictionary = {}
+		for supported: Vector3i in _world.get_blueprint_support_cells(task.target_cell):
+			for direction: Vector3i in VoxelPathfinder.CARDINAL:
+				for offset_y in range(-3, 1):
+					var candidate := supported + direction + Vector3i.UP * offset_y
+					if not seen.has(candidate):
+						seen[candidate] = true
+						candidates.append(candidate)
+	elif task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT,
+		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
+		# Większą stację lub cegłę obsługujemy z całego obwodu obrysu.
+		# Kotwica identyfikuje zadanie, lecz nie jest jedynym miejscem pracy.
+		var seen: Dictionary = {}
+		for occupied: Vector3i in _work_target_cells(task):
+			for direction: Vector3i in VoxelPathfinder.CARDINAL:
+				var min_y := -2 if task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT] else -1
+				for offset_y in range(min_y, 1):
+					var candidate := occupied + direction + Vector3i.UP * offset_y
+					if not seen.has(candidate):
+						seen[candidate] = true
+						candidates.append(candidate)
+	else:
+		var resource := _tasks.get_resource(task)
+		if resource == null or not resource.is_available():
+			return Vector3i(-1, -1, -1)
+		var cell := Vector3i(_world.to_local(resource.global_position).floor())
+		for x in range(-1, 2):
+			for z in range(-1, 2):
+				for y in range(-2, 2):
+					candidates.append(cell + Vector3i(x, y, z))
+	var best := Vector3i(-1, -1, -1)
+	var best_warehouse := Vector3i(-1, -1, -1)
+	var best_cost := INF
+	var work_stand_found := false
+	var free_stand_found := false
+	var route_found := false
+	var start := _planning_start()
+	if from_cell.x >= 0:
+		start = from_cell
+	var route_blockers: Array[Vector3i] = []
+	if not allow_idle_yield:
+		# An unstarted input reservation cannot rely on a peer leaving a
+		# one-exit transit cell after this courier has entered its only exit.
+		for peer: WorkerAI in _world.get_workers():
+			if peer == self or peer.state == State.FALLING: continue
+			route_blockers.append(peer.current_cell)
+			if not peer._at_anchor: route_blockers.append(peer._segment_to)
+	for cell in candidates:
+		if task.type == TaskManager.TaskType.MINE:
+			var marker := _tasks.get_marker_for_task(task)
+			if marker != null and marker.task_type == TaskMarker3D.TaskType.TUNNEL and cell.y != marker.tunnel_floor(): continue
+		if not _pathfinder.is_walkable(cell) or not _in_reach(task, cell):
+			continue
+		work_stand_found = true
+		# Reserving an input must not depend on an idle peer leaving a one-exit
+		# pickup stand after this requester has already occupied its only exit.
+		if not allow_idle_yield and _world.worker_traffic.blocker(self, cell) != null: continue
+		if not _world.worker_traffic.stand_available(self, cell): continue
+		free_stand_found = true
+		polling_metrics.path_queries += 1
+		var route: Array[Vector3i] = _pathfinder.find_path(start, cell) if allow_idle_yield \
+			else _pathfinder.find_path_avoiding_cells(start, cell, route_blockers)
+		if route.is_empty():
+			continue
+		route_found = true
+		var warehouse := Vector3i(-1, -1, -1)
+		if task.type == TaskManager.TaskType.HAUL and not task.get("build_pickup", false):
+			var hauling_resource := _tasks.get_resource(task)
+			warehouse = _select_warehouse(cell, int(hauling_resource.material_id) as Catalog.BlockType)
+			if warehouse.x < 0:
+				continue # Nie podnosimy celowo ładunku bez drogi do magazynu.
+		var cost := 0.0
+		for i in range(1, route.size()):
+			cost += Vector3(route[i]).distance_to(Vector3(route[i - 1]))
+		if cost < best_cost:
+			if task.type == TaskManager.TaskType.BUILD and task.has("id") and not _build_exit_available(task, cell, start): continue
+			best_cost = cost
+			best = cell
+			best_warehouse = warehouse
+	if best_warehouse.x >= 0:
+		_warehouse = best_warehouse
+	if task.type == TaskManager.TaskType.BUILD and task.has("id"):
+		if best.x >= 0:
+			_build_access_failure.clear()
+		else:
+			_build_access_failure = {"task": task.id, "target": task.target_cell,
+				"construction": _world.get_construction_id(task.target_cell, true),
+				"graph": _pathfinder.graph_revision, "occupancy": _pathfinder.occupancy_revision,
+				"actor_cell": current_cell, "at": Time.get_ticks_msec(),
+				"code": "STAND" if not work_stand_found else ("TRAFFIC" if not free_stand_found else ("ROUTE" if not route_found else "EXIT"))}
+	return best
+
+## Read only: HUD reports a recent failed attempt, without running another A*.
+func build_access_reason() -> String:
+	var evidence := _build_access_failure
+	if evidence.is_empty() or _pathfinder._ordinary_pending or evidence.actor_cell != current_cell \
+			or evidence.graph != _pathfinder.graph_revision or evidence.occupancy != _pathfinder.occupancy_revision \
+			or Time.get_ticks_msec() - int(evidence.at) > 5000 \
+			or _world.get_construction_id(evidence.target, true) != int(evidence.construction): return ""
+	var pending := false
+	for task: Dictionary in _tasks.tasks:
+		if task.id == evidence.task and task.state == TaskManager.TaskState.PENDING:
+			pending = true
+			break
+	if not pending: return ""
+	var target := str(evidence.target)
+	match evidence.code:
+		"STAND": return "Brak stanowiska pracy na wysokości projektu %s. Zbuduj schody lub pomost; sprawdź prześwit i zasięg." % target
+		"TRAFFIC": return "Stanowiska przy projekcie %s zajmują inne jednostki. Cywil ponowi próbę po zwolnieniu miejsca." % target
+		"ROUTE": return "Brak drogi od materiałów do stanowiska przy projekcie %s. Sprawdź schody, bramy i ciągłość pomostu." % target
+		"EXIT": return "Budowa projektu %s odcięłaby drogę powrotną. Pozostaw wyjście lub zaplanuj inne dojście przed zamknięciem konstrukcji." % target
+	return ""
+
+func _build_exit_available(task: Dictionary, stand: Vector3i, return_cell: Vector3i) -> bool:
+	var blueprint: Dictionary = _world.get_blueprint_state(task.target_cell)
+	if blueprint.is_empty(): return false
+	var peers: Array = []
+	for actor: WorkerAI in _world.get_workers():
+		if actor != self and actor.state != State.FALLING:
+			peers.append({"id": _world.get_entity_id(actor), "start": actor._planning_start()})
+	var key := {"task": task.get("id", 0), "construction": blueprint.get("construction_id", 0), "block": blueprint.id, "rotation": blueprint.rotation, "stand": stand, "return_cell": return_cell,
+		"graph": _pathfinder.graph_revision, "occupancy": _pathfinder.occupancy_revision, "peers": peers}
+	if _build_exit_cache.get("key", {}) == key: return _build_exit_cache.available
+	var blocked: Array[Vector3i] = []
+	for occupied: Vector3i in _world._footprint(task.target_cell, blueprint.id as Catalog.BlockType, blueprint.rotation):
+		for below in range(3):
+			var cell := occupied - Vector3i.UP * below
+			if cell not in blocked: blocked.append(cell)
+	var available := not _pathfinder.find_path_avoiding_cells(stand, return_cell, blocked).is_empty()
+	if available:
+		for peer: Dictionary in peers:
+			var start: Vector3i = peer.start
+			# Do not freeze unrelated work because somebody was already stranded.
+			# A committed step is represented by its destination, not its source.
+			if _pathfinder.find_path(start, return_cell).is_empty(): continue
+			if start in blocked or _pathfinder.find_path_avoiding_cells(start, return_cell, blocked).is_empty():
+				available = false
+				break
+	_build_exit_cache = {"key": key, "available": available}
+	return available
+
+
+func _in_reach(task: Dictionary, stand: Vector3i) -> bool:
+	if task.type == TaskManager.TaskType.SUMMON_WORKER:
+		var crystal := _tasks.get_summon_crystal(task)
+		return crystal != null and crystal.can_access_from(stand)
+	if task.type == TaskManager.TaskType.SUPPLY_RACK:
+		var rack := _tasks.get_supply_rack(task)
+		return rack != null and rack.can_access_from(stand)
+	if task.type == TaskManager.TaskType.BUILD:
+		return _build_work_cell(task, stand).x >= 0
+	if task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT,
+		TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD]:
+		return _block_work_cell(task, stand).x >= 0
+	var target: Vector3
+	var allowed_solid := Vector3i(-1, -1, -1)
+	if task.type == TaskManager.TaskType.CHOP_TREE:
+		var tree := _tasks.get_tree_target(task)
+		if tree == null:
+			return false
+		target = _world.to_local(tree.global_position) + Vector3.UP * 0.85
+	else:
+		var resource := _tasks.get_resource(task)
+		if resource == null:
+			return false
+		target = _world.to_local(resource.global_position)
+	return _can_reach_position(stand, target, allowed_solid)
+
+
+func _work_target_cells(task: Dictionary) -> Array[Vector3i]:
+	return _world.get_block_cells(task.target_cell)
+
+
+func _block_work_cell(task: Dictionary, stand: Vector3i) -> Vector3i:
+	var min_y := -2 if task.type in [TaskManager.TaskType.MINE, TaskManager.TaskType.DECONSTRUCT] else -1
+	var occupied_cells := _work_target_cells(task)
+	if task.type == TaskManager.TaskType.DECONSTRUCT:
+		if not _tasks.deconstruction_target_matches(task):
+			return Vector3i(-1, -1, -1)
+		# A stair or stockpile may itself be walkable. Work from outside its
+		# complete footprint so removing it does not deliberately drop us.
+		if stand in occupied_cells:
+			return Vector3i(-1, -1, -1)
+		var feet := _pathfinder.surface_position(stand)
+		var body := AABB(feet + Vector3(-0.28, 0.001, -0.28), Vector3(0.56, 1.698, 0.56))
+		for occupied: Vector3i in occupied_cells:
+			if body.intersects(AABB(Vector3(occupied), Vector3.ONE)):
+				return Vector3i(-1, -1, -1)
+	for occupied: Vector3i in occupied_cells:
+		var offset := stand - occupied
+		if absi(offset.x) + absi(offset.z) != 1 or offset.y < min_y or offset.y > 0:
+			continue
+		if _can_reach_position(stand, Vector3(occupied) + Vector3.ONE * 0.5, occupied):
+			return occupied
+	return Vector3i(-1, -1, -1)
+
+
+func _build_work_cell(task: Dictionary, stand: Vector3i) -> Vector3i:
+	# Blueprint pod spodem pozwala planować następne przęsło, lecz praca
+	# czeka na rzeczywisty solidny filar i dojście do jego podpartej części.
+	var blueprint: Dictionary = _world.get_blueprint_state(task.target_cell)
+	if blueprint.is_empty():
+		return Vector3i(-1, -1, -1)
+	# Robotnik nie może pracować pod drugim końcem własnego przęsła:
+	# gotowy blok przeciąłby kapsułkę i commit_build musiałby go odrzucić.
+	var feet := _pathfinder.surface_position(stand)
+	var body := AABB(feet + Vector3(-0.28, 0.001, -0.28), Vector3(0.56, 1.698, 0.56))
+	for occupied: Vector3i in BlockCatalog.footprint(int(blueprint.id) as Catalog.BlockType, blueprint.rotation):
+		if body.intersects(AABB(Vector3(task.target_cell + occupied), Vector3.ONE)):
+			return Vector3i(-1, -1, -1)
+	for supported: Vector3i in _world.get_blueprint_support_cells(task.target_cell):
+		var offset := stand - supported
+		if absi(offset.x) + absi(offset.z) != 1 or offset.y < -3 or offset.y > 0:
+			continue
+		# Reach the visible surface, not an artificial point inside the ghost.
+		# The centre ray can pass through its supporting lower column even
+		# when the front/bottom corner is visibly within the existing 2 m reach.
+		var hand := feet + Vector3.UP * 0.85
+		var face := hand.clamp(Vector3(supported), Vector3(supported) + Vector3.ONE)
+		face += (hand - face).normalized() * 0.005
+		if _can_reach_position(stand, face, supported):
+			return supported
+	return Vector3i(-1, -1, -1)
+
+
+func _can_reach_position(stand: Vector3i, target: Vector3, allowed_solid: Vector3i) -> bool:
+	var hand := _pathfinder.surface_position(stand) + Vector3.UP * 0.85
+	if hand.distance_to(target) > 2.0:
+		return false
+	# Krótki test widoczności w danych: ręka nie sięga przez inny solidny blok.
+	var steps := maxi(1, ceili(hand.distance_to(target) / 0.1))
+	for i in range(1, steps + 1):
+		var point := hand.lerp(target, float(i) / steps)
+		var sample := Vector3i(point.floor())
+		if sample != allowed_solid and _world.is_solid_at(point):
+			return false
+	return true
+
+
+func _can_work_here() -> bool:
+	if not _at_task_site():
+		return false
+	if current_task.has("marker"):
+		var marker := _tasks.get_marker_for_task(current_task)
+		if marker == null or marker != assigned_marker() or not marker.is_assigned(self) \
+				or int(current_task.get("marker_revision", -1)) != marker.revision:
+			return false
+	if current_task.type in [TaskManager.TaskType.BUILD, TaskManager.TaskType.SUMMON_WORKER] or _is_craft_task():
+		return _tasks.resources_ready(current_task.id, get_instance_id(), carried_material)
+	return true
+
+
+func _at_task_site() -> bool:
+	# Dostarczenie pierwszego składnika wymaga dojścia, lecz nie pełnej receptury.
+	if current_task.is_empty() or not _pathfinder.is_walkable(current_cell) \
+			or not _in_reach(current_task, current_cell):
+		return false
+	if current_task.type == TaskManager.TaskType.SUMMON_WORKER:
+		return _tasks.get_summon_crystal(current_task) != null
+	if current_task.type == TaskManager.TaskType.BUILD:
+		return _world.is_build_ready(current_task.target_cell) \
+			and _build_work_cell(current_task, current_cell).x >= 0 \
+			and _build_exit_available(current_task, current_cell, _build_pickup if _build_pickup.x >= 0 else current_cell)
+	if current_task.type == TaskManager.TaskType.DECONSTRUCT:
+		return _tasks.deconstruction_target_matches(current_task) \
+			and _block_work_cell(current_task, current_cell).x >= 0
+	if _is_craft_task():
+		return _world.is_crafting_station(current_task.target_cell) \
+			and _block_work_cell(current_task, current_cell).x >= 0
+	if current_task.type == TaskManager.TaskType.CHOP_TREE:
+		var offset: Vector3i = current_cell - current_task.target_cell
+		return _tasks.get_tree_target(current_task) != null \
+			and absi(offset.x) + absi(offset.z) == 1 and absi(offset.y) <= 1
+	return _world.get_voxel_material(current_task.target_cell) > Catalog.BlockType.AIR
+
+
+func _is_craft_task() -> bool:
+	return CraftingExecution.is_craft_task(current_task)
+
+
+func _has_multiple_inputs() -> bool:
+	return current_task.get("requirements", []).size() > 1
+
+
+func _deliver_and_continue() -> bool:
+	return CraftingExecution.deliver_and_continue(self)
+
+
+func _deliver_sword() -> void:
+	var rack := _tasks.get_supply_rack(current_task)
+	if rack == null or not rack.accept_delivery(self, current_task.id):
+		abort_task("Nie mogę dostarczyć miecza do zbrojowni.")
+		return
+	_carry_visual.hide()
+	_return_idle("Miecz dostarczony. Zbrojownia ma jedno wyposażenie.")
+
+
+func _chop_tree() -> void:
+	var tree := _tasks.get_tree_target(current_task)
+	if tree == null:
+		abort_task("Drzewo zniknęło przed ukończeniem pracy.")
+		return
+	# Usunięcie pnia synchronizuje maskę nawigacji oraz kasuje CHOP_TREE.
+	# Własny sukces nie może zostać potraktowany jak przerwanie zadania.
+	_chopping_tree = true
+	var marker := _tasks.get_marker_for_task(current_task)
+	var chopped: bool = _world.complete_marker_chop(self, marker, current_task) if marker != null else tree.chop()
+	_chopping_tree = false
+	if chopped:
+		_world.record_tutorial_goal(self, Tutorial.Goal.HARVEST)
+		if marker == null: _return_idle("Drzewo ścięte. Trzy kłody czekają na transport.")
+		else: status_changed.emit("Strefa ścinania: trzy kłody czekają na własny transport.")
+	else:
+		abort_task("Nie można ściąć drzewa: brak podpory lub cel zniknął.")
+
+
+func _fetch_build_resource() -> void:
+	if current_cell != _build_pickup or not _pathfinder.is_walkable(_build_pickup):
+		abort_task("Miejsce pobrania surowca stało się niedostępne.")
+		return
+	if _tasks.is_build_resource_loose(current_task.id):
+		var resource := _tasks.get_build_resource(current_task.id)
+		if resource == null or not _in_reach(_build_pickup_task(current_task.id, resource), current_cell):
+			abort_task("Luźny materiał przesunął się poza zasięg.")
+			return
+	else:
+		var inventory: WarehouseInventory = _world.get_warehouse()
+		var depot := _tasks.get_build_resource_cell(current_task.id)
+		if not inventory.can_access_from(depot, current_cell, _tasks.get_build_resource(current_task.id)):
+			abort_task("Brak dostępu do surowca w magazynie.")
+			return
+	# Prefer a clear delivery stand before asking an idle resident to yield.
+	# Keep the physical input in its original owner until a route is available.
+	var approach := _find_approach(current_task, Vector3i(-1, -1, -1), false)
+	if approach.x < 0:
+		approach = _find_approach(current_task)
+	if approach.x < 0:
+		abort_task("Brak drogi od materiału do miejsca pracy.")
+		return
+	var input := _tasks.get_build_resource(current_task.id)
+	var logical_id: int = _world.get_resource_id(input)
+	carried_material = _tasks.take_build_resource(current_task.id, get_instance_id())
+	carried_resource_id = logical_id if carried_material > Catalog.BlockType.AIR else 0
+	if carried_material <= Catalog.BlockType.AIR:
+		abort_task("Zarezerwowany surowiec jest już niedostępny.")
+		return
+	_show_carried_resource()
+	state = State.MOVING_TO_TASK
+	if not move_to(approach):
+		abort_task("Droga na budowę przerwana — upuszczam surowiec.")
+	else:
+		match current_task.type:
+			TaskManager.TaskType.CRAFT_PLANKS, TaskManager.TaskType.CRAFT_SWORD:
+				status_changed.emit("CRAFT: niosę składnik do %s." % BlockCatalog.display_name(int(current_task.station_id) as Catalog.BlockType))
+			TaskManager.TaskType.SUPPLY_RACK:
+				status_changed.emit("SUPPLY_RACK: dostawa do zbrojowni: %s." % Catalog.resource_name(carried_material))
+			TaskManager.TaskType.SUMMON_WORKER:
+				status_changed.emit("SUMMON_WORKER: niosę rudę do Kryształu.")
+			_:
+				status_changed.emit("BUILD: niosę materiał do projektu.")
+
+
+func _finish_deconstruction() -> void:
+	# The world owns removal, the material refund and the shared BFS trigger.
+	# Keeping the refund there also makes a queued, stale or duplicate order
+	# incapable of producing resources twice.
+	if not _can_work_here() or not _tasks.owns_task(current_task.id, get_instance_id()):
+		abort_task("Rozbiórka przerwana: konstrukcja lub dostęp już nie istnieje.")
+		return
+	var task_id: int = current_task.id
+	var target: Vector3i = current_task.target_cell
+	var expected_token: int = current_task.deconstruction_token
+	var accepted: bool = _world.request_deconstruct_voxel(target, expected_token)
+	if not accepted:
+		abort_task("Rozbiórka anulowana: zaznaczony blok został już usunięty lub zastąpiony.")
+		return
+	# Removal can synchronously invalidate this task through tasks_changed.
+	_tasks.complete_task(task_id, get_instance_id())
+	_return_idle("Rozbiórka zlecona. Odzyskane materiały czekają na transport.")
+
+
+func _finish_summon() -> void:
+	var crystal := _tasks.get_summon_crystal(current_task)
+	if crystal != null and crystal.complete_summon(self):
+		_carry_visual.hide()
+		_return_idle("Przyzwano pracownika. Nowy cywil podejmuje zadania.")
+	else:
+		abort_task("Przyzwanie przerwane: Kryształ niedostępny lub brak miejsca na pracownika.")
+
+
+func _finish_craft() -> void:
+	CraftingExecution.finish_craft(self)
+
+
+func _commit_carried_block() -> void:
+	if _blueprint_intersects_body(current_task.target_cell):
+		_cancel_blocked_movement("Stoję w miejscu budowy — przerywam i szukam nowego dojścia.")
+		return
+	_committing_build = true
+	var paid: Variant = current_task.get("delivered", []).duplicate() if _has_multiple_inputs() else carried_material
+	var succeeded: bool = _world.commit_build(current_task.target_cell, paid, self)
+	_committing_build = false
+	if not succeeded:
+		abort_task("Nie można postawić bloku: brak podpory lub zajęte miejsce.")
+		return
+	# World usunął zadanie razem z projektem. Jedna sztuka zmieniła się w voxel.
+	carried_material = Catalog.BlockType.AIR
+	_carry_visual.hide()
+	_return_idle("BUILD ukończony. Blok jest częścią konstrukcji.")
+
+
+func _blueprint_intersects_body(anchor: Vector3i) -> bool:
+	var blueprint: Dictionary = _world.get_blueprint_state(anchor)
+	if blueprint.is_empty():
+		return false
+	var feet: Vector3 = _world.to_local(global_position)
+	var bounds := AABB(feet + Vector3(-0.28, 0.001, -0.28), Vector3(0.56, 1.698, 0.56))
+	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collision != null and collision.shape is CapsuleShape3D:
+		var capsule := collision.shape as CapsuleShape3D
+		var local_bounds := AABB(Vector3(-capsule.radius, -capsule.height * 0.5, -capsule.radius),
+			Vector3(capsule.radius * 2.0, capsule.height, capsule.radius * 2.0)).grow(-0.001)
+		# Faktyczna kapsułka, także po przesunięciu/skalowaniu węzła. Mały margines
+		# pozwala stać na powierzchni podpory bez uznawania jej za przecięcie.
+		bounds = (_world.global_transform.affine_inverse() * collision.global_transform) * local_bounds
+	for offset: Vector3i in Catalog.footprint(int(blueprint.id) as Catalog.BlockType, blueprint.rotation):
+		if bounds.intersects(AABB(Vector3(anchor + offset), Vector3.ONE)):
+			return true
+	return false
+
+
+func _pick_up_resource() -> void:
+	var resource := _tasks.get_resource(current_task)
+	if resource == null or not _in_reach(current_task, current_cell):
+		abort_task("Surowiec przesunął się poza zasięg.")
+		return
+	_warehouse = _select_warehouse(current_cell, int(resource.material_id) as Catalog.BlockType)
+	if _warehouse.x < 0:
+		if _tasks.get_marker_for_task(current_task) != null \
+				and _world.get_warehouse().is_active() \
+				and not _has_warehouse_capacity(int(resource.material_id) as Catalog.BlockType):
+			state = State.MARKER_WAITING
+			_poll_time = 0.5
+			status_changed.emit("Magazyny są pełne — czekam przy urobku flagi.")
+			return
+		abort_task("Brak dostępnego zbudowanego magazynu.")
+		return
+	var logical_id: int = _world.get_resource_id(resource)
+	carried_material = resource.take() # take() usuwa stary HAUL i ciało ze świata.
+	carried_resource_id = logical_id if carried_material > Catalog.BlockType.AIR else 0
+	if carried_material == Catalog.BlockType.AIR:
+		abort_task("Surowiec ponownie się porusza.")
+		return
+	current_task = {}
+	_show_carried_resource()
+	state = State.HAULING
+	if not move_to(_warehouse_access()):
+		abort_task("Brak drogi do magazynu — upuszczam surowiec.")
+	else:
+		status_changed.emit("HAULING: niosę surowiec do magazynu.")
+
+
+func _return_idle(message: String) -> void:
+	current_task = {}
+	state = State.IDLE
+	_poll_time = 0.5
+	status_changed.emit(message)
+
+
+func _show_carried_resource() -> void:
+	# Ten sam typ zasobu zachowuje kształt/kolor podczas transportu i dropu.
+	_carry_visual.mesh = BlockCatalog.resource_mesh(carried_material)
+	_carry_visual.material_override = null
+	_carry_visual.scale = Vector3.ONE * 0.875
+	_feedback.set_part_scale(_carry_visual, _carry_visual.scale)
+	_carry_visual.show()
+
+
+func _exit_tree() -> void:
+	_release_equipment_reservation()
+	if is_instance_valid(_tasks) and not current_task.is_empty():
+		# Debris may leave the tree before workers during whole-scene exit.
+		# Keep escrow until the original world can safely refund it.
+		var debris: Node = _world.get_node_or_null("Debris") if is_instance_valid(_world) else null
+		if is_instance_valid(debris) and debris.is_inside_tree():
+			_tasks.release_task(current_task.id, get_instance_id())
+	_release_marker_assignment()
+
+
+func configure_threats(crystal: Node3D) -> void:
+	_home_crystal = crystal
+	_panic_enemies.clear()
+	_threat_scan_time = 0.0
+
+
+func _scan_threats(delta: float) -> void:
+	if WorkerRole.is_military(role):
+		return
+	_threat_scan_time -= delta
+	if _threat_scan_time > 0.0 or not _heavy_poll_ready():
+		return
+	_threat_scan_time = 0.5
+	polling_metrics.threat_scans += 1
+	if not is_instance_valid(_home_crystal) or not _home_crystal.is_alive():
+		return
+	for enemy in get_tree().get_nodes_in_group("voxel_enemies"):
+		if enemy.get("_world") != _world or not enemy.is_alive():
+			continue
+		if global_position.distance_squared_to(enemy.global_position) < 16.0:
+			_panic_enemies[enemy.get_instance_id()] = weakref(enemy)
+	if not _panic_enemies.is_empty() and state != State.FLEEING:
+		abort_task("Zagrożenie! Porzucam pracę i upuszczam ładunek.")
+		state = State.FLEEING
+		_flee_retry_time = 0.0
+
+
+func _tick_flee(delta: float) -> void:
+	for id: int in _panic_enemies.keys():
+		var enemy: Node3D = _panic_enemies[id].get_ref()
+		if not is_instance_valid(enemy) or enemy.is_queued_for_deletion() or not enemy.is_inside_tree() \
+				or not enemy.is_alive() or enemy.get("_world") != _world:
+			_panic_enemies.erase(id)
+	if _panic_enemies.is_empty() or not is_instance_valid(_home_crystal) or not _home_crystal.is_alive():
+		is_moving = false
+		velocity = Vector3.ZERO
+		_path.clear()
+		_panic_enemies.clear()
+		_return_idle("Zagrożenie minęło. Wracam do pracy.")
+		return
+	if is_moving or (_at_anchor and current_cell == _home_crystal.cell):
+		return
+	_flee_retry_time -= delta
+	if _flee_retry_time <= 0.0 and _heavy_poll_ready():
+		_flee_retry_time = 0.5
+		if move_to(_home_crystal.cell):
+			status_changed.emit("FLEEING: uciekam do kryształu.")
+		else:
+			status_changed.emit("FLEEING: droga do kryształu odcięta. Czekam na przejście.")
+
+
+func is_alive() -> bool:
+	return health > 0 and visible and is_inside_tree() and not is_queued_for_deletion()
+
+
+func take_damage(amount: float, _attacker: Node3D = null) -> void:
+	take_typed_damage(amount,DamageProfile.Kind.MELEE,_attacker)
+
+
+func take_typed_damage(amount: float, kind: int, _attacker: Node3D = null) -> void:
+	amount = DamageProfile.apply(amount,kind,_damage_profile)
+	if not HealthValues.valid_amount(amount) or not is_alive():
+		return
+	_feedback.flash_hit()
+	_world.spawn_hit_feedback(global_position + Vector3.UP * 0.9)
+	_regeneration.damage_age = 0.0
+	health = HealthValues.damage(health,amount)
+	_feedback.update_health(health,max_health,true)
+	_world.play_world_sound(preload("res://scripts/system/audio_manager.gd").UNIT_HIT,global_position+Vector3.UP*0.9)
+	if health == 0:
+		_die("Pracownik poległ. Home: rozpocznij próbę od nowa.")
+	else:
+		health_changed.emit(health, max_health)
+
+
+
+func heal(amount: float) -> float:
+	if not is_alive(): return 0.0
+	var previous := health
+	health = HealthValues.healed(health,max_health,amount)
+	if health == previous: return 0.0
+	_feedback.update_health(health,max_health)
+	health_changed.emit(health,max_health)
+	return health-previous
+
+func _die(reason: String) -> void:
+	if state == State.DEAD:
+		return
+	var items: Array = get_equipment_loadout().items if equipment_resource_id > 0 else []
+	_equipment_loadout.clear()
+	equipment_resource_id = 0
+	health = 0
+	set_selected(false)
+	health_changed.emit(health, max_health)
+	abort_task(reason)
+	state = State.DEAD
+	for index in range(items.size()):
+		_world.spawn_resource_with_id(Loadout.material(items[index]) as Catalog.BlockType,global_position+Vector3.UP*(0.5+index*0.44),int(items[index].resource_id))
+	velocity = Vector3.ZERO
+	_path.clear()
+	_waypoints.clear()
+	_panic_enemies.clear()
+	if global_position.y >= kill_z: _world.spawn_unit_death_feedback(self)
+	hide()
+	died.emit() # HomeCrystal.civilian_count() widzi od razu brak żywego cywila.
+
+
+func request_rearm(rack: Node3D) -> bool:
+	return EquipmentCommands.request(self, rack)
+
+
+func _tick_equipping() -> void:
+	EquipmentCommands.tick(self)
+
+
+func become_knight(rack: Node3D) -> bool:
+	return EquipmentCommands.commit_knight(self, rack)
+
+
+func _release_equipment_reservation() -> void:
+	EquipmentCommands.release_reservation(self)
+
+
+func _apply_role_visual() -> void:
+	EquipmentCommands.apply_visual(self)
+
+
+func _tick_knight(delta: float) -> void:
+	if WorkerRole.is_ranged(role):
+		RangedCombat.tick(self, delta)
+	else:
+		MeleeCombat.tick(self, delta)
+
+func _valid_enemy(enemy: Node3D) -> bool:
+	return Targeting.valid_enemy(self, enemy)
+
+
+func _select_enemy() -> Node3D:
+	return Targeting.select_enemy(self)
+
+
+func _find_intercept_cell(enemy: Node3D) -> Vector3i:
+	return Targeting.intercept_cell(self, enemy)
+
+
+func _stop_combat_route() -> void:
+	MeleeCombat.stop_route(self)
+
+func configure_damage_profile(profile: Dictionary) -> bool:
+	if not DamageProfile.valid(profile): return false
+	_damage_profile = profile.duplicate(true)
+	return true
+
+func get_damage_profile() -> Dictionary:
+	return _damage_profile.duplicate(true)
+
+func _craft_unit_total() -> int:
+	return CraftingExecution.craft_unit_total(current_task)
+
+
+func _craft_work_complete(station: Catalog.BlockType, recipe_key: String) -> bool:
+	return CraftingExecution.craft_work_complete(current_task, _craft_work_units, _work_time, station, recipe_key)
+
+
+func _tick_craft_units(delta: float, total: int) -> void:
+	CraftingExecution.tick_craft_units(self, delta, total)
+
+
+func configure_regeneration(profile: Dictionary) -> bool:
+	if not Regeneration.valid_profile(profile): return false
+	_regeneration = Regeneration.create(float(profile.rate),float(profile.delay))
+	return true
+
+func get_regeneration_state() -> Dictionary:
+	return _regeneration.duplicate(true)
+
+func _tick_regeneration(delta: float) -> void:
+	if not is_alive() or _regeneration.rate <= 0.0: return
+	var amount := Regeneration.advance(_regeneration,delta)
+	if amount > 0.0: heal(amount)
+
+func _can_equip_health(manifest: Dictionary) -> bool:
+	return is_finite(max_health) and max_health >= 1.0 and max_health+Equipment.health_bonus_for(manifest) <= 10000.0
+
+func _sync_equipment_health() -> void:
+	var bonus := Equipment.health_bonus_for(_equipment_loadout) if role != Role.CIVILIAN else 0
+	if bonus == 0 and _equipment_base_maximum <= 0.0: return
+	if _equipment_base_maximum <= 0.0: _equipment_base_maximum = max_health
+	var previous := max_health
+	max_health = _equipment_base_maximum+bonus
+	health = HealthValues.changed_maximum(health,previous,max_health)
+	if bonus == 0: _equipment_base_maximum = 0.0
+	if previous != max_health:
+		_feedback.update_health(health,max_health)
+		health_changed.emit(health,max_health)

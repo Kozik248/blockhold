@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "cpu_suites": 3,
+  "gpu_suites": 1,
+  "visuals": {
+    "D:\\GoDot\\blockhold\\.godot\\regression\\20261104-160238-277\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png": {
+      "sha": "e41e7c1bb9b7b4d73a2024d6811e0fb3faf8d8c5551f12684c1d54e72936fbaa",
+      "prior": "D:\\GoDot\\blockhold\\.godot\\attack-actor-lifecycle-green-reset48\\.godot\\regression\\20261104-155551-271\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png"
+    }
+  },
+  "manifest_sha256": "272f5cbb3546fe16c8896b0561039275bd3d0241a2001175d13ea3b2e3fa9d74",
+  "archive_sha256": "263e620f632e802e8fcb3abcc90e827d4ff469b842b93108f371f3e6a8e183d4"
+}

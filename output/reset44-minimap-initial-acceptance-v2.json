@@ -1,0 +1,78 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 728,
+  "auxiliary_count": 677,
+  "cpu_suites": 5,
+  "gpu_suites": 3,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "minimap_initial_world_test.gd",
+      "summary": [
+        "PASS: minimap initial world (9 checks,0 failures)"
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "world_minimap_test.gd",
+      "summary": [
+        "PASS: world minimap (33 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "save_load_test.gd",
+      "summary": [
+        "PASS: save/load persistence (112 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "authored_start_view_test.gd",
+      "summary": [
+        "PASS: unobscured authored starting view (52 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "load_population_physics_test.gd",
+      "summary": [
+        "PASS: paused restore population (12 checks,0 failures)"
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "minimap_initial_world_render_test.gd",
+      "summary": [
+        "PASS: minimap initial world (10 checks,0 failures)"
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "world_minimap_render_test.gd",
+      "summary": [
+        "PASS: world minimap (36 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "authored_start_view_render_test.gd",
+      "summary": [
+        "PASS: unobscured authored starting view (212 checks, 0 failures)."
+      ]
+    }
+  ],
+  "red_checks": 9,
+  "red_failures": 3,
+  "png_integrity_verified": 6,
+  "images_directly_reviewed": 6,
+  "source_archive_sha256": "a37159779bd1869375ca53c0aae75142c38776d341977aff9866bde1ad53e657",
+  "evidence_sha256": "74c7d9ccc2bd57ff761ba75e1650d12c0190bbdeb38988b8e19fc01eca756476",
+  "whole_plan_completed": false,
+  "scope": "Clear previous world minimap image/markers on reset and reveal actual home neighborhood before bounded row scan. Existing64column/1ms budgets retained; background terrain/clicks/SaveLoad/camera/identity/task invariants verified. Own display priority, no reference parameter or balance claim. No full515/export728/wholeparty acceptance.",
+  "inventory_metadata_repaired": true,
+  "inventory": "output\\reset44-current728-native-inventory.json",
+  "prior_acceptance": "output\\reset44-minimap-initial-acceptance.json",
+  "repair": "output\\reset44-minimap-initial-inventory-repair.json"
+}

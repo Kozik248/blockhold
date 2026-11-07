@@ -1,0 +1,10 @@
+{
+  "pid": 138500,
+  "started_utc": "2026-11-04T19:36:00.854304+00:00",
+  "original_pid": 104936,
+  "root": "D:\\GoDot\\blockhold\\.godot\\attack-actor-lifecycle-green-reset48",
+  "completed": false,
+  "groups": {
+    "cpu": 1
+  }
+}

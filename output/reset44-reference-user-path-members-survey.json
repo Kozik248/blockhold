@@ -1,0 +1,92 @@
+[
+  {
+    "assembly": "Brix.Core.dll",
+    "types": [
+      {
+        "type": ".<>c__DisplayClass8_0",
+        "members": [
+          "folderPath"
+        ]
+      },
+      {
+        "type": ".<>c__DisplayClass10_1",
+        "members": [
+          "folderPath"
+        ]
+      }
+    ]
+  },
+  {
+    "assembly": "brix-common.dll",
+    "types": []
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "types": [
+      {
+        "type": "RakNet.FullyConnectedMesh2",
+        "members": [
+          "WriteVJCUserData",
+          "SkipToVJCUserData",
+          "WriteVJSUserData"
+        ]
+      },
+      {
+        "type": "RakNet.RakNetPINVOKE",
+        "members": [
+          "FullyConnectedMesh2_WriteVJCUserData",
+          "FullyConnectedMesh2_SkipToVJCUserData",
+          "FullyConnectedMesh2_WriteVJSUserData"
+        ]
+      },
+      {
+        "type": "Steamworks.NativeMethods",
+        "members": [
+          "ISteamGameServer_BUpdateUserData",
+          "ISteamUser_GetUserDataFolder"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamGameServer",
+        "members": [
+          "BUpdateUserData"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamUser",
+        "members": [
+          "GetUserDataFolder"
+        ]
+      },
+      {
+        "type": "Brix.Lua.LuaLibs",
+        "members": [
+          "_userDataRegistered",
+          "RegisterUserData",
+          "RegisterUserData"
+        ]
+      },
+      {
+        "type": "ThirdParty.GameAnalytics.GameAnalyticsSaver",
+        "members": [
+          "dataPath"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.Component.LuiMenu",
+        "members": [
+          "_rootPath",
+          "get_RootPath",
+          "set_RootPath",
+          "get_CanSetRootPath"
+        ]
+      },
+      {
+        "type": "Brix.NewUI.CornerMenus.MenuCalls",
+        "members": [
+          "QuickSavePath"
+        ]
+      }
+    ]
+  }
+]

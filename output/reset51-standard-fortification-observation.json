@@ -1,0 +1,29 @@
+{
+  "completed": true,
+  "fortification_built": false,
+  "outcome": "DEFEAT",
+  "planned": [
+    {
+      "cell": "(36, 40, 61)",
+      "time": 419.78333333328
+    }
+  ],
+  "proposed": [
+    "(36, 40, 61)",
+    "(36, 40, 62)"
+  ],
+  "completed_blocks": [],
+  "planned_before_second_wave": true,
+  "waves": 1,
+  "spawned": 6,
+  "defeated": 3,
+  "elapsed_game_seconds": 543.083333333168,
+  "reinforcements_ready_at": 419.78333333328,
+  "snapshot_manifest": "323d13efe7932308ceaf4fec7e069c5a15617b0e102e73d99fed27caf2521cd2",
+  "start_checkpoint": "ae3b80f4631c363489e4e43925e5435b71d769a54ea4a13f4e876afd54fd8506",
+  "result": ".godot/standard-fortification-reset51/output/result.json",
+  "result_sha256": "b5e72be8fcc23bb0334b54d13ad1be2b630a631ec76b3eec364ba4ede73a12c5",
+  "native_sha256": "08205761530045155f9e0decc720556bfe2ace434aa59805b6ff45ced466e289",
+  "log_sha256": "109a2f0067f7f4ee531a4918c6ed8a77560aba05ff87fbd996165ff5f581c33a",
+  "scope": "CPU strategy run. One blueprint accepted, neither stone block completed. The outcome measures this late building attempt and cannot establish combat effectiveness of completed walls."
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "manifest_sha256": "00ef3bfe4267c90214b5c4abd990d95e5162b72d79c7c897c2dd8c796e2cc665",
+  "reports": {
+    "reset50-invasion-save-details-headless.json": "c45ff35a358e214de474293b3749377ec28936a6066ab5b5525490bbb08724f4",
+    "reset50-invasion-save-details-gpu.json": "dbc21065ca426bb0fac6bd4162962de60406dcf371661b67fb7c7bc64ef3bfec"
+  },
+  "reviewed_image": {
+    "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-220459-405\\invasion_profile_flow_test\\artifacts\\invasion-profile-saved-training.png",
+    "sha256": "e6bca252d20f950e6a6fcdfb7b48134f8d49502820bfa0a88630ad15c7e0843a",
+    "width": 1024,
+    "height": 768
+  },
+  "scope": "Saved Training profile and first-wave forecast, verified slot details and ordinary save/load/restart. No new export."
+}

@@ -1,0 +1,10 @@
+{
+  "before_sha256": "1ac3818ede07a96c0d96b4573ab47d547007be8afcafba241f449563e66f123b",
+  "new_sha256": "6fd38dd7a34c07c8d892a41f1edbd026f727db7d553c16bb6fb15cb106d226d7",
+  "legacy_harness_assertions_unchanged": true,
+  "compiled": true,
+  "export_run": false,
+  "scope": "Append runtime50 file SaveLoad checks and two actual native frames; full UI plus HUD-free whole group. No old assertions removed.",
+  "parse_log": "output/reset46-release-group-v3-parse.log",
+  "parse_log_sha256": "7b5c4f19b2f52dae9df069e698e5f0697178d2c4d73def141441a35fa72d3472"
+}

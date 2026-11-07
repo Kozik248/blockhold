@@ -2,53 +2,65 @@
   "active": {
     "automatic_plank_producer_seen": true,
     "automatic_sword_producer_seen": true,
-    "carpenter": "(33, 41, 62)",
+    "carpenter": "(32, 41, 63)",
     "completed": true,
-    "elapsed_game_seconds": 26.5999999999998,
+    "elapsed_game_seconds": 43.6333333333321,
     "first_defender_completed": true,
-    "first_defender_game_seconds": 238.233333333415,
-    "first_plank_game_seconds": 26.5999999999998,
-    "forge": "(33, 41, 65)",
+    "first_defender_game_seconds": 264.716666666755,
+    "first_plank_game_seconds": 43.6333333333321,
+    "forge": "(35, 41, 63)",
     "initial_remaining_log_ids": [
       220,
-      221
+      222
     ],
     "load_completed": true,
     "logs": 2,
     "map_layout": "siege.v1",
     "mine_results": [
       {
-        "actor_cell": "(37, 40, 59)",
+        "actor_cell": "(27, 40, 63)",
         "carried_material": 0,
         "material_before": 1,
-        "target": "(36, 40, 59)"
+        "target": "(27, 40, 64)"
       },
       {
-        "actor_cell": "(36, 39, 59)",
+        "actor_cell": "(27, 40, 62)",
         "carried_material": 0,
         "material_before": 1,
-        "target": "(36, 40, 58)"
+        "target": "(27, 40, 63)"
       },
       {
-        "actor_cell": "(36, 39, 59)",
+        "actor_cell": "(27, 39, 64)",
         "carried_material": 0,
         "material_before": 2,
-        "target": "(36, 39, 58)"
+        "target": "(27, 39, 63)"
       },
       {
-        "actor_cell": "(36, 38, 58)",
+        "actor_cell": "(24, 40, 63)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(25, 40, 63)"
+      },
+      {
+        "actor_cell": "(24, 40, 62)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(25, 40, 62)"
+      },
+      {
+        "actor_cell": "(25, 39, 63)",
         "carried_material": 0,
         "material_before": 2,
-        "target": "(37, 39, 58)"
+        "target": "(25, 39, 62)"
       },
       {
-        "actor_cell": "(36, 38, 58)",
+        "actor_cell": "(25, 38, 62)",
         "carried_material": 0,
         "material_before": 2,
-        "target": "(37, 38, 58)"
+        "target": "(26, 39, 62)"
       },
       {
-        "actor_cell": "(36, 40, 61)",
+        "actor_cell": "(35, 40, 62)",
         "carried_material": 0,
         "material_before": 3,
         "target": "(36, 40, 62)"
@@ -62,7 +74,19 @@
     ],
     "planks": 2,
     "production_strategy": "ordinary_rack_demand_without_duplicate_manual_sword_or_plank_batches",
-    "rack": "(30, 42, 63)",
+    "rack": "(32, 41, 66)",
+    "safe_mining_contacts": [
+      {
+        "return_cell": "(33, 40, 64)",
+        "stand": "(25, 38, 62)",
+        "target": "(26, 39, 62)"
+      },
+      {
+        "return_cell": "(33, 40, 64)",
+        "stand": "(35, 40, 62)",
+        "target": "(36, 40, 62)"
+      }
+    ],
     "seed": 12345,
     "stage": "first_defender_complete",
     "stockpiles": [
@@ -79,65 +103,77 @@
     ],
     "stone_access": "excavation_required",
     "stone_before_build": 1,
-    "sword_resource_id": 244,
+    "sword_resource_id": 246,
     "time_scale": 1.0,
     "tree_cell": "(31, 40, 63)",
     "unconsumed_natural_logs": 1
   },
-  "checks": 112,
+  "checks": 128,
   "failures": 0,
   "producer": "res://tests/natural_first_defender_test.gd",
   "rows": [
     {
       "automatic_plank_producer_seen": true,
       "automatic_sword_producer_seen": true,
-      "carpenter": "(33, 41, 62)",
+      "carpenter": "(32, 41, 63)",
       "completed": true,
-      "elapsed_game_seconds": 26.5999999999998,
+      "elapsed_game_seconds": 43.6333333333321,
       "first_defender_completed": true,
-      "first_defender_game_seconds": 238.233333333415,
-      "first_plank_game_seconds": 26.5999999999998,
-      "forge": "(33, 41, 65)",
+      "first_defender_game_seconds": 264.716666666755,
+      "first_plank_game_seconds": 43.6333333333321,
+      "forge": "(35, 41, 63)",
       "initial_remaining_log_ids": [
         220,
-        221
+        222
       ],
       "load_completed": true,
       "logs": 2,
       "map_layout": "siege.v1",
       "mine_results": [
         {
-          "actor_cell": "(37, 40, 59)",
+          "actor_cell": "(27, 40, 63)",
           "carried_material": 0,
           "material_before": 1,
-          "target": "(36, 40, 59)"
+          "target": "(27, 40, 64)"
         },
         {
-          "actor_cell": "(36, 39, 59)",
+          "actor_cell": "(27, 40, 62)",
           "carried_material": 0,
           "material_before": 1,
-          "target": "(36, 40, 58)"
+          "target": "(27, 40, 63)"
         },
         {
-          "actor_cell": "(36, 39, 59)",
+          "actor_cell": "(27, 39, 64)",
           "carried_material": 0,
           "material_before": 2,
-          "target": "(36, 39, 58)"
+          "target": "(27, 39, 63)"
         },
         {
-          "actor_cell": "(36, 38, 58)",
+          "actor_cell": "(24, 40, 63)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(25, 40, 63)"
+        },
+        {
+          "actor_cell": "(24, 40, 62)",
+          "carried_material": 0,
+          "material_before": 1,
+          "target": "(25, 40, 62)"
+        },
+        {
+          "actor_cell": "(25, 39, 63)",
           "carried_material": 0,
           "material_before": 2,
-          "target": "(37, 39, 58)"
+          "target": "(25, 39, 62)"
         },
         {
-          "actor_cell": "(36, 38, 58)",
+          "actor_cell": "(25, 38, 62)",
           "carried_material": 0,
           "material_before": 2,
-          "target": "(37, 38, 58)"
+          "target": "(26, 39, 62)"
         },
         {
-          "actor_cell": "(36, 40, 61)",
+          "actor_cell": "(35, 40, 62)",
           "carried_material": 0,
           "material_before": 3,
           "target": "(36, 40, 62)"
@@ -151,7 +187,19 @@
       ],
       "planks": 2,
       "production_strategy": "ordinary_rack_demand_without_duplicate_manual_sword_or_plank_batches",
-      "rack": "(30, 42, 63)",
+      "rack": "(32, 41, 66)",
+      "safe_mining_contacts": [
+        {
+          "return_cell": "(33, 40, 64)",
+          "stand": "(25, 38, 62)",
+          "target": "(26, 39, 62)"
+        },
+        {
+          "return_cell": "(33, 40, 64)",
+          "stand": "(35, 40, 62)",
+          "target": "(36, 40, 62)"
+        }
+      ],
       "seed": 12345,
       "stage": "first_defender_complete",
       "stockpiles": [
@@ -168,7 +216,7 @@
       ],
       "stone_access": "excavation_required",
       "stone_before_build": 1,
-      "sword_resource_id": 244,
+      "sword_resource_id": 246,
       "time_scale": 1.0,
       "tree_cell": "(31, 40, 63)",
       "unconsumed_natural_logs": 1

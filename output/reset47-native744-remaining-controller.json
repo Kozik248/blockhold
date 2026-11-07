@@ -1,0 +1,16 @@
+{
+  "pid": 128424,
+  "started_utc": "2026-11-03T00:50:30.047987+00:00",
+  "root": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47",
+  "completed": false,
+  "groups": {
+    "cpu": {
+      "exit_code": 0,
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\output\\reset47-native744-remaining-cpu-headless.json"
+    },
+    "gpu": {
+      "exit_code": 0,
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\output\\reset47-native744-remaining-gpu-gpu.json"
+    }
+  }
+}

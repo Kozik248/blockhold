@@ -1,0 +1,1155 @@
+{
+  "actors": [
+    {
+      "autonomy": true,
+      "cell": "(15, 0, 15)",
+      "goal": "(16, 0, 15)",
+      "id": 2,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(7.500002, 1.000877, 7.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(16, 0, 15)",
+      "traffic_waiting": true,
+      "yield_for": 12
+    },
+    {
+      "autonomy": true,
+      "cell": "(18, 0, 14)",
+      "goal": "(18, 0, 14)",
+      "id": 4,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(10.50001, 1.000877, 6.499718)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(15, 0, 17)",
+      "goal": "(15, 0, 17)",
+      "id": 5,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(7.499999, 1.000877, 9.475018)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(16, 0, 16)",
+      "goal": "(16, 0, 17)",
+      "id": 6,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(8.499989, 1.000877, 8.500412)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(16, 0, 17)",
+      "traffic_waiting": true,
+      "yield_for": 44
+    },
+    {
+      "autonomy": true,
+      "cell": "(16, 0, 18)",
+      "goal": "(16, 0, 18)",
+      "id": 7,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(8.499968, 1.000877, 10.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(16, 0, 19)",
+      "goal": "(16, 0, 19)",
+      "id": 8,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(8.5, 1.000877, 11.47509)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(21, 0, 16)",
+      "goal": "(21, 0, 16)",
+      "id": 9,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(13.5, 1.000877, 8.499964)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(20, 0, 18)",
+      "goal": "(20, 0, 18)",
+      "id": 10,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(12.5, 1.000877, 10.49996)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(15, 0, 16)",
+      "goal": "(15, 0, 16)",
+      "id": 11,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(7.475321, 1.000877, 8.500006)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(16, 0, 15)",
+      "goal": "(16, 0, 16)",
+      "id": 12,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(8.499998, 1.000877, 7.500032)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(16, 0, 16)",
+      "traffic_waiting": true,
+      "yield_for": 6
+    },
+    {
+      "autonomy": true,
+      "cell": "(17, 0, 16)",
+      "goal": "(17, 0, 16)",
+      "id": 13,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(9.5, 1.000877, 8.524902)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(17, 0, 17)",
+      "goal": "(17, 0, 17)",
+      "id": 14,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(9.499998, 1.000877, 9.524609)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(18, 0, 18)",
+      "goal": "(17, 0, 18)",
+      "id": 15,
+      "moving": true,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(18, 0, 18)",
+        "(17, 0, 18)"
+      ],
+      "position": "(10.49959, 1.000877, 10.50001)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": true,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(16, 0, 20)",
+      "goal": "(16, 0, 20)",
+      "id": 16,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(8.499998, 1.000877, 12.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(21, 0, 17)",
+      "goal": "(21, 0, 17)",
+      "id": 17,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(13.52495, 1.000877, 9.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(21, 0, 19)",
+      "goal": "(20, 0, 19)",
+      "id": 18,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(13.49996, 1.000877, 11.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(20, 0, 19)",
+      "traffic_waiting": true,
+      "yield_for": 46
+    },
+    {
+      "autonomy": true,
+      "cell": "(16, 0, 14)",
+      "goal": "(17, 0, 15)",
+      "id": 19,
+      "moving": true,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(16, 0, 14)",
+        "(16, 0, 15)",
+        "(17, 0, 15)"
+      ],
+      "position": "(8.500404, 1.000877, 6.50001)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": true,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(17, 0, 18)",
+      "goal": "(18, 0, 15)",
+      "id": 20,
+      "moving": true,
+      "order": {
+        "cell": "(18, 0, 15)",
+        "kind": 1,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(14, 0, 14)",
+        "(14, 0, 13)",
+        "(13, 0, 13)",
+        "(13, 0, 12)",
+        "(12, 0, 12)",
+        "(11, 0, 12)",
+        "(10, 0, 12)",
+        "(9, 0, 12)",
+        "(8, 0, 12)",
+        "(7, 0, 12)",
+        "(6, 0, 12)",
+        "(5, 0, 12)",
+        "(5, 0, 13)",
+        "(5, 0, 14)",
+        "(5, 0, 15)",
+        "(6, 0, 15)",
+        "(6, 0, 16)",
+        "(7, 0, 16)",
+        "(8, 0, 16)",
+        "(9, 0, 16)",
+        "(9, 0, 17)",
+        "(9, 0, 18)",
+        "(10, 0, 18)",
+        "(11, 0, 18)",
+        "(11, 0, 19)",
+        "(12, 0, 19)",
+        "(13, 0, 19)",
+        "(13, 0, 20)",
+        "(14, 0, 20)",
+        "(14, 0, 21)",
+        "(15, 0, 21)",
+        "(16, 0, 21)",
+        "(16, 0, 20)",
+        "(16, 0, 19)",
+        "(17, 0, 19)",
+        "(17, 0, 18)",
+        "(17, 0, 17)",
+        "(18, 0, 17)",
+        "(18, 0, 16)",
+        "(18, 0, 15)"
+      ],
+      "position": "(9.499998, 1.000877, 10.50004)",
+      "reason": "",
+      "state": 13,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": true,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(17, 0, 14)",
+      "goal": "(18, 0, 16)",
+      "id": 21,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(9.500002, 1.000877, 6.500034)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(18, 0, 16)",
+      "traffic_waiting": true,
+      "yield_for": 45
+    },
+    {
+      "autonomy": true,
+      "cell": "(18, 0, 17)",
+      "goal": "(18, 0, 17)",
+      "id": 22,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(10.50003, 1.000877, 9.500002)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(17, 0, 19)",
+      "goal": "(17, 0, 19)",
+      "id": 23,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(9.499998, 1.000877, 11.50004)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(16, 0, 21)",
+      "goal": "(16, 0, 21)",
+      "id": 24,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(8.499998, 1.000877, 13.50004)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(21, 0, 18)",
+      "goal": "(21, 0, 18)",
+      "id": 25,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(13.5, 1.000877, 10.50004)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(22, 0, 19)",
+      "goal": "(21, 0, 19)",
+      "id": 26,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(14.47505, 1.000877, 11.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(21, 0, 19)",
+      "traffic_waiting": true,
+      "yield_for": 18
+    },
+    {
+      "autonomy": true,
+      "cell": "(14, 0, 18)",
+      "goal": "(14, 0, 18)",
+      "id": 27,
+      "moving": true,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(14, 0, 18)",
+        "(13, 0, 18)"
+      ],
+      "position": "(5.800056, 1.000877, 10.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(14, 0, 18)",
+      "traffic_waiting": false,
+      "yield_for": 35
+    },
+    {
+      "autonomy": true,
+      "cell": "(19, 0, 15)",
+      "goal": "(19, 0, 15)",
+      "id": 28,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(11.5, 1.000877, 7.499645)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(19, 0, 16)",
+      "goal": "(19, 0, 16)",
+      "id": 29,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(11.5, 1.000877, 8.499949)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(18, 0, 19)",
+      "goal": "(18, 0, 18)",
+      "id": 30,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(10.5, 1.000877, 11.49993)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(18, 0, 18)",
+      "traffic_waiting": true,
+      "yield_for": 15
+    },
+    {
+      "autonomy": true,
+      "cell": "(15, 0, 21)",
+      "goal": "(17, 0, 20)",
+      "id": 31,
+      "moving": true,
+      "order": {
+        "cell": "(17, 0, 20)",
+        "kind": 1,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(13, 0, 21)",
+        "(14, 0, 21)",
+        "(15, 0, 21)",
+        "(15, 0, 20)",
+        "(16, 0, 20)",
+        "(17, 0, 20)"
+      ],
+      "position": "(7.49995, 1.000877, 13.5)",
+      "reason": "",
+      "state": 13,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": true,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(17, 0, 21)",
+      "goal": "(17, 0, 21)",
+      "id": 32,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(9.499998, 1.000877, 13.49996)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(22, 0, 18)",
+      "goal": "(22, 0, 18)",
+      "id": 33,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(14.49996, 1.000877, 10.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(18, 0, 22)",
+      "goal": "(18, 0, 22)",
+      "id": 34,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(10.5, 1.000877, 14.49996)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(15, 0, 18)",
+      "goal": "(15, 0, 18)",
+      "id": 35,
+      "moving": true,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(15, 0, 18)",
+        "(14, 0, 18)"
+      ],
+      "position": "(7.475294, 1.000877, 10.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(15, 0, 18)",
+      "traffic_waiting": true,
+      "yield_for": 43
+    },
+    {
+      "autonomy": true,
+      "cell": "(20, 0, 15)",
+      "goal": "(20, 0, 15)",
+      "id": 36,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(12.5, 1.000877, 7.499966)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(19, 0, 17)",
+      "goal": "(19, 0, 17)",
+      "id": 37,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(11.52498, 1.000877, 9.499998)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(19, 0, 19)",
+      "goal": "(18, 0, 19)",
+      "id": 38,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(11.4999, 1.000877, 11.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(18, 0, 19)",
+      "traffic_waiting": true,
+      "yield_for": 30
+    },
+    {
+      "autonomy": true,
+      "cell": "(14, 0, 20)",
+      "goal": "(18, 0, 20)",
+      "id": 39,
+      "moving": true,
+      "order": {
+        "cell": "(18, 0, 20)",
+        "kind": 1,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(13, 0, 20)",
+        "(14, 0, 20)",
+        "(14, 0, 19)",
+        "(15, 0, 19)",
+        "(16, 0, 19)",
+        "(17, 0, 19)",
+        "(17, 0, 20)",
+        "(18, 0, 20)"
+      ],
+      "position": "(6.49999, 1.000877, 11.60001)",
+      "reason": "",
+      "state": 13,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(18, 0, 21)",
+      "goal": "(18, 0, 21)",
+      "id": 40,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(10.5, 1.000877, 13.49996)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(18, 0, 20)",
+      "goal": "(19, 0, 21)",
+      "id": 41,
+      "moving": true,
+      "order": {
+        "cell": "(19, 0, 21)",
+        "kind": 1,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(15, 0, 18)",
+        "(15, 0, 17)",
+        "(14, 0, 17)",
+        "(14, 0, 16)",
+        "(14, 0, 15)",
+        "(13, 0, 15)",
+        "(12, 0, 15)",
+        "(11, 0, 15)",
+        "(11, 0, 14)",
+        "(11, 0, 13)",
+        "(10, 0, 13)",
+        "(9, 0, 13)",
+        "(8, 0, 13)",
+        "(7, 0, 13)",
+        "(7, 0, 14)",
+        "(7, 0, 15)",
+        "(7, 0, 16)",
+        "(8, 0, 16)",
+        "(8, 0, 17)",
+        "(9, 0, 17)",
+        "(9, 0, 18)",
+        "(10, 0, 18)",
+        "(10, 0, 19)",
+        "(10, 0, 20)",
+        "(11, 0, 20)",
+        "(12, 0, 20)",
+        "(12, 0, 21)",
+        "(12, 0, 22)",
+        "(13, 0, 22)",
+        "(14, 0, 22)",
+        "(15, 0, 22)",
+        "(16, 0, 22)",
+        "(16, 0, 21)",
+        "(16, 0, 20)",
+        "(17, 0, 20)",
+        "(18, 0, 20)",
+        "(19, 0, 20)",
+        "(19, 0, 21)"
+      ],
+      "position": "(10.49993, 1.000877, 12.5)",
+      "reason": "",
+      "state": 13,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": true,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(20, 0, 21)",
+      "goal": "(20, 0, 21)",
+      "id": 42,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(12.49996, 1.000877, 13.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(15, 0, 19)",
+      "goal": "(15, 0, 19)",
+      "id": 43,
+      "moving": true,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(15, 0, 19)",
+        "(15, 0, 18)"
+      ],
+      "position": "(7.475351, 1.000877, 11.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(15, 0, 19)",
+      "traffic_waiting": true,
+      "yield_for": 51
+    },
+    {
+      "autonomy": true,
+      "cell": "(16, 0, 17)",
+      "goal": "(20, 0, 16)",
+      "id": 44,
+      "moving": true,
+      "order": {
+        "cell": "(20, 0, 16)",
+        "kind": 1,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(13, 0, 16)",
+        "(14, 0, 16)",
+        "(14, 0, 17)",
+        "(15, 0, 17)",
+        "(16, 0, 17)",
+        "(17, 0, 17)",
+        "(18, 0, 17)",
+        "(19, 0, 17)",
+        "(19, 0, 16)",
+        "(20, 0, 16)"
+      ],
+      "position": "(8.499929, 1.000877, 9.5)",
+      "reason": "",
+      "state": 13,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": true,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(18, 0, 16)",
+      "goal": "(19, 0, 18)",
+      "id": 45,
+      "moving": true,
+      "order": {
+        "cell": "(19, 0, 18)",
+        "kind": 1,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(13, 0, 15)",
+        "(14, 0, 15)",
+        "(15, 0, 15)",
+        "(16, 0, 15)",
+        "(17, 0, 15)",
+        "(17, 0, 16)",
+        "(18, 0, 16)",
+        "(18, 0, 17)",
+        "(19, 0, 17)",
+        "(19, 0, 18)"
+      ],
+      "position": "(10.49996, 1.000877, 8.499998)",
+      "reason": "",
+      "state": 13,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": true,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(20, 0, 19)",
+      "goal": "(19, 0, 19)",
+      "id": 46,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(12.49993, 1.000877, 11.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(19, 0, 19)",
+      "traffic_waiting": true,
+      "yield_for": 38
+    },
+    {
+      "autonomy": true,
+      "cell": "(19, 0, 20)",
+      "goal": "(19, 0, 20)",
+      "id": 47,
+      "moving": true,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(19, 0, 20)",
+        "(20, 0, 20)"
+      ],
+      "position": "(11.49993, 1.000877, 12.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(19, 0, 20)",
+      "traffic_waiting": true,
+      "yield_for": 41
+    },
+    {
+      "autonomy": true,
+      "cell": "(20, 0, 20)",
+      "goal": "(20, 0, 20)",
+      "id": 48,
+      "moving": true,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(20, 0, 20)",
+        "(21, 0, 20)"
+      ],
+      "position": "(13.12492, 1.000877, 12.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(20, 0, 20)",
+      "traffic_waiting": false,
+      "yield_for": 47
+    },
+    {
+      "autonomy": true,
+      "cell": "(22, 0, 20)",
+      "goal": "(21, 0, 20)",
+      "id": 49,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(14.4999, 1.000877, 12.5)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(21, 0, 20)",
+      "traffic_waiting": true,
+      "yield_for": 48
+    },
+    {
+      "autonomy": true,
+      "cell": "(19, 0, 22)",
+      "goal": "(19, 0, 22)",
+      "id": 50,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(11.5, 1.000877, 14.49996)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    },
+    {
+      "autonomy": true,
+      "cell": "(15, 0, 20)",
+      "goal": "(15, 0, 20)",
+      "id": 51,
+      "moving": true,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [
+        "(15, 0, 20)",
+        "(15, 0, 19)"
+      ],
+      "position": "(7.5, 1.000877, 12.49997)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(15, 0, 20)",
+      "traffic_waiting": true,
+      "yield_for": 31
+    },
+    {
+      "autonomy": true,
+      "cell": "(20, 0, 17)",
+      "goal": "(20, 0, 17)",
+      "id": 52,
+      "moving": false,
+      "order": {
+        "cell": "(0, 0, 0)",
+        "kind": 0,
+        "target_id": 0,
+        "version": 1
+      },
+      "path": [],
+      "position": "(12.52498, 1.000877, 9.499998)",
+      "reason": "",
+      "state": 0,
+      "traffic_resume": "(-1, -1, -1)",
+      "traffic_waiting": false,
+      "yield_for": 0
+    }
+  ],
+  "arrived": false,
+  "checks": 10,
+  "failures": 1,
+  "peak_group_queries": 8,
+  "renderer": "headless",
+  "scope": "Controlled50civilian physical group movement and mid-plan SaveLoad. No funding, battle, reference parameters or full M7 FPS acceptance.",
+  "time_scale": 1.0,
+  "travel_wall_msec": 90026
+}

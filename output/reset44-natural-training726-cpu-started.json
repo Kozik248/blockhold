@@ -1,0 +1,24 @@
+{
+  "controller_pid": 103952,
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\run_natural_training.py",
+    "--source",
+    "D:\\GoDot\\blockhold",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset44-current726-load-population-manifest.json",
+    "--name",
+    "reset44-current726-cpu",
+    "--renderer",
+    "cpu",
+    "--godot",
+    "D:\\SteamLibrary\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe"
+  ],
+  "started_utc": "2026-11-01T22:35:15.049101+00:00",
+  "root": "D:\\GoDot\\blockhold\\.godot\\natural-training\\reset44-current726-cpu",
+  "completed": false,
+  "scope": "Fresh actual full naturalTraining726 CPU; exact accepted scenario/helper hashes, no grants/rules/time acceleration. Prepared/running is not victory or visual acceptance."
+}

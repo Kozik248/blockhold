@@ -1,0 +1,14 @@
+{
+  "controller_pid": 118760,
+  "started_utc": "2026-11-01T23:01:49.432968+00:00",
+  "script_sha256": "0f97b5486cb361413c09f493e949472cc2aba3efdcfea534cc3de3e4957490fa",
+  "completed": false,
+  "sources": 728,
+  "total": 515,
+  "headless": 356,
+  "gpu": 154,
+  "long": 5,
+  "waiting_after_controller": 119948,
+  "waiting_after_created_utc": "2026-11-01T22:26:00.182376+00:00",
+  "scope": "Original726handle/time/terminal513PASS guarded queue; not a parallel duplicate matrix."
+}

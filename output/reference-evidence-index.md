@@ -1,6 +1,6 @@
 # Indeks dowodów zainstalowanej referencji
 
-Raporty: 47; unikalne sprawdzone pliki źródłowe: 82.
+Raporty: 48; unikalne sprawdzone pliki źródłowe: 84.
 Wersja gry i wyniki runtime pozostają niepotwierdzone. Liczniki dziedzin nie są sumą unikalnych przedmiotów.
 
 | Zakres | Liczba wpisów | Raport |
@@ -52,6 +52,7 @@ Wersja gry i wyniki runtime pozostają niepotwierdzone. Liczniki dziedzin nie s�
 | terrain-atlas | 15 | [m0-installed-terrain-atlas.json](m0-installed-terrain-atlas.json) |
 | atlas-lookup | 15 | [m0-installed-atlas-lookup.json](m0-installed-atlas-lookup.json) |
 | atlas-classification | 6 | [m0-installed-atlas-classification.json](m0-installed-atlas-classification.json) |
+| release-identity | 10 | [m0-installed-release-identity.json](m0-installed-release-identity.json) |
 
 SHA-256 Assembly-CSharp-firstpass.dll: `6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31`.
 

@@ -1,0 +1,12 @@
+{
+  "pid": 118160,
+  "started_utc": "2026-11-04T14:58:49.164270+00:00",
+  "files": [
+    "scripts/world/world_command_executor.gd",
+    "tests/group_planning_reentrancy_test.gd"
+  ],
+  "completed": true,
+  "headless": 0,
+  "gpu": 0,
+  "passed": true
+}

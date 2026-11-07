@@ -1,0 +1,1758 @@
+{
+  "passed": false,
+  "source_count": 744,
+  "auxiliary_count": 693,
+  "manifest": "D:\\GoDot\\blockhold\\output\\reset46-cohort744-focused-manifest.json",
+  "manifest_sha256": "50f63a2133a8bdb5c5502bc1237bb13471f801b5ed365a6c1b67c7e3c70c8f6a",
+  "groups": {
+    "headless": {
+      "passed": 38,
+      "failed": 0,
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless.json",
+      "report_sha256": "f94a3ed2356a3df8a5babf5186f24d639493bc6a0ab569b25074f6070cbe6c4a",
+      "parts": [
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\001-group_route_request_test.json",
+          "sha256": "332434f1b341a1b78790943455989063381d1dbcae9655025e3a4ec372b7f478",
+          "test": "group_route_request_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204046-505\\group_route_request_test\\test.log": "d1ff5bd02b13722e272bc016d7c691ef184877cdc9e5c172dbc8b0c477904da7",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204046-505\\group_route_request_test\\engine.log": "40591d8360d50808017b5eeb8bacbd203c00581bfc62bfae5fd94d2764e87015"
+          },
+          "result": {
+            "test": "group_route_request_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 3.55,
+            "renderer": "headless",
+            "summary": [
+              "PASS: incremental exact route request (59 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204046-505\\group_route_request_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204046-505\\group_route_request_test\\engine.log",
+            "test_sha256": "6540262262FADD996EC767025401DF54DF957F4CB4B22AEB6061E6A005338A96",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\002-group_path_point_count_test.json",
+          "sha256": "a4005e218c4bca75b9d83a72e7405a1afa1b089025fa2e08e8eafe958a803234",
+          "test": "group_path_point_count_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204051-962\\group_path_point_count_test\\test.log": "974ae8bc03065c8376a9a3d1658ae4789d0917f87e9b4dddbb0bc6dc3b20d96c",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204051-962\\group_path_point_count_test\\engine.log": "8140f526167aecc845fa50bc3e88e5ab2134af49057f7fdde94556c3995ff9f2"
+          },
+          "result": {
+            "test": "group_path_point_count_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 4.1,
+            "renderer": "headless",
+            "summary": [
+              "PASS: exact group path counts (28 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204051-962\\group_path_point_count_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204051-962\\group_path_point_count_test\\engine.log",
+            "test_sha256": "79EB031812DCCACE666F097C289D8740E2F834AFCE9D50C6FB46C945FC68B054",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\003-group_arrival_cohort_test.json",
+          "sha256": "7f479888faea292aefd5b72761b7187a0715a4c4426e1ea0d661cf127ff5a2fb",
+          "test": "group_arrival_cohort_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204058-014\\group_arrival_cohort_test\\test.log": "9d27423c395cd0177dd1c15f7d4f342a6947245a920f53210f2ac966e9dc4be0",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204058-014\\group_arrival_cohort_test\\engine.log": "bffb5aa0bec23f4c0b8568b2123a067f9d1300461ecf7756d734fedb52ecff03"
+          },
+          "result": {
+            "test": "group_arrival_cohort_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 7.82,
+            "renderer": "headless",
+            "summary": [
+              "PASS: persistent group arrival cohort (18 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204058-014\\group_arrival_cohort_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204058-014\\group_arrival_cohort_test\\engine.log",
+            "test_sha256": "70EBF03A5676AA0D160866DFA830275E39A65D3168BCD7B0F6AB52FEE337F8D2",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\004-group_planning_budget_test.json",
+          "sha256": "b8c489e446f8fe4315cac5940bdf390cc187b7e90ab08d5241bfb3e2fb58d4d1",
+          "test": "group_planning_budget_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204107-711\\group_planning_budget_test\\test.log": "bdaab71c17bd9354c3916ae0c6729151d9826626813432ca655206b2daf9b0fc",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204107-711\\group_planning_budget_test\\engine.log": "82880a9384104470f60aebde7e3471dc1580ae3b916afaf446eb64fdcb05c37a"
+          },
+          "result": {
+            "test": "group_planning_budget_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 5.69,
+            "renderer": "headless",
+            "summary": [
+              "PASS: budgeted group planning (41 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204107-711\\group_planning_budget_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204107-711\\group_planning_budget_test\\engine.log",
+            "test_sha256": "99A40C438BC40748D920C856FCDF3B417E9AE58ABEC26BA67FEB7F780CF8986A",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\005-group_planning_reentrancy_test.json",
+          "sha256": "8c6b2659aab4e2bf273cd6ce1916d0f8dbc1c784a533a115e7f3b8df99f140a8",
+          "test": "group_planning_reentrancy_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204115-227\\group_planning_reentrancy_test\\test.log": "ed6e4e4783dbd003b65935ac2b96ff25364c3a399c75f7bb529fe46d14b4b953",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204115-227\\group_planning_reentrancy_test\\engine.log": "4e79dc878766aa686a3e9b97359077ef0a575a51918a14255fe0ddf6f855c407"
+          },
+          "result": {
+            "test": "group_planning_reentrancy_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 5.21,
+            "renderer": "headless",
+            "summary": [
+              "PASS: group planning reentrancy (17 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204115-227\\group_planning_reentrancy_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204115-227\\group_planning_reentrancy_test\\engine.log",
+            "test_sha256": "C3EFF502177409212730C6EE5EC7FA37C825EE8F0AA0B556CDDD098751CC5937",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\006-group_destinations_test.json",
+          "sha256": "e942d80cc01dcfd599a4cd3dd8a607811eb1ec3fcdc62a6f0bb261a6f8c88460",
+          "test": "group_destinations_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204122-255\\group_destinations_test\\test.log": "f105e8ed25a098e332507168718ec0b6e044b3980d153301dcea69dadc539455",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204122-255\\group_destinations_test\\engine.log": "7ab138deb633c51deedc8a2788af778b6626bd791fa9d73e7e32ecbbd55eebcb"
+          },
+          "result": {
+            "test": "group_destinations_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 4.47,
+            "renderer": "headless",
+            "summary": [
+              "PASS: group destinations (21 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204122-255\\group_destinations_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204122-255\\group_destinations_test\\engine.log",
+            "test_sha256": "42017CAF4036AF09E7F0FB9D2F51B5DA93CE58BB687D3775A62280264D93981B",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\007-group_destinations_physics_test.json",
+          "sha256": "fd72d1905c0e0e39ec5d77f6dc80cc4168ec9cce3823c09b130d15efa7e7c39a",
+          "test": "group_destinations_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204128-622\\group_destinations_physics_test\\test.log": "2dae0da53aaa505c8f80fa156b2ad34c974794d1500b95509147a607ff9fa8fb",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204128-622\\group_destinations_physics_test\\engine.log": "a3f8f724112eb4c5af49dab34c450da7dd83ca0545441af29346f31d9b7129f9"
+          },
+          "result": {
+            "test": "group_destinations_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 37.41,
+            "renderer": "headless",
+            "summary": [
+              "PASS: group destinations physics (18 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204128-622\\group_destinations_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204128-622\\group_destinations_physics_test\\engine.log",
+            "test_sha256": "45EAF5DCFCF4D03EB38B72F07CE8D78D70A4D9842A8EA8B3077105B5A1E530C5",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\008-group_navigation_wait_test.json",
+          "sha256": "c9b4f1507129c9edc3bf3315e7ea11674d469a98531452b8905c71d5b5250048",
+          "test": "group_navigation_wait_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204207-791\\group_navigation_wait_test\\test.log": "339d31fcf62b5a2bc2388079c826d16c4c9de42c392084bf2448587db766f499",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204207-791\\group_navigation_wait_test\\engine.log": "aedd5ee2118a70a3324c6fc37db2ab00329432400596d4b7f99e62342526857e"
+          },
+          "result": {
+            "test": "group_navigation_wait_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 9.17,
+            "renderer": "headless",
+            "summary": [
+              "PASS: group navigation wait (21 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204207-791\\group_navigation_wait_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204207-791\\group_navigation_wait_test\\engine.log",
+            "test_sha256": "B9F3A76B7A1BE81F5E7B67D9154C3AEA5A24FDD99A079F6774657224E7BA3E3F",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\009-group_navigation_wait_physics_test.json",
+          "sha256": "7b8df038f65270c0d5f18f9383cb476b1529ab30aced3b76d9b56afc8b0fb4e8",
+          "test": "group_navigation_wait_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204218-804\\group_navigation_wait_physics_test\\test.log": "613bf244e152c748f81cd9143cb6bee823b15fb02bbd69d391b7d82b451c13cf",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204218-804\\group_navigation_wait_physics_test\\engine.log": "f48890bc8024b56bd2c0f9fd36041933a84ee5ec064508aa9cb60a3ca47bab99"
+          },
+          "result": {
+            "test": "group_navigation_wait_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 17.14,
+            "renderer": "headless",
+            "summary": [
+              "PASS: group navigation wait physics (16 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204218-804\\group_navigation_wait_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204218-804\\group_navigation_wait_physics_test\\engine.log",
+            "test_sha256": "5C05A071B7BB658C6A9F4686A9BB5AFD097F64238DF3364DFA458B2E3F0E2095",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\010-unit_order_test.json",
+          "sha256": "af37a742c8c670a13e03dfefb455130b5ea2fc7ccfca2b2a884448a24bd08c1d",
+          "test": "unit_order_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204237-710\\unit_order_test\\test.log": "f9d4c998a2df69cbf8cb38e21ece76439e6edc43471a15972ebe9b81b1e32425",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204237-710\\unit_order_test\\engine.log": "319490f4722ef34217bdf9789a29dcd2f58b401d8e6abd43eef93a4f7a055c6b"
+          },
+          "result": {
+            "test": "unit_order_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 6.89,
+            "renderer": "headless",
+            "summary": [
+              "PASS: unit orders (26 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204237-710\\unit_order_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204237-710\\unit_order_test\\engine.log",
+            "test_sha256": "BBE0E22769ED89C826C1EB12640D1DE045751CEB3A8437388560B51EDD37A11E",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\011-unit_order_physics_test.json",
+          "sha256": "8b524ec79c85513bd737f9b92bffab1770e5040023be5dfbb7296d5b7abe5145",
+          "test": "unit_order_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204246-417\\unit_order_physics_test\\test.log": "42dbb9b436aa8b548d1cf629e21bdc69bba515f593c486b8c158a26779587103",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204246-417\\unit_order_physics_test\\engine.log": "04dac3c0bab9c528ea84d66c9296f6f31c88838502cb2f630ce1011065559f86"
+          },
+          "result": {
+            "test": "unit_order_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 52.98,
+            "renderer": "headless",
+            "summary": [
+              "PASS: unit order physics (27 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204246-417\\unit_order_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204246-417\\unit_order_physics_test\\engine.log",
+            "test_sha256": "0F2D6A838EE41CB0432936C9B62B76768C6BF721E6F21C8DBA4080B96D5800DF",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\012-worker_traffic_test.json",
+          "sha256": "3a14751fea8565217afb6997ac4de4a47c6a7457edffef348defcabcfef0b6ae",
+          "test": "worker_traffic_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204341-182\\worker_traffic_test\\test.log": "87b3882f4d778a2e071b0c08174084d232d5612eee5f897db9288bc399f1010d",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204341-182\\worker_traffic_test\\engine.log": "ec3d0315564c06e1983f0e29e788ff1245fec32919c28d1c9e3a53d7af9949b0"
+          },
+          "result": {
+            "test": "worker_traffic_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 3.37,
+            "renderer": "headless",
+            "summary": [
+              "PASS: worker traffic (10 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204341-182\\worker_traffic_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204341-182\\worker_traffic_test\\engine.log",
+            "test_sha256": "D1394A39AA958E5A68CB94B6752ACA138929BA6E60AB56815417936F54730F03",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\013-worker_traffic_goal_test.json",
+          "sha256": "d8c934fad114052b5b1deb9280d627c47ae4df8959debe7fad1068020fd682d7",
+          "test": "worker_traffic_goal_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204346-452\\worker_traffic_goal_test\\test.log": "6764d9b6645c9359038e967abf39f15fe3e85b5af70723a2dccbe8208906971c",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204346-452\\worker_traffic_goal_test\\engine.log": "8894c421b8e1f310c0977ec35f982d4946438896e27cbc815eb54b15db9c41fa"
+          },
+          "result": {
+            "test": "worker_traffic_goal_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 3.27,
+            "renderer": "headless",
+            "summary": [
+              "PASS: traffic occupied destination (5 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204346-452\\worker_traffic_goal_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204346-452\\worker_traffic_goal_test\\engine.log",
+            "test_sha256": "59F7BFF27C652505ABD6B3414974E3AE947FA61D53E84D3A87406A37F452F795",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\014-worker_traffic_physics_test.json",
+          "sha256": "1eb085152ecbbcd031e821c9e3e4a35b1b5e6ad21c91202c33b3b2ab7720c693",
+          "test": "worker_traffic_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204351-626\\worker_traffic_physics_test\\test.log": "8ef2e4c6ff652161e157551b63fd5674600753f23594593b5547f17189611633",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204351-626\\worker_traffic_physics_test\\engine.log": "ef4439a9005a044370658557e218bba50e7667011414c3ea878ce60a0ed026f0"
+          },
+          "result": {
+            "test": "worker_traffic_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 10.11,
+            "renderer": "headless",
+            "summary": [
+              "PASS: worker traffic physics (14 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204351-626\\worker_traffic_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204351-626\\worker_traffic_physics_test\\engine.log",
+            "test_sha256": "55EE2E222F0E9BA403DA8512300802CFBEC768C2E5E9D1BA39E0A54166F6B48B",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\015-worker_traffic_stairs_physics_test.json",
+          "sha256": "d0751446e0d684996d4c222138fcc6a87c7b710953e852780de82fcf00a4845e",
+          "test": "worker_traffic_stairs_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204403-549\\worker_traffic_stairs_physics_test\\test.log": "9bbf80d123c20d6cd8726896a4790c6ccf6f46d94def7ac5c39b44ece7b87bdc",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204403-549\\worker_traffic_stairs_physics_test\\engine.log": "c8ef1cb750817477424e2f07183d971dec189c2bb5263799c1ff2261bb5dec21"
+          },
+          "result": {
+            "test": "worker_traffic_stairs_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 16.59,
+            "renderer": "headless",
+            "summary": [
+              "PASS: worker traffic stairs physics (10 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204403-549\\worker_traffic_stairs_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204403-549\\worker_traffic_stairs_physics_test\\engine.log",
+            "test_sha256": "12A19E233F1B957205C71151D2E3ADD4F7918E7EE6CFF2B422B78761B06B1CFD",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\016-worker_traffic_haul_physics_test.json",
+          "sha256": "677404ff038aebbb3a5ea08d6a65b8a7bdba626ae03e1d8d317a8ffddf2d6ef9",
+          "test": "worker_traffic_haul_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204421-977\\worker_traffic_haul_physics_test\\test.log": "5a16b9bc6a6bccee43bb4fb7abb18d759efd7efc4b61684549715f24f68849e2",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204421-977\\worker_traffic_haul_physics_test\\engine.log": "3a8ccd62d1b704e23e91600eced3fa3302ef5dab884c1c01a85407e36017ed82"
+          },
+          "result": {
+            "test": "worker_traffic_haul_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 10.39,
+            "renderer": "headless",
+            "summary": [
+              "PASS: worker traffic haul physics (5 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204421-977\\worker_traffic_haul_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204421-977\\worker_traffic_haul_physics_test\\engine.log",
+            "test_sha256": "A21A8E2499DE3016F4BDD5EDF58EB37598F7C0D0C83C53E098186FF67F63D32F",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\017-worker_traffic_cycle_physics_test.json",
+          "sha256": "7540a4cfe05573e356b786e598c0da7bd4f88c4300619fad32e65ec2202b05ae",
+          "test": "worker_traffic_cycle_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204434-225\\worker_traffic_cycle_physics_test\\test.log": "fc01ada7d19caffbe21aa19b5c19a8ef3282f88b25b25c5f030c2a4aff7c3254",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204434-225\\worker_traffic_cycle_physics_test\\engine.log": "67fa97942c0aaa36ce18593e8a98467adbc7d10615a538c977189415687e2f85"
+          },
+          "result": {
+            "test": "worker_traffic_cycle_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 5.31,
+            "renderer": "headless",
+            "summary": [
+              "PASS: worker traffic cycle native (8 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204434-225\\worker_traffic_cycle_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204434-225\\worker_traffic_cycle_physics_test\\engine.log",
+            "test_sha256": "32200304B28410BB8093C552972676FC4345B8AB1837B6A44EFBAE717042170E",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\018-worker_traffic_siding_physics_test.json",
+          "sha256": "63d8d7751f4dd56ba104d8746b7073c514f941dfc8a02180f8b8ea47ae96e8d0",
+          "test": "worker_traffic_siding_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204441-399\\worker_traffic_siding_physics_test\\test.log": "fab89ec9c36c49570e77923f84954602fa14bfe1646db1d7a85ddef138614169",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204441-399\\worker_traffic_siding_physics_test\\engine.log": "4a26923550fde3105c83a5ee6326390b93bd8b24d73414fde85b1b4fc79c6574"
+          },
+          "result": {
+            "test": "worker_traffic_siding_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 8.19,
+            "renderer": "headless",
+            "summary": [
+              "PASS: worker traffic siding native (9 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204441-399\\worker_traffic_siding_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204441-399\\worker_traffic_siding_physics_test\\engine.log",
+            "test_sha256": "52A87A6EE9164259C2B93CE557D60C8C4DC7151BE39F9066BC826B7BD050B5A8",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\019-worker_traffic_return_physics_test.json",
+          "sha256": "2e81fa5e9b8ed0fff7595505b6341ddab9020413ad94727049de1531bc2fa549",
+          "test": "worker_traffic_return_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204451-437\\worker_traffic_return_physics_test\\test.log": "e1fc5543579d4ebca82b9d24241fa5678dd1feeb6a5761b8c66890362ec2df4f",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204451-437\\worker_traffic_return_physics_test\\engine.log": "c738746bbb1141a0ab93e01ecbbc7562dbf170df75e83fb44681c0d7d3a4c50d"
+          },
+          "result": {
+            "test": "worker_traffic_return_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 13.73,
+            "renderer": "headless",
+            "summary": [
+              "PASS: worker traffic return native (24 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204451-437\\worker_traffic_return_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204451-437\\worker_traffic_return_physics_test\\engine.log",
+            "test_sha256": "85BB59465C3442FBDEE4AC25C773B47FDF2154B73FB1314F1D824668D74BBC68",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\020-military_traffic_siding_physics_test.json",
+          "sha256": "ade5f737045de2fa5e43cc33c08d2d8497d379d0610ba2928617d596321ae302",
+          "test": "military_traffic_siding_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204506-946\\military_traffic_siding_physics_test\\test.log": "502cd91ba4d79eb685ad814c853a55aa90ba187266c8d2703ff4e0f10283a0c3",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204506-946\\military_traffic_siding_physics_test\\engine.log": "a03d706c143bb0257782e9206a367704654e498acb4dff3dbd01597b816c6955"
+          },
+          "result": {
+            "test": "military_traffic_siding_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 18.67,
+            "renderer": "headless",
+            "summary": [
+              "PASS: paid military junction (42 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204506-946\\military_traffic_siding_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204506-946\\military_traffic_siding_physics_test\\engine.log",
+            "test_sha256": "D7069C9ED97DB04565F8EDCD8C62FAFA3A132B19153E4A0612450E3B6B4BE291",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\021-equipping_traffic_physics_test.json",
+          "sha256": "d162944f9fe763058e9f3a19576ae1830c86372f0d81fe8a6c9c392e07e2d9ea",
+          "test": "equipping_traffic_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204527-427\\equipping_traffic_physics_test\\test.log": "1ad62c9f9d230bcbad5dc77d9361c8f6065252eae9bb23024a0398309c5945b8",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204527-427\\equipping_traffic_physics_test\\engine.log": "0eeb2fb6310b4b48636b9373b632eeffe3996eb0d246634caf1129791d330acf"
+          },
+          "result": {
+            "test": "equipping_traffic_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 13.45,
+            "renderer": "headless",
+            "summary": [
+              "PASS: equipping traffic courtesy (13 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204527-427\\equipping_traffic_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204527-427\\equipping_traffic_physics_test\\engine.log",
+            "test_sha256": "FE7DD424B1B8F8CA7B6BA9EE59A787C1E1A0BD6D97B60F002BC6AACF3E532561",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\022-hold_position_physics_test.json",
+          "sha256": "b3b2b20cfa5965e91717d19d0da58284075ad2eb99e9032ae531bb515857ff7f",
+          "test": "hold_position_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204542-708\\hold_position_physics_test\\test.log": "e2c5eb7320b27abc67b314c005c309ed8aa109f379802c7089680460d6ecdd49",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204542-708\\hold_position_physics_test\\engine.log": "e1c4776ab8fcb086a57a654ecfc9e270b07153ad689d85d60e4c2bdf1e0a4973"
+          },
+          "result": {
+            "test": "hold_position_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 18.46,
+            "renderer": "headless",
+            "summary": [
+              "PASS: hold position paid contact (25 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204542-708\\hold_position_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204542-708\\hold_position_physics_test\\engine.log",
+            "test_sha256": "C838C19A2C61929F3588AC618DFC71C012914F4B828B04B88CE305C44BC1B9A6",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\023-hold_ranged_physics_test.json",
+          "sha256": "9ff48518600d34a4b312c0b74dd064a5b7bbe559930c3fc13bf79d9a46ab2b6b",
+          "test": "hold_ranged_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204602-937\\hold_ranged_physics_test\\test.log": "b388b47e56f9bdfc459d884d56f2147e6dea17b21511ec95706440f289595b76",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204602-937\\hold_ranged_physics_test\\engine.log": "0de42f1c99f2f930f4dd2ec16f77e4a0297ec4a347e0b0b7b64429dea100e1e2"
+          },
+          "result": {
+            "test": "hold_ranged_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 30.59,
+            "renderer": "headless",
+            "summary": [
+              "PASS: hold ranged physical round (19 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204602-937\\hold_ranged_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204602-937\\hold_ranged_physics_test\\engine.log",
+            "test_sha256": "AB0ECAAE8FFDAD8F40F68086906D7969E74132758F1C3F8B8F5588DE5EF2BBDB",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\024-hold_arbalist_physics_test.json",
+          "sha256": "3a7f129db84b45d47ccba6c910571c1155d1b35a2f22da628ebb3c45140283bd",
+          "test": "hold_arbalist_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204635-439\\hold_arbalist_physics_test\\test.log": "b388b47e56f9bdfc459d884d56f2147e6dea17b21511ec95706440f289595b76",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204635-439\\hold_arbalist_physics_test\\engine.log": "0de42f1c99f2f930f4dd2ec16f77e4a0297ec4a347e0b0b7b64429dea100e1e2"
+          },
+          "result": {
+            "test": "hold_arbalist_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 30.67,
+            "renderer": "headless",
+            "summary": [
+              "PASS: hold ranged physical round (19 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204635-439\\hold_arbalist_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204635-439\\hold_arbalist_physics_test\\engine.log",
+            "test_sha256": "0F51E76468D67755AC2F17AFEF0B63383D97F316A4830ED29CF9C45BFC9FEF2C",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\025-defend_occupied_anchor_physics_test.json",
+          "sha256": "438bdf24313bde5bf2cbd0a0be39ddaaceeb0eb1fd1bbdde0e92bec148fc6ef6",
+          "test": "defend_occupied_anchor_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204707-928\\defend_occupied_anchor_physics_test\\test.log": "33727adbf18edf44960973135f8755a4d270ba63ad22dbe368600b1c872a3398",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204707-928\\defend_occupied_anchor_physics_test\\engine.log": "abf1b3bfb87efdf44acb2ac817f06e22b64b3fb96418adc83b982f42d8e9c0f7"
+          },
+          "result": {
+            "test": "defend_occupied_anchor_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 12.07,
+            "renderer": "headless",
+            "summary": [
+              "PASS: defend occupied anchor (20 checks,0 failures)"
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204707-928\\defend_occupied_anchor_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204707-928\\defend_occupied_anchor_physics_test\\engine.log",
+            "test_sha256": "CBD9E37A770C9DAAC1386B8D75DBEBC7719AF70C3B08FA74FA5AF1790F863DFB",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\026-combat_group_contact_physics_test.json",
+          "sha256": "0251b58828f5fa06830cab1ab8c5d0c0603b6c9a2f37b9871b4c7b7735b194c2",
+          "test": "combat_group_contact_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204721-847\\combat_group_contact_physics_test\\test.log": "dbce405eb8391965acbef74cf4335893c68a8cc9ae677f4ad6bd61169897bbb5",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204721-847\\combat_group_contact_physics_test\\engine.log": "25528998ead9deeb45376116d4653ecab98e0ee018dc05c3dd62dff606591643"
+          },
+          "result": {
+            "test": "combat_group_contact_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 36.71,
+            "renderer": "headless",
+            "summary": [
+              "PASS: physical group melee contacts (35 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204721-847\\combat_group_contact_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204721-847\\combat_group_contact_physics_test\\engine.log",
+            "test_sha256": "744B0C207072998B74D42770D678961647A44E4BDB4D3A238B4BC9EDD09AF34D",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\027-game_command_test.json",
+          "sha256": "9f39f52c4cebd5141b64aace10361a04b8a7f8fd0ffa4b9677f54790d0e401aa",
+          "test": "game_command_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204800-428\\game_command_test\\test.log": "f8a1cb15ace56b0ede259dfb5b3e6a9ee3df57eb9715c1fb711d487bfd0dd45c",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204800-428\\game_command_test\\engine.log": "e0374ed434ace5cb6c0236c5056bcbe41fb5c731244a3081d36319cca14a9a04"
+          },
+          "result": {
+            "test": "game_command_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 5.59,
+            "renderer": "headless",
+            "summary": [
+              "PASS: game commands/identity (31 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204800-428\\game_command_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204800-428\\game_command_test\\engine.log",
+            "test_sha256": "C5D37FEB1C450A466320A75DF017C026158F6C2545BC61D7011A66C75F329643",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\028-game_session_test.json",
+          "sha256": "6982d370c48569ceb9178a09c2327e65277dcb0924166fe608d3f2ffe6425299",
+          "test": "game_session_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204807-873\\game_session_test\\test.log": "1d605109167e14dea5e6a566e436e3c07f6695fa6d027dfba28555f37a10c458",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204807-873\\game_session_test\\engine.log": "39d35ab1a690ebf05deb2e88a57c8f0820857813b095d1d3cd60d8bcbb8eaf9d"
+          },
+          "result": {
+            "test": "game_session_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 95.41,
+            "renderer": "headless",
+            "summary": [
+              "PASS: game session (50 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204807-873\\game_session_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204807-873\\game_session_test\\engine.log",
+            "test_sha256": "7914AE84E09F6E1A78D4FF6D30217833A6776FE22F288F058EC690126D4E0D13",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\029-save_entities_test.json",
+          "sha256": "8e2bd49b7f9ab02e9799aa51d41a8fcf519472a873889d8f2bf8cbe443bf03aa",
+          "test": "save_entities_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204945-085\\save_entities_test\\test.log": "08bdd4ba898864ee744924d347eb4b5dc1891f42866692efed35a70918cda8d6",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204945-085\\save_entities_test\\engine.log": "7c7022ba0548dd8883750cd7bf725330a748bdac46aef1712bf79f38266bebb0"
+          },
+          "result": {
+            "test": "save_entities_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 5.03,
+            "renderer": "headless",
+            "summary": [
+              "PASS: save entity checkpoints (34 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204945-085\\save_entities_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204945-085\\save_entities_test\\engine.log",
+            "test_sha256": "D38A85988BEF4BD30FCE5FC44CEBA1CF1151DAB7953351496996E83DA7FC6DA0",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\030-unreachable_path_cache_test.json",
+          "sha256": "b898649972a68d940a8d2141067076d36aa34e5bbb307fa0a03a935644335644",
+          "test": "unreachable_path_cache_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204952-038\\unreachable_path_cache_test\\test.log": "06c3ae078795a2170dab65c6f188a6714047fbc77b696040868aa5a3b8127f98",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204952-038\\unreachable_path_cache_test\\engine.log": "2473740e79709aae1c69bc6b789de8d0990295b5e0e97f15966e1c82841662d6"
+          },
+          "result": {
+            "test": "unreachable_path_cache_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 3.17,
+            "renderer": "headless",
+            "summary": [
+              "PASS: unreachable path cache (13 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204952-038\\unreachable_path_cache_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204952-038\\unreachable_path_cache_test\\engine.log",
+            "test_sha256": "B7060AAC46F213AE4B2A30D5EB21A8A9C5C7A26362657995DD210A85BD6708D2",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\031-stockpile_navigation_test.json",
+          "sha256": "a222164a3bae555ef41f54201b2963466581207f21c79fa477c1ec66000f4526",
+          "test": "stockpile_navigation_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204957-182\\stockpile_navigation_test\\test.log": "1e2d3fc7ecd8ecc9c546e831b1942daf4a5897a8d3eeaa4d8733eaed78c629a4",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204957-182\\stockpile_navigation_test\\engine.log": "e53110bedc659d5a69930de6978ee11bce843861971cef33d5618e09e001c255"
+          },
+          "result": {
+            "test": "stockpile_navigation_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 3.26,
+            "renderer": "headless",
+            "summary": [
+              "PASS: stockpile navigation (43 checks)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204957-182\\stockpile_navigation_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-204957-182\\stockpile_navigation_test\\engine.log",
+            "test_sha256": "175420274639450684793941F26F5BABE4D4D1157EF436242A3F806A00B571A0",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\032-stair_navigation_test.json",
+          "sha256": "5c695d352f9f53237cb4ea5ed86fafc12e21b5b57a072703c51fdc7674f808df",
+          "test": "stair_navigation_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205002-338\\stair_navigation_test\\test.log": "f7832c6ce47ed7c41a9e9dc4caefef1a68802b6445816809893d8a28074a4fa3",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205002-338\\stair_navigation_test\\engine.log": "a8512a00d03141fee3f5e5dab838ce1dd5e69a3c8fa331307d865e9a7b0a40d3"
+          },
+          "result": {
+            "test": "stair_navigation_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 8.47,
+            "renderer": "headless",
+            "summary": [
+              "PASS: stair navigation (145 checks)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205002-338\\stair_navigation_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205002-338\\stair_navigation_test\\engine.log",
+            "test_sha256": "1A4D21AF24F91A41A4DA64F65C2E52E9A9DBA52EDF46C0C97B304CA446074812",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\033-group_arrival_lease_test.json",
+          "sha256": "8713d8df4b80f8e6d5c116018d757e5a1e649ee075eff17ecaecab39ad0b1548",
+          "test": "group_arrival_lease_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205012-682\\group_arrival_lease_test\\test.log": "2904a2524ffc94ac26c0f59711b307932fa409c9b1577923952503a38cdba459",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205012-682\\group_arrival_lease_test\\engine.log": "8b3586813e49032b7b27de7eb82e3c4c7cef307af97bc76b7d8850b538ff5b57"
+          },
+          "result": {
+            "test": "group_arrival_lease_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 3.46,
+            "renderer": "headless",
+            "summary": [
+              "PASS: arrival lease priority (6 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205012-682\\group_arrival_lease_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205012-682\\group_arrival_lease_test\\engine.log",
+            "test_sha256": "1CA3439F765410E5E4779A86EED0D2CAF6926E1707A7427A4F59E6DEFA34DB29",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\034-group_arrival_replan_test.json",
+          "sha256": "547dee8c9a93cf9f17989a32ad1901464fba758900037bcba6f8038b5f045f2b",
+          "test": "group_arrival_replan_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205018-126\\group_arrival_replan_test\\test.log": "e5d880db9f020d28759de9dd26380a26ba2ee38fb60d30a9886e6840d31e3bbf",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205018-126\\group_arrival_replan_test\\engine.log": "f113b574f534bba8adc67610c4edc0ba541ae33bb186177d782e397eb49407a2"
+          },
+          "result": {
+            "test": "group_arrival_replan_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 3.27,
+            "renderer": "headless",
+            "summary": [
+              "PASS: arrival route retry (28 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205018-126\\group_arrival_replan_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205018-126\\group_arrival_replan_test\\engine.log",
+            "test_sha256": "D9D7016A1CEEA9D099729204F02C4D7DC025B2E11F67E81A206D5AD1EF506627",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\035-group_planning_budget_physics_test.json",
+          "sha256": "38af6e67733f403740b4905dcabcfc43f109c32a5f8435c59e1cf7e5b378d8eb",
+          "test": "group_planning_budget_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205023-485\\group_planning_budget_physics_test\\test.log": "655f63540a9ba11ba2211ce0eb030edb5d40b6bd0021a4eba7c7045c0774fb00",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205023-485\\group_planning_budget_physics_test\\engine.log": "d2d5dc6ee2debf0ffa71dfb9763346aa56d815d20152646876927df75cd39b76"
+          },
+          "result": {
+            "test": "group_planning_budget_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 87.92,
+            "renderer": "headless",
+            "summary": [
+              "PASS: physical budgeted group (18 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205023-485\\group_planning_budget_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205023-485\\group_planning_budget_physics_test\\engine.log",
+            "test_sha256": "E1A79730745B31554A7D95263588187FFC654CA750AAB91C4D21E7FB8D7D251F",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\036-group_access_stairs_physics_test.json",
+          "sha256": "714c3a694338bbfb3a5b1b06f85e1d8edacafad469fdb7c1c21e53f988bb5f26",
+          "test": "group_access_stairs_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205153-261\\group_access_stairs_physics_test\\test.log": "83f3dfa4e0b3b7940348e289590f61d15e2cfb6fa05cb12793333c0a01479ab7",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205153-261\\group_access_stairs_physics_test\\engine.log": "8a20a636462f49699a9ad48836dfdeb4cd0d0c3d11bcbd7319d0e11f8218bf0d"
+          },
+          "result": {
+            "test": "group_access_stairs_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 24.1,
+            "renderer": "headless",
+            "summary": [
+              "PASS: six actor raised corridor (13 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205153-261\\group_access_stairs_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205153-261\\group_access_stairs_physics_test\\engine.log",
+            "test_sha256": "0CC7D10335696C6C5FE7F2E4F00FA54EF4F96C81C652F81CBFD0771684CE3640",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\037-group_planning_reservations_test.json",
+          "sha256": "02b339c341849e32ae3a98fde8c891231a624a6922caa7a79aa234df1586837a",
+          "test": "group_planning_reservations_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205219-293\\group_planning_reservations_test\\test.log": "8e5036e25cb11bcfdcc8afa50071196d2e0d5aea2bc3a81ff391229f7c0aa2d1",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205219-293\\group_planning_reservations_test\\engine.log": "dafdec4504514b86ba2e49ed17dcfaee7d66731a783e26155833d860f5bf6b03"
+          },
+          "result": {
+            "test": "group_planning_reservations_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 4.28,
+            "renderer": "headless",
+            "summary": [
+              "PASS: pending group destination reservations (15 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205219-293\\group_planning_reservations_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205219-293\\group_planning_reservations_test\\engine.log",
+            "test_sha256": "6072D3950CAFFF8F28A1B2719C87A143CA1F041E31778514E9D23304E4869EE3",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-headless-parts\\038-group_shared_target_physics_test.json",
+          "sha256": "2a73ce3f49ac514944214aefa4184e087b5a3484163feafaf65851119b69fbd1",
+          "test": "group_shared_target_physics_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205225-650\\group_shared_target_physics_test\\test.log": "0f2927ca63b93869ffc18d9265906ffafbb7aae16f3f7f66aa5ef3c2b0e67f04",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205225-650\\group_shared_target_physics_test\\engine.log": "cc4f0ac88518e246eb137b62029a9ca0935dc33c61d1b534934c825408f52aca"
+          },
+          "result": {
+            "test": "group_shared_target_physics_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 25.3,
+            "renderer": "headless",
+            "summary": [
+              "PASS: physical shared group target (6 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205225-650\\group_shared_target_physics_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205225-650\\group_shared_target_physics_test\\engine.log",
+            "test_sha256": "5E3CB41AD45F7506D9AB7A303BC5AFBF69465C632698C09B0143D6BAE5429357",
+            "png_artifacts": [],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        }
+      ]
+    },
+    "gpu": {
+      "passed": 11,
+      "failed": 1,
+      "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu.json",
+      "report_sha256": "b58b7fc7d1a72ecf8e6388c0dce628eab2dc2e57df041990624a9fb62a153b5a",
+      "parts": [
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\001-group_planning_budget_render_test.json",
+          "sha256": "1a22b11d52d0a1e30a303d9e5935cb87f6971cea1c3b3c81eee271216707910c",
+          "test": "group_planning_budget_render_test.gd",
+          "passed": false,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\test.log": "05fcaf4c3a16d476c9606ebf44c4968ef5e0c2653622ba16a763e2954368d2a4",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\engine.log": "4b3a44ea6c0cc040ff3cd9ef8f4b0bc37ecb710279e45bc88ba61139af19fcef",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\artifacts\\group-planning-budget-world.png": "56619d8de63be777575171dc5c2d1fed85960dcd0acfd9d357f0243462aa763e",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\artifacts\\group-planning-budget.png": "ea8836b46d24fbc80484443711ff4a1d43b033caaba80d0c9f3911d53b2153da"
+          },
+          "result": {
+            "test": "group_planning_budget_render_test.gd",
+            "passed": false,
+            "exit_code": 1,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 101.21,
+            "renderer": "gpu",
+            "summary": [
+              "FAIL: physical budgeted group (20 checks,1 failures).",
+              "FAIL: all50 real capsules physically reach their own slots without teleport or time scaling"
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\engine.log",
+            "test_sha256": "A6E1B962C9023D3CD3DEF1384C16573E8B754D4A16F0BCE7D2AD1C201D42BBB0",
+            "png_artifacts": [
+              {
+                "name": "group-planning-budget-world.png",
+                "bytes": 325932,
+                "sha256": "56619D8DE63BE777575171DC5C2D1FED85960DCD0ACFD9D357F0243462AA763E",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\artifacts\\group-planning-budget-world.png"
+              },
+              {
+                "name": "group-planning-budget.png",
+                "bytes": 342614,
+                "sha256": "EA8836B46D24FBC80484443711FF4A1D43B033CAABA80D0C9F3911D53B2153DA",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\artifacts\\group-planning-budget.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\002-unit_order_input_test.json",
+          "sha256": "24d9981d77c65b985dbe915cf6e17e1173f551e5f37e021eb5c3c06e1373969b",
+          "test": "unit_order_input_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205437-538\\unit_order_input_test\\test.log": "c8cf5b7035cfc02fa091494f5689a964355d170e3fa759ba3ea6203d4a437030",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205437-538\\unit_order_input_test\\engine.log": "0eb5d21d0ae3ee42d6b13b0339271e372ae9cad929ef26bb8e7e0a4067097be7",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205437-538\\unit_order_input_test\\artifacts\\unit-orders.png": "13f5642e365714677ff1b26100786a01f6a6c8b1d6dc8431bee439327b80eb1e"
+          },
+          "result": {
+            "test": "unit_order_input_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 8.92,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: unit order input (14 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205437-538\\unit_order_input_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205437-538\\unit_order_input_test\\engine.log",
+            "test_sha256": "A21E34CB82AB87CE6FCFC4FE3EA005A7FC3E1D0459D3BB83B5F09AEBCE44E67A",
+            "png_artifacts": [
+              {
+                "name": "unit-orders.png",
+                "bytes": 262025,
+                "sha256": "13F5642E365714677FF1B26100786A01F6A6C8B1D6DC8431BEE439327B80EB1E",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205437-538\\unit_order_input_test\\artifacts\\unit-orders.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\003-combat_group_contact_render_test.json",
+          "sha256": "d646ad76a63a25a4b9b5a819a75b625527e61dfc81990833040ba0994fb3c807",
+          "test": "combat_group_contact_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205448-569\\combat_group_contact_render_test\\test.log": "25b0e7336bc85bc2755591798b3fc384cab0cbfd268b80441d5f6b940e8ba075",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205448-569\\combat_group_contact_render_test\\engine.log": "09551f2fea10c96be8aff5c045cb8418d9092904b4a0603a4ec8d0e2746fa85b",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205448-569\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png": "e41e7c1bb9b7b4d73a2024d6811e0fb3faf8d8c5551f12684c1d54e72936fbaa"
+          },
+          "result": {
+            "test": "combat_group_contact_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 42.46,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: physical group melee contacts (37 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205448-569\\combat_group_contact_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205448-569\\combat_group_contact_render_test\\engine.log",
+            "test_sha256": "82757F01EED74EBC248CE65FC4D4F209BFA3675226A7ACD6EB872C3F600EA164",
+            "png_artifacts": [
+              {
+                "name": "combat-group-contact.png",
+                "bytes": 166231,
+                "sha256": "E41E7C1BB9B7B4D73A2024D6811E0FB3FAF8D8C5551F12684C1D54E72936FBAA",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205448-569\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\004-worker_traffic_siding_render_test.json",
+          "sha256": "a7c41b06802ae50467e0b8952b84d82729207f9e7e16bd2123203fe89df532a7",
+          "test": "worker_traffic_siding_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205533-042\\worker_traffic_siding_render_test\\test.log": "5ef595c58f77eed96cf1d96438009b138b5c163910eade050c5eae42bcafcde8",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205533-042\\worker_traffic_siding_render_test\\engine.log": "f8cde37f1eac54d665c22e3260236948d0c516d9e5c628445e714f2523f187ae",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205533-042\\worker_traffic_siding_render_test\\artifacts\\traffic-idle-courtesy.png": "6f0b674d60385fbcf0d2d5346f25c3a74281d66d215f55f377e7a8bfbefd0f4c"
+          },
+          "result": {
+            "test": "worker_traffic_siding_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 14.59,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: worker traffic siding native (10 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205533-042\\worker_traffic_siding_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205533-042\\worker_traffic_siding_render_test\\engine.log",
+            "test_sha256": "5ED2D4FB29D405E1E5195D90BD78B3915F25BC0863966B67881D3D84D82268EE",
+            "png_artifacts": [
+              {
+                "name": "traffic-idle-courtesy.png",
+                "bytes": 119217,
+                "sha256": "6F0B674D60385FBCF0D2D5346F25C3A74281D66D215F55F377E7A8BFBEFD0F4C",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205533-042\\worker_traffic_siding_render_test\\artifacts\\traffic-idle-courtesy.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\005-worker_traffic_return_render_test.json",
+          "sha256": "5ed64bd542263fe3ef48ada79301e98ca443406ccbe790d62c1d983666e795b1",
+          "test": "worker_traffic_return_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205549-545\\worker_traffic_return_render_test\\test.log": "7cf3010f371d2ba68f832c69d2afe6e4de92e128b332cd0e61f29fbb0f17fbbf",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205549-545\\worker_traffic_return_render_test\\engine.log": "ecca4e3663e43ad01ad1ffc21cdf149be47f8ad6860caa8fc85fd0762517e842",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205549-545\\worker_traffic_return_render_test\\artifacts\\traffic-return.png": "042011b5a52ae3b54ee1dc7927ec1c4a53e1db7dae94f5b294fa929c6ffc9cae"
+          },
+          "result": {
+            "test": "worker_traffic_return_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 19.77,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: worker traffic return native (27 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205549-545\\worker_traffic_return_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205549-545\\worker_traffic_return_render_test\\engine.log",
+            "test_sha256": "EBB68B72C813CE84944B302BAFFFCA3D34EB5CB864941413052E3169D682C006",
+            "png_artifacts": [
+              {
+                "name": "traffic-return.png",
+                "bytes": 339072,
+                "sha256": "042011B5A52AE3B54EE1DC7927EC1C4A53E1DB7DAE94F5B294FA929C6FFC9CAE",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205549-545\\worker_traffic_return_render_test\\artifacts\\traffic-return.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\006-military_traffic_siding_render_test.json",
+          "sha256": "3ba46bd177455fc9504c463163821297884fbc6443633516813659d579bd1714",
+          "test": "military_traffic_siding_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205611-436\\military_traffic_siding_render_test\\test.log": "77264092d25066c0e77aa817d46eee47c5317eba2215eb87d93197735a5378d4",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205611-436\\military_traffic_siding_render_test\\engine.log": "25e29ebf524b5f171dd143630a4f565eea643e8873e529ae855b76313de136f8",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205611-436\\military_traffic_siding_render_test\\artifacts\\military-junction.png": "9373df275c105477d6881656f763f0b427c668c63678906c7164725beabe3c15"
+          },
+          "result": {
+            "test": "military_traffic_siding_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 29.08,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: paid military junction (43 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205611-436\\military_traffic_siding_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205611-436\\military_traffic_siding_render_test\\engine.log",
+            "test_sha256": "B5B15A10EAFC52E24E1B76B35CBD2F7BC83FDBC796EA5D9D27447F7A8D87A40D",
+            "png_artifacts": [
+              {
+                "name": "military-junction.png",
+                "bytes": 123636,
+                "sha256": "9373DF275C105477D6881656F763F0B427C668C63678906C7164725BEABE3C15",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205611-436\\military_traffic_siding_render_test\\artifacts\\military-junction.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\007-hold_position_render_test.json",
+          "sha256": "70ded6ddafc1a54190b39043da5f48596fe1e24592f7614fec2c18edce583b0e",
+          "test": "hold_position_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205642-555\\hold_position_render_test\\test.log": "2a849801db66f83a8e80183c551936fc4240a29eeee5b5107fca6b09962a82da",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205642-555\\hold_position_render_test\\engine.log": "b756a0da2cf5d725870bcde617b207410691726ec166a00140d06a2b569ad868",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205642-555\\hold_position_render_test\\artifacts\\hold-position-ui.png": "55e4963ac3aadbdb55592a8d5c5344130207c72854c3081a40859fe623d13dda"
+          },
+          "result": {
+            "test": "hold_position_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 28.19,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: hold position paid contact (42 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205642-555\\hold_position_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205642-555\\hold_position_render_test\\engine.log",
+            "test_sha256": "2FFBA04E221B798EDA13FF08A7FD147A54A1AF80162BCFACF71BF0DCEC9C2308",
+            "png_artifacts": [
+              {
+                "name": "hold-position-ui.png",
+                "bytes": 311964,
+                "sha256": "55E4963AC3AADBDB55592A8D5C5344130207C72854C3081A40859FE623D13DDA",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205642-555\\hold_position_render_test\\artifacts\\hold-position-ui.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\008-hold_arbalist_render_test.json",
+          "sha256": "b960bd15c854edb9ba57305abee6b981248eb03ff87c0314f679ecd4d4dc7095",
+          "test": "hold_arbalist_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205712-758\\hold_arbalist_render_test\\test.log": "f9fcdc44944d6a74ca581cda8f5ae6c43bef2eaf80997fb7614ac919083d904e",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205712-758\\hold_arbalist_render_test\\engine.log": "c1cc31ef697b7968eceb4f3e6e350eb78b88a7f539f132395e90f87f56c7e5ee",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205712-758\\hold_arbalist_render_test\\artifacts\\hold-arbalist.png": "fc377eb447f8145a1c756e9fab63bd4d0bac8c05e1630b56fac04641d44c73da"
+          },
+          "result": {
+            "test": "hold_arbalist_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 35.8,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: hold ranged physical round (22 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205712-758\\hold_arbalist_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205712-758\\hold_arbalist_render_test\\engine.log",
+            "test_sha256": "6319A27C1366601E22923FDF77461D4F2EFEE446AC240311814F8E0E7E9EA344",
+            "png_artifacts": [
+              {
+                "name": "hold-arbalist.png",
+                "bytes": 154208,
+                "sha256": "FC377EB447F8145A1C756E9FAB63BD4D0BAC8C05E1630B56FAC04641D44C73DA",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205712-758\\hold_arbalist_render_test\\artifacts\\hold-arbalist.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\009-equipping_traffic_render_test.json",
+          "sha256": "378591f251b06c19251dcb6ffce6ecff0d79a672da4b98711e8060be126b82f7",
+          "test": "equipping_traffic_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205750-542\\equipping_traffic_render_test\\test.log": "02c2819eeafc0c58ff8400889ea1161dfc652edf5b2664b3e1cee57eda5defa2",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205750-542\\equipping_traffic_render_test\\engine.log": "ef76d65098778fa5453674668e8b19a58cdc758ff568d40d032dceeb89ccae2c",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205750-542\\equipping_traffic_render_test\\artifacts\\equipping-traffic.png": "7ff50bb32ef3a1809485a36d7fd63f3374a43d909ee50452dc9f2c05c71e9478"
+          },
+          "result": {
+            "test": "equipping_traffic_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 18.44,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: equipping traffic courtesy (14 checks, 0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205750-542\\equipping_traffic_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205750-542\\equipping_traffic_render_test\\engine.log",
+            "test_sha256": "2517E7E0774FDF152DD928741B8DCD48028733A8CE34A30F5C9CF4D111D89837",
+            "png_artifacts": [
+              {
+                "name": "equipping-traffic.png",
+                "bytes": 146390,
+                "sha256": "7FF50BB32EF3A1809485A36D7FD63F3374A43D909EE50452DC9F2C05C71E9478",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205750-542\\equipping_traffic_render_test\\artifacts\\equipping-traffic.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\010-defend_occupied_anchor_render_test.json",
+          "sha256": "2c6e1093209260761fcffb19e0aa2215074c801458d1a946d353caed2a60d876",
+          "test": "defend_occupied_anchor_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205810-923\\defend_occupied_anchor_render_test\\test.log": "f067d185021e4fcafb4cd354ad228fd681c29cd5aafe0f0c702d244feffed13a",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205810-923\\defend_occupied_anchor_render_test\\engine.log": "64709cf63cd16013f276ef5d50a7abd712c437ded4d1c343bf9fb64ed8f22e0a",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205810-923\\defend_occupied_anchor_render_test\\artifacts\\defend-occupied-anchor.png": "0105914e5fcdc3bca95e2f8529ec8cdd0176b0c451250d0b6b2a675f01a79736"
+          },
+          "result": {
+            "test": "defend_occupied_anchor_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 17.35,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: defend occupied anchor (21 checks,0 failures)"
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205810-923\\defend_occupied_anchor_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205810-923\\defend_occupied_anchor_render_test\\engine.log",
+            "test_sha256": "2F8F2FAC9E57B60D44A1A5C1D60D6DD01F44E1879D821FBF8910845F20F2E9E1",
+            "png_artifacts": [
+              {
+                "name": "defend-occupied-anchor.png",
+                "bytes": 193894,
+                "sha256": "0105914E5FCDC3BCA95E2F8529EC8CDD0176B0C451250D0B6B2A675F01A79736",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205810-923\\defend_occupied_anchor_render_test\\artifacts\\defend-occupied-anchor.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\011-defend_travel_contact_render_test.json",
+          "sha256": "833025fe9d6651dc1c123688740e20f6be1a0782227799b5c28ccde48f5a5227",
+          "test": "defend_travel_contact_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205830-265\\defend_travel_contact_render_test\\test.log": "76a3e13cafb779628ef4c87cbdd50bd4a6bb244e280f38de343efba1c3f677d7",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205830-265\\defend_travel_contact_render_test\\engine.log": "58798b2b9aafb16fda9330493c6f5e44a04f64fd2ea2f1af21047c83668451a8",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205830-265\\defend_travel_contact_render_test\\artifacts\\defend-travel-contact.png": "52be84a4ad7e33e634fa90117dd621acb0e963a231f4f63010ca74ebf0b478f6"
+          },
+          "result": {
+            "test": "defend_travel_contact_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 13.74,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: defend travelling contact (16 checks,0 failures)"
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205830-265\\defend_travel_contact_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205830-265\\defend_travel_contact_render_test\\engine.log",
+            "test_sha256": "773C0C485CFC9BB2E363B33DECE9A9D327195E6740EE87B7AC97387A37FA4AF8",
+            "png_artifacts": [
+              {
+                "name": "defend-travel-contact.png",
+                "bytes": 251201,
+                "sha256": "52BE84A4AD7E33E634FA90117DD621ACB0E963A231F4F63010CA74EBF0B478F6",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205830-265\\defend_travel_contact_render_test\\artifacts\\defend-travel-contact.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        },
+        {
+          "report": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\output\\reset46-cohort744-focused-gpu-parts\\012-group_access_stairs_render_test.json",
+          "sha256": "9a03489285dab8d269ea9c3c62710ce69d343a9807cfe8dabffb33cb40dbf090",
+          "test": "group_access_stairs_render_test.gd",
+          "passed": true,
+          "evidence_sha256": {
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205846-248\\group_access_stairs_render_test\\test.log": "a250d9cdfeda8eddfba7f8a1b1b9986497f242a066d16035142ea0d5ed748edf",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205846-248\\group_access_stairs_render_test\\engine.log": "c180ac4db1234eee9424a66d9baf548004dfabb4ca56962a600ba9f4368d1ccd",
+            "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205846-248\\group_access_stairs_render_test\\artifacts\\group-access-stairs.png": "169057b3f1d6b4c958d63feb1d0cc2c99b3cac1b739f2a4d9acf249cbbc5e71a"
+          },
+          "result": {
+            "test": "group_access_stairs_render_test.gd",
+            "passed": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "terminated_on_script_error": false,
+            "live_script_error_detected": false,
+            "seconds": 33.33,
+            "renderer": "gpu",
+            "summary": [
+              "PASS: six actor raised corridor (14 checks,0 failures)."
+            ],
+            "script_errors": [],
+            "log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205846-248\\group_access_stairs_render_test\\test.log",
+            "engine_log": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205846-248\\group_access_stairs_render_test\\engine.log",
+            "test_sha256": "A170516488BECAE3E41C0454A818687BF691D6747B2C7A421F47F3568190C6A0",
+            "png_artifacts": [
+              {
+                "name": "group-access-stairs.png",
+                "bytes": 138746,
+                "sha256": "169057B3F1D6B4C958D63FEB1D0CC2C99B3CAC1B739F2A4D9ACF249CBBC5E71A",
+                "snapshot": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205846-248\\group_access_stairs_render_test\\artifacts\\group-access-stairs.png"
+              }
+            ],
+            "removed_pngs": [],
+            "artifact_capture_errors": []
+          }
+        }
+      ]
+    }
+  },
+  "images": [
+    {
+      "test": "group_planning_budget_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\artifacts\\group-planning-budget-world.png",
+      "sha256": "56619d8de63be777575171dc5c2d1fed85960dcd0acfd9d357f0243462aa763e",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "test": "group_planning_budget_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205253-986\\group_planning_budget_render_test\\artifacts\\group-planning-budget.png",
+      "sha256": "ea8836b46d24fbc80484443711ff4a1d43b033caaba80d0c9f3911d53b2153da",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "test": "unit_order_input_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205437-538\\unit_order_input_test\\artifacts\\unit-orders.png",
+      "sha256": "13f5642e365714677ff1b26100786a01f6a6c8b1d6dc8431bee439327b80eb1e",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "test": "combat_group_contact_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205448-569\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png",
+      "sha256": "e41e7c1bb9b7b4d73a2024d6811e0fb3faf8d8c5551f12684c1d54e72936fbaa",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "test": "worker_traffic_siding_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205533-042\\worker_traffic_siding_render_test\\artifacts\\traffic-idle-courtesy.png",
+      "sha256": "6f0b674d60385fbcf0d2d5346f25c3a74281d66d215f55f377e7a8bfbefd0f4c",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "test": "worker_traffic_return_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205549-545\\worker_traffic_return_render_test\\artifacts\\traffic-return.png",
+      "sha256": "042011b5a52ae3b54ee1dc7927ec1c4a53e1db7dae94f5b294fa929c6ffc9cae",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "test": "military_traffic_siding_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205611-436\\military_traffic_siding_render_test\\artifacts\\military-junction.png",
+      "sha256": "9373df275c105477d6881656f763f0b427c668c63678906c7164725beabe3c15",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "test": "hold_position_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205642-555\\hold_position_render_test\\artifacts\\hold-position-ui.png",
+      "sha256": "55e4963ac3aadbdb55592a8d5c5344130207c72854c3081a40859fe623d13dda",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "test": "hold_arbalist_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205712-758\\hold_arbalist_render_test\\artifacts\\hold-arbalist.png",
+      "sha256": "fc377eb447f8145a1c756e9fab63bd4d0bac8c05e1630b56fac04641d44c73da",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "test": "equipping_traffic_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205750-542\\equipping_traffic_render_test\\artifacts\\equipping-traffic.png",
+      "sha256": "7ff50bb32ef3a1809485a36d7fd63f3374a43d909ee50452dc9f2c05c71e9478",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "test": "defend_occupied_anchor_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205810-923\\defend_occupied_anchor_render_test\\artifacts\\defend-occupied-anchor.png",
+      "sha256": "0105914e5fcdc3bca95e2f8529ec8cdd0176b0c451250d0b6b2a675f01a79736",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "test": "defend_travel_contact_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205830-265\\defend_travel_contact_render_test\\artifacts\\defend-travel-contact.png",
+      "sha256": "52be84a4ad7e33e634fa90117dd621acb0e963a231f4f63010ca74ebf0b478f6",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "test": "group_access_stairs_render_test.gd",
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205846-248\\group_access_stairs_render_test\\artifacts\\group-access-stairs.png",
+      "sha256": "169057b3f1d6b4c958d63feb1d0cc2c99b3cac1b739f2a4d9acf249cbbc5e71a",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "archive": {
+    "path": "D:\\GoDot\\blockhold\\output\\reset46-cohort744-sources.zip",
+    "sha256": "83715fecfd4b537669948030af2d130002794f3c6538a6f3913cbe10e3310687"
+  },
+  "visual_review_complete": false,
+  "visual_review": {
+    "directly_viewed": 2,
+    "stairs": "Six distinct actors on raised one-width corridor; oriented stair and full bodies visible after actual riser checkpoint.",
+    "group50": "Unobstructed group frame reviewed, but numeric90s arrival failed48/50; screenshot is not acceptance."
+  }
+}

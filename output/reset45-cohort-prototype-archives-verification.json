@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "archives": [
+    {
+      "stage": "v3",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v3-parse-failed-sources.zip",
+      "source_count": 736,
+      "auxiliary_count": 685,
+      "archive_sha256": "8e353479dc327c6d3d5349cc412c44ffb0775a5b193189602a160bddc8ac1f43",
+      "verified_entries": 1421
+    },
+    {
+      "stage": "v3b",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v3b-sources.zip",
+      "source_count": 736,
+      "auxiliary_count": 685,
+      "archive_sha256": "1ab9cbbcc1892b4b9f2188ac5c7515d5a480e0dbfb840b567e0bd06d9f23358d",
+      "verified_entries": 1421
+    },
+    {
+      "stage": "v4",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v4-sources.zip",
+      "source_count": 738,
+      "auxiliary_count": 687,
+      "archive_sha256": "a5d7cd54c7f05c0dff52577825b1dd55bc56605488cf8a9d2de014cf1ea3af92",
+      "verified_entries": 1425
+    },
+    {
+      "stage": "v5",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v5-parse-failed-sources.zip",
+      "source_count": 738,
+      "auxiliary_count": 687,
+      "archive_sha256": "7c9778534956b7efc87ea3d601b7117f284bd4e56dfa25bc8740c81196edf03d",
+      "verified_entries": 1425
+    },
+    {
+      "stage": "v5b",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v5b-sources.zip",
+      "source_count": 738,
+      "auxiliary_count": 687,
+      "archive_sha256": "837f4675b402f47ac78e521d4584ab9224acf1038df4d1ac15e17a24b0e21fc2",
+      "verified_entries": 1425
+    },
+    {
+      "stage": "v6",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v6-sources.zip",
+      "source_count": 738,
+      "auxiliary_count": 687,
+      "archive_sha256": "af2f191c0a1004f61b59230049c29a6586538ccad0d64134f609f5e1a2aaf46f",
+      "verified_entries": 1425
+    },
+    {
+      "stage": "v7",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v7-sources.zip",
+      "source_count": 738,
+      "auxiliary_count": 687,
+      "archive_sha256": "8f870893e2df86dd452acf5ce30de0806d2347905335526f22cd84bf18cfc788",
+      "verified_entries": 1425
+    },
+    {
+      "stage": "v8",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v8-sources.zip",
+      "source_count": 738,
+      "auxiliary_count": 687,
+      "archive_sha256": "c84606f993a545ef84053eadec856fd2bafa3a77a9b38b6c6e3d98e4ca104451",
+      "verified_entries": 1425
+    },
+    {
+      "stage": "v9",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v9-type-failed-sources.zip",
+      "source_count": 738,
+      "auxiliary_count": 687,
+      "archive_sha256": "6276e3d037b96c730b80de484b01c9cfa58e3e7a6de36f0ce523b72bc64ec8a5",
+      "verified_entries": 1425
+    },
+    {
+      "stage": "v9b",
+      "archive": "D:\\GoDot\\blockhold\\output\\reset45-group-cohort-forest-v9b-sources.zip",
+      "source_count": 738,
+      "auxiliary_count": 687,
+      "archive_sha256": "0143adfcaa2386f98c35158c530f1682ff28ce2e0b2bfcdb74601c1c1831c47f",
+      "verified_entries": 1425
+    }
+  ],
+  "scope": "Exact entry set, all SHA256, ZIP CRC and no duplicate paths. Source preservation only; failed prototypes are not accepted gameplay.",
+  "additional_archives": [
+    {
+      "stage": "v10",
+      "sha256": "7df96bf9270bc6efbfc165571ba97c5dc5428639da625676103abb62989b6a64",
+      "verified_entries": 1425
+    },
+    {
+      "stage": "v11",
+      "sha256": "e5d2d3f85f9bf82c85f5b5be86672fb044b7a2971fd8be5729c49f7e972adda9",
+      "verified_entries": 1425
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "cpu_suites": 5,
+  "gpu_suites": 2,
+  "visuals": {
+    "D:\\GoDot\\blockhold\\.godot\\regression\\20261104-154552-055\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png": {
+      "sha": "50f46d5bf23da93126969127d0f7a945f3eb52f9d27501e0050abb8bf6505054",
+      "prior": "D:\\GoDot\\blockhold\\.godot\\attack-cached-reachability-reset48\\.godot\\regression\\20261104-154050-417\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png"
+    },
+    "D:\\GoDot\\blockhold\\.godot\\regression\\20261104-154637-960\\attack_navigation_wait_render_test\\artifacts\\combat-group-contact.png": {
+      "sha": "d885f336cae97a62833a8b898d3b45236e76ad37873618c5d672f710e8272795",
+      "prior": "D:\\GoDot\\blockhold\\.godot\\attack-cached-reachability-reset48\\.godot\\regression\\20261104-154136-031\\attack_navigation_wait_render_test\\artifacts\\combat-group-contact.png"
+    }
+  },
+  "manifest_sha256": "caec057002ddc20a559a536a555876445bf75fd550310f28e684060b903d972d",
+  "archive_sha256": "f8aab77f8c96db4b0758bc042c3dee875f87a13378f4a5237e3ee395e0815eb7"
+}

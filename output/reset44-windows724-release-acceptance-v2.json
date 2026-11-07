@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 724,
+  "cpu_checks": 538,
+  "gpu_checks": 576,
+  "pack_entries": 390,
+  "normal_boot_frames": 12,
+  "reviewed_images": 37,
+  "visual_direct_review": 13,
+  "visual_identical_previous": 24,
+  "all_previous718_harness_preserved": true,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset43-windows724-idle-return-v1\\reset43-windows724-idle-return-v1.zip",
+    "sha256": "b3160bd655c8a5f69443cd55919ab27ceb11f40b44f08ee3acd7b177dd7bab15",
+    "bytes": 40527205
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset43-windows724-idle-return-v1\\build-manifest.json",
+  "evidence_sha256": "d5b05cc1d72a9075b96e77584f6db603f78abed6d5abf2cb1dd5606d415c1d4c",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

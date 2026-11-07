@@ -1,0 +1,6 @@
+{
+  "old_sha256": "e066232fd39250bbacbb3a4faba99c9a05b1f1ebba342e4bb77753bff18ab65b",
+  "new_sha256": "73ed8f3c58780f392eaa0ab0eedd11584c86c8f7dba99d0591537926fdde3e45",
+  "old_harness_preserved_exactly": true,
+  "scope": "Original whole harness retained; extra controlled50 compiled physics+two actual compressed checkpoints+8queries/128accessnodes. Syntax check only until export runs."
+}

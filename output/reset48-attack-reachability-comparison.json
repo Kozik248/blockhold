@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "main": {
+      "report": ".godot/attack-command-scale-reset48/output/attack-command-scale.json",
+      "sha256": "ac19dd401fa0ba3e1be7e211b5a515f2150fd59d4265f741244d0cfae1cf2a4a",
+      "connected_median_usec": 38342,
+      "disconnected_median_usec": 106008,
+      "disconnected_astar": [
+        200,
+        200,
+        200
+      ]
+    },
+    "reverse": {
+      "report": ".godot/attack-reachability-reset48/output/attack-command-scale.json",
+      "sha256": "946255c32221bb91a335a34af08aefe346cf3880e3deafc8584b06261320e5ff",
+      "connected_median_usec": 33978,
+      "disconnected_median_usec": 34283,
+      "disconnected_astar": [
+        200,
+        200,
+        200
+      ]
+    },
+    "bounded": {
+      "report": ".godot/attack-bounded-reachability-reset48/output/attack-command-scale.json",
+      "sha256": "e202f2aa98c8456d1e11797778ef0d740a367f3be70252e5c5dcbe4058b14acc",
+      "connected_median_usec": 52109,
+      "disconnected_median_usec": 49078,
+      "disconnected_astar": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cached": {
+      "report": ".godot/attack-cached-reachability-reset48/output/attack-command-scale.json",
+      "sha256": "119bbc4c396bb8b541580d429d666435eddf03a192aec3a9b31a0bc721f7691b",
+      "connected_median_usec": 38709,
+      "disconnected_median_usec": 39464,
+      "disconnected_astar": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "scope": "Synthetic CPU command timing; three repeats per case; no FPS or complete-match claim. Reciprocal small-island existence checks are separate logs in each frozen root."
+}

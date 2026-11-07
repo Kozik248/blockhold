@@ -1,0 +1,47 @@
+{
+  "completed": true,
+  "strategy_victory": false,
+  "observed_outcome": "DEFEAT",
+  "source_manifest": "D:/GoDot/blockhold/output/reset51-pause-fit-manifest.json",
+  "source_manifest_sha256": "323d13efe7932308ceaf4fec7e069c5a15617b0e102e73d99fed27caf2521cd2",
+  "native": "D:\\GoDot\\blockhold\\.godot\\standard-siege-current-reset51\\output\\natural_invasion_open_contacts_guard_test.json",
+  "native_sha256": "76adebc2f3fb99303bef2699322eb6871ef440d283951e0ee0ba51bf72812606",
+  "runner_result": ".godot/standard-siege-current-reset51/output/result.json",
+  "runner_result_sha256": "6455511743cdea11b9606ca79399045c6a590c29b90850319970e971a773c325",
+  "log_sha256": "df875a853c15e11edf4e6ebfb4603b9c82b710049f52ec402f7e709649d7bc1e",
+  "checks": 146,
+  "failures": 1,
+  "failed_assertion": "all three ordinary default waves are actually defeated without debug grants",
+  "seed": 12345,
+  "map_layout": "siege.v1",
+  "preparation": 300.0,
+  "break_seconds": 60.0,
+  "wave_counts": [
+    2,
+    4,
+    6
+  ],
+  "first_defender_seconds": 256.300000000096,
+  "first_guard_seconds": 256.300000000096,
+  "three_knights_seconds": 460.466666666577,
+  "time_of_defeat_seconds": 543.166666666501,
+  "completed_waves": 1,
+  "total_spawned": 6,
+  "total_defeated": 3,
+  "paid_sword_ids": [
+    244,
+    257,
+    260
+  ],
+  "checkpoints": {
+    "natural-defender-before-guard.var": {
+      "path": ".godot/standard-siege-current-reset51/output/natural-defender-before-guard.var",
+      "sha256": "ae3b80f4631c363489e4e43925e5435b71d769a54ea4a13f4e876afd54fd8506"
+    },
+    "natural-invasion-final.var": {
+      "path": ".godot/standard-siege-current-reset51/output/natural-invasion-final.var",
+      "sha256": "67eb2115668d6d01688cd60e6568bed03a28de4eb67d74818182cb148181f407"
+    }
+  },
+  "scope": "Single current-source CPU Standard siege trial, ordinary timing, earned equipment, crystal guard without extra walls. Loss is a measured strategy outcome. No Standard balance or GPU conclusion."
+}

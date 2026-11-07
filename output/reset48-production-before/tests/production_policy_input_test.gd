@@ -1,0 +1,73 @@
+extends SceneTree
+const Fixture = preload("res://tests/task_marker_fixture.gd")
+const C = preload("res://scripts/economy/block_catalog.gd")
+const STATION := Vector3i(8, 1, 5)
+var checks := 0
+var failures := 0
+func _initialize() -> void: call_deferred("_run")
+func _check(ok: bool, text: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FAIL: " + text)
+func _click(point: Vector2) -> void:
+	await process_frame
+	await process_frame
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	Input.parse_input_event(motion)
+	for pressed: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.position = point
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		Input.parse_input_event(event)
+	await process_frame
+	await physics_frame
+	await process_frame
+func _run() -> void:
+	root.size = Vector2i(1280, 800)
+	var scene := Fixture.create(self)
+	current_scene = scene
+	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
+	world.enable_controls = true
+	world._register_block(STATION, C.BlockType.CHOPPING_BLOCK, 0, C.BlockType.STONE)
+	Fixture.sync(world)
+	var manager := world.get_node("TaskManager") as TaskManager
+	var hud := scene.get_node("MainHUD") as MainHUD
+	var controller := scene.get_node("PlayerController") as PlayerController
+	controller.set_physics_process(true)
+	controller.set_mode(PlayerController.Mode.CRAFT)
+	scene.get_node("CameraBase").set_view(Vector3(8, 1, 8), 40.0, -57.5, 26.0, true)
+	await process_frame
+	await process_frame
+	hud.production_mode_option.select(2)
+	hud.production_mode_option.item_selected.emit(2)
+	hud.craft_batch_spin.value = 6
+	_check(hud.production_mode == 2 and hud.craft_batch_spin.max_value == 100, "target mode exposes bounded target stock")
+	var screen := root.get_camera_3d().unproject_position(world.to_global(Vector3(STATION) + Vector3(0.5, 0.5, 0.5)))
+	_check(not hud.is_pointer_over_ui(screen), "target setup leaves physical station click accessible")
+	await _click(screen)
+	_check(manager.production_policies.has(STATION) and manager.production_policies[STATION].limit == 6
+		and manager.production_policies[STATION].active, "real station click installs desired-stock policy")
+	await _click(hud.production_queue_button.get_global_rect().get_center())
+	var panel := hud.production_queue_panel
+	panel.view_option.select(1)
+	panel.view_option.item_selected.emit(1)
+	await process_frame
+	await process_frame
+	_check(panel.policy_view and panel.rows.get_child_count() == 1, "automation view lists actual policy rather than derived manual intent")
+	var row := panel.rows.get_child(0) as HBoxContainer
+	_check((row.get_node("Title") as Label).text.contains("cel 6"), "automation row shows target level")
+	await _click((row.get_node("Pause") as Button).get_global_rect().get_center())
+	_check(not manager.production_policies[STATION].active and (row.get_node("Pause") as Button).text == "Wznów", "real policy Pause disables automatic demand")
+	await _click((row.get_node("Pause") as Button).get_global_rect().get_center())
+	_check(manager.production_policies[STATION].active, "real policy Resume preserves target")
+	await RenderingServer.frame_post_draw
+	_check(root.get_texture().get_image().save_png("res://output/production-policy.png") == OK, "GPU renders policy mode/target and automation row")
+	await _click((row.get_node("Cancel") as Button).get_global_rect().get_center())
+	_check(manager.production_policies.is_empty() and panel.rows.get_child_count() == 0, "real Delete disables policy without deleting unrelated manual orders")
+	scene.free()
+	await process_frame
+	print("%s: production policy input (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
+	quit(0 if failures == 0 else 1)

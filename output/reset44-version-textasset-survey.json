@@ -1,0 +1,9 @@
+{
+  "source": "sharedassets3.assets",
+  "path_id": 37,
+  "kind": "TextAsset",
+  "name": "version",
+  "bytes": 172,
+  "serialized_text": "{\"data\": \"17\", \"major\": \"1\", \"minor\": \"10a\", \"protocol_version\": \"2\", \"release\": \"1\", \"release_name\": \"Internal\", \"rev\": \"98ca\", \"save_version\": \"14\"}",
+  "sha256": "6cdf58becffbdceb6300bb2280d2d8b6e25d2c682cbfc20a517d7a3fc76ab4e1"
+}

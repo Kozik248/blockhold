@@ -1,0 +1,13 @@
+{
+  "pid": 82488,
+  "started_utc": "2026-11-04T14:42:54.910790+00:00",
+  "files": [
+    "scripts/ai/worker_targeting.gd",
+    "scripts/world/voxel_pathfinder.gd",
+    "tests/group_path_point_count_test.gd"
+  ],
+  "completed": true,
+  "headless": 0,
+  "gpu": 0,
+  "passed": true
+}

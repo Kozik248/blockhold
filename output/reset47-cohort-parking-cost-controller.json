@@ -1,0 +1,10 @@
+{
+  "pid": 123640,
+  "started_utc": "2026-11-02T23:21:53.914983+00:00",
+  "manifest": "D:\\GoDot\\blockhold\\output\\reset47-cohort-parking-cost-focused-manifest.json",
+  "root": "D:\\GoDot\\blockhold\\.godot\\group-parking-cost-reset47",
+  "completed": false,
+  "scope": "One original9CPU then1GPU; existing744 immutable failed1of12GPU, no main integration. Shareddesktopmutex forGPU.",
+  "headless_exit_code": 0,
+  "gpu_exit_code": 1
+}

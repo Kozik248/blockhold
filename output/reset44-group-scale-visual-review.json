@@ -1,0 +1,8 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\.godot\\group-scale-candidate-reset44\\.godot\\regression\\20261102-003541-099\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png": "e41e7c1bb9b7b4d73a2024d6811e0fb3faf8d8c5551f12684c1d54e72936fbaa",
+    "D:\\GoDot\\blockhold\\.godot\\group-scale-candidate-reset44\\.godot\\regression\\20261102-003541-099\\unit_order_input_test\\artifacts\\unit-orders.png": "3047c1f59b23734ca74505ff116160b9b0259684913dbe694fbc2b6efe77a8cb"
+  },
+  "scope": "Two actual native PNGs directly viewed: funded three-knight melee contact around hostile and selected army Stop/new-targets panel. No full150actor battle or FPS claim."
+}

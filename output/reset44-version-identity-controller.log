@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\GoDot\blockhold\.godot\run_reset44_version_identity_verification.py", line 12, in <module>
+    a=version.read(I);b=version.read(I);assert a==b and a["identity"]["target_release_static_fields_match"] and a["identity"]["computed_static_semantic_label"]=="1.1.10a.98ca" and not a["runtime_observed"] and not a["target_game_version_verified"]
+      ^^^^^^^^^^^^^^^
+  File "D:\GoDot\blockhold\tools\read_reference_version_identity.py", line 381, in read
+    if set(raw)!={"m_Name","m_Script"} or raw["m_Name"]!="version" or str(native.m_Name)!="version":raise ValueError("Unexpected full release text asset schema/name")
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unexpected full release text asset schema/name

@@ -1,0 +1,80 @@
+[
+  {
+    "contacts": [
+      {
+        "collider": "/root/Main/VoxelWorldManager/Chunk/StaticBody3D",
+        "depth": 0.00103664421476424,
+        "normal": "(0.0, 1.0, 0.0)",
+        "position": "(8.500001, 1.0, 6.499966)"
+      }
+    ],
+    "id": 13,
+    "local_position": "(16.5, 1.000877, 14.49997)",
+    "target_surface": "(16.5, 1.0, 14.5)",
+    "velocity": "(0.0, 0.0, 0.0)",
+    "waypoint_index": 1,
+    "waypoints": [
+      "(8.5, 1.0, 6.5)"
+    ]
+  },
+  {
+    "contacts": [
+      {
+        "collider": "/root/Main/VoxelWorldManager/Chunk/StaticBody3D",
+        "depth": 0.00103664409834892,
+        "normal": "(0.0, 1.0, 0.0)",
+        "position": "(13.50004, 1.0, 7.215629)"
+      },
+      {
+        "collider": "/root/Main/VoxelWorldManager/Chunk/StaticBody3D",
+        "depth": 0.00106239411979914,
+        "normal": "(0.0, 1.0, 0.0)",
+        "position": "(13.50004, 1.0, 7.208605)"
+      }
+    ],
+    "id": 14,
+    "local_position": "(21.50004, 1.000877, 15.2)",
+    "target_surface": "(21.5, 1.0, 14.5)",
+    "velocity": "(-0.000087, 0.0, -1.499999)",
+    "waypoint_index": 0,
+    "waypoints": [
+      "(13.5, 1.0, 6.5)"
+    ]
+  },
+  {
+    "contacts": [
+      {
+        "collider": "/root/Main/VoxelWorldManager/Chunk/StaticBody3D",
+        "depth": 0.00103664421476424,
+        "normal": "(0.0, 1.0, 0.0)",
+        "position": "(11.50001, 1.0, 6.499717)"
+      }
+    ],
+    "id": 19,
+    "local_position": "(19.50001, 1.000877, 14.49972)",
+    "target_surface": "(19.5, 1.0, 14.5)",
+    "velocity": "(0.0, 0.0, 0.0)",
+    "waypoint_index": 1,
+    "waypoints": [
+      "(11.5, 1.0, 6.5)"
+    ]
+  },
+  {
+    "contacts": [
+      {
+        "collider": "/root/Main/VoxelWorldManager/Chunk/StaticBody3D",
+        "depth": 0.00103658437728882,
+        "normal": "(0.0, 1.0, 0.0)",
+        "position": "(7.499999, 1.0, 6.500034)"
+      }
+    ],
+    "id": 28,
+    "local_position": "(15.5, 1.000877, 14.50003)",
+    "target_surface": "(15.5, 1.0, 14.5)",
+    "velocity": "(0.0, 0.0, 0.0)",
+    "waypoint_index": 1,
+    "waypoints": [
+      "(7.5, 1.0, 6.5)"
+    ]
+  }
+]

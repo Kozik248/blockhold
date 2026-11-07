@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "rows": [
+    {
+      "test": "lifecycle",
+      "exit_code": 0,
+      "script_errors": false,
+      "log": "D:\\GoDot\\blockhold\\.godot\\group-budget-green-reset45\\output\\lifecycle-v5.log"
+    },
+    {
+      "test": "reentrancy",
+      "exit_code": 0,
+      "script_errors": false,
+      "log": "D:\\GoDot\\blockhold\\.godot\\group-budget-green-reset45\\output\\reentrancy-v5.log"
+    }
+  ],
+  "sources_unchanged": true
+}

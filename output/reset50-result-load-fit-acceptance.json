@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "manifest_sha256": "5a2278ac508f48ca858778ef3a9d67955123c144ae4a37fcca1572f084cced81",
+  "reports": {
+    "reset50-result-load-fit-headless.json": "be59d40bf0e74929f980cc9934c08eb48d8747dbcc35737616aa7af45e946674",
+    "reset50-result-load-fit-gpu.json": "6c3978bad16e44c35d1547dc1262f5f89cebb716784ad71a0bc77f56e637f15b"
+  },
+  "reviewed_images": {
+    "invasion-defeat.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-222328-936\\invasion_waves_test\\artifacts\\invasion-defeat.png",
+      "sha256": "be1d26e32bd5d7740dceb5f08acefc7acce72477f7266703bc8671f0c11b688a"
+    },
+    "invasion-victory.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-222328-936\\invasion_waves_test\\artifacts\\invasion-victory.png",
+      "sha256": "f840bc7b1d910a0bd4071575e6112c2c5c8e62c16f60ec17c7202d9c24260fc9"
+    }
+  },
+  "prior_layout_evidence": "output/reset50-result-load-settled-gpu.json",
+  "scope": "Two CPU and two GPU suites. Selected checkpoint load from terminal screen, load failure, resume, and reviewed outcome layout at 1280x800. No export."
+}

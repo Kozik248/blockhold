@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 728,
+  "cpu_checks": 538,
+  "gpu_checks": 576,
+  "pack_entries": 390,
+  "normal_boot_frames": 12,
+  "reviewed_images": 37,
+  "visual_direct_review": 16,
+  "visual_identical_previous": 21,
+  "all_previous718_harness_preserved": true,
+  "normal_bundle": {
+    "path": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset44-windows728-minimap-initial-v1\\reset44-windows728-minimap-initial-v1.zip",
+    "sha256": "5195d1839d79b5bad7009bd03031775f80b436bf2cee4a09ff9b729a850b654b",
+    "bytes": 40528450
+  },
+  "build_manifest": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset44-windows728-minimap-initial-v1\\build-manifest.json",
+  "evidence_sha256": "061d49afcee8d4bfbfcae7cbc9f3c129983370df38ff0d2b535d4db3597f96ef",
+  "clean_second_computer_tested": false,
+  "whole_plan_completed": false
+}

@@ -1,0 +1,1385 @@
+[
+  {
+    "assembly": "Brix.Core.dll",
+    "types": [
+      {
+        "type": "Brix.Shell.DatabaseDirectory",
+        "fields": [
+          "path"
+        ],
+        "methods": [
+          ".ctor",
+          "get_name",
+          "get_files",
+          "get_directories"
+        ]
+      },
+      {
+        "type": "Brix.Pathfinding.PathSelectableBranchEvaluator",
+        "fields": [
+          "AcceptedType",
+          "AcceptObstacle"
+        ],
+        "methods": [
+          "CanCross",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.Pathfinding.PathSearchFlags",
+        "fields": [
+          "value__",
+          "None",
+          "AllowRequeueing"
+        ],
+        "methods": []
+      },
+      {
+        "type": "Brix.Pathfinding.PathSearch",
+        "fields": [
+          "Searched",
+          "Queue",
+          "Builder",
+          "Accepter",
+          "LastVisited",
+          "Flags",
+          "Source"
+        ],
+        "methods": [
+          ".ctor",
+          ".ctor",
+          "Clear",
+          "Start",
+          "Start",
+          "Start",
+          "MoveNext",
+          "ForceImmediate",
+          "Push",
+          "GetLink"
+        ]
+      },
+      {
+        "type": "Brix.Pathfinding.PathSimplifiedSearch",
+        "fields": [
+          "Searched",
+          "Queue",
+          "Builder",
+          "Accepter",
+          "LastVisited",
+          "LastWeight",
+          "Flags"
+        ],
+        "methods": [
+          ".ctor",
+          ".ctor",
+          "Clear",
+          "Start",
+          "MoveNext",
+          "ForceImmediate",
+          "Push"
+        ]
+      },
+      {
+        "type": "Brix.Pathfinding.PathSimplifiedQueue",
+        "fields": [],
+        "methods": [
+          "get_Empty",
+          "Clear",
+          "Dequeue",
+          "Enqueue",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.Pathfinding.PathSimplifiedAccepter",
+        "fields": [],
+        "methods": [
+          "Visit",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Util.JsonErrorHandler",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          "LogErrorHandler",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.AbstractFetcher",
+        "fields": [
+          "filters",
+          "evaluatedPaths"
+        ],
+        "methods": [
+          ".ctor",
+          "Fetch",
+          "Filter",
+          "HasBeenEvaluatedBefore",
+          "JObjectsToFilter",
+          "<Filter>b__4_0"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.AbstractModifier",
+        "fields": [
+          "localModifiers"
+        ],
+        "methods": [
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.BaseFetcherBuilder`2",
+        "fields": [
+          "filters"
+        ],
+        "methods": [
+          "Id",
+          "Type",
+          "IdOrRef",
+          "WithId",
+          "WithRef",
+          "WithIdRefOrParent",
+          "FieldEqualsTo",
+          "FieldEqualsTo",
+          "FieldIsNull",
+          "FieldIsNotNull",
+          "HasField",
+          "Matches",
+          "Make",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.BaseModifierBuilder`2",
+        "fields": [
+          "localModifiers"
+        ],
+        "methods": [
+          "Id",
+          "ChangeFieldValue",
+          "ChangeFieldValue",
+          "ChangeFieldName",
+          "RemoveField",
+          "InjectJObject",
+          "InjectJObject",
+          "InjectJGameObject",
+          "InjectJGameObject",
+          "Modify",
+          "Make",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.PredicateFilter",
+        "fields": [
+          "predicate"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.JComponentFetcher",
+        "fields": [
+          "HierarchyFilter"
+        ],
+        "methods": [
+          "New",
+          "JObjectsToFilter",
+          "DereferenceComponentReference",
+          "FindReferencedComponent",
+          "Delete",
+          "DeleteByGOID",
+          "GetGOId",
+          ".ctor",
+          "<JObjectsToFilter>b__2_1",
+          "<JObjectsToFilter>b__2_2"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.JComponentModifier",
+        "fields": [],
+        "methods": [
+          "New",
+          "Apply",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.JGameObjectFetcher",
+        "fields": [
+          "_hierarchyFilter"
+        ],
+        "methods": [
+          "JObjectsToFilter",
+          "New",
+          "FetchIds",
+          "Delete",
+          "DeleteByID",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.JGameObjectModifier",
+        "fields": [],
+        "methods": [
+          "New",
+          "Apply",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.JObjectEditor",
+        "fields": [
+          "_jobjectWithIdsFetcher",
+          "_jobjectWithRefsFetcher"
+        ],
+        "methods": [
+          "RemovePropertyField",
+          "ReplaceJObjectWithValue",
+          "RemoveJObject",
+          "ReplaceRefsToValue",
+          "RemoveAllRefs",
+          "FetchJObjectInModifiedDataSet",
+          "PropagatedJObject",
+          "GenerateIdToJObjectDictionary",
+          "ConvertToInstance",
+          "ConvertToReference",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.JObjectFetcher",
+        "fields": [
+          "HierarchyFilter"
+        ],
+        "methods": [
+          "New",
+          "JObjectsToFilter",
+          "Delete",
+          "FetchIds",
+          "DeleteByID",
+          "DeleteByPath",
+          ".ctor",
+          "<JObjectsToFilter>b__3_0"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.JObjectInjector",
+        "fields": [],
+        "methods": [
+          "InjectInProperty",
+          "InjectInArray",
+          "InjectInArray",
+          "ToInjectedReference",
+          "ToInjectedInstance",
+          "InjectionNeedPropagation",
+          "PropagateInjection",
+          "GetPathNodeName",
+          "ConvertToInstance",
+          "ConvertToReference"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.InjectionMode",
+        "fields": [
+          "value__",
+          "JObject",
+          "JGameObject",
+          "JComponent"
+        ],
+        "methods": []
+      },
+      {
+        "type": "Brix.IO.Saves.JObjectModifier",
+        "fields": [],
+        "methods": [
+          "New",
+          "Apply",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.PathReplacer",
+        "fields": [
+          "tokenToReplace",
+          "tokenReplacing"
+        ],
+        "methods": [
+          ".ctor",
+          "ApplyChange"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.AbstractFieldInjector",
+        "fields": [
+          "_fieldname",
+          "_injectionMode"
+        ],
+        "methods": [
+          ".ctor",
+          "ApplyChange",
+          "GetJContainerToInsert"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.FieldNameModifier",
+        "fields": [
+          "currentFieldName",
+          "newFieldname"
+        ],
+        "methods": [
+          ".ctor",
+          "ApplyChange"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.FieldRemover",
+        "fields": [
+          "_fieldToDelete"
+        ],
+        "methods": [
+          ".ctor",
+          "ApplyChange"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.FieldValueModifier`1",
+        "fields": [
+          "fieldName",
+          "newValue"
+        ],
+        "methods": [
+          ".ctor",
+          ".ctor",
+          "ApplyChange"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.IdModifier",
+        "fields": [
+          "newId"
+        ],
+        "methods": [
+          ".ctor",
+          ".ctor",
+          "ApplyChange"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.IJObjectLocalModifier",
+        "fields": [],
+        "methods": [
+          "ApplyChange"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.JGameObjectFieldInjector",
+        "fields": [
+          "_injecterFetcher"
+        ],
+        "methods": [
+          ".ctor",
+          "GetJContainerToInsert"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.JObjectConverter",
+        "fields": [
+          "_fieldToDelete",
+          "_conversionFunction"
+        ],
+        "methods": [
+          ".ctor",
+          "ApplyChange"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.JObjectCustomModifier",
+        "fields": [
+          "func"
+        ],
+        "methods": [
+          ".ctor",
+          "ApplyChange"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.JObjectFieldInjector",
+        "fields": [
+          "_injecterFetcher"
+        ],
+        "methods": [
+          ".ctor",
+          "GetJContainerToInsert"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.RawJGameObjectFieldInjector",
+        "fields": [
+          "_dataToInject"
+        ],
+        "methods": [
+          ".ctor",
+          "GetJContainerToInsert",
+          "GenerateId"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.RawJObjectArrayInjector",
+        "fields": [
+          "_dataToInject"
+        ],
+        "methods": [
+          ".ctor",
+          "ApplyChange",
+          "GetJContainerToInsert"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.RawJObjectFieldInjector",
+        "fields": [
+          "_dataToInject"
+        ],
+        "methods": [
+          ".ctor",
+          "GetJContainerToInsert",
+          "GenerateIDedJObject"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.TypeModifier",
+        "fields": [
+          "newType",
+          "changes"
+        ],
+        "methods": [
+          ".ctor",
+          "ApplyChange",
+          "GetClosestJGameObjectParentId",
+          "IsJGameObject"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.ComponentChangeStruct",
+        "fields": [
+          "id",
+          "oldType"
+        ],
+        "methods": [
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.EitherFilter",
+        "fields": [
+          "filters"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.FieldNameEqual",
+        "fields": [
+          "_fieldname"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.AnyFieldNameEquals",
+        "fields": [
+          "_fieldname",
+          "_fieldname2",
+          "_fieldname3"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.FieldValueEqualFilter`1",
+        "fields": [
+          "_fieldname",
+          "_wantedValue"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.FieldValueEqualFilterWithDefaultValue`1",
+        "fields": [
+          "_fieldname",
+          "_wantedValue",
+          "_defaultValue"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.FieldValueIsNotNullFilter",
+        "fields": [
+          "_fieldname"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.FieldValueIsNullFilter",
+        "fields": [
+          "_fieldname"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.HasComponentOfTypeFilter",
+        "fields": [
+          "_typeName"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.HasNoComponentOfTypeFilter",
+        "fields": [
+          "_typeName"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.IJObjectFilter",
+        "fields": [],
+        "methods": [
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Filters.DuplicateRemovingFilter",
+        "fields": [
+          "evaluatedPaths"
+        ],
+        "methods": [
+          ".ctor",
+          "Matches"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Io",
+        "fields": [
+          "_converterDictionary",
+          "LoadSerializerSettings",
+          "SaveSerializerSettings",
+          "ShallowSaveSerializerSettings",
+          "UnitySerializerSettings",
+          "__defaultUnitySerializerSettings"
+        ],
+        "methods": [
+          "GetLoadSerializerSettings",
+          "GenerateLoadSerializerSettings",
+          "GetSaveSerializerSettings",
+          "GenerateSaveSerializerSettings",
+          "GetShallowSerializerSettings",
+          "GenerateShallowSerializerSettings",
+          "GetUnitySerializerSettings",
+          "GenerateUnitySerializerSettings",
+          "GetTestSerializerSettings",
+          "get_GenericSerializer",
+          "InjectConverters",
+          "ResetSettings",
+          "PopulateGameObject",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.IAssetKeyResolver",
+        "fields": [],
+        "methods": [
+          "ResolveAssetKey",
+          "ResolveAssetKey"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.AssetKeyResolver",
+        "fields": [],
+        "methods": [
+          "ResolveAssetKey",
+          "ResolveAssetKey",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.IGameObjectFactory",
+        "fields": [],
+        "methods": [
+          "Spawn"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.DefaultGameObjectFactory",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          "Spawn",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.IGameObjectPopulator",
+        "fields": [],
+        "methods": [
+          "Populate",
+          "Populate",
+          "PopulateComponent"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.DefaultGameObjectPopulator",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          "Populate",
+          "Populate",
+          "PopulateGameObjectName",
+          "PopulateAllComponents",
+          "DeserializeObjectType",
+          "PopulateComponent",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.GameObjectPopulator",
+        "fields": [
+          "populator"
+        ],
+        "methods": [
+          "Populate",
+          "Populate",
+          "PopulateComponent",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.GameObjectSerializer",
+        "fields": [
+          "logger",
+          "_saveQueue"
+        ],
+        "methods": [
+          "AddObjectToSaveQueue",
+          "RemoveFromSaveQueue",
+          "ForceAwake",
+          "GetJsonGameState",
+          "LoadState",
+          "CreateGameObjects",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.ArrayConverter",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          "CreateArray",
+          "ConvertArrayValues",
+          "DeserializeObjectType",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.PooledGameObjectFactory",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          "Spawn",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.SerializationComponent",
+        "fields": [
+          "logger",
+          "_saveSlot",
+          "DoNotSerialize",
+          "DoNotCreateOnDeserialized",
+          "FactorylessGameObject",
+          "_gameObjectName"
+        ],
+        "methods": [
+          "OnDestroy",
+          "Save",
+          "GetSerializedGameObject",
+          "GetSerializedGameObject",
+          "GetShallowSerializedGameObject",
+          "SerializeGameObject",
+          "Subscribe",
+          "Unsubscribe",
+          "OnRequested",
+          "ResetComponent",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.TestComponentExcludedBecauseOfSerializationTarget",
+        "fields": [
+          "dummyField",
+          "go"
+        ],
+        "methods": [
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.TestComponentIncludedBecauseOfSerializationTarget",
+        "fields": [
+          "dummyField",
+          "go"
+        ],
+        "methods": [
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.TestComponentWithSyncList",
+        "fields": [
+          "list"
+        ],
+        "methods": [
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.TestComponentWithTargetFieldNotSerializable",
+        "fields": [
+          "dummyField",
+          "go"
+        ],
+        "methods": [
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.TestComponentWithTargetFieldSerializable",
+        "fields": [
+          "dummyField",
+          "go"
+        ],
+        "methods": [
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.ReferenceResolvers.DefaultGameReferenceResolver",
+        "fields": [
+          "logger",
+          "defaultReferenceResolverConstructor",
+          "_defaultReferenceResolver",
+          "gameObjectContextStack",
+          "<componentReferenceResolver>k__BackingField",
+          "<Registry>k__BackingField"
+        ],
+        "methods": [
+          "get_componentReferenceResolver",
+          "set_componentReferenceResolver",
+          "get_Registry",
+          "set_Registry",
+          ".cctor",
+          ".ctor",
+          "PushContext",
+          "PopContext",
+          "PeekContext",
+          "ResolveGameObjectReference",
+          "ResolveReference",
+          "GetGameObjectID",
+          "GetGameObjectReference",
+          "GetReference",
+          "IsGameObjectReferenced",
+          "IsReferenced",
+          "AddGOReference",
+          "AddReference",
+          "IsAGameObjectReferenceNode",
+          "GetReferencedGameObject",
+          "Clear"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.ReferenceResolvers.IHierarchyPathNodeResolver",
+        "fields": [],
+        "methods": [
+          "IsAGameObjectReferenceNode",
+          "GetReferencedGameObject"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.ReferenceResolvers.GameObjectReferenceResolver",
+        "fields": [
+          "GameobjectKeyPrefix"
+        ],
+        "methods": [
+          ".ctor",
+          "ResolveGameObjectReference",
+          "GetGameObjectReference",
+          "GetGameObjectID",
+          "GameObjectId",
+          "IsGameObjectReferenced",
+          "AddGOReference",
+          "IsAGameObjectReferenceNode",
+          "RemoveKeyPrefix",
+          "AddKeyPrefix"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.ReferenceResolvers.MonoBehaviourReferenceResolver",
+        "fields": [
+          "_registry"
+        ],
+        "methods": [
+          "ResolveReference",
+          "GetReference",
+          "IsReferenced",
+          "AddReference",
+          "Clear",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.ReferenceResolvers.NetworkReferenceResolver",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          ".ctor",
+          "ResolveGameObjectReference",
+          "GetGameObjectReference",
+          "GetGameObjectID",
+          "IsGameObjectReferenced",
+          "AddGOReference",
+          "IsAGameObjectReferenceNode",
+          "GetIdentity",
+          "IsReferencedGameObject",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.ReferenceResolvers.ShallowReferenceResolver",
+        "fields": [
+          "GAMEOBJECT_PATH_PREFIX",
+          "GameObjectScope"
+        ],
+        "methods": [
+          ".ctor",
+          "ResolveGameObjectReference",
+          "GetGameObjectReference",
+          "GetGameObjectID",
+          "IsGameObjectPathReference",
+          "IsGameObjectReferenced",
+          "IsAGameObjectReferenceNode",
+          "RemovePathPrefix",
+          "AddPathPrefix",
+          "IsInSerializationScope"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.TransformDTO",
+        "fields": [
+          "position",
+          "rotation",
+          "localScale"
+        ],
+        "methods": [
+          ".ctor",
+          ".ctor",
+          "InjectIn",
+          "IsDirty",
+          "op_Implicit"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.SerializationUtils",
+        "fields": [
+          "logger",
+          "defaultBinder",
+          "reflectionUtilsType",
+          "_splitFullyQualifiedTypeName"
+        ],
+        "methods": [
+          ".cctor",
+          "IsJGameObject",
+          "Delete",
+          "Id",
+          "Ref",
+          "Parent",
+          "RefOrParent",
+          "FieldExists",
+          "TryDeserializeField",
+          "DeserializeField",
+          "GetNewtonsoftTypeName",
+          "RemoveAssemblyDetails",
+          "GetMemberUnderlyingType",
+          "BindToType",
+          "BindToType",
+          "IsPropertySerializable",
+          "ShouldSerialize",
+          "IsSpecified",
+          "BrixReferenceResolver",
+          "GetUnderlyingMemberInfo"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.ActivityRunConverter",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          ".ctor",
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          "WriteIdProperty",
+          "WriteTypeProperty",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.AssetKeyConverter",
+        "fields": [],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.BehaviorConverter",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          ".ctor",
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          "WriteIdProperty",
+          "WriteTypeProperty",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.BrixJsonConverter",
+        "fields": [
+          "_serializeObjectMethodInfo",
+          "_serializeListMethodInfo",
+          "_serializeMultiArrayMethodInfo",
+          "_newtonsoftSerializerWriter",
+          "_newtonsoftSerializeStack"
+        ],
+        "methods": [
+          ".ctor",
+          "AddToWriterSerializeStack",
+          "RemoveEntryFromWriterSerializeStack",
+          "SerializeObject",
+          "SerializeList",
+          "SerializeMultiArray"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.ColorConverter",
+        "fields": [],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.GameObjectConverter",
+        "fields": [
+          "logger",
+          "<WriterConverter>k__BackingField",
+          "<ReaderConverter>k__BackingField",
+          "<AssetKeyResolver>k__BackingField",
+          "<GameObjectFactory>k__BackingField",
+          "<Populator>k__BackingField"
+        ],
+        "methods": [
+          "get_WriterConverter",
+          "set_WriterConverter",
+          "get_ReaderConverter",
+          "set_ReaderConverter",
+          "get_AssetKeyResolver",
+          "set_AssetKeyResolver",
+          "get_GameObjectFactory",
+          "set_GameObjectFactory",
+          "get_Populator",
+          "set_Populator",
+          ".ctor",
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          "ReadJson",
+          "PushContext",
+          "PopContext",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.GameObjectReferenceConverter",
+        "fields": [],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.IListDTO`2",
+        "fields": [
+          "logger",
+          "InnerList"
+        ],
+        "methods": [
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.IListDTOConverter`2",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.IListDTOConverterNetworkArray",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          "CanConvert",
+          "ReadJson",
+          "WriteJson",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.IListDTOConverterInternal",
+        "fields": [
+          "logger"
+        ],
+        "methods": [
+          "CanConvert",
+          "get_CanWrite",
+          "ReadJson",
+          "WriteJson",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.IListDTONetworkArray",
+        "fields": [
+          "logger",
+          "InnerList"
+        ],
+        "methods": [
+          ".ctor",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.JsonReaderConverter",
+        "fields": [
+          "logger",
+          "GOConverter"
+        ],
+        "methods": [
+          ".ctor",
+          "Read",
+          "DeserializeGameObject",
+          "SpawnIfNetworkObject",
+          "DeserializeParent",
+          "ParentGameObject",
+          "ResolveGameObjectInScene",
+          "TryResolveGameObjectInScene",
+          "CreateGameObject",
+          "SetActiveSelf",
+          "RegisterGameObject",
+          "GetName",
+          "GetScenePath",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.JsonWriterConverter",
+        "fields": [
+          "logger",
+          "GOConverter"
+        ],
+        "methods": [
+          ".ctor",
+          "Write",
+          "WriteJsonHeader",
+          "WriteJsonBody",
+          "WriteSerializingProperties",
+          "WriteIdProperty",
+          "WriteActiveSelfProperty",
+          "WriteNameProperty",
+          "WriteRefProperty",
+          "WriteTypeProperty",
+          "WriteComponentProperty",
+          "WriteAssetKeyProperty",
+          "WritePathProperty",
+          "WriteParentProperty",
+          "GetNearestSerializableParent",
+          "WriteComponentsProperty",
+          "IsSerializable",
+          "IsGameObjectAlreadySerialized",
+          "HasConverter",
+          "HasASerializableField",
+          "GetGameObjectPath",
+          "GetPathNodeName",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.MethodInfoConverter",
+        "fields": [
+          "methodInfoType"
+        ],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          ".ctor",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.MonoBehaviourConverter",
+        "fields": [
+          "logger",
+          "goConverter"
+        ],
+        "methods": [
+          ".ctor",
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          "SerializeAsReference",
+          ".cctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.QuaternionConverter",
+        "fields": [],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.QuaternionDTO",
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "w"
+        ],
+        "methods": [
+          ".ctor",
+          ".ctor",
+          ".ctor",
+          "IsDefaultRotation",
+          "DefaultRotationQuaternionDTO",
+          "op_Implicit",
+          "op_Implicit",
+          "Equals",
+          "Equals",
+          "GetHashCode",
+          "op_Equality",
+          "op_Inequality"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.RigidbodyConverter",
+        "fields": [],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.SyncListConverter",
+        "fields": [
+          "ListSetter"
+        ],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          "CreateSetter",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.TransformConverter",
+        "fields": [
+          "_defaultPositionVector3",
+          "_defaultLocalScaleVector3",
+          "_defaultRotationQuaternion"
+        ],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "IsDirty",
+          "ReadJson",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.TypeIdentifierConverter",
+        "fields": [],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          "DeserializeNonArrayValue",
+          "DeserializeObjectType",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.Vector3Converter",
+        "fields": [],
+        "methods": [
+          "CanConvert",
+          "WriteJson",
+          "ReadJson",
+          ".ctor"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Json.Converters.Vector3DTO",
+        "fields": [
+          "x",
+          "y",
+          "z"
+        ],
+        "methods": [
+          ".ctor",
+          ".ctor",
+          ".ctor",
+          "IsDefaultPosition",
+          "IsDefaultLocalScale",
+          "DefaultPositionVector3DTO",
+          "DefaultLocalScaleVector3DTO",
+          "op_Implicit",
+          "op_Implicit",
+          "Equals",
+          "Equals",
+          "GetHashCode",
+          "op_Equality",
+          "op_Inequality"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Contracts.DefaultGameContractResolver",
+        "fields": [
+          "_converterDictionary",
+          "_objectContractDictionary",
+          "_serializableWithoutReferenceHandling",
+          "<Target>k__BackingField"
+        ],
+        "methods": [
+          "get_Target",
+          "set_Target",
+          ".ctor",
+          "AddConverters",
+          "AddConverters",
+          "AddCustomContractGenerators",
+          "AddCustomContractGenerator",
+          "CreateContract",
+          "GetContract",
+          "ResolveContractConverter",
+          "CreateProperty",
+          "CreateDictionaryContract",
+          "GenerateDefaultMonoBehaviourContract",
+          "GenerateVector3Contract",
+          "GenerateQuaternionContract",
+          "GenerateVector2Contract",
+          "GenerateTransformContract",
+          "GenerateGameObjectContract",
+          "GenerateColorContract",
+          "IsStruct",
+          "<CreateProperty>b__16_0",
+          "<GenerateDefaultMonoBehaviourContract>b__18_0"
+        ]
+      },
+      {
+        "type": "Brix.IO.Serialization.Contracts.NetworkContractResolver",
+        "fields": [],
+        "methods": [
+          ".ctor",
+          "CreateContract",
+          "GenerateIEnumeratorObjectContract",
+          "<GenerateIEnumeratorObjectContract>b__2_0"
+        ]
+      }
+    ]
+  },
+  {
+    "assembly": "brix-common.dll",
+    "types": []
+  }
+]

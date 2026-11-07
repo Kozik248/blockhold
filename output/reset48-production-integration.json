@@ -1,0 +1,13 @@
+{
+  "pid": 135600,
+  "started_utc": "2026-11-04T14:02:58.712595+00:00",
+  "files": [
+    "scripts/system/player_controller.gd",
+    "scripts/ui/main_hud.gd",
+    "tests/production_policy_input_test.gd"
+  ],
+  "completed": true,
+  "headless": 0,
+  "gpu": 0,
+  "passed": true
+}

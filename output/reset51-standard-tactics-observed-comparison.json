@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "source_manifest_sha256": "323d13efe7932308ceaf4fec7e069c5a15617b0e102e73d99fed27caf2521cd2",
+  "checkpoint_sha256": "ae3b80f4631c363489e4e43925e5435b71d769a54ea4a13f4e876afd54fd8506",
+  "evidence": ".godot/standard-tactics-reset51-v2/comparison.json",
+  "evidence_sha256": "2670ea89418555cbdf1414e458c54b4f334e0178a76ed605ecb819d6de91e4ee",
+  "results": {
+    "guard": {
+      "outcome": "DEFEAT",
+      "start": 256.300000000096,
+      "finish": 543.099999999835,
+      "waves": 1,
+      "spawned": 6,
+      "defeated": 3,
+      "checks": 45,
+      "failed_checks": 1,
+      "reinforcement_seconds": 419.799999999947,
+      "paid_sword_ids": [
+        244,
+        472,
+        473
+      ],
+      "attack_attempts": 0,
+      "requested_actor_orders": 0,
+      "accepted_actor_orders": 0
+    },
+    "focus": {
+      "outcome": "DEFEAT",
+      "start": 256.300000000096,
+      "finish": 544.149999999834,
+      "waves": 1,
+      "spawned": 6,
+      "defeated": 3,
+      "checks": 45,
+      "failed_checks": 1,
+      "reinforcement_seconds": 395.699999999969,
+      "paid_sword_ids": [
+        244,
+        472,
+        473
+      ],
+      "attack_attempts": 4,
+      "requested_actor_orders": 7,
+      "accepted_actor_orders": 7
+    }
+  },
+  "invalid_initial_log": "D:\\GoDot\\blockhold\\.godot\\standard-tactics-reset51/guard/output/playtest.log",
+  "scope": "One headless replay per tactic from the same earned checkpoint and rules. Both tactics lost. Reinforcement timings differ; results do not establish a balance change or general combat conclusion."
+}

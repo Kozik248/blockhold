@@ -1,0 +1,9 @@
+{
+  "name": "reset51-windows-singleplayer-fit",
+  "root": "D:\\GoDot\\blockhold\\.godot\\windows-singleplayer-fit-source",
+  "manifest": "D:\\GoDot\\blockhold\\output\\reset50-result-load-fit-manifest.json",
+  "manifest_sha256": "5a2278ac508f48ca858778ef3a9d67955123c144ae4a37fcca1572f084cced81",
+  "toolchain": "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+  "toolchain_sha256": "a3f6a555ca2b9f4c1b9abd5b02d3aa49bf0871e732c4c24e06f1ee308effe61e",
+  "smoke_sha256": "29bd48ccc5b3c18c807476beaa5d13e3ec94c4fcaf59202a97fcf6efa8076955"
+}

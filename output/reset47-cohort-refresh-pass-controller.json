@@ -1,0 +1,10 @@
+{
+  "pid": 128532,
+  "started_utc": "2026-11-03T00:14:56.161238+00:00",
+  "manifest": "D:\\GoDot\\blockhold\\output\\reset47-cohort-refresh-pass-focused-manifest.json",
+  "root": "D:\\GoDot\\blockhold\\.godot\\group-refresh-pass-reset47",
+  "completed": true,
+  "scope": "One original9CPU then1GPU; existing744 immutable failed1of12GPU, no main integration. Shareddesktopmutex forGPU.",
+  "headless_exit_code": 0,
+  "gpu_exit_code": 0
+}

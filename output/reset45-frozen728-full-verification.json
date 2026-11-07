@@ -1,0 +1,40 @@
+{
+  "completed": true,
+  "passed": true,
+  "total": 515,
+  "cpu": 356,
+  "gpu": 154,
+  "long": 5,
+  "failed": 0,
+  "source_count": 728,
+  "groups": [
+    {
+      "group": "headless",
+      "selected": 356,
+      "passed": 356,
+      "report": "D:\\GoDot\\blockhold\\.godot\\current728-headless-reset44\\output\\reset44-current728-headless.json",
+      "sha256": "232c82bc2c722ee6f5457bef92c3ce0b724ba7be4ebf686f7eef0c566b97f863"
+    },
+    {
+      "group": "gpu",
+      "selected": 154,
+      "passed": 154,
+      "report": "D:\\GoDot\\blockhold\\.godot\\current728-gpu-reset44\\output\\reset44-current728-gpu.json",
+      "sha256": "73778ffecb698ed0f60ac63ddd2c8f8231f049231b392e99763876737b988be0"
+    },
+    {
+      "group": "long",
+      "selected": 5,
+      "passed": 5,
+      "report": "D:\\GoDot\\blockhold\\.godot\\current728-headless-reset44\\output\\reset44-current728-long-headless.json",
+      "sha256": "d5ac296afa4e2b29a321b8c6709c3f1093d872ea0e4bdf33c940d4f6b46d3833"
+    }
+  ],
+  "evidence_file_count": 1904,
+  "evidence_sha256": "8d1bc850fa97c459d5b7c851a89b509db18e8a8d94ae17eeb8866d2a94f13a3c",
+  "source_archive_sha256": "a37159779bd1869375ca53c0aae75142c38776d341977aff9866bde1ad53e657",
+  "all_sources_metadata_reports_logs_and_png_hashes_verified": true,
+  "png_visual_review_scope": "All image file integrity only; not a claim every historical GUI frame was directly viewed now.",
+  "current_main_source_count": 729,
+  "whole_plan_completed": false
+}

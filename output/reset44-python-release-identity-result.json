@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "passed": true,
+  "new_python_tests": 25,
+  "all_python_tests": 898,
+  "reference_reports": 48,
+  "reference_sources": 84,
+  "python_code_fingerprints_verified": 117,
+  "complete_methods_verified": 10,
+  "selected_fields_verified": 12,
+  "complete_tracker_bytes": 44,
+  "complete_text_asset_bytes": 172,
+  "source_and_report_recheck_identical": true,
+  "initial_incomplete_textasset_schema_rejected_and_preserved": true,
+  "selected_static_release_major_minor": "1.1.10a",
+  "computed_static_semantic_label": "1.1.10a.98ca",
+  "target_release_static_fields_match": true,
+  "runtime_observed": false,
+  "target_game_version_verified": false,
+  "active_runtime_version_label": null,
+  "evidence_sha256": "14d1e23b50fa6be0af019a40739fa103b17b1a735c47c465f7a10be49ec0894c",
+  "whole_plan_completed": false
+}

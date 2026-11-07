@@ -1,0 +1,1893 @@
+[
+  {
+    "assembly": "Brix.Core.dll",
+    "sha256": "f242b9c5e068a5ba45fcf2d6a574faa7548597d27dfd59c77ed75f7db1e782c2",
+    "types": [
+      {
+        "type": "Brix.Utils.CollectionPool",
+        "members": [
+          "Release",
+          "Release",
+          "Release",
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Utils.InternalPool`2",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Utils.ObjectPool`1",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Utils.ObjectPool2`1",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Utils.Closures.Pooling",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Utils.Collections.StructLinkedList`1",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Utils.Collections.StructSet`1",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Lifecycle.Pooling.AbstractGameObjectPool",
+        "members": [
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Lifecycle.Pooling.IGameObjectPool",
+        "members": [
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Lifecycle.Pooling.DummyGameObjectPool",
+        "members": [
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Lifecycle.Pooling.GameObjectPool",
+        "members": [
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Lifecycle.Pooling.NullObjectPoolSingleton",
+        "members": [
+          "_gameObjectReleasedSignal",
+          "_gameObjectBeforeReleasedSignal",
+          "get_GameObjectReleasedSignal",
+          "get_GameObjectBeforeReleasedSignal"
+        ]
+      },
+      {
+        "type": "Brix.Lifecycle.Pooling.ObjectPoolSingleton",
+        "members": [
+          "_gameObjectReleasedSignal",
+          "_gameObjectBeforeReleasedSignal",
+          "_releaseStack",
+          "get_GameObjectReleasedSignal",
+          "get_GameObjectBeforeReleasedSignal",
+          "Release",
+          "Release",
+          "AddToReleaseStack",
+          "PopFromReleaseStack"
+        ]
+      },
+      {
+        "type": "Brix.Lifecycle.Pooling.IObjectPoolSingleton",
+        "members": [
+          "get_GameObjectReleasedSignal",
+          "get_GameObjectBeforeReleasedSignal"
+        ]
+      },
+      {
+        "type": "Brix.IO.Saves.Modifiers.JObjectConverter",
+        "members": [
+          "_conversionFunction"
+        ]
+      },
+      {
+        "type": "Brix.Engine.MondeAtlas",
+        "members": [
+          "crustTypeConversions"
+        ]
+      },
+      {
+        "type": "Brix.Engine.CrustTypeConversion",
+        "members": []
+      },
+      {
+        "type": "Brix.Engine.FlatWorld.Tex",
+        "members": [
+          "_ReleaseRT",
+          "_Release2D"
+        ]
+      },
+      {
+        "type": "Brix.Engine.FlatWorld.ThreadedWorkList",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Engine.FlatWorld.Layers.SimpleLayer",
+        "members": [
+          "ReleaseTemporaryTex"
+        ]
+      },
+      {
+        "type": "Brix.Engine.FlatWorld.Layers.LayersDrawer",
+        "members": [
+          "ReleaseCachedWorld"
+        ]
+      },
+      {
+        "type": "Brix.Engine.Abstract.Voxel",
+        "members": [
+          "Conversion"
+        ]
+      },
+      {
+        "type": "Brix.Components.BrixComponent",
+        "members": [
+          "get_OnReleaseOrDestroySignal",
+          "get_OnReleaseSignal",
+          "get_Released"
+        ]
+      },
+      {
+        "type": "Brix.Components.BrixComponentPoco",
+        "members": [
+          "_onReleaseOrDestroySignal",
+          "_onReleaseSignal",
+          "_released",
+          "get_Released",
+          "get_OnReleaseOrDestroySignal",
+          "get_OnReleaseSignal"
+        ]
+      },
+      {
+        "type": "Brix.Components.IBrixComponent",
+        "members": [
+          "get_OnReleaseOrDestroySignal",
+          "get_OnReleaseSignal",
+          "get_Released"
+        ]
+      },
+      {
+        "type": "Brix.Components.NetworkBrixComponent",
+        "members": [
+          "get_OnReleaseOrDestroySignal",
+          "get_OnReleaseSignal",
+          "get_Released"
+        ]
+      },
+      {
+        "type": ".NullGameObjectPool",
+        "members": [
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": ".ObjectPool`1",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".ArrayPool`1",
+        "members": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp-firstpass.dll",
+    "sha256": "6f11399f7350ccbca05efca7f47ccb3f041b7dac36ae5b1bb2f1ab5b457a9f31",
+    "types": [
+      {
+        "type": ".lzip",
+        "members": [
+          "releaseBuffer"
+        ]
+      },
+      {
+        "type": ".AmplifyOcclusionBase",
+        "members": [
+          "SafeReleaseRT",
+          "SafeReleaseTemporaryRT"
+        ]
+      },
+      {
+        "type": "AmplifyOcclusion.VersionInfo",
+        "members": [
+          "Release",
+          "m_release"
+        ]
+      },
+      {
+        "type": ".FieldType",
+        "members": [
+          "OsVersion"
+        ]
+      },
+      {
+        "type": ".GA_Settings",
+        "members": [
+          "VERSION",
+          "UseBundleVersion"
+        ]
+      },
+      {
+        "type": ".GA_Submit",
+        "members": [
+          "_version"
+        ]
+      },
+      {
+        "type": "I2.Loc.LanguageSource",
+        "members": [
+          "Google_LastUpdatedVersion",
+          "IsNewerVersion"
+        ]
+      },
+      {
+        "type": "I2.Loc.LocalizationManager",
+        "members": [
+          "GetVersion",
+          "GetRequiredWebServiceVersion"
+        ]
+      },
+      {
+        "type": ".ArrowArray",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".Frame",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "UnityEngine.PostProcessing.RenderTextureFactory",
+        "members": [
+          "Release",
+          "ReleaseAll"
+        ]
+      },
+      {
+        "type": "RakNet.DefaultMessageIDTypes",
+        "members": [
+          "ID_INCOMPATIBLE_PROTOCOL_VERSION",
+          "ID_CLOUD_RELEASE_REQUEST"
+        ]
+      },
+      {
+        "type": "RakNet.RakNetPINVOKE",
+        "members": [
+          "SystemAddress_GetIPVersion",
+          "SystemAddress_FixForIPVersion"
+        ]
+      },
+      {
+        "type": "RakNet.SystemAddress",
+        "members": [
+          "GetIPVersion",
+          "FixForIPVersion"
+        ]
+      },
+      {
+        "type": "StateChart.StateMachineComponent",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".UTF8StringHandle",
+        "members": [
+          "ReleaseHandle"
+        ]
+      },
+      {
+        "type": "Steamworks.Version",
+        "members": [
+          "SteamworksNETVersion",
+          "SteamworksSDKVersion",
+          "SteamAPIDLLVersion"
+        ]
+      },
+      {
+        "type": "Steamworks.NativeMethods",
+        "members": [
+          "ISteamAppList_GetAppBuildId",
+          "ISteamApps_GetAppBuildId",
+          "ISteamClient_BReleaseSteamPipe",
+          "ISteamClient_ReleaseUser",
+          "ISteamHTTP_ReleaseHTTPRequest",
+          "ISteamHTTP_ReleaseCookieContainer",
+          "ISteamMatchmakingServers_ReleaseRequest",
+          "ISteamUGC_ReleaseQueryUGCRequest",
+          "ISteamUnifiedMessages_ReleaseMethod",
+          "ISteamGameServerHTTP_ReleaseHTTPRequest",
+          "ISteamGameServerHTTP_ReleaseCookieContainer",
+          "ISteamGameServerUGC_ReleaseQueryUGCRequest"
+        ]
+      },
+      {
+        "type": "Steamworks.Constants",
+        "members": [
+          "STEAMAPPLIST_INTERFACE_VERSION",
+          "STEAMAPPS_INTERFACE_VERSION",
+          "STEAMAPPTICKET_INTERFACE_VERSION",
+          "STEAMCLIENT_INTERFACE_VERSION",
+          "STEAMCONTROLLER_INTERFACE_VERSION",
+          "STEAMFRIENDS_INTERFACE_VERSION",
+          "STEAMGAMECOORDINATOR_INTERFACE_VERSION",
+          "STEAMGAMESERVER_INTERFACE_VERSION",
+          "STEAMGAMESERVERSTATS_INTERFACE_VERSION",
+          "STEAMHTMLSURFACE_INTERFACE_VERSION",
+          "STEAMHTTP_INTERFACE_VERSION",
+          "STEAMINVENTORY_INTERFACE_VERSION",
+          "STEAMMATCHMAKING_INTERFACE_VERSION",
+          "STEAMMATCHMAKINGSERVERS_INTERFACE_VERSION",
+          "STEAMMUSIC_INTERFACE_VERSION",
+          "STEAMMUSICREMOTE_INTERFACE_VERSION",
+          "STEAMNETWORKING_INTERFACE_VERSION",
+          "STEAMREMOTESTORAGE_INTERFACE_VERSION",
+          "STEAMSCREENSHOTS_INTERFACE_VERSION",
+          "STEAMUGC_INTERFACE_VERSION",
+          "STEAMUNIFIEDMESSAGES_INTERFACE_VERSION",
+          "STEAMUSER_INTERFACE_VERSION",
+          "STEAMUSERSTATS_INTERFACE_VERSION",
+          "STEAMUTILS_INTERFACE_VERSION",
+          "STEAMVIDEO_INTERFACE_VERSION"
+        ]
+      },
+      {
+        "type": "Steamworks.EResult",
+        "members": [
+          "k_EResultContentVersion"
+        ]
+      },
+      {
+        "type": "Steamworks.EDenyReason",
+        "members": [
+          "k_EDenyInvalidVersion"
+        ]
+      },
+      {
+        "type": "Steamworks.EBeginAuthSessionResult",
+        "members": [
+          "k_EBeginAuthSessionResultInvalidVersion"
+        ]
+      },
+      {
+        "type": "Steamworks.EAppReleaseState",
+        "members": [
+          "k_EAppReleaseState_Unknown",
+          "k_EAppReleaseState_Unavailable",
+          "k_EAppReleaseState_Prerelease",
+          "k_EAppReleaseState_PreloadOnly",
+          "k_EAppReleaseState_Released"
+        ]
+      },
+      {
+        "type": "Steamworks.EHTTPStatusCode",
+        "members": [
+          "k_EHTTPStatusCode505HTTPVersionNotSupported"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamAppList",
+        "members": [
+          "GetAppBuildId"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamApps",
+        "members": [
+          "GetAppBuildId"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamClient",
+        "members": [
+          "BReleaseSteamPipe",
+          "ReleaseUser"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamGameServerHTTP",
+        "members": [
+          "ReleaseHTTPRequest",
+          "ReleaseCookieContainer"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamGameServerUGC",
+        "members": [
+          "ReleaseQueryUGCRequest"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamHTTP",
+        "members": [
+          "ReleaseHTTPRequest",
+          "ReleaseCookieContainer"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamMatchmakingServers",
+        "members": [
+          "ReleaseRequest"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamUGC",
+        "members": [
+          "ReleaseQueryUGCRequest"
+        ]
+      },
+      {
+        "type": "Steamworks.SteamUnifiedMessages",
+        "members": [
+          "ReleaseMethod"
+        ]
+      },
+      {
+        "type": "Steamworks.gameserveritem_t",
+        "members": [
+          "m_nServerVersion"
+        ]
+      },
+      {
+        "type": ".AKRESULT",
+        "members": [
+          "AK_NoConversionNeeded",
+          "AK_WrongBankVersion"
+        ]
+      },
+      {
+        "type": ".AkActionOnEventType",
+        "members": [
+          "AkActionOnEventType_ReleaseEnvelope"
+        ]
+      },
+      {
+        "type": ".ErrorCode",
+        "members": [
+          "ErrorCode_PluginVersionMismatch"
+        ]
+      },
+      {
+        "type": ".AkSoundEnginePINVOKE",
+        "members": [
+          "CSharp_AK_SOUNDBANK_VERSION_get",
+          "CSharp_GetMajorMinorVersion",
+          "CSharp_GetSubminorBuildVersion"
+        ]
+      },
+      {
+        "type": ".AkSoundEngine",
+        "members": [
+          "AK_MIDI_CC_SOUND_RELEASE_TIME",
+          "get_AK_SOUNDBANK_VERSION",
+          "GetMajorMinorVersion",
+          "GetSubminorBuildVersion"
+        ]
+      },
+      {
+        "type": "Brix.Assets.Asset_Base`1",
+        "members": [
+          "version",
+          "__CURRENTVERSIONS",
+          "GetCurrentVersion",
+          "IsCurrentVersion"
+        ]
+      },
+      {
+        "type": ".SoundController",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Audio.SoundEngine",
+        "members": [
+          "ReleaseTemporaryTracker"
+        ]
+      },
+      {
+        "type": "Brix.Engine.BlockData",
+        "members": [
+          "BlockDataReleased",
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Engine.Blocks.BlockEngine",
+        "members": [
+          "OnBlockDataReleased"
+        ]
+      },
+      {
+        "type": "Brix.Engine.IVoxel",
+        "members": [
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Engine.MultiBlockData",
+        "members": [
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Engine.MultiBlockVolume",
+        "members": [
+          "get_OnReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": "Brix.Engine.NullBlockData",
+        "members": [
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Engine.RootBlockData",
+        "members": [
+          "RootBlockReleased",
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Engine.TerrainBlockData",
+        "members": [
+          "ReleaseToPool"
+        ]
+      },
+      {
+        "type": "Brix.Game.Factories.VoxelBlockRequestComponent",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".GameParam",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Engine.Mergeback",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Engine.Nature.NatureRegistry",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Engine.Neo",
+        "members": [
+          "hideVersionWithMenus",
+          "versionOff",
+          "_version",
+          "get_version",
+          "get_ProtocolVersion",
+          "get_DisplayVersion",
+          "get_SemanticVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater10to11",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater11to12",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater12to13",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater13to14",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater14to15",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater15to16",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater16to17",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater17to18",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater18to19",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater19to20",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater20to21",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater21to22",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater22to23",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater23to24",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater24to25",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater3to4",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater4to5",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater5to6",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater6to7",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater7to8",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater8to9",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": ".SaveUpdater9to10",
+        "members": [
+          "FixVersion"
+        ]
+      },
+      {
+        "type": "Brix.Engine.VoxelNoiseConfigurator",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Biftron",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Builder",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.CatapultSpace.CatapultOperations",
+        "members": [
+          "Brix.Game.AI.IOperable.get_OnReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": ".CharacterState",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".MeleeWeapon",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.CatapultSpace.CatapultProjectile",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.CharacterProjectile",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.KinematicProjectile",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".MagicProjectile",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.PhysicalizedProjectile",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Projectile",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.ProjectileWeapon",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".Sticky",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".Corpse",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Corruptron",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Crawler",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.KnowledgeSpace.KnowledgeExcluder",
+        "members": [
+          "ReleaseMutex"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Locomotion4",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Magitron",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Minitron",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.WorkNodeGenerator`1",
+        "members": [
+          "FailOnTargetReleased",
+          "ReleaseWhen",
+          "ReleaseIfNeeded"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Occupation",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Pathfinding.Test.TestPathfinding",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Profession",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.IOperable`1",
+        "members": [
+          "get_OnReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Project",
+        "members": [
+          "ReleaseGoals",
+          "<ReleaseGoals>m__7",
+          "<ReleaseGoals>m__8",
+          "Brix.Game.AI.IOperable.get_OnReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.ProjectState",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.BuildGoalProvider",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".HarvestData",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.HarvestGoalProvider",
+        "members": [
+          "ReleaseOutDatedGoals"
+        ]
+      },
+      {
+        "type": ".Spawner",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".LandscapeData",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".QuarryData",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.Drawers.VoxelStairDrawer",
+        "members": [
+          "ReleaseAll"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.RaidProjectData",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".TunnelData",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.WorkForceProvider",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".Tool",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".OnDropBehaviours",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Transaction",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".Weapon",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Batchers.VoxelRequestBatcher",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Beacons.BeaconDriver",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Bricktron.Nom",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.AffiliationComponent",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.GameComponentExtender",
+        "members": [
+          "IsNullOrReleased",
+          "IsNullOrReleasedIgc",
+          "IsNullOrReleased",
+          "IsNullOrReleased"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.BaseVoxelTransform",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.BearTrapTrigger",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Blueprint",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".CaptureClock",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".CaptureProgress",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.CatapultAmmoComponent",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.CraftingState",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.CraftingStation",
+        "members": [
+          "Brix.Game.AI.IOperable.get_OnReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": ".FurnaceRecipeDisplay",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Assets.Standard_Assets.Brix.Game.Components.Crafting.LabEffect",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Recipe",
+        "members": [
+          "ReleaseAndTryUnspawn"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.DrawBridge",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.MagicBridge",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.ExplodeOnDeath",
+        "members": [
+          "OnRelease",
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Firefly",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.FireflyNest",
+        "members": [
+          "exCrystalConversionProgress",
+          "lua_OnSetCrystalConversionProgress",
+          "get_crystalConversionProgress",
+          "ReleaseAllFireflies",
+          "lua_ReleaseAllFireflies",
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.SurfaceSpawnFitter",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.LocalFactionVision",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.MeshSwappers.RopeBridgePlankMeshSwapper",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.NetworkBehavior",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Network.NetworkIcons",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.ObjectActivator",
+        "members": [
+          "Brix.Game.AI.IOperable.get_OnReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.ResourceConverter",
+        "members": [
+          "_conversionRules",
+          "GetConversionSound",
+          "ManualConversion",
+          "<GetConversionSound>m__0",
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".ConversionRule",
+        "members": [
+          "ConversionSound"
+        ]
+      },
+      {
+        "type": ".ConversionRule`2",
+        "members": []
+      },
+      {
+        "type": ".RopeBridgeConfigurator",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.StateRenderer",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".Trackable",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.TrackableVoxelTransform",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".TunnelController",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Tunnel.TunnelNetworkDeserialization",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.UnburrowOnSpawn",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.UpdatableNetworkGameComponent",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.BlueprintVolume",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.CharacterVolume",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".Spawner",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.Drawers.VolumetricEntry",
+        "members": [
+          "_onReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": ".VoxelFaces",
+        "members": [
+          "release",
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.FixedVolume",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.FreeVolume",
+        "members": [
+          "get_OnReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.IVolume",
+        "members": [
+          "get_OnReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.MovableVolume",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.NullVolume",
+        "members": [
+          "get_OnReleaseOrDestroySignal"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.Volume",
+        "members": [
+          "Brix.Game.Components.Volumes.IVolume.get_OnReleaseOrDestroySignal",
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Volumes.RegistryEntry",
+        "members": [
+          "_version"
+        ]
+      },
+      {
+        "type": ".Enumerator",
+        "members": [
+          "_version"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.VoxelTransform",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Wards.MagitronRez",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Wards.MagitronWard",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Wards.WardAttack",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.Wards.WardLink",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Damage.BricktronDamageReceiver",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Damage.DamageReceiver",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Damage.DamageReceiverExtender",
+        "members": [
+          "IsNullOrReleased"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Damage.ObjectDamageReceiver",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Damage.PlacedBlockDamageReceiver",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.AI.Damage.RopeBridgePlankDamageReceiver",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Faction",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.BlueprintProjectParentTracker",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.CharacterParentTracker",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.GenericParentTracker",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.GripParentTracker",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.RecepteurParentTracker",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.ToolParentTracker",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.UNetBlueprint",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.UNetCatapult",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.UNetContextualCmd",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.UNetGroupe",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.UNetJourneeSync",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.UNetProjectCmd",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.UNetRecepteurCmd",
+        "members": [
+          "kCmdCmdManualConversion",
+          "CmdManualConversion",
+          "UNetVersion",
+          "InvokeCmdCmdManualConversion",
+          "CallCmdManualConversion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Network.UNetTransform",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Rules.GeneralRules",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Semantique.Recepteur",
+        "members": [
+          "OnBeforeReleased"
+        ]
+      },
+      {
+        "type": ".RecepteurState",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.StartingPoint",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Storage.CompoundRecepteur",
+        "members": [
+          "_releaseOrDestroyConnections"
+        ]
+      },
+      {
+        "type": "Brix.Game.Storage.InventoryItemUI",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Game.Storage.ProjectData",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.TheVoid",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.User",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".Spawner",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".Spawner",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".Spawner",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.Input.Slave",
+        "members": [
+          "ReleaseHeldObject"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.CatapultSpace.CatapultBody",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.CatapultSpace.CatapultControl",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".CatapultData",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Game.Components.CatapultSpace.CatapultState",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Legacy.DamagedTree",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Legacy.Explosifs",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Legacy.Porte",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Legacy.SpawnerCristal",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Lua.ILuaDriverDescribable",
+        "members": [
+          "TargetIsNullOrReleased"
+        ]
+      },
+      {
+        "type": "Brix.Lua.LuaDriver",
+        "members": [
+          "_beforeReleasedConnection",
+          "TargetIsNullOrReleased",
+          "OnGameObjectBeforeReleased"
+        ]
+      },
+      {
+        "type": ".SubHandle",
+        "members": [
+          "TargetIsNullOrReleased"
+        ]
+      },
+      {
+        "type": "Brix.Lua.LuaLibs",
+        "members": [
+          "IsNilOrReleased",
+          "_IsNilOrReleased"
+        ]
+      },
+      {
+        "type": "Brix.Lua.LuaStaticDriver",
+        "members": [
+          "TargetIsNullOrReleased"
+        ]
+      },
+      {
+        "type": "Brix.Network.LobbyPlayer",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".MatchData",
+        "members": [
+          "Version"
+        ]
+      },
+      {
+        "type": "Brix.Network.NetworkGameComponent",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": "Brix.Network.UNetCustomMessageDef",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".BrixNetworkError",
+        "members": [
+          "VersionMismatch"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.BaseWorkshopReleaseNotesModalMenu",
+        "members": [
+          "get_ReleaseNote",
+          "set_ReleaseNote",
+          "AddReleaseNoteInputField"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.Component.LuaMenuComponent",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.Component.LuiMenu",
+        "members": [
+          "hk_Release",
+          "OnRelease",
+          "get_CanRelease",
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.Component.MenuComponent",
+        "members": [
+          "OnRelease",
+          "Release",
+          "<OnRelease>m__21"
+        ]
+      },
+      {
+        "type": ".MenuType",
+        "members": [
+          "MapWorkshopReleaseNotesModalMenu",
+          "LanguageWorkshopReleaseNotesModalMenu"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.LanguageWorkshopReleaseNotesModalMenu",
+        "members": [
+          "_languageReleaseNote",
+          "get_LanguageReleaseNote",
+          "set_LanguageReleaseNote",
+          "get_ReleaseNote",
+          "set_ReleaseNote"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.IInstance",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.MapWorkshopReleaseNotesModalMenu",
+        "members": [
+          "_mapReleaseNote",
+          "get_MapReleaseNote",
+          "set_MapReleaseNote",
+          "get_ReleaseNote",
+          "set_ReleaseNote"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.BlueprintWorkshopReleaseNotesModalMenu",
+        "members": [
+          "_blueprintReleaseNote",
+          "get_BlueprintReleaseNote",
+          "set_BlueprintReleaseNote",
+          "get_ReleaseNote",
+          "set_ReleaseNote"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Menu.PanelList",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Panel.BaseLayoutPanel`1",
+        "members": [
+          "AddPanels_NoRelease"
+        ]
+      },
+      {
+        "type": "Brix.UI.Builder.Panel.BasePanel",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".DynamicObjects",
+        "members": [
+          "OnObjectReleased"
+        ]
+      },
+      {
+        "type": ".WorldEditorObjects",
+        "members": [
+          "OnObjectReleased"
+        ]
+      },
+      {
+        "type": "Brix.UI.GameSelector.UISelectable",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".OverheadSpawner`1",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".InputEvent",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".InputEvent",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".Spawner",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".UniversalButtonItem",
+        "members": [
+          "ReleaseButton"
+        ]
+      },
+      {
+        "type": ".Graphic",
+        "members": [
+          "_version"
+        ]
+      },
+      {
+        "type": ".Input",
+        "members": [
+          "_configsVersion"
+        ]
+      },
+      {
+        "type": "Brix.NewUI.VersionDisplay.VersionDisplay",
+        "members": [
+          "version",
+          "SetVersion"
+        ]
+      },
+      {
+        "type": "Brix.NewUI.VersionDisplay.VersionTracker",
+        "members": [
+          "_version",
+          "get_SaveVersion",
+          "get_ProtocolVersion",
+          "get_DisplayVersion",
+          "get_SemanticVersion",
+          "get_version"
+        ]
+      },
+      {
+        "type": ".Version",
+        "members": [
+          "release",
+          "release_name",
+          "protocol_version",
+          "save_version",
+          "GetSemanticVersion",
+          "GetDisplayVersion"
+        ]
+      },
+      {
+        "type": "Brix.Utils.Factories.GameObjectExtender",
+        "members": [
+          "ReleaseImmediateFactoryCreatedChildren",
+          "ReleaseImmediateFactoryCreatedChildren"
+        ]
+      },
+      {
+        "type": "StateChart.SignalStateMachineComponent",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".AnimatorTracker",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".UNetAnimator",
+        "members": [
+          "UNetVersion"
+        ]
+      },
+      {
+        "type": ".ShareNode",
+        "members": [
+          "Release"
+        ]
+      },
+      {
+        "type": ".ShieldNode",
+        "members": [
+          "Release"
+        ]
+      }
+    ]
+  },
+  {
+    "assembly": "Assembly-CSharp.dll",
+    "sha256": "c084c2eb86444146c8c5937f26ebf126648a9bf5b0c43f202532f69f803515fe",
+    "types": []
+  }
+]

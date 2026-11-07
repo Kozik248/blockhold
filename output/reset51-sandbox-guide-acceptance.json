@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "manifest_sha256": "9ab205b62e6f327b33824eb8a5181f71c3004a62bdb09e318132d117a1c6d6ea",
+  "reports": {
+    "reset51-sandbox-guide-headless.json": "d4836fdc5d711aa7b3e82dc5fca31a3c5c93c61e6b534cbf26621c50755342e3",
+    "reset51-sandbox-guide-gpu.json": "7d0e6f15e8570c511b00ec9f5cecc13f988b38dca7455b22c422201ea889a4e4"
+  },
+  "reviewed_image": {
+    "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-235738-296\\tutorial_progress_test\\artifacts\\sandbox-first-game-guide.png",
+    "sha256": "c5dc977ea4b8fbfa2456b90c8f3193ffcdc4f4925d1a653747a9236d808a2b9f"
+  },
+  "scope": "Separate Sandbox first-game guidance, live construction and production-policy completion, legacy progress restoration, retained Invasion guide and both session modes. No new Windows package."
+}

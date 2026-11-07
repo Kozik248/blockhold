@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "manifest_sha256": "109fe098aac488d03a0b01726312094883e8ea095994b45c6f695ccb3926635d",
+  "reports": {
+    "reset51-authored-save-title-headless.json": "1ec8862abbada69f034f2bf283b8743c0f35b4bc8c595d97e9c3aa10d8c23da5",
+    "reset51-authored-save-title-gpu.json": "461e62942b694588c013a50f886014091089123bed93dbab73a0d31c9754e06f"
+  },
+  "reviewed_image": {
+    "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-223918-619\\custom_map_session_test\\artifacts\\custom-map-save-details.png",
+    "sha256": "5aa6c164514953d18f9613e59b86e1fab9000978a937b456811a1a7ccd68995a"
+  },
+  "scope": "Saved authored Sandbox map title, legacy procedural slots and normal details rendering. This change postdates the queued Windows snapshot."
+}

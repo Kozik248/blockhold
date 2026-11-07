@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+FAIL: all50 real capsules physically reach their own slots without teleport or time scaling
+FAIL: physical budgeted group (10 checks,1 failures).

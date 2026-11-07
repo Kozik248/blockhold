@@ -1,0 +1,12 @@
+{
+  "pid": 122720,
+  "started_utc": "2026-11-02T19:40:44.957431+00:00",
+  "manifest": "D:\\GoDot\\blockhold\\output\\reset46-cohort744-focused-manifest.json",
+  "runner_sha256": "50b4c3808e691a99931ae16adcea5052ef049ef01dbd0c21fddb76d4a1596f7e",
+  "root": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46",
+  "cpu_selected": 38,
+  "gpu_selected": 12,
+  "scope": "One original sequential CPU then GPU controller; native desktop mutex perGPU, no old queue. Main729 unchanged.",
+  "headless_exit_code": 0,
+  "gpu_exit_code": 1
+}

@@ -1,0 +1,33 @@
+{
+  "completed": true,
+  "all_assignments_identical": true,
+  "actors": [
+    1,
+    10,
+    50,
+    100,
+    256
+  ],
+  "baseline_checks": 361,
+  "candidate_checks": 361,
+  "baseline_median_usec": [
+    14335,
+    21543,
+    63663,
+    68976,
+    167770
+  ],
+  "candidate_median_usec": [
+    12197,
+    15695,
+    37675,
+    58835,
+    142565
+  ],
+  "scope": "Controlled count-only preflight optimization. Shared machine with full726 regression. Not whole-match FPS; no33ms gate achieved claim. Only729 candidate, not main integration.",
+  "invalid_first_fixture_preserved": "Both group-path-count.log original runs contain fixture parse failure caused by missing removal arguments; not RED product evidence. Fixed v2 capability guard is1check/1missingAPI before,27/0after.",
+  "report_sha256": {
+    ".godot\\group-scale-probe-reset44\\output\\group-scale-assignments.json": "5cf5b17352b9dd8e5de85e06702fe68bba53752ce42f341e9c76ef8881ced305",
+    ".godot\\group-scale-candidate-reset44\\output\\group-scale-assignments.json": "89d1811dca26420723f99822e5f2fc0d97ed781bb36a991e66459d981f9c2cdb"
+  }
+}

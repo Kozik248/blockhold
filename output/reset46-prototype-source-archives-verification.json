@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "archives": [
+    {
+      "archive": "output\\reset46-cohort-access-v1-sources.zip",
+      "archive_sha256": "44c307d1376f2663c96c1cb292f3f810c78624c4cd7ec4cf9d5fa3497f80d1a4",
+      "manifest_sha256": "8770ac874b16d276798892738e84e6104249109c0f4cd75f6215d1a2dfb98a70",
+      "entries": 1431,
+      "source_count": 741
+    },
+    {
+      "archive": "output\\reset46-cohort-access-v2-sources.zip",
+      "archive_sha256": "8f8f35d1dff71f413b836233196ee11c3f72d02d7791b68cf0e9e7e8ded0f049",
+      "manifest_sha256": "f6c952cd30df0d749cdd205c7c95b81d3a7c1576b20eae3bfe6093b42f0087b8",
+      "entries": 1431,
+      "source_count": 741
+    },
+    {
+      "archive": "output\\reset46-cohort-access-v3-sources.zip",
+      "archive_sha256": "d9b30c4ad2591f05b55338add4d56e714d4b88d4e2202757d9782e0c7d721046",
+      "manifest_sha256": "193661d6c36db1e5d4d503c43253435e1e358bf545903a8c1cf9f4bed1ee9ace",
+      "entries": 1433,
+      "source_count": 742
+    },
+    {
+      "archive": "output\\reset46-cohort-lease-v1-sources.zip",
+      "archive_sha256": "2ae6a220640180937a748b9af7ca3d1e5f4689895a12006e457117de99492010",
+      "manifest_sha256": "320e8207764415cedcea531007fd578a7c30fa81130404ad7a678763d332ff1d",
+      "entries": 1427,
+      "source_count": 739
+    },
+    {
+      "archive": "output\\reset46-cohort-lease-v2-sources.zip",
+      "archive_sha256": "c1a2e54db57b3356206bcec8feb2fb9cabf4b4cc6e5e47a8dc4f96e3e9990867",
+      "manifest_sha256": "f4e158ec16547954f1504930e49260a2715b25c882d6ce047c1988d5c71f9056",
+      "entries": 1429,
+      "source_count": 740
+    }
+  ],
+  "scope": "CRC plus exact entries and all source/UID SHA values for preserved prototypes; no gameplay acceptance implied."
+}

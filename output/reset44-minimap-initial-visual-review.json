@@ -1,0 +1,13 @@
+{
+  "reviewed": true,
+  "images": {
+    "D:\\GoDot\\blockhold\\.godot\\minimap-start-green-reset44\\.godot\\regression\\20261101-233928-098\\minimap_initial_world_render_test\\artifacts\\minimap-initial-world.png": "0355c4bae6b9aa1b9ea8bbdf2160754db9efb41bfa9f5cb3633a516f141002f6",
+    "D:\\GoDot\\blockhold\\.godot\\minimap-start-green-reset44\\.godot\\regression\\20261101-234123-912\\world_minimap_render_test\\artifacts\\world-minimap.png": "17e27aeab196da32da71a353ecefc3ed17676ad2067c7bfe789a6d2d8c298149",
+    "D:\\GoDot\\blockhold\\.godot\\minimap-start-green-reset44\\.godot\\regression\\20261101-234348-982\\authored_start_view_render_test\\artifacts\\authored-start-view-100.png": "fd057e14f1973a1328319a162fb5973a535149f7ef3a3af5e50607be85657fb6",
+    "D:\\GoDot\\blockhold\\.godot\\minimap-start-green-reset44\\.godot\\regression\\20261101-234348-982\\authored_start_view_render_test\\artifacts\\authored-start-view-125.png": "ba754649d7e2749303960db76ad1acccfaed5b4eafea49f4fdf9cbb549825ee3",
+    "D:\\GoDot\\blockhold\\.godot\\minimap-start-green-reset44\\.godot\\regression\\20261101-234348-982\\authored_start_view_render_test\\artifacts\\authored-start-view-150.png": "edcdec192e83ba8a31dc9603f4e1f5fc89690f217bb7e6f89ff1db1e111f5f2a",
+    "D:\\GoDot\\blockhold\\.godot\\minimap-start-green-reset44\\.godot\\regression\\20261101-234348-982\\authored_start_view_render_test\\artifacts\\authored-start-view-75.png": "7663f259254b7a854316b8c19eeb4a6a3645be546ed8d749d54c25e28bacfa94"
+  },
+  "directly_reviewed": 6,
+  "notes": "Six actual native frames directly reviewed. Replacement island terrain/markers agree with new world; ordinary full minimap still completes. Authored75/100/125/150frames now show starter area and markers while Mapa\u2026 indicates background refresh. No wholeparty/fullUI claim."
+}

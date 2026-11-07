@@ -1,0 +1,117 @@
+{
+  "directly_reviewed": [
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-refresh-reset46\\.godot\\regression\\20261102-210022-506\\group_planning_budget_render_test\\artifacts\\group-planning-budget-world.png",
+      "sha256": "488e2beb9be2004de04ea3ea02b0af94fa6503ac2986e5544e9f969c17e10405",
+      "scope": "All50 visible in complete goal grid, HUD-free frame. Firstcache exactlysameSHA."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-210706-249\\group_planning_budget_render_test\\artifacts\\group-planning-budget.png",
+      "sha256": "0e49544ea0a60f6d51ec517c8a2d99fa0498358b61898c5a823a95233200e70d",
+      "scope": "Full UI readable,50 civilians and completed goal message. Bottom HUD partiallycoversgroup; separate worldframe coversfullbodies."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-211756-413\\unit_order_input_test\\artifacts\\unit-orders.png",
+      "sha256": "ac57a85ca9495f2b9356a16a7c2fdd0a1ab83515f61370fd7d9715879d02b455",
+      "scope": "Selected military Stop and target toggle/readable commands. Scope selected controls, not instantaneous top population poll fromfixture."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-211807-961\\combat_group_contact_render_test\\artifacts\\combat-group-contact.png",
+      "sha256": "e41e7c1bb9b7b4d73a2024d6811e0fb3faf8d8c5551f12684c1d54e72936fbaa",
+      "scope": "Three knights at distinct actual contact positions around hostile, complete combat view."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-access-reset46\\.godot\\regression\\20261102-205846-248\\group_access_stairs_render_test\\artifacts\\group-access-stairs.png",
+      "sha256": "169057b3f1d6b4c958d63feb1d0cc2c99b3cac1b739f2a4d9acf249cbbc5e71a",
+      "scope": "Six complete distinct actors on raised narrow corridor beyond oriented stair; thispassedpart fromotherwiseunaccepted744."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-211852-022\\worker_traffic_siding_render_test\\artifacts\\traffic-idle-courtesy.png",
+      "sha256": "6f0b674d60385fbcf0d2d5346f25c3a74281d66d215f55f377e7a8bfbefd0f4c",
+      "scope": "Civilian pairs on both sides of gate/stair; complete world view and distinct bodies."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-211908-251\\worker_traffic_return_render_test\\artifacts\\traffic-return.png",
+      "sha256": "042011b5a52ae3b54ee1dc7927ec1c4a53e1db7dae94f5b294fa929c6ffc9cae",
+      "scope": "Blocked courtesy return is explicitly reported in readable selected actor HUD; original intent retained."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-211929-223\\military_traffic_siding_render_test\\artifacts\\military-junction.png",
+      "sha256": "9373df275c105477d6881656f763f0b427c668c63678906c7164725beabe3c15",
+      "scope": "Military pairs use side platforms at gate and stairs; complete world bodies visible."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-212000-032\\hold_position_render_test\\artifacts\\hold-position-ui.png",
+      "sha256": "55e4963ac3aadbdb55592a8d5c5344130207c72854c3081a40859fe623d13dda",
+      "scope": "Large-scale Hold controls and selected active mode readable; lower detail uses expected ellipsis. Scope controls, not complete world body view."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-212027-256\\hold_arbalist_render_test\\artifacts\\hold-arbalist.png",
+      "sha256": "fc377eb447f8145a1c756e9fab63bd4d0bac8c05e1630b56fac04641d44c73da",
+      "scope": "Complete arbalist body/weapon and ranged combat status visible."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-212104-936\\equipping_traffic_render_test\\artifacts\\equipping-traffic.png",
+      "sha256": "7ff50bb32ef3a1809485a36d7fd63f3374a43d909ee50452dc9f2c05c71e9478",
+      "scope": "Rearmed guard status and population readable; actors partly covered by HUD, not whole-body visual proof."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-212126-538\\defend_occupied_anchor_render_test\\artifacts\\defend-occupied-anchor.png",
+      "sha256": "0105914e5fcdc3bca95e2f8529ec8cdd0176b0c451250d0b6b2a675f01a79736",
+      "scope": "Complete actual actors and readable Defend contact status; occupied anchor retains civilian, travel scenario enters combat."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46\\.godot\\regression\\20261102-212145-725\\defend_travel_contact_render_test\\artifacts\\defend-travel-contact.png",
+      "sha256": "0f7c5d857fd0994ad20320d0205468022f53a55b710ec1e3f455c1346d232643",
+      "scope": "Complete actual actors and readable Defend contact status; occupied anchor retains civilian, travel scenario enters combat."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\.godot\\regression\\20261103-004013-909\\group_planning_budget_render_test\\artifacts\\group-planning-budget-world.png",
+      "sha256": "059011fa12661b01d2894cfdd97a9ff440d6a17e51f2ea82a38c4287e35498f0",
+      "test": "group_planning_budget_render_test.gd",
+      "scope": "Reviewed formation at destination. World view shows the entire group. HUD view shows 50 civilians and the arrival message."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\.godot\\regression\\20261103-003757-948\\group_planning_budget_render_test\\artifacts\\group-planning-budget-world.png",
+      "sha256": "51271c25000ae3fb1011aaa02a627965268a38e327fe43aef0491feb649b5622",
+      "test": "group_planning_budget_render_test.gd",
+      "scope": "Reviewed formation at destination. World view shows the entire group. HUD view shows 50 civilians and the arrival message."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\.godot\\regression\\20261103-005454-646\\defend_travel_contact_render_test\\artifacts\\defend-travel-contact.png",
+      "sha256": "52be84a4ad7e33e634fa90117dd621acb0e963a231f4f63010ca74ebf0b478f6",
+      "test": "defend_travel_contact_render_test.gd",
+      "scope": "Reviewed rendered actor placement and the associated scene."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\.godot\\regression\\20261103-004013-909\\group_planning_budget_render_test\\artifacts\\group-planning-budget.png",
+      "sha256": "55fe755fbd0ef8cbcdbe75353916eacee6d958b68bd127dde2573d0b94531bff",
+      "test": "group_planning_budget_render_test.gd",
+      "scope": "Reviewed formation at destination. World view shows the entire group. HUD view shows 50 civilians and the arrival message."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\.godot\\regression\\20261103-003757-948\\group_planning_budget_render_test\\artifacts\\group-planning-budget.png",
+      "sha256": "93811a50a1e1d80d420e3284feb11d3551242dd90ae232b8c305a35b96e46fc7",
+      "test": "group_planning_budget_render_test.gd",
+      "scope": "Reviewed formation at destination. World view shows the entire group. HUD view shows 50 civilians and the arrival message."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-final-pair-reset47\\.godot\\regression\\20261103-005238-806\\military_traffic_siding_render_test\\artifacts\\military-junction.png",
+      "sha256": "ff7fd92435776301ee387b4948407e14d909f01c0e5d8dd0c24c25a1bfd0ca33",
+      "test": "military_traffic_siding_render_test.gd",
+      "scope": "Reviewed rendered actor placement and the associated scene."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-refresh-pass-reset47\\.godot\\regression\\20261103-014550-975\\defend_occupied_anchor_render_test\\artifacts\\defend-occupied-anchor.png",
+      "sha256": "1716c85bc14e877b1b211f9fca5e87cdd2cfe1fe7d18dab581cc8f5ac5e3560a",
+      "test": "defend_occupied_anchor_render_test.gd",
+      "scope": "Combat positions and knight health HUD are visible."
+    },
+    {
+      "path": "D:\\GoDot\\blockhold\\.godot\\group-refresh-pass-reset47\\.godot\\regression\\20261103-014220-029\\unit_order_input_test\\artifacts\\unit-orders.png",
+      "sha256": "90315ce45734dbebfdd37904d4ca7614952b146affd3026b270f0db1387963d4",
+      "test": "unit_order_input_test.gd",
+      "scope": "Selected knight has readable STOP state, command panel and work-resume hint."
+    }
+  ]
+}

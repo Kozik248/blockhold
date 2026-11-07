@@ -1,0 +1,95 @@
+{
+  "completed": true,
+  "passed": true,
+  "source_count": 726,
+  "auxiliary_count": 675,
+  "cpu_suites": 8,
+  "gpu_suites": 3,
+  "rows": [
+    {
+      "group": "headless",
+      "test": "load_population_physics_test.gd",
+      "summary": [
+        "PASS: paused restore population (12 checks,0 failures)"
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "save_load_test.gd",
+      "summary": [
+        "PASS: save/load persistence (112 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "save_entities_test.gd",
+      "summary": [
+        "PASS: save entity checkpoints (34 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "save_load_ui_test.gd",
+      "summary": [
+        "PASS: save/load UI (30 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "save_preview_test.gd",
+      "summary": [
+        "PASS: save previews (11 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "save_recovery_test.gd",
+      "summary": [
+        "PASS: save recovery (29 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "equipment_loadout_physics_test.gd",
+      "summary": [
+        "PASS: equipment loadout physics (43 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "headless",
+      "test": "invasion_preparation_save_test.gd",
+      "summary": [
+        "PASS: authored preparation save bound (11 checks,0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "load_population_render_test.gd",
+      "summary": [
+        "PASS: paused restore population (13 checks,0 failures)"
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "save_slots_input_test.gd",
+      "summary": [
+        "PASS: save slots input (15 checks, 0 failures)."
+      ]
+    },
+    {
+      "group": "gpu",
+      "test": "authored_start_view_render_test.gd",
+      "summary": [
+        "PASS: unobscured authored starting view (212 checks, 0 failures)."
+      ]
+    }
+  ],
+  "red_checks": 12,
+  "red_failures": 2,
+  "png_integrity_verified": 6,
+  "images_directly_reviewed": 6,
+  "source_archive_sha256": "e2200ab95f68371a22cd7a9efa7dfb4f134a51a01a8552fea34be72f03e603ca",
+  "evidence_sha256": "b6450f00470507ee26ed02b298c54680a798da28ac1f3f4b7e2a4233e3ec0d19",
+  "whole_plan_completed": false,
+  "scope": "Publish task/population counts and accessible details once after complete restore, including paused native physics frame. Exact paid equipment/SaveLoad/source-data immutability preserved. No new frame wait/polling/assertion weakening. Full513/export726/wholeparty acceptance absent."
+}

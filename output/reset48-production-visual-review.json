@@ -1,0 +1,32 @@
+{
+  "images": [
+    {
+      "name": "production-policy.png",
+      "bytes": 217471,
+      "sha256": "650D391C8A9ADE3B01C6E6037D3D103A48361723053701A36ECBC86B5759FBAC",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\regression\\20261104-150316-216\\production_policy_input_test\\artifacts\\production-policy.png",
+      "review": "matched prior reviewed bytes"
+    },
+    {
+      "name": "craft-batches.png",
+      "bytes": 220372,
+      "sha256": "961299DB9526188199E833D93EF0C0C4DE2478C199C99912FACDD8DF121F977B",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\regression\\20261104-150331-888\\craft_batches_input_test\\artifacts\\craft-batches.png",
+      "review": "matched prior reviewed bytes"
+    },
+    {
+      "name": "station-recipe-selector.png",
+      "bytes": 240867,
+      "sha256": "74957677887FE6F930D4B78A3152D29664CEE2E1F5FE522F3468728D1DEAFC6C",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\regression\\20261104-150345-737\\station_recipe_input_test\\artifacts\\station-recipe-selector.png",
+      "review": "directly reviewed"
+    },
+    {
+      "name": "recipe-bundle-selector.png",
+      "bytes": 240410,
+      "sha256": "8A7610BD55CF9C25FC9E9BCF06A76876BAD90B4F3CE14E7B40DE95A8B885D22C",
+      "snapshot": "D:\\GoDot\\blockhold\\.godot\\regression\\20261104-150359-859\\recipe_bundle_input_test\\artifacts\\recipe-bundle-selector.png",
+      "review": "directly reviewed"
+    }
+  ]
+}

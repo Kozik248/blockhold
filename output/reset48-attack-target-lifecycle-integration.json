@@ -1,0 +1,13 @@
+{
+  "pid": 133276,
+  "started_utc": "2026-11-04T14:50:03.366034+00:00",
+  "files": [
+    "scripts/ai/worker_ai.gd",
+    "scripts/world/world_command_executor.gd",
+    "tests/group_planning_reentrancy_test.gd"
+  ],
+  "completed": true,
+  "headless": 0,
+  "gpu": 0,
+  "passed": true
+}

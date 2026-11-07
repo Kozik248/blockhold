@@ -1,0 +1,18 @@
+{
+  "pid": 122400,
+  "started_utc": "2026-11-03T00:47:39.142680+00:00",
+  "candidate_manifest": "output/reset47-cohort-refresh-pass-broad-manifest.json",
+  "before_manifest": "output/reset47-current744-group-planning-cache-manifest.json",
+  "before_archive": "D:\\GoDot\\blockhold\\output\\reset47-main744-before-refresh-pass.zip",
+  "files": [
+    "scripts/system/group_arrival_cohort.gd",
+    "scripts/system/group_movement_orders.gd"
+  ],
+  "copy_completed": true,
+  "completed": false,
+  "source_count": 744,
+  "auxiliary_count": 693,
+  "manifest": "D:\\GoDot\\blockhold\\output\\reset47-current744-group-refresh-pass-manifest.json",
+  "headless_exit_code": 0,
+  "gpu_exit_code": 1
+}

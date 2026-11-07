@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "manifest_sha256": "f656dec320d2131af26f60004a17ca8a8bd94b68ff03440237e85680b0d839de",
+  "reports": {
+    "reset50-invasion-forecast-headless.json": "f762d0489c5029919a1e5962efe33ebcb39a8824a39592bfeb9b3de54452386a",
+    "reset50-invasion-forecast-v2-headless.json": "df51bc048ad7879d64ce39c692412a42a0543567cb21cdbda15a49c68132d6a3",
+    "reset50-invasion-forecast-v2-gpu.json": "a4c14634e366821bc55f64c35451d4009c3e5f160a6d01d53ffe5b12f49a306c"
+  },
+  "reviewed_images": {
+    "invasion-intermission.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-214730-680\\invasion_waves_test\\artifacts\\invasion-intermission.png",
+      "sha256": "0df8ea90b74f5e65aa5e5ad4c802f625759fa612990f85b81b33283d2d9e4ac0"
+    },
+    "invasion-preparation.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-214730-680\\invasion_waves_test\\artifacts\\invasion-preparation.png",
+      "sha256": "e5cae980b780cf43f502d745b5736280d99ec66d1b1dda36167b1297e6eca39a"
+    }
+  },
+  "scope": "Invasion HUD preparation and intermission at 1280x800; rules unchanged. CPU v1 and v2 differ only in tests."
+}

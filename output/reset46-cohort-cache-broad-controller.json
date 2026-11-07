@@ -1,0 +1,16 @@
+{
+  "pid": 126920,
+  "started_utc": "2026-11-02T20:07:04.315219+00:00",
+  "waiting_for_original_pid": 124860,
+  "new_suites_started": true,
+  "completed": true,
+  "original_creation_filetime": 134381234216113611,
+  "gate_passed": true,
+  "root": "D:\\GoDot\\blockhold\\.godot\\group-cache-reset46",
+  "manifest": "D:\\GoDot\\blockhold\\output\\reset46-cohort-cache-broad-manifest.json",
+  "cpu_selected": 29,
+  "gpu_selected": 11,
+  "headless_exit_code": 0,
+  "gpu_exit_code": 0,
+  "repeat_gpu_exit_code": 1
+}

@@ -1,0 +1,16 @@
+{
+  "passed": false,
+  "source_count": 744,
+  "auxiliary_count": 693,
+  "cpu_passed": 8,
+  "cpu_failed": 1,
+  "gpu_started": false,
+  "arrived": 35,
+  "total": 50,
+  "wall_msec": 90008,
+  "physics_frames": 5349,
+  "checks": 17,
+  "failures": 1,
+  "source_and_uid_unchanged": true,
+  "scope": "Nearest one-step parking variant worsens actual circulation;8CPU pass but50CPU fails, GPU correctly not launched. Never integrate."
+}

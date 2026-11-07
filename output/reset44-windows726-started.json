@@ -1,0 +1,23 @@
+{
+  "controller_pid": 117944,
+  "started_utc": "2026-11-01T22:26:00.207375+00:00",
+  "command": [
+    "C:\\Users\\MSI\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "D:\\GoDot\\blockhold\\tools\\build_windows_release.py",
+    "--source",
+    "D:\\GoDot\\blockhold\\.godot\\current726-windows-reset44",
+    "--manifest",
+    "D:\\GoDot\\blockhold\\output\\reset44-current726-windows-manifest.json",
+    "--toolchain",
+    "D:\\GoDot\\blockhold\\output\\reset18-reusable-release-toolchain.json",
+    "--name",
+    "reset44-windows726-load-population-v1",
+    "--smoke"
+  ],
+  "harness_sha256": "e066232fd39250bbacbb3a4faba99c9a05b1f1ebba342e4bb77753bff18ab65b",
+  "completed": false,
+  "scope": "Actual726 export, whole722 harness unchanged. Native paused physics test is separate, no explicit new compiled paused-population scenario."
+}

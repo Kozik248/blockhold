@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "manifest_sha256": "89fcd77f30ee8b5a236ef7992591f2cd9be0cd7ad771776f98269aca1453571a",
+  "reports": {
+    "reset50-invasion-menu-headless.json": "c21e1ddc88908ddb54927f69fb1654b62731285149963cca3762c7601768a236",
+    "reset50-invasion-menu-gpu.json": "c4cabf47ea01048b4da1f0aa6e01037d380b5856cd06eed31b7b02ebff2ac9f5"
+  },
+  "reviewed_images": {
+    "invasion-profile-standard.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-215201-379\\invasion_profile_flow_test\\artifacts\\invasion-profile-standard.png",
+      "sha256": "47b12e45ad38ac659b78dd90b501dca431776b94528d66d369e62671ddeefb93"
+    },
+    "invasion-profile-training.png": {
+      "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-215201-379\\invasion_profile_flow_test\\artifacts\\invasion-profile-training.png",
+      "sha256": "999a470dbbcfe0ae432d1cf0634c53fc5428b5fd5d7201de19d8dbab86a6dc7a"
+    }
+  },
+  "scope": "1024x768 Standard and Training menu, Sandbox profile hidden, actual Training save/load/restart. GPU log reports 2 ObjectDB instances at exit."
+}

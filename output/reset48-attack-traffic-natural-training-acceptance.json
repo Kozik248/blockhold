@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "renderer": "cpu",
+  "seed": 12345,
+  "checks": 195,
+  "failures": 0,
+  "crystal_health": 100,
+  "waves": 3,
+  "hostiles_defeated": 6,
+  "paid_sword_ids": [
+    246,
+    254,
+    255,
+    265
+  ],
+  "all_attack_commands_accepted": true,
+  "attack_commands": 6,
+  "commands_sha256": "4e98aabd522523e2bf25a538645a4803fb21e642cfbbfe061ea4561fe2b65d57",
+  "manifest_sha256": "18b3480d3e61d7af3a6512d8f446ec42ae7bddfe88d27a254d810ed63be6381b",
+  "native_log_sha256": "a04bf7c00fd2e78048665c5b3a0e50fea5de2e6f92d7513d40f794966bd264b6",
+  "result_sha256": "c6d3b6409451009c4749862a89c663cc6ec0cd401ac1ff86a75b484cb2f46ffa",
+  "scope": "Fresh paid Training on attack-traffic sources prior to cached reachability and target-lifetime changes."
+}

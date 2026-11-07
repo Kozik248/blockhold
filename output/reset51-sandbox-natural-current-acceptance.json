@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "manifest_sha256": "ce61d3a88e8bfc4c173da4ca2a920dd997683b42f5d2909774a53ee620dfc1b2",
+  "reports": {
+    "headless": {
+      "path": "output/reset51-sandbox-natural-current-headless.json",
+      "sha256": "dac0e9349e2eec0dc8d2291859880488f7b8216542b1a19d9533d24610c6a8bd"
+    },
+    "gpu": {
+      "path": "output/reset51-sandbox-natural-current-gpu.json",
+      "sha256": "f22de2e421dfd7a5d8c532c7fd810c47e5ead412859a4b4a80ffa51569bda1ff"
+    }
+  },
+  "times": {
+    "headless": {
+      "first_defender_game_seconds": 264.716666666755,
+      "first_plank_game_seconds": 43.6333333333321,
+      "sword_resource_id": 246,
+      "seed": 12345,
+      "map_layout": "siege.v1",
+      "checks": 128
+    },
+    "gpu": {
+      "first_defender_game_seconds": 264.700000000088,
+      "first_plank_game_seconds": 43.6166666666655,
+      "sword_resource_id": 246,
+      "seed": 12345,
+      "map_layout": "siege.v1",
+      "checks": 129
+    }
+  },
+  "raw_sha256": {
+    "natural_first_defender_test.json": "d5f4484129404cc8e634807811d616641f166462ab0401ddaf7b28208c78fe9b",
+    "natural_first_defender_test-supply.json": "1192c6b07c66a1b5d84097e735b637d2a6ee06ab29c6d9b66f77d238e310f186",
+    "natural_first_defender_test-earned.var": "4390982e41e167e7d821d0e84f7c4bf6d139bc07515fbe3267daf8968258cf0d",
+    "natural_first_defender_test-terminal.var": "4390982e41e167e7d821d0e84f7c4bf6d139bc07515fbe3267daf8968258cf0d",
+    "natural_first_defender_render_test.json": "78ca0e3abc350c4142e09cc25b4cc9ecebd3a161e2d53820e9b2bb36828848c0",
+    "natural_first_defender_render_test-supply.json": "e29de5e28cb35f439f9e1fbb0a1b74dbed51f6649090c698e254082672ae448f",
+    "natural_first_defender_render_test-earned.var": "72e0bdfacc2beda61f7d220a8f39b77c7ac1f12a161d2da00735e97f6db1d86c",
+    "natural_first_defender_render_test-terminal.var": "72e0bdfacc2beda61f7d220a8f39b77c7ac1f12a161d2da00735e97f6db1d86c"
+  },
+  "raw_archive": "output/reset51-sandbox-natural-current-raw.zip",
+  "raw_archive_sha256": "e56b309c76d1419d69ce2cc7805ba966343492a3075083b7881e71a99cab83d8",
+  "reviewed_image": "D:\\GoDot\\blockhold\\.godot\\regression\\20261106-000639-862\\natural_first_defender_render_test\\artifacts\\natural_first_defender_render_test-paid.png",
+  "scope": "Fresh Sandbox seed 12345 on siege.v1 in normal game time. Paid economy, equipment identity and save/load. One CPU and one GPU run."
+}

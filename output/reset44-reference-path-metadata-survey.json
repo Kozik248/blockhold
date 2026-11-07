@@ -1,0 +1,879 @@
+[
+  {
+    "type": "RakNet.DirectoryDeltaTransfer",
+    "fields": [
+      "swigCPtr"
+    ],
+    "methods": [
+      ".ctor",
+      ".ctor",
+      "getCPtr",
+      "Finalize",
+      "Dispose",
+      "GetInstance",
+      "DestroyInstance",
+      "SetFileListTransferPlugin",
+      "SetApplicationDirectory",
+      "SetUploadSendParameters",
+      "AddUploadsFromSubdirectory",
+      "DownloadFromSubdirectory",
+      "DownloadFromSubdirectory",
+      "GenerateHashes",
+      "ClearUploads",
+      "GetNumberOfFilesForUpload",
+      "SetDownloadRequestIncrementalReadInterface"
+    ]
+  },
+  {
+    "type": "Rewired.Data.UserDataStore_PlayerPrefs",
+    "fields": [
+      "thisScriptName",
+      "editorLoadedMessage",
+      "isEnabled",
+      "loadDataOnStart",
+      "playerPrefsKeyPrefix"
+    ],
+    "methods": [
+      ".ctor",
+      "Save",
+      "SaveControllerData",
+      "SaveControllerData",
+      "SavePlayerData",
+      "SaveInputBehavior",
+      "Load",
+      "LoadControllerData",
+      "LoadControllerData",
+      "LoadPlayerData",
+      "LoadInputBehavior",
+      "OnInitialize",
+      "OnControllerConnected",
+      "OnControllerPreDiscconnect",
+      "OnControllerDisconnected",
+      "LoadAll",
+      "LoadPlayerDataNow",
+      "LoadPlayerDataNow",
+      "LoadAllJoystickCalibrationData",
+      "LoadJoystickCalibrationData",
+      "LoadJoystickCalibrationData",
+      "LoadJoystickData",
+      "LoadControllerDataNow",
+      "LoadControllerDataNow",
+      "LoadControllerMaps",
+      "LoadInputBehaviors",
+      "LoadInputBehaviorNow",
+      "LoadInputBehaviorNow",
+      "SaveAll",
+      "SavePlayerDataNow",
+      "SavePlayerDataNow",
+      "SaveAllJoystickCalibrationData",
+      "SaveJoystickCalibrationData",
+      "SaveJoystickCalibrationData",
+      "SaveJoystickData",
+      "SaveControllerDataNow",
+      "SaveControllerDataNow",
+      "SaveControllerMaps",
+      "SaveControllerMaps",
+      "SaveInputBehaviors",
+      "SaveInputBehaviorNow",
+      "SaveInputBehaviorNow",
+      "GetBasePlayerPrefsKey",
+      "GetControllerMapPlayerPrefsKey",
+      "GetControllerMapXml",
+      "GetAllControllerMapsXml",
+      "GetJoystickCalibrationMapPlayerPrefsKey",
+      "GetJoystickCalibrationMapXml",
+      "GetInputBehaviorPlayerPrefsKey",
+      "GetInputBehaviorXml"
+    ]
+  },
+  {
+    "type": "UnityTest.InvalidPathException",
+    "fields": [],
+    "methods": [
+      ".ctor"
+    ]
+  },
+  {
+    "type": ".AkBasePathGetter",
+    "fields": [],
+    "methods": [
+      ".ctor",
+      "GetPlatformName",
+      "GetPlatformBasePath",
+      "GetFullSoundBankPath",
+      "FixSlashes",
+      "GetValidBasePath"
+    ]
+  },
+  {
+    "type": ".<InitPathfinding>c__IteratorA",
+    "fields": [
+      "$current",
+      "$disposing",
+      "$PC"
+    ],
+    "methods": [
+      ".ctor",
+      "MoveNext",
+      "System.Collections.Generic.IEnumerator<object>.get_Current",
+      "System.Collections.IEnumerator.get_Current",
+      "Dispose",
+      "Reset"
+    ]
+  },
+  {
+    "type": ".PathNodeDebug",
+    "fields": [
+      "value__",
+      "None",
+      "PathScanned",
+      "PathChosen",
+      "KnowledgeRegion",
+      "PathMarker",
+      "BlueprintScanned"
+    ],
+    "methods": []
+  },
+  {
+    "type": ".PathInvalid",
+    "fields": [],
+    "methods": [
+      ".ctor",
+      "get_SpreadExclusions",
+      "get_Problem_",
+      "get_Problem",
+      "Dispose"
+    ]
+  },
+  {
+    "type": ".PathBlocked",
+    "fields": [],
+    "methods": [
+      ".ctor",
+      "get_SpreadExclusions",
+      "get_Problem_",
+      "get_Problem",
+      "Dispose"
+    ]
+  },
+  {
+    "type": ".PathBlockedSecondTime",
+    "fields": [],
+    "methods": [
+      ".ctor",
+      "get_SpreadExclusions",
+      "get_Problem_",
+      "get_Problem",
+      "Dispose"
+    ]
+  },
+  {
+    "type": ".PathExecutionFailed",
+    "fields": [],
+    "methods": [
+      ".ctor",
+      "get_SpreadExclusions",
+      "get_Problem_",
+      "get_Problem",
+      "Dispose"
+    ]
+  },
+  {
+    "type": ".PathUnfindable",
+    "fields": [],
+    "methods": [
+      ".ctor",
+      "get_SpreadExclusions",
+      "get_Problem_",
+      "get_Problem",
+      "Dispose"
+    ]
+  },
+  {
+    "type": ".PathException",
+    "fields": [
+      "CantReachDestination",
+      "CouldNotFindPath",
+      "<Location>k__BackingField",
+      "<SpreadExclusions>k__BackingField"
+    ],
+    "methods": [
+      ".ctor",
+      "get_Location",
+      "set_Location",
+      "get_SpreadExclusions",
+      "set_SpreadExclusions",
+      "To",
+      "Dispose",
+      "ResetObject",
+      ".cctor"
+    ]
+  },
+  {
+    "type": "Brix.Game.AI.FollowPathRequest",
+    "fields": [
+      "logger",
+      "Navigation",
+      "Path",
+      "Completed",
+      "Blocker",
+      "Blocked",
+      "Stopped",
+      "Started",
+      "Ended",
+      "BlockedByInvalidTerrainConnection",
+      "BlockedByDynamicObstacleConnection",
+      "PathInterruptedManuallyConnection",
+      "PathBlockedConnection",
+      "EndFollowAction",
+      "PathInterruptedManuallyAction",
+      "LocomotionPathBlockedAction",
+      "<>f__am$cache0",
+      "<>f__am$cache1"
+    ],
+    "methods": [
+      ".ctor",
+      "get_IsActive",
+      "Make",
+      "Dispose",
+      "ResetObject",
+      "Disconnect",
+      "Init",
+      "FollowNode",
+      "StartFollow",
+      "EndFollow",
+      "FollowPath",
+      "OnPathInterruptedManually",
+      "OnLocomotionPathBlocked",
+      ".cctor",
+      "<FollowNode>m__0",
+      "<FollowNode>m__1"
+    ]
+  },
+  {
+    "type": ".<FollowPath>c__Iterator0",
+    "fields": [
+      "<i>__1",
+      "<hasArrivedCount>__2",
+      "<lastObservedPosition>__2",
+      "<lastTimeMoved>__2",
+      "$this",
+      "$current",
+      "$disposing",
+      "$PC"
+    ],
+    "methods": [
+      ".ctor",
+      "MoveNext",
+      "System.Collections.Generic.IEnumerator<Motus.Behavior.ActivityProgress>.get_Current",
+      "System.Collections.IEnumerator.get_Current",
+      "Dispose",
+      "Reset"
+    ]
+  },
+  {
+    "type": ".KnowledgePathfinding",
+    "fields": [
+      "pathRequest"
+    ],
+    "methods": [
+      ".ctor",
+      "Start",
+      "OnPathfindingReady",
+      "OnDestroy"
+    ]
+  },
+  {
+    "type": "Brix.Game.AI.WalkablePathNodeExtender",
+    "fields": [],
+    "methods": [
+      "GetSurfaceHeight",
+      "GetSurfaceHeight"
+    ]
+  },
+  {
+    "type": "Brix.Game.AI.WalkOnPathPlan",
+    "fields": [
+      "PathIterator"
+    ],
+    "methods": [
+      ".ctor",
+      "get_Active",
+      "GetNth"
+    ]
+  },
+  {
+    "type": "Brix.Game.AI.IPath",
+    "fields": [],
+    "methods": [
+      "get_IsEmpty",
+      "get_NodesEnumerator",
+      "get_PresenceTest",
+      "get_Start",
+      "get_DestinationLocation"
+    ]
+  },
+  {
+    "type": "Brix.Game.AI.Path",
+    "fields": [
+      "start",
+      "nodes",
+      "presenceTest",
+      "destinationLocation",
+      "DefaultPresenceTest"
+    ],
+    "methods": [
+      ".ctor",
+      ".ctor",
+      ".ctor",
+      "get_IsEmpty",
+      "get_PresenceTest",
+      "get_NodesEnumerator",
+      "get_Start",
+      "get_DestinationLocation",
+      ".cctor",
+      "<DefaultPresenceTest>m__0"
+    ]
+  },
+  {
+    "type": "Brix.Game.AI.PathUnroll",
+    "fields": [
+      "logger",
+      "Pathfinding",
+      "TestPathfinding",
+      "terrainLod",
+      "unroller",
+      "destinationLocation",
+      "branchEvaluator",
+      "presenceTest",
+      "iterator",
+      "initialPosition",
+      "enteringPosition",
+      "transform",
+      "processed",
+      "skipped",
+      "resultLocations",
+      "debug",
+      "_preprocessed",
+      "_pathEnumerator"
+    ],
+    "methods": [
+      ".ctor",
+      "Reset",
+      "get_IsEmpty",
+      "get_PresenceTest",
+      "get_Start",
+      "get_Entering",
+      "get_DestinationLocation",
+      "get_NodesEnumerator",
+      "GetPathLocations",
+      "PreProcessNodes",
+      "GetGroundPosition",
+      "ConvertVoxelListToPath",
+      "ConvertBranch",
+      "RemoveInvalidNodes",
+      ".cctor"
+    ]
+  },
+  {
+    "type": ".PathEnumerator",
+    "fields": [
+      "_path",
+      "_resultLocations",
+      "_resultEnumerator"
+    ],
+    "methods": [
+      ".ctor",
+      "MoveNext",
+      "Reset",
+      "System.Collections.IEnumerator.get_Current",
+      "System.Collections.Generic.IEnumerator<Brix.Game.AI.WalkNode>.get_Current",
+      "Dispose"
+    ]
+  },
+  {
+    "type": "Brix.Game.AI.Pathfinding.PathNodeRegistry",
+    "fields": [
+      "TerrainLod",
+      "Iterator",
+      "Iterator2",
+      "DefaultTestFunc",
+      "<>f__mg$cache0",
+      "<>f__am$cache0",
+      "<>f__am$cache1",
+      "<>f__mg$cache1",
+      "<>f__am$cache2",
+      "<>f__mg$cache2"
+    ],
+    "methods": [
+      ".ctor",
+      "Start",
+      "Init",
+      "At",
+      "WalkableAt",
+      "WalkableAt",
+      "WalkableAtOrUnder",
+      "CanCross",
+      "CheckPathNode",
+      "GetBranches",
+      "GetBranches2",
+      "GetBranches",
+      "PermissionVers",
+      "HasHashLiberte",
+      "HasHashLibertes",
+      "CountMutualLibertes",
+      "CountMutualLibertes",
+      "CountMutualLibertes",
+      "GetAdjacentPositions",
+      "GetAdjacentPositions",
+      "GetAdjacentBranches",
+      "GetPositionInReach",
+      "GetPositionInReach",
+      "GetConnectedNodes",
+      "GetConnectedNodes",
+      "GetConnectedLibertes",
+      ".cctor",
+      "<CountMutualLibertes>m__0",
+      "<CountMutualLibertes`1>m__1",
+      "<GetConnectedNodes>m__2",
+      "<GetConnectedNodes>m__3",
+      "<DefaultTestFunc>m__4"
+    ]
+  },
+  {
+    "type": "Brix.Pathfinding.Test.TestPathfinding",
+    "fields": [
+      "logger",
+      "Instance",
+      "InitializedSignal",
+      "pathfinding",
+      "pathDrawer",
+      "read",
+      "autoInit",
+      "TerrainNodes",
+      "DirtyVoxels",
+      "WalkableVolumeVoxels",
+      "QueuedVoxels",
+      "StartedWaitingForVoxelEngine",
+      "TimeLimitBeforeForceEngineUpdate",
+      "PathObstacles",
+      "Obstacles",
+      "ObstaclePositions",
+      "VoxelPresences",
+      "VoxelPresencePositions",
+      "EarlyVoxelPresencePositions",
+      "Accesses",
+      "AccessPositions",
+      "AllParticipantVolumes",
+      "Disconnected",
+      "terrainLod",
+      "StepDefaultWeight",
+      "StepDownPenalty",
+      "ClimbUpPenalty",
+      "BreakBlockPenalty",
+      "BreakBlockPenaltyPer100Hp",
+      "LadderDownPenalty",
+      "MinClimbUpLevelDifference",
+      "MaxClimbUpLevelDifference",
+      "MinStepDownLevelDifference",
+      "MaxStepDownLevelDifference",
+      "InitPointsPerStep",
+      "_initialized",
+      "ObstacleProperties",
+      "NoVolume",
+      "<>f__am$cache0",
+      "<>f__am$cache1",
+      "<>f__am$cache2"
+    ],
+    "methods": [
+      ".ctor",
+      "Awake",
+      "Start",
+      "OnDestroy",
+      "get_Initialized",
+      "Update",
+      "Read",
+      "Read_Coroutine",
+      "EstimateLoadingSteps",
+      "ConnectToEarlySignals",
+      "ConnectSignals",
+      "IsRelevantAccessVolume",
+      "RegisterVolume",
+      "UnregisterVolume",
+      "EarlyRegisterVolume",
+      "EarlyUnregisterVolume",
+      "AddToVoxelNeedingRevalidation",
+      "RemoveVoxelNeedingRevalidation",
+      "NatureBlockerChanged",
+      "InitVolumePositions",
+      "GetObstaclesAt",
+      "CountObstaclesAt",
+      "CountAccessesAt",
+      "EarlyAddVoxelPresence",
+      "EarlyRemoveVoxelPresence",
+      "AddVoxelPresence",
+      "RemoveVoxelPresence",
+      "AddObstacle",
+      "RemoveObstacle",
+      "AddAccess",
+      "RemoveAccess",
+      "IncreaseAccessCount",
+      "DecreaseAccessCount",
+      "DecreaseAccessCount",
+      "IncreaseAccessCount",
+      "DicoAdd",
+      "DicoRemove",
+      "DicoCount",
+      "GetBlockOccupiedPoints",
+      "ReadAllPathNodes",
+      "IsSurfaceVoxel",
+      "IsAPermanentObstacle",
+      "IsAWalkableObstacle",
+      "IsNatureBlocker",
+      "IsSemiWalkableNatureBlocker",
+      "IsAlmostNearATree",
+      "InitPathfinding",
+      "Rebuild",
+      "RefreshLod",
+      "RebuildLod0",
+      "RebuildLod0",
+      "RebuildHigherLod",
+      "Neighbors",
+      ".cctor",
+      "<Start>m__0",
+      "<Update>m__1",
+      "<ConnectSignals>m__2",
+      "<ConnectSignals>m__3",
+      "<ConnectSignals>m__4",
+      "<ConnectSignals>m__5",
+      "<ConnectSignals>m__6",
+      "<RefreshLod>m__7",
+      "<RebuildHigherLod>m__8",
+      "<RebuildHigherLod>m__9",
+      "UNetVersion",
+      "OnSerialize",
+      "OnDeserialize"
+    ]
+  },
+  {
+    "type": ".<ReadAllPathNodes>c__Iterator1",
+    "fields": [
+      "<terrainVoxels>__0",
+      "<blockVoxels>__0",
+      "<trees>__0",
+      "<natures>__0",
+      "<obstacles>__0",
+      "<positives>__0",
+      "<negatives>__0",
+      "<points>__0",
+      "<steps>__0",
+      "$locvar0",
+      "<p>__1",
+      "<n>__2",
+      "$this",
+      "$current",
+      "$disposing",
+      "$PC",
+      "<>f__am$cache0"
+    ],
+    "methods": [
+      ".ctor",
+      "MoveNext",
+      "System.Collections.Generic.IEnumerator<object>.get_Current",
+      "System.Collections.IEnumerator.get_Current",
+      "Dispose",
+      "Reset",
+      "<>m__0"
+    ]
+  },
+  {
+    "type": ".<InitPathfinding>c__Iterator2",
+    "fields": [
+      "<steps>__0",
+      "$locvar0",
+      "<terrainNode>__1",
+      "$this",
+      "$current",
+      "$disposing",
+      "$PC"
+    ],
+    "methods": [
+      ".ctor",
+      "MoveNext",
+      "System.Collections.Generic.IEnumerator<object>.get_Current",
+      "System.Collections.IEnumerator.get_Current",
+      "Dispose",
+      "Reset"
+    ]
+  },
+  {
+    "type": "Brix.Pathfinding.Test.TestBranchEvaluator",
+    "fields": [
+      "BricktronRecepteur"
+    ],
+    "methods": [
+      ".ctor",
+      "CanCross"
+    ]
+  },
+  {
+    "type": "Brix.Pathfinding.Test.TestTerrainLod",
+    "fields": [
+      "pathNodes"
+    ],
+    "methods": [
+      ".ctor",
+      "GetPathNode",
+      "get_PathDirectNodes",
+      "GetTerrainIterator",
+      "GetIterator"
+    ]
+  },
+  {
+    "type": "Brix.Pathfinding.Test.WalkablePathNode",
+    "fields": [],
+    "methods": [
+      ".ctor",
+      "GetSurfaceHeightDelta",
+      "Clear"
+    ]
+  },
+  {
+    "type": "Brix.Pathfinding.Test.TerrainPathNode",
+    "fields": [
+      "logger",
+      "EmptyTerrainNode",
+      "NoSiblings",
+      "NullSiblings",
+      "siblings",
+      "position",
+      "parentNode",
+      "obstacleCount",
+      "accessCount",
+      "niveaux",
+      "weightToParent",
+      "weightFromParent",
+      "neighbors",
+      "_branches",
+      "NeighborLevelIndices"
+    ],
+    "methods": [
+      ".ctor",
+      ".ctor",
+      "GetSurfaceHeightDelta",
+      "get_WeightToParent",
+      "set_WeightToParent",
+      "get_WeightFromParent",
+      "set_WeightFromParent",
+      "get_RepresentativePosition",
+      "get_ObstacleCount",
+      "set_ObstacleCount",
+      "get_AccessCount",
+      "set_AccessCount",
+      "get_ParentNode",
+      "set_ParentNode",
+      "get_Type",
+      "Clear",
+      "Init",
+      "AddNeighborBranches",
+      "TryAddRegularNeighborBranch",
+      "TryAddBreakableNeighborBranch",
+      "IsBreakable",
+      "GetDenivelation",
+      ".cctor"
+    ]
+  },
+  {
+    "type": "Brix.Game.AI.SearchPathRequest",
+    "fields": [
+      "logger",
+      "Initialized",
+      "From",
+      "Location",
+      "FirstTime",
+      "Exact",
+      "PresenceTest",
+      "CareAboutResult",
+      "CanClimb",
+      "CanWalkInForest",
+      "CanBreakVoxels",
+      "Precise",
+      "SearchLimit",
+      "SearchAway",
+      "SearchAwayDistance",
+      "LodCount",
+      "SearchPerUpdate",
+      "LastSearchedGameObject",
+      "LastSearchedPosition",
+      "LastSearchResult",
+      "Navigation",
+      "Presence",
+      "Pathfinding",
+      "TestPathfinding",
+      "PathDrawer",
+      "TerrainLod",
+      "CanCrossAtMethod",
+      "Evaluator",
+      "Builder",
+      "Accepter",
+      "StartLink",
+      "Search",
+      "Origin",
+      "Destination",
+      "GoalRefinementDistance",
+      "MaxSearched",
+      "Searched",
+      "Done",
+      "Succeeded",
+      "SuccessLink",
+      "ResultPath",
+      "UnrollerQueue",
+      "PathUnroller",
+      "OptimisticLength",
+      "PessimisticLength",
+      "SuccessDestination",
+      "LodMax",
+      "OptimisticLod",
+      "ImproveQueue",
+      "ImproveBuilder",
+      "ImproveAccepterLocation",
+      "ImproveAccepter",
+      "ImproveStart",
+      "ImproveSearch",
+      "ImproveLength",
+      "ImproveSearched",
+      "ImproveLod",
+      "ImproveMaxSearch",
+      "DirectEvaluator",
+      "DirectBuilder",
+      "DirectAccepter",
+      "DirectQueue",
+      "DirectStartLink",
+      "DirectSearch",
+      "MaximizeEvaluator",
+      "MaximizeBuilder",
+      "MaximizeAccepter",
+      "MaximizeQueue",
+      "MaximizeStartLink",
+      "MaximizeSearch",
+      "_workLoopCondition",
+      "_improveLoopCondition",
+      "<>f__am$cache0",
+      "<>f__am$cache1",
+      "<>f__am$cache2",
+      "<>f__am$cache3",
+      "<>f__am$cache4",
+      "<>f__am$cache5"
+    ],
+    "methods": [
+      ".ctor",
+      "get_VisitedInvalidNodes",
+      "Make",
+      "Dispose",
+      "ResetObject",
+      "Init",
+      "InitNavigation",
+      "ComputePath",
+      "WorkLoop",
+      "ImproveLoop",
+      "HasBlockerAt",
+      "HasCharacterAt",
+      "HasNatureAt",
+      "HasObstacleAt",
+      "CanCrossAt",
+      "FindClosestWalkable",
+      "Info",
+      "Warn",
+      "InitOriginNode",
+      "InitOrginAndDestination",
+      "InitOrigin",
+      "InitDestination",
+      "InitDirectSearch",
+      "InitMaximizeSearch",
+      "InitSearch",
+      "RemoveVolumeTemporarily",
+      "PutVolumeBack",
+      "Work",
+      "InitImprove",
+      "WrapUpSearch",
+      "ConcludeSearch",
+      "AcceptInexactPath",
+      "LoopImprovePath",
+      "WorkImprovePath",
+      "TryImprovePath",
+      "DrawDebugPath",
+      ".cctor",
+      "<get_VisitedInvalidNodes>m__0",
+      "<SearchPathRequest>m__1",
+      "<SearchPathRequest>m__2",
+      "<ComputePath>m__3",
+      "<ComputePath>m__4",
+      "<ComputePath>m__5",
+      "<HasBlockerAt>m__6",
+      "<InitOriginNode>m__7"
+    ]
+  },
+  {
+    "type": ".PathToPathAccepter",
+    "fields": [
+      "BestVisited",
+      "BestWeight",
+      "WeightToFinalDestination"
+    ],
+    "methods": [
+      ".ctor",
+      ".ctor",
+      "get_Result",
+      "Visit"
+    ]
+  },
+  {
+    "type": ".PathAccepter",
+    "fields": [
+      "_destinationNodes",
+      "_neighborNodes",
+      "_count"
+    ],
+    "methods": [
+      ".ctor",
+      "Init",
+      "Visit"
+    ]
+  },
+  {
+    "type": ".<GetAllSubscribedItemPathsOfType>c__AnonStorey4",
+    "fields": [
+      "type"
+    ],
+    "methods": [
+      ".ctor",
+      "<>m__0"
+    ]
+  },
+  {
+    "type": ".<SearchFolder>c__Iterator1",
+    "fields": [
+      "folder",
+      "$locvar0",
+      "$locvar1",
+      "<file>__1",
+      "<extension>__2",
+      "$locvar2",
+      "$locvar3",
+      "<subfolder>__3",
+      "<e>__4",
+      "$this",
+      "$current",
+      "$disposing",
+      "$PC"
+    ],
+    "methods": [
+      ".ctor",
+      "MoveNext",
+      "System.Collections.Generic.IEnumerator<object>.get_Current",
+      "System.Collections.IEnumerator.get_Current",
+      "Dispose",
+      "Reset"
+    ]
+  }
+]

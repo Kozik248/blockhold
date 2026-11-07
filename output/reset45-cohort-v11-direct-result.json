@@ -1,0 +1,25 @@
+{
+  "source_manifest": "output/reset45-group-cohort-forest-v11-manifest.json",
+  "source_count": 738,
+  "core_checks": {
+    "cohort": 18,
+    "budget": 40,
+    "reentrancy": 17
+  },
+  "core_passed": true,
+  "physical_passed": false,
+  "arrived": 38,
+  "total_actors": 50,
+  "checks": 10,
+  "failures": 1,
+  "physics_frames": 5400,
+  "wall_msec": 90017,
+  "peak_group_queries": 8,
+  "logs": {
+    "forest-v11-cohort.log": "d83d7858cb7ae93924f90ad04bb4a1d37dfa1a1e608aa9cef1228e3b537805da",
+    "forest-v11-budget.log": "ba1b59de538cd36a1e7417316e0f70de39120c2121449a21c9a3af22d2685b1e",
+    "forest-v11-reentrancy.log": "86331f09f74effdd9af5d736fb7b17936287c8b1a2afd6919b798abf749b32ab",
+    "forest-v11-physical.log": "32dde99f80d1126a7a6239ed1023fb750167e348f02e2887cd93760d07fde734"
+  },
+  "scope": "Direct native diagnostic, not main/native32/full/GPU/export acceptance. All core logs reviewed for ScriptError separately; physical failed original90s requirement."
+}

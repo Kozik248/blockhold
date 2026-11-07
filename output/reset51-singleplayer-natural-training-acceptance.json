@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "source_manifest": "output/reset50-result-load-fit-manifest.json",
+  "source_manifest_sha256": "5a2278ac508f48ca858778ef3a9d67955123c144ae4a37fcca1572f084cced81",
+  "report": ".godot/natural-training/reset50-singleplayer-fit-cpu/output/result.json",
+  "report_sha256": "b936a7e195b74969bfd051c32f3375fc611d95df05c92b52524bc7ed62cdebcd",
+  "prepared_sha256": "572e92f17234175e2e50945702196fa46f67354407cf4137bf3f2f6521a8ed26",
+  "native_report_sha256": "d5f59a4751e0f9a4252921b9e6879e51082ae591182ede8d6a8c2781029f1a58",
+  "log_sha256": "a04bf7c00fd2e78048665c5b3a0e50fea5de2e6f92d7513d40f794966bd264b6",
+  "checks": 195,
+  "seed": 12345,
+  "completed_waves": 3,
+  "enemies_defeated": 6,
+  "crystal_health": 100,
+  "game_seconds": 1318.23333333246,
+  "mid_army_load_completed": true,
+  "paid_army_sword_ids": [
+    246,
+    254,
+    255,
+    265
+  ],
+  "scope": "Natural CPU Training on the result-screen snapshot, before authored map title changes. One seed and strategy, no GPU or Standard outcome."
+}

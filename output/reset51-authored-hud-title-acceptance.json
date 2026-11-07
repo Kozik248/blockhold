@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "manifest_sha256": "ff66bb4e556a9ceda634ab4cbe3713403d7063f969bdf254e9497d19f0aafd82",
+  "reports": {
+    "reset51-authored-hud-title-headless.json": "5d1a2326499be34249a6165cf817d84ff07335b830a92375a693479b030df058",
+    "reset51-authored-hud-title-gpu.json": "afb985c3fc4ac1bb621d6c066d6c1518b2c3d34a53760fcd3f73afd4c7db75d5"
+  },
+  "reviewed_image": {
+    "path": "D:\\GoDot\\blockhold\\.godot\\regression\\20261105-224706-241\\custom_map_session_test\\artifacts\\custom-map-runtime.png",
+    "sha256": "4fd6b2bd3ad438deeed8ed5e0d48730f706f7113a2ffa309fb3c320ba340fcb7"
+  },
+  "scope": "Authored map title in Sandbox HUD on start and after loading; actual procedural Sandbox and Invasion session checks. No Windows export for this revision."
+}
