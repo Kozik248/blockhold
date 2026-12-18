@@ -140,7 +140,9 @@ var _contact_initialized := false
 var _movement_watchdog_time := 0.0
 var _movement_watchdog_position := Vector3.ZERO
 ## Przydział do flagi jest oddzielny od pojedynczego MINE/HAUL i ręczny.
-## Nie zapisujemy rezerwacji: po odczycie ekipa czeka na nowy rozkaz PPM.
+## Po upadku zostaje tylko zamiar powrotu do ręcznej ekipy, bez rezerwacji.
+var _landing_marker: WeakRef
+var _landing_marker_revision := -1
 var _assigned_marker: WeakRef
 var _auto_marker_assignment := false
 var _auto_marker_cooldowns: Dictionary = {}
@@ -768,6 +770,9 @@ func _begin_segment(next_cell: Vector3i) -> bool:
 				_path_index = 1
 				_traffic_retry = 0.0
 				return _begin_segment(_path[1])
+			if _world.worker_traffic.idle_return_blocked_by_guard(self, peer):
+				_cancel_blocked_movement("Przejście zajęte przez obrońcę. Wracam do pracy.")
+				return false
 			_world.worker_traffic.request_step(self, next_cell, true)
 			if _traffic_resume_goal.x >= 0 and not _at_anchor: return true
 		return false
@@ -956,6 +961,8 @@ func _enter_falling() -> void:
 	if state == State.FALLING or not is_alive():
 		return
 	var falling_y := minf(velocity.y, 0.0)
+	var marker := assigned_marker() if not _auto_marker_assignment else null
+	var revision := _marker_revision
 	var reason := "Utrata podłoża — spadam i porzucam zadanie."
 	if movement_cancelled.is_connected(abort_task):
 		movement_cancelled.emit(reason)
@@ -968,6 +975,8 @@ func _enter_falling() -> void:
 	_returning_to_anchor = false
 	state = State.FALLING
 	velocity = Vector3(0, falling_y, 0)
+	if is_instance_valid(marker) and marker.revision == revision and is_alive():
+		MarkerTracker.remember_landing_marker(self, marker)
 
 
 func _recover_landing(cell: Vector3i) -> void:
@@ -983,7 +992,8 @@ func _recover_landing(cell: Vector3i) -> void:
 	_skipped_tasks.clear()
 	_poll_time = 0.0
 	state = State.GUARDING if WorkerRole.is_military(role) else State.IDLE
-	status_changed.emit("Wylądowałem na %s. Wracam do działania." % cell)
+	if not MarkerTracker.resume_after_landing(self):
+		status_changed.emit("Wylądowałem na %s. Wracam do działania." % cell)
 
 
 func _heavy_poll_ready() -> bool:
@@ -1010,6 +1020,12 @@ func _on_graph_changed() -> void:
 	# Zmiana daleko od pozostałej trasy nie przerywa pracy.
 	if is_moving and not _pathfinder.is_path_valid(_path, maxi(0, _path_index - 1)):
 		if occupancy_change and _reroute_around_stockpile():
+			return
+		# A second miner can remove a future step in a single graph update.
+		# Keep the live claim while finding another approach, even mid-jump.
+		if state == State.MOVING_TO_TASK and assigned_marker() != null and not current_task.is_empty() \
+				and _tasks.owns_task(current_task.id, get_instance_id()) and _traffic_resume_goal.x < 0:
+			_hold_marker_navigation()
 			return
 		var support := Locomotion.support_cell(self, _world)
 		if support == Locomotion.INVALID:
@@ -1131,6 +1147,7 @@ func configure_tasks(manager: TaskManager, _legacy_warehouse: Vector3i) -> void:
 
 
 func clear_assignment() -> void:
+	_landing_marker = null
 	_clear_traffic_yield()
 	_storage_blocked_time = 0.0
 	_storage_waiting_for_clearance = false
@@ -1168,6 +1185,7 @@ func clear_assignment() -> void:
 
 
 func abort_task(reason: String) -> void:
+	_landing_marker = null
 	_clear_traffic_yield()
 	_storage_blocked_time = 0.0
 	_storage_waiting_for_clearance = false

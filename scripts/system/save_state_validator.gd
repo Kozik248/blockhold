@@ -396,15 +396,16 @@ static func _marker_crews(data: Dictionary) -> bool:
 	for worker: Dictionary in data.workers: workers[worker.get("entity_id", 0)] = worker
 	var assigned: Dictionary = {}
 	for marker: Dictionary in data.get("task_markers", []):
-		var ids: Variant = marker.get("manual_workers", [])
-		if not ids is Array or ids.size() > MAX_ENTITIES: return false
-		for id: Variant in ids:
-			if not id is int or id <= 0 or assigned.has(id): return false
-			var worker: Dictionary = workers.get(id, {})
-			if worker.is_empty() or worker.role != 0 or worker.health <= 0 or worker.get("falling", false) \
-				or worker.get("faction_id", Faction.Id.PLAYER) != marker.get("faction_id", Faction.Id.PLAYER) \
-				or worker.get("unit_order", preload("res://scripts/combat/unit_order.gd").create()).kind != 0: return false
-			assigned[id] = true
+		for key: String in ["manual_workers", "landing_workers"]:
+			var ids: Variant = marker.get(key, [])
+			if not ids is Array or ids.size() > MAX_ENTITIES: return false
+			for id: Variant in ids:
+				if not id is int or id <= 0 or assigned.has(id): return false
+				var worker: Dictionary = workers.get(id, {})
+				if worker.is_empty() or worker.role != 0 or worker.health <= 0 or worker.get("falling", false) != (key == "landing_workers") \
+					or worker.get("faction_id", Faction.Id.PLAYER) != marker.get("faction_id", Faction.Id.PLAYER) \
+					or worker.get("unit_order", preload("res://scripts/combat/unit_order.gd").create()).kind != 0: return false
+				assigned[id] = true
 	return true
 
 

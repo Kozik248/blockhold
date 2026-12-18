@@ -4,10 +4,11 @@ const Draft=preload("res://scripts/system/map_draft.gd")
 const Definition=preload("res://scripts/system/map_definition.gd")
 func frames(count:int)->void:
  for i:int in range(count):await process_frame
-func wait_generator(tool:Node)->void:
- var deadline:int=Time.get_ticks_msec()+120000;var ticks:int=0
- while tool.busy and Time.get_ticks_msec()<deadline:ticks+=1;await process_frame
- check(not tool.busy and ticks>0,"private generation completes asynchronously while the scene continues processing frames")
+func wait_generator(tool:Node,started_frame:int)->void:
+ # A native click already pumps several frames and may finish cancellation.
+ var deadline:int=Time.get_ticks_msec()+120000
+ while tool.busy and Time.get_ticks_msec()<deadline:await process_frame
+ check(not tool.busy and Engine.get_process_frames()>started_frame,"private generation completes asynchronously while the scene continues processing frames")
 func previous_project(editor:Node)->Dictionary:
  var raw:=PackedByteArray();raw.resize(Grid.VOLUME);raw[Grid.index_of(Vector3i(52,20,52))]=2;editor.draft.configure(raw,Draft.blank_definition(),{"mode":1,"profile":"training.v1"},"winter.v1");editor.draft.set_title("Poprzedni projekt");editor.draft.undo();editor.refresh()
  return {"terrain":editor.draft.snapshot(),"definition":editor.draft.definition_snapshot(),"rules":editor.draft.playtest_rules_snapshot(),"biome":editor.draft.biome_snapshot(),"revision":editor.draft.revision,"undo":editor.draft.can_undo(),"redo":editor.draft.can_redo()}
@@ -36,11 +37,12 @@ func run()->void:
   menu._seed_input.text="12345";await request(tool);await confirm(tool)
   check(tool.busy and tool.visible,"confirmed generation shows a modal progress view")
   if not tool.busy or not tool.visible:finish();return
+  var started_frame:=Engine.get_process_frames()
   if capture:await click(tool.cancel_button)
   else:tool.cancel_generation()
-  await wait_generator(tool);check(unchanged(editor,old) and editor.visible and not tool.visible,"canceled worker preserves source, rules, revision and existing history")
+  await wait_generator(tool,started_frame);check(unchanged(editor,old) and editor.visible and not tool.visible,"canceled worker preserves source, rules, revision and existing history")
   if not capture:
-   await request(tool);tool._confirm();editor.draft.set_title("Nowsza zmiana");var revision:int=editor.draft.revision;await wait_generator(tool)
+   await request(tool);tool._confirm();started_frame=Engine.get_process_frames();editor.draft.set_title("Nowsza zmiana");var revision:int=editor.draft.revision;await wait_generator(tool,started_frame)
    check(editor.draft.definition_snapshot().title=="Nowsza zmiana" and editor.draft.revision==revision and editor.draft.snapshot()==old.terrain,"stale successful worker cannot overwrite newer draft changes")
    old=previous_project(editor)
   await request(tool);check(tool.pending.seed==12345 and tool.pending.layout=="archipelago.v1","confirmation freezes exact current supported generator configuration")
@@ -49,9 +51,10 @@ func run()->void:
    for control:Control in controls:check(tool.confirmation.get_visible_rect().encloses(control.get_global_rect()),"confirmation actions fit supported UI scale")
    await shot("map-generate-confirm-"+str(int(factor*100)))
   menu._seed_input.text="424242";menu._layout.select(2);await confirm(tool)
+  started_frame=Engine.get_process_frames()
   var key:=InputEventKey.new();key.pressed=true;key.ctrl_pressed=true;key.keycode=KEY_Z;check(not editor._history_shortcut(key) and unchanged(editor,old),"modal generation protects prior history from shortcuts")
   if capture:await shot("map-generate-progress-"+str(int(factor*100)))
-  await wait_generator(tool)
+  await wait_generator(tool,started_frame)
   var raw:PackedByteArray=editor.draft.snapshot();var metadata:Dictionary=editor.draft.definition_snapshot()
   check(Definition.inspect(raw,metadata).valid and metadata.title.contains("12345") and metadata.anchors.size()>=5,"successful frozen archipelago replaces draft with complete terrain and markers")
   if not Definition.inspect(raw,metadata).valid:finish();return

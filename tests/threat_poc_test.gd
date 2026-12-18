@@ -64,6 +64,7 @@ func _run() -> void:
 	_test_worker_stock_panic()
 	_test_sensor_and_unreachable_refuge()
 	_test_reset_and_objective_support()
+	await _test_invasion_column()
 	if failures == 0:
 		print("PASS: threat PoC regression suite (%d checks)." % checks)
 	else:
@@ -297,3 +298,49 @@ func _test_reset_and_objective_support() -> void:
 	world._physics_process(DT)
 	_check(not world.get_home_crystal().is_alive(), "removing the crystal foundation causes defeat rather than an invulnerable floating objective")
 	scene.free()
+
+
+func _test_invasion_column() -> void:
+	var fixture = preload("res://tests/task_marker_fixture.gd")
+	var scene := fixture.create(self, true) as Node3D
+	current_scene = scene
+	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
+	var base := world.base_cell
+	var front := _spawn(world, base + Vector3i.LEFT * 2)
+	var rear := _spawn(world, base + Vector3i.LEFT * 5)
+	_check(front != null and rear != null, "two ordinary invaders start on separate supports")
+	if front == null or rear == null:
+		scene.free()
+		return
+	var front_id := world.get_entity_id(front)
+	var rear_id := world.get_entity_id(rear)
+	front.set_physics_process(true)
+	rear.set_physics_process(true)
+	var closest := INF
+	var deadline := Time.get_ticks_msec() + 18000
+	while Time.get_ticks_msec() < deadline and world.get_home_crystal().health > 60:
+		await physics_frame
+		closest = minf(closest, front.global_position.distance_to(rear.global_position))
+	_check(front.current_cell == base and world.get_home_crystal().health <= 60,
+		"first hostile reaches the crystal and attacks normally")
+	_check(closest >= 0.55 and rear.current_cell != base and rear._at_anchor,
+		"second invader waits clear of the attacking body instead of stacking on it")
+	print("INVASION_COLUMN closest=", closest, " first=",front.current_cell," second=",rear.current_cell)
+	var snapshot := world.serialize()
+	_check(world.deserialize(snapshot) == OK, "occupied crystal and second attacker survive checkpoint")
+	front = world.resolve_entity(front_id) as EnemyAI
+	rear = world.resolve_entity(rear_id) as EnemyAI
+	_check(front != null and rear != null, "both enemies retain their identity after load")
+	if front != null and rear != null:
+		for frame in range(12): await physics_frame
+		_check(front.current_cell != rear.current_cell and rear._at_anchor, "restored attacker waits for a live predecessor")
+		var before := world.get_home_crystal().health
+		front.take_damage(front.health)
+		deadline = Time.get_ticks_msec() + 12000
+		while Time.get_ticks_msec() < deadline and world.get_home_crystal().health == before:
+			await physics_frame
+		_check(rear.current_cell == base and world.get_home_crystal().health < before,
+			"next living attacker advances and resumes real crystal damage after the first dies")
+	current_scene = null
+	scene.free()
+	await process_frame

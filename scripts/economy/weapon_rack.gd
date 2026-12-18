@@ -197,10 +197,7 @@ func can_access_from(stand: Vector3i) -> bool:
 	return true
 
 
-func get_access_cell(from_cell: Vector3i, worker: WorkerAI = null) -> Vector3i:
-	if not is_available():
-		return INVALID
-	var nav: VoxelPathfinder = _world.get_node("VoxelPathfinder")
+func access_candidates() -> Array[Vector3i]:
 	var candidates: Array[Vector3i] = []
 	if not built_block:
 		candidates.append(cell)
@@ -208,9 +205,16 @@ func get_access_cell(from_cell: Vector3i, worker: WorkerAI = null) -> Vector3i:
 		for direction: Vector3i in VoxelPathfinder.CARDINAL:
 			for dy in [-1, 0]:
 				candidates.append(cell + direction + Vector3i.UP * dy)
+	return candidates
+
+
+func get_access_cell(from_cell: Vector3i, worker: WorkerAI = null) -> Vector3i:
+	if not is_available():
+		return INVALID
+	var nav: VoxelPathfinder = _world.get_node("VoxelPathfinder")
 	var best := INVALID
 	var cost := INF
-	for stand in candidates:
+	for stand in access_candidates():
 		if not can_access_from(stand):
 			continue
 		if worker != null and not _world.worker_traffic.stand_available(worker, stand): continue

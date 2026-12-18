@@ -83,6 +83,8 @@ static func inspect_start(world:VoxelWorldManager, expected_workers:int = 4) -> 
     if world.get_voxel_material(target) != C.BlockType.STONE:continue
     var task:Dictionary = {"type":TaskManager.TaskType.MINE,"target_cell":target}
     if actor._block_work_cell(task,stand) == target:
+     # An exposed stone can be the sole step out of a previously dug pit.
+     if not _keeps_exit(pf,stand,[target],workers):continue
      result.stone_contact = {"target":target,"stand":stand,"steps":distance[id]}
      break
    if not result.stone_contact.is_empty():break
@@ -99,6 +101,11 @@ static func inspect_start(world:VoxelWorldManager, expected_workers:int = 4) -> 
  if result.fiber_contacts == 0:result.warnings.append("NO_FIBER_ACCESS")
  result.valid = result.issues.is_empty()
  return result
+
+static func _keeps_exit(pf:VoxelPathfinder,stand:Vector3i,removed:Array[Vector3i],workers:Array[WorkerAI]) -> bool:
+ for peer:WorkerAI in workers:
+  if pf.find_path_avoiding_cells(stand,peer.current_cell,removed).is_empty():return false
+ return true
 
 ## A bounded witness: clear adjacent top-soil A/B, then mine B's stone from A's
 ## still-solid lower floor. No copied or hypothetical AStar graph is published.
@@ -124,12 +131,7 @@ static func _stone_excavation_plan(world:VoxelWorldManager,pf:VoxelPathfinder,qu
     # The lower floor can climb back to this adjacent original work stand;
     # require that stand to retain a path to every civilian without either top.
     var removed:Array[Vector3i]=[first,second]
-    var return_available:bool=true
-    for peer:WorkerAI in workers:
-     if pf.find_path_avoiding_cells(stand,peer.current_cell,removed).is_empty():
-      return_available=false
-      break
-    if not return_available:continue
+    if not _keeps_exit(pf,stand,removed,workers):continue
     return {"targets":[first,second,second+Vector3i.DOWN],"first_stand":stand,"lower_stand":first+Vector3i.DOWN,"steps":distance[I.index_of(stand)]}
  return {}
 

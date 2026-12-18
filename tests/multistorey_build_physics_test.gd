@@ -1,5 +1,6 @@
 extends "res://tests/blueprint_library_physics_test.gd"
 ## Build access must emerge from paid construction, including after a checkpoint.
+const Policy = preload("res://scripts/economy/production_policy.gd")
 var highest_feet := 0.0
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
@@ -58,7 +59,55 @@ func _run() -> void:
 			await process_frame
 			await RenderingServer.frame_post_draw
 			_check(root.get_texture().get_image().save_png("res://output/multistorey-built.png") == OK, "GPU captures paid staircase and completed tower")
+		await _reuse_tower_material(world, worker)
 	physics_frame.disconnect(watch_height)
 	scene.free()
 	print("%s: multistorey construction native (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)
+
+
+# A second construction cycle must use the salvaged stone and real workshop
+# output, including when a checkpoint falls between payment and production.
+func _reuse_tower_material(world: VoxelWorldManager, worker: WorkerAI) -> void:
+	var top := Vector3i(8, 5, 6)
+	var station := Vector3i(5, 1, 8)
+	var stairs := Vector3i(5, 1, 10)
+	var old_id := world.get_construction_id(top)
+	var resume := world.make_game_command(GameCommand.Kind.RETURN_WORK, [world.get_entity_id(worker)])
+	_check(world.execute_game_command(resume).accepted == 1, "builder returns to work after descending")
+	var remove := world.make_world_command(GameCommand.Kind.DECONSTRUCT, top)
+	_check(world.execute_game_command(remove).accepted == 1, "ordinary order dismantles only the fifth storey")
+	var returned := await _until(func(): return world.get_warehouse().material_count(C.BlockType.STONE) == 1)
+	_check(returned and world.get_voxel_material(top) == C.BlockType.AIR
+		and world.get_voxel_material(top + Vector3i.DOWN) == C.BlockType.STONE,
+		"builder climbs back, dismantles the top and brings one stone into storage")
+	if not returned: return
+	var snapshot := world.serialize()
+	_check(world.deserialize(snapshot) == OK, "salvaged tower stone survives a second checkpoint")
+	_check(world.get_warehouse().total_count() == 1 and world.place_blueprint(station, C.BlockType.CHOPPING_BLOCK),
+		"the only recovered stone funds a new workshop plan")
+	var ready := await _until(func(): return world.get_voxel_material(station) == C.BlockType.CHOPPING_BLOCK)
+	_check(ready and world.get_construction_id(station) != old_id and world.get_warehouse().total_count() == 0,
+		"new workshop has a fresh identity and consumes the single refund")
+	if not ready: return
+	for index in range(2):
+		_check(world.deposit_resource(C.BlockType.WOOD_LOG) != null, "supply a physical log for each production cycle")
+	var policy := world.make_world_command(GameCommand.Kind.SET_PRODUCTION_POLICY, station,
+		{"mode": Policy.Mode.TARGET, "limit": 2, "active": true})
+	_check(world.execute_game_command(policy).accepted == 1, "keep two planks in reserve")
+	var stocked := await _until(func(): return world.get_warehouse().material_count(C.BlockType.WOOD_PLANK) == 2)
+	_check(stocked and world.get_warehouse().material_count(C.BlockType.WOOD_LOG) == 1,
+		"one batch meets the target and saves the spare log")
+	if not stocked: return
+	_check(world.place_blueprint(stairs, C.BlockType.STAIRS), "spend a plank on further expansion")
+	var committed := await _until(func(): return world.get_voxel_material(stairs) == C.BlockType.STAIRS)
+	_check(committed, "an autonomous worker delivers the first workshop output")
+	if not committed: return
+	var final_plan := world.serialize()
+	_check(final_plan.production_policies.size() == 1 and world.deserialize(final_plan) == OK,
+		"reload after spending below the reserve preserves the workshop policy")
+	var replenished := await _until(func(): return world.get_warehouse().material_count(C.BlockType.WOOD_PLANK) == 3)
+	_check(replenished and world.get_warehouse().total_count() == 3, "one full batch restores the reserve without duplicating paid inputs")
+	var coverage := world.get_task_manager().production_coverage(C.BlockType.WOOD_PLANK)
+	_check(coverage.stock == 3 and coverage.ordered == 0 and world.blueprint_states.is_empty(),
+		"three real planks remain with no duplicate promises or building orders")

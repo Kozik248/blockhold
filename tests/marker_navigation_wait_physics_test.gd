@@ -70,6 +70,9 @@ func _run() -> void:
 	await _cargo()
 	await _riser()
 	await _removed_cargo()
+	await _lost_floor()
+	await _lost_route()
+	_landing_intent()
 	print("%s: marker navigation native (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)
 func _cargo() -> void:
@@ -179,4 +182,101 @@ func _riser() -> void:
 		for body: DebrisBlock in world.get_loose_resources():
 			if body.material_id == C.BlockType.WOOD_LOG: logs += 1
 		_check(logs == 3, "riser navigation hold produces exactly three original-tree logs")
+	scene.free()
+
+func _lost_floor() -> void:
+	var scene := Fixture.create(self, true)
+	current_scene = scene
+	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
+	var support := Vector3i(3, 1, 3)
+	var target := Vector3i(8, 1, 8)
+	Fixture.set_cell(world, support, C.BlockType.DIRT)
+	Fixture.set_cell(world, target, C.BlockType.ORE)
+	Fixture.sync(world)
+	var worker := world.get_workers()[0] as WorkerAI
+	worker.reset_to(support)
+	var flag := Fixture.marker(world, target, Vector3i.ONE)
+	_check(await _until(func(): return worker.is_on_floor()), "miner starts on a physical support")
+	_check(worker.command_assign_marker(flag) and worker.is_moving, "ore job starts on raised floor")
+	var old_claim: int = worker.current_task.get("id", -1)
+	Fixture.set_cell(world, support, C.BlockType.AIR)
+	Fixture.sync(world)
+	_check(await _until(func(): return worker.state == WorkerAI.State.FALLING), "floor loss while walking starts a real fall")
+	_check(worker.assigned_marker() == null and flag.get_assigned_worker_count() == 0
+		and not world.get_task_manager().owns_task(old_claim, worker.get_instance_id()), "no airborne crew slot or retained claim")
+	_check(await _until(func(): return worker.assigned_marker() == flag and not worker.current_task.is_empty()),
+		"landing restores the manual assignment and replans work")
+	_check(worker.current_task.get("id", -1) != old_claim, "fresh claim after landing")
+	_check(await _until(func(): return world.get_voxel_material(target) == C.BlockType.AIR), "worker actually finishes the interrupted ore job")
+	scene.free()
+
+func _landing_intent() -> void:
+	var scene := Fixture.create(self)
+	current_scene = scene
+	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
+	var target := Vector3i(8, 1, 8)
+	Fixture.set_cell(world, target, C.BlockType.ORE)
+	Fixture.sync(world)
+	var worker := world.get_workers()[0] as WorkerAI
+	var flag := Fixture.marker(world, target, Vector3i.ONE)
+	var id := world.get_entity_id(worker)
+	var flag_id := world.get_entity_id(flag)
+	_check(worker.command_assign_marker(flag), "manual crew assigned before save")
+	worker._enter_falling()
+	var saved := world.serialize()
+	_check(saved.task_markers[0].manual_workers.is_empty() and saved.task_markers[0].get("landing_workers", []) == [id],
+		"save records pending return separately from crew")
+	var invalid := saved.duplicate(true)
+	invalid.task_markers[0].landing_workers = [id, id]
+	_check(world.deserialize(invalid) == ERR_FILE_CORRUPT, "duplicate pending worker is rejected before teardown")
+	invalid = saved.duplicate(true)
+	invalid.workers[0].falling = false
+	_check(world.deserialize(invalid) == ERR_FILE_CORRUPT, "grounded worker cannot forge a pending return")
+	_check(world.deserialize(saved) == OK, "mid-fall save loads")
+	worker = world.resolve_entity(id) as WorkerAI
+	flag = world.resolve_entity(flag_id) as TaskMarker3D
+	_check(worker.state == WorkerAI.State.FALLING and worker.assigned_marker() == null, "load cannot assign in the air")
+	worker._recover_landing(worker.current_cell)
+	_check(worker.assigned_marker() == flag and not worker._auto_marker_assignment, "saved manual intent restores on landing")
+	worker._enter_falling()
+	flag.set_volume(Vector3i(2, 1, 1))
+	worker._recover_landing(worker.current_cell)
+	_check(worker.assigned_marker() == null, "a changed zone invalidates pending return")
+	worker.command_assign_marker(flag)
+	worker._auto_marker_assignment = true
+	worker._enter_falling()
+	worker._recover_landing(worker.current_cell)
+	_check(worker.assigned_marker() == null, "automatic staffing never becomes manual after falling")
+	worker.command_assign_marker(flag)
+	worker._enter_falling()
+	flag.set_worker_limit(1)
+	var other := Fixture.extra_worker(world, Vector3i(5, 0, 3))
+	_check(other.command_assign_marker(flag), "another civilian can take the vacant slot")
+	worker._recover_landing(worker.current_cell)
+	_check(worker.assigned_marker() == null and flag.is_assigned(other), "landing respects the new crew limit")
+	scene.free()
+
+func _lost_route() -> void:
+	var scene := Fixture.create(self, true)
+	current_scene = scene
+	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
+	var target := Vector3i(13, 1, 3)
+	Fixture.set_cell(world, target, C.BlockType.ORE)
+	Fixture.sync(world)
+	var worker := world.get_workers()[0] as WorkerAI
+	var marker := Fixture.marker(world, target, Vector3i.ONE)
+	_check(await _until(func(): return worker.is_on_floor()), "second miner starts on a stable floor")
+	_check(worker.command_assign_marker(marker) and worker._path.size() > 5, "long route starts with a live ore claim")
+	var claim: int = worker.current_task.get("id", -1)
+	if worker._path.size() > 5:
+		var removed: Vector3i = worker._path[4]
+		Fixture.set_cell(world, removed, C.BlockType.AIR)
+		world._rebuild_static()
+		world.flush_chunk_updates()
+		var nav := world.get_node("VoxelPathfinder") as VoxelPathfinder
+		nav.update_cells(world.voxels, [removed])
+		_check(not nav._ordinary_pending and worker.assigned_marker() == marker and worker.current_task.get("id", -1) == claim
+			and worker._marker_navigation_waiting, "one immediate edit invalidates the route, not the existing mine claim")
+		_check(await _until(func(): return world.get_voxel_material(target) == C.BlockType.AIR),
+			"miner reaches ore via the alternate approach without another order")
 	scene.free()

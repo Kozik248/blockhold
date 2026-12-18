@@ -37,8 +37,14 @@ static func serialize(world: VoxelWorldManager) -> Dictionary:
 		var state: Dictionary = world.blueprint_states[anchor]
 		plans.append({"anchor": anchor, "id": state.id, "rotation": state.rotation, "construction_id": world._ensure_construction_id(state),
 			"footprint_dimensions": Blocks.dimensions(state.id as Blocks.BlockType)})
+	var landing_crews := {}
 	for worker: WorkerAI in world.get_workers():
 		workers.append(world._identity_record(worker, worker.serialize()))
+		if worker.state == WorkerAI.State.FALLING:
+			var pending := WorkerAI.MarkerTracker.landing_marker(worker)
+			if pending != null:
+				if not landing_crews.has(pending): landing_crews[pending] = []
+				landing_crews[pending].append(world.get_entity_id(worker))
 	for enemy: EnemyAI in world._enemies.get_children():
 		if enemy.is_alive():
 			enemies.append(world._identity_record(enemy, enemy.serialize()))
@@ -58,7 +64,9 @@ static func serialize(world: VoxelWorldManager) -> Dictionary:
 	var logistics := world._tasks.serialize()
 	var markers: Array[Dictionary] = []
 	for marker in world.get_task_markers():
-		markers.append(world._identity_record(marker, marker.serialize()))
+		var record := world._identity_record(marker, marker.serialize())
+		if landing_crews.has(marker): record.landing_workers = landing_crews[marker]
+		markers.append(record)
 	# Escrow nie jest aktywną kolejką: zmieniamy już dostarczone, lecz
 	# jeszcze niezużyte składniki w dane fizycznych zwrotów po odczycie.
 	for input: Dictionary in logistics.delivered_resources:
@@ -335,6 +343,9 @@ static func deserialize(world: VoxelWorldManager, data: Dictionary) -> Error:
 			var worker := world.resolve_entity(id) as WorkerAI
 			if world._tasks.assign_marker(worker, marker): worker._attach_marker(marker)
 		marker.worker_limit = saved_limit
+		for id: int in record.get("landing_workers", []):
+			var worker := world.resolve_entity(id) as WorkerAI
+			if worker != null: WorkerAI.MarkerTracker.remember_landing_marker(worker, marker)
 	world.group_orders.deserialize(data.get("pending_group_orders", []))
 	world.selection_groups.deserialize(data.get("selection_groups", []))
 	world._resetting_environment = false

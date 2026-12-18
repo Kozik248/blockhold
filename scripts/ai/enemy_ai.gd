@@ -407,7 +407,22 @@ func _replan() -> void:
 	_path_index = 1
 
 
+# Rezerwacja wynika z pozycji i zapisanego odcinka. Czekający zachowuje
+# trasę i nadal może walczyć. Śmierć lub upadek zwalnia miejsce od razu.
+func _step_occupied(next_cell: Vector3i) -> bool:
+	if not is_inside_tree():
+		return false
+	for peer in get_parent().get_children():
+		if peer is EnemyAI and peer != self and peer._world == _world and peer.faction_id == faction_id \
+				and peer.is_alive() and peer.state != State.FALLING:
+			if peer.current_cell == next_cell or (not peer._at_anchor and peer._segment_to == next_cell):
+				return true
+	return false
+
+
 func _begin_segment(next_cell: Vector3i) -> bool:
+	if _step_occupied(next_cell):
+		return false
 	var points := _pathfinder.transition_waypoints(current_cell, next_cell)
 	if points.is_empty():
 		return false

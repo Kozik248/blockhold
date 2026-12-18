@@ -63,4 +63,80 @@ func run()->void:
   for frame:int in range(5):await process_frame
   await RenderingServer.frame_post_draw
   check(root.get_texture().get_image().save_png("res://output/equipping-traffic.png")==OK,"native capture records controlled paid rearm and corridor")
+ scene.free()
+ await blocked_rack_return()
+ await occupied_built_rack()
  print("%s: equipping traffic courtesy (%d checks, %d failures)." % ["PASS" if failures==0 else "FAIL",checks,failures]);quit(0 if failures==0 else 1)
+
+func blocked_rack_return()->void:
+ # The only way back to the idle origin goes through the assigned rack stand.
+ var scene:=F.create(self,true)
+ current_scene=scene
+ world=scene.get_node("VoxelWorldManager")
+ world.voxels.fill(C.BlockType.AIR)
+ world.block_states.clear()
+ for z:int in range(7,14):
+  world._register_block(Vector3i(8,0,z),C.BlockType.STONE,0,C.BlockType.STONE)
+ F.sync(world)
+ mover=world.get_workers()[0]
+ mover.reset_to(Vector3i(8,0,8))
+ mover.autonomy_enabled=true
+ rack=world.get_weapon_rack()
+ rack.cell=Vector3i(8,0,9)
+ rack.set_active(true)
+ rack.set_physics_process(false)
+ check(RF.supply(world,rack),"single-lane rack receives a real sword")
+ paid_id=rack.get_equipment_resource_id()
+ recruit=F.extra_worker(world,Vector3i(8,0,12),true)
+ closest=INF
+ yielded_remote_equip=false
+ check(world.execute_game_command(world.make_rearm_command(recruit,rack)).accepted==1,"paid recruit starts before the stand is blocked")
+ check(mover.move_to(Vector3i(8,0,10)),"idle path crosses the reserved stand")
+ check(await until(func():return mover.current_cell==rack.cell and recruit._traffic_waiting,6.0),"returning idle worker blocks the final rack approach")
+ var completed:=await until(func():return recruit.role==WorkerAI.Role.KNIGHT and not mover.is_moving,10.0)
+ check(completed and recruit.current_cell==rack.cell and recruit.get_equipment_resource_id()==paid_id and rack.charges==0,
+  "unowned idle return cannot deadlock the paid rack stand")
+ check(mover.unit_order.kind==0 and mover.current_cell.z<9 and mover._traffic_resume_goal.x<0,
+  "idle civilian clears the lane with no dangling return through the soldier")
+ check(not yielded_remote_equip and closest>=0.55,"no remote transfer or physical overlap")
+ if not completed:print("RACK_RETURN_STALL ",JSON.stringify([state(mover),state(recruit)]))
+ scene.free()
+
+
+func occupied_built_rack() -> void:
+ # A built rack has several legal approaches. The chosen one can become
+ # occupied after the paid sword was reserved, even on an open plain.
+ var scene := F.create(self,true)
+ current_scene = scene
+ world = scene.get_node("VoxelWorldManager")
+ var site := Vector3i(8,1,7)
+ world._register_block(site,C.BlockType.WEAPON_RACK,0,C.BlockType.WOOD_PLANK)
+ F.sync(world)
+ world._sync_functional_blocks()
+ mover = world.get_workers()[0]
+ rack = world.get_rack_at(site)
+ check(rack != null and RF.supply(world,rack),"built rack receives an actual sword before departure")
+ if rack == null or not rack.has_equipment():
+  scene.free()
+  return
+ paid_id = rack.get_equipment_resource_id()
+ recruit = F.extra_worker(world,Vector3i(8,0,13),true)
+ closest = INF
+ check(world.execute_game_command(world.make_rearm_command(recruit,rack)).accepted==1,"built rack accepts a normal rearmer")
+ if recruit._path.is_empty():
+  scene.free()
+  return
+ var stand:Vector3i = recruit._path.back()
+ check(mover.reset_to(stand) and world.execute_game_command(world.make_game_command(Cmd.Kind.STOP,[world.get_entity_id(mover)])).accepted==1,
+  "stationary peer occupies the planned side after departure")
+ check(await until(func():return recruit._traffic_waiting,7.0),"the chosen access really becomes blocked")
+ check(recruit.role==WorkerAI.Role.CIVILIAN and rack.get_equipment_resource_id()==paid_id,"waiting never equips remotely")
+ var done := await until(func():return recruit.role==WorkerAI.Role.KNIGHT,10.0)
+ check(done and recruit.current_cell!=stand and rack.can_access_from(recruit.current_cell),
+  "recruit reaches another physical rack face without repeating the command")
+ check(done and recruit.get_equipment_resource_id()==paid_id and rack.charges==0,
+  "only one original sword transfers from the same reservation")
+ check(mover.current_cell==stand and not mover.is_moving and closest>=0.55,
+  "the stopped peer remains untouched and capsules stay separate")
+ if not done: print("BUILT_RACK_STALL ",JSON.stringify([state(mover),state(recruit)]))
+ scene.free()

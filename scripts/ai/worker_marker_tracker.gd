@@ -13,6 +13,32 @@ static func assigned_marker(worker: WorkerAI) -> TaskMarker3D:
 		and not marker.is_queued_for_deletion() else null
 
 
+static func remember_landing_marker(worker: WorkerAI, marker: TaskMarker3D) -> void:
+	worker._landing_marker = weakref(marker)
+	worker._landing_marker_revision = marker.revision
+
+
+static func landing_marker(worker: WorkerAI) -> TaskMarker3D:
+	if worker._landing_marker == null or not worker.is_alive() or worker.role != WorkerAI.Role.CIVILIAN:
+		return null
+	var marker := worker._landing_marker.get_ref() as TaskMarker3D
+	if not is_instance_valid(marker) or marker.is_queued_for_deletion() or not marker.is_inside_tree() \
+			or marker.revision != worker._landing_marker_revision or marker._world != worker._world:
+		return null
+	return marker
+
+
+static func resume_after_landing(worker: WorkerAI) -> bool:
+	var marker := landing_marker(worker)
+	worker._landing_marker = null
+	# Rejoin through the usual capacity check. Poll for fresh work on the next AI tick.
+	if marker == null or not worker.autonomy_enabled or worker.unit_order.kind != WorkerAI.Orders.Kind.AUTO \
+			or not is_instance_valid(worker._tasks) or not worker._tasks.assign_marker(worker, marker):
+		return false
+	attach_marker(worker, marker)
+	return true
+
+
 static func attach_marker(worker: WorkerAI, marker: TaskMarker3D) -> void:
 	if assigned_marker(worker) == marker:
 		return
