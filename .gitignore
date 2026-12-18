@@ -24,3 +24,11 @@ __pycache__/
 
 output/*.zip
 
+# Local diagnostics, temporary files and isolated test profiles
+/tmp/
+/output/local-cleanup-*/
+/output/ci/
+/output/regression/
+/output/*.log
+/output/*.png.import
+/output/*.gd.uid
