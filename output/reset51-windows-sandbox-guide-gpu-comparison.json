@@ -1,0 +1,37 @@
+{
+  "original": {
+    "report": "output\\builds\\windows\\reset51-windows-sandbox-guide\\evidence\\smoke-gpu\\result.json",
+    "sha256": "6616c492cf91917a9bce53c3b56a5a64c1fc47bbcc4c1b52e4c99b7133a8181a",
+    "movement": {
+      "actors": 50,
+      "arrived": 48,
+      "exact_ids_and_positions": true,
+      "peak_access_nodes": 128,
+      "peak_group_queries": 8,
+      "pending_and_moving_file_save_load": true,
+      "physics_frames": 4842,
+      "scope": "Controlled runtime flat24x24 scene with production capsules, commands, file SaveLoad and actual movement. No funding, battle, reference balance or full M7 FPS acceptance.",
+      "time_scale": 1.0,
+      "wall_msec": 90011
+    }
+  },
+  "retry": {
+    "report": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-sandbox-guide\\evidence\\smoke-gpu-retry\\result.json",
+    "sha256": "dbef4a6528e762c1121ce9c44f020ca59d5ffe68ee998ed9fcd35af29ee80746",
+    "movement": {
+      "actors": 50,
+      "arrived": 50,
+      "exact_ids_and_positions": true,
+      "peak_access_nodes": 128,
+      "peak_group_queries": 8,
+      "pending_and_moving_file_save_load": true,
+      "physics_frames": 4942,
+      "scope": "Controlled runtime flat24x24 scene with production capsules, commands, file SaveLoad and actual movement. No funding, battle, reference balance or full M7 FPS acceptance.",
+      "time_scale": 1.0,
+      "wall_msec": 84762
+    },
+    "checks": 647
+  },
+  "instrumented_pack_sha256": "8cec3ae21a04bc732ec6741eaba2402094569b621bc4564e9c9b3ce34aed2ecc",
+  "release_accepted": false
+}

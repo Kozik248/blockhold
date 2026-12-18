@@ -1,0 +1,5 @@
+Exception: D:\GoDot\blockhold\output\solo-dec16-live\standard-v2.ps1:83
+Line |
+  83 |  if ($LASTEXITCODE -ne 0) {throw 'Python failed'}
+     |                            ~~~~~~~~~~~~~~~~~~~~~
+     | Python failed

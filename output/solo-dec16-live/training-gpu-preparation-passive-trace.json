@@ -1,0 +1,6155 @@
+[
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(32, 41, 67)",
+        "id": 218,
+        "last_status": "",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 13,
+        "position": "(24.5, 42.00088, 59.50351)",
+        "role": 1,
+        "segment_to": "(32, 41, 67)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 40, 67)",
+        "id": 215,
+        "last_status": "",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 2,
+        "position": "(25.49999, 41.0002, 59.5)",
+        "role": 0,
+        "segment_to": "(33, 40, 67)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.50003, 41.00088, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 217,
+        "last_status": "",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(25.49664, 42.00088, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [],
+    "tasks": [
+      {
+        "delivered_resource_ids": [],
+        "id": 19,
+        "owner_id": 0,
+        "resource": "<WeakRef#-9223368296777115023>",
+        "resource_generation": 2,
+        "resource_id": 154585271403,
+        "state": 0,
+        "target_cell": "(32, 41, 62)",
+        "type": 1
+      },
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      }
+    ],
+    "time": 271.933333333415,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {
+        "5": 1
+      },
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "CAPACITY",
+          "missing": {},
+          "task_id": 19,
+          "text": "Magazyn nie przyjmie surowca: kłoda. Zbuduj kolejny Magazyn lub opróżnij pasujący stos."
+        },
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 2,
+        "reserved": 0
+      },
+      "stored": {},
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(32, 41, 67)",
+        "id": 218,
+        "last_status": "Obrona: pilnuję punktu (39, 40, 63).",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(32, 41, 67)",
+          "(32, 40, 68)",
+          "(32, 40, 69)",
+          "(33, 41, 69)",
+          "(34, 41, 69)",
+          "(35, 40, 69)",
+          "(36, 40, 69)",
+          "(36, 40, 68)",
+          "(37, 40, 68)",
+          "(37, 41, 67)",
+          "(37, 41, 66)",
+          "(37, 41, 64)",
+          "(38, 41, 64)",
+          "(39, 41, 64)",
+          "(39, 40, 63)"
+        ],
+        "path_index": 1,
+        "position": "(24.5, 42.00088, 59.50351)",
+        "role": 1,
+        "segment_to": "(32, 40, 68)",
+        "state": "DIRECT_MOVE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 40, 67)",
+        "id": 215,
+        "last_status": "Flaga: idę kopać (36, 40, 61), od góry strefy.",
+        "marker_id": 248,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(33, 40, 67)",
+          "(32, 41, 67)",
+          "(32, 40, 68)",
+          "(32, 40, 69)",
+          "(33, 41, 69)",
+          "(34, 41, 69)",
+          "(35, 40, 69)",
+          "(36, 40, 69)",
+          "(36, 40, 68)",
+          "(36, 41, 67)",
+          "(37, 41, 67)",
+          "(37, 41, 66)",
+          "(37, 41, 64)",
+          "(37, 41, 62)",
+          "(35, 40, 62)",
+          "(35, 40, 61)"
+        ],
+        "path_index": 1,
+        "position": "(25.49999, 41.0002, 59.5)",
+        "role": 0,
+        "segment_to": "(33, 40, 67)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "id": 24,
+          "marker": "<WeakRef#-9223365468893472215>",
+          "marker_revision": 1,
+          "owner_id": 769738672169,
+          "state": 1,
+          "target_cell": "(36, 40, 61)",
+          "type": 0
+        }
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Flaga: idę kopać (30, 40, 65), od góry strefy.",
+        "marker_id": 249,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(36, 40, 68)",
+          "(36, 41, 67)",
+          "(36, 40, 66)",
+          "(35, 41, 66)",
+          "(34, 41, 66)",
+          "(34, 40, 65)",
+          "(33, 40, 65)",
+          "(33, 40, 64)",
+          "(32, 40, 64)",
+          "(31, 40, 64)",
+          "(31, 40, 65)"
+        ],
+        "path_index": 1,
+        "position": "(28.50003, 41.00088, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 41, 67)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "id": 25,
+          "marker": "<WeakRef#-9223365467870061896>",
+          "marker_revision": 1,
+          "owner_id": 769990334915,
+          "state": 1,
+          "target_cell": "(30, 40, 65)",
+          "type": 0
+        }
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 217,
+        "last_status": "",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(25.49664, 42.00088, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "parallel-start",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 3
+      }
+    ],
+    "tasks": [
+      {
+        "delivered_resource_ids": [],
+        "id": 19,
+        "owner_id": 0,
+        "resource": "<WeakRef#-9223368296777115023>",
+        "resource_generation": 2,
+        "resource_id": 154585271403,
+        "state": 0,
+        "target_cell": "(32, 41, 62)",
+        "type": 1
+      },
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "id": 24,
+        "marker": "<WeakRef#-9223365468893472215>",
+        "marker_revision": 1,
+        "owner_id": 769738672169,
+        "state": 1,
+        "target_cell": "(36, 40, 61)",
+        "type": 0
+      },
+      {
+        "id": 25,
+        "marker": "<WeakRef#-9223365467870061896>",
+        "marker_revision": 1,
+        "owner_id": 769990334915,
+        "state": 1,
+        "target_cell": "(30, 40, 65)",
+        "type": 0
+      }
+    ],
+    "time": 271.933333333415,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {
+        "5": 1
+      },
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "CAPACITY",
+          "missing": {},
+          "task_id": 19,
+          "text": "Magazyn nie przyjmie surowca: kłoda. Zbuduj kolejny Magazyn lub opróżnij pasujący stos."
+        },
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 2,
+        "reserved": 0
+      },
+      "stored": {},
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(32, 40, 71)",
+        "id": 218,
+        "last_status": "Idę do (39, 40, 63). LPM na schodek przerywa drogę.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(32, 40, 69)",
+          "(32, 40, 70)",
+          "(32, 40, 71)",
+          "(33, 41, 71)",
+          "(34, 40, 71)",
+          "(35, 40, 71)",
+          "(36, 40, 71)",
+          "(36, 40, 70)",
+          "(36, 40, 69)",
+          "(36, 40, 68)",
+          "(37, 40, 68)",
+          "(37, 41, 67)",
+          "(37, 41, 66)",
+          "(37, 41, 64)",
+          "(38, 41, 64)",
+          "(39, 41, 64)",
+          "(39, 40, 63)"
+        ],
+        "path_index": 3,
+        "position": "(25.09663, 42.00088, 63.49998)",
+        "role": 1,
+        "segment_to": "(33, 41, 71)",
+        "state": "DIRECT_MOVE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(32, 40, 69)",
+        "id": 215,
+        "last_status": "Flaga: idę kopać (36, 40, 61), od góry strefy.",
+        "marker_id": 248,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(33, 40, 67)",
+          "(32, 41, 67)",
+          "(32, 40, 68)",
+          "(32, 40, 69)",
+          "(33, 41, 69)",
+          "(34, 41, 69)",
+          "(35, 40, 69)",
+          "(36, 40, 69)",
+          "(36, 40, 68)",
+          "(36, 41, 67)",
+          "(37, 41, 67)",
+          "(37, 41, 66)",
+          "(37, 41, 64)",
+          "(37, 41, 62)",
+          "(35, 40, 62)",
+          "(35, 40, 61)"
+        ],
+        "path_index": 4,
+        "position": "(24.5, 41.00088, 61.49976)",
+        "role": 0,
+        "segment_to": "(32, 40, 69)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "delivered_resource_ids": [],
+          "id": 24,
+          "marker": "<WeakRef#-9223365468893472215>",
+          "marker_revision": 1,
+          "owner_id": 769738672169,
+          "state": 1,
+          "target_cell": "(36, 40, 61)",
+          "type": 0
+        }
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(34, 41, 66)",
+        "id": 216,
+        "last_status": "Flaga: idę kopać (30, 40, 65), od góry strefy.",
+        "marker_id": 249,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(36, 40, 68)",
+          "(36, 41, 67)",
+          "(36, 40, 66)",
+          "(35, 41, 66)",
+          "(34, 41, 66)",
+          "(34, 40, 65)",
+          "(33, 40, 65)",
+          "(33, 40, 64)",
+          "(32, 40, 64)",
+          "(31, 40, 64)",
+          "(31, 40, 65)"
+        ],
+        "path_index": 5,
+        "position": "(26.5015, 41.99916, 57.95002)",
+        "role": 0,
+        "segment_to": "(34, 40, 65)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "delivered_resource_ids": [],
+          "id": 25,
+          "marker": "<WeakRef#-9223365467870061896>",
+          "marker_revision": 1,
+          "owner_id": 769990334915,
+          "state": 1,
+          "target_cell": "(30, 40, 65)",
+          "type": 0
+        }
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 217,
+        "last_status": "",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(25.49664, 42.00088, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 3
+      }
+    ],
+    "tasks": [
+      {
+        "delivered_resource_ids": [],
+        "id": 19,
+        "owner_id": 0,
+        "resource": "<WeakRef#-9223368296777115023>",
+        "resource_generation": 2,
+        "resource_id": 154585271403,
+        "state": 0,
+        "target_cell": "(32, 41, 62)",
+        "type": 1
+      },
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "delivered_resource_ids": [],
+        "id": 24,
+        "marker": "<WeakRef#-9223365468893472215>",
+        "marker_revision": 1,
+        "owner_id": 769738672169,
+        "state": 1,
+        "target_cell": "(36, 40, 61)",
+        "type": 0
+      },
+      {
+        "delivered_resource_ids": [],
+        "id": 25,
+        "marker": "<WeakRef#-9223365467870061896>",
+        "marker_revision": 1,
+        "owner_id": 769990334915,
+        "state": 1,
+        "target_cell": "(30, 40, 65)",
+        "type": 0
+      }
+    ],
+    "time": 276.950000000077,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {
+        "5": 1
+      },
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "CAPACITY",
+          "missing": {},
+          "task_id": 19,
+          "text": "Magazyn nie przyjmie surowca: kłoda. Zbuduj kolejny Magazyn lub opróżnij pasujący stos."
+        },
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 2,
+        "reserved": 0
+      },
+      "stored": {},
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 218,
+        "last_status": "Idę do (39, 40, 63). LPM na schodek przerywa drogę.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(32, 40, 69)",
+          "(32, 40, 70)",
+          "(32, 40, 71)",
+          "(33, 41, 71)",
+          "(34, 40, 71)",
+          "(35, 40, 71)",
+          "(36, 40, 71)",
+          "(36, 40, 70)",
+          "(36, 40, 69)",
+          "(36, 40, 68)",
+          "(37, 40, 68)",
+          "(37, 41, 67)",
+          "(37, 41, 66)",
+          "(37, 41, 64)",
+          "(38, 41, 64)",
+          "(39, 41, 64)",
+          "(39, 40, 63)"
+        ],
+        "path_index": 10,
+        "position": "(28.62501, 41.00088, 60.50062)",
+        "role": 1,
+        "segment_to": "(37, 40, 68)",
+        "state": "DIRECT_MOVE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(29, 41, 67)",
+        "id": 215,
+        "last_status": "Flaga: idę kopać (36, 40, 61), od góry strefy.",
+        "marker_id": 248,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(32, 40, 69)",
+          "(31, 41, 69)",
+          "(29, 41, 69)",
+          "(29, 41, 67)",
+          "(28, 41, 67)",
+          "(28, 41, 65)",
+          "(29, 41, 65)",
+          "(30, 40, 65)",
+          "(31, 40, 65)",
+          "(31, 40, 64)",
+          "(32, 40, 64)",
+          "(33, 40, 64)",
+          "(33, 40, 63)",
+          "(33, 40, 62)",
+          "(34, 40, 62)",
+          "(34, 40, 61)",
+          "(35, 40, 61)"
+        ],
+        "path_index": 4,
+        "position": "(20.77501, 42.00088, 59.5)",
+        "role": 0,
+        "segment_to": "(28, 41, 67)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "delivered_resource_ids": [],
+          "id": 24,
+          "marker": "<WeakRef#-9223365468893472215>",
+          "marker_revision": 1,
+          "owner_id": 769738672169,
+          "state": 1,
+          "target_cell": "(36, 40, 61)",
+          "type": 0
+        }
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(31, 40, 65)",
+        "id": 216,
+        "last_status": "WORKING: kopię przez 1 sekundę.",
+        "marker_id": 249,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 11,
+        "position": "(23.50001, 41.00088, 57.49976)",
+        "role": 0,
+        "segment_to": "(31, 40, 65)",
+        "state": "WORKING",
+        "task": {
+          "delivered_resource_ids": [],
+          "id": 25,
+          "marker": "<WeakRef#-9223365467870061896>",
+          "marker_revision": 1,
+          "owner_id": 769990334915,
+          "state": 1,
+          "target_cell": "(30, 40, 65)",
+          "type": 0
+        }
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 217,
+        "last_status": "",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(25.49664, 42.00088, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 3
+      }
+    ],
+    "tasks": [
+      {
+        "delivered_resource_ids": [],
+        "id": 19,
+        "owner_id": 0,
+        "resource": "<WeakRef#-9223368296777115023>",
+        "resource_generation": 2,
+        "resource_id": 154585271403,
+        "state": 0,
+        "target_cell": "(32, 41, 62)",
+        "type": 1
+      },
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "delivered_resource_ids": [],
+        "id": 24,
+        "marker": "<WeakRef#-9223365468893472215>",
+        "marker_revision": 1,
+        "owner_id": 769738672169,
+        "state": 1,
+        "target_cell": "(36, 40, 61)",
+        "type": 0
+      },
+      {
+        "delivered_resource_ids": [],
+        "id": 25,
+        "marker": "<WeakRef#-9223365467870061896>",
+        "marker_revision": 1,
+        "owner_id": 769990334915,
+        "state": 1,
+        "target_cell": "(30, 40, 65)",
+        "type": 0
+      }
+    ],
+    "time": 281.966666666739,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {
+        "5": 1
+      },
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "CAPACITY",
+          "missing": {},
+          "task_id": 19,
+          "text": "Magazyn nie przyjmie surowca: kłoda. Zbuduj kolejny Magazyn lub opróżnij pasujący stos."
+        },
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 2,
+        "reserved": 0
+      },
+      "stored": {},
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(38, 41, 64)",
+        "id": 218,
+        "last_status": "Idę do (39, 40, 63). LPM na schodek przerywa drogę.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(32, 40, 69)",
+          "(32, 40, 70)",
+          "(32, 40, 71)",
+          "(33, 41, 71)",
+          "(34, 40, 71)",
+          "(35, 40, 71)",
+          "(36, 40, 71)",
+          "(36, 40, 70)",
+          "(36, 40, 69)",
+          "(36, 40, 68)",
+          "(37, 40, 68)",
+          "(37, 41, 67)",
+          "(37, 41, 66)",
+          "(37, 41, 64)",
+          "(38, 41, 64)",
+          "(39, 41, 64)",
+          "(39, 40, 63)"
+        ],
+        "path_index": 15,
+        "position": "(31.10009, 42.00088, 56.5)",
+        "role": 1,
+        "segment_to": "(39, 41, 64)",
+        "state": "DIRECT_MOVE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(28, 41, 67)",
+        "id": 215,
+        "last_status": "Wylądowałem na (28, 41, 67). Wracam do działania.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 1,
+        "position": "(20.50003, 42.00056, 59.37869)",
+        "role": 0,
+        "segment_to": "(28, 41, 67)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 3,
+        "cell": "(29, 41, 63)",
+        "id": 216,
+        "last_status": "HAULING: niosę surowiec do magazynu.",
+        "marker_id": 249,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(31, 40, 65)",
+          "(29, 41, 65)",
+          "(29, 41, 63)",
+          "(29, 41, 61)",
+          "(28, 41, 61)",
+          "(28, 41, 59)",
+          "(28, 40, 58)",
+          "(29, 40, 58)"
+        ],
+        "path_index": 3,
+        "position": "(21.5, 42.07924, 55.18456)",
+        "role": 0,
+        "segment_to": "(29, 41, 61)",
+        "state": "HAULING",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 217,
+        "last_status": "FETCHING_RESOURCE: idę po zarezerwowany surowiec.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(33, 41, 69)",
+          "(34, 41, 69)",
+          "(35, 40, 69)",
+          "(36, 40, 69)",
+          "(36, 40, 68)",
+          "(36, 41, 67)",
+          "(36, 40, 66)",
+          "(35, 41, 66)",
+          "(35, 40, 65)",
+          "(35, 40, 64)",
+          "(34, 40, 64)",
+          "(33, 40, 64)",
+          "(33, 40, 63)"
+        ],
+        "path_index": 5,
+        "position": "(28.49999, 41.351, 60.50015)",
+        "role": 0,
+        "segment_to": "(36, 41, 67)",
+        "state": "FETCHING_RESOURCE",
+        "task": {
+          "automatic": true,
+          "build_resource": "<WeakRef#-9223365225456067993>",
+          "build_resource_id": 154585271403,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependency_of": 23,
+          "id": 26,
+          "input_index": 0,
+          "inputs": [
+            {
+              "loose": true,
+              "material": 5,
+              "resource": "<WeakRef#-9223365225456067993>",
+              "resource_generation": 2,
+              "resource_id": 154585271403,
+              "withdrawn": false
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": true,
+          "owner_id": 770225215953,
+          "recipe_key": "carpentry.planks",
+          "required_material": 5,
+          "requirements": [
+            5
+          ],
+          "resource_withdrawn": false,
+          "state": 1,
+          "station_id": 13,
+          "station_state": {
+            "construction_id": 227,
+            "id": 13,
+            "material": 2,
+            "materials": [
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(32, 41, 63)",
+          "type": 4
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "build_resource": "<WeakRef#-9223365225456067993>",
+        "build_resource_id": 154585271403,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependency_of": 23,
+        "id": 26,
+        "input_index": 0,
+        "inputs": [
+          {
+            "loose": true,
+            "material": 5,
+            "resource": "<WeakRef#-9223365225456067993>",
+            "resource_generation": 2,
+            "resource_id": 154585271403,
+            "withdrawn": false
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": true,
+        "owner_id": 770225215953,
+        "recipe_key": "carpentry.planks",
+        "required_material": 5,
+        "requirements": [
+          5
+        ],
+        "resource_withdrawn": false,
+        "state": 1,
+        "station_id": 13,
+        "station_state": {
+          "construction_id": 227,
+          "id": 13,
+          "material": 2,
+          "materials": [
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(32, 41, 63)",
+        "type": 4
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 0,
+        "inputs": [],
+        "intent_priority": 0,
+        "owner_id": 0,
+        "recipe_key": "forge.sword",
+        "required_material": 3,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 286.983333333401,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        },
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "3": 1,
+            "6": 1
+          },
+          "task_id": 27,
+          "text": "Brak wolnego kompletu składników: 1 × ruda, 1 × deska. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń. Składniki miecza muszą być razem w magazynie."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 2,
+        "reserved": 1
+      },
+      "stored": {},
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(28, 41, 67)",
+        "id": 215,
+        "last_status": "Wylądowałem na (28, 41, 67). Wracam do działania.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 1,
+        "position": "(20.50003, 42.00056, 59.37869)",
+        "role": 0,
+        "segment_to": "(28, 41, 67)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 3,
+        "cell": "(28, 40, 58)",
+        "id": 216,
+        "last_status": "HAULING: niosę surowiec do magazynu.",
+        "marker_id": 249,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(31, 40, 65)",
+          "(29, 41, 65)",
+          "(29, 41, 63)",
+          "(29, 41, 61)",
+          "(28, 41, 61)",
+          "(28, 41, 59)",
+          "(28, 40, 58)",
+          "(29, 40, 58)"
+        ],
+        "path_index": 7,
+        "position": "(21.19999, 41.00088, 50.5)",
+        "role": 0,
+        "segment_to": "(29, 40, 58)",
+        "state": "HAULING",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(35, 41, 66)",
+        "id": 217,
+        "last_status": "FETCHING_RESOURCE: idę po zarezerwowany surowiec.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(33, 41, 69)",
+          "(34, 41, 69)",
+          "(35, 40, 69)",
+          "(36, 40, 69)",
+          "(36, 40, 68)",
+          "(36, 41, 67)",
+          "(36, 40, 66)",
+          "(35, 41, 66)",
+          "(35, 40, 65)",
+          "(35, 40, 64)",
+          "(34, 40, 64)",
+          "(33, 40, 64)",
+          "(33, 40, 63)"
+        ],
+        "path_index": 8,
+        "position": "(27.50001, 41.07518, 57.50186)",
+        "role": 0,
+        "segment_to": "(35, 40, 65)",
+        "state": "FETCHING_RESOURCE",
+        "task": {
+          "automatic": true,
+          "build_resource": "<WeakRef#-9223365225456067993>",
+          "build_resource_id": 154585271403,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependency_of": 23,
+          "id": 26,
+          "input_index": 0,
+          "inputs": [
+            {
+              "loose": true,
+              "material": 5,
+              "resource": "<WeakRef#-9223365225456067993>",
+              "resource_generation": 2,
+              "resource_id": 154585271403,
+              "withdrawn": false
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": true,
+          "owner_id": 770225215953,
+          "recipe_key": "carpentry.planks",
+          "required_material": 5,
+          "requirements": [
+            5
+          ],
+          "resource_withdrawn": false,
+          "state": 1,
+          "station_id": 13,
+          "station_state": {
+            "construction_id": 227,
+            "id": 13,
+            "material": 2,
+            "materials": [
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(32, 41, 63)",
+          "type": 4
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "build_resource": "<WeakRef#-9223365225456067993>",
+        "build_resource_id": 154585271403,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependency_of": 23,
+        "id": 26,
+        "input_index": 0,
+        "inputs": [
+          {
+            "loose": true,
+            "material": 5,
+            "resource": "<WeakRef#-9223365225456067993>",
+            "resource_generation": 2,
+            "resource_id": 154585271403,
+            "withdrawn": false
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": true,
+        "owner_id": 770225215953,
+        "recipe_key": "carpentry.planks",
+        "required_material": 5,
+        "requirements": [
+          5
+        ],
+        "resource_withdrawn": false,
+        "state": 1,
+        "station_id": 13,
+        "station_state": {
+          "construction_id": 227,
+          "id": 13,
+          "material": 2,
+          "materials": [
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(32, 41, 63)",
+        "type": 4
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 0,
+        "inputs": [],
+        "intent_priority": 0,
+        "owner_id": 0,
+        "recipe_key": "forge.sword",
+        "required_material": 3,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 292.000000000063,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        },
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "3": 1,
+            "6": 1
+          },
+          "task_id": 27,
+          "text": "Brak wolnego kompletu składników: 1 × ruda, 1 × deska. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń. Składniki miecza muszą być razem w magazynie."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 2,
+        "reserved": 1
+      },
+      "stored": {},
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(28, 41, 67)",
+        "id": 215,
+        "last_status": "Wylądowałem na (28, 41, 67). Wracam do działania.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 1,
+        "position": "(20.50003, 42.00056, 59.37869)",
+        "role": 0,
+        "segment_to": "(28, 41, 67)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(29, 40, 58)",
+        "id": 216,
+        "last_status": "Kopalnia wykopana. Wracam do ogólnej kolejki.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 8,
+        "position": "(21.49997, 41.00088, 50.5)",
+        "role": 0,
+        "segment_to": "(29, 40, 58)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 40, 63)",
+        "id": 217,
+        "last_status": "Gotowe: 1 kłoda → 2 deski. Produkty czekają na transport.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 1,
+        "position": "(25.50001, 41.00088, 55.50033)",
+        "role": 0,
+        "segment_to": "(33, 40, 63)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 0,
+        "inputs": [],
+        "intent_priority": 0,
+        "owner_id": 0,
+        "recipe_key": "forge.sword",
+        "required_material": 3,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 297.016666666725,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {
+        "6": 2
+      },
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        },
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "6": 1
+          },
+          "task_id": 27,
+          "text": "Brak wolnego kompletu składników: 1 × deska. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń. Składniki miecza muszą być razem w magazynie."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 2,
+        "reserved": 0
+      },
+      "stored": {
+        "3": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(31, 40, 65)",
+        "id": 215,
+        "last_status": "MOVING_TO_TASK: HAUL",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(28, 41, 67)",
+          "(28, 41, 65)",
+          "(29, 41, 65)",
+          "(31, 40, 65)",
+          "(31, 40, 64)"
+        ],
+        "path_index": 4,
+        "position": "(23.5, 41.00088, 57.05009)",
+        "role": 0,
+        "segment_to": "(31, 40, 64)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "delivered_resource_ids": [],
+          "id": 30,
+          "owner_id": 769738672169,
+          "resource": "<WeakRef#-9223364925848544653>",
+          "resource_generation": 10,
+          "resource_id": 154383944799,
+          "state": 1,
+          "target_cell": "(31, 41, 63)",
+          "type": 1
+        }
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(29, 41, 61)",
+        "id": 216,
+        "last_status": "MOVING_TO_TASK: HAUL",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(29, 40, 58)",
+          "(29, 41, 59)",
+          "(28, 41, 59)",
+          "(28, 41, 61)",
+          "(29, 41, 61)",
+          "(30, 41, 61)",
+          "(31, 40, 61)",
+          "(31, 40, 62)"
+        ],
+        "path_index": 5,
+        "position": "(21.79996, 42.00088, 53.5)",
+        "role": 0,
+        "segment_to": "(30, 41, 61)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "delivered_resource_ids": [],
+          "id": 29,
+          "owner_id": 769990334915,
+          "resource": "<WeakRef#-9223364925865321848>",
+          "resource_generation": 4,
+          "resource_id": 154585271403,
+          "state": 1,
+          "target_cell": "(31, 41, 63)",
+          "type": 1
+        }
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 40, 63)",
+        "id": 217,
+        "last_status": "Gotowe: 1 kłoda → 2 deski. Produkty czekają na transport.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 1,
+        "position": "(25.50001, 41.00088, 55.50033)",
+        "role": 0,
+        "segment_to": "(33, 40, 63)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 0,
+        "inputs": [],
+        "intent_priority": 0,
+        "owner_id": 0,
+        "recipe_key": "forge.sword",
+        "required_material": 3,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      },
+      {
+        "delivered_resource_ids": [],
+        "id": 29,
+        "owner_id": 769990334915,
+        "resource": "<WeakRef#-9223364925865321848>",
+        "resource_generation": 4,
+        "resource_id": 154585271403,
+        "state": 1,
+        "target_cell": "(31, 41, 63)",
+        "type": 1
+      },
+      {
+        "delivered_resource_ids": [],
+        "id": 30,
+        "owner_id": 769738672169,
+        "resource": "<WeakRef#-9223364925848544653>",
+        "resource_generation": 10,
+        "resource_id": 154383944799,
+        "state": 1,
+        "target_cell": "(31, 41, 63)",
+        "type": 1
+      }
+    ],
+    "time": 302.033333333387,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        },
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "6": 1
+          },
+          "task_id": 27,
+          "text": "Brak wolnego kompletu składników: 1 × deska. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń. Składniki miecza muszą być razem w magazynie."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 2,
+        "reserved": 2
+      },
+      "stored": {
+        "3": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 6,
+        "cell": "(28, 41, 67)",
+        "id": 215,
+        "last_status": "HAULING: niosę surowiec do magazynu.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(31, 40, 64)",
+          "(31, 40, 65)",
+          "(29, 41, 65)",
+          "(28, 41, 65)",
+          "(28, 41, 67)",
+          "(29, 41, 67)",
+          "(29, 41, 69)",
+          "(31, 41, 69)",
+          "(33, 41, 69)"
+        ],
+        "path_index": 5,
+        "position": "(20.75, 42.00088, 59.49998)",
+        "role": 0,
+        "segment_to": "(29, 41, 67)",
+        "state": "HAULING",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 6,
+        "cell": "(32, 40, 64)",
+        "id": 216,
+        "last_status": "HAULING: niosę surowiec do magazynu.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(31, 40, 62)",
+          "(31, 40, 63)",
+          "(31, 40, 64)",
+          "(32, 40, 64)",
+          "(33, 40, 64)",
+          "(33, 40, 65)",
+          "(34, 40, 65)",
+          "(34, 41, 66)",
+          "(35, 41, 66)",
+          "(36, 40, 66)",
+          "(36, 41, 67)",
+          "(36, 40, 68)",
+          "(36, 40, 69)",
+          "(35, 40, 69)"
+        ],
+        "path_index": 4,
+        "position": "(25.32504, 41.00088, 56.49999)",
+        "role": 0,
+        "segment_to": "(33, 40, 64)",
+        "state": "HAULING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 40, 63)",
+        "id": 217,
+        "last_status": "Gotowe: 1 kłoda → 2 deski. Produkty czekają na transport.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 1,
+        "position": "(25.50001, 41.00088, 55.50033)",
+        "role": 0,
+        "segment_to": "(33, 40, 63)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 0,
+        "inputs": [],
+        "intent_priority": 0,
+        "owner_id": 0,
+        "recipe_key": "forge.sword",
+        "required_material": 3,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 307.050000000049,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        },
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "6": 1
+          },
+          "task_id": 27,
+          "text": "Brak wolnego kompletu składników: 1 × deska. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń. Składniki miecza muszą być razem w magazynie."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 2,
+        "reserved": 0
+      },
+      "stored": {
+        "3": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 6,
+        "cell": "(36, 40, 66)",
+        "id": 216,
+        "last_status": "HAULING: niosę surowiec do magazynu.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(31, 40, 62)",
+          "(31, 40, 63)",
+          "(31, 40, 64)",
+          "(32, 40, 64)",
+          "(33, 40, 64)",
+          "(33, 40, 65)",
+          "(34, 40, 65)",
+          "(34, 41, 66)",
+          "(35, 41, 66)",
+          "(36, 40, 66)",
+          "(36, 41, 67)",
+          "(36, 40, 68)",
+          "(36, 40, 69)",
+          "(35, 40, 69)"
+        ],
+        "path_index": 10,
+        "position": "(28.49999, 41.42592, 58.5)",
+        "role": 0,
+        "segment_to": "(36, 41, 67)",
+        "state": "HAULING",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(33, 40, 63)",
+        "id": 217,
+        "last_status": "FETCHING_RESOURCE: idę po zarezerwowany surowiec.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(33, 40, 63)",
+          "(33, 40, 62)",
+          "(32, 40, 62)",
+          "(32, 40, 61)",
+          "(31, 40, 61)",
+          "(30, 41, 61)",
+          "(29, 41, 61)",
+          "(28, 41, 61)",
+          "(28, 41, 59)",
+          "(28, 40, 58)",
+          "(29, 40, 58)"
+        ],
+        "path_index": 1,
+        "position": "(25.50001, 41.00088, 55.12536)",
+        "role": 0,
+        "segment_to": "(33, 40, 62)",
+        "state": "FETCHING_RESOURCE",
+        "task": {
+          "automatic": true,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependencies": [],
+          "dependency_of": 23,
+          "id": 27,
+          "input_index": 0,
+          "inputs": [
+            {
+              "loose": false,
+              "material": 3,
+              "token": -4,
+              "withdrawn": false
+            },
+            {
+              "loose": false,
+              "material": 6,
+              "token": -5,
+              "withdrawn": false
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": false,
+          "owner_id": 770225215953,
+          "recipe_key": "forge.sword",
+          "required_material": 3,
+          "requirements": [
+            3,
+            6
+          ],
+          "resource_withdrawn": false,
+          "state": 1,
+          "station_id": 14,
+          "station_state": {
+            "construction_id": 239,
+            "id": 14,
+            "material": 2,
+            "materials": [
+              2,
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(35, 41, 63)",
+          "type": 5
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 0,
+        "inputs": [
+          {
+            "loose": false,
+            "material": 3,
+            "token": -4,
+            "withdrawn": false
+          },
+          {
+            "loose": false,
+            "material": 6,
+            "token": -5,
+            "withdrawn": false
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": false,
+        "owner_id": 770225215953,
+        "recipe_key": "forge.sword",
+        "required_material": 3,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": false,
+        "state": 1,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 312.066666666712,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 1,
+        "reserved": 1
+      },
+      "stored": {},
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(35, 40, 69)",
+        "id": 216,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(27.52495, 41.00088, 61.49998)",
+        "role": 0,
+        "segment_to": "(35, 40, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(29, 41, 61)",
+        "id": 217,
+        "last_status": "FETCHING_RESOURCE: idę po zarezerwowany surowiec.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(33, 40, 63)",
+          "(33, 40, 62)",
+          "(32, 40, 62)",
+          "(32, 40, 61)",
+          "(31, 40, 61)",
+          "(30, 41, 61)",
+          "(29, 41, 61)",
+          "(28, 41, 61)",
+          "(28, 41, 59)",
+          "(28, 40, 58)",
+          "(29, 40, 58)"
+        ],
+        "path_index": 7,
+        "position": "(20.55345, 42.00088, 53.5)",
+        "role": 0,
+        "segment_to": "(28, 41, 61)",
+        "state": "FETCHING_RESOURCE",
+        "task": {
+          "automatic": true,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependencies": [],
+          "dependency_of": 23,
+          "id": 27,
+          "input_index": 0,
+          "inputs": [
+            {
+              "loose": false,
+              "material": 3,
+              "token": -4,
+              "withdrawn": false
+            },
+            {
+              "loose": false,
+              "material": 6,
+              "token": -5,
+              "withdrawn": false
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": false,
+          "owner_id": 770225215953,
+          "recipe_key": "forge.sword",
+          "required_material": 3,
+          "requirements": [
+            3,
+            6
+          ],
+          "resource_withdrawn": false,
+          "state": 1,
+          "station_id": 14,
+          "station_state": {
+            "construction_id": 239,
+            "id": 14,
+            "material": 2,
+            "materials": [
+              2,
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(35, 41, 63)",
+          "type": 5
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 0,
+        "inputs": [
+          {
+            "loose": false,
+            "material": 3,
+            "token": -4,
+            "withdrawn": false
+          },
+          {
+            "loose": false,
+            "material": 6,
+            "token": -5,
+            "withdrawn": false
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": false,
+        "owner_id": 770225215953,
+        "recipe_key": "forge.sword",
+        "required_material": 3,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": false,
+        "state": 1,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 317.083333333374,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": false,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 1,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(35, 40, 69)",
+        "id": 216,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(27.52495, 41.00088, 61.49998)",
+        "role": 0,
+        "segment_to": "(35, 40, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 3,
+        "cell": "(29, 41, 59)",
+        "id": 217,
+        "last_status": "CRAFT: niosę składnik do Kuźnia.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(29, 40, 58)",
+          "(29, 41, 59)",
+          "(28, 41, 59)",
+          "(28, 41, 61)",
+          "(29, 41, 61)",
+          "(30, 41, 61)",
+          "(31, 40, 61)",
+          "(32, 40, 61)",
+          "(32, 40, 62)",
+          "(33, 40, 62)",
+          "(34, 40, 62)",
+          "(34, 40, 63)"
+        ],
+        "path_index": 2,
+        "position": "(21.07501, 42.00088, 51.49807)",
+        "role": 0,
+        "segment_to": "(28, 41, 59)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "automatic": true,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependencies": [],
+          "dependency_of": 23,
+          "id": 27,
+          "input_index": 0,
+          "inputs": [
+            {
+              "logical_id": 250,
+              "loose": false,
+              "material": 3,
+              "token": -4,
+              "withdrawn": true
+            },
+            {
+              "loose": false,
+              "material": 6,
+              "token": -5,
+              "withdrawn": false
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": false,
+          "owner_id": 770225215953,
+          "recipe_key": "forge.sword",
+          "required_material": 3,
+          "requirements": [
+            3,
+            6
+          ],
+          "resource_withdrawn": true,
+          "state": 1,
+          "station_id": 14,
+          "station_state": {
+            "construction_id": 239,
+            "id": 14,
+            "material": 2,
+            "materials": [
+              2,
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(35, 41, 63)",
+          "type": 5
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 0,
+        "inputs": [
+          {
+            "logical_id": 250,
+            "loose": false,
+            "material": 3,
+            "token": -4,
+            "withdrawn": true
+          },
+          {
+            "loose": false,
+            "material": 6,
+            "token": -5,
+            "withdrawn": false
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": false,
+        "owner_id": 770225215953,
+        "recipe_key": "forge.sword",
+        "required_material": 3,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": true,
+        "state": 1,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 322.100000000036,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": false,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 1,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(35, 40, 69)",
+        "id": 216,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(27.52495, 41.00088, 61.49998)",
+        "role": 0,
+        "segment_to": "(35, 40, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 3,
+        "cell": "(31, 40, 61)",
+        "id": 217,
+        "last_status": "CRAFT: niosę składnik do Kuźnia.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(29, 40, 58)",
+          "(29, 41, 59)",
+          "(28, 41, 59)",
+          "(28, 41, 61)",
+          "(29, 41, 61)",
+          "(30, 41, 61)",
+          "(31, 40, 61)",
+          "(32, 40, 61)",
+          "(32, 40, 62)",
+          "(33, 40, 62)",
+          "(34, 40, 62)",
+          "(34, 40, 63)"
+        ],
+        "path_index": 7,
+        "position": "(24.37499, 41.00088, 53.5)",
+        "role": 0,
+        "segment_to": "(32, 40, 61)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "automatic": true,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependencies": [],
+          "dependency_of": 23,
+          "id": 27,
+          "input_index": 0,
+          "inputs": [
+            {
+              "logical_id": 250,
+              "loose": false,
+              "material": 3,
+              "token": -4,
+              "withdrawn": true
+            },
+            {
+              "loose": false,
+              "material": 6,
+              "token": -5,
+              "withdrawn": false
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": false,
+          "owner_id": 770225215953,
+          "recipe_key": "forge.sword",
+          "required_material": 3,
+          "requirements": [
+            3,
+            6
+          ],
+          "resource_withdrawn": true,
+          "state": 1,
+          "station_id": 14,
+          "station_state": {
+            "construction_id": 239,
+            "id": 14,
+            "material": 2,
+            "materials": [
+              2,
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(35, 41, 63)",
+          "type": 5
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 0,
+        "inputs": [
+          {
+            "logical_id": 250,
+            "loose": false,
+            "material": 3,
+            "token": -4,
+            "withdrawn": true
+          },
+          {
+            "loose": false,
+            "material": 6,
+            "token": -5,
+            "withdrawn": false
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": false,
+        "owner_id": 770225215953,
+        "recipe_key": "forge.sword",
+        "required_material": 3,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": true,
+        "state": 1,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 327.116666666698,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": false,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 1,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(35, 40, 69)",
+        "id": 216,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(27.52495, 41.00088, 61.49998)",
+        "role": 0,
+        "segment_to": "(35, 40, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(34, 40, 65)",
+        "id": 217,
+        "last_status": "FETCHING_RESOURCE: składnik dostarczony, idę po następny.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(34, 40, 63)",
+          "(34, 40, 64)",
+          "(34, 40, 65)",
+          "(34, 41, 66)",
+          "(35, 41, 66)",
+          "(36, 40, 66)",
+          "(36, 41, 67)",
+          "(36, 40, 68)",
+          "(36, 40, 69)",
+          "(35, 40, 69)"
+        ],
+        "path_index": 3,
+        "position": "(26.5, 41.99629, 57.94713)",
+        "role": 0,
+        "segment_to": "(34, 41, 66)",
+        "state": "FETCHING_RESOURCE",
+        "task": {
+          "automatic": true,
+          "consumed": false,
+          "delivered": [
+            3
+          ],
+          "delivered_positions": [
+            "(26.49999, 41.40088, 55.49958)"
+          ],
+          "delivered_resource_ids": [
+            250
+          ],
+          "dependencies": [],
+          "dependency_of": 23,
+          "id": 27,
+          "input_index": 1,
+          "inputs": [
+            {
+              "logical_id": 250,
+              "loose": false,
+              "material": 3,
+              "token": -4,
+              "withdrawn": true
+            },
+            {
+              "loose": false,
+              "material": 6,
+              "token": -5,
+              "withdrawn": false
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": false,
+          "owner_id": 770225215953,
+          "recipe_key": "forge.sword",
+          "required_material": 6,
+          "requirements": [
+            3,
+            6
+          ],
+          "resource_withdrawn": false,
+          "state": 1,
+          "station_id": 14,
+          "station_state": {
+            "construction_id": 239,
+            "id": 14,
+            "material": 2,
+            "materials": [
+              2,
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(35, 41, 63)",
+          "type": 5
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [
+          3
+        ],
+        "delivered_positions": [
+          "(26.49999, 41.40088, 55.49958)"
+        ],
+        "delivered_resource_ids": [
+          250
+        ],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 1,
+        "inputs": [
+          {
+            "logical_id": 250,
+            "loose": false,
+            "material": 3,
+            "token": -4,
+            "withdrawn": true
+          },
+          {
+            "loose": false,
+            "material": 6,
+            "token": -5,
+            "withdrawn": false
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": false,
+        "owner_id": 770225215953,
+        "recipe_key": "forge.sword",
+        "required_material": 6,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": false,
+        "state": 1,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 332.13333333336,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": false,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 1,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(35, 40, 69)",
+        "id": 216,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(27.52495, 41.00088, 61.49998)",
+        "role": 0,
+        "segment_to": "(35, 40, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 0,
+        "cell": "(36, 41, 67)",
+        "id": 217,
+        "last_status": "FETCHING_RESOURCE: składnik dostarczony, idę po następny.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(34, 40, 63)",
+          "(34, 40, 64)",
+          "(34, 40, 65)",
+          "(34, 41, 66)",
+          "(35, 41, 66)",
+          "(36, 40, 66)",
+          "(36, 41, 67)",
+          "(36, 40, 68)",
+          "(36, 40, 69)",
+          "(35, 40, 69)"
+        ],
+        "path_index": 7,
+        "position": "(28.5, 41.0, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "FETCHING_RESOURCE",
+        "task": {
+          "automatic": true,
+          "consumed": false,
+          "delivered": [
+            3
+          ],
+          "delivered_positions": [
+            "(26.49999, 41.40088, 55.49958)"
+          ],
+          "delivered_resource_ids": [
+            250
+          ],
+          "dependencies": [],
+          "dependency_of": 23,
+          "id": 27,
+          "input_index": 1,
+          "inputs": [
+            {
+              "logical_id": 250,
+              "loose": false,
+              "material": 3,
+              "token": -4,
+              "withdrawn": true
+            },
+            {
+              "loose": false,
+              "material": 6,
+              "token": -5,
+              "withdrawn": false
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": false,
+          "owner_id": 770225215953,
+          "recipe_key": "forge.sword",
+          "required_material": 6,
+          "requirements": [
+            3,
+            6
+          ],
+          "resource_withdrawn": false,
+          "state": 1,
+          "station_id": 14,
+          "station_state": {
+            "construction_id": 239,
+            "id": 14,
+            "material": 2,
+            "materials": [
+              2,
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(35, 41, 63)",
+          "type": 5
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [
+          3
+        ],
+        "delivered_positions": [
+          "(26.49999, 41.40088, 55.49958)"
+        ],
+        "delivered_resource_ids": [
+          250
+        ],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 1,
+        "inputs": [
+          {
+            "logical_id": 250,
+            "loose": false,
+            "material": 3,
+            "token": -4,
+            "withdrawn": true
+          },
+          {
+            "loose": false,
+            "material": 6,
+            "token": -5,
+            "withdrawn": false
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": false,
+        "owner_id": 770225215953,
+        "recipe_key": "forge.sword",
+        "required_material": 6,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": false,
+        "state": 1,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 337.150000000022,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": false,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 1,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 6,
+        "cell": "(36, 40, 69)",
+        "id": 217,
+        "last_status": "CRAFT: niosę składnik do Kuźnia.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(35, 40, 69)",
+          "(36, 40, 69)",
+          "(36, 40, 68)",
+          "(36, 41, 67)",
+          "(36, 40, 66)",
+          "(35, 41, 66)",
+          "(35, 40, 65)",
+          "(35, 40, 64)"
+        ],
+        "path_index": 2,
+        "position": "(28.49998, 41.00088, 61.49999)",
+        "role": 0,
+        "segment_to": "(36, 40, 69)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "automatic": true,
+          "consumed": false,
+          "delivered": [
+            3
+          ],
+          "delivered_positions": [
+            "(26.49999, 41.40088, 55.49958)"
+          ],
+          "delivered_resource_ids": [
+            250
+          ],
+          "dependencies": [],
+          "dependency_of": 23,
+          "id": 27,
+          "input_index": 1,
+          "inputs": [
+            {
+              "logical_id": 250,
+              "loose": false,
+              "material": 3,
+              "token": -4,
+              "withdrawn": true
+            },
+            {
+              "logical_id": 252,
+              "loose": false,
+              "material": 6,
+              "token": -5,
+              "withdrawn": true
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": false,
+          "owner_id": 770225215953,
+          "recipe_key": "forge.sword",
+          "required_material": 6,
+          "requirements": [
+            3,
+            6
+          ],
+          "resource_withdrawn": true,
+          "state": 1,
+          "station_id": 14,
+          "station_state": {
+            "construction_id": 239,
+            "id": 14,
+            "material": 2,
+            "materials": [
+              2,
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(35, 41, 63)",
+          "type": 5
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [
+          3
+        ],
+        "delivered_positions": [
+          "(26.49999, 41.40088, 55.49958)"
+        ],
+        "delivered_resource_ids": [
+          250
+        ],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 1,
+        "inputs": [
+          {
+            "logical_id": 250,
+            "loose": false,
+            "material": 3,
+            "token": -4,
+            "withdrawn": true
+          },
+          {
+            "logical_id": 252,
+            "loose": false,
+            "material": 6,
+            "token": -5,
+            "withdrawn": true
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": false,
+        "owner_id": 770225215953,
+        "recipe_key": "forge.sword",
+        "required_material": 6,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": true,
+        "state": 1,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 342.166666666684,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 1,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 6,
+        "cell": "(35, 41, 66)",
+        "id": 217,
+        "last_status": "CRAFT: niosę składnik do Kuźnia.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(36, 40, 69)",
+          "(37, 41, 69)",
+          "(37, 41, 67)",
+          "(37, 41, 66)",
+          "(35, 41, 66)",
+          "(35, 40, 65)",
+          "(35, 40, 64)"
+        ],
+        "path_index": 5,
+        "position": "(27.5, 42.00088, 58.37503)",
+        "role": 0,
+        "segment_to": "(35, 40, 65)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "automatic": true,
+          "consumed": false,
+          "delivered": [
+            3
+          ],
+          "delivered_positions": [
+            "(26.49999, 41.40088, 55.49958)"
+          ],
+          "delivered_resource_ids": [
+            250
+          ],
+          "dependencies": [],
+          "dependency_of": 23,
+          "id": 27,
+          "input_index": 1,
+          "inputs": [
+            {
+              "logical_id": 250,
+              "loose": false,
+              "material": 3,
+              "token": -4,
+              "withdrawn": true
+            },
+            {
+              "logical_id": 252,
+              "loose": false,
+              "material": 6,
+              "token": -5,
+              "withdrawn": true
+            }
+          ],
+          "intent_priority": 0,
+          "loose_build_resource": false,
+          "owner_id": 770225215953,
+          "recipe_key": "forge.sword",
+          "required_material": 6,
+          "requirements": [
+            3,
+            6
+          ],
+          "resource_withdrawn": true,
+          "state": 1,
+          "station_id": 14,
+          "station_state": {
+            "construction_id": 239,
+            "id": 14,
+            "material": 2,
+            "materials": [
+              2,
+              2
+            ],
+            "rotation": 0
+          },
+          "target_cell": "(35, 41, 63)",
+          "type": 5
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [],
+        "owner_id": 0,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": false,
+        "state": 0,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      },
+      {
+        "automatic": true,
+        "consumed": false,
+        "delivered": [
+          3
+        ],
+        "delivered_positions": [
+          "(26.49999, 41.40088, 55.49958)"
+        ],
+        "delivered_resource_ids": [
+          250
+        ],
+        "dependencies": [],
+        "dependency_of": 23,
+        "id": 27,
+        "input_index": 1,
+        "inputs": [
+          {
+            "logical_id": 250,
+            "loose": false,
+            "material": 3,
+            "token": -4,
+            "withdrawn": true
+          },
+          {
+            "logical_id": 252,
+            "loose": false,
+            "material": 6,
+            "token": -5,
+            "withdrawn": true
+          }
+        ],
+        "intent_priority": 0,
+        "loose_build_resource": false,
+        "owner_id": 770225215953,
+        "recipe_key": "forge.sword",
+        "required_material": 6,
+        "requirements": [
+          3,
+          6
+        ],
+        "resource_withdrawn": true,
+        "state": 1,
+        "station_id": 14,
+        "station_state": {
+          "construction_id": 239,
+          "id": 14,
+          "material": 2,
+          "materials": [
+            2,
+            2
+          ],
+          "rotation": 0
+        },
+        "target_cell": "(35, 41, 63)",
+        "type": 5
+      }
+    ],
+    "time": 347.183333333346,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [
+        {
+          "code": "MATERIALS",
+          "missing": {
+            "7": 1
+          },
+          "task_id": 23,
+          "text": "Brak wolnego kompletu składników: 1 × miecz. Dostarcz materiały; zarezerwowane sztuki należą do innych zleceń."
+        }
+      ],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 1,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 7,
+        "cell": "(35, 40, 64)",
+        "id": 217,
+        "last_status": "SUPPLY_RACK: dostawa do zbrojowni: miecz.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(35, 40, 64)",
+          "(35, 40, 65)",
+          "(35, 41, 66)",
+          "(36, 40, 66)",
+          "(36, 41, 67)",
+          "(36, 40, 68)",
+          "(36, 40, 69)",
+          "(36, 40, 70)",
+          "(36, 40, 71)",
+          "(35, 40, 71)",
+          "(34, 40, 71)",
+          "(33, 41, 71)",
+          "(32, 40, 71)",
+          "(32, 40, 70)",
+          "(32, 40, 69)",
+          "(32, 40, 68)",
+          "(32, 41, 67)"
+        ],
+        "path_index": 1,
+        "position": "(27.5, 41.00088, 57.05009)",
+        "role": 0,
+        "segment_to": "(35, 40, 65)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "build_resource": "<WeakRef#-9223363778907727243>",
+          "build_resource_id": 154585271403,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependencies": [
+            26,
+            27
+          ],
+          "id": 23,
+          "input_index": 0,
+          "inputs": [
+            {
+              "logical_id": 253,
+              "loose": true,
+              "material": 7,
+              "resource": "<WeakRef#-9223363778907727243>",
+              "resource_generation": 6,
+              "resource_id": 154585271403,
+              "withdrawn": true
+            }
+          ],
+          "loose_build_resource": true,
+          "owner_id": 770225215953,
+          "rack": "<WeakRef#-9223365470839629203>",
+          "rack_id": 2983391664732,
+          "required_material": 7,
+          "requirements": [
+            7
+          ],
+          "resource_withdrawn": true,
+          "state": 1,
+          "target_cell": "(32, 41, 66)",
+          "type": 6
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "build_resource": "<WeakRef#-9223363778907727243>",
+        "build_resource_id": 154585271403,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [
+          {
+            "logical_id": 253,
+            "loose": true,
+            "material": 7,
+            "resource": "<WeakRef#-9223363778907727243>",
+            "resource_generation": 6,
+            "resource_id": 154585271403,
+            "withdrawn": true
+          }
+        ],
+        "loose_build_resource": true,
+        "owner_id": 770225215953,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": true,
+        "state": 1,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      }
+    ],
+    "time": 352.200000000008,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 0,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 7,
+        "cell": "(36, 41, 67)",
+        "id": 217,
+        "last_status": "SUPPLY_RACK: dostawa do zbrojowni: miecz.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(36, 41, 67)",
+          "(37, 41, 67)",
+          "(37, 41, 69)",
+          "(36, 40, 69)",
+          "(36, 40, 70)",
+          "(36, 40, 71)",
+          "(35, 40, 71)",
+          "(34, 40, 71)",
+          "(33, 41, 71)",
+          "(32, 40, 71)",
+          "(32, 40, 70)",
+          "(32, 40, 69)",
+          "(32, 40, 68)",
+          "(32, 41, 67)"
+        ],
+        "path_index": 1,
+        "position": "(28.675, 42.00088, 59.49715)",
+        "role": 0,
+        "segment_to": "(37, 41, 67)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "build_resource": "<WeakRef#-9223363778907727243>",
+          "build_resource_id": 154585271403,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependencies": [
+            26,
+            27
+          ],
+          "id": 23,
+          "input_index": 0,
+          "inputs": [
+            {
+              "logical_id": 253,
+              "loose": true,
+              "material": 7,
+              "resource": "<WeakRef#-9223363778907727243>",
+              "resource_generation": 6,
+              "resource_id": 154585271403,
+              "withdrawn": true
+            }
+          ],
+          "loose_build_resource": true,
+          "owner_id": 770225215953,
+          "rack": "<WeakRef#-9223365470839629203>",
+          "rack_id": 2983391664732,
+          "required_material": 7,
+          "requirements": [
+            7
+          ],
+          "resource_withdrawn": true,
+          "state": 1,
+          "target_cell": "(32, 41, 66)",
+          "type": 6
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "build_resource": "<WeakRef#-9223363778907727243>",
+        "build_resource_id": 154585271403,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [
+          {
+            "logical_id": 253,
+            "loose": true,
+            "material": 7,
+            "resource": "<WeakRef#-9223363778907727243>",
+            "resource_generation": 6,
+            "resource_id": 154585271403,
+            "withdrawn": true
+          }
+        ],
+        "loose_build_resource": true,
+        "owner_id": 770225215953,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": true,
+        "state": 1,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      }
+    ],
+    "time": 357.21666666667,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 0,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 7,
+        "cell": "(36, 40, 71)",
+        "id": 217,
+        "last_status": "SUPPLY_RACK: dostawa do zbrojowni: miecz.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(36, 41, 67)",
+          "(37, 41, 67)",
+          "(37, 41, 69)",
+          "(36, 40, 69)",
+          "(36, 40, 70)",
+          "(36, 40, 71)",
+          "(35, 40, 71)",
+          "(34, 40, 71)",
+          "(33, 41, 71)",
+          "(32, 40, 71)",
+          "(32, 40, 70)",
+          "(32, 40, 69)",
+          "(32, 40, 68)",
+          "(32, 41, 67)"
+        ],
+        "path_index": 6,
+        "position": "(27.89996, 41.00088, 63.49975)",
+        "role": 0,
+        "segment_to": "(35, 40, 71)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "build_resource": "<WeakRef#-9223363778907727243>",
+          "build_resource_id": 154585271403,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependencies": [
+            26,
+            27
+          ],
+          "id": 23,
+          "input_index": 0,
+          "inputs": [
+            {
+              "logical_id": 253,
+              "loose": true,
+              "material": 7,
+              "resource": "<WeakRef#-9223363778907727243>",
+              "resource_generation": 6,
+              "resource_id": 154585271403,
+              "withdrawn": true
+            }
+          ],
+          "loose_build_resource": true,
+          "owner_id": 770225215953,
+          "rack": "<WeakRef#-9223365470839629203>",
+          "rack_id": 2983391664732,
+          "required_material": 7,
+          "requirements": [
+            7
+          ],
+          "resource_withdrawn": true,
+          "state": 1,
+          "target_cell": "(32, 41, 66)",
+          "type": 6
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "build_resource": "<WeakRef#-9223363778907727243>",
+        "build_resource_id": 154585271403,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [
+          {
+            "logical_id": 253,
+            "loose": true,
+            "material": 7,
+            "resource": "<WeakRef#-9223363778907727243>",
+            "resource_generation": 6,
+            "resource_id": 154585271403,
+            "withdrawn": true
+          }
+        ],
+        "loose_build_resource": true,
+        "owner_id": 770225215953,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": true,
+        "state": 1,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      }
+    ],
+    "time": 362.233333333333,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 0,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": false,
+        "carried_material": 7,
+        "cell": "(32, 40, 69)",
+        "id": 217,
+        "last_status": "SUPPLY_RACK: dostawa do zbrojowni: miecz.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [
+          "(36, 41, 67)",
+          "(37, 41, 67)",
+          "(37, 41, 69)",
+          "(36, 40, 69)",
+          "(36, 40, 70)",
+          "(36, 40, 71)",
+          "(35, 40, 71)",
+          "(34, 40, 71)",
+          "(33, 41, 71)",
+          "(32, 40, 71)",
+          "(32, 40, 70)",
+          "(32, 40, 69)",
+          "(32, 40, 68)",
+          "(32, 41, 67)"
+        ],
+        "path_index": 12,
+        "position": "(24.5, 41.00088, 61.35051)",
+        "role": 0,
+        "segment_to": "(32, 40, 68)",
+        "state": "MOVING_TO_TASK",
+        "task": {
+          "build_resource": "<WeakRef#-9223363778907727243>",
+          "build_resource_id": 154585271403,
+          "consumed": false,
+          "delivered": [],
+          "delivered_positions": [],
+          "delivered_resource_ids": [],
+          "dependencies": [
+            26,
+            27
+          ],
+          "id": 23,
+          "input_index": 0,
+          "inputs": [
+            {
+              "logical_id": 253,
+              "loose": true,
+              "material": 7,
+              "resource": "<WeakRef#-9223363778907727243>",
+              "resource_generation": 6,
+              "resource_id": 154585271403,
+              "withdrawn": true
+            }
+          ],
+          "loose_build_resource": true,
+          "owner_id": 770225215953,
+          "rack": "<WeakRef#-9223365470839629203>",
+          "rack_id": 2983391664732,
+          "required_material": 7,
+          "requirements": [
+            7
+          ],
+          "resource_withdrawn": true,
+          "state": 1,
+          "target_cell": "(32, 41, 66)",
+          "type": 6
+        }
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [
+      {
+        "build_resource": "<WeakRef#-9223363778907727243>",
+        "build_resource_id": 154585271403,
+        "consumed": false,
+        "delivered": [],
+        "delivered_positions": [],
+        "delivered_resource_ids": [],
+        "dependencies": [
+          26,
+          27
+        ],
+        "id": 23,
+        "input_index": 0,
+        "inputs": [
+          {
+            "logical_id": 253,
+            "loose": true,
+            "material": 7,
+            "resource": "<WeakRef#-9223363778907727243>",
+            "resource_generation": 6,
+            "resource_id": 154585271403,
+            "withdrawn": true
+          }
+        ],
+        "loose_build_resource": true,
+        "owner_id": 770225215953,
+        "rack": "<WeakRef#-9223365470839629203>",
+        "rack_id": 2983391664732,
+        "required_material": 7,
+        "requirements": [
+          7
+        ],
+        "resource_withdrawn": true,
+        "state": 1,
+        "target_cell": "(32, 41, 66)",
+        "type": 6
+      }
+    ],
+    "time": 367.249999999995,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 0,
+        "reserved": 1
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(32, 41, 67)",
+        "id": 217,
+        "last_status": "Miecz dostarczony. Zbrojownia ma jedno wyposażenie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(24.5, 42.00088, 59.50351)",
+        "role": 0,
+        "segment_to": "(32, 41, 67)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [],
+    "time": 372.266666666657,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 0,
+        "reserved": 0
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(32, 41, 67)",
+        "id": 217,
+        "last_status": "Miecz dostarczony. Zbrojownia ma jedno wyposażenie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(24.5, 42.00088, 59.50351)",
+        "role": 0,
+        "segment_to": "(32, 41, 67)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [],
+    "time": 377.283333333319,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 0,
+        "reserved": 0
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(32, 41, 67)",
+        "id": 217,
+        "last_status": "Miecz dostarczony. Zbrojownia ma jedno wyposażenie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(24.5, 42.00088, 59.50351)",
+        "role": 0,
+        "segment_to": "(32, 41, 67)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [],
+    "time": 382.299999999981,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 0,
+        "reserved": 0
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(32, 41, 67)",
+        "id": 217,
+        "last_status": "Miecz dostarczony. Zbrojownia ma jedno wyposażenie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(24.5, 42.00088, 59.50351)",
+        "role": 0,
+        "segment_to": "(32, 41, 67)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [],
+    "time": 387.316666666643,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 0,
+        "reserved": 0
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  },
+  {
+    "actors": [
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(39, 40, 63)",
+        "id": 218,
+        "last_status": "GUARDING: brak celu. Pilnuję okolicy.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 17,
+        "position": "(31.5, 41.0, 55.5)",
+        "role": 1,
+        "segment_to": "(39, 40, 63)",
+        "state": "GUARDING",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(33, 41, 69)",
+        "id": 215,
+        "last_status": "Surowiec odłożony w magazynie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 9,
+        "position": "(25.5, 42.00081, 61.5)",
+        "role": 0,
+        "segment_to": "(33, 41, 69)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(36, 40, 68)",
+        "id": 216,
+        "last_status": "Cel osiągnięty: (36, 40, 68)",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 3,
+        "position": "(28.49999, 41.0002, 60.5)",
+        "role": 0,
+        "segment_to": "(36, 40, 68)",
+        "state": "IDLE",
+        "task": {}
+      },
+      {
+        "at_anchor": true,
+        "carried_material": 0,
+        "cell": "(32, 41, 67)",
+        "id": 217,
+        "last_status": "Miecz dostarczony. Zbrojownia ma jedno wyposażenie.",
+        "marker_id": 0,
+        "marker_navigation_waiting": false,
+        "marker_pending": false,
+        "marker_task_id": -1,
+        "path": [],
+        "path_index": 14,
+        "position": "(24.5, 42.00088, 59.50351)",
+        "role": 0,
+        "segment_to": "(32, 41, 67)",
+        "state": "IDLE",
+        "task": {}
+      }
+    ],
+    "label": "parallel-timeout",
+    "navigation_pending": false,
+    "targets": [
+      {
+        "cell": "(36, 40, 61)",
+        "material": 3
+      },
+      {
+        "cell": "(30, 40, 65)",
+        "material": 0
+      }
+    ],
+    "tasks": [],
+    "time": 390.349999999974,
+    "work": {
+      "capacity": {
+        "1": false,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": false,
+        "6": true,
+        "7": false,
+        "208": false,
+        "209": false,
+        "210": false,
+        "211": false,
+        "212": false,
+        "213": false,
+        "214": false,
+        "215": false,
+        "216": false,
+        "217": false,
+        "218": false,
+        "219": false,
+        "220": false,
+        "221": false,
+        "222": false,
+        "223": false,
+        "224": false,
+        "225": false,
+        "226": false,
+        "227": false
+      },
+      "loose": {},
+      "moving": {},
+      "pending_reasons": [],
+      "queue_counts": {
+        "inactive": 0,
+        "pending": 0,
+        "reserved": 0
+      },
+      "stored": {
+        "6": 1
+      },
+      "warehouse": true
+    }
+  }
+]

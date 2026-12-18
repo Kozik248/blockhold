@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "manifest_sha256": "c25ace2c32c3f4cfce999634d720cb2580309c103ddff7dca38431f57b4ba59a",
+  "checks": {
+    "headless": 608,
+    "gpu": 649
+  },
+  "reviewed_frame": "output/builds/windows/windows-invasion-guide/evidence/smoke-gpu/exported-training-guide.png",
+  "frame_sha256": "56328c5bc43039d7c143f49d737fbb625d982a7c2fa974b968f504ffeb63777b",
+  "zip_sha256": "2a3f9b1f1955821de324e870885edca6946299c10e34b4dce2d3684d7f571d97"
+}

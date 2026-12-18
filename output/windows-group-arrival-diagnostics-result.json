@@ -1,0 +1,42 @@
+{
+  "completed": true,
+  "manifest": "output/builds/windows/windows-group-arrival-diagnostics/build-manifest.json",
+  "manifest_sha256": "fe3fcfa4fb9ada3382b10e56ab7cfcdd6345d502b596d1910be539f7c6e2ea87",
+  "reports": {
+    "headless": {
+      "checks": 607,
+      "movement": {
+        "actors": 50,
+        "arrived": 50,
+        "exact_ids_and_positions": true,
+        "peak_access_nodes": 128,
+        "peak_group_queries": 8,
+        "pending_and_moving_file_save_load": true,
+        "physics_frames": 4936,
+        "scope": "Controlled runtime flat24x24 scene with production capsules, commands, file SaveLoad and actual movement. No funding, battle, reference balance or full M7 FPS acceptance.",
+        "time_scale": 1.0,
+        "unfinished": [],
+        "wall_msec": 84496
+      },
+      "sha256": "1dae2297cb5a8958911f213797bcb1d8a34e4a6202da4769aa088d8e2c70312e"
+    },
+    "gpu": {
+      "checks": 647,
+      "movement": {
+        "actors": 50,
+        "arrived": 50,
+        "exact_ids_and_positions": true,
+        "peak_access_nodes": 128,
+        "peak_group_queries": 8,
+        "pending_and_moving_file_save_load": true,
+        "physics_frames": 4939,
+        "scope": "Controlled runtime flat24x24 scene with production capsules, commands, file SaveLoad and actual movement. No funding, battle, reference balance or full M7 FPS acceptance.",
+        "time_scale": 1.0,
+        "unfinished": [],
+        "wall_msec": 84311
+      },
+      "sha256": "329cb8ec93392b4ec1947ebf93d39b2c5c03109fc8f2834ae2a71794eebb5941"
+    }
+  },
+  "earlier_comparison": "output/reset51-windows-sandbox-guide-gpu-comparison.json"
+}

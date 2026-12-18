@@ -1,0 +1,8 @@
+Waiting for the shared GPU regression desktop lock...
+PASS [1/3] equipping_traffic_render_test.gd (20,09s)
+PASS [2/3] idle_return_rearm_render_test.gd (28,54s)
+PASS [3/3] military_traffic_siding_render_test.gd (29,12s)
+PREPARED=D:\GoDot\blockhold\.godot\solo-dec18-stand2\.godot\natural-training\solo-dec18-gpu42
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+RESULT=D:\GoDot\blockhold\.godot\solo-dec18-stand2\.godot\natural-training\solo-dec18-gpu42\output\result.json
+END Training gpu exit=0

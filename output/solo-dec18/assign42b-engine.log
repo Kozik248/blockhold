@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+ASSIGN (26, 40, 63) actor 243 at (31, 40, 63) state IDLE accepted 1 reason executed
+ASSIGN (26, 40, 62) actor 243 at (26, 40, 62) state MARKER_WAITING accepted 1 reason executed
+ASSIGN (26, 39, 62) actor 243 at (26, 39, 63) state MARKER_WAITING accepted 1 reason executed
+ASSIGN (27, 40, 64) actor 243 at (30, 40, 63) state IDLE accepted 1 reason executed
+ASSIGN (28, 40, 64) actor 243 at (28, 40, 64) state MARKER_WAITING accepted 1 reason executed
+ASSIGN (28, 39, 64) actor 243 at (27, 39, 64) state MARKER_WAITING accepted 1 reason executed
+ASSIGN (29, 39, 64) actor 243 at (28, 38, 64) state IDLE accepted 1 reason executed
+ASSIGN (32, 41, 66) actor 243 at (32, 40, 65) state IDLE accepted 1 reason executed
+FAIL: seed 42 ordinary rack demand produces and supplies paid sword from natural ore and plank
+Probe end false

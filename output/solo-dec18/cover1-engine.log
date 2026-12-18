@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+FAIL: seed 12345.0 reinforcement physically equips its paid sword
+FAIL: seed 12345.0 ordinary group guard remains active for actual default waves
+FAIL: seed 12345.0 all three ordinary default waves are actually defeated without debug grants
+FAIL: natural Invasion three-knight playtest (44 checks,3 failures; outcome=DEFEAT; first_defender=true)

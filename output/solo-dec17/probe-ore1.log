@@ -1,0 +1,73 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+TRACE 0.0 restored cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=IDLE marker=248 pending=false task=-1
+START 272.000000000081 false 0 3 3
+TRACE 0.0 step cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=IDLE marker=248 pending=false task=-1
+TRACE 0.13 Idę do (35, 40, 61). LPM na schodek przerywa drogę. cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 0.13 Flaga: idę kopać (36, 40, 61), od góry strefy. cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 0.13 step cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 2.02 step cell=(33, 40, 67) next=(32, 41, 67) pos=(33.49999, 41.90104, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 3.02 step cell=(32, 41, 67) next=(32, 40, 68) pos=(32.50193, 42.00088, 67.92491) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 4.02 step cell=(32, 41, 67) next=(32, 40, 68) pos=(32.50001, 41.05019, 68.49876) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 5.02 step cell=(32, 40, 69) next=(32, 40, 69) pos=(32.5, 41.00088, 69.49976) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 6.02 step cell=(32, 40, 69) next=(31, 41, 69) pos=(32.5, 41.97604, 69.49999) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 7.02 step cell=(31, 41, 69) next=(29, 41, 69) pos=(31.0181, 42.12135, 69.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 8.02 step cell=(31, 41, 69) next=(29, 41, 69) pos=(29.56178, 42.01519, 69.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 9.02 step cell=(29, 41, 69) next=(29, 41, 67) pos=(29.5, 42.15863, 68.14135) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 10.02 step cell=(29, 41, 67) next=(28, 41, 67) pos=(28.67501, 42.00088, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 10.33 Droga przerwana — ruch anulowany. cell=(28, 41, 67) next=(28, 41, 65) pos=(28.50003, 42.06744, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 10.33 Droga przerwana — ruch anulowany. cell=(28, 41, 67) next=(28, 41, 65) pos=(28.50003, 42.06744, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 10.33 Utrata podłoża — spadam i porzucam zadanie. cell=(28, 41, 67) next=(28, 41, 65) pos=(28.50003, 42.06744, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 10.33 step cell=(28, 41, 67) next=(28, 41, 65) pos=(28.50003, 42.06472, 67.23312) state=FALLING marker=0 pending=false task=-1
+TRACE 10.43 Wylądowałem na (28, 41, 67). Wracam do działania. cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 10.43 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 13.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 14.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 15.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 16.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 17.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 18.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 19.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 20.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 21.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 22.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 23.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 24.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 25.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 26.02 step cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.00074, 67.23312) state=IDLE marker=0 pending=false task=-1
+TRACE 26.13 Idę do (31, 40, 64). LPM na schodek przerywa drogę. cell=(28, 41, 67) next=(28, 41, 65) pos=(28.50003, 42.00074, 67.23312) state=MOVING_TO_TASK marker=0 pending=false task=10
+TRACE 26.13 MOVING_TO_TASK: HAUL cell=(28, 41, 67) next=(28, 41, 65) pos=(28.50003, 42.00074, 67.23312) state=MOVING_TO_TASK marker=0 pending=false task=10
+TRACE 26.13 step cell=(28, 41, 67) next=(28, 41, 65) pos=(28.50003, 42.00882, 67.20939) state=MOVING_TO_TASK marker=0 pending=false task=10
+TRACE 28.02 step cell=(29, 41, 65) next=(31, 40, 65) pos=(29.52425, 42.00693, 65.5) state=MOVING_TO_TASK marker=0 pending=false task=10
+TRACE 29.02 step cell=(29, 41, 65) next=(31, 40, 65) pos=(30.80813, 41.85924, 65.5) state=MOVING_TO_TASK marker=0 pending=false task=10
+TRACE 30.02 step cell=(31, 40, 65) next=(31, 40, 64) pos=(31.5, 41.00088, 65.12508) state=MOVING_TO_TASK marker=0 pending=false task=10
+TRACE 30.43 Cel osiągnięty: (31, 40, 64) cell=(31, 40, 64) next=(31, 40, 64) pos=(31.5, 41.00088, 64.50021) state=MOVING_TO_TASK marker=0 pending=false task=10
+TRACE 30.45 Idę do (33, 41, 69). LPM na schodek przerywa drogę. cell=(31, 40, 64) next=(31, 40, 65) pos=(31.5, 41.00088, 64.50021) state=HAULING marker=0 pending=false task=-1
+TRACE 30.45 HAULING: niosę surowiec do magazynu. cell=(31, 40, 64) next=(31, 40, 65) pos=(31.5, 41.00088, 64.50021) state=HAULING marker=0 pending=false task=-1
+TRACE 30.45 step cell=(31, 40, 64) next=(31, 40, 65) pos=(31.5, 41.00088, 64.52521) state=HAULING marker=0 pending=false task=-1
+TRACE 32.02 step cell=(31, 40, 65) next=(29, 41, 65) pos=(30.64064, 42.07432, 65.49998) state=HAULING marker=0 pending=false task=-1
+TRACE 33.02 step cell=(29, 41, 65) next=(28, 41, 65) pos=(29.275, 42.00088, 65.5) state=HAULING marker=0 pending=false task=-1
+TRACE 34.02 step cell=(28, 41, 65) next=(28, 41, 67) pos=(28.50001, 42.17614, 66.2036) state=HAULING marker=0 pending=false task=-1
+TRACE 35.02 step cell=(28, 41, 67) next=(29, 41, 67) pos=(28.65, 42.00088, 67.49998) state=HAULING marker=0 pending=false task=-1
+TRACE 36.02 step cell=(29, 41, 67) next=(29, 41, 69) pos=(29.49998, 42.15801, 68.13081) state=HAULING marker=0 pending=false task=-1
+TRACE 37.02 step cell=(29, 41, 69) next=(31, 41, 69) pos=(29.57287, 42.01867, 69.5) state=HAULING marker=0 pending=false task=-1
+TRACE 38.02 step cell=(29, 41, 69) next=(31, 41, 69) pos=(31.02851, 42.11662, 69.5) state=HAULING marker=0 pending=false task=-1
+TRACE 39.02 step cell=(31, 41, 69) next=(33, 41, 69) pos=(32.47035, 42.24261, 69.5) state=HAULING marker=0 pending=false task=-1
+TRACE 39.73 Cel osiągnięty: (33, 41, 69) cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=HAULING marker=0 pending=false task=-1
+TRACE 39.75 Surowiec odłożony w magazynie. cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 39.75 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 41.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 42.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 43.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 44.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 45.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 46.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 47.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 48.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 49.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 50.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 51.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 52.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 53.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+TRACE 54.02 step cell=(33, 41, 69) next=(33, 41, 69) pos=(33.5, 42.00081, 69.5) state=IDLE marker=0 pending=false task=-1
+RESULT 327.016666666698 3 0

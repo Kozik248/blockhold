@@ -1,0 +1,38 @@
+{
+  "completed_waves": 1,
+  "original_invalid_attempt": "output/run-error.log",
+  "outcome": "DEFEAT",
+  "sha256": {
+    "output/retry-engine.log": "BAB8BAFC7720C0FD31C831BD2E3EF8771611E15BAEAEE449024A5FA7573FB3EF",
+    "diagnostics/before-guard.var": "AE3B80F4631C363489E4E43925E5435B71D769A54EA4A13F4E876AFD54FD8506",
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "B649E0621A65D5AC94C272B55E733C0F1D9847887C5DC6C37EE7FE6C158B644A",
+    "output/crystal-group.json": "1BD96C974A8B48C14E95BF53AADD760D4EFA6967B2D34E68C8C6E6EC5D6AC811",
+    "diagnostics/crystal-group.gd": "B6F3B290E4EFB33DFBEB681394F601F14DC8FEA8CE6AE7A5C64E707CB8EF1B9E",
+    "output/natural-invasion-final.var": "BCF030E319239DDE242E0CCEFBD3594CB09647C66543BF274C4C3C73B7CC90C8"
+  },
+  "completed": true,
+  "defeated": 3,
+  "scope": "CPU historical paid first-knight checkpoint on Dec09 runtime snapshot, three earned knights assigned distinct reachable crystal-near Defend anchors",
+  "failures": 1,
+  "checks": 45,
+  "orders": [
+    {
+      "actor": 215,
+      "cell": "(33, 40, 63)",
+      "seconds": 419.799999999947
+    },
+    {
+      "actor": 216,
+      "cell": "(33, 40, 62)",
+      "seconds": 419.799999999947
+    },
+    {
+      "actor": 219,
+      "cell": "(32, 40, 63)",
+      "seconds": 419.799999999947
+    }
+  ],
+  "root": "D:\\GoDot\\blockhold\\.godot\\standard-crystal-group-dec09",
+  "initialization": "Explicit Standard start before restoring historical checkpoint; dedicated APPDATA and LOCALAPPDATA",
+  "elapsed_game_seconds": 547.99999999983
+}

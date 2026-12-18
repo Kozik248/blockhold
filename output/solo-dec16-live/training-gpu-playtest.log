@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1650
+
+FAIL: seed 12345 real parallel extra ore excavation completes
+FAIL: seed 12345 all four originally paid defenders were verified in ordinary Defend before terminal result
+FAIL: seed 12345 all authored training waves actually defeated without debug grants
+FAIL: authored training fresh four-knight playtest (143 checks,3 failures; outcome=DEFEAT; first_defender=true)

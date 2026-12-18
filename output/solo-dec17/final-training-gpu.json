@@ -1,0 +1,4724 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "checks": 199,
+  "failures": 0,
+  "active": {
+    "army_target": 4,
+    "army_target_achieved": true,
+    "carpenter": "(32, 41, 63)",
+    "commander_attempts": [
+      {
+        "after": [
+          {
+            "id": 215,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 482,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 216,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 482,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 217,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 482,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 218,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 482,
+              "version": 1
+            },
+            "state": "IDLE"
+          }
+        ],
+        "before": [
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(39, 41, 62)",
+            "health": 100.0,
+            "id": 215,
+            "moving": false,
+            "order": {
+              "cell": "(39, 41, 62)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(39, 41, 62)",
+            "state": "GUARDING"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(39, 41, 64)",
+            "health": 100.0,
+            "id": 216,
+            "moving": true,
+            "order": {
+              "cell": "(39, 40, 63)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(39, 41, 64)",
+            "state": "DIRECT_MOVE"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(38, 41, 64)",
+            "health": 100.0,
+            "id": 217,
+            "moving": true,
+            "order": {
+              "cell": "(39, 41, 64)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(38, 41, 64)",
+            "state": "DIRECT_MOVE"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(39, 40, 63)",
+            "health": 100.0,
+            "id": 218,
+            "moving": true,
+            "order": {
+              "cell": "(40, 41, 62)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(39, 40, 63)",
+            "state": "DIRECT_MOVE"
+          }
+        ],
+        "ids": [
+          215,
+          216,
+          217,
+          218
+        ],
+        "pending_before": false,
+        "reply": {
+          "accepted": 4,
+          "reason": "executed"
+        },
+        "synchronous_statuses": [
+          {
+            "id": 215,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 215,
+            "message": "Cel osi\u0105gni\u0119ty: (39, 41, 62)"
+          },
+          {
+            "id": 215,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 216,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 216,
+            "message": "Cel osi\u0105gni\u0119ty: (39, 41, 64)"
+          },
+          {
+            "id": 216,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 217,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 217,
+            "message": "Cel osi\u0105gni\u0119ty: (38, 41, 64)"
+          },
+          {
+            "id": 217,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 218,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 218,
+            "message": "Cel osi\u0105gni\u0119ty: (39, 40, 63)"
+          },
+          {
+            "id": 218,
+            "message": "STOP: czekam na nowy rozkaz."
+          }
+        ],
+        "target_at_anchor": false,
+        "target_cell": "(47, 40, 65)",
+        "target_id": 482,
+        "target_position": "(38.75843, 41.00088, 57.5)",
+        "target_segment_to": "(46, 40, 65)",
+        "time": 966.34999999945
+      },
+      {
+        "after": [
+          {
+            "id": 215,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 484,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 216,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 484,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 217,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 484,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 218,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 484,
+              "version": 1
+            },
+            "state": "IDLE"
+          }
+        ],
+        "before": [
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(39, 41, 64)",
+            "health": 100.0,
+            "id": 215,
+            "moving": false,
+            "order": {
+              "cell": "(39, 41, 64)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(39, 41, 64)",
+            "state": "GUARDING"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(39, 41, 62)",
+            "health": 40.0,
+            "id": 216,
+            "moving": false,
+            "order": {
+              "cell": "(39, 41, 62)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(39, 41, 62)",
+            "state": "GUARDING"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(39, 40, 63)",
+            "health": 100.0,
+            "id": 217,
+            "moving": false,
+            "order": {
+              "cell": "(39, 40, 63)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(39, 40, 63)",
+            "state": "GUARDING"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(38, 41, 62)",
+            "health": 100.0,
+            "id": 218,
+            "moving": false,
+            "order": {
+              "cell": "(38, 41, 62)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(38, 41, 62)",
+            "state": "GUARDING"
+          }
+        ],
+        "ids": [
+          215,
+          216,
+          217,
+          218
+        ],
+        "pending_before": false,
+        "reply": {
+          "accepted": 4,
+          "reason": "executed"
+        },
+        "synchronous_statuses": [
+          {
+            "id": 215,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 215,
+            "message": "Cel osi\u0105gni\u0119ty: (39, 41, 64)"
+          },
+          {
+            "id": 215,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 216,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 216,
+            "message": "Cel osi\u0105gni\u0119ty: (39, 41, 62)"
+          },
+          {
+            "id": 216,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 217,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 217,
+            "message": "Cel osi\u0105gni\u0119ty: (39, 40, 63)"
+          },
+          {
+            "id": 217,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 218,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 218,
+            "message": "Cel osi\u0105gni\u0119ty: (38, 41, 62)"
+          },
+          {
+            "id": 218,
+            "message": "STOP: czekam na nowy rozkaz."
+          }
+        ],
+        "target_at_anchor": false,
+        "target_cell": "(47, 40, 65)",
+        "target_id": 484,
+        "target_position": "(39.27855, 41.00088, 57.5)",
+        "target_segment_to": "(46, 40, 65)",
+        "time": 1130.13333333263
+      },
+      {
+        "after": [
+          {
+            "id": 215,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 485,
+              "version": 1
+            },
+            "state": "DIRECT_MOVE"
+          },
+          {
+            "id": 216,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 485,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 217,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 485,
+              "version": 1
+            },
+            "state": "DIRECT_MOVE"
+          },
+          {
+            "id": 218,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 485,
+              "version": 1
+            },
+            "state": "DIRECT_MOVE"
+          }
+        ],
+        "before": [
+          {
+            "alive": true,
+            "at_anchor": false,
+            "cell": "(43, 41, 64)",
+            "health": 40.0,
+            "id": 215,
+            "moving": false,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 0,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(44, 40, 64)",
+            "state": "GUARDING"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(44, 40, 63)",
+            "health": 40.0,
+            "id": 216,
+            "moving": false,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 0,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(44, 40, 63)",
+            "state": "GUARDING"
+          },
+          {
+            "alive": true,
+            "at_anchor": false,
+            "cell": "(41, 41, 66)",
+            "health": 100.0,
+            "id": 217,
+            "moving": true,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 484,
+              "version": 1
+            },
+            "segment_to": "(43, 41, 66)",
+            "state": "INTERCEPTING"
+          },
+          {
+            "alive": true,
+            "at_anchor": false,
+            "cell": "(41, 41, 64)",
+            "health": 100.0,
+            "id": 218,
+            "moving": true,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 0,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(41, 40, 65)",
+            "state": "INTERCEPTING"
+          }
+        ],
+        "ids": [
+          215,
+          216,
+          217,
+          218
+        ],
+        "pending_before": false,
+        "reply": {
+          "accepted": 4,
+          "reason": "executed"
+        },
+        "synchronous_statuses": [
+          {
+            "id": 215,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 215,
+            "message": "Id\u0119 do (44, 40, 64). LPM na schodek przerywa drog\u0119."
+          },
+          {
+            "id": 215,
+            "message": "DIRECT_MOVE: id\u0119 do (44, 40, 64)."
+          },
+          {
+            "id": 215,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 216,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 216,
+            "message": "Cel osi\u0105gni\u0119ty: (44, 40, 63)"
+          },
+          {
+            "id": 216,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 217,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 217,
+            "message": "Id\u0119 do (43, 41, 66). LPM na schodek przerywa drog\u0119."
+          },
+          {
+            "id": 217,
+            "message": "DIRECT_MOVE: id\u0119 do (43, 41, 66)."
+          },
+          {
+            "id": 217,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 218,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 218,
+            "message": "Id\u0119 do (41, 40, 65). LPM na schodek przerywa drog\u0119."
+          },
+          {
+            "id": 218,
+            "message": "DIRECT_MOVE: id\u0119 do (41, 40, 65)."
+          },
+          {
+            "id": 218,
+            "message": "STOP: czekam na nowy rozkaz."
+          }
+        ],
+        "target_at_anchor": false,
+        "target_cell": "(43, 40, 65)",
+        "target_id": 485,
+        "target_position": "(35.45784, 41.00088, 57.5)",
+        "target_segment_to": "(42, 40, 65)",
+        "time": 1139.43333333263
+      },
+      {
+        "after": [
+          {
+            "id": 215,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 488,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 216,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 488,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 217,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 488,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 218,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 488,
+              "version": 1
+            },
+            "state": "IDLE"
+          }
+        ],
+        "before": [
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(39, 41, 62)",
+            "health": 40.0,
+            "id": 215,
+            "moving": false,
+            "order": {
+              "cell": "(39, 41, 62)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(39, 41, 62)",
+            "state": "GUARDING"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(39, 41, 64)",
+            "health": 40.0,
+            "id": 216,
+            "moving": false,
+            "order": {
+              "cell": "(39, 41, 64)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(39, 41, 64)",
+            "state": "GUARDING"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(39, 40, 63)",
+            "health": 40.0,
+            "id": 217,
+            "moving": false,
+            "order": {
+              "cell": "(39, 40, 63)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(39, 40, 63)",
+            "state": "GUARDING"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(38, 41, 62)",
+            "health": 100.0,
+            "id": 218,
+            "moving": false,
+            "order": {
+              "cell": "(38, 41, 62)",
+              "kind": 3,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(38, 41, 62)",
+            "state": "GUARDING"
+          }
+        ],
+        "ids": [
+          215,
+          216,
+          217,
+          218
+        ],
+        "pending_before": false,
+        "reply": {
+          "accepted": 4,
+          "reason": "executed"
+        },
+        "synchronous_statuses": [
+          {
+            "id": 215,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 215,
+            "message": "Cel osi\u0105gni\u0119ty: (39, 41, 62)"
+          },
+          {
+            "id": 215,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 216,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 216,
+            "message": "Cel osi\u0105gni\u0119ty: (39, 41, 64)"
+          },
+          {
+            "id": 216,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 217,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 217,
+            "message": "Cel osi\u0105gni\u0119ty: (39, 40, 63)"
+          },
+          {
+            "id": 217,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 218,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 218,
+            "message": "Cel osi\u0105gni\u0119ty: (38, 41, 62)"
+          },
+          {
+            "id": 218,
+            "message": "STOP: czekam na nowy rozkaz."
+          }
+        ],
+        "target_at_anchor": false,
+        "target_cell": "(47, 40, 65)",
+        "target_id": 488,
+        "target_position": "(38.81845, 41.00088, 57.5)",
+        "target_segment_to": "(46, 40, 65)",
+        "time": 1301.14999999915
+      },
+      {
+        "after": [
+          {
+            "id": 215,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 489,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 217,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 489,
+              "version": 1
+            },
+            "state": "DIRECT_MOVE"
+          },
+          {
+            "id": 218,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 489,
+              "version": 1
+            },
+            "state": "DIRECT_MOVE"
+          }
+        ],
+        "before": [
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(42, 40, 65)",
+            "health": 40.0,
+            "id": 215,
+            "moving": false,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 0,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(42, 40, 65)",
+            "state": "IN_COMBAT"
+          },
+          {
+            "alive": true,
+            "at_anchor": false,
+            "cell": "(41, 40, 65)",
+            "health": 20.0,
+            "id": 217,
+            "moving": true,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 0,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(41, 41, 66)",
+            "state": "INTERCEPTING"
+          },
+          {
+            "alive": true,
+            "at_anchor": false,
+            "cell": "(43, 40, 65)",
+            "health": 80.0,
+            "id": 218,
+            "moving": false,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 0,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(43, 41, 64)",
+            "state": "IN_COMBAT"
+          }
+        ],
+        "ids": [
+          215,
+          217,
+          218
+        ],
+        "pending_before": false,
+        "reply": {
+          "accepted": 3,
+          "reason": "executed"
+        },
+        "synchronous_statuses": [
+          {
+            "id": 215,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 215,
+            "message": "Cel osi\u0105gni\u0119ty: (42, 40, 65)"
+          },
+          {
+            "id": 215,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 217,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 217,
+            "message": "Id\u0119 do (41, 41, 66). LPM na schodek przerywa drog\u0119."
+          },
+          {
+            "id": 217,
+            "message": "DIRECT_MOVE: id\u0119 do (41, 41, 66)."
+          },
+          {
+            "id": 217,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 218,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 218,
+            "message": "Id\u0119 do (43, 41, 64). LPM na schodek przerywa drog\u0119."
+          },
+          {
+            "id": 218,
+            "message": "DIRECT_MOVE: id\u0119 do (43, 41, 64)."
+          },
+          {
+            "id": 218,
+            "message": "STOP: czekam na nowy rozkaz."
+          }
+        ],
+        "target_at_anchor": false,
+        "target_cell": "(43, 40, 65)",
+        "target_id": 489,
+        "target_position": "(35.45784, 41.00088, 57.5)",
+        "target_segment_to": "(42, 40, 65)",
+        "time": 1311.48333333247
+      },
+      {
+        "after": [
+          {
+            "id": 215,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 490,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 217,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 490,
+              "version": 1
+            },
+            "state": "IDLE"
+          },
+          {
+            "id": 218,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 4,
+              "target_id": 490,
+              "version": 1
+            },
+            "state": "IDLE"
+          }
+        ],
+        "before": [
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(42, 40, 65)",
+            "health": 40.0,
+            "id": 215,
+            "moving": false,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 0,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(42, 40, 65)",
+            "state": "IN_COMBAT"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(43, 41, 66)",
+            "health": 20.0,
+            "id": 217,
+            "moving": false,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 0,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(43, 41, 66)",
+            "state": "IN_COMBAT"
+          },
+          {
+            "alive": true,
+            "at_anchor": true,
+            "cell": "(43, 41, 64)",
+            "health": 60.0,
+            "id": 218,
+            "moving": false,
+            "order": {
+              "cell": "(0, 0, 0)",
+              "kind": 0,
+              "target_id": 0,
+              "version": 1
+            },
+            "segment_to": "(43, 41, 64)",
+            "state": "IN_COMBAT"
+          }
+        ],
+        "ids": [
+          215,
+          217,
+          218
+        ],
+        "pending_before": false,
+        "reply": {
+          "accepted": 3,
+          "reason": "executed"
+        },
+        "synchronous_statuses": [
+          {
+            "id": 215,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 215,
+            "message": "Cel osi\u0105gni\u0119ty: (42, 40, 65)"
+          },
+          {
+            "id": 215,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 217,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 217,
+            "message": "Cel osi\u0105gni\u0119ty: (43, 41, 66)"
+          },
+          {
+            "id": 217,
+            "message": "STOP: czekam na nowy rozkaz."
+          },
+          {
+            "id": 218,
+            "message": "Rozkaz gracza \u2014 przerywam prac\u0119 i odk\u0142adam \u0142adunek."
+          },
+          {
+            "id": 218,
+            "message": "Cel osi\u0105gni\u0119ty: (43, 41, 64)"
+          },
+          {
+            "id": 218,
+            "message": "STOP: czekam na nowy rozkaz."
+          }
+        ],
+        "target_at_anchor": false,
+        "target_cell": "(43, 40, 65)",
+        "target_id": 490,
+        "target_position": "(35.45784, 41.00088, 57.5)",
+        "target_segment_to": "(42, 40, 65)",
+        "time": 1315.09999999913
+      }
+    ],
+    "commander_orders": [
+      {
+        "accepted": 4,
+        "actor_ids": [
+          215,
+          216,
+          217,
+          218
+        ],
+        "enemy_health": 80.0,
+        "observed_by": 215,
+        "target_id": 482,
+        "target_position": "(38.75843, 41.00088, 57.5)",
+        "time": 966.34999999945
+      },
+      {
+        "accepted": 4,
+        "actor_ids": [
+          215,
+          216,
+          217,
+          218
+        ],
+        "enemy_health": 80.0,
+        "observed_by": 215,
+        "target_id": 484,
+        "target_position": "(39.27855, 41.00088, 57.5)",
+        "time": 1130.13333333263
+      },
+      {
+        "accepted": 4,
+        "actor_ids": [
+          215,
+          216,
+          217,
+          218
+        ],
+        "enemy_health": 80.0,
+        "observed_by": 215,
+        "target_id": 485,
+        "target_position": "(35.45784, 41.00088, 57.5)",
+        "time": 1139.43333333263
+      },
+      {
+        "accepted": 4,
+        "actor_ids": [
+          215,
+          216,
+          217,
+          218
+        ],
+        "enemy_health": 80.0,
+        "observed_by": 215,
+        "target_id": 488,
+        "target_position": "(38.81845, 41.00088, 57.5)",
+        "time": 1301.14999999915
+      },
+      {
+        "accepted": 3,
+        "actor_ids": [
+          215,
+          217,
+          218
+        ],
+        "enemy_health": 80.0,
+        "observed_by": 215,
+        "target_id": 489,
+        "target_position": "(35.45784, 41.00088, 57.5)",
+        "time": 1311.48333333247
+      },
+      {
+        "accepted": 3,
+        "actor_ids": [
+          215,
+          217,
+          218
+        ],
+        "enemy_health": 80.0,
+        "observed_by": 215,
+        "target_id": 490,
+        "target_position": "(35.45784, 41.00088, 57.5)",
+        "time": 1315.09999999913
+      }
+    ],
+    "commander_strategy": "coverage_aware_Defend_plus_explicit_visible_group_Attack",
+    "completed": true,
+    "completed_waves": 3,
+    "crystal_health": 100,
+    "default_break": 90.0,
+    "default_preparation": 900.0,
+    "default_wave_counts": [
+      1,
+      2,
+      3
+    ],
+    "defense_strategy": "six_cell_frontline_plus_explicit_visible_group_Attack",
+    "elapsed_game_seconds": 1318.14999999913,
+    "extra_army_completed": true,
+    "first_defender_completed": true,
+    "first_defender_game_seconds": 264.716666666755,
+    "first_plank_game_seconds": 43.6333333333321,
+    "forge": "(35, 41, 63)",
+    "fourth_ore_target": "(30, 40, 66)",
+    "front_defenders_verified": {
+      "215": 254,
+      "216": 255,
+      "217": 265,
+      "218": 246
+    },
+    "front_guard_goal": "(39, 40, 63)",
+    "frontline_crystal_distances": [
+      6.1644139289856,
+      6.1644139289856,
+      6.0,
+      5.1961522102356
+    ],
+    "gpu_captures": {
+      "paid-army": "captured",
+      "third-wave": "captured"
+    },
+    "group_guard_cells": [
+      "(39, 41, 62)",
+      "(39, 41, 64)",
+      "(39, 40, 63)",
+      "(38, 41, 62)"
+    ],
+    "initial_remaining_log_ids": [
+      220,
+      222
+    ],
+    "last_reinforcement_time": 413.049999999953,
+    "logs": 2,
+    "map_layout": "siege.v1",
+    "mid_army_load_completed": true,
+    "mine_results": [
+      {
+        "actor_cell": "(27, 40, 63)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(27, 40, 64)"
+      },
+      {
+        "actor_cell": "(27, 40, 62)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(27, 40, 63)"
+      },
+      {
+        "actor_cell": "(27, 39, 64)",
+        "carried_material": 0,
+        "material_before": 2,
+        "target": "(27, 39, 63)"
+      },
+      {
+        "actor_cell": "(24, 40, 63)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(25, 40, 63)"
+      },
+      {
+        "actor_cell": "(24, 40, 62)",
+        "carried_material": 0,
+        "material_before": 1,
+        "target": "(25, 40, 62)"
+      },
+      {
+        "actor_cell": "(25, 39, 63)",
+        "carried_material": 0,
+        "material_before": 2,
+        "target": "(25, 39, 62)"
+      },
+      {
+        "actor_cell": "(25, 38, 62)",
+        "carried_material": 0,
+        "material_before": 2,
+        "target": "(26, 39, 62)"
+      },
+      {
+        "actor_cell": "(35, 40, 62)",
+        "carried_material": 0,
+        "material_before": 3,
+        "target": "(36, 40, 62)"
+      },
+      {
+        "actor_cell": "(30, 39, 65)",
+        "carried_material": 0,
+        "material_before": 3,
+        "target": "(30, 40, 66)"
+      }
+    ],
+    "original_actor_ids": [
+      218,
+      215,
+      216,
+      217
+    ],
+    "outcome": "VICTORY",
+    "paid_army_sword_ids": [
+      246,
+      254,
+      255,
+      265
+    ],
+    "parallel_mine_targets": [
+      "(36, 40, 61)",
+      "(30, 40, 65)"
+    ],
+    "phase_history": [
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 0.25,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "wood",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 5.26666666666665,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "stone",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 10.2666666666668,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "stone",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 15.266666666667,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "carpenter",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 20.2833333333335,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "carpenter",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 25.2999999999998,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "plank",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 30.3166666666662,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "plank",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 35.3333333333326,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "plank",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 40.349999999999,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "plank",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 45.3666666666654,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_mining",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 50.3833333333318,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_mining",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 55.3999999999981,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_mining",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 60.4166666666645,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_mining",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 65.4333333333309,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_mining",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 70.4499999999973,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_mining",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 75.4666666666637,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_mining",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 80.4833333333301,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_mining",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 85.4999999999964,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 90.5166666666628,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 95.5333333333292,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 100.549999999996,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 105.566666666662,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 110.583333333328,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 115.599999999995,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 120.616666666661,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 125.633333333327,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 130.633333333329,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 135.633333333333,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 140.633333333337,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_stations",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 145.633333333341,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_warehouse",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 150.633333333345,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_warehouse",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 155.633333333349,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_warehouse",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 160.633333333353,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_warehouse",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 165.633333333357,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_warehouse",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 170.633333333361,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_warehouse",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 175.633333333365,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_warehouse",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 180.633333333369,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 185.633333333373,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 190.633333333377,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 195.633333333381,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 200.633333333385,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 205.633333333389,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 210.633333333393,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 215.633333333397,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 220.633333333401,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 225.633333333405,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 230.633333333409,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 235.633333333413,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 240.633333333417,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 245.633333333421,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 250.633333333425,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 255.633333333429,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 260.650000000092,
+        "knights": 0,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_supply",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 264.716666666755,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "first_defender_complete",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 269.733333333417,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 274.750000000079,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 279.766666666741,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 284.783333333403,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 289.800000000065,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 294.816666666727,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 299.833333333389,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 304.850000000051,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 309.866666666714,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 314.883333333376,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 319.900000000038,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 324.9166666667,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 329.933333333362,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 334.950000000024,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 339.966666666686,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 344.983333333348,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 350.00000000001,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 355.016666666672,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 360.033333333335,
+        "knights": 1,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 365.049999999997,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 370.066666666659,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 375.083333333321,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 380.099999999983,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 385.116666666645,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 390.133333333307,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 395.149999999969,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 400.166666666631,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 405.183333333293,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 410.199999999956,
+        "knights": 2,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 415.216666666618,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 420.23333333328,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 425.249999999942,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 430.266666666604,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 435.283333333266,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 440.299999999928,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 445.31666666659,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 450.333333333252,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 455.349999999915,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 460.366666666577,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 465.383333333239,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 470.399999999901,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 475.416666666563,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 480.433333333225,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 485.449999999887,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 490.466666666549,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 495.483333333211,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 500.499999999873,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 505.516666666536,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 510.533333333198,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 515.54999999986,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 520.566666666522,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 525.583333333184,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 530.599999999846,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 535.616666666508,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 540.63333333317,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 545.649999999832,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 550.666666666495,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 555.683333333157,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 560.699999999819,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 565.716666666481,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 570.733333333143,
+        "knights": 3,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "minimum_demand_parallel_army",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 575.749999999805,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 580.766666666467,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 585.783333333129,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 590.799999999791,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 595.816666666453,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 600.833333333116,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 605.849999999778,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 610.86666666644,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 615.883333333102,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 620.899999999764,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 625.916666666426,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 630.933333333088,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 635.94999999975,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 640.966666666412,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 645.983333333074,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 650.999999999737,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 656.016666666399,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 661.033333333061,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 666.049999999723,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 671.066666666385,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 676.083333333047,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 681.099999999709,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 686.116666666371,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 691.133333333033,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 696.149999999696,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 701.166666666358,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 706.18333333302,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 711.199999999682,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 716.216666666344,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 721.233333333006,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 726.249999999668,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 731.26666666633,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 736.283333332992,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 741.299999999654,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 746.316666666317,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 751.333333332979,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 756.349999999641,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 761.366666666303,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 766.383333332965,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 771.399999999627,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 776.416666666289,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 781.433333332951,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 786.449999999613,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 791.466666666276,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 796.483333332938,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 801.4999999996,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 806.516666666262,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 811.533333332924,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 816.549999999586,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 821.566666666248,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 826.58333333291,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 831.599999999572,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 836.616666666234,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 841.633333332897,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 846.649999999559,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 851.666666666221,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 856.683333332883,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 861.699999999545,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 866.716666666207,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 871.733333332869,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 876.749999999531,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 881.766666666193,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 886.783333332855,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 891.799999999518,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 896.81666666618,
+        "knights": 4,
+        "phase": 0,
+        "spawned": 0,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 901.833333332842,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 906.849999999504,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 911.866666666166,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 916.883333332828,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 921.89999999949,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 926.916666666152,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 931.933333332814,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 936.949999999477,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 941.966666666139,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 946.983333332801,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 951.999999999463,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 957.016666666125,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 962.033333332787,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 967.049999999449,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 0,
+        "game_seconds": 972.066666666111,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 977.083333332773,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 982.099999999435,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 987.116666666098,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 992.13333333276,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 997.149999999422,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1002.16666666608,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1007.18333333275,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1012.19999999941,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1017.21666666607,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1022.23333333273,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1027.24999999939,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1032.26666666606,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1037.28333333272,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1042.29999999938,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1047.31666666604,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1052.33333333271,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1057.34999999937,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1062.36666666603,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 1,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 1
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1067.38333333269,
+        "knights": 4,
+        "phase": 1,
+        "spawned": 2,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1072.39999999935,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1077.41666666602,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1082.43333333268,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1087.44999999934,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1092.466666666,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1097.48333333266,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1102.49999999933,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1107.51666666599,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1112.53333333265,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1117.54999999931,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1122.56666666597,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1127.58333333264,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1132.5999999993,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 1,
+        "game_seconds": 1137.61666666596,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 2,
+        "game_seconds": 1142.63333333262,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1147.64999999929,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1152.66666666595,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1157.68333333261,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1162.69999999927,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1167.71666666593,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1172.7333333326,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1177.74999999926,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1182.76666666592,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1187.78333333258,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1192.79999999924,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1197.81666666591,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1202.83333333257,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1207.84999999923,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1212.86666666589,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1217.88333333255,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1222.89999999922,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1227.91666666588,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1232.93333333254,
+        "knights": 4,
+        "phase": 3,
+        "spawned": 3,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 2
+      },
+      {
+        "alive_enemies": 1,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1237.9499999992,
+        "knights": 4,
+        "phase": 1,
+        "spawned": 4,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1242.96666666587,
+        "knights": 4,
+        "phase": 1,
+        "spawned": 5,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1247.98333333253,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1252.99999999919,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1258.01666666585,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1263.03333333251,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1268.04999999918,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1273.06666666584,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1278.0833333325,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1283.09999999916,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1288.11666666582,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1293.13333333249,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1298.14999999915,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 5,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1303.16666666581,
+        "knights": 4,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 3,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 3,
+        "game_seconds": 1308.18333333247,
+        "knights": 3,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 2,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 4,
+        "game_seconds": 1313.19999999913,
+        "knights": 3,
+        "phase": 2,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 0,
+        "wave": 3
+      },
+      {
+        "alive_enemies": 0,
+        "alive_workers": 4,
+        "crystal_health": 100,
+        "defeated": 6,
+        "game_seconds": 1318.14999999913,
+        "knights": 3,
+        "phase": 4,
+        "spawned": 6,
+        "stage": "three_knights_no_extra_walls_defense",
+        "status": 2,
+        "wave": 3
+      }
+    ],
+    "planks": 2,
+    "production_strategy": "ordinary_rack_demand_without_duplicate_manual_sword_or_plank_batches",
+    "prototype_rule_profile": {
+      "authorship": "Blockhold training experiment, not Castle Story measurement",
+      "break": 90.0,
+      "preparation": 900.0,
+      "waves": [
+        1,
+        2,
+        3
+      ]
+    },
+    "rack": "(32, 41, 66)",
+    "reinforcements_ready_at": 570.983333333143,
+    "reinforcements_started_at": 264.716666666755,
+    "remaining_original_logs": 1,
+    "safe_mining_contacts": [
+      {
+        "return_cell": "(33, 40, 64)",
+        "stand": "(25, 38, 62)",
+        "target": "(26, 39, 62)"
+      },
+      {
+        "return_cell": "(33, 40, 64)",
+        "stand": "(35, 40, 62)",
+        "target": "(36, 40, 62)"
+      }
+    ],
+    "second_tree_id": 64,
+    "seed": 12345,
+    "stage": "three_knights_no_extra_walls_defense",
+    "startup_clock": {
+      "default_preparation": 900.0,
+      "elapsed_game_seconds": 0.25,
+      "phase": 0,
+      "preparation_remaining": 899.75
+    },
+    "stockpiles": [
+      {
+        "cell": "(30, 41, 58)",
+        "material_key": "ore",
+        "max_count": 1
+      },
+      {
+        "cell": "(34, 41, 69)",
+        "material_key": "wood_plank",
+        "max_count": 1
+      }
+    ],
+    "stone_access": "excavation_required",
+    "stone_before_build": 1,
+    "sword_resource_id": 246,
+    "three_army_ready_at": 413.049999999953,
+    "time_scale": 1.0,
+    "total_defeated": 6,
+    "total_spawned": 6,
+    "tree_cell": "(31, 40, 63)",
+    "wall_seconds": 1357.658
+  },
+  "wall_seconds": 1380.342999999877,
+  "renderer": "gpu",
+  "native_report_sha256": "62a0ac8e4f62f3d9eb7cb34168d00534067af9f7e86bec45da1005ac94274a6d",
+  "native_log_sha256": "d160c4ae0edb999d0d5a52a85a41c5cb70a4facdb8759ce32d43129273968664",
+  "source_count": 744,
+  "source_and_helpers_verified": true,
+  "visual_review_pending": true,
+  "whole_plan_completed": false
+}

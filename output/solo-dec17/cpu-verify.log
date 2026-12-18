@@ -1,0 +1,17 @@
+PASS [1/12] agent_gravity_test.gd (40,07s)
+PASS [2/12] blueprint_library_physics_test.gd (12,29s)
+PASS [3/12] construction_loose_resource_physics_test.gd (109,8s)
+PASS [4/12] deconstruction_test.gd (16,73s)
+PASS [5/12] group_planning_budget_physics_test.gd (88,55s)
+PASS [6/12] idle_return_rearm_physics_test.gd (15,53s)
+PASS [7/12] map_generate_project_test.gd (27,25s)
+PASS [8/12] marker_crew_checkpoint_physics_test.gd (14,24s)
+PASS [9/12] marker_worker_limit_physics_test.gd (6,24s)
+PASS [10/12] stockpile_reroute_test.gd (9,04s)
+PASS [11/12] task_marker_assignment_test.gd (5,7s)
+PASS [12/12] warehouse_occupied_delivery_physics_test.gd (23,79s)
+CPU regression 0
+PREPARED=D:\GoDot\blockhold\.godot\solo-dec17-solo1\.godot\natural-training\solo-dec17-cpu
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+RESULT=D:\GoDot\blockhold\.godot\solo-dec17-solo1\.godot\natural-training\solo-dec17-cpu\output\result.json
+END Training cpu exit=0

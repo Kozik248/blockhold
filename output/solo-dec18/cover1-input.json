@@ -1,0 +1,14 @@
+{
+  "helpers": {
+    "before-guard.var": "ae3b80f4631c363489e4e43925e5435b71d769a54ea4a13f4e876afd54fd8506",
+    "crystal-group.gd": "024de56819448cb27f66d17bf9278b02eb4d2f8443395f9ee63f1084739e07c0",
+    "replay-input.json": "b72b4ac157bc5aaabba4aef58899303e89db517e4a2ff3ebd6f244c2b65b6d46",
+    "standard-tactics-replay.gd": "58206e123f8c6b460c912f4723900a586d80e3c0a6e57688414af308dee15d29",
+    "strategy\\natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
+    "strategy\\natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
+    "strategy\\natural_invasion_three_knights_test.gd": "b649e0621a65d5ac94c272b55e733c0f1d9847887c5dc6c37ee7fe6c158b644a"
+  },
+  "origin": "D:\\GoDot\\blockhold\\.godot\\solo-dec16-live-rally2\\diagnostics",
+  "replay": true,
+  "source_manifest": "sources-cover1.json"
+}

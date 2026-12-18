@@ -2,16 +2,20 @@
   "schema_version": 1,
   "automation_id": "kontynuuj-blockhold-po-resetach-limitu",
   "project": "D:\\GoDot\\blockhold",
-  "last_observed_primary_resets_at": 1793932318,
-  "last_started_primary_resets_at": 1793932318,
+  "last_observed_primary_resets_at": 1797574918,
+  "last_started_primary_resets_at": 1797574918,
   "last_observed_used_percent": 91,
   "stop_when_remaining_below_percent": 10,
-  "current_window_work_active": true,
-  "stopped_below_remaining_threshold": false,
+  "current_window_work_active": false,
+  "stopped_below_remaining_threshold": true,
   "plan_completed": false,
   "resume_guide": "output/reset51-resume-guide.md",
-  "goal_note": "Confirmed primary92used1793625566 ->0used/new1793661571, ordinaryUsageAllowedtrue. Continue same unfinished goal with stale blockedquota status under explicit user authorization; no duplicate.",
-  "current_source_manifest": "output/reset51-sandbox-guide-manifest.json",
+  "solo_dec18_queue_directory": "output/solo-dec18",
+  "solo_dec17_queue_directory": "output/solo-dec17",
+  "goal_note": "Sandbox i Invasion solo. Sprawdź verify-cpu i verify-gpu oraz eksport. Trening 42 wymaga diagnozy dostaw i przydziałów. Standard front1 przetrwał dwie fale. Bez duplikowania celu.",
+  "current_source_manifest": "output/solo-dec18/sources-quarry1.json",
+  "solo_dec16_previous_manifest": "output/windows-solo-wave-guide-source.json",
+  "solo_dec16_queue_directory": "output/solo-dec16-live",
   "current_native_inventory": "output/reset48-main-attack-actor-lifecycle-native-inventory.json",
   "last_acceptance_report": "output/reset51-sandbox-natural-current-acceptance.json",
   "last_reference_tests": "output\\reset44-python-release-identity-result.json",
@@ -3062,9 +3066,9 @@
     "acceptance": "output/reset51-pause-fit-acceptance.json"
   },
   "latest_verified_windows_release": {
-    "build_manifest": "output/builds/windows/reset51-windows-singleplayer-fit/build-manifest.json",
-    "acceptance": "output/reset51-windows-singleplayer-fit-acceptance.json",
-    "source_manifest": "output/reset50-result-load-fit-manifest.json"
+    "build_manifest": "output/builds/windows/windows-invasion-guide/build-manifest.json",
+    "acceptance": "output/windows-invasion-guide-acceptance.json",
+    "source_manifest": "output/windows-invasion-guide-source.json"
   },
   "reset51_standard_siege": {
     "pid": 4468,
@@ -3249,5 +3253,19 @@
     "next_wake_unix": 1793932319,
     "active_export": "reset51_windows_sandbox_guide",
     "export_finished_at_observation": false
+  },
+  "windows_sandbox_guide_gpu_retry": {
+    "pid": 16868,
+    "report": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-sandbox-guide\\evidence\\smoke-gpu-retry\\result.json",
+    "terminal": "D:\\GoDot\\blockhold\\output\\builds\\windows\\reset51-windows-sandbox-guide\\evidence\\smoke-gpu-retry\\terminal.json",
+    "original_failure": "48/50 in 90 seconds",
+    "completed": true,
+    "passed": true,
+    "comparison": "output/reset51-windows-sandbox-guide-gpu-comparison.json"
+  },
+  "windows_group_arrival_diagnostics": {
+    "completed": true,
+    "passed": true,
+    "result": "output/windows-group-arrival-diagnostics-result.json"
   }
 }

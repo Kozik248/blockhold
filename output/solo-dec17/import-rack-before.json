@@ -1,0 +1,45 @@
+{
+  "first_pass_clean": false,
+  "known_cold_audio_retry": true,
+  "first_log": "D:\\GoDot\\blockhold\\output\\solo-dec17\\import-rack-before.log",
+  "first_log_sha256": "5cdd50dde89208f78e7b014adb30c998d6d18d04468ef3103ff0a804d58b76c3",
+  "strict_retry_log": "D:\\GoDot\\blockhold\\output\\solo-dec17\\import-rack-before-clean-retry.log",
+  "strict_retry_sha256": "fe1edfa766a336fca9135b3476a3f074b7915c1d13d19a08253eccfab7c7d155",
+  "validated_imported_audio": [
+    {
+      "source": "audio\\menu.wav",
+      "source_sha256": "08dc2a39d1ae6bdbb6a54c44aca230e857f829ae7cf81ff3d9a89602c4b5bdeb",
+      "metadata_sha256": "0323b76e58c3e31e0bd99b3157010e387be6bfbbca8e9bf3580872c4f380f548",
+      "imported": ".godot\\imported\\menu.wav-7e84cf5001069c49f10557347fc70303.sample",
+      "imported_sha256": "216976638fecb60ef316cd6f81e4a76f715ba3c9ac51dc30c1c2067ea5ceff5a"
+    },
+    {
+      "source": "audio\\settlement.wav",
+      "source_sha256": "dff44488aff2f4f9025947a7c9b1dc61005f6b9c626dfd07565c8c9fe46a5782",
+      "metadata_sha256": "a38946ca54cdab48441cac5fc568598db425353d546fa85d38d719a351631db4",
+      "imported": ".godot\\imported\\settlement.wav-fdf5500fb41f806bc3eddfb9832d58d1.sample",
+      "imported_sha256": "2bc5ac3579e86e10df5c674a30041150893d96e32807a830fa1e4d5607085189"
+    },
+    {
+      "source": "audio\\invasion.wav",
+      "source_sha256": "0e03e02ca8c2bf215cb778df16161262eabd716bf90b37441e04e4d56236eb16",
+      "metadata_sha256": "825e56e7b5025650e047366ad92d93266489d4ef13803fec6420d2af0e2c9569",
+      "imported": ".godot\\imported\\invasion.wav-93b0f25bac0c8dbaff1930a839a53bea.sample",
+      "imported_sha256": "7f522ad3feb323eb3637b5609d0f08be7c2c7176e2a7ced8ddc547c007ea3a8a"
+    },
+    {
+      "source": "audio\\victory.wav",
+      "source_sha256": "82f9d6a4e269cf73fc53e77685d62f2811ae842832b021a282517bb92aa0936e",
+      "metadata_sha256": "56bf63e6ea6bb795a88dc63e54baa89569ba10bf59a150ef548ae2db1e9f1422",
+      "imported": ".godot\\imported\\victory.wav-da420982e37bfc82d9712a3c0c9ca4aa.sample",
+      "imported_sha256": "b45dd4fb835a541e16b298b5cbdfe6e3f02520561667547e95cbb7a3172888c9"
+    },
+    {
+      "source": "audio\\defeat.wav",
+      "source_sha256": "8a2d680375e633da8962501e84f5266527951e07a5299b85be451d3062b51668",
+      "metadata_sha256": "e81e6ca64fcaccbb0180eae9ce82aa47a4dae48f2ab8805ab846f19c2f484efd",
+      "imported": ".godot\\imported\\defeat.wav-fe08c8a15ef35f9003e30f6d7aa18117.sample",
+      "imported_sha256": "0681af21cba7bae4a66463de2cb70006edf0691005d23846b86fe3e0f5aae159"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+Mining 2 {  }
+Survey { "ready": true, "valid": true, "issues": [], "warnings": [], "spawn_cells": [(30, 40, 63), (31, 40, 64), (32, 40, 62), (32, 40, 64)], "component_size": 3182, "wood_contacts": 211, "fiber_contacts": 24, "wood_contact": { "target": (29, 40, 64), "stand": (30, 40, 64), "steps": 1, "entity_id": 109 }, "fiber_contact": { "target": (29, 40, 62), "stand": (30, 40, 62), "steps": 1, "entity_id": 217 }, "stone_contact": { "target": (26, 39, 63), "stand": (26, 38, 62), "steps": 7 }, "stone_access": "direct", "stone_excavation_plan": {  }, &"seed": 42, &"graph_revision": 6, &"occupancy_revision": 0 }
+Peer (30, 40, 63) true 0
+Peer (31, 40, 64) true 0
+Peer (32, 40, 62) true 0
+Peer (32, 40, 64) true 0
+FAIL: seed 42 ordinary material2 has direct work or an actual return-preserving excavation plan
+Probe end false

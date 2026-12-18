@@ -1,0 +1,22 @@
+frozen 528 156
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+imported
+Waiting for the shared GPU regression desktop lock...
+PASS [1/5] blueprint_library_input_test.gd (13,31s)
+PASS [2/5] idle_return_rearm_render_test.gd (21,74s)
+PASS [3/5] map_generate_project_input_test.gd (114,3s)
+PASS [4/5] marker_navigation_wait_physics_test.gd (31,8s)
+PASS [5/5] natural_first_defender_render_test.gd (307,48s)
+GPU regression 0
+PREPARED=D:\GoDot\blockhold\.godot\solo-dec17-solo1\.godot\natural-training\solo-dec17-gpu
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+RESULT=D:\GoDot\blockhold\.godot\solo-dec17-solo1\.godot\natural-training\solo-dec17-gpu\output\result.json
+END Training gpu exit=0
+BUILD snapshot prepared; importing runtime resources.
+BUILD exporting actual Windows release template.
+BUILD preparing separate instrumented release pack.
+BUILD running real release smoke headless.
+BUILD running real release smoke gpu.
+BUILD capturing normal release startup.
+PASS: local Windows release exported, audited and exercised without editor; D:\GoDot\blockhold\output\builds\windows\windows-solo-landing-dec17\build-manifest.json
+END export 0

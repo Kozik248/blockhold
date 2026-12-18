@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+TRACE 0.0 restored cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=IDLE marker=248 pending=false task=-1
+START 272.000000000081 false 0 3 3
+TRACE 0.0 step cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=IDLE marker=248 pending=false task=-1
+TRACE 0.12 Idę do (35, 40, 61). LPM na schodek przerywa drogę. cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 0.12 Flaga: idę kopać (36, 40, 61), od góry strefy. cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 0.12 step cell=(33, 40, 67) next=(33, 40, 67) pos=(33.49999, 41.0002, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 2.02 step cell=(33, 40, 67) next=(32, 41, 67) pos=(33.49999, 41.92604, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 3.02 step cell=(32, 41, 67) next=(32, 40, 68) pos=(32.50185, 42.00088, 67.94991) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 4.02 step cell=(32, 41, 67) next=(32, 40, 68) pos=(32.5, 41.02519, 68.49937) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 5.02 step cell=(32, 40, 69) next=(32, 40, 69) pos=(32.5, 41.00088, 69.49976) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 6.02 step cell=(32, 40, 69) next=(31, 41, 69) pos=(32.47501, 41.97664, 69.49999) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 7.02 step cell=(31, 41, 69) next=(29, 41, 69) pos=(30.99384, 42.12738, 69.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 8.02 step cell=(31, 41, 69) next=(29, 41, 69) pos=(29.5375, 42.00922, 69.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 9.02 step cell=(29, 41, 69) next=(29, 41, 67) pos=(29.5, 42.15262, 68.11708) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 10.02 step cell=(29, 41, 67) next=(28, 41, 67) pos=(28.65001, 42.00088, 67.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 10.32 Przeliczam dojście do zachowanego celu flagi. cell=(28, 41, 67) next=(28, 41, 67) pos=(28.50003, 42.06744, 67.23312) state=MARKER_WAITING marker=248 pending=false task=4
+TRACE 10.32 Idę do (35, 40, 61). LPM na schodek przerywa drogę. cell=(28, 41, 67) next=(28, 41, 65) pos=(28.50003, 42.06744, 67.23312) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 11.02 step cell=(28, 41, 67) next=(28, 41, 65) pos=(28.5, 42.17063, 66.18978) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 12.02 step cell=(28, 41, 65) next=(29, 41, 65) pos=(29.27499, 42.00088, 65.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 13.02 step cell=(29, 41, 65) next=(29, 41, 65) pos=(29.49997, 42.00088, 65.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 14.02 step cell=(29, 41, 65) next=(31, 40, 65) pos=(30.79245, 41.87871, 65.5) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 15.02 step cell=(31, 40, 65) next=(31, 40, 64) pos=(31.5, 41.00088, 65.15007) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 16.02 step cell=(31, 40, 64) next=(32, 40, 64) pos=(32.35, 41.00088, 64.50011) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 17.02 step cell=(33, 40, 64) next=(33, 40, 63) pos=(33.48441, 41.00088, 64.12511) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 18.02 step cell=(33, 40, 63) next=(34, 40, 63) pos=(34.37505, 41.00088, 63.50003) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 19.02 step cell=(34, 40, 62) next=(34, 40, 61) pos=(34.49999, 41.00088, 62.10045) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 20.02 step cell=(34, 40, 61) next=(35, 40, 61) pos=(35.40005, 41.00088, 61.50006) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 20.07 Cel osiągnięty: (35, 40, 61) cell=(35, 40, 61) next=(35, 40, 61) pos=(35.47504, 41.00088, 61.50002) state=MOVING_TO_TASK marker=248 pending=false task=4
+TRACE 20.08 WORKING: kopię przez 1 sekundę. cell=(35, 40, 61) next=(35, 40, 61) pos=(35.47504, 41.00088, 61.50002) state=WORKING marker=248 pending=false task=4
+TRACE 20.08 step cell=(35, 40, 61) next=(35, 40, 61) pos=(35.47504, 41.00088, 61.50002) state=WORKING marker=248 pending=false task=4
+TRACE 21.08 Flaga: wykopano. Czekam na fizyczny urobek. cell=(35, 40, 61) next=(35, 40, 61) pos=(35.47504, 41.00088, 61.50002) state=MARKER_WAITING marker=248 pending=false task=-1
+TRACE 21.08 step cell=(35, 40, 61) next=(35, 40, 61) pos=(35.47504, 41.00088, 61.50002) state=MARKER_WAITING marker=248 pending=false task=-1
+RESULT 293.100000000062 0 0
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
