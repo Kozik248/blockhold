@@ -33,12 +33,14 @@ func _run() -> void:
 	_check(director.active_ids.is_empty(), "preparation does not create attackers early")
 	director.advance(1.0, _spawn)
 	_check(director.phase == Director.Phase.SPAWNING and director.active_ids.is_empty(), "preparation transitions without a burst")
+	_check(director.caption().ends_with("Wrogowie nadchodzą"), "immediate spawn uses an arrival message instead of a zero countdown")
 	blocked = true
 	director.advance(1.0, _spawn)
 	_check(director.issued == 0 and director.active_ids.is_empty(), "blocked entrance does not consume a wave member")
 	blocked = false
 	director.advance(1.0, _spawn)
 	_check(director.issued == 1 and director.active_ids.size() == 1, "available entrance creates exactly one tracked member")
+	_check(director.caption().contains("Wprowadzeni wrogowie: 1/2") and director.caption().contains("Następny za"), "spawning caption distinguishes wave progress from the next arrival")
 	var saved := director.serialize()
 	var restored := Director.new()
 	restored.restore(saved)

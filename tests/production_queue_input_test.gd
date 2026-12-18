@@ -50,6 +50,19 @@ func _run() -> void:
 		"real queue button opens bounded first page of 25 actual batches")
 	_check(hud.is_pointer_over_ui(panel.get_global_rect().get_center()), "queue area cannot issue world clicks")
 	var first_row := panel.rows.get_child(0) as HBoxContainer
+	var rig := scene.get_node("CameraBase") as RTSCameraController
+	rig.controls_enabled = true
+	var before_view := rig._target_position
+	var locate := first_row.get_node("Title/Locate") as Button
+	await _click(locate)
+	var point := world.to_global(Vector3(9.5, 1.5, 8.5))
+	_check(is_equal_approx(rig._target_position.x, point.x) and is_equal_approx(rig._target_position.z, point.z)
+		and is_equal_approx(rig._target_position.y, before_view.y), "manual batch centers its station without changing camera height")
+	_check(not panel.visible and manager.tasks.size() == 25 and manager.find_intent(first_id).intent_active,
+		"locating a batch issues no craft or edit command")
+	rig.controls_enabled = false
+	await _click(hud.production_queue_button)
+	_check(panel.visible and panel.page == 0, "queue reopens on the same page after locating")
 	await _click(first_row.get_node("Pause") as Button)
 	_check(not manager.find_intent(first_id).intent_active and (first_row.get_node("Pause") as Button).text == "Wznów",
 		"real pause button edits targeted intent through physics command")

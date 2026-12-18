@@ -1,4 +1,5 @@
 extends SceneTree
+const Native = preload("res://tests/native_window_input.gd")
 const Fixture = preload("res://tests/task_marker_fixture.gd")
 const C = preload("res://scripts/economy/block_catalog.gd")
 const Library = preload("res://scripts/system/blueprint_library.gd")
@@ -29,9 +30,20 @@ func _mouse(point: Vector2, pressed: bool, button: MouseButton = MOUSE_BUTTON_LE
 	await physics_frame
 	await process_frame
 func _click(control: Control) -> void:
-	await _motion(control.get_global_rect().get_center())
-	await _mouse(control.get_global_rect().get_center(), true)
-	await _mouse(control.get_global_rect().get_center(), false)
+	# Wait for the newly opened library to lay out its scrollable controls.
+	root.grab_focus()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var target := Native.route(control.get_viewport(), control.get_global_rect().get_center())
+	Native.warp(target)
+	await process_frame
+	Native.motion(target)
+	await process_frame
+	for pressed: bool in [true, false]:
+		Native.button(target, pressed)
+		await process_frame
+		await physics_frame
+		await process_frame
 func _key(key: Key) -> void:
 	for pressed: bool in [true, false]:
 		var event := InputEventKey.new()
@@ -60,6 +72,7 @@ func _run() -> void:
 	await _click(tool.toggle)
 	_check(tool.panel.visible and tool.names.item_count == 0, "real library button opens empty isolated profile")
 	await _click(tool.select_button)
+	_check(tool.selecting, "library enters capture mode through the visible button")
 	var camera := root.get_camera_3d()
 	var points: Array[Vector2] = []
 	for center: Vector3 in [Vector3(8, 1.5, 7.5), Vector3(7.5, 2.5, 7.5), Vector3(9.5, 1.5, 7.5)]:
@@ -70,6 +83,7 @@ func _run() -> void:
 	_check(not player._hud.is_pointer_over_ui(rect.position) and not player._hud.is_pointer_over_ui(rect.end), "capture endpoints stay outside GUI")
 	await _motion(rect.position)
 	await _mouse(rect.position, true)
+	_check(tool.dragging, "world press begins the capture rectangle")
 	await _motion(rect.end)
 	await _mouse(rect.end, false)
 	_check(tool.captured.size() == 3 and player.selected_workers.is_empty(), "real marquee copies full mixed prefab group without selecting units")

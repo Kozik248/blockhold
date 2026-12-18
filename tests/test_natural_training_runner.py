@@ -14,7 +14,7 @@ class NaturalTrainingRunnerTests(unittest.TestCase):
   (self.source/'tests/run_regression.ps1').write_text("$gpuTests = @('gpu_test.gd')")
   self.baseline={'source_sha256':sources(self.source),'cpu_tests':['minimal_test.gd']}
  def prepare(self,name='new-run',renderer='cpu'):return runner.prepare(self.source,self.baseline,name,renderer)
- def valid(self):return {'checks':187,'failures':0,'active':{'outcome':'VICTORY','total_spawned':6,'total_defeated':6,'completed_waves':3,'default_preparation':900.0,'default_break':90.0,'default_wave_counts':[1,2,3],'time_scale':1.0}}
+ def valid(self):return {'checks':187,'failures':0,'active':{'seed':12345,'session_seed':12345,'map_layout':'siege.v1','outcome':'VICTORY','total_spawned':6,'total_defeated':6,'completed_waves':3,'default_preparation':900.0,'default_break':90.0,'default_wave_counts':[1,2,3],'time_scale':1.0}}
  def test_pack_matches_preserved_eight_helpers(self):self.assertEqual(len(runner.scenario_files()['helper_sha256']),8)
  def test_prepare_is_isolated_and_does_not_launch(self):
   original=sources(self.source)
@@ -42,6 +42,22 @@ class NaturalTrainingRunnerTests(unittest.TestCase):
   for key,value in [('outcome','DEFEAT'),('total_defeated',5),('completed_waves',2),('default_preparation',300.0),('default_wave_counts',[2,4,6]),('time_scale',4.0)]:
    native=self.valid();native['active'][key]=value
    with self.subTest(key=key):self.assertFalse(runner.outcome(native,0))
+ def test_seed_selection_requires_a_matching_session(self):
+  _,proof=runner.prepare(self.source,self.baseline,"seed-42","cpu",seed=42)
+  self.assertEqual(proof["seed"],42)
+  native=self.valid()
+  self.assertFalse(runner.outcome(native,0,42))
+  native["active"]["seed"]=42
+  self.assertFalse(runner.outcome(native,0,42))
+  native["active"]["session_seed"]=42
+  self.assertTrue(runner.outcome(native,0,42))
+  native["active"]["map_layout"]="single.v1"
+  self.assertFalse(runner.outcome(native,0,42))
+ def test_invalid_or_random_seed_rejected_before_copy(self):
+  for seed in [True,0,-1,2147483648,"42",42.0]:
+   with self.subTest(seed=seed),self.assertRaises(ValueError):
+    runner.prepare(self.source,self.baseline,"invalid-seed","cpu",seed=seed)
+  self.assertFalse((self.source/".godot/natural-training/invalid-seed").exists())
  def test_failure_count_cannot_be_promoted(self):
   native=self.valid();native['failures']=1;self.assertFalse(runner.outcome(native,0))
  def test_boolean_results_are_not_numeric_proof(self):
@@ -61,5 +77,6 @@ class NaturalTrainingRunnerTests(unittest.TestCase):
    seen.append((args,kwargs));(target/'output/training-visible-focus-front.json').write_text(json.dumps(self.valid()))
    return type('Result',(),{'returncode':0})()
   with patch.object(runner,'import_runtime',return_value={}),patch.object(runner,'desktop_lock',side_effect=AssertionError('CPU used desktop')),patch.object(runner.subprocess,'run',side_effect=run):result=runner.execute(target,proof,engine)
+  self.assertEqual(seen[0][0][-3:],['--','--seed','12345'])
   self.assertTrue(result['passed']);self.assertIn('--headless',seen[0][0]);self.assertNotIn('--audio-driver',seen[0][0]);self.assertTrue(Path(seen[0][1]['env']['APPDATA']).is_relative_to(target));self.assertFalse(result['visual_review_pending'])
 if __name__=='__main__':unittest.main()

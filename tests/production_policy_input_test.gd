@@ -73,14 +73,39 @@ func _run() -> void:
 	await process_frame
 	_check(panel.policy_view and panel.rows.get_child_count() == 1, "automation view lists actual policy rather than derived manual intent")
 	var row := panel.rows.get_child(0) as HBoxContainer
-	_check((row.get_node("Title") as Label).text.contains("cel 47"), "automation row shows target level")
+	var display := row.get_node("Title") as Label
+	var legend := panel.stock_legend as Label
+	_check(legend.is_visible_in_tree() and legend.text == "Zapas + zamówione"
+		and legend.get_theme_font("font").get_string_size(legend.text, HORIZONTAL_ALIGNMENT_LEFT, -1, legend.get_theme_font_size("font_size")).x <= legend.size.x,
+		"stock legend is fully visible beside paging controls")
+	_check(display.text.contains("cel 47") and display.text.contains(" + ") and row.tooltip_text.contains("Zamówione:"),
+		"automation shows the target and distinguishes stock from orders")
+	_check(display.get_visible_line_count() > 0 and display.get_theme_font("font").get_string_size(display.text, HORIZONTAL_ALIGNMENT_LEFT, -1, display.get_theme_font_size("font_size")).x <= display.size.x,
+		"the carpenter target and stock fit the visible automation row")
 	await _click((row.get_node("Pause") as Button).get_global_rect().get_center())
 	_check(not manager.production_policies[STATION].active and (row.get_node("Pause") as Button).text == "Wznów", "real policy Pause disables automatic demand")
 	await _click((row.get_node("Pause") as Button).get_global_rect().get_center())
 	_check(manager.production_policies[STATION].active, "real policy Resume preserves target")
+	var rig := scene.get_node("CameraBase") as RTSCameraController
+	rig.controls_enabled = true
+	var locate := display.get_node("Locate") as Button
+	_check(locate.text.contains("8, 1, 5") and display.get_global_rect().encloses(locate.get_global_rect())
+		and locate.position.y >= display.get_line_height(),
+		"position is visible below the target without using the action columns")
+	await _click(locate.get_global_rect().get_center())
+	var destination := world.to_global(Vector3(STATION) + Vector3.ONE * 0.5)
+	_check(is_equal_approx(rig._target_position.x, destination.x) and is_equal_approx(rig._target_position.z, destination.z),
+		"native policy location click finds the correct workstation")
+	_check(manager.production_policies.size() == 1 and manager.production_policies[STATION].limit == 47,
+		"location click cannot place a second order behind the panel")
+	rig.controls_enabled = false
+	_check(not panel.visible, "locating closes the queue to uncover the workshop")
+	await _click(hud.production_queue_button.get_global_rect().get_center())
+	_check(panel.visible and panel.policy_view, "reopening the queue retains the policy tab")
 	await RenderingServer.frame_post_draw
 	_check(root.get_texture().get_image().save_png("res://output/production-policy.png") == OK, "GPU renders policy mode/target and automation row")
 	await _click((row.get_node("Cancel") as Button).get_global_rect().get_center())
+	_check(not legend.visible, "deleting the last policy clears the legend")
 	_check(manager.production_policies.is_empty() and panel.rows.get_child_count() == 0, "real Delete disables policy without deleting unrelated manual orders")
 	scene.free()
 	await process_frame

@@ -191,6 +191,9 @@ func _ready() -> void:
 	_root.add_child(first_game_panel)
 	first_game_panel.minimum_size_changed.connect(_queue_guide_layout)
 	production_queue_panel = ProductionQueuePanel.new()
+	production_queue_panel.station_located.connect(func():
+		_production_queue_open = false
+		production_queue_panel.hide())
 	production_queue_panel.priority_requested.connect(func(id: int, priority: int): intent_priority_requested.emit(id, priority))
 	production_queue_panel.add_theme_stylebox_override("panel", _box(Color("111b24"), Color("405362"), 10))
 	_root.add_child(production_queue_panel)

@@ -75,9 +75,9 @@ static func worker_reason(worker: WorkerAI, snapshot: Dictionary = {}) -> String
 		return "Pozostały tylko nieaktywne zlecenia. Wyznacz nowe zadanie."
 	return "Brak zleceń. Wybierz Kop / Ścinaj i kliknij drzewo lub blok albo zaplanuj budowlę."
 
-static func steps(world: VoxelWorldManager) -> Array[Dictionary]:
+static func steps(world: VoxelWorldManager, show_stock: bool = true) -> Array[Dictionary]:
 	if world.game_session.mode == ModeRules.Mode.SANDBOX:
-		return _sandbox_steps(world)
+		return _sandbox_steps(world, show_stock)
 	var stockpile := false
 	var chopping := false
 	var forge := false
@@ -88,39 +88,73 @@ static func steps(world: VoxelWorldManager) -> Array[Dictionary]:
 			C.BlockType.STOCKPILE: stockpile = true
 			C.BlockType.CHOPPING_BLOCK: chopping = true
 			C.BlockType.FORGE: forge = true
-	var knight := false
-	var defender := false
+	var military := 0
+	var guarding := 0
 	for worker: WorkerAI in world.get_workers():
-		if WorkerRole.is_military(worker.role):
-			knight = true
-			defender = defender or int(worker.unit_order.kind) in [Orders.Kind.DEFEND, Orders.Kind.HOLD]
+		if worker.faction_id != Faction.Id.PLAYER or not WorkerRole.is_military(worker.role):
+			continue
+		military += 1
+		if worker.unit_order.kind in [Orders.Kind.DEFEND, Orders.Kind.HOLD]:
+			guarding += 1
 	var charged := false
 	for rack: WeaponRack in world.get_weapon_racks():
 		charged = charged or rack.charges > 0
+	var defense_hint := "Wojsko: %d · Rozkazy obrony: %d\n" % [military, guarding]
+	if military == 0:
+		defense_hint += "Zaznacz cywila i wybierz Uzbrój. " if charged else "Przygotuj sprzęt na stojaku i uzbrój cywila. "
+	elif guarding < military:
+		defense_hint += "Po ataku ponownie wyznacz obronę. "
+	defense_hint += "Broń punktu przy krysztale lub na drodze wroga. PPM na wroga zleca atak. Trzymaj pozycję pozwala walczyć bez pościgu."
+	if world.game_session.uses_waves():
+		var rules := world.game_session.invasion_profile()
+		var counts := PackedStringArray()
+		for count: int in rules.wave_counts:
+			counts.append(str(count))
+		defense_hint = "%s · Wrogowie w kolejnych falach: %s.\nNa przygotowanie: %d min · Przerwy między falami: %d s.\n%s" % [
+			ModeRules.profile_title(world.game_session.rule_profile), " / ".join(counts),
+			int(rules.preparation / 60.0), int(rules.break_seconds), defense_hint]
 	return [
 		{"title": "1. Zbierz surowce", "text": "Kop / Ścinaj → zetnij 1 drzewo (3 kłody). Zbierz 3 kamienie i 1 rudę. LPM na bloku ustawia flagę: Zaznacz cywila → PPM na flagę. Do pracy zwalnia ekipę z flagi do gospodarki.", "done": false},
 		{"title": "2. Uruchom magazyn", "text": "Zbuduj Pień Cieśli (1 kamień) i zleć jedną partię: kłoda → 2 deski. Z pierwszej pary postaw Stojak na broń (1) i magazyn rudy (1). Zbuduj Kuźnię (2 kamienie). Stojak zamówi miecz i automatyczną kolejną parę desek. Z jednej zbuduj magazyn desek (1); ostatnią zachowaj na miecz. Ustaw osobne filtry rudy i desek; poczekaj na dostawy. Stos mieści 4 sztuki jednego rodzaju. Magazyn kłód możesz dobudować później.", "done": stockpile},
 		{"title": "3. Wykuj miecz", "text": "Zbuduj Kuźnię (2 kamienie). Pusty Stojak na broń automatycznie zamówi miecz: 1 ruda + 1 deska w magazynach → 1 miecz. Poczekaj na dostawy i produkcję; ręczne Zleć produkcję dodaje osobną partię. Oba składniki muszą trafić do gotowych magazynów. Zachowaj ostatnią deskę na miecz i wolne dojście do Kuźni, magazynów i stojaka.", "done": chopping and forge},
-		{"title": "4. Uzbrój cywila", "text": "Zbuduj Stojak na broń. Domyślny rycerz potrzebuje miecza. W menu pustego stojaka możesz wybrać halabardnika: Warsztat robi halabardę z deski i kapalin ze sztabki żelaza; Piec wytapia żelazo z rudy i kryształu opałowego. Cywil dostarczy cały zestaw. Zaznacz cywila i wybierz Uzbrój.", "done": charged or knight},
-		{"title": "5. Wyznacz obronę", "text": "Po uzbrojeniu od razu zaznacz obrońcę → Broń punktu → LPM przy Krysztale lub na dojściu wroga. Wydaj ten rozkaz przed dalszą rozbudową. PPM na wroga wskazuje cel ataku. Do pracy odzyskuje cywila i odkłada jego wyposażenie. Trzymaj pozycję pozwala walczyć w aktualnym zasięgu bez pościgu; Stop wstrzymuje działanie. W Inwazji chroń Kryształ przez trzy fale.", "done": defender}
+		{"title": "4. Uzbrój cywila", "text": "Zbuduj Stojak na broń. Domyślny rycerz potrzebuje miecza. W menu pustego stojaka możesz wybrać halabardnika: Warsztat robi halabardę z deski i kapalin ze sztabki żelaza; Piec wytapia żelazo z rudy i kryształu opałowego. Cywil dostarczy cały zestaw. Zaznacz cywila i wybierz Uzbrój.", "done": charged or military > 0},
+		{"title": "5. Wyznacz obronę", "text": defense_hint, "done": guarding > 0}
 	]
 
-static func _sandbox_steps(world: VoxelWorldManager) -> Array[Dictionary]:
+static func _sandbox_steps(world: VoxelWorldManager, show_stock: bool) -> Array[Dictionary]:
 	var progress := world.tutorial_progress
 	var structure := false
 	for block: Dictionary in world.block_states.values():
 		if not C.is_functional(block.id):
 			structure = true
 			break
-	var plank_target := false
+	var plank_target := 0
+	var plank_hint := "Otwórz panel produkcji i wybierz Do zapasu na Pniu Cieśli. Ustaw docelową liczbę desek dla osady. Zostaw miejsce w magazynie i zapewnij dostawy kłód."
 	for policy: Dictionary in world.get_task_manager().production_policies.values():
-		if policy.active and policy.mode == Policy.Mode.TARGET and world.get_voxel_material(policy.cell) == C.BlockType.CHOPPING_BLOCK:
-			plank_target = true
-			break
+		var station := world.get_voxel_material(policy.cell)
+		if policy.active and policy.mode == Policy.Mode.TARGET and station == C.BlockType.CHOPPING_BLOCK \
+				and C.craft_output_material(station, policy.get("recipe_key", "")) == C.BlockType.WOOD_PLANK:
+			plank_target = maxi(plank_target, int(policy.limit))
+	if plank_target > 0:
+		plank_hint = "Najwyższy docelowy zapas desek: %d szt." % plank_target
+		if show_stock:
+			var coverage := world.get_task_manager().production_coverage(C.BlockType.WOOD_PLANK)
+			plank_hint += "\nZapas osady: %d · Zamówione: %d" % [coverage.stock, coverage.ordered]
+			if coverage.stock >= plank_target:
+				plank_hint += "\nCel osiągnięty. Produkcja ruszy po zużyciu desek."
+			elif coverage.total >= plank_target:
+				plank_hint += "\nPo ukończeniu zleconych partii desek wystarczy."
+			else:
+				plank_hint += "\nDo celu brakuje: %d. Zapewnij dostawy kłód." % (plank_target - coverage.total)
+		plank_hint += "\nWspólny zapas obejmuje też deski poza magazynem."
+		var warehouse := world.get_warehouse()
+		if not warehouse.get_stockpile_cells().any(func(cell: Vector3i) -> bool:
+			return warehouse.can_accept(cell, C.BlockType.WOOD_PLANK)):
+			plank_hint += "\nBrak miejsca na deski w magazynie. Sprawdź filtry i limity stosów. Zmień filtr pustego stosu na deski lub dobuduj magazyn."
 	return [
 		{"title": "1. Zbierz surowce", "text": "W Sandbox możesz budować bez najazdów. Użyj Kop / Ścinaj, żeby zebrać kamień i ściąć drzewo. Zaznacz cywila i kliknij flagę prawym przyciskiem, aby przydzielić pracę.", "done": false, "complete": progress.achieved(Progress.Goal.HARVEST)},
 		{"title": "2. Przygotuj deski", "text": "Zbuduj Pień Cieśli za 1 kamień. Wybierz Zleć produkcję, wskaż Pień i zleć partię desek. Jedna kłoda daje 2 deski. Zostaw cywilom wolne dojście do surowców i stanowiska.", "done": false, "complete": progress.achieved(Progress.Goal.CHOPPING | Progress.Goal.PLANK)},
 		{"title": "3. Uruchom magazyn", "text": "Zbuduj Magazyn z jednej deski i ustaw filtr na wybrany surowiec. Gdy cywil dostarczy pierwszy ładunek, dodaj osobne stosy na materiały, których potrzebujesz do budowy.", "done": false, "complete": progress.achieved(Progress.Goal.STOCKPILE | Progress.Goal.DELIVERY)},
 		{"title": "4. Rozbuduj osadę", "text": "Zaplanuj kamienny lub drewniany blok na podpartym polu. Zostaw cywilowi miejsce do pracy i drogę powrotną. Na wyższy poziom poprowadź schody; długie ściany planuj narzędziem Linia.", "done": false, "complete": structure},
-		{"title": "5. Utrzymuj zapas desek", "text": "Otwórz panel produkcji i wybierz Do zapasu na Pniu Cieśli. Wpisz liczbę desek, którą chcesz mieć w magazynie. Zostaw miejsce na deski i zapewnij dostawy kłód.", "done": false, "complete": plank_target}
+		{"title": "5. Utrzymuj zapas desek", "text": plank_hint, "done": false, "complete": plank_target > 0, "completion": "Ćwiczenie wykonane. Ustawiono cel produkcji."}
 	]

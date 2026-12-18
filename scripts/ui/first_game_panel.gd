@@ -76,12 +76,12 @@ func refresh(world: VoxelWorldManager) -> void:
 	_progress = world.tutorial_progress
 	step = int(_progress.step)
 	content.visible = visible and not bool(_progress.collapsed)
-	var entries := Help.steps(world)
+	var entries := Help.steps(world, step == 4 and content.visible)
 	var entry: Dictionary = entries[step]
 	var complete: bool = entry.get("complete", _progress.step_complete(step))
-	instruction.text = "%s\n%s\n\n%s" % [entry.title, entry.text,
-		"Ćwiczenie wykonane w tej partii." if complete else
-		("Obiekt gotowy; cel jeszcze niezaliczony." if entry.done else "Przejdź dalej, gdy chcesz poznać kolejny krok.")]
+	instruction.text = ("%s\n%s\n\n%s" % [entry.title, entry.text,
+		entry.get("completion", "Ćwiczenie wykonane w tej partii.") if complete else
+		("Obiekt gotowy; cel jeszcze niezaliczony." if entry.done else "")]).strip_edges()
 	previous.disabled = step == 0
 	next.disabled = step == entries.size() - 1
 

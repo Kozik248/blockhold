@@ -2,6 +2,14 @@ extends "res://diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd
 ## PRIVATE authored training registered profile900s/90s/waves1,2,3; fresh world, no grants.
 ## Standard main300/60/2,4,6 is unchanged. Minimal two-log first knight,
 ## parallel paid ore then only automatic rack demand, distinct group guard cells.
+func exercise(seed_value:int,map_layout:String="single.v1") -> bool:
+ var args := OS.get_cmdline_user_args()
+ if not args.is_empty():
+  if not check(args.size()==2 and args[0]=="--seed" and args[1].is_valid_int(), "expected a single numeric map seed"): return false
+  seed_value = args[1].to_int()
+  if not check(seed_value>=1 and seed_value<=2147483647, "fixed seed is in the playable range"): return false
+ return await super.exercise(seed_value,map_layout)
+
 func _start_natural_world(seed_value:int,map_layout:String) -> VoxelWorldManager:
  var scene:Node3D=load("res://scenes/main.tscn").instantiate()
  var candidate:VoxelWorldManager=scene.get_node("VoxelWorldManager")
@@ -16,6 +24,8 @@ func _start_natural_world(seed_value:int,map_layout:String) -> VoxelWorldManager
  var pf:VoxelPathfinder=candidate.get_node("VoxelPathfinder")
  while pf._ordinary_pending and Time.get_ticks_msec()<deadline:await physics_frame
  flow.pause_game()
+ active.session_seed = candidate.game_session.seed_value
+ check(active.session_seed==seed_value,"running session uses the selected seed")
  startup_clock={"elapsed_game_seconds":candidate.game_session.elapsed_seconds,"preparation_remaining":candidate.wave_director.remaining,"default_preparation":candidate.game_session.invasion_profile().preparation,"phase":candidate.wave_director.phase}
  check(candidate.game_session.mode==Rules.Mode.INVASION and candidate.wave_director.phase==0 and is_equal_approx(candidate.wave_director.remaining+candidate.game_session.elapsed_seconds,float(candidate.game_session.invasion_profile().preparation)),"ordinary initialization frames consume only their actual game time from default preparation")
  active.original_actor_ids=[]

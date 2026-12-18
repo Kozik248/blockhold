@@ -49,7 +49,7 @@ func _run() -> void:
 	var task_count: int = world.get_node("TaskManager").tasks.size()
 	await _click(panel.next)
 	panel.refresh(world)
-	_check(panel.step == 1 and panel.instruction.text.contains("magazyn"), "real Next button opens warehouse guidance")
+	_check(panel.step == 1 and panel.instruction.text.contains("Przygotuj deski"), "real Next button opens Sandbox plank guidance")
 	await _click(panel.previous)
 	panel.refresh(world)
 	_check(panel.step == 0, "real Back button restores resource guidance")
@@ -87,6 +87,7 @@ func _run() -> void:
 	worker.role = WorkerAI.Role.CIVILIAN
 	worker.unit_order = Order.create()
 	controller.set_selected_workers([worker])
+	world.game_session.start(1, 17)
 	for resolution: Vector2i in [Vector2i(1280,720),Vector2i(1920,1080)]:
 		root.size = resolution
 		for factor: float in [0.75,1.0,1.25,1.5]:

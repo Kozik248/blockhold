@@ -68,6 +68,9 @@ func _run() -> void:
 		_check(world.deserialize(corrupt) == ERR_FILE_CORRUPT and is_instance_valid(old_worker), "inconsistent wave rejects before teardown: " + change)
 	_check(world.deserialize(attack) == OK and world.wave_director.serialize() == attack.wave_director,
 		"mid-attack restore preserves receipts and remaining wave members")
+	world._show_threat_status()
+	_check(threat_status.text.contains("Wprowadzeni wrogowie: 1/2") and threat_status.text.contains("Następny za"),
+		"restored wave shows issued enemies and the next arrival in the actual HUD")
 	spawner = world.get_enemy_spawner()
 	for enemy: Node in world.get_node("Enemies").get_children():
 		enemy.set_physics_process(false)

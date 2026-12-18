@@ -39,13 +39,26 @@ func _run() -> void:
 	panel.view_option.item_selected.emit(1)
 	_check(panel.page == 0 and panel.policy_view and panel.summary.text.contains("1 stanowisko"), "switching views resets pagination and labels one station correctly")
 	_check(_hint(panel).contains("zamówionymi partiami"), "target explains coverage by actual manual promise without claiming completed stock")
+	_check(panel.stock_legend.visible, "active target explains stock plus orders")
+	var title := panel.rows.get_child(0).get_node("Title") as Label
+	_check(title.text.contains("0 + 1 · cel 1") and _hint(panel).contains("Zapas osady: 0 · Zamówione: 1 · Cel: 1"),
+		"manual production is a promise, not physical stock")
+	manager.tasks[0].intent_active = false
+	panel.refresh(manager)
+	_check(title.text.contains("0 + 0 · cel 1") and not _hint(panel).contains("zamówionymi partiami"),
+		"pausing the contributing order removes the promise on the next refresh")
+	manager.tasks[0].intent_active = true
 	manager.set_production_policy(STATION, P.Mode.TARGET, 1, false)
 	panel.refresh(manager)
+	_check(not panel.stock_legend.visible, "paused target hides unused legend")
 	_check(_hint(panel).contains("wstrzymana"), "paused policy gives pause diagnosis")
+	_check(title.text.contains("wstrzymane") and _hint(panel).contains("Zamówione: 1"), "pause keeps the manual promise visible in details")
 	manager.set_production_policy(STATION, P.Mode.CONTINUOUS, 1, true)
 	manager._resolve_production_policies()
 	panel.refresh(manager)
 	_check(_hint(panel).contains("ukończonego magazynu"), "continuous derived demand shares actual missing-warehouse diagnosis")
+	_check(not _hint(panel).contains("Zapas osady:") and title.text.contains("ciągle"), "switching to continuous clears target details")
+	_check(not panel.stock_legend.visible, "continuous work has no numeric target legend")
 	var before := manager.tasks.duplicate(true)
 	var next_id: int = world._entity_registry.next_id
 	for index in range(20): panel.refresh(manager)

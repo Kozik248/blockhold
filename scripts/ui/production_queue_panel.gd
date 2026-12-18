@@ -1,7 +1,9 @@
 extends PanelContainer
 signal edit_requested(intent_id: int, active: bool, cancel: bool)
+signal station_located
 signal priority_requested(intent_id: int, priority: int)
 signal policy_edit_requested(cell: Vector3i, target_id: int, mode: int, limit: int, active: bool)
+const Policy = preload("res://scripts/economy/production_policy.gd")
 const C = preload("res://scripts/economy/block_catalog.gd")
 const Diagnostics = preload("res://scripts/ui/work_diagnostics.gd")
 const Progress = preload("res://scripts/economy/production_progress.gd")
@@ -12,6 +14,7 @@ var summary: Label
 var rows: VBoxContainer
 var back: Button
 var forward: Button
+var stock_legend: Label
 var view_option: OptionButton
 var policy_view := false
 var harvest_view := false
@@ -61,10 +64,19 @@ func _ready() -> void:
 	forward.focus_mode = Control.FOCUS_NONE
 	forward.pressed.connect(func(): page += 1; refresh(_manager))
 	pager.add_child(forward)
+	stock_legend = Label.new()
+	stock_legend.text = "Zapas + zamówione"
+	stock_legend.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	stock_legend.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stock_legend.add_theme_font_size_override("font_size", 14)
+	stock_legend.clip_text = true
+	stock_legend.hide()
+	pager.add_child(stock_legend)
 	hide()
 
 func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 	_manager = manager
+	stock_legend.hide()
 	if not is_instance_valid(manager): return
 	if materials_view:
 		if not visible: return
@@ -94,6 +106,7 @@ func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 		entries.size(), _count_label(entries.size()), first + 1 if last > first else 0, last]
 	back.disabled = page == 0
 	forward.disabled = last >= entries.size()
+	var coverage_by_material := {}
 	var visible_ids: Dictionary = {}
 	for index in range(first, last): visible_ids[int(entries[index].intent_id)] = true
 	for id: int in _row_nodes.keys():
@@ -116,6 +129,9 @@ func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 			title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			title.add_theme_font_size_override("font_size", 14)
 			row.add_child(title)
+			if not harvest_view and not other_view:
+				var station: Vector3i = policy_cell if is_policy else task.target_cell
+				_add_station_link(title, station, id, is_policy)
 			var heat := Label.new()
 			heat.name = "HeatProgress"
 			heat.add_theme_font_size_override("font_size",14)
@@ -160,7 +176,16 @@ func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 		var state_text := "wstrzymane" if not active else ("w pracy" if task.state == TaskManager.TaskState.RESERVED else "czeka")
 		var output := _other_title(task) if other_view else ("Drzewo (%d, %d)" % [task.target_cell.x, task.target_cell.z] if harvest_view else C.resource_name(C.craft_output_material(int(task.station_id) as C.BlockType, str(task.get("recipe_key", "")))))
 		if is_policy:
-			state_text = ("ciągle" if task.policy.mode == 1 else "cel %d" % int(task.policy.limit)) if active else "wstrzymane"
+			if active:
+				state_text = "ciągle" if task.policy.mode == Policy.Mode.CONTINUOUS else "cel %d" % int(task.policy.limit)
+			if task.policy.mode == Policy.Mode.TARGET and visible:
+				var product := C.craft_output_material(int(task.station_id) as C.BlockType, str(task.get("recipe_key", "")))
+				if not coverage_by_material.has(product):
+					coverage_by_material[product] = manager.production_coverage(product)
+				task.coverage = coverage_by_material[product]
+				if active:
+					stock_legend.show()
+					state_text = "%d + %d · cel %d" % [task.coverage.stock, task.coverage.ordered, task.policy.limit]
 		var progress_task: Dictionary = task
 		if is_policy:
 			for derived: Dictionary in manager.tasks:
@@ -181,8 +206,51 @@ func refresh(manager: TaskManager, work_snapshot: Dictionary = {}) -> void:
 		(row.get_node("Cancel") as Button).visible = not bool(progress.dependent)
 		priority.set_value_no_signal(int(task.get("intent_priority", 0)))
 		row.tooltip_text = _other_title(task) if other_view else ("Ścinanie drzewa · 3 kłody po rzeczywistej pracy" if harvest_view else "%s · %s" % [C.display_name(int(task.station_id) as C.BlockType), C.craft_text(int(task.station_id) as C.BlockType, str(task.get("recipe_key", "")))])
+		if task.has("coverage"):
+			row.tooltip_text += "\nZapas osady: %d · Zamówione: %d · Cel: %d" % [task.coverage.stock, task.coverage.ordered, task.policy.limit]
+			row.tooltip_text += "\nPierwsza liczba obejmuje też dostawy. Druga to wynik zleconych partii."
 		if not str(progress.detail).is_empty(): row.tooltip_text += "\nStan: " + state_text + "\n" + str(progress.detail)
 		if not diagnostics.is_empty(): row.tooltip_text += "\n" + _work_hint(manager, task, diagnostics)
+
+# Two workshops can make the same product. Keep their position visible even
+# when the queue is paused, and leave the full first line for the stock target.
+func _add_station_link(title: Label, cell: Vector3i, id: int, is_policy: bool) -> void:
+	var link := Button.new()
+	link.name = "Locate"
+	link.text = "Pokaż %d, %d, %d" % [cell.x, cell.y, cell.z]
+	link.tooltip_text = "Pokaż stanowisko na mapie %s" % cell
+	link.focus_mode = Control.FOCUS_NONE
+	link.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	link.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	link.flat = true
+	link.clip_text = true
+	link.add_theme_font_size_override("font_size", 13)
+	link.add_theme_color_override("font_color", Color("9cd9f5"))
+	link.pressed.connect(_locate_station.bind(cell, id, is_policy))
+	title.add_child(link)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	var height := link.get_combined_minimum_size().y
+	title.custom_minimum_size.y = title.get_line_height() + height + 2.0
+	link.anchor_top = 1.0
+	link.anchor_bottom = 1.0
+	link.anchor_right = 1.0
+	link.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	link.offset_top = -height
+
+
+func _locate_station(cell: Vector3i, id: int, is_policy: bool) -> void:
+	if not is_visible_in_tree() or get_tree().paused or not is_instance_valid(_manager): return
+	var world := _manager._world as VoxelWorldManager
+	if not is_instance_valid(world) or world.is_world_loading(): return
+	if is_policy:
+		if _manager.production_policies.get(cell, {}).get("target_id", 0) != id: return
+	else:
+		var task := _manager.find_intent(id)
+		if task.is_empty() or task.target_cell != cell or not task.has("station_id"): return
+	var rig := world.get_node_or_null("../CameraBase") as RTSCameraController
+	if rig != null and rig.focus_horizontal(world.to_global(Vector3(cell) + Vector3.ONE * 0.5)):
+		station_located.emit()
+
 
 func _refresh_materials(entries: Array[Dictionary]) -> void:
 	page = clampi(page,0,maxi(0,ceili(entries.size()/float(PAGE_SIZE))-1))
@@ -255,7 +323,7 @@ func _work_hint(manager: TaskManager, task: Dictionary, snapshot: Dictionary) ->
 			if derived.get("policy_cell", Vector3i(-1, -1, -1)) == task.policy.cell:
 				if derived.state == TaskManager.TaskState.RESERVED: return "Cywil realizuje partię tego stanowiska."
 				return String(Diagnostics.task_reason(manager, derived, snapshot).text)
-		if task.policy.mode == 2 and manager._production_total(C.craft_output_material(int(task.station_id) as C.BlockType, str(task.get("recipe_key", "")))) >= int(task.policy.limit):
+		if task.has("coverage") and task.coverage.total >= int(task.policy.limit):
 			return "Cel zapasu jest pokryty towarem lub zamówionymi partiami. Produkcja wznowi się po zużyciu."
 		return "Stanowisko czeka na zaplanowanie kolejnej partii."
 	if task.state == TaskManager.TaskState.RESERVED: return "Cywil realizuje to zlecenie."

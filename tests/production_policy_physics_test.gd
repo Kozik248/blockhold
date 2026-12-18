@@ -52,11 +52,15 @@ func _run() -> void:
 	await create_timer(1.0).timeout
 	_check(manager._production_total(C.BlockType.WOOD_PLANK) == 4 and manager._production_total(C.BlockType.WOOD_LOG) == 1,
 		"target holds without consuming spare log or duplicating batches")
+	var coverage := manager.production_coverage(C.BlockType.WOOD_PLANK)
+	_check(coverage.stock == 4 and coverage.ordered == 0 and coverage.total == 4,
+		"completed batches count as actual planks, including the surplus above target")
 	var checkpoint := world.serialize()
 	_check(checkpoint.production_policies.size() == 1 and world.deserialize(checkpoint) == OK, "completed-target policy restores through real snapshot")
 	manager = world.get_node("TaskManager") as TaskManager
 	worker = world.get_workers()[0] as WorkerAI
 	worker.autonomy_enabled = true
+	_check(manager.production_coverage(C.BlockType.WOOD_PLANK) == coverage, "load preserves physical and promised balance")
 	_check(manager.production_policies[STATION].limit == 3 and manager.production_policies[STATION].active, "saved target and active intent survive load")
 	for cell: Vector3i in [Vector3i(5, 1, 8), Vector3i(7, 1, 8)]:
 		_check(world.execute_game_command(world.make_world_command(Cmd.Kind.BLUEPRINT, cell,

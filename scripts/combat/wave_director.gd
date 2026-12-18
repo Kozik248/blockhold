@@ -153,7 +153,11 @@ func caption() -> String:
 			var seconds := ceili(remaining)
 			return "Fala %d/%d za %02d:%02d · liczba wrogów: %d" % [
 				upcoming, counts.size(), seconds / 60, seconds % 60, counts[upcoming - 1]]
-		Phase.SPAWNING: return "%s · najazd %d/%d · następny za %d s" % [prefix, issued, counts[wave_number - 1], ceili(remaining)]
+		Phase.SPAWNING:
+			var incoming := "%s · Wprowadzeni wrogowie: %d/%d" % [prefix, issued, counts[wave_number - 1]]
+			if remaining <= 0.0:
+				return "%s · Wrogowie nadchodzą" % incoming
+			return "%s · Następny za %d s" % [incoming, ceili(remaining)]
 		Phase.CLEARING: return "%s · pozostało wrogów: %d" % [prefix, active_ids.size()]
 		Phase.VICTORY: return "Wszystkie fale odparte"
 		_: return "Kryształ zniszczony"

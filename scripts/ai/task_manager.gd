@@ -585,7 +585,19 @@ func set_production_policy(cell: Vector3i, mode: int, limit: int, active: bool, 
 
 
 func _production_total(material: int) -> int:
+	var counts := _production_counts(material)
+	return counts.x + counts.y
+
+
+## Physical inventory includes deliveries and pending drops. Orders are future output.
+func production_coverage(material: int) -> Dictionary:
+	var counts := _production_counts(material)
+	return {"stock": counts.x, "ordered": counts.y, "total": counts.x + counts.y}
+
+
+func _production_counts(material: int) -> Vector2i:
 	var total := 0
+	var ordered := 0
 	for body: Node3D in _world.get_node("Debris").get_children():
 		if not body.is_queued_for_deletion() and not body.get("picked_up") and int(body.get("material_id")) == material:
 			total += 1
@@ -597,14 +609,14 @@ func _production_total(material: int) -> int:
 				if delivered == material: total += 1
 		if _is_crafting(task) and task.get("intent_active", true) and not task.get("consumed", false) and _work_target_exists(task) \
 				and int(Catalog.craft_output_material(task.station_id, str(task.get("recipe_key", "")))) == material:
-			total += Catalog.craft_output_count(task.station_id, str(task.get("recipe_key", "")))
+			ordered += Catalog.craft_output_count(task.station_id, str(task.get("recipe_key", "")))
 	total += int(_world.get_debris_pool().pending_material_counts().get(material, 0))
 	for record: Dictionary in _world._deferred_mined:
 		if int(record.material) == material: total += 1
 	for materials: Array in _world._pending_salvage.values():
 		for value: int in materials:
 			if value == material: total += 1
-	return total
+	return Vector2i(total, ordered)
 
 
 func _resolve_production_policies() -> bool:

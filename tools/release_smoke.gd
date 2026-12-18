@@ -245,6 +245,22 @@ func run() -> void:
  check(world.game_session.rule_profile=="training.v1" and world.new_game_rule_profile=="training.v1" and world.map_layout=="siege.v1" and world.last_island_seed==12345,"standalone menu Load restores Training independently of default menu mode")
  check(not manager.has_pending_load(),"release consumes pending Training slot exactly once")
  facts.training_loaded_profile=world.game_session.rule_profile
+ var guide = tree.current_scene.get_node("MainHUD").first_game_panel
+ var previous_step: int = world.tutorial_progress.step
+ var previous_collapsed: bool = world.tutorial_progress.collapsed
+ world.tutorial_progress.step = 4
+ world.tutorial_progress.collapsed = false
+ guide.refresh(world)
+ check(guide.instruction.is_visible_in_tree() and guide.instruction.text.contains("Trening · Wrogowie w kolejnych falach: 1 / 2 / 3"),
+  "standalone guide shows the restored Training wave counts")
+ if DisplayServer.get_name() != "headless":
+  for frame in range(3): await tree.process_frame
+  await RenderingServer.frame_post_draw
+  check(tree.root.get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-training-guide.png")==OK,
+   "capture the Training guide after loading the packaged game")
+ world.tutorial_progress.step = previous_step
+ world.tutorial_progress.collapsed = previous_collapsed
+ guide.refresh(world)
  flow=tree.current_scene.get_node("GameFlowManager")
  flow.restart_game();world=await wait_world()
  if world==null:finish();return
@@ -927,8 +943,17 @@ func smoke_group_movement()->void:
  check(prepared.ready,"compiled moving routes reconstruct under the same global query cap")
  var arrival:Dictionary=await group_wait(world,func():return actors.all(func(a:Node):return a.current_cell==goals[world.get_entity_id(a)] and a._at_anchor and not a.is_moving),started+90000);peak=maxi(peak,arrival.peak);access_peak=maxi(access_peak,arrival.access_peak)
  var elapsed:int=Time.get_ticks_msec()-started;var arrived_count:int=0
- for actor:Node in actors:
-  if actor.current_cell==goals[world.get_entity_id(actor)] and actor._at_anchor and not actor.is_moving:arrived_count+=1
+ var unfinished: Array[Dictionary] = []
+ for actor: Node in actors:
+  var id: int = world.get_entity_id(actor)
+  if actor.current_cell == goals[id] and actor._at_anchor and not actor.is_moving:
+   arrived_count += 1
+  else:
+   unfinished.append({"id": id, "cell": str(actor.current_cell), "goal": str(goals[id]),
+    "at_anchor": actor._at_anchor, "moving": actor.is_moving, "state": actor.state,
+    "order": actor.unit_order.kind, "traffic_waiting": actor._traffic_waiting,
+    "segment_to": str(actor._segment_to), "path_remaining": actor._path.size(),
+    "group_reason": world.group_orders.reason_for(id)})
  check(arrival.ready and arrived_count==50,"compiled50 real capsules arrive at original slots within unchanged90s at time1")
  check(access_peak>0 and access_peak<=128,"compiled approach discovery respects globally128 visited nodes per step")
  check(peak<=8 and is_equal_approx(Engine.time_scale,1.0),"compiled preparation respects8-query cap without time scaling")
@@ -947,4 +972,4 @@ func smoke_group_movement()->void:
   await RenderingServer.frame_post_draw
   check(not hud.visible and not main_hud.visible and tree.root.get_texture().get_image().save_png(report_path.get_base_dir()+"/exported-group50-arrival-world.png")==OK,"compiled unobstructed renderer captures all50 completed actors without HUD overlays")
   hud.visible=hud_visible;main_hud.visible=main_visible
- facts.group_movement={"actors":50,"arrived":arrived_count,"wall_msec":elapsed,"physics_frames":Engine.get_physics_frames()-physics_started,"peak_group_queries":peak,"peak_access_nodes":access_peak,"time_scale":Engine.time_scale,"pending_and_moving_file_save_load":true,"exact_ids_and_positions":true,"scope":"Controlled runtime flat24x24 scene with production capsules, commands, file SaveLoad and actual movement. No funding, battle, reference balance or full M7 FPS acceptance."}
+ facts.group_movement={"actors":50,"arrived":arrived_count,"unfinished":unfinished,"wall_msec":elapsed,"physics_frames":Engine.get_physics_frames()-physics_started,"peak_group_queries":peak,"peak_access_nodes":access_peak,"time_scale":Engine.time_scale,"pending_and_moving_file_save_load":true,"exact_ids_and_positions":true,"scope":"Controlled runtime flat24x24 scene with production capsules, commands, file SaveLoad and actual movement. No funding, battle, reference balance or full M7 FPS acceptance."}

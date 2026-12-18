@@ -64,12 +64,18 @@ func _run() -> void:
 	hud.refresh_general_cards()
 	_check(hud.unit_orders_panel.explanation.text.is_empty(), "clearing selection removes stale explanation")
 	_check(hud.unit_orders_panel.explanation.tooltip_text.is_empty(), "clearing selection also removes tooltip reasons")
+	world.game_session.mode = 1
 	var entries := Help.steps(world)
 	_check(entries.size() == 5 and not entries[4].done, "guide covers five economy-to-defense steps")
 	worker.role = WorkerAI.Role.KNIGHT
 	worker.unit_order = Order.create(Order.Kind.DEFEND, worker.current_cell)
 	entries = Help.steps(world)
 	_check(entries[3].done and entries[4].done, "live equipped defender satisfies equipment and defense observations")
+	_check(entries[4].text.contains("Wojsko: 1 · Rozkazy obrony: 1"), "only living military with defense orders count")
+	worker.unit_order = Order.create(Order.Kind.ATTACK, Vector3i.ZERO, 42)
+	entries = Help.steps(world)
+	_check(not entries[4].done and entries[4].text.contains("Wojsko: 1 · Rozkazy obrony: 0")
+		and entries[4].text.contains("ponownie wyznacz obronę"), "explicit attack replaces defense and explains how to restore it")
 	worker.unit_order = Order.create(Order.Kind.HOLD, worker.current_cell)
 	_check(Help.steps(world)[4].done, "live military Hold also satisfies guide defense observation")
 	_check(Help.worker_reason(worker).contains("bez pościgu"), "held unit reason explicitly explains no pursuit")
@@ -90,7 +96,7 @@ func _run() -> void:
 	panel.toggle.pressed.emit()
 	panel.next.pressed.emit()
 	panel.refresh(world)
-	_check(panel.step == 1 and panel.instruction.text.contains("magazyn"), "guide navigates to next step with the actual building workflow")
+	_check(panel.step == 1 and panel.instruction.text.contains("Przygotuj deski"), "guide navigates to the Sandbox plank workflow")
 	world.game_session.active = false
 	panel.refresh(world)
 	panel.fit_space(true,160.0,false)
