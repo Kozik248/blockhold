@@ -8,10 +8,10 @@ Przytrzymaj LPM i przeciągnij, aby zaplanować linię. Niebieskie pola zostaną
 zatwierdzone po puszczeniu, czerwone pominięte. Podparcie mostów i zasady
 anulowania opisuje [LINE_BUILDING.md](../world/LINE_BUILDING.md).
 
-Pełne źródła: [MainHUD.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/main_hud.gd),
-[PlayerController.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/player_controller.gd),
-[BlockDefinition.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/block_definition.gd),
-[BlockCatalog.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/block_catalog.gd).
+Pełne źródła: [MainHUD.gd](../../scripts/ui/main_hud.gd),
+[PlayerController.gd](../../scripts/system/player_controller.gd),
+[BlockDefinition.gd](../../scripts/economy/block_definition.gd),
+[BlockCatalog.gd](../../scripts/economy/block_catalog.gd).
 
 ## Drzewo tworzone przez MainHUD
 

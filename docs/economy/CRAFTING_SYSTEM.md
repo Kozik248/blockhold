@@ -45,15 +45,15 @@ CRAFT_SWORD zawsze wymaga magazynu. SUPPLY_RACK może pobrać wolny miecz także
 
 | Plik | Zmiana |
 |---|---|
-| `scripts/block_catalog.gd` | WOOD_PLANK, CHOPPING_BLOCK, słownik kosztów, nazwy, modele i kształty. |
-| `scripts/debris_block.gd` | Typ deski; wspólne osiadanie Jolt, podnoszenie i zgłaszanie HAUL. |
-| `scripts/task_manager.gd` | CRAFT_PLANKS, wymagany materiał, rezerwacja wejścia oraz wyłączność stacji. |
-| `scripts/warehouse_inventory.gd` | Filtrowanie zapasu po typie, kontrola typu przed podniesieniem, własność konkretnych ciał. |
-| `scripts/worker_ai.gd` | Pobranie wejścia, podejście z boku, dwusekundowa praca i obsługa przerwań. |
-| `scripts/voxel_world_manager.gd` | Walidacja receptury budowy i stacji, atomowa finalizacja produkcji, bezpieczne miejsca wyników. |
-| `scripts/voxel_pathfinder.gd` | Pień jest solidną przeszkodą; jego wierzch nie jest stanowiskiem chodzalnym. |
-| `scripts/main_hud.gd` | Czwarty przycisk narzędzia, Pień Cieśli w Funkcjonalnych i widoczne koszty. |
-| `scripts/player_controller.gd` | Tryb CRAFT i LPM na gotową stację; kliknięcia wykonywane w kroku fizyki. |
+| `scripts/economy/block_catalog.gd` | WOOD_PLANK, CHOPPING_BLOCK, słownik kosztów, nazwy, modele i kształty. |
+| `scripts/economy/debris_block.gd` | Typ deski; wspólne osiadanie Jolt, podnoszenie i zgłaszanie HAUL. |
+| `scripts/ai/task_manager.gd` | CRAFT_PLANKS, wymagany materiał, rezerwacja wejścia oraz wyłączność stacji. |
+| `scripts/economy/warehouse_inventory.gd` | Filtrowanie zapasu po typie, kontrola typu przed podniesieniem, własność konkretnych ciał. |
+| `scripts/ai/worker_ai.gd` | Pobranie wejścia, podejście z boku, dwusekundowa praca i obsługa przerwań. |
+| `scripts/world/voxel_world_manager.gd` | Walidacja receptury budowy i stacji, atomowa finalizacja produkcji, bezpieczne miejsca wyników. |
+| `scripts/world/voxel_pathfinder.gd` | Pień jest solidną przeszkodą; jego wierzch nie jest stanowiskiem chodzalnym. |
+| `scripts/ui/main_hud.gd` | Czwarty przycisk narzędzia, Pień Cieśli w Funkcjonalnych i widoczne koszty. |
+| `scripts/system/player_controller.gd` | Tryb CRAFT i LPM na gotową stację; kliknięcia wykonywane w kroku fizyki. |
 
 Pień jest konstrukcją ID13 we wspólnej statycznej siatce, bez osobnego węzła `ChoppingBlock`. Jego model przedstawia pień z siekierą, natomiast kolizja zajmuje pełną komórkę 1×1×1. Pracownik wybiera chodzalną podporę w sąsiedniej kolumnie XZ, najwyżej o jeden poziom niżej niż komórka stacji, i sprawdza zasięg ręki oraz przeszkody. Nie wchodzi na wierzch pnia. Duch stacji nie blokuje ruchu i nie umożliwia produkcji.
 

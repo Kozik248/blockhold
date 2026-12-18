@@ -18,7 +18,7 @@ Poniższy opis zachowuje historyczne dane etapu **64×48×64**; pliki podglądó
 
 ## Wymiary i indeksowanie
 
-Pełny kod: [StructuralIntegrityManager](scripts/structural_integrity_manager.gd).
+Pełny kod: [StructuralIntegrityManager](../../scripts/world/structural_integrity_manager.gd).
 
 ```gdscript
 const SIZE_X := 64
@@ -37,7 +37,7 @@ BFS nadal rozpoczyna się od wszystkich podpór/kotwic i sprawdza sześciu sąsi
 
 ## Generator i zasoby
 
-Pełny kod: [VoxelWorldManager](scripts/voxel_world_manager.gd), funkcja `generate_island()`.
+Pełny kod: [VoxelWorldManager](../../scripts/world/voxel_world_manager.gd), funkcja `generate_island()`.
 
 | Parametr | Ustawienie dla 64×48×64 |
 | --- | --- |
@@ -85,7 +85,7 @@ Oba grafy nawigacji aktualizują lokalnie zmienione punkty. `EnemyAI` unika budo
 
 ## Ustawienia oświetlenia w edytorze
 
-Pełne źródła: [main.tscn](scenes/main.tscn), [IslandLighting](scripts/island_lighting.gd), [shader mgły](scripts/void_fog.gdshader). Projekt używa **Forward+**, zgodnego z zastosowanymi efektami. [Dokumentacja Environment](https://docs.godotengine.org/en/stable/classes/class_environment.html).
+Pełne źródła: [main.tscn](../../scenes/main.tscn), [IslandLighting](../../scripts/world/island_lighting.gd), [shader mgły](../../scripts/world/void_fog.gdshader). Projekt używa **Forward+**, zgodnego z zastosowanymi efektami. [Dokumentacja Environment](https://docs.godotengine.org/en/stable/classes/class_environment.html).
 
 1. Wybierz **WorldEnvironment → Environment**. **Background → Mode = Sky**; Sky zawiera `ProceduralSkyMaterial` z błękitną górą i jaśniejszym horyzontem.
 2. **Tonemap → Mode = ACES**. **SSAO → Enabled = On**, Radius **1,4**, Intensity **1,15**, Power **1,35**, Detail **0,5**. Promień jest dostosowany do klocka wielkości jednego metra.

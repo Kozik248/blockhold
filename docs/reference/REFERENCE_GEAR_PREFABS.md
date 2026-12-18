@@ -1,5 +1,7 @@
 # Referencja: szablony broni i wyposażenia
 
+W przykładach PowerShell zmienna `CASTLE_STORY_DIR` wskazuje lokalny katalog instalacji gry referencyjnej.
+
 Zweryfikowano osiem szablonów z właściwymi uchwytami Lua i komponentami. Raport zapisuje lokalizatory, hashe i wybrane pola, bez eksportu modeli czy dźwięków. Używa tego samego pełnego sprawdzania długości i niezależnego nagłówka co [czytnik postaci](REFERENCE_CHARACTER_PREFABS.md).
 
 | Uchwyt fabryki | Melee Range (pole) | Projectile Power (pole) | MinRange | MaxRange | AmmoCount |
@@ -19,12 +21,11 @@ Zweryfikowano także rozróżnienie nazwy produktu i modelu: np. miecz używa uc
 
 Czytniki referencji mają obecnie 50 testów PASS (42 wcześniejsze i osiem nowych). Rzeczywisty odczyt ośmiu szablonów oraz powtórny odczyt pięciu postaci zakończyły się poprawnie.
 
-    python tools/read_reference_gear.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --output output/m0-installed-gear-prefabs.json
+    python tools/read_reference_gear.py --installation "$env:CASTLE_STORY_DIR" --output output/m0-installed-gear-prefabs.json
 
 [Dane i lokalizatory](../../output/m0-installed-gear-prefabs.json), [testy i hashe narzędzi](../../output/m0-reference-gear-tests.json).
 
 Uzupełnienie: [REFERENCE_SEMANTIC_STATISTICS.md](REFERENCE_SEMANTIC_STATISTICS.md) odczytuje 23 opisy semantyczne, rzeczywiste pola obrażeń sprzętu oraz ścieżkę Protection do bonusu HP. Efektywne parametry runtime nadal wymagają weryfikacji.
-
 
 Rozszerzenie odczytu sprzętu: opcjonalne `--all-equipment` potwierdziło
 komponenty tych samych 23 kluczy, również ArtificerShot/ThrowableBomb/

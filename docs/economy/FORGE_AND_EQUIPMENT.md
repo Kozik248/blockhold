@@ -69,14 +69,14 @@ Zbudowany stojak jest obsługiwany z boku. Starszy obiekt demonstratora walki je
 
 | Plik | Odpowiedzialność |
 |---|---|
-| `scripts/block_catalog.gd` | Koszty ilościowe, siedem obiektów, modele Kuźni i miecza, receptury. |
-| `scripts/debris_block.gd` | SWORD jako fizyczny, podnoszony i transportowany zasób. |
-| `scripts/warehouse_inventory.gd` | Atomowe `reserve_batch()` i własność poszczególnych ciał. |
-| `scripts/task_manager.gd` | CRAFT_SWORD, SUPPLY_RACK, składniki, depozyt i zwroty. |
-| `scripts/worker_ai.gd` | Powtarzane kursy po składniki, praca i przezbrojenie za miecz. |
-| `scripts/weapon_rack.gd` | Ładunek, odbiór dostawy, rezerwacja wyposażenia i uzupełnianie. |
-| `scripts/voxel_world_manager.gd` | Finalizacja budowy i receptur, wynik fizyczny, odzysk i reset. |
-| `scripts/main_hud.gd`, `scripts/player_controller.gd` | Kuźnia w Funkcjonalnych, koszt, komenda produkcji i F. |
+| `scripts/economy/block_catalog.gd` | Koszty ilościowe, siedem obiektów, modele Kuźni i miecza, receptury. |
+| `scripts/economy/debris_block.gd` | SWORD jako fizyczny, podnoszony i transportowany zasób. |
+| `scripts/economy/warehouse_inventory.gd` | Atomowe `reserve_batch()` i własność poszczególnych ciał. |
+| `scripts/ai/task_manager.gd` | CRAFT_SWORD, SUPPLY_RACK, składniki, depozyt i zwroty. |
+| `scripts/ai/worker_ai.gd` | Powtarzane kursy po składniki, praca i przezbrojenie za miecz. |
+| `scripts/economy/weapon_rack.gd` | Ładunek, odbiór dostawy, rezerwacja wyposażenia i uzupełnianie. |
+| `scripts/world/voxel_world_manager.gd` | Finalizacja budowy i receptur, wynik fizyczny, odzysk i reset. |
+| `scripts/ui/main_hud.gd`, `scripts/system/player_controller.gd` | Kuźnia w Funkcjonalnych, koszt, komenda produkcji i F. |
 
 ```gdscript
 BlockCatalog.build_cost(BlockCatalog.FORGE)       # {2: 2}
@@ -104,7 +104,7 @@ Walidacja etapu Kuźni w Godot **4.7.2**, Jolt: **2998 sprawdzeń PASS w 25 zest
 Test fizyczny nie zamraża surowców, nie wymusza ich uśpienia ani nie dopisuje zapasu do magazynu. Przedmioty transportuje AI. Uruchamia się cztery razy szybciej przy zachowaniu kroku symulacji 1/60 sekundy. Można go uruchomić z katalogu projektu:
 
 ```powershell
-& 'F:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' --headless --path . --script res://tests/forge_physics_test.gd --log-file .godot/forge-physics.log
+& $env:GODOT_BIN --headless --path . --script res://tests/forge_physics_test.gd --log-file .godot/forge-physics.log
 ```
 
 Osobna próba renderowana **Forward+/D3D12** przeszła ten sam łańcuch, używając prawdziwego przycisku **Order Craft**, raycastu LPM na Kuźnię oraz klawisza **F**. Wynik: [miecz dostarczony do stojaka](../../output/forge-ready.png), [rycerz po przezbrojeniu](../../output/forge-knight.png).

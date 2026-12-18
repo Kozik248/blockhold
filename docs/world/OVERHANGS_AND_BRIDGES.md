@@ -4,7 +4,7 @@ Duży Klocek 2×1×1 można zaplanować i zbudować, gdy **co najmniej jedna dol
 
 ## Zaktualizowana walidacja
 
-Pełny kod znajduje się w [VoxelWorldManager.gd](scripts/voxel_world_manager.gd). Reguła podparcia ANY jest wspólna dla stawiania, gotowości do budowy i usuwania osieroconych projektów. Weryfikacja zajętości pozostaje ALL.
+Pełny kod znajduje się w [VoxelWorldManager.gd](../../scripts/world/voxel_world_manager.gd). Reguła podparcia ANY jest wspólna dla stawiania, gotowości do budowy i usuwania osieroconych projektów. Weryfikacja zajętości pozostaje ALL.
 
 ```gdscript
 func can_place_blueprint(cell: Vector3i, block_id: int = 2, rotation: int = 0) -> bool:
@@ -47,7 +47,7 @@ Podpora oznacza rzeczywisty blok lub już zaakceptowany projekt bezpośrednio po
 
 `is_build_ready()` używa tego samego spodu, ale **bez blueprintów jako podpór**. Można więc zaplanować przęsło nad dolnym projektem, natomiast jego BUILD pozostaje PENDING do ukończenia rzeczywistej podpory. Pusta przestrzeń pod drugą połową nie blokuje budowy ani pobrania zadania.
 
-`get_blueprint_support_cells(anchor)` zwraca dolne komórki z rzeczywistym podparciem. [WorkerAI.gd](scripts/worker_ai.gd) szuka punktu pracy obok dowolnej z nich; nie ogranicza się do kotwicy obiektu. Działa to także wtedy, gdy po obrocie podparty koniec jest przeciwległy do kotwicy. Nadal sprawdza drogę, sąsiedztwo XZ, poziom od −1 do 0 względem budowanej komórki, zasięg ręki i widoczność.
+`get_blueprint_support_cells(anchor)` zwraca dolne komórki z rzeczywistym podparciem. [WorkerAI.gd](../../scripts/ai/worker_ai.gd) szuka punktu pracy obok dowolnej z nich; nie ogranicza się do kotwicy obiektu. Działa to także wtedy, gdy po obrocie podparty koniec jest przeciwległy do kotwicy. Nadal sprawdza drogę, sąsiedztwo XZ, poziom od −1 do 0 względem budowanej komórki, zasięg ręki i widoczność.
 
 Stanowisko pracy nie może przecinać obrysu przyszłego klocka kapsułką pracownika. Dzięki temu agent nie rozpoczyna pracy pod drugą połową własnego mostu, gdzie finalizacja zostałaby odrzucona z powodu kolizji.
 
@@ -55,7 +55,7 @@ Stanowisko pracy nie może przecinać obrysu przyszłego klocka kapsułką praco
 
 ## Integralność po zbudowaniu
 
-[StructuralIntegrityManager.gd](scripts/structural_integrity_manager.gd) zachowuje dotychczasowy BFS. Sześciu sąsiadów obejmuje ±X, ±Y i ±Z, więc dwie komórki cegły przekazują sobie połączenie z podłożem albo kotwicą wyspy przez wspólną ścianę. Jedna podparta połowa utrzymuje całe przęsło. Po odłączeniu wszystkich połączeń rzeczywisty most zostaje wykryty jako odłączony i przechodzi przez istniejący system zawalenia.
+[StructuralIntegrityManager.gd](../../scripts/world/structural_integrity_manager.gd) zachowuje dotychczasowy BFS. Sześciu sąsiadów obejmuje ±X, ±Y i ±Z, więc dwie komórki cegły przekazują sobie połączenie z podłożem albo kotwicą wyspy przez wspólną ścianę. Jedna podparta połowa utrzymuje całe przęsło. Po odłączeniu wszystkich połączeń rzeczywisty most zostaje wykryty jako odłączony i przechodzi przez istniejący system zawalenia.
 
 Komentarz potwierdzający tę zasadę znajduje się przy `find_detached()`. Jednopolowy pomocnik `find_unsupported_blueprints()` nie jest używany do przycinania wielopolowych obiektów; ten etap realizuje świat z metadanymi właścicieli.
 

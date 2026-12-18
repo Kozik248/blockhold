@@ -39,16 +39,16 @@ Kamera zachowuje dotychczasowe sterowanie: WASD/strzałki, Q/E, MMB i rolka. Jej
 
 | Plik | Odpowiedzialność |
 |---|---|
-| `scripts/voxel_world_manager.gd` | Generowanie wyspy, start bazy, fabryka surowców, indeks drzew, raycast i integracja świata. |
-| `scripts/tree_entity.gd`, `scenes/tree.tscn` | Osobna encja z pniem, koroną i obszarem kliknięcia; jednorazowe ścięcie. |
-| `scripts/block_catalog.gd` | Kolory terenu, metaliczna ruda, współdzielone modele i kształty surowców. |
-| `scripts/debris_block.gd` | Typ zasobu, fizyka Jolt, osiadanie, HAUL i atomowe podnoszenie. |
-| `scripts/task_manager.gd` | CHOP_TREE z rezerwacją konkretnego drzewa i WeakRef. |
-| `scripts/worker_ai.gd` | Podejście z boku, sekundowe rąbanie, przerwania i transport właściwego modelu. |
-| `scripts/warehouse_inventory.gd` | Fizyczny zapas oraz `count_by_material()` i `material_count(id)`. |
-| `scripts/voxel_pathfinder.gd` | Osobna maska pni; lokalna aktualizacja grafu po usunięciu drzewa. |
-| `scripts/structural_integrity_manager.gd` | BFS od kotwic lewitującego rdzenia zamiast od Y=0. |
-| `scripts/player_controller.gd` | Narzędzie Mine rozpoznaje drzewo przed wyborem voxela. |
+| `scripts/world/voxel_world_manager.gd` | Generowanie wyspy, start bazy, fabryka surowców, indeks drzew, raycast i integracja świata. |
+| `scripts/world/tree_entity.gd`, `scenes/tree.tscn` | Osobna encja z pniem, koroną i obszarem kliknięcia; jednorazowe ścięcie. |
+| `scripts/economy/block_catalog.gd` | Kolory terenu, metaliczna ruda, współdzielone modele i kształty surowców. |
+| `scripts/economy/debris_block.gd` | Typ zasobu, fizyka Jolt, osiadanie, HAUL i atomowe podnoszenie. |
+| `scripts/ai/task_manager.gd` | CHOP_TREE z rezerwacją konkretnego drzewa i WeakRef. |
+| `scripts/ai/worker_ai.gd` | Podejście z boku, sekundowe rąbanie, przerwania i transport właściwego modelu. |
+| `scripts/economy/warehouse_inventory.gd` | Fizyczny zapas oraz `count_by_material()` i `material_count(id)`. |
+| `scripts/world/voxel_pathfinder.gd` | Osobna maska pni; lokalna aktualizacja grafu po usunięciu drzewa. |
+| `scripts/world/structural_integrity_manager.gd` | BFS od kotwic lewitującego rdzenia zamiast od Y=0. |
+| `scripts/system/player_controller.gd` | Narzędzie Mine rozpoznaje drzewo przed wyborem voxela. |
 
 ```text
 Main

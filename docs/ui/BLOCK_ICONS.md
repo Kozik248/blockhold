@@ -6,9 +6,9 @@ Kliknięcie ikony wybiera ten sam `BlockType` oraz hologram budowy co wcześniej
 Nie trzeba przygotowywać plików obrazów ani ręcznie podłączać studia.
 
 Pełne źródła:
-[IconStudio.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/icon_studio.gd),
-[block_icon_studio.tscn](C:/Users/Kozik-PC/Documents/Godot/blockhold/scenes/block_icon_studio.tscn),
-[MainHUD.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/main_hud.gd).
+[IconStudio.gd](../../scripts/system/icon_studio.gd),
+[block_icon_studio.tscn](../../scenes/block_icon_studio.tscn),
+[MainHUD.gd](../../scripts/ui/main_hud.gd).
 
 ## Studio i ustawienia
 

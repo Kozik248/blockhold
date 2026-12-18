@@ -1,5 +1,7 @@
 # Referencja: źródło włókien i jednostka pracy
 
+W przykładach PowerShell zmienna `CASTLE_STORY_DIR` wskazuje lokalny katalog instalacji gry referencyjnej.
+
 Dalszy statyczny odczyt tej samej zainstalowanej referencji potwierdził:
 
 | Element | Odczytany fakt | Lokalizator CIL (RVA) |
@@ -28,7 +30,7 @@ oraz operację na polu pracy. Odrzuca obce pola, inne zasoby, dodatkowe
 wywołania, niewłaściwe ilości i nieznane gałęzie. Raport zawiera hash i RVA,
 bez kopii zasobów czy metod gry w śledzonych plikach projektu.
 
-    python tools/read_reference_work.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --output output/m0-installed-plant-work.json
+    python tools/read_reference_work.py --installation "$env:CASTLE_STORY_DIR" --output output/m0-installed-plant-work.json
     python -m unittest discover -s tests -p "test_reference_*reader.py" -v
 
 Łącznie 15 testów parserów PASS: 6 wcześniejszych receptur i 9 nowych
@@ -38,7 +40,6 @@ instalacji. Testy referencji są niezależne od 247 zestawów Godota.
 [Dowód odczytu](../../output/m0-installed-plant-work.json),
 [testy i hashe narzędzi](../../output/m0-reference-work-tests.json),
 [receptury krosna](REFERENCE_RECIPE_READER.md).
-
 
 Dalszy dowód: AnimationNodes.WaitForHit (RVA 791332) oczekuje na
 animationEventBoard.OnEvent. Ma osobny guard 2000 ms prowadzący do błędu;

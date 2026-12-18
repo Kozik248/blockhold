@@ -2,7 +2,7 @@
 
 `WorkerAI` i `EnemyAI` są ciałami `CharacterBody3D`. Początek każdego węzła oznacza stopy; kapsułka i model pozostają przesunięte lokalnie o `0.85 m`. Ruch jednostki musi przechodzić przez serwer fizyki również wtedy, gdy nie ma aktywnego zadania ani ścieżki. Animacja chodu nadal przesuwa wyłącznie model.
 
-Wspólny silnik ruchu znajduje się w [scripts/agent_locomotion.gd](scripts/agent_locomotion.gd). Zmienione maszyny stanów znajdują się w [scripts/worker_ai.gd](scripts/worker_ai.gd) i [scripts/enemy_ai.gd](scripts/enemy_ai.gd). Sceny `worker.tscn`, `enemy.tscn` i kapsułka startowa w `main.tscn` otrzymują te same ustawienia kolizji; `configure()` ustawia je również u jednostek utworzonych później.
+Wspólny silnik ruchu znajduje się w [scripts/ai/agent_locomotion.gd](../../scripts/ai/agent_locomotion.gd). Zmienione maszyny stanów znajdują się w [scripts/ai/worker_ai.gd](../../scripts/ai/worker_ai.gd) i [scripts/ai/enemy_ai.gd](../../scripts/ai/enemy_ai.gd). Sceny `worker.tscn`, `enemy.tscn` i kapsułka startowa w `main.tscn` otrzymują te same ustawienia kolizji; `configure()` ustawia je również u jednostek utworzonych później.
 
 ## Ruch i schodki
 
@@ -63,13 +63,13 @@ Jednostki zapisują dodatkowo `falling: bool` oraz `velocity: Vector3`. Walidato
 
 ## Test automatyczny
 
-Nowy zestaw [tests/agent_gravity_test.gd](tests/agent_gravity_test.gd) przechodzi **213 sprawdzeń** z rzeczywistymi klatkami fizyki Jolta. Testuje przerwanie pracy po BFS, zrzut ładunku, lądowanie niżej, schodki, Kill-Z, ratunek populacji, aktualizacje chunków w tle oraz zapis w trakcie spadania. Pierwsza próba umieszcza skonfigurowaną kapsułkę na podporze `(5, 6, 5)`, usuwa podstawę `(5, 1, 5)` i sprawdza lądowanie na `(5, 0, 5)`. Nie ma dodatkowego mostu ani schodów, które mogłyby podtrzymać słup. Uruchomienie z terminala edytora:
+Nowy zestaw [tests/agent_gravity_test.gd](../../tests/agent_gravity_test.gd) przechodzi **213 sprawdzeń** z rzeczywistymi klatkami fizyki Jolta. Testuje przerwanie pracy po BFS, zrzut ładunku, lądowanie niżej, schodki, Kill-Z, ratunek populacji, aktualizacje chunków w tle oraz zapis w trakcie spadania. Pierwsza próba umieszcza skonfigurowaną kapsułkę na podporze `(5, 6, 5)`, usuwa podstawę `(5, 1, 5)` i sprawdza lądowanie na `(5, 0, 5)`. Nie ma dodatkowego mostu ani schodów, które mogłyby podtrzymać słup. Uruchomienie z terminala edytora:
 
 ```text
 godot --headless --path . --script res://tests/agent_gravity_test.gd
 ```
 
-Zaktualizowany [tests/navigation_poc_test.gd](tests/navigation_poc_test.gd) zachowuje testy topologii grafu, a ruch sprawdza teraz za pomocą gotowej kapsułki, koliderów świata i prawdziwych ticków. Przechodzi **253 sprawdzenia**, w tym marsz po kolejnych piętrach w obróconym i przesuniętym świecie, zmianę rozkazu w trakcie kroku i natychmiastowe przerwanie trasy po usunięciu przyszłej podpory.
+Zaktualizowany [tests/navigation_poc_test.gd](../../tests/navigation_poc_test.gd) zachowuje testy topologii grafu, a ruch sprawdza teraz za pomocą gotowej kapsułki, koliderów świata i prawdziwych ticków. Przechodzi **253 sprawdzenia**, w tym marsz po kolejnych piętrach w obróconym i przesuniętym świecie, zmianę rozkazu w trakcie kroku i natychmiastowe przerwanie trasy po usunięciu przyszłej podpory.
 
 ```text
 godot --headless --path . --script res://tests/navigation_poc_test.gd

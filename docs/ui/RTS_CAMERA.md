@@ -1,6 +1,6 @@
 # Kamera RTS — Dual Gimbal
 
-Kompletny kontroler: `scripts/rts_camera_controller.gd` (`RTSCameraController`). Jest już podłączony do `scenes/main.tscn`; uruchom F5. SettingsManager tworzy akcje InputMap kamery na podstawie preferencji gracza. Projekt używa Godot 4.7.2; `screen_relative` wymaga Godot 4.3 lub nowszego.
+Kompletny kontroler: `scripts/system/rts_camera_controller.gd` (`RTSCameraController`). Jest już podłączony do `scenes/main.tscn`; uruchom F5. SettingsManager tworzy akcje InputMap kamery na podstawie preferencji gracza. Projekt używa Godot 4.7.2; `screen_relative` wymaga Godot 4.3 lub nowszego.
 
 ## Architektura
 
@@ -12,16 +12,6 @@ Main (Node3D)
 ```
 
 `CameraBase` przenosi środek orbity w światowych osiach XZ/Y i obraca go wokół Y (yaw). `CameraElevation` ma zerową pozycję, obrót tylko X oraz skalę 1. Kamera ma zerowy obrót, pozycję `(0, 0, dystans)` i patrzy w stronę lokalnego −Z, czyli środka orbity. Dodatnia długość ramienia i ujemny pitch umieszczają kamerę ponad bazą. Bez `look_at()` podczas sterowania i bez łączenia yaw z pitch w jednym węźle.
-
-## Podłączenie w edytorze
-
-1. Dodaj do Main `Node3D` o nazwie **CameraBase** i podłącz `rts_camera_controller.gd`.
-2. Dodaj dziecko `Node3D` **CameraElevation**, następnie jego dziecko **Camera3D**. Nazwy muszą być dokładnie takie, jak powyżej.
-3. Ustaw skalę każdego węzła na `(1,1,1)`. Bazę ustaw na środku oglądanego obszaru, np. `(0,1,0)`, z obrotem Y = `40°`. Ramię ustaw na `(0,0,0)` z obrotem X = `−57,5°`. Kamera: pozycja `(0,0,34)`, obrót `(0,0,0)`.
-4. Włącz **Current** w Camera3D i ustaw **Projection = Perspective**, **FOV = 50**, **Near = 0,1**, **Far = 1000**. Wyłącz lub usuń poprzednią kamerę. Kontroler także wymusza perspektywę, ponieważ przesuwanie kamery ortograficznej w Z nie zmienia skali obrazu.
-5. Uruchom scenę. Prędkości, czułość, limity oraz cztery współczynniki wygładzania są dostępne w Inspectorze głównego węzła.
-
-Kontroler zachowuje pozycję startową i ustawia `top_level`, aby ruch rodzica nie przekrzywiał osi świata. Nie dodawaj innych skryptów sterujących transformacją tych trzech węzłów.
 
 ## Sterowanie
 

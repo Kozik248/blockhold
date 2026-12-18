@@ -2,7 +2,7 @@
 
 `AudioManager` jest już dodany w `project.godot` jako Autoload sceny
 `scenes/audio_manager.tscn`. Jej korzeń `Node3D` używa
-`scripts/audio_manager.gd`. Scena udostępnia pola próbek w Inspectorze.
+`scripts/system/audio_manager.gd`. Scena udostępnia pola próbek w Inspectorze.
 
 ## Pula, ton i ochrona miksu
 
@@ -55,7 +55,7 @@ AudioManager.play_sound_3d(AudioManager.MINE_STONE, global_position)
 ```
 
 W skryptach ładowanych przed Autoloadem stałe są pobierane przez
-`preload("res://scripts/audio_manager.gd")`, a instancja przez
+`preload("res://scripts/system/audio_manager.gd")`, a instancja przez
 `get_node_or_null("/root/AudioManager")`. Dzięki temu nie powstaje zależność
 kompilacji od kolejności inicjalizacji singletonów.
 

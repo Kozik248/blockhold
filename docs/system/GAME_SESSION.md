@@ -1,25 +1,18 @@
 # Sandbox i Invasion — BH-002 / BH-003
 
-W menu wybierz tryb i naciśnij **Nowa Gra**. Oba tryby startują na proceduralnej
-wyspie z żywym kryształem, czterema cywilami i bez darmowych surowców.
+W menu wybierz tryb i naciśnij **Nowa Gra**. Na mapach proceduralnych oba tryby zaczynasz z kryształem, czterema cywilami i bez darmowych surowców.
 
 - **Sandbox**: spokojna budowa. Sesja blokuje automatyczne i ręczne tworzenie
   przeciwników, również po próbie włączenia spawnera narzędziami deweloperskimi.
-- **Invasion**: 300 sekund przygotowania, trzy fale po 2, 4 i 6 przeciwników.
-  Kolejni wrogowie fali przychodzą co 5 sekund, przerwa między falami trwa 60 sekund.
-  Żywy przeciwnik blokuje ukończenie fali; odparcie finału daje zwycięstwo.
-  [Pełne reguły kierownika fal](../combat/WAVE_DIRECTOR.md).
+- **Invasion** — wybierz Standard lub Trening. Przygotowanie, liczebność fal i czas przerw zależą od [profilu](../combat/WAVE_DIRECTOR.md). Odparcie trzeciej fali daje zwycięstwo.
 
-To **autorskie parametry Blockhold**, zapisane w `scripts/mode_rules.gd`, wersja 2.
-Nie pochodzą z pomiarów Castle Story ani z zakończonego testu balansu ekonomii.
-Invasion używa obecnego pojedynczego typu przeciwnika. Spawner tworzy encje,
-a `WaveDirector` prowadzi fazy, skład i statystyki skończonej partii.
+Reguły Blockhold definiuje [mode_rules.gd](../../scripts/system/mode_rules.gd). Spawner tworzy przeciwników, a `WaveDirector` prowadzi fazy i statystyki partii.
 
 HUD pokazuje nazwę trybu, czas partii, numer/fazę fali i jej odliczanie.
 Zegar zaczyna się po przygotowaniu terenu, nawigacji i kolizji. Ładowanie,
 pauza, ustawienia otwarte podczas pauzy i porażka nie doliczają czasu.
 Zniszczenie kryształu kończy sesję i otwiera istniejący ekran porażki.
-**Restart** zachowuje tryb, tworzy nową wyspę i zeruje zegary oraz stan partii.
+**Restart** zachowuje tryb, profil, mapę i ziarno. Zeruje zegary i postęp partii.
 Powrót do menu pozwala wybrać nowy tryb; domyślnie zaznaczony jest Sandbox.
 
 `GameSession` przechowuje tryb, rzeczywisty seed wygenerowanej wyspy, czas aktywnej
@@ -28,7 +21,7 @@ Wybrany tryb jest przekazywany nowej scenie przed jej uruchomieniem; restart
 używa tej samej ścieżki konfiguracji. Godot 4.7.2 obsługuje przygotowanie sceny
 przez [SceneTree.change_scene_to_node](https://docs.godotengine.org/en/stable/classes/class_scenetree.html#class-scenetree-method-change-scene-to-node).
 
-Nowa gra zapisuje `game_session` wersji 2, z `rules_version = 2`.
+[GameSession](../../scripts/system/game_session.gd) zapisuje Sandbox i Standard w wersji 2. Trening używa wersji 3 z polem `rule_profile`.
 Osobny istniejący rekord spawnera zachowuje jego odliczanie, limit i punkt wejścia;
 strumienie RNG nadal zapisuje `session_rng`. Walidacja poprzedza usuwanie encji:
 odrzuca błędne typy, ujemny/nieskończony czas, niezgodny seed, porażkę z żywym

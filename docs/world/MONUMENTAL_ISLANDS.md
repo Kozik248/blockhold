@@ -4,7 +4,7 @@ Zmiana jest wdrożona w istniejącym projekcie. F5 → **Nowa Gra** uruchamia no
 
 ## Wymiary i indeksy
 
-`scripts/structural_integrity_manager.gd` jest wspólnym źródłem wymiarów dla świata, BFS, meshera, nawigacji i zapisu:
+`scripts/world/structural_integrity_manager.gd` jest wspólnym źródłem wymiarów dla świata, BFS, meshera, nawigacji i zapisu:
 
 ```gdscript
 const SIZE_X := 128

@@ -25,7 +25,7 @@ MainHUD (CanvasLayer)
 ## Karta i koszt odświeżania
 
 `scenes/task_card.tscn` ma ciemne tło, złotą ramkę i skrypt
-`scripts/task_card.gd`. Publiczne API:
+`scripts/ui/task_card.gd`. Publiczne API:
 
 ```gdscript
 card.set_task_name("Kopalnia")

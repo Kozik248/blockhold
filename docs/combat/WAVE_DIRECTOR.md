@@ -1,16 +1,11 @@
-# Trzy skończone fale i wynik Invasion — BH-003
+# Fale i wynik Invasion
 
-Nowa gra Invasion uruchamia autorski scenariusz Blockhold, wersja reguł 2.
-Nie są to pomierzone parametry Castle Story ani końcowy balans ekonomii.
+| Profil | Przygotowanie | Wrogowie w kolejnych falach | Przerwa |
+|---|---:|---|---:|
+| Standard | 5 min | 2 / 4 / 6 | 60 s |
+| Trening | 15 min | 1 / 2 / 3 | 90 s |
 
-| Faza | Reguła |
-|---|---|
-| Przygotowanie | 300 s aktywnej symulacji po gotowości świata |
-| Fala 1 / 2 / 3 | 2 / 4 / 6 przeciwników obecnego typu EnemyAI |
-| Tworzenie grupy | Jeden wróg co 5 s; maksymalnie jeden na krok, bez nadrabiania długiej klatki |
-| Oczekiwanie na rozstrzygnięcie | Ostatni żywy członek grupy blokuje zakończenie fali |
-| Przerwa | 60 s po odparciu pierwszej i drugiej grupy |
-| Finał | Odparcie trzeciej grupy daje zwycięstwo; utrata kryształu daje porażkę |
+[Reguły Blockhold](../../scripts/system/mode_rules.gd) liczą czas aktywnej symulacji po przygotowaniu świata. [WaveDirector](../../scripts/combat/wave_director.gd) wprowadza kolejnych przeciwników co 5 sekund, najwyżej jednego na krok. Fala kończy się po rozstrzygnięciu losu wszystkich jej uczestników. Odparcie trzeciej fali daje zwycięstwo. Utrata kryształu oznacza porażkę.
 
 Spawner udostępnia tworzenie encji w punkcie wejścia wyspy i limit 8 żywych.
 W nowej Invasion nie prowadzi już niezależnego timera. Nieudany spawn nie
@@ -23,14 +18,12 @@ dwa razy. Deweloperskie usunięcie przez `despawn` powoduje zastąpienie członk
 grupy i nie daje zwycięstwa ani punktu za pokonanie. Demonstratory oraz zapisy
 BH-002 zachowują dawny timer. Narzędzie P nie przejmuje sterowania nowymi falami.
 
-HUD pokazuje przygotowanie, numer fali, liczbę wysłanych/pozostałych przeciwników
-i przerwę. Ekran zwycięstwa/porażki zamraża symulację. Wynik obejmuje aktywny czas,
+Przed falą HUD pokazuje jej numer, liczebność i czas do rozpoczęcia. Podczas wejścia fali pokazuje liczbę wprowadzonych wrogów i czas do kolejnego. Ekran zwycięstwa/porażki zamraża symulację. Wynik obejmuje aktywny czas,
 liczbę odpartych fal, przybyłych i pokonanych wrogów oraz końcową populację i HP
 kryształu. Restart działa również po zwycięstwie. Spóźniony cios nie zmienia
 rozstrzygniętego zwycięstwa w porażkę.
 
-`game_session` wersji 2 zapisuje wynik i wersję reguł. `wave_director` wersji 1
-przechowuje fazę, numer fali, ukończone fale, odliczanie, liczbę wydanych członków,
+Standard zapisuje sesję w wersji 2 i stan fal w wersji 1. W Treningu są to odpowiednio wersje 3 i 2, z identyfikatorem profilu. Stan fal przechowuje fazę, numer fali, ukończone fale, odliczanie, liczbę wydanych członków,
 liczniki przybyłych/pokonanych i `active_ids`. Nie zapisuje Node ani rezerwacji.
 Walidacja przed teardown sprawdza spójny skład, powiązanie ID z żywymi wrogami,
 zgodne zegary i zgodny wynik sesji/kierownika. Ukończona partia po odczycie

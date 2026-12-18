@@ -22,14 +22,4 @@ Historyczny stan wcześniejszych etapów (bieżące odbiory powyżej): zamrożon
 
 Następny etap: odebrać samodzielny Windows722 oraz zachować pełną macierz714503 i zakolejkowaną722509, wdrażać brakującą warstwę biomów/powierzchni na podstawie sprawdzonych danych oraz pełne scenariusze wymiany i gry. Raporty45/46 mają osobny odbiór: wybrany komponent atlasu w level20 (15 wpisów/12 deskryptorów) i15 pełnych przepływów metod wyszukiwania. [Odbiór46](../../output/reset42-python-atlas-lookup-result.json). Nadal brak dowodu aktywnego renderera, pikseli shadera i wersji1.1.10a. Nie uruchamiać ponownie dawnych zakończonych kolejek. M10 pozostaje otwarty.
 
-
 2026-10-29 window38: TestMap return now preserves selected terrain material (Ruda fixture), alongside brush/tool/view. RED1 failing CPU suite; GREEN1CPU +1GPU passed,25CPU/29GPU checks,4 PNG hashes and returned editor visually reviewed. Acceptance: output/reset38-material-return-acceptance.json; current690 material-return manifest/sourceZIP. Frozen full484 and accepted Windows690v1 predate this two-file patch; no claim of full matrix/export coverage for it. Whole plan remains open.
-
-
-## Window39 current698 reconciliation
-
-Native698 static own object art is accepted4CPU4GPU: orbit-only Models checkbox, seven authored objects/eighteen mesh instances/twelve shared groups; edit modes use pins. No actor scene instantiation, AI or colliders; fitting uses logical marker positions instead of headless renderer readback. Native695 brush feedback is accepted4CPU4GPU: green add/red remove/yellow paint prospective and held cells, release commits once, Escape cancels; render-only feedback never mutates history. These are own Blockhold assets, not reference appearance.
-
-Latest verified standalone Windows remains695 (186CPU203GPU378PCK12normalframes16image content reviews), which includes brush feedback but predates698 object models. Compiled698v1 and diagnosticv2 fail one of200 CPU assertions: expected model top>23.8, observed22.66, despite strict enclosure and all projected corners passing. Under diagnosis; neither package is accepted. Original failures preserved.
-
-Inventory698490 is not490PASS. Full692486 remains separate/running; frozen690484/484 independently verified. M0 now767PythonPASS,41reports80sources; column metadata verified statically, active rendering and reference version unverified. No MapProjectv1 schema change.

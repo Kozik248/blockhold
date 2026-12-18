@@ -11,9 +11,9 @@ geometria i statyczne kolidery w chunkach 16³. W Inspectorze świata pozostaw:
 
 ## Geometria: niezmienna kopia → WorkerThreadPool → main thread
 
-Pełny kod: [świat](scripts/voxel_world_manager.gd),
-[zadanie geometrii](scripts/voxel_chunk_job.gd),
-[czysty greedy mesher](scripts/voxel_chunk_mesher.gd).
+Pełny kod: [świat](../../scripts/world/voxel_world_manager.gd),
+[zadanie geometrii](../../scripts/world/voxel_chunk_job.gd),
+[czysty greedy mesher](../../scripts/world/voxel_chunk_mesher.gd).
 
 `_rebuild_static(changed_cells)` aktualizuje tylko dotknięte chunki i ich
 sąsiadów na granicach. Każda edycja zwiększa rewizję. Kolejne zmiany tego
@@ -80,7 +80,7 @@ narzędzi; nie należy wołać go z normalnego ticka gry.
 
 Profil rzeczywistej wyspy wykazał około 47 ms w samym pełnym BFS. Dlatego
 `StructuralIntegrityManager.compute_detached()` jest czystą statyczną funkcją,
-a [VoxelIntegrityJob](scripts/voxel_integrity_job.gd) otrzymuje własne kopie
+a [VoxelIntegrityJob](../../scripts/world/voxel_integrity_job.gd) otrzymuje własne kopie
 196 608 bajtów oraz kotwic i ustawienia podłoża. Najwyżej jedno zadanie BFS
 działa obok najwyżej dwóch zadań geometrii.
 
@@ -103,11 +103,11 @@ zadania; zamknięcie sceny czeka na pozostałe czyste joby bez callbacków do sc
 
 ## AI: własna faza każdej jednostki
 
-Pełny kod: [WorkerAI](scripts/worker_ai.gd), [EnemyAI](scripts/enemy_ai.gd),
-[wspólny harmonogram](scripts/ai_polling_schedule.gd). Fragment użyty w obu AI:
+Pełny kod: [WorkerAI](../../scripts/ai/worker_ai.gd), [EnemyAI](../../scripts/ai/enemy_ai.gd),
+[wspólny harmonogram](../../scripts/ai/ai_polling_schedule.gd). Fragment użyty w obu AI:
 
 ```gdscript
-const PollingSchedule = preload("res://scripts/ai_polling_schedule.gd")
+const PollingSchedule = preload("res://scripts/ai/ai_polling_schedule.gd")
 @export_range(1, 60, 1) var ai_tick_interval := 12
 var _ai_poll_slot := PollingSchedule.claim_slot()
 
@@ -174,7 +174,7 @@ WorkerThreadPool do tablic go nie wymaga. Ustawienia
 `physics/3d/time_before_sleep` i `physics/3d/solver/solver_iterations` dotyczą
 GodotPhysics, nie Jolt; nie używamy ich do strojenia tej gry.
 
-[DebrisBlock](scripts/debris_block.gd) ma `can_sleep=true`. Wolny zwykły
+[DebrisBlock](../../scripts/economy/debris_block.gd) ma `can_sleep=true`. Wolny zwykły
 surowiec startuje bez CCD; pełnowymiarowy gruz po zawaleniu zachowuje CCD.
 Mały surowiec włącza CCD automatycznie, kiedy prędkość przekroczy 3 m/s, żeby
 kłody, cienkie deski i miecze nie przelatywały przez podłoże po dłuższym

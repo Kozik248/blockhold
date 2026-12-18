@@ -1,5 +1,7 @@
 # Referencja: konfiguracje trybów i presety
 
+W przykładach PowerShell zmienna `CASTLE_STORY_DIR` wskazuje lokalny katalog instalacji gry referencyjnej.
+
 Odczytano bazowe sv_Settings i Characters dla Invasion i Conquest oraz 18 plików presetów (8 i 10). To dosłowne fakty z instalacji, bez wykonywania Lua i bez obserwacji aktualnie wybranego presetu. Raport zachowuje osobno bazę, nadpisania oraz konfigurację, która wynikałaby z wybrania danego presetu.
 
 Pliki presetów używają końcowych przecinków. Czytnik usuwa je jedynie poza napisami i odrzuca duplikaty kluczy, niepoprawny tryb/schema, wartości niefinitywne i dynamiczne wyrażenia Lua. Brak flagi wyboru domyślnego pozostaje null, zamiast domyślania się jej znaczenia.
@@ -41,6 +43,6 @@ Aktualne mode_rules.gd jawnie zawiera autorskie parametry demonstratora. Odczyt 
 
 Czytniki referencji: 35 testów PASS (wcześniejsze 27 oraz 8 nowych presetów). Rzeczywisty odczyt wykrył 18 presetów i dwie tabele kosztów.
 
-    python tools/read_reference_modes.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --output output/m0-installed-mode-presets.json
+    python tools/read_reference_modes.py --installation "$env:CASTLE_STORY_DIR" --output output/m0-installed-mode-presets.json
 
 [Dane i hashe źródeł](../../output/m0-installed-mode-presets.json), [testy](../../output/m0-reference-mode-tests.json).

@@ -1,16 +1,30 @@
-# Powtarzalne snapshoty CPU
+# Izolowane kopie do testów CPU
 
-`tools/prepare_cpu_snapshot.py` przygotowuje nowy katalog wewnątrz `.godot`, wymagając zgodnego manifestu źródeł. Kopiuje również oryginalne pliki UID Godota i ikonę, hashowane osobno od dotychczasowego zestawu601 źródeł. Nie uruchamia testów. Istniejącego katalogu nie nadpisuje. Wyklucza stare cache i wygenerowane importy.
+[prepare_cpu_snapshot.py](../../tools/prepare_cpu_snapshot.py) przygotowuje nowy katalog wewnątrz `.godot/`. Kopiuje monitorowane źródła, pliki UID Godota i ikonę. Sprawdza sumy kontrolne i odwołania do UID. Nie uruchamia gry.
 
-Czytnik literalnego rejestru `$gpuTests` z natywnego `tests/run_regression.ps1` odrzuca test GPU nawet wtedy, gdy błędny manifest wymienia go jako CPU. Nieobsługiwana obliczana składnia rejestru także przerywa przygotowanie. Samo `-Group headless` starego runnera nie chroni przed jawnym wyborem aliasu GPU, dlatego ten dodatkowy warunek jest sprawdzany przed startem. Podczas prób czerwonych Godota nie uruchamiano.20 testów Python PASS i rzeczywisty rejestr115 wykluczeń potwierdzają zakres ochrony; `output/reset27-cpu-policy-acceptance.json` zachowuje dowody.
+## Manifest z raportu CPU
 
-Dla aktualnego snapshotu sprawdzono zimny import headless i rzeczywiste menu Start/Zapis/Menu/Wczytaj/Restart:32 kontroli PASS,550 niezmienionych plików metadanych,7 zgodnych odwołań UID skryptów i0 ostrzeżeń invalid UID. Dowód: `output/reset27-cpu-snapshot-uid-acceptance.json`. Osobne ostrzeżenie dwóch ObjectDB przy wyjściu pojedynczej próby zachowano; nie twierdzimy, że naprawiono jego przyczynę.
+Uruchom w PowerShell 7 z katalogu projektu. Wybierz zakończony [raport CPU](REGRESSION.md) zgodny z bieżącymi źródłami. Poniższy przykład korzysta z lokalnego raportu trzech testów profili. Skrypt przygotowujący kopię odrzuci niezgodność sum plików lub zestaw wymagający GPU.
 
-Diagnostyka `tools/diagnostics/invasion_profile_menu_cycles.gd` wykonała trzy pełne cykle zwykłych scen na CPU:104 kontrole PASS. W kolejnych cyklach obserwowano identyczne5 dzieci root/40 węzłów/0 sierot oraz diagnostycznie2213 obiektów i319 zasobów. Nie jest to pomiar bajtów pamięci ani FPS lub dowód braku wszystkich wycieków. Odbiór: `output/reset27-menu-cycles-cpu-acceptance.json`.
+```powershell
+$report = Get-Content -Raw -LiteralPath 'output/solo-current-invasion-profiles-headless.json' | ConvertFrom-Json
+if ($report.run_passed -ne $true -or $report.completed -ne $report.selected -or
+    $report.source_changed -ne $false -or @($report.results | Where-Object renderer -ne 'headless').Count) {
+    throw 'Wybierz zakończony, zgodny raport CPU'
+}
+$id = [guid]::NewGuid().ToString('N')
+$manifest = "output/regression/$id/manifest.json"
+New-Item -ItemType Directory -Path "output/regression/$id" | Out-Null
+@{source_sha256 = $report.source_sha256; cpu_tests = @($report.results.test)} |
+    ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $manifest -Encoding utf8
+```
 
-Aktualny pełny cel to296 zestawów CPU, bez115 GPU i5 długich. `output/reset27-current-cpu-v3-prepared.json` oraz `output/reset27-current601-v3-with-uids-sources.zip` zawierają601 źródeł i550 osobno monitorowanych plików UID/ikony. Kolejka sprawdza uchwyt dotychczasowego procesu i czeka na jego naturalne zakończenie oraz kompletny poprzedni wynik295; niczego nie zatrzymuje. Dopiero potem porównuje główne źródła, UID i rejestr CPU, zanim uruchomi nową regresję. Bieżący stan startu i wyniki są w `output/reset27-current-cpu-v3-queue-state.json` i plikach wskazanych przez `output/autonomous-resume-state.json`.
+Dla [pełnej partii Treningu](NATURAL_TRAINING_RUNNER.md) wystarczy tak przygotowany manifest. Jeśli potrzebujesz osobnej kopii do regresji CPU, wykonaj dodatkowo poniższe polecenie.
 
-Wyniki skupionych testów nie zastępują pełnej macierzy. GPU, wygląd UI, nowy eksport, drugi komputer i cały plan pozostają osobnymi otwartymi zakresami.
+```powershell
+python tools/prepare_cpu_snapshot.py --source . --baseline $manifest --destination ".godot/cpu-$id"
+```
 
+Przygotowanie wymaga nowej ścieżki. Parametr `--test` można powtarzać, wybierając podzbiór zestawów z manifestu. Testy GPU są rozpoznawane według rejestru w [skrypcie regresji](../../tests/run_regression.ps1).
 
-Okno27 — aktualizacja końcowego zakresu CPU: stara zamrożona295 zakończyła się283 PASS/12 FAIL na wcześniejszym kodzie; jej wyniki są historyczne. Nowa pełna296 na601 źródłach i550 metadanych UID działa pod kontrolerem84084 i weryfikatorem63500, ostatnio106/296, wynik końcowy nieznany. Nie zatrzymano wcześniejszych procesów. Bieżący świeży Trening na601 zakończył się DEFEAT:180 kontroli,1 błąd zwycięstwa,5/6 pokonanych, Kryształ0. Nie zastępuje go historyczne zwycięstwo599. Poprawny replay zwykłego Defend również przegrał; pierwszy replay był nieważny przez rozkaz podczas pauzy. Nowa świeża próba Defend przed warsztatami trwa, bez zmiany parametrów. Osobny kontrolowany przypadek wykazał planowanie marszu przez ciało celu pomimo wolnego obejścia; poprawka pozostaje prywatnym kandydatem do czasu pełnych ukierunkowanych kontroli CPU. Nie jest dowodem przyczyny przegranej. M0 ma162 statyczne powiązania/23 wyniki receptur,514 testów czytników PASS,26 raportów/70 plików. Automatyzacja sprawdza reset co godzinę; nadal tylko CPU. Cały plan, M1 i odbiór GPU pozostają otwarte.
+[Historia walidacji UID](../../output/reset27-cpu-snapshot-uid-acceptance.json) · [Próby oddzielenia GPU](../../output/reset27-cpu-policy-acceptance.json) · [Pomiar cykli menu](../../output/reset27-menu-cycles-cpu-acceptance.json)

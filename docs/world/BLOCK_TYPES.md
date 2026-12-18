@@ -1,7 +1,7 @@
 # Typy bloków i zgodność zapisu
 
 Jedynym źródłem nazw identyfikatorów jest `BlockCatalog.BlockType` w
-`scripts/block_catalog.gd`. Wartości zachowują dotychczasowy format danych;
+`scripts/economy/block_catalog.gd`. Wartości zachowują dotychczasowy format danych;
 refaktoryzacja nie zmienia numeracji istniejących prefabów ani zapisów gry.
 
 | Nazwa enuma | Bajt | Zastosowanie |
@@ -99,26 +99,26 @@ stare zapisy zachowują znaczenie swoich identyfikatorów.
 
 ## Miejsca zmienione w projekcie
 
-- `scripts/block_catalog.gd`, `scripts/block_definition.gd`: enum, typowane
+- `scripts/economy/block_catalog.gd`, `scripts/economy/block_definition.gd`: enum, typowane
   klucze rejestru i kosztów, typowane API prefabów, konwersja receptur.
-- `scripts/voxel_world_manager.gd`: generowanie ziemi, skały i rudy;
+- `scripts/world/voxel_world_manager.gd`: generowanie ziemi, skały i rudy;
   demonstratory, blueprinty, budowanie, kolizje, odzysk materiałów i odczyt zapisu.
-- `scripts/voxel_chunk_mesher.gd`, `scripts/structural_integrity_manager.gd`:
+- `scripts/world/voxel_chunk_mesher.gd`, `scripts/world/structural_integrity_manager.gd`:
   identyfikatory siatek, wykrywanie powietrza i BFS. Maski `visited` pozostają
   osobnymi danymi 0/1.
-- `scripts/voxel_pathfinder.gd`, `scripts/agent_locomotion.gd`,
-  `scripts/combat_rules.gd`: podłoże, prześwit, przeszkody, profile schodów
+- `scripts/world/voxel_pathfinder.gd`, `scripts/ai/agent_locomotion.gd`,
+  `scripts/combat/combat_rules.gd`: podłoże, prześwit, przeszkody, profile schodów
   i magazynów oraz widoczność podczas walki.
-- `scripts/task_manager.gd`, `scripts/warehouse_inventory.gd`,
-  `scripts/worker_ai.gd`, `scripts/enemy_ai.gd`: wymagania materiałowe,
+- `scripts/ai/task_manager.gd`, `scripts/economy/warehouse_inventory.gd`,
+  `scripts/ai/worker_ai.gd`, `scripts/ai/enemy_ai.gd`: wymagania materiałowe,
   rezerwacje, auto-crafting, ładunki i loot.
-- `scripts/debris_block.gd`, `scripts/debris_pool.gd`,
-  `scripts/stored_resource.gd`, `scripts/tree_entity.gd`,
-  `scripts/weapon_rack.gd`, `scripts/home_crystal.gd`: fizyczne surowce,
+- `scripts/economy/debris_block.gd`, `scripts/economy/debris_pool.gd`,
+  `scripts/economy/stored_resource.gd`, `scripts/world/tree_entity.gd`,
+  `scripts/economy/weapon_rack.gd`, `scripts/world/home_crystal.gd`: fizyczne surowce,
   stosy, miecze, drewno i przywoływanie.
-- `scripts/main_hud.gd`, `scripts/player_controller.gd`: typowane wybieranie
+- `scripts/ui/main_hud.gd`, `scripts/system/player_controller.gd`: typowane wybieranie
   bloku, sygnały i podgląd budowy.
-- `scripts/save_state_validator.gd`: sprawdzanie tych samych ID i rzutowanie
+- `scripts/system/save_state_validator.gd`: sprawdzanie tych samych ID i rzutowanie
   danych odczytu. `project.godot`: błąd przy niejawnej konwersji liczby na enum.
 - Testy tych systemów używają nazw enuma. Test `tests/block_type_enum_test.gd`
   celowo sprawdza dotychczasowe wartości liczbowe jako kontrakt zgodności.

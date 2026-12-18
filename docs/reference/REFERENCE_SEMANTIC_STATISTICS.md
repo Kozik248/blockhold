@@ -1,5 +1,7 @@
 # Semantyczne statystyki wyposażenia referencji M0
 
+W przykładach PowerShell zmienna `CASTLE_STORY_DIR` wskazuje lokalny katalog instalacji gry referencyjnej.
+
 Czytnik odnalazł 23 definicje wyposażenia/narzędzi w `level5` dostępnej
 instalacji Castle Story. Liczby pochodzą z `Brix.Game.Semantique.Apparence`,
 z tekstu JSON `_dicoAdjectifs.adjectives`. To inne dane niż wcześniejsze
@@ -72,7 +74,7 @@ reguły inicjalizacji, wyposażenie, poziomy i pomiary zachowania.
 Polecenie odtwarzające raport:
 
 ```powershell
-python tools/read_reference_semantics.py --installation 'D:\SteamLibrary\steamapps\common\Castle Story' --output output/m0-installed-semantic-statistics.json
+python tools/read_reference_semantics.py --installation "$env:CASTLE_STORY_DIR" --output output/m0-installed-semantic-statistics.json
 ```
 
 Osiem poprzednich szablonów komponentów nadal ma osobny raport; ten etap
@@ -82,7 +84,6 @@ zmienionych instrukcji konsumenta i błędnego rozgałęzienia bonusu. Łącznie
 wszystkie czytniki referencji: **73 testy PASS**.
 [Raport faktów](../../output/m0-installed-semantic-statistics.json),
 [testy i hashe narzędzi](../../output/m0-health-initialization-tests.json).
-
 
 Opcja `--all-equipment` dotychczasowego czytnika komponentów obejmuje te
 same 23 klucze; domyślny zakres ośmiu pozostaje zgodny. Rozszerzony raport
@@ -104,7 +105,6 @@ całego zestawu. Np. zero dla ArtificerWeapon nie dowodzi, że artificer
 nie strzela: pozostały sprzęt i inicjalizacja mogą zmienić stan. Sam
 komponent pocisku u przeciwnika nie dowodzi aktywnego ataku dystansowego.
 [23 szablony komponentów](../../output/m0-installed-expanded-gear-prefabs.json).
-
 
 Dodatkowy odczyt inicjalizacji i setterów wyjaśnia, dlaczego `_hp=3` z
 prefabu nie jest dowodem początkowego zdrowia jednostki. `DamageReceiver.Awake`

@@ -1,25 +1,13 @@
-# BH-006 — poradnik, cele i wyjaśnienia pracy
+# Poradnik pierwszej partii
 
-Normalna partia otwiera panel „Poradnik pierwszej partii” obok katalogu budowli.
-Kliknięcie tytułu zwija lub otwiera panel; Wstecz/Dalej przełącza pięć kroków:
-surowce, magazyn, produkcja, uzbrojenie i obrona. Demonstratory nie wyświetlają
-panelu. Odświeżanie respektuje zamknięcie przez gracza; pauza zatrzymuje timer HUD.
+Kliknij tytuł poradnika obok katalogu budowli, aby zwinąć lub rozwinąć panel. Wstecz i Dalej przełączają kolejne kroki. Samo przeglądanie poradnika nie zalicza ćwiczeń.
 
-Podpowiedzi używają nazw przycisków i prefabów obecnych w grze. Informacja
-„Obecnie gotowe na wyspie” wynika z ukończonych budowli, stojaka z mieczem,
-żywego rycerza lub jego rozkazu obrony. To bieżąca obserwacja, nie zapisany medal.
-Cele ćwiczeń są niezależne od tych obserwacji i zaliczają się dopiero po
-zatwierdzonej pracy gracza. Samo oglądanie kroków ani planowanie nie przyznaje
-celu. Zaliczenie zbierania następuje po ścięciu drzewa lub aktywacji urobku
-kopalni. Magazyn wymaga budowy Pnia Cieśli, magazynu i prawdziwej dostawy;
-produkcja wymaga Kuźni, wykonanej deski i miecza; wyposażenie wymaga budowy
-stojaka i płatnej promocji. Obrona wymaga przyjętego, osiągalnego rozkazu rycerza.
+- **Sandbox** prowadzi od zebrania surowców przez produkcję desek i uruchomienie magazynu do budowy bloku oraz ustawienia produkcji **Do zapasu**. Ukończony blok i aktywny cel produkcji są sprawdzane na bieżąco. Panel pokazuje najwyższy cel spośród aktywnych Pni Cieśli i ostrzega, gdy nie ma miejsca na deski. Wspólny zapas uwzględnia deski poza magazynem i partie w toku.
+- **Invasion** prowadzi od surowców i magazynu przez produkcję miecza do uzbrojenia cywila i wyznaczenia obrony. Ostatni krok podaje [liczebność fal oraz czasy wybranego profilu](../combat/WAVE_DIRECTOR.md). [Pierwsza obrona krok po kroku](../project/PIERWSZA_PARTIA_TRENING.md).
 
-Kolejność uruchomienia gospodarki wynika z kosztów: Pień Cieśli (1 kamień)
-produkuje z kłody 2 deski; deska służy do budowy magazynu. Trzy magazyny pozwalają
-oddzielić typy surowców. Kuźnia kosztuje 2 kamienie, miecz rudę i deskę, stojak
-jedną deskę. Kontrolny start wystarcza z jednego drzewa, 3 kamieni i 1 rudy.
-Kopnięcie bloku tworzy flagę, do której trzeba przypisać zaznaczonego cywila.
+[Logika kroków](../../scripts/ui/first_game_help.gd) · [Panel](../../scripts/ui/first_game_panel.gd)
+
+## Diagnostyka pracy
 
 W panelu zaznaczonych jednostek opis wyjaśnia spadanie, panikę, Stop,
 rolę rycerza, wyposażanie, ruch, pracę, wyłączoną autonomię, przydział do flagi,

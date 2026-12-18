@@ -4,10 +4,10 @@
 
 ## Pełne pliki
 
-- [VoxelWorldManager.gd](scripts/voxel_world_manager.gd): populacja początkowa, brak debugowego lootu na wyspie, rejestracja i usuwanie stacji, publikacja fizycznych produktów.
-- [HomeCrystal.gd](scripts/home_crystal.gd): `spawn_initial_workers(4)`, wspólna bezpieczna inicjalizacja jednostek.
-- [TaskManager.gd](scripts/task_manager.gd): zależności receptur, bilans zapasu i produkcji, rejestr `active_workstations`, rezerwacje materiałów.
-- [WorkerAI.gd](scripts/worker_ai.gd): dotychczasowa sekwencja pobrania, dostawy i pracy obsługuje także zadania wygenerowane automatycznie. Nie wymaga kolejnej maszyny stanów.
+- [VoxelWorldManager.gd](../../scripts/world/voxel_world_manager.gd): populacja początkowa, brak debugowego lootu na wyspie, rejestracja i usuwanie stacji, publikacja fizycznych produktów.
+- [HomeCrystal.gd](../../scripts/world/home_crystal.gd): `spawn_initial_workers(4)`, wspólna bezpieczna inicjalizacja jednostek.
+- [TaskManager.gd](../../scripts/ai/task_manager.gd): zależności receptur, bilans zapasu i produkcji, rejestr `active_workstations`, rezerwacje materiałów.
+- [WorkerAI.gd](../../scripts/ai/worker_ai.gd): dotychczasowa sekwencja pobrania, dostawy i pracy obsługuje także zadania wygenerowane automatycznie. Nie wymaga kolejnej maszyny stanów.
 
 Nie trzeba dodawać węzłów ani przepinać scen w edytorze. `HomeCrystal.worker_scene` korzysta z istniejącej sceny `scenes/worker.tscn`. Dodatkowe jednostki trafiają do `VoxelWorldManager/Workers`; pierwsza pozostaje w istniejącym `WorkerAI`.
 

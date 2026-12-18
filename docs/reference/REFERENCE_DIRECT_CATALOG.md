@@ -1,5 +1,7 @@
 # Statyczne receptury i zestawy referencji
 
+W przykładach PowerShell zmienna `CASTLE_STORY_DIR` wskazuje lokalny katalog instalacji gry referencyjnej.
+
 Z tej samej instalacji odczytano 31 jawnych definicji RecipeMaker, sześć zestawów wyposażenia i osiem menu stacji. Są to fakty danych dla zapisanego hasha DLL oraz pliku menu Lua. Czytniki nie wykonują CIL ani Lua. Czasy sekundowe pozostają niezmierzone.
 
 Zestaw wyposażenia jest listą osobnych receptur, a nie jedną recepturą o wielu wynikach. To rozróżnienie jest istotne dla przyszłego planowania, kolejek, fizycznych ID i ubierania klas.
@@ -64,7 +66,7 @@ Krosno w menu ma kolejno FabricPile i RopeBallot. Piec używa Heat przy Work=0; 
 
 Testy parserów: 27 PASS (10 receptur, 9 pracy/zbioru, 8 zestawów/menu), także odmowa interpretacji dynamicznych wyrażeń i obcych symboli. Pełny odczyt rzeczywistej instalacji zakończył się poprawnie.
 
-    python tools/read_reference_recipes.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --all-recipes --output output/m0-installed-direct-recipes.json
-    python tools/read_reference_bundles.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --output output/m0-installed-recipe-bundles.json
+    python tools/read_reference_recipes.py --installation "$env:CASTLE_STORY_DIR" --all-recipes --output output/m0-installed-direct-recipes.json
+    python tools/read_reference_bundles.py --installation "$env:CASTLE_STORY_DIR" --output output/m0-installed-recipe-bundles.json
 
 [Receptury i lokalizatory](../../output/m0-installed-direct-recipes.json), [zestawy i menu](../../output/m0-installed-recipe-bundles.json), [testy i hashe](../../output/m0-reference-catalog-tests.json).

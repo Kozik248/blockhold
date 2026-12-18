@@ -1,5 +1,7 @@
 # Spójny indeks dowodów M0
 
+W przykładach PowerShell zmienna `CASTLE_STORY_DIR` wskazuje lokalny katalog instalacji gry referencyjnej.
+
 [Indeks](../../output/reference-evidence-index.md) / [JSON](../../output/reference-evidence-index.json)
 łączy14 raportów: receptury, pracę/rośliny, zestawy, tryby, postacie, sprzęt,
 statystyki, zegar ataku, predykaty pocisków, budowle i damage/regen.
@@ -23,7 +25,7 @@ Zachowano warianty z nazwą oraz pathID. Sam uchwyt nie rozstrzyga,
 który wariant jest tworzony w runtime. Nie wybrano dowolnego wariantu.
 
 Uruchomienie: Python `tools/build_reference_evidence_index.py --installation
-"D:\SteamLibrary\steamapps\common\Castle Story"`. Indeks JSON/Markdown jest
+"$env:CASTLE_STORY_DIR"`. Indeks JSON/Markdown jest
 zapisywany po pełnym sprawdzeniu źródeł. Testy izolowane tworzą własne pliki
 wewnątrz .godot; obejmują drift, konflikt, ścieżki i fałszywe statusy runtime.
 Cały komplet czytników/indeksu:150 testów PASS,24 hashe źródeł w
@@ -37,6 +39,5 @@ Reset6 update: a thirteenth report checks five blueprint lifecycle methods and e
 Dated installation snapshot: Steam app227860, installed build3418235 (`output/m0-installed-steam-build.json`). This is a Steam build identifier, not confirmation of semantic game version1.1.10a. The mutable appmanifest is not added to the immutable source index; no account fields or saves are exported.
 
 Current reset6 index:14 reports, 67 distinct installed sources verified,200 reader/index tests PASS and30 source fingerprints in `output/m0-resource-descriptor-tests.json`. The previous13-report index and pre-integration200-test report are retained under named snapshots. The mutable Steam build snapshot remains separate.
-
 
 01.11.2026 Okno44:48raportów84źródła,898PythonPASS. release-identity ma10 typowanych przepływów i wybrany komponent→TextAsset. Literalna rodzina1.1.10a oraz pełne1.1.10a.98ca są osobnym dowodem statycznym; index/runtime pozostają unobserved. output/reset44-python-release-identity-result.json.

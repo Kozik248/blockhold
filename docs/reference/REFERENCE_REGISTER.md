@@ -200,7 +200,6 @@ Generator łączy235 wpisów dziedzinowych z18 raportów i67 sprawdzonych plikó
 
 PhysicsManager z globalgamemanagers przechowuje m_Gravity=(0,-9.8100004196167,0). To dokładny float32 domyślnych ustawień projektu, nie pomiar runtime ani dowód braku nadpisań przed inicjalizacją pocisku. Nie zmieniono fizyki Blockhold. Wszystkie czytniki/generatory348 PASS,42 fingerprinty bez zmian; indeks19 raportów/68 plików i236 nazwanych wpisów statycznych. [Zakres](REFERENCE_PHYSICS_SETTINGS.md), [testy](../../output/m0-physics-settings-tests.json).
 
-
 ### M5 — pierwszy kontakt odcinka i wspólna kapsuła, 18.10.2026
 
 Wdrożono skończoną geometrię kapsuł w rzeczywistym zaznaczaniu oraz najbliższy logiczny kontakt terenu z t/punktem/kotwicą. Istniejąca automatyczna widoczność korzysta z tego samego przejścia. Cienkie i obrócone słupki/bramy, poprawny najbliższy kontakt i Save/Load:7CPU+6GPU PASS na wspólnych451 źródłach, source_changed=false. Nowe testy:4428 czystych asercji i54/55 natywnych. Pełne224CPU/77GPU trwają osobno; pełnych pocisków, amunicji i M5 jeszcze nie ukończono. [Zakres](../combat/SEGMENT_CONTACTS.md).
@@ -209,21 +208,17 @@ Wdrożono skończoną geometrię kapsuł w rzeczywistym zaznaczaniu oraz najbli�
 
 Dwanaście statycznie zweryfikowanych metod opisuje wybór AttackTemplate, bramki serwera/sojuszników/samego strzelca i rozdzielenie Apply od późniejszego odzysku. ComputeFlightDuration używa pełnego przemieszczenia3D w liczniku, a prędkościXZ w mianowniku; nie zamieniono tego w pomiar czasu.375 testów czytników PASS,44 niezmienione źródła,20 raportów/68 plików/248 nazwanych wpisów. Wersja gry, damage runtime i fizyczna amunicja pozostają otwarte. [Zakres](REFERENCE_PROJECTILE_CONTACT.md), [regresja](../../output/m0-projectile-contact-tests.json).
 
-
 ### M0 — bazowe szablony i przepływ obrażeń pocisku, 18/19.10.2026
 
 Osiem metod potwierdza dziewięć inicjalnych szablonów, zapis referencji ataku, bazowe damage oraz FloorToInt po kolejnych mnożnikach odbiorcy i CombatRules przed ReceiveAttack. Arrow ma początkowe damage20, a Bolt45; to nie jest pomiar utraty HP ani Weapon.Power. Bieżące mnożniki, późniejsze zapisy i końcowy odbiorca pozostają otwarte.398 testów PASS/46 źródeł bez zmian;21 raportów/68 plików/256 nazwanych wpisów. [Zakres](REFERENCE_PROJECTILE_DAMAGE.md), [regresja](../../output/m0-projectile-damage-tests.json). Domyślne dane gry nie zostały zmienione.
-
 
 ### M0 — powiązany callback i stan amunicji, 18/19.10.2026
 
 Cztery metody wiążą opcjonalny callback ProjectileWeapon ze stanem CharacterState poprzez sprawdzony cel ldftn, sygnaturę i RVA. Płaska nazwa anonimowa nie wystarcza. Potwierdzono kolejność wywołania settera sieciowego ammoCount, późniejszego odczytu updateId i przekazania wartości+1. Nie potwierdzono fizycznych strzał, uzupełniania ani semantyki9999999.422 testy czytników PASS/49 niezmienionych źródeł;22 raporty/68 plików/260 nazwanych wpisów. [Zakres](REFERENCE_PROJECTILE_AMMO.md), [regresja](../../output/m0-projectile-ammo-tests.json). Domyślna zawartość gry pozostała wcześniejsza.
 
-
 ### M0 — krokowy raycast i fizykalizacja, 19.10.2026
 
 Sześć metod wiąże konkretne generyczne przeciążenie kolizji z wywołującym je kodem, potwierdza pełne kroki1/(|velocity|+Abs(G)), pojedynczy Raycast na odcinek i brak skracania ostatniego kroku. Wynik odrzucony przez predykat nie jest ponownie szukany w tym samym odcinku. Physicalize włącza kolider/Rigidbody i wyłącza zachowanie pocisku; nie dowodzi to transportowanego zasobu lub odzysku magazynowego. Inicjalizatory Power50/MinRange0.5/MaxRange80 sprzed konstruktora bazowego nie stają się parametrami runtime.446 testów PASS/51 niezmienionych źródeł;23 raporty/68 plików/266 nazwanych wpisów. [Zakres](REFERENCE_PROJECTILE_RESOLUTION.md), [regresja](../../output/m0-projectile-resolution-tests.json). Domyślna gra pozostała wcześniejsza.
-
 
 ### M5/M8 — opłacony pocisk i rzeczywisty cykl odzysku, 19.10.2026
 
@@ -231,9 +226,7 @@ Wdrożono opcjonalnego łucznika2 i autorytatywny lot oryginalnej fizycznej strz
 
 Baza301 PASS/451 źródeł; kandydat53 najnowsze profile przy identycznej produkcji i jawnej różnicy jednego rozszerzonego testu; główna integracja10 PASS/464. Każdy surowy raport source_changed=false.306 najnowszych profili głównych miesza451/464 źródła i nie jest pełnym aktualnym przebiegiem308 zestawów. Dwa długie zestawy nieponowione. [Zakres i ograniczenia](../combat/PROJECTILE_LIFECYCLE.md), [akceptacja](../../output/resume-2026-10-18-reset9-acceptance.json). Cały plan, pełne klasy/content, Conquest, sieć i edytor pozostają otwarte.
 
-
 19.10.2026: wdrożono optymalizację autorskiego wykonawcy i ochronę synchronicznego restore; zakres PROJECTILE_PERFORMANCE.md. Nie wprowadzono nowych parametrów referencji ani zmian domyślnego balansu. M0 nadal446 testów/51 źródeł bez zmian.
-
 
 ### M0 - jawne klucze fabryk produktów, 19.10.2026
 
@@ -249,9 +242,7 @@ Warsztat201 oraz fizyczne Bow/Quiver/Cap i ich trzy oddzielne zlecenia są wdro�
 
 Aktualizacja widoczności zapasów19.10.2026: ograniczone wiersze nowych materiałów i pełne podpowiedzi, 9 profili kandydata+3 głównej integracji PASS/483 źródła. Native88kontroli obejmuje3 rozdzielczości×4 skale, rzeczywiste towary i hover oraz niezmienność ID/intencji. Poprzednie pełne319 wykonano na482 źródłach; nie deklaruje się pełnej aktualnej macierzy322 ani ponowienia2long. [Odbiór](../../output/resume-2026-10-19-reset12-stock-summary-acceptance.json). Cały plan pozostaje otwarty.
 
-
 Wdrożenie19.10.2026: [piec](../economy/FURNACE_PRODUCTION.md) i [normalny komplet halabardnika](../economy/HALBERDIER_PRODUCTION.md), katalog prototypu output/reference-catalog-reset13.json/.md69rekordów. Proporcje statycznych receptur nie zatwierdzają czasu runtime ani liczby jednostek w obiekcie referencji. Czas2s/jednostkę, koszt/geometria stanowiska, obecność operatora i istniejący profil walki są jawnie autorskie; brak nowej referencyjnej wartości HP/pancerza. Pola pomiarów referencji pozostają niezatwierdzone.
-
 
 Przyrost20.10.2026: [Kowadło i pełny zestaw rycerza](../economy/ANVIL_PRODUCTION.md), lokalny katalog prototypu output/reference-catalog-reset14-anvil.json/.md78rekordów. Zastosowano statyczne proporcje Sword/Shield/Helmet/Cog jako jawny prototyp; jednostka fizyczna, czas runtime i bonusy obronne referencji nie zostały potwierdzone. Dawna Kuźnia pozostaje kompatybilna.
 
@@ -261,15 +252,9 @@ Aktualny odczyt katalogu opisuje611 źródeł i92 rekordy prototypu. [Odbiór ka
 
 <!-- accepted-matrix:end -->
 
-
 Aktualizacja po reorganizacji skryptów: katalog output/reference-catalog-reset26-current601.json/.md odczytano i sprawdzono CPU (47 kontroli). Wszystkie92 rekordy konfiguracji i fakty historyczne są identyczne z poprzednim katalogiem po przepisaniu samych ścieżek skryptów; nowe hashe wiążą obecną strukturę. Nie dodano ani nie zatwierdzono pomiarów referencji. Testy CPU/Python czytników:487 PASS na syntetycznych fixture’ach, bez uruchamiania Castle Story. Pomiary runtime i cały zakres nadal pozostają otwarte.
 
-
 M0, okno27: zweryfikowano69 statycznych powiązań Accessories→bezpośredni prefab CloneTemplate→LuaDriver i16 połączeń z symbolami wyników receptur oraz niezależnym raportem wyposażenia. To hierarchia serializowana, bez dowodu rejestracji lub klonowania runtime. Indeks26raportów/68plików instalacji,501 testów CPU czytników PASS. Zakres i przykłady w REFERENCE_TEMPLATE_LINKS.md; archiwum output/reset27-reference-template-links-evidence.zip. Katalogi gry i statusy pomiarów pozostają bez zmian.
-
-
-Okno27 — aktualizacja końcowego zakresu CPU: stara zamrożona295 zakończyła się283 PASS/12 FAIL na wcześniejszym kodzie; jej wyniki są historyczne. Nowa pełna296 na601 źródłach i550 metadanych UID działa pod kontrolerem84084 i weryfikatorem63500, ostatnio106/296, wynik końcowy nieznany. Nie zatrzymano wcześniejszych procesów. Bieżący świeży Trening na601 zakończył się DEFEAT:180 kontroli,1 błąd zwycięstwa,5/6 pokonanych, Kryształ0. Nie zastępuje go historyczne zwycięstwo599. Poprawny replay zwykłego Defend również przegrał; pierwszy replay był nieważny przez rozkaz podczas pauzy. Nowa świeża próba Defend przed warsztatami trwa, bez zmiany parametrów. Osobny kontrolowany przypadek wykazał planowanie marszu przez ciało celu pomimo wolnego obejścia; poprawka pozostaje prywatnym kandydatem do czasu pełnych ukierunkowanych kontroli CPU. Nie jest dowodem przyczyny przegranej. M0 ma162 statyczne powiązania/23 wyniki receptur,514 testów czytników PASS,26 raportów/70 plików. Automatyzacja sprawdza reset co godzinę; nadal tylko CPU. Cały plan, M1 i odbiór GPU pozostają otwarte.
-
 
 ### M0 — identyfikatory instalacji i data hotfixa,26.10.2026
 
@@ -277,13 +262,10 @@ Oficjalny komunikat wydawcy „Hotfix1.1.10a” pochodzi z21grudnia2018; ta data
 
 Odczyt lokalnego appmanifest227860 wykazał buildID3418235. Niezależny luźny plik `version` zawiera `v1.8.8`; nie uznano go za numer gry ani silnika. Zgodność dat i buildID nie są bezpośrednim dowodem przypisania tej instalacji do1.1.10a, więc kwalifikacja wersji i M0 pozostają otwarte. [Pomiar lokalny](../../output/m0-installed-identity-reset29.json), [powiązanie ze źródłem wydawcy](../../output/m0-reference-release-provenance-reset29.json). Narzędzie `tools/read_reference_installation_identity.py` odczytuje wyłącznie wybrane pola, zachowuje hashe i nie eksportuje właściciela konta ani logów rozgrywki.9 nowych testów walidacji/proweniencji PASS; pełne odkrywanie Python549/549 PASS. Nie wykonywano kodu referencji i nie zmieniano jej instalacji.
 
-
 M0 okno29: indeks obejmuje teraz27 raportów i70 aktualnie zgodnych plików instalacji. Nowy ścisły czytnik `tools/read_reference_character_level.py` potwierdza przypisanie1 do `_characterLevel` w konstruktorze Profession i bezpośredni odczyt tego samego pola przez getter. Nie ustala poziomu żywej postaci, wpływu setterów, zapisu lub konfiguracji trybu; efektywne HP nadal nieznane. [Pomiar i lokalizatory metod](../../output/m0-installed-character-level-reset29.json). Dziesięć nowych kontraktów parsera PASS; pełne559 testów Python PASS. Nie zmieniono statystyk ani katalogów rozgrywki.
-
 
 M0 okno30: [tabele kategorii narzędzi i klas](REFERENCE_OCCUPATION_MAPS.md) rozróżniają Occupation.Type, Occupation.Job i surowe ID animacji. Zweryfikowano9 pól podklas CategorieOutil,21 wpisów trzech map oraz enumy, bez uruchamiania DLL. CrossbowTool→Archer(2)/Arbalist(4)/animacja3 to różne dziedziny, nie statystyki. Indeks28raportów/70plików zgodny;21nowych kontraktów, pełne592PythonPASS. M0 i runtime klas pozostają otwarte.
 
 Aktualizacja27.10.2026 opiera się na odbiorach output/reset33-blueprint-rename-acceptance.json, output/reset33-blueprint-duplicate-acceptance.json i output/reset33-windows637-release-acceptance.json. Są to przyrosty637, nie pełne ukończenie M10/M11. Kandydat wymiany konfiguracji generowanej mapy nie otrzymuje tu statusu wdrożonego przed odbiorem.
-
 
 01.11.2026 Nowy dowód statyczny: [VersionTracker i TextAsset](REFERENCE_VERSION_IDENTITY.md). Literalne release1/major1/minor10a odpowiadają1.1.10a, a pełne statyczne złożenie to1.1.10a.98ca. To silniejsze powiązanie niż luźny plikversionv1.8.8.898Python48raportów84źródła,10metod12pól, dwa identyczne odczyty i pełne źródła/ZIP sprawdzone. Aktywny numer w UI nadal nieobserwowany; globalny status runtime/target_game_version_verified pozostaje false. Nie wywnioskowano daty, gałęzi ani jednostek.

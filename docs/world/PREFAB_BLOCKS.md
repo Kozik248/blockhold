@@ -2,7 +2,7 @@
 
 Każdy budowalny typ ma scenę w `res://scenes/blocks/`. Nazwa, koszt, obrys, materiały i receptura są odczytywane z niej podczas uruchamiania gry. Menu **Buduj** pobiera listę z katalogu, więc dodanie poprawnej sceny nie wymaga dopisywania przycisku ani ID w `MainHUD`.
 
-Źródła: [BlockDefinition.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/block_definition.gd), [BlockCatalog.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/block_catalog.gd), [katalog scen](C:/Users/Kozik-PC/Documents/Godot/blockhold/scenes/block_catalog.tscn), [VoxelWorldManager.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/voxel_world_manager.gd), [PlayerController.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/player_controller.gd).
+Źródła: [BlockDefinition.gd](../../scripts/economy/block_definition.gd), [BlockCatalog.gd](../../scripts/economy/block_catalog.gd), [katalog scen](../../scenes/block_catalog.tscn), [VoxelWorldManager.gd](../../scripts/world/voxel_world_manager.gd), [PlayerController.gd](../../scripts/system/player_controller.gd).
 
 ## Pierwsza edycja: Kuźnia
 
@@ -102,4 +102,4 @@ Zbudowane funkcjonalne sceny są odtwarzane po wczytaniu. Dowolny dodatkowy stan
 
 W lokalnym Godot 4.7.2 z Jolt: **3054 sprawdzenia PASS w 22 zestawach**, dodatkowo **261 PASS w renderowanym zestawie Forward+/D3D12**. Zestawy obejmują katalog, izolację materiałów i hologramów, własne receptury, wielopolowe obrysy, nawisy, granice chunków, rzeczywiste kolizje, logistykę i zapis/odczyt. Jest to walidacja zachowania i geometrii, nie pomiar FPS.
 
-Najważniejsze nowe testy: [prefab_catalog_test.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/tests/prefab_catalog_test.gd), [prefab_preview_test.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/tests/prefab_preview_test.gd), [prefab_world_test.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/tests/prefab_world_test.gd). Uruchom przykładowo `godot --headless --path . --script res://tests/prefab_world_test.gd`; zamień `godot` na ścieżkę swojej wersji konsolowej silnika. Podgląd renderowany uruchamia się przez `--script res://tests/prefab_preview_test.gd -- --render-preview`, bez `--headless`.
+Najważniejsze nowe testy: [prefab_catalog_test.gd](../../tests/prefab_catalog_test.gd), [prefab_preview_test.gd](../../tests/prefab_preview_test.gd), [prefab_world_test.gd](../../tests/prefab_world_test.gd). Uruchom przykładowo `godot --headless --path . --script res://tests/prefab_world_test.gd`; zamień `godot` na ścieżkę swojej wersji konsolowej silnika. Podgląd renderowany uruchamia się przez `--script res://tests/prefab_preview_test.gd -- --render-preview`, bez `--headless`.

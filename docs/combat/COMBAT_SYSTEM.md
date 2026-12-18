@@ -16,12 +16,12 @@ Zbrojownia zaczyna **pusta** i wymaga dostawy fizycznego miecza. Jeden miecz poz
 
 ## Pliki i drzewo sceny
 
-- `scripts/worker_ai.gd`: dotychczasowy robotnik, role, HP, przezbrojenie, przechwytywanie i walka.
-- `scripts/enemy_ai.gd`: priorytet pojedynku, obrażenia, śmierć i łup.
-- `scripts/weapon_rack.gd`: model stojaka, obszar kliknięcia, sprawdzanie dostępności i wydanie wyposażenia.
-- `scripts/combat_rules.gd`: wspólna walidacja kontaktu obu walczących stron.
-- `scripts/voxel_world_manager.gd`: polecenia PPM/F, tryb 6, HUD, reset oraz ochrona pola zbrojowni przed zabudową.
-- `scripts/enemy_spawner.gd`: rozróżnienie śmierci bojowej i testowego usunięcia.
+- `scripts/ai/worker_ai.gd`: dotychczasowy robotnik, role, HP, przezbrojenie, przechwytywanie i walka.
+- `scripts/ai/enemy_ai.gd`: priorytet pojedynku, obrażenia, śmierć i łup.
+- `scripts/economy/weapon_rack.gd`: model stojaka, obszar kliknięcia, sprawdzanie dostępności i wydanie wyposażenia.
+- `scripts/combat/combat_rules.gd`: wspólna walidacja kontaktu obu walczących stron.
+- `scripts/world/voxel_world_manager.gd`: polecenia PPM/F, tryb 6, HUD, reset oraz ochrona pola zbrojowni przed zabudową.
+- `scripts/ai/enemy_spawner.gd`: rozróżnienie śmierci bojowej i testowego usunięcia.
 
 ```text
 Main

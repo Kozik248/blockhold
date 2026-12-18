@@ -24,7 +24,7 @@ Plik zapisu ma ścieżkę `user://savegame.sav`.
 **Nowa Gra** uruchamia nową wyspę i czyści oczekujący odczyt; nie kasuje pliku
 zapisu. W edytorze można otworzyć katalog `user://` przez
 **Project → Open User Data Folder**. Autoload jest już zadeklarowany
-w `project.godot`: `SaveManager = res://scripts/save_manager.gd`.
+w `project.godot`: `SaveManager = res://scripts/system/save_manager.gd`.
 
 Podglądy aktualnego UI: [menu bez zapisu](../../output/save-load-title-empty.png),
 [menu z zapisem](../../output/save-load-title-save.png),
@@ -34,14 +34,14 @@ Podglądy aktualnego UI: [menu bez zapisu](../../output/save-load-title-empty.pn
 
 | Plik | Odpowiedzialność |
 | --- | --- |
-| [save_manager.gd](scripts/save_manager.gd) | Transakcje zapisu/odczytu, ZSTD, wersja formatu, suma SHA-256, plik tymczasowy i kopia poprzedniego zapisu. |
-| [save_state_validator.gd](scripts/save_state_validator.gd) | Walidacja całej migawki przed usunięciem obecnego świata. |
-| [voxel_world_manager.gd](scripts/voxel_world_manager.gd) | `serialize()` składa dane świata; `deserialize(data) -> Error` odtwarza je w ustalonej kolejności. |
-| [game_flow_manager.gd](scripts/game_flow_manager.gd) | Przyciski Save/Load, komunikaty, zachowanie pauzy i pierwszeństwo porażki. |
-| [main_menu.gd](scripts/main_menu.gd), [main_menu.tscn](scenes/main_menu.tscn) | Przycisk Load i przejście do sceny gry z uprzednio sprawdzonym zapisem. |
-| [main_hud.gd](scripts/main_hud.gd) | Wyświetlenie `SaveManager.status_changed`. |
-| [task_manager.gd](scripts/task_manager.gd) | Rejestr stacji, zwrot składników dostarczonych do niedokończonej receptury, odbudowanie zadań z istniejącego świata. |
-| [warehouse_inventory.gd](scripts/warehouse_inventory.gd) | Stosy o właściwym typie i pojemności, referencje do nowych ciał oraz blokada nawigacji. |
+| [save_manager.gd](../../scripts/system/save_manager.gd) | Transakcje zapisu/odczytu, ZSTD, wersja formatu, suma SHA-256, plik tymczasowy i kopia poprzedniego zapisu. |
+| [save_state_validator.gd](../../scripts/system/save_state_validator.gd) | Walidacja całej migawki przed usunięciem obecnego świata. |
+| [voxel_world_manager.gd](../../scripts/world/voxel_world_manager.gd) | `serialize()` składa dane świata; `deserialize(data) -> Error` odtwarza je w ustalonej kolejności. |
+| [game_flow_manager.gd](../../scripts/system/game_flow_manager.gd) | Przyciski Save/Load, komunikaty, zachowanie pauzy i pierwszeństwo porażki. |
+| [main_menu.gd](../../scripts/ui/main_menu.gd), [main_menu.tscn](../../scenes/main_menu.tscn) | Przycisk Load i przejście do sceny gry z uprzednio sprawdzonym zapisem. |
+| [main_hud.gd](../../scripts/ui/main_hud.gd) | Wyświetlenie `SaveManager.status_changed`. |
+| [task_manager.gd](../../scripts/ai/task_manager.gd) | Rejestr stacji, zwrot składników dostarczonych do niedokończonej receptury, odbudowanie zadań z istniejącego świata. |
+| [warehouse_inventory.gd](../../scripts/economy/warehouse_inventory.gd) | Stosy o właściwym typie i pojemności, referencje do nowych ciał oraz blokada nawigacji. |
 
 `WorkerAI`, `EnemyAI`, `DebrisBlock`, `TreeEntity`, `HomeCrystal`,
 `EnemySpawner` i `WeaponRack` mają własne funkcje `serialize()` oraz

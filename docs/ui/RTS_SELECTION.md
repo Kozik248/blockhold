@@ -29,7 +29,7 @@ Main
 
 ## Prostokąt 2D
 
-`scripts/selection_marquee.gd` rysuje zielone wypełnienie o alfa 0.18 i obrys
+`scripts/ui/selection_marquee.gd` rysuje zielone wypełnienie o alfa 0.18 i obrys
 o szerokości 2 px. `Rect2(start, finish - start).abs()` normalizuje wszystkie
 kierunki przeciągania. Prostokąt pojawia się po przekroczeniu progu 6 px;
 mniejszy gest jest pojedynczym kliknięciem. Nakładka ignoruje wejście i leży

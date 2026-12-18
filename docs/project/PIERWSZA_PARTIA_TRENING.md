@@ -1,18 +1,18 @@
-# Pierwsza partia Trening
+# Pierwsza obrona kryształu
 
-W menu wybierz Invasion, profil Trening, mapę Przesmyk i ziarno12345. Świeża partia609 CPU wygrała wszystkie3 fale i pokonała6 wrogów z Kryształem100HP: czterech obrońców ustawiono na przedpolu, a widocznych wrogów wskazywano zwykłym grupowym Atak. Wykonano6 takich rozkazów; na końcu przeżyło3 rycerzy. To sprawdzona pojedyncza próba CPU, nie gwarancja wygranej. GPU609 i CPU611 także osiągnęły VICTORY z Kryształem70HP, lecz oba ich pełne testy mają jeden błąd przyjęcia grupowego Atak. Dlatego nie mają pełnego odbioru PASS; raporty i diagnoza są zachowane. [Wynik609](../../output/reset29-training609-visible-front-cpu-result.json), [pełna historia prób](../testing/NATURAL_DEFENSE_PLAYTESTS.md).
+Wybierz **Invasion → Trening**, mapę **Przesmyk** i ziarno `12345`. Masz 15 minut na przygotowanie. Kolejne fale liczą 1, 2 i 3 przeciwników, a przerwy trwają 90 sekund. Ziarno odtwarza teren. Przebieg walki zależy też od twoich rozkazów.
 
-Trening jest autorskim scenariuszem Blockhold:15 minut przygotowania, fale1/2/3 przeciwników i90 sekund przerwy. Standard zachowuje5 minut, fale2/4/6 i60 sekund przerwy. Parametry nie są pomiarami Castle Story. Ziarno odtwarza teren, nie cały przebieg partii.
+## Przygotowanie
 
-1. Rozpocznij od zwykłego wydobycia. Zetnij drzewo, zbierz3 kamienie i rudę. Kopanie wymaga dostępnego stanowiska obok bloku; zachowaj drogę powrotną z wykopu.
-2. Postaw Pień Cieśli i zleć jedną partię desek. Pierwszą parę przeznacz na Stojak na broń i magazyn rudy. Zbuduj Kuźnię. Pusty stojak sam tworzy zapotrzebowanie na miecz i brakujące deski; ręczna kolejna partia miecza tworzy dodatkowe zamówienie.
-3. Z kolejnej pary desek zbuduj magazyn desek, a ostatnią deskę pozostaw na miecz. Ustaw oddzielne filtry rudy i desek, zapewnij wolne dojście do magazynów i stanowisk. Miecz potrzebuje rzeczywistej rudy i deski dostarczonych do gospodarki.
-4. Zaznacz cywila i wybierz Uzbrój. Po pobraniu miecza od razu wyznacz Broń punktu blisko Kryształu. Powtarzaj łańcuch wydobycia i dostaw, aby uzbroić kolejnych obrońców. Do zakończenia przygotowań pozostaw cywila do wydobycia i logistyki.
-5. Zgrupuj czterech obrońców na dostępnym przedpolu między Kryształem a nadciągającymi przeciwnikami. W zwycięskiej próbie609 CPU punkt grupowego Broń punktu leżał6 pól w kierunku natarcia, poza warsztatami: pole świata(39,40,63) dotyczy tej konkretnej mapy. Grupa otrzymuje osobne dostępne pola. Gdy wróg staje się widoczny w pobliżu obrońców, zaznacz oddział i wydaj Atak na tego przeciwnika. Po jego pokonaniu ponownie wyznacz Broń punktu na przedpolu. Powtórz dla kolejnych widocznych przeciwników. Samo pozostawienie oddziału w obronie nie opisuje tego zwycięstwa. Trzymaj pozycję zatrzymuje pościg i pozwala walczyć tylko w aktualnym zasięgu; jednostka najpierw kończy rozpoczęty krok. Stop wstrzymuje działanie i nie zastępuje obrony.
-6. Obserwuj licznik fal i zdrowie Kryształu. Zwycięstwo pojawia się dopiero po rzeczywistym pokonaniu wszystkich przeciwników. Do pracy odkłada wyposażenie i przywraca cywila. Nie używaj demonstratorów P/K ani resetu Home do przygotowania tej partii.
+1. Zetnij drzewo, zbierz 3 kamienie i rudę. Zostaw cywilom drogę powrotną z wykopu. Jeśli stawiasz flagę pracy, zaznacz cywila i kliknij flagę prawym przyciskiem myszy.
+2. Postaw **Pień Cieśli** i zleć partię desek. Z pierwszej pary zbuduj **Stojak na broń** i magazyn rudy. Z pozostałych kamieni postaw **Kuźnię**.
+3. Pusty stojak sam zamawia miecz i brakujące deski. Ręczne zlecenie doda kolejny miecz. Z jednej z następnych dwóch desek zbuduj magazyn desek, drugą zostaw na miecz. Ustaw osobne filtry na rudę i deski.
+4. Zaznacz cywila i wybierz **Uzbrój**. Gdy odbierze miecz, wydaj rozkaz **Broń punktu** przy krysztale. Przygotowuj następnych obrońców, pozostawiając kogoś do wydobycia i dostaw.
 
-Zwykła pauza pozwala spokojnie planować; przed wydaniem rozkazów wznów grę. Zapis przechowuje profil, zegary, fizyczne wyposażenie oraz stan fal. Szczegóły zapisu i HUD pokazują Trening; Restart zachowuje profil, mapę i ziarno, rozpoczynając nową partię. Zapis, odczyt i restart profilu zaliczyły osobne kontroleCPU/GPU w samodzielnym Windows609; nie są dowodem wygranej partii. [Zakres Treningu](TRAINING_PROFILE.md), [odbiór pakietu](../../output/reset29-windows609-release-acceptance.json).
+## Podczas fal
 
-Dowód CPU609:187 kontroli,0 błędów,1319.05 sekund gry, cztery rzeczywiście opłacone miecze246/254/255/265, odczyt armii w trakcie i odczyt końcowego zwycięstwa. Rozgrywka bez przyznawania materiałów, zmiany obrażeń, zdrowia lub zegarów; czas1. [Raport i zakres](../../output/reset29-training609-visible-front-cpu-result.json), [archiwum](../../output/reset29-training609-visible-front-cpu-evidence.zip). Historyczne przegrane604/608/609 pozostają zachowane.
+Ustaw oddział na dostępnym terenie między kryształem a nadchodzącymi przeciwnikami. Unikaj stanowisk produkcyjnych, które utrudniają przejście. Gdy zobaczysz wroga, zaznacz grupę i wydaj rozkaz **Atak**. Po walce ponownie wskaż punkt obrony.
 
-Broń punktu samodzielnie reaguje w promieniu6m od każdego faktycznie przydzielonego pola. W tej strategii przedpolowej dwa pola leżały6.16m od Kryształu: dlatego należy obserwować walkę i wydawać zwykłe Atak na widocznych przeciwników. Nie jest to strategia automatycznej osłony Kryształu każdym obrońcą. Próby608 z punktami bliżej Kryształu przegrały na CPU i GPU przy4/6 pokonanych; samo objęcie go promieniem nie gwarantuje zwycięstwa. Rozmieszczenie i rozkazy są częścią powyższej instrukcji; niezależne próby nie izolują przyczyny różnic wyników.
+**Trzymaj pozycję** ogranicza walkę do bieżącego zasięgu. **Stop** przerywa działanie jednostki. Po odparciu fali sprawdź czas do następnej i stan kryształu. **Do pracy** pozwala odłożyć sprzęt i wrócić do gospodarki.
+
+[Reguły fal](../combat/WAVE_DIRECTOR.md) · [Rozkazy](../ai/UNIT_ORDERS.md) · [Zapisy](../system/SAVE_SLOTS.md) · [Historia prób obrony](../testing/NATURAL_DEFENSE_PLAYTESTS.md)

@@ -24,12 +24,12 @@ Awaryjne przyzwanie nie działa po zniszczeniu ani wyłączeniu Kryształu. Nowa
 
 | Plik | Odpowiedzialność |
 |---|---|
-| `scripts/home_crystal.gd` | Scena pracownika, wybór miejsca, finalizacja rytuału, odliczanie awaryjne i komunikaty. |
+| `scripts/world/home_crystal.gd` | Scena pracownika, wybór miejsca, finalizacja rytuału, odliczanie awaryjne i komunikaty. |
 | `scenes/worker.tscn` | Wielokrotnie używana scena kapsułki WorkerAI. |
-| `scripts/worker_ai.gd` | Pobranie rudy, dojście do Kryształu, praca przez 3 sekundy i przerwania. |
-| `scripts/task_manager.gd` | SUMMON_WORKER, rezerwacja rudy z magazynu lub ziemi i własność zadania. |
-| `scripts/voxel_world_manager.gd` | Wspólna inicjalizacja, lista jednostek, HUD, reset i zakończenie rozgrywki dla całej populacji. |
-| `scripts/main_hud.gd`, `scripts/player_controller.gd` | Piąty przycisk, wybór Kryształu raycastem i zlecenie przez kolejkę wejścia fizyki. |
+| `scripts/ai/worker_ai.gd` | Pobranie rudy, dojście do Kryształu, praca przez 3 sekundy i przerwania. |
+| `scripts/ai/task_manager.gd` | SUMMON_WORKER, rezerwacja rudy z magazynu lub ziemi i własność zadania. |
+| `scripts/world/voxel_world_manager.gd` | Wspólna inicjalizacja, lista jednostek, HUD, reset i zakończenie rozgrywki dla całej populacji. |
+| `scripts/ui/main_hud.gd`, `scripts/system/player_controller.gd` | Piąty przycisk, wybór Kryształu raycastem i zlecenie przez kolejkę wejścia fizyki. |
 
 Gotowa scena jest podłączona. Nowy pracownik otrzymuje `configure(pathfinder, world)`, `configure_tasks(task_manager, warehouse_cell)` i `configure_threats(crystal)`, następnie `reset_to(spawn_cell)` oraz włączoną autonomię. `voxel_workers` pozostaje wspólną grupą jednostek, filtrowaną po właścicielu świata i życiu.
 
@@ -53,7 +53,7 @@ Test fizyczny nie wymusza uśpienia gruzu ani wpisów w magazynie. Jego wariant 
 Każdy zestaw można uruchomić z katalogu projektu, wskazując lokalny plik wykonywalny Godota:
 
 ```powershell
-& 'F:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' --headless --path . --script res://tests/summon_crystal_test.gd
+& $env:GODOT_BIN --headless --path . --script res://tests/summon_crystal_test.gd
 ```
 
 Do sprawdzenia renderowanej demonstracji użyj `--path . --script res://tests/population_physics_test.gd -- --capture`, bez `--headless`.

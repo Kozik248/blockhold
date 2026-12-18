@@ -2,7 +2,7 @@
 
 W katalogu Funkcjonalne → Przejścia znajduje się brama o obrysie 1×2×1.
 Koszt wynosi trzy deski, zgodnie z faktem H-RICKETY w istniejącym
-[rejestrze referencji](data/castle_story_reference.json). Lokalną geometrię
+[rejestrze referencji](../../data/castle_story_reference.json). Lokalną geometrię
 dobrano do kapsuł Blockhold (średnica 0,56 m, wysokość 1,7 m).
 Nie potwierdzono rozmiaru ani HP referencyjnych drzwi; odpowiednik
 CS-RICKETY pozostaje powiązanym prototypem, bez promowania jego parametrów

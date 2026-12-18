@@ -7,19 +7,19 @@ w kopaniu, rąbaniu, walce, rzemiośle i upuszczaniu ładunku korzystają z puli
 
 ## Kod i drzewo sceny
 
-- [DebrisPool](scripts/debris_pool.gd): prewarm, stała liczba ciał, kolejka
+- [DebrisPool](../../scripts/economy/debris_pool.gd): prewarm, stała liczba ciał, kolejka
   nadmiarowych dropów i limity aktywacji.
-- [DebrisBlock](scripts/debris_block.gd): pełny reset instancji i bezpieczny
+- [DebrisBlock](../../scripts/economy/debris_block.gd): pełny reset instancji i bezpieczny
   zwrot ciała, zamiast `queue_free()` podczas rozgrywki.
-- [StoredResource](scripts/stored_resource.gd) i
-  [WarehouseInventory](scripts/warehouse_inventory.gd): lekkie modele zapasu,
+- [StoredResource](../../scripts/economy/stored_resource.gd) i
+  [WarehouseInventory](../../scripts/economy/warehouse_inventory.gd): lekkie modele zapasu,
   wspólny kolider stosu i odświeżanie po rzeczywistej zmianie.
-- [VoxelWorldManager](scripts/voxel_world_manager.gd): integracja puli,
+- [VoxelWorldManager](../../scripts/world/voxel_world_manager.gd): integracja puli,
   zapis oczekujących dropów i statyczne kolidery chunków przez RID.
-- [VoxelChunkMesher](scripts/voxel_chunk_mesher.gd): tablice renderowania
+- [VoxelChunkMesher](../../scripts/world/voxel_chunk_mesher.gd): tablice renderowania
   i kolizji liczone przez zadanie `WorkerThreadPool`.
-- [VoxelPathfinder](scripts/voxel_pathfinder.gd): aktualizacje grafów w porcjach.
-- [TaskManager](scripts/task_manager.gd) i [WorkerAI](scripts/worker_ai.gd):
+- [VoxelPathfinder](../../scripts/world/voxel_pathfinder.gd): aktualizacje grafów w porcjach.
+- [TaskManager](../../scripts/ai/task_manager.gd) i [WorkerAI](../../scripts/ai/worker_ai.gd):
   rezerwacje konkretnych generacji surowców i zachowanie ładunku.
 
 ```text
@@ -173,7 +173,7 @@ odpytywanie agentów pozostaje rozłożone na istniejące fazy AI.
 
 ## Pomiary i próba w edytorze
 
-Izolowany benchmark: [kod](tests/extreme_performance_test.gd),
+Izolowany benchmark: [kod](../../tests/extreme_performance_test.gd),
 [pełne pomiary](../../output/extreme-performance-metrics.json). Godot 4.7.2,
 Jolt, osobny wątek fizyki, 60 kroków/s, headless. To pomiary operacji,
 nie wynik FPS całej gry. Zestaw ma 17 sprawdzeń poprawności.
@@ -214,11 +214,11 @@ Liczone są pojedyncze zestawy, bez powtórnych uruchomień tego samego testu.
 Obejmuje to pulę i jej przepełnienie, ochronę generacji rezerwacji, zachowanie
 surowców podczas zawalenia, logistykę i rzemiosło, Save/Load, przerywanie
 ruchu, oba grafy nawigacji, geometrię i rzeczywiste raycasty Jolta.
-Dedykowane nowe testy: [pula](tests/debris_pool_test.gd),
-[porcjowanie A*](tests/navigation_slicing_test.gd),
-[RID chunków](tests/server_chunk_test.gd),
-[mesher](tests/voxel_chunk_mesher_test.gd).
-Dodatkowe sprawdzenia [aktualizacji asynchronicznych](tests/async_chunks_test.gd)
+Dedykowane nowe testy: [pula](../../tests/debris_pool_test.gd),
+[porcjowanie A*](../../tests/navigation_slicing_test.gd),
+[RID chunków](../../tests/server_chunk_test.gd),
+[mesher](../../tests/voxel_chunk_mesher_test.gd).
+Dodatkowe sprawdzenia [aktualizacji asynchronicznych](../../tests/async_chunks_test.gd)
 potwierdzają limit jednego wgrania na krok fizyki przy wielokrotnym
 odpytywaniu ukończonych zadań pomiędzy synchronizacjami.
 

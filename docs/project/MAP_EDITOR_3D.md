@@ -16,20 +16,9 @@ Wybierz tryb **Znaczniki**, a następnie kryształ, jeden z czterech startów cy
 
 Pełne M10 pozostaje otwarte: biom/powierzchnia, pełne obiekty referencji, wymiana między komputerami i pełne partie we wszystkich zgodnych trybach wymagają osobnych odbiorów.
 
-
-## Window39 current698 reconciliation
-
-Native698 static own object art is accepted4CPU4GPU: orbit-only Models checkbox, seven authored objects/eighteen mesh instances/twelve shared groups; edit modes use pins. No actor scene instantiation, AI or colliders; fitting uses logical marker positions instead of headless renderer readback. Native695 brush feedback is accepted4CPU4GPU: green add/red remove/yellow paint prospective and held cells, release commits once, Escape cancels; render-only feedback never mutates history. These are own Blockhold assets, not reference appearance.
-
-Latest verified standalone Windows remains695 (186CPU203GPU378PCK12normalframes16image content reviews), which includes brush feedback but predates698 object models. Compiled698v1 and diagnosticv2 fail one of200 CPU assertions: expected model top>23.8, observed22.66, despite strict enclosure and all projected corners passing. Under diagnosis; neither package is accepted. Original failures preserved.
-
-Inventory698490 is not490PASS. Full692486 remains separate/running; frozen690484/484 independently verified. M0 now767PythonPASS,41reports80sources; column metadata verified statically, active rendering and reference version unverified. No MapProjectv1 schema change.
-
-
-### Wspólne skróty historii (701)
+## Wspólne skróty historii (701)
 
 Ctrl+Z cofa, Ctrl+Y lub Ctrl+Shift+Z ponawia w widoku warstwy i3D. Te same wpisy historii są dostępne po zmianie widoku. Skrót anuluje trzymane pociągnięcie przed zmianą historii; jego późniejsze puszczenie nie dopisuje zmiany. W polu nazwy i innych polach tekstowych Cofnij pozostaje operacją tekstu. Otwarte pliki/przeglądarka, ukryty edytor i trwająca przebudowa nie przyjmują skrótów mapy.4CPU4GPU, rzeczywiste wejście w skalach75/100/125/150 i cztery obejrzane obrazy: output/reset40-map-history-shortcuts-acceptance.json.
-
 
 ### Pobierz materiał (705)
 

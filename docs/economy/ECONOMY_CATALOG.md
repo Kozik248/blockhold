@@ -1,7 +1,7 @@
 # BH-007 — zasoby, przedmioty i receptury poza wokselami
 
 `data/economy_catalog.json` jest osobnym katalogiem pięciu rodzajów przedmiotów
-i dwóch istniejących receptur. `scripts/economy_catalog.gd` ładuje go jako
+i dwóch istniejących receptur. `scripts/economy/economy_catalog.gd` ładuje go jako
 walidowane dane bez węzłów i zwraca niezależne kopie definicji. Klucze to
 `stone`, `ore`, `wood_log`, `wood_plank`, `sword`; miecz ma kategorię equipment,
 deska processed, pozostałe raw. Każda definicja zawiera nazwę, most dawnych ID,

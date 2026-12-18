@@ -26,7 +26,7 @@ Main
 
 ## Graf oblężniczy
 
-Pełna implementacja znajduje się w `scripts/voxel_pathfinder.gd`. `find_siege_path(from_cell, target_cell)` używa osobnego `AStar3D`. Punktem może być każda rzeczywista solidna podpora, także taka, której przestrzeń ciała i głowy jest zabudowana. Sąsiedzi pozostają kardynalni z różnicą wysokości najwyżej 1. Brakujący most nie staje się trasą przez powietrze.
+Pełna implementacja znajduje się w `scripts/world/voxel_pathfinder.gd`. `find_siege_path(from_cell, target_cell)` używa osobnego `AStar3D`. Punktem może być każda rzeczywista solidna podpora, także taka, której przestrzeń ciała i głowy jest zabudowana. Sąsiedzi pozostają kardynalni z różnicą wysokości najwyżej 1. Brakujący most nie staje się trasą przez powietrze.
 
 Zamiast jednej wagi punktu używamy `_compute_cost()` na krawędzi: **długość kroku + 20 za każdy unikalny blok przeszkadzający w danym kroku**. `siege_blockers(a,b)` sprawdza dwie komórki nad obiema podporami i dodatkowy prześwit schodka. Sama podpora nie jest celem rozbijania. Heurystyka pozostaje euklidesowa i pomija koszt kopania, więc nie zawyża oszacowania. [Dokumentacja AStar3D](https://docs.godotengine.org/en/stable/classes/class_astar3d.html) opisuje nadpisywanie kosztu i heurystyki.
 

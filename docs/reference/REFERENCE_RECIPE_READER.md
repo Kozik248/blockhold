@@ -1,5 +1,7 @@
 # Odczyt receptur z zainstalowanej referencji
 
+W przykładach PowerShell zmienna `CASTLE_STORY_DIR` wskazuje lokalny katalog instalacji gry referencyjnej.
+
 15.10.2026. Użytkownik wskazał instalację i pokazał w Steam domyślną publiczną
 gałąź z datą 21.12.2018. Oficjalny komunikat z tej daty to Hotfix 1.1.10a.
 To identyfikacja wydania przez gałąź i datę, a nie odczyt numeru patcha z
@@ -41,7 +43,7 @@ Instalacja zależności do ignorowanego katalogu analizy:
 
 Powtarzalny odczyt:
 
-    python tools/read_reference_recipes.py --installation "D:\SteamLibrary\steamapps\common\Castle Story" --output output/m0-installed-recipe-defaults.json
+    python tools/read_reference_recipes.py --installation "$env:CASTLE_STORY_DIR" --output output/m0-installed-recipe-defaults.json
 
 Test decoderów bez posiadania gry:
 

@@ -17,11 +17,11 @@ Nie trzeba dodawać efektów ręcznie do `main.tscn`. Menedżer tworzy kontener 
 
 | Plik | Odpowiedzialność |
 |---|---|
-| `scenes/voxel_dust.tscn`, `scripts/voxel_dust.gd` | Dwa emitery GPUParticles3D: miękkie billboardy kurzu i sześcienne odłamki. Tryby BREAK, BUILD i HIT. |
-| `scripts/voxel_world_manager.gd` | Efekt po rzeczywistym usunięciu, przy fizycznej fali zawalenia i po udanym `commit_build()`. Limit emisji oraz sprzątanie po resecie. |
-| `scripts/unit_visual_feedback.gd` | Zapamiętuje pozycje spoczynkowe modeli, dodaje bobbing, pochyla model z wyposażeniem i animuje kolor trafienia. |
-| `scripts/worker_ai.gd` | Przekazuje rzeczywisty ruch i zmiany stanu WORKING; zatrzymuje animację po przerwaniu, zakończeniu, śmierci i resecie. |
-| `scripts/enemy_ai.gd` | Uruchamia lokalny błysk i cząsteczki przy otrzymaniu obrażeń. |
+| `scenes/voxel_dust.tscn`, `scripts/world/voxel_dust.gd` | Dwa emitery GPUParticles3D: miękkie billboardy kurzu i sześcienne odłamki. Tryby BREAK, BUILD i HIT. |
+| `scripts/world/voxel_world_manager.gd` | Efekt po rzeczywistym usunięciu, przy fizycznej fali zawalenia i po udanym `commit_build()`. Limit emisji oraz sprzątanie po resecie. |
+| `scripts/system/unit_visual_feedback.gd` | Zapamiętuje pozycje spoczynkowe modeli, dodaje bobbing, pochyla model z wyposażeniem i animuje kolor trafienia. |
+| `scripts/ai/worker_ai.gd` | Przekazuje rzeczywisty ruch i zmiany stanu WORKING; zatrzymuje animację po przerwaniu, zakończeniu, śmierci i resecie. |
+| `scripts/ai/enemy_ai.gd` | Uruchamia lokalny błysk i cząsteczki przy otrzymaniu obrażeń. |
 
 ```text
 VoxelWorldManager
@@ -63,8 +63,7 @@ W tym etapie przeszło **1109 sprawdzeń w 11 zestawach**: 45 nowych sprawdzeń 
 Wariant renderowany nowego zestawu przeszedł **51 sprawdzeń** w Forward+/D3D12 na RTX 3060, w tym zapis sześciu obejrzanych klatek: [kopanie](../../output/juice-mine.png), [zawalenie](../../output/juice-collapse.png), [budowa](../../output/juice-build.png), [chód z surowcem](../../output/juice-walk.png), [praca](../../output/juice-work.png), [trafienie](../../output/juice-hit.png). Sześć dodatkowych sprawdzeń dotyczy eksportu podglądów; nie są osobnymi testami mechanik.
 
 ```powershell
-& 'F:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' --headless --path . --script res://tests/visual_feedback_test.gd
+& $env:GODOT_BIN --headless --path . --script res://tests/visual_feedback_test.gd
 # Podglądy GPU:
-& 'F:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' --path . --audio-driver Dummy --script res://tests/visual_feedback_test.gd -- --capture
+& $env:GODOT_BIN --path . --audio-driver Dummy --script res://tests/visual_feedback_test.gd -- --capture
 ```
-

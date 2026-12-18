@@ -10,11 +10,11 @@ Każda **wybudowana** płytka Magazynu ma maksymalnie cztery fizyczne surowce je
 
 Pełne źródła:
 
-- [WarehouseInventory](scripts/warehouse_inventory.gd): rejestry stosów, walidacja typu i pojemności, wysokości, rezerwacje oraz kompaktowanie.
-- [WorkerAI](scripts/worker_ai.gd): wybór osiągalnej, pasującej palety i zmiana celu po zajęciu ostatniego miejsca przez innego cywila.
-- [VoxelWorldManager](scripts/voxel_world_manager.gd): atomowa dostawa i ochrona stosu przed przecięciem przez nową konstrukcję.
-- [DebrisBlock](scripts/debris_block.gd): zamrażanie magazynowe i przywracanie fizyki.
-- [TaskManager](scripts/task_manager.gd): zachowanie bilansu produktu przewożonego przez HAUL, także po wyczyszczeniu zadania źródłowego.
+- [WarehouseInventory](../../scripts/economy/warehouse_inventory.gd): rejestry stosów, walidacja typu i pojemności, wysokości, rezerwacje oraz kompaktowanie.
+- [WorkerAI](../../scripts/ai/worker_ai.gd): wybór osiągalnej, pasującej palety i zmiana celu po zajęciu ostatniego miejsca przez innego cywila.
+- [VoxelWorldManager](../../scripts/world/voxel_world_manager.gd): atomowa dostawa i ochrona stosu przed przecięciem przez nową konstrukcję.
+- [DebrisBlock](../../scripts/economy/debris_block.gd): zamrażanie magazynowe i przywracanie fizyki.
+- [TaskManager](../../scripts/ai/task_manager.gd): zachowanie bilansu produktu przewożonego przez HAUL, także po wyczyszczeniu zadania źródłowego.
 
 ## Dane i API
 
@@ -82,8 +82,8 @@ Nie trzeba przepinać scen ani zmieniać ustawień Jolt. Gotowy projekt używa n
 
 ## Walidacja
 
-Nowy [warehouse_stack_test.gd](tests/warehouse_stack_test.gd) wykonuje **264 sprawdzenia**: wszystkie pięć kategorii, limit czterech, dokładne wysokości, fizyczne referencje, pobranie środka stosu z ważnymi rezerwacjami pozostałych sztuk, zmiany A*, odrzucenie nadmiaru, zniszczenie palety, wyścig dostaw i budowa nad zapasem. Test z prawdziwą fizyką Jolt uderza spadającym gruzem w stos czterech kłód i potwierdza zachowanie pozycji.
+Nowy [warehouse_stack_test.gd](../../tests/warehouse_stack_test.gd) wykonuje **264 sprawdzenia**: wszystkie pięć kategorii, limit czterech, dokładne wysokości, fizyczne referencje, pobranie środka stosu z ważnymi rezerwacjami pozostałych sztuk, zmiany A*, odrzucenie nadmiaru, zniszczenie palety, wyścig dostaw i budowa nad zapasem. Test z prawdziwą fizyką Jolt uderza spadającym gruzem w stos czterech kłód i potwierdza zachowanie pozycji.
 
-Regresje gospodarki, budowania, Forge, populacji i nawigacji oraz nowe testy: **2633 sprawdzenia PASS w 24 zestawach headless**. Dodatkowy [test renderowania](tests/warehouse_stack_render_test.gd) wykonał **22 sprawdzenia PASS** w Forward+/D3D12 i wyeksportował rzeczywisty obraz gry:
+Regresje gospodarki, budowania, Forge, populacji i nawigacji oraz nowe testy: **2633 sprawdzenia PASS w 24 zestawach headless**. Dodatkowy [test renderowania](../../tests/warehouse_stack_render_test.gd) wykonał **22 sprawdzenia PASS** w Forward+/D3D12 i wyeksportował rzeczywisty obraz gry:
 
 ![Pięć magazynów, każdy z czterema surowcami jednego typu](../../output/warehouse-stacks.png)

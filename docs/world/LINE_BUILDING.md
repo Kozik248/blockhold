@@ -6,9 +6,9 @@ Niebieskie projekty zostają wpisane do świata oraz otrzymują zadania BUILD;
 czerwone są pomijane. Zwykłe kliknięcie nadal stawia jeden projekt.
 
 Źródła:
-[PlayerController.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/player_controller.gd),
-[VoxelWorldManager.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/voxel_world_manager.gd),
-[VoxelBuildLine.gd](C:/Users/Kozik-PC/Documents/Godot/blockhold/scripts/voxel_build_line.gd).
+[PlayerController.gd](../../scripts/system/player_controller.gd),
+[VoxelWorldManager.gd](../../scripts/world/voxel_world_manager.gd),
+[VoxelBuildLine.gd](../../scripts/system/voxel_build_line.gd).
 
 ## Linia 3D i obrysy prefabów
 

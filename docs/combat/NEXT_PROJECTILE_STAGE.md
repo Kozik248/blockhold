@@ -1,4 +1,6 @@
-# Następny otwarty przyrost po wdrożeniu pocisków
+# Archiwalne pomiary pocisków
+
+Opis wcześniejszych prób i ówczesnych propozycji. Aktualne priorytety zawiera [plan prac solo](../project/PLAN_CASTLE_STORY.md).
 
 Główna gra ma464 monitorowane źródła, w tym shader. Opcjonalny katalogv5 i łucznik2, fizyczny pojedynczy pocisk, zapis lotu/cooldownu i pełny ponowny cykl odzysku/logistyki/uzbrojenia są wdrożone.301 standardowych profili bazy na451 źródłach,53 najnowsze profile kandydata przy identycznej produkcji i jawnej różnicy wyłącznie rozszerzonego testu, następnie10 profili głównej integracji na464. Najnowsze306 profili głównych mieszają296 wcześniejszych z10 aktualnymi; nie są pełnym bieżącym przebiegiem308 zestawów. Dwa długie zestawy nieponowione. Brak aktywnych testów. PROJECTILE_LIFECYCLE.md i output/window9-verification.json opisują faktyczny zakres. Nie odtwarzać zastosowanych strażników reset8/reset9.
 
@@ -18,9 +20,7 @@ To NIEZALICZONY prywatny pomiar diagnostyczny, bez GPU. Nie jest odbiorem50v100,
 
 Po następnym potwierdzonym resecie zbadać kontakty i poprawność oczekiwań fixture. Rozważyć pojedynczą linię50 niezależnych torów oraz osobną próbę osłon/gęstych rzędów. Nie usuwać poprawnych kolizji produkcji w celu wymuszenia50 trafień. Dopiero po poprawnym CPU wykonać GPU. Okno zakończono przy91% użycia (9% pozostało); cały plan pozostaje otwarty.
 
-
 Reset10: osobna scena50 niezależnych torów przeszła CPU/GPU, wszystkie150 ID wyłączne i poprawne zdrowie wszystkich100 wrogów. PROJECTILE_BENCHMARK.md i output/reset10-projectile-baseline-evidence.zip dokumentują zakres oraz czasy. Poprzedni gęsty benchmark nie został przemianowany na PASS. Następny przyrost: optymalizacja kosztu kontaktów wykonawcy z zachowaniem geometrii i synchronicznych zmian kontekstu; najpierw testy kontraktów.
-
 
 Reset10: przyrost przygotowanej geometrii i zabezpieczeń kontekstu został ZASTOSOWANY oraz odebrany:17 CPU/4 GPU kandydata,3 CPU/1 GPU głównej integracji,468 zgodnych źródeł. PROJECTILE_PERFORMANCE.md i output/resume-2026-10-19-reset10-acceptance.json są bieżące. Strażnik .godot/apply_reset10_projectile_performance.py i finalizator .godot/finalize_reset10_performance.py już zastosowane; nigdy nie odtwarzać. Brak aktywnych testów. Nadal nie wykonano pełnego bieżącego310 zestawów ani długich2.
 

@@ -6,11 +6,11 @@ System jest już wpięty w projekt. **F5 → Ustawienia** otwiera opcje z menu g
 
 Pełny, skomentowany kod:
 
-- [SettingsManager.gd](scripts/settings_manager.gd): Autoload, ConfigFile, walidacja, okno, V-Sync, viewport i globalny atlas cieni.
-- [SettingsMenu.gd](scripts/settings_menu.gd) oraz [settings_menu.tscn](scenes/settings_menu.tscn): współdzielony panel, szkic ustawień i interakcje UI.
-- [MainMenu.gd](scripts/main_menu.gd) oraz [main_menu.tscn](scenes/main_menu.tscn): przycisk Options, ukrywanie menu tytułowego i powrót.
-- [GameFlowManager.gd](scripts/game_flow_manager.gd): przycisk Options w pauzie oraz obsługa ESC i ekranów.
-- [IslandLighting.gd](scripts/island_lighting.gd): zastosowanie SSAO i mgły do środowiska aktualnej wyspy.
+- [SettingsManager.gd](../../scripts/system/settings_manager.gd): Autoload, ConfigFile, walidacja, okno, V-Sync, viewport i globalny atlas cieni.
+- [SettingsMenu.gd](../../scripts/ui/settings_menu.gd) oraz [settings_menu.tscn](../../scenes/settings_menu.tscn): współdzielony panel, szkic ustawień i interakcje UI.
+- [MainMenu.gd](../../scripts/ui/main_menu.gd) oraz [main_menu.tscn](../../scenes/main_menu.tscn): przycisk Options, ukrywanie menu tytułowego i powrót.
+- [GameFlowManager.gd](../../scripts/system/game_flow_manager.gd): przycisk Options w pauzie oraz obsługa ESC i ekranów.
+- [IslandLighting.gd](../../scripts/world/island_lighting.gd): zastosowanie SSAO i mgły do środowiska aktualnej wyspy.
 
 ```text
 /root
@@ -80,7 +80,7 @@ Autoload jest już wpisany w `project.godot`, przed `SaveManager`:
 
 ```ini
 [autoload]
-SettingsManager="*res://scripts/settings_manager.gd"
+SettingsManager="*res://scripts/system/settings_manager.gd"
 ```
 
 Przy przenoszeniu do innego projektu dodaj go w **Project → Project Settings → Globals → Autoload**, pod nazwą `SettingsManager`. Skrypt nie używa `class_name SettingsManager`, aby uniknąć konfliktu z nazwą Singletona. Scena startowa nadal wskazuje `res://scenes/main_menu.tscn`.
