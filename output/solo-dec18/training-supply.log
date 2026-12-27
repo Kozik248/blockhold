@@ -1,0 +1,8 @@
+PREPARED=D:\GoDot\blockhold\.godot\solo-dec18-pollfix\.godot\natural-training\solo-dec18-supply-cpu
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+RESULT=D:\GoDot\blockhold\.godot\solo-dec18-pollfix\.godot\natural-training\solo-dec18-supply-cpu\output\result.json
+cpu exit=1
+PREPARED=D:\GoDot\blockhold\.godot\solo-dec18-pollfix\.godot\natural-training\solo-dec18-supply-gpu
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+RESULT=D:\GoDot\blockhold\.godot\solo-dec18-pollfix\.godot\natural-training\solo-dec18-supply-gpu\output\result.json
+gpu exit=1

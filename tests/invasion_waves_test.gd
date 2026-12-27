@@ -183,5 +183,44 @@ func _run() -> void:
 	_check(world.serialize().game_session.version == 1, "legacy session keeps its format when re-saved")
 	scene.free()
 	paused = false
+	await _training_attack_restore()
 	print("%s: Invasion waves (%d checks, %d failures)." % ["PASS" if failures == 0 else "FAIL", checks, failures])
 	quit(0 if failures == 0 else 1)
+
+
+func _training_attack_restore() -> void:
+	var scene := Fixture.create(self)
+	current_scene = scene
+	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
+	world.preset = 7
+	world.last_island_seed = 42
+	world.new_game_mode = Rules.Mode.INVASION
+	world.new_game_rule_profile = Rules.PROFILE_TRAINING
+	world.start_game_session()
+	world.advance_session_waves(900.0)
+	world.set_physics_process(true)
+	await create_timer(0.15, true).timeout
+	world.set_physics_process(false)
+	var attack := world.serialize()
+	_check(world.get_enemy_spawner().alive_count() == 1 and world.wave_director.phase == Director.Phase.CLEARING,
+		"Training first wave has one live attacker before save")
+	_check(world.deserialize(attack) == OK and world.game_session.rule_profile == Rules.PROFILE_TRAINING
+		and world.wave_director.serialize() == attack.wave_director, "Training attack restores its own wave and profile")
+	world.advance_session_waves(5.0)
+	_check(world.get_enemy_spawner().alive_count() == 1 and world.wave_director.issued == 1,
+		"restored Training wave does not spawn a Standard reinforcement")
+	for enemy: Node in world.get_node("Enemies").get_children():
+		enemy.take_damage(10000)
+	world.advance_session_waves(0.01)
+	_check(world.wave_director.total_defeated == 1 and world.wave_director.phase == Director.Phase.INTERMISSION,
+		"restored attacker death advances Training exactly once")
+	world._show_threat_status()
+	var label := scene.get_node("HUD/Panel/Text/ThreatStatus") as Label
+	_check(label.visible and label.text.ends_with("Fala 2/3 za 01:30 · liczba wrogów: 2"),
+		"Training HUD gives the registered break and second wave size after restored combat")
+	await _capture_training(label)
+	scene.free()
+
+
+func _capture_training(_label: Label) -> void:
+	pass

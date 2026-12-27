@@ -144,7 +144,7 @@ func restore(data: Dictionary) -> void:
 	total_defeated = data.total_defeated
 	active_ids.assign(data.active_ids)
 
-func caption() -> String:
+func caption(compact := false) -> String:
 	var counts: Array = _rules().wave_counts
 	var prefix := "Fala %d/%d" % [wave_number, counts.size()]
 	match phase:
@@ -154,6 +154,9 @@ func caption() -> String:
 			return "Fala %d/%d za %02d:%02d · liczba wrogów: %d" % [
 				upcoming, counts.size(), seconds / 60, seconds % 60, counts[upcoming - 1]]
 		Phase.SPAWNING:
+			if compact:
+				var arrival := "teraz" if remaining <= 0.0 else "za %d s" % ceili(remaining)
+				return "%s · %d/%d · następny %s" % [prefix, issued, counts[wave_number - 1], arrival]
 			var incoming := "%s · Wprowadzeni wrogowie: %d/%d" % [prefix, issued, counts[wave_number - 1]]
 			if remaining <= 0.0:
 				return "%s · Wrogowie nadchodzą" % incoming

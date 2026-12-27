@@ -1,0 +1,17 @@
+frozen 528 156
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+imported
+PASS [1/5] stockpile_integration_test.gd (12,23s)
+PASS [2/5] stockpile_navigation_test.gd (3,55s)
+PASS [3/5] stockpile_reroute_test.gd (8,46s)
+PASS [4/5] warehouse_occupied_delivery_physics_test.gd (22,99s)
+PASS [5/5] warehouse_stack_test.gd (10,13s)
+PASS [1/2] warehouse_occupied_delivery_render_test.gd (29,48s)
+PASS [2/2] warehouse_stack_render_test.gd (10,14s)
+PREPARED=D:\GoDot\blockhold\.godot\solo-dec18-access19\.godot\natural-training\solo-dec18-access19-cpu
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+RESULT=D:\GoDot\blockhold\.godot\solo-dec18-access19\.godot\natural-training\solo-dec18-access19-cpu\output\result.json
+cpu exit=1
+PREPARED=D:\GoDot\blockhold\.godot\solo-dec18-access19\.godot\natural-training\solo-dec18-access19-gpu
+BUILD observed cold WAV bootstrap; preserved first diagnostics and requiring one clean editor retry.
+gpu exit=-1073741510

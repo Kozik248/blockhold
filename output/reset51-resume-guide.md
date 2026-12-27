@@ -2,6 +2,26 @@
 
 Zakres i otwarte kryteria zawiera [plan solo](../docs/project/PLAN_CASTLE_STORY.md). Poprzednie numery procesów, daty resetów i nieaktualne kolejki są w [historii](reset51-resume-history.md). Stan bieżącej automatyzacji znajduje się w [pliku wznowienia](autonomous-resume-state.json). Przed uruchomieniem testu sprawdź rzeczywiste procesy, ich czas startu i końcowe raporty.
 
+## 27 grudnia — Trening na Przesmyku, ziarno 42
+
+Na access19 zaliczono 5 zestawów CPU i 2 GPU magazynu. W pełnym scenariuszu CPU czterech rycerzy było gotowych, ale po 743,9 s symulacji nadal trwały przygotowania. Raport odnotował 698430,02 s czasu rzeczywistego i dwie niezaliczone kontrole końcowe. Pierwsza fala jeszcze nie ruszyła. Przerwany przebieg GPU nie ma raportu końcowego.
+
+W clock27 limit oczekiwania na wynik obrony wynosi 1200 s symulacji, a proces ma osobny limit 4800 s. Zaliczono 14 testów narzędzia. Sprawdź output/solo-dec18/clock27-owner.json, clock27.log i clock27.err oraz raporty .godot/solo-dec18-access19/.godot/natural-training/solo-dec18-clock27-{cpu,gpu}/output/result.json. CPU poprzedza GPU. Nie powtarzaj aktywnych prób.
+
+## 19 grudnia — dostęp do magazynu
+
+W obu próbach supply na ziarnie 42 zabrakło pierwszego miecza. Ślad GPU pokazał zlecenie 19 po dostarczeniu pierwszego składnika. Kowal czekał na (28,41,63), a bezczynny pracownik zajmował końcowe pole (28,41,65). Magazyn wybiera teraz wolne dojście przed zajętym przez cywila, który może ustąpić. Gdy nie ma wolnej drogi, zachowuje dotychczasową możliwość ustąpienia.
+
+Sprawdź output/solo-dec18/access19-owner.json, log i err oraz access19-cpu.json i access19-gpu.json. Kolejka access19 po testach magazynu uruchamia Trening 42 kolejno CPU i GPU. Wyniki w .godot/solo-dec18-access19/.godot/natural-training/solo-dec18-access19-{cpu,gpu}/output/result.json. Sprawdź pierwszy miecz i dalsze dostawy oddzielnie. Pełnej obrony jeszcze nie potwierdzono.
+
+## Trening 42, wieczór 18 grudnia
+
+Obie próby pollfix zakończyły się porażką już przy dostawie pierwszego miecza. Nie potwierdzono poprawy czwartego przydziału. Rozszerzono rejestrację przygotowań na budowę stanowisk, magazyn i pierwszą dostawę w obserwatorze GPU. 14 testów narzędzia zaliczone. Sprawdź output/solo-dec18/training-supply-owner.json, log i err oraz .godot/solo-dec18-pollfix/.godot/natural-training/solo-dec18-supply-{cpu,gpu}/output/result.json. Kolejka uruchomiona o 17:57 czasu lokalnego, CPU przed GPU. Odczytaj preparation-passive-trace.json z GPU przed zmianą logistyki.
+
+## Kontrola po zakończeniu kolejek z 18 grudnia
+
+Na quarry1 zaliczono 527/528 zestawów, w tym 156 GPU i 5 długich. Eksport zakończony kodem 0. Na pollfix poprawiono założenie o pierwszeństwie jednostki numer zero. W trzech kolejnych raportach pollfix-1 do pollfix-3 przeszły ai_polling i threat_poc. W scenariuszu Treningu wybór górnika ograniczono do żywych cywilów z początkowej załogi poza stanem spadania. Sprawdź output/solo-dec18/training-pollfix-owner.json, log i err oraz .godot/solo-dec18-pollfix/.godot/natural-training/solo-dec18-pollfix-{cpu,gpu}/output/result.json przed ponowieniem. Próby na ziarnie 42 kolejno CPU i GPU. Zaliczone 14 testów narzędzia.
+
 ## Próby solo z 18 grudnia
 
 Bieżące źródła opisuje [manifest quarry1](solo-dec18/sources-quarry1.json). Kopie mają przedrostek `.godot/solo-dec18-`. W [katalogu prób](solo-dec18/) sprawdź pliki `-owner.json`, czas startu, polecenie i procesy potomne oraz raporty. Nie ponawiaj trwających kolejek. Plan i zakres pozostają ograniczone do Sandbox i Invasion solo.
@@ -58,3 +78,13 @@ Oba pomiary CPU rozpoczęto z historycznego zapisu na Przesmyku po opłaceniu pi
 ## Źródła i testy
 
 [Manifest ostatniego eksportu](windows-solo-wave-guide-source.json) · [Raport profili](solo-current-invasion-profiles-headless.json) · [Regresja CPU i GPU](../docs/testing/REGRESSION.md) · [Pełna partia Treningu](../docs/testing/NATURAL_TRAINING_RUNNER.md) · [Eksport Windows](../docs/project/WINDOWS_RELEASE_EXPORT.md)
+
+### 27 grudnia — powrót do pełnego panelu i obrona na ziarnie 42
+
+W Treningu po powrocie ze skali 150% do 100% podczas drugiej fali panel ponownie pokazuje magazyn, zdrowie kryształu, stan 1/2 i odliczanie. Usuwana jest poprzednia podpowiedź. Sprawdzono zrzut 1280 × 800. Raporty w output/solo-dec18 dla sources-expand27.json obejmują 2/2 zestawy CPU (expand27-cpu.json), 3/3 GPU (expand27.json) i 900/900 testów Pythona (python-expand27.log).
+
+Na wcześniejszej kopii access19 pełna partia CPU clock27 na Przesmyku, ziarno 42, zakończyła się zwycięstwem. Czterech rycerzy, sześciu pokonanych przeciwników w trzech falach, kryształ 100/100. Raport .godot/solo-dec18-access19/.godot/natural-training/solo-dec18-clock27-cpu/output/result.json potwierdza 198 kontroli i zgodność źródeł. Osobno sprawdzić wynik GPU, Standard i pozostałe mapy.
+
+Przed ponowieniem sprawdzić pliki *-owner.json, logi .log i .err w output/solo-dec18 oraz czas startu i polecenie procesu. clock27 wykonuje teraz GPU. rest-expand27 uruchamia kolejno expand27-long (5), expand27-rest (365 CPU), expand27-render (154 GPU z blokadą). export-expand27 po clock27 buduje windows-solo-expand27 z testami uruchomienia. Przygotowanie narzędzi eksportu zaliczone. Wyniki tych kolejek wymagają sprawdzenia raportów końcowych. Nie powtarzać wcześniejszych kolejek.
+
+Próg 9% pozostałego limitu. Dwa pierwsze długie testy przeszły (extreme_performance, large_world). Dodatkowa próba na osobnej kopii demand27 miała dwa błędy asercji przez użycie _production_total (razem z zamówieniami). Sprawdź output/solo-dec18/demand27-counts.json i demand27-counts.gd.txt — poprawiona próba liczy 4 gotowe i 2 zamówione deski po dwóch odczytach. Jeśli przejdzie, przenieś kontrolę do tests/production_policy_physics_test.gd po eksporcie, zachowując zgodność manifestu. Sprawdź aktywne procesy przed ponowieniem.

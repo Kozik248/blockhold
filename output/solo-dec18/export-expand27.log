@@ -1,0 +1,9 @@
+PASS: isolated Windows export toolchain 4.7.2.stable.steam.ed1daf0bf
+Waiting for clock27
+BUILD snapshot prepared; importing runtime resources.
+BUILD exporting actual Windows release template.
+BUILD preparing separate instrumented release pack.
+BUILD running real release smoke headless.
+BUILD running real release smoke gpu.
+BUILD capturing normal release startup.
+PASS: local Windows release exported, audited and exercised without editor; D:\GoDot\blockhold\output\builds\windows\windows-solo-expand27\build-manifest.json

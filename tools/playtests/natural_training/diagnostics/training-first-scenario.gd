@@ -41,9 +41,12 @@ func observe(force:bool=false) -> void:
    if task.get("recipe_key","")=="carpentry.planks":automatic_plank_producer_seen=true
    if task.get("recipe_key","")=="forge.sword":automatic_sword_producer_seen=true
  super.observe(force)
+func available_miner(actor:WorkerAI) -> bool:
+ return actor.is_alive() and actor.state!=WorkerAI.State.FALLING and world.get_entity_id(actor) in active.original_actor_ids and actor.role==WorkerAI.Role.CIVILIAN and actor.carried_material==C.BlockType.AIR and actor.current_task.is_empty()
+
 func free_civilian() -> WorkerAI:
  for actor:WorkerAI in world.get_workers():
-  if world.get_entity_id(actor) in active.original_actor_ids and actor.role==WorkerAI.Role.CIVILIAN and actor.carried_material==C.BlockType.AIR and actor.current_task.is_empty():return actor
+  if available_miner(actor):return actor
  return null
 func guard_all() -> bool:
  var pf:VoxelPathfinder=world.get_node("VoxelPathfinder");var ids:Array[int]=[]
@@ -78,7 +81,7 @@ func parallel_contact(excluded_actors:Array,excluded_targets:Array) -> Dictionar
     var target:Vector3i=stand+direction+Vector3i.UP*dy
     if target in excluded_targets or world.get_voxel_material(target)!=C.BlockType.ORE:continue
     for actor:WorkerAI in world.get_workers():
-     if actor in excluded_actors or actor.role!=WorkerAI.Role.CIVILIAN or actor.carried_material!=C.BlockType.AIR or not actor.current_task.is_empty():continue
+     if actor in excluded_actors or not available_miner(actor):continue
      if actor._block_work_cell({"type":TaskManager.TaskType.MINE,"target_cell":target},stand)==target and not pf.find_path_from_occupied_start(actor.current_cell,stand).is_empty():return {"actor":actor,"target":target}
  return {}
 
@@ -142,7 +145,7 @@ func arm_two_more() -> bool:
  # paid reinforcements, using the now-coherent live terrain, not a stale
  # simultaneously-selected contact whose support may have been removed.
  if not check(await until(func():return not pf._ordinary_pending and free_civilian()!=null,60.0),"one ordinary original civilian available for adaptive fourth ingredient"):return false
- var final_contact:Dictionary=extra_ore_contact()
+ var final_contact:Dictionary=parallel_contact([],[])
  if not check(not final_contact.is_empty(),"third extra ore contact is recomputed on actual post-excavation terrain"):return false
  var fourth_miner:WorkerAI=final_contact.actor
  if not await mine(fourth_miner,final_contact.target):return false
@@ -226,7 +229,14 @@ func finish_probe(ok:bool) -> void:
  if ok and world.game_session.status==Session.Status.RUNNING:
   check(guard_all(),"ordinary group guard remains active for actual default waves")
   active.stage="three_knights_no_extra_walls_defense";checkpoint()
- var ended:bool=await until(func():return world.game_session.status!=Session.Status.RUNNING,1200.0)
+ # The runner has a separate wall-clock watchdog. Waves use simulation time.
+ var defense_start:float=world.game_session.elapsed_seconds
+ while world.game_session.status==Session.Status.RUNNING and world.game_session.elapsed_seconds-defense_start<1200.0:
+  observe()
+  await physics_frame
+ observe()
+ active.defense_elapsed_seconds=world.game_session.elapsed_seconds-defense_start
+ var ended:bool=world.game_session.status!=Session.Status.RUNNING
  check(ended,"actual authored training hostile waves produce a natural match result")
  observe(true)
  var total:int=0
@@ -269,7 +279,7 @@ func _preparation_status(message:String,actor_id:int)->void:
 func _sample_preparation_trace(label:String="",snapshot:bool=false)->void:
  if not is_instance_valid(world) or not world.game_session.active:return
  var now:float=world.game_session.elapsed_seconds
- if label.is_empty() and (active.get("stage","")!="minimum_demand_parallel_army" or now-_preparation_last<5.0):return
+ if label.is_empty() and (active.get("stage","") not in ["first_defender_stations","first_defender_warehouse","first_defender_supply","minimum_demand_parallel_army"] or now-_preparation_last<5.0):return
  _preparation_last=now
  var actors:Array=[]
  for actor:WorkerAI in world.get_workers():

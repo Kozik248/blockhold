@@ -22,7 +22,40 @@ func _until(condition: Callable, seconds := 8.0) -> bool:
 		await physics_frame
 		await process_frame
 	return bool(condition.call())
+func _test_free_face() -> void:
+	var scene := Fixture.create(self, true)
+	current_scene = scene
+	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager
+	var plate := Vector3i(8, 0, 3)
+	world._register_block(plate, C.BlockType.STOCKPILE, 0, C.BlockType.WOOD_PLANK)
+	Fixture.sync(world)
+	var carrier := world.get_workers()[0] as WorkerAI
+	var inventory := world.get_warehouse()
+	var nearest := plate + Vector3i.LEFT
+	var far := plate + Vector3i.RIGHT
+	var choose := func(): return inventory.get_access_cell(plate, carrier.current_cell, null, C.BlockType.WOOD_PLANK, carrier)
+	_check(choose.call() == nearest, "shortest free warehouse approach wins")
+	for offset in [Vector3i.LEFT, Vector3i.FORWARD, Vector3i.BACK]:
+		Fixture.extra_worker(world, plate + offset, true)
+	_check(choose.call() == far, "free far side wins over a nearby idle civilian")
+	var plank := inventory.deposit_resource(C.BlockType.WOOD_PLANK, plate)
+	_check(is_instance_valid(plank), "one physical plank is available for collection")
+	if not is_instance_valid(plank):
+		scene.free()
+		return
+	var original_id := int(plank.get("resource_id"))
+	var collect := func(): return inventory.get_access_cell(plate, carrier.current_cell, plank, C.BlockType.AIR, carrier)
+	_check(collect.call() == far, "ingredient pickup also avoids an idle civilian at the nearest face")
+	Fixture.extra_worker(world, far, true)
+	_check(collect.call() == nearest, "pickup keeps a yielding approach when all faces are crowded")
+	_check(world.resolve_resource(original_id) == plank and inventory._stockpile_for(plank) == plate,
+		"approach selection preserves the same stored ingredient")
+	_check(choose.call() == nearest, "yielding neighbors still allow access in a crowded aisle")
+	scene.free()
+
+
 func _run() -> void:
+	_test_free_face()
 	var scene := Fixture.create(self,true)
 	current_scene = scene
 	var world := scene.get_node("VoxelWorldManager") as VoxelWorldManager

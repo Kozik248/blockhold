@@ -1389,6 +1389,13 @@ func _show_task_counts() -> void:
 		_refresh_task_counts() # Init i narzędzia nadal mają natychmiastowy podgląd.
 
 
+static func compact_task_counts(pending: int, reserved: int, stored: int) -> String:
+	var values := [pending, reserved, stored]
+	if str(pending).length() + str(reserved).length() + str(stored).length() > 7:
+		return "Cz. %d · Rez. %d · Mag. %d" % values
+	return "Czeka %d · Zajęte %d · Zapas %d" % values
+
+
 func _refresh_task_counts() -> void:
 	_task_counts_dirty = false
 	var label := get_node_or_null("../HUD/Panel/Text/TaskCounts") as Label
@@ -1431,6 +1438,11 @@ func _refresh_task_counts() -> void:
 	label.text += "\nCywile: %d · Wojsko: %d" % [civilians, knights]
 	label.set_meta("status_details",label.text+ ("\nPełne nazwy zapasów:\n"+"\n".join(extra_details) if not extra_details.is_empty() else ""))
 	label.tooltip_text = str(label.get_meta("status_details"))
+	label.set_meta("stock_summary", label.text)
+	label.set_meta("compact_counts", compact_task_counts(pending, _tasks.tasks.size() - pending, _warehouse.total_count()))
+	if label.max_lines_visible == 1:
+		label.text = label.get_meta("compact_counts")
+
 
 
 
@@ -1748,6 +1760,9 @@ func _show_threat_status(_health: float = 0.0, _maximum: float = 0.0) -> void:
 	var label := get_node_or_null("../HUD/Panel/Text/ThreatStatus") as Label
 	if label == null:
 		return
+	if label.has_meta("status_details"):
+		label.remove_meta("status_details")
+		label.tooltip_text = ""
 	label.visible = preset in [4, 5, 7]
 	var combat_label := get_node_or_null("../HUD/Panel/Text/CombatStatus") as Label
 	if combat_label != null:
@@ -1783,6 +1798,11 @@ func _show_threat_status(_health: float = 0.0, _maximum: float = 0.0) -> void:
 		if wave_director != null:
 			label.text = "%s\nKryształ: %d/%d | Wrogowie: %d\n%s" % [session_header,
 				_crystal.health, _crystal.max_health, _spawner.alive_count(), wave_director.caption()]
+			if label.max_lines_visible == 1:
+				label.set_meta("status_details", label.text)
+				label.tooltip_text = label.text
+				label.text = wave_director.caption(true)
+
 
 
 func _on_crystal_destroyed() -> void:

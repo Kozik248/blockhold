@@ -139,7 +139,10 @@ func _sum_metric(agents: Array, metric: String) -> int:
 
 
 func _test_real_ticks(workers: Array[WorkerAI], enemies: Array[EnemyAI]) -> void:
-	var initial_position := enemies[0].global_position
+	# Wspólny start. Kolejność faz decyduje, kto pierwszy zajmie następne pole.
+	var starts: Array[Vector3] = []
+	for enemy in enemies:
+		starts.append(enemy.global_position)
 	var initial_frame := Engine.get_physics_frames()
 	var scan_burst := false
 	var task_burst := false
@@ -164,8 +167,12 @@ func _test_real_ticks(workers: Array[WorkerAI], enemies: Array[EnemyAI]) -> void
 		"enemy group performs at most one scan per tick instead of twelve")
 	_check(_sum_metric(workers, "task_polls") > 0, "staggering does not starve civilian autonomy")
 	_check(_sum_metric(workers, "threat_scans") > 0, "staggering still samples threats")
-	_check(enemies[0].global_position.distance_to(initial_position) > 0.05,
-		"CharacterBody movement advances between heavy polling ticks")
+	var movers := 0
+	for index in enemies.size():
+		if enemies[index].global_position.distance_to(starts[index]) > 0.05:
+			movers += 1
+	_check(movers == 1,
+		"Exactly one attacker advances between polls while the next cell is reserved")
 	_check(_sum_metric(enemies, "path_queries") == enemies.size(),
 		"valid siege routes are planned once, not recalculated every physics tick")
 	print("AI_METRICS: %d enemies, %d physics ticks, %d group scans (unthrottled baseline %d)." % [

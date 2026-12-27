@@ -902,9 +902,13 @@ func _layout_panels() -> void:
 				label.max_lines_visible = (2 if node_name == "WorkerStatus" else 1) if compact else (2 if compact_info and node_name == "WorkerStatus" else -1)
 				label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if compact or (compact_info and node_name == "WorkerStatus") else TextServer.OVERRUN_NO_TRIMMING
 				label.mouse_filter = Control.MOUSE_FILTER_STOP if compact_info or node_name == "TaskCounts" else Control.MOUSE_FILTER_IGNORE
+				if node_name == "TaskCounts" and label.has_meta("compact_counts"):
+					label.text = label.get_meta("compact_counts" if compact else "stock_summary")
 				if not label.has_meta("status_tooltip"):
 					label.set_meta("status_tooltip",true)
 					label.mouse_entered.connect(func(): label.tooltip_text = str(label.get_meta("status_details",label.text)))
+		if is_instance_valid(_task_world) and _task_world.wave_director != null:
+			_task_world._show_threat_status()
 		info_panel.offset_left = -330.0 if compact else -385.0
 		info_panel.size = Vector2(314.0 if compact else 369.0,0.0)
 	if is_instance_valid(minimap):

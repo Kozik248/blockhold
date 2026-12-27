@@ -482,6 +482,7 @@ func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D 
 		return INVALID_CELL
 	var best := INVALID_CELL
 	var best_cost := INF
+	var best_occupied := false
 	# Handle the stock from a neighboring column, never from the blocked plate.
 	for direction: Vector3i in VoxelPathfinder.CARDINAL:
 		for dy in range(-2, 2):
@@ -490,7 +491,11 @@ func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D 
 				continue
 			if worker != null and not _world.worker_traffic.stand_available(worker, stand): continue
 			var route := navigation.find_path(from_cell, stand)
-			if not route.is_empty() and route.size() < best_cost:
+			if route.is_empty(): continue
+			# Prefer a free face. Keep a yielding civilian as fallback in tight aisles.
+			var occupied := worker != null and _world.worker_traffic.blocker(worker, stand) != null
+			if best == INVALID_CELL or (best_occupied and not occupied) or (occupied == best_occupied and route.size() < best_cost):
+				best_occupied = occupied
 				best_cost = route.size()
 				best = stand
 	return best
