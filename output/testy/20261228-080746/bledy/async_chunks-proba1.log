@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SECTION: upload budget
+SECTION: revisions
+SECTION: delayed resource/save
+PHYSICS_PROFILE: small tick=2.724ms integrity_enqueue=0.056ms worker_bfs=179.326ms integrity_apply=0.006ms navigation=1.536ms chunk_enqueue=0.164ms.
+SECTION: collapse
+SECTION: epoch/shutdown
+SECTION: mutation race
+SECTION: anchor race
+SECTION: load/reset
+SECTION: save before commit
+SECTION: loaded BFS

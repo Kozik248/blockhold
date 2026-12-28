@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL: ordinary dependency planner and delivery finish all three different products
+MACHINE SUPPLY TRACE [{ "id": 22, "type": 1, "target_cell": (9, 1, 8), "state": 1, "owner_id": 205000807629, &"resource": <WeakRef#-9223371665457539961>, &"resource_id": 137959050369, &"resource_generation": 10, &"delivered_resource_ids": [] }]

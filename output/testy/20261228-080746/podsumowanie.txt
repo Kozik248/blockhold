@@ -1,0 +1,27 @@
+Blockhold - wyniki testów
+Zestaw: wszystkie testy
+Commit: dea0005e7b8113ed0a27718c151396c7cf59c721
+Silnik: 4.8.stable.official.6b1d9928d
+Komputer: Intel(R) Xeon(R) CPU E5-2696 v3 @ 2.30GHz, 18 rdzeni / 36 wątków, 32 GB RAM, NVIDIA GeForce RTX 3060, Microsoft Windows NT 10.0.19044.0
+Wynik: 524 z 529 zaliczonych, 5 niezaliczonych
+Czas: 46 min 36 s (te same testy po kolei: ok. 660 min)
+Obciążenie: procesor średnio 54%, karta średnio 27%, najwięcej testów naraz: 37
+
+NIEZALICZONE (logi w folderze bledy)
+- castle_build_physics_test.gd: FAIL: ordinary builders finish enclosed rooms, upper floor, walls and staircase after Load
+- group_planning_budget_physics_test.gd: FAIL: all50 real capsules physically reach their own slots without teleport or time scaling
+- group_planning_budget_render_test.gd: FAIL: all50 real capsules physically reach their own slots without teleport or time scaling
+- settings_ui_test.gd: FAIL: Apply commits all selected graphics settings
+- task_marker_worker_test.gd: FAIL: marker worker suite timed out
+
+ZALICZONE DOPIERO PRZY POWTÓRCE
+- async_chunks_test.gd: limit czasu 802 s (obciążenie procesora 90%)
+- castle_build_render_test.gd: FAIL: ordinary builders finish enclosed rooms, upper floor, walls and staircase after Load (obciążenie procesora 90%)
+- furnace_production_physics_test.gd: FAIL: normal furnace stores exactly one iron ingot and one glass ingot (obciążenie procesora 91%)
+- furnace_production_render_test.gd: FAIL: normal furnace stores exactly one iron ingot and one glass ingot (obciążenie procesora 92%)
+- machine_shop_physics_test.gd: FAIL: ordinary dependency planner and delivery finish all three different products (obciążenie procesora 85%)
+- machine_shop_render_test.gd: FAIL: ordinary dependency planner and delivery finish all three different products (obciążenie procesora 93%)
+- required_support_render_test.gd: FAIL: native mover reaches a real intermediate deck cell (obciążenie procesora 87%)
+- siege_map_startup_physics_test.gd: limit czasu 1016 s (obciążenie procesora 89%)
+- start_balance_test.gd: limit czasu 504 s (obciążenie procesora 92%)
+- world_generation_test.gd: FAIL: cooperative cancellation avoids waiting for full world generation (obciążenie procesora 85%)

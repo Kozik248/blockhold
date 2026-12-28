@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAP: seed=12345 trees=0.05 preset=7
+MAP: reset
+MAP: seed=98765 trees=1.00 preset=7

@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL: cooperative cancellation avoids waiting for full world generation
+GENERATION_METRICS: request=3.616ms frames=7123 max_gap=47.828ms max_upload_slice=5.848ms cancel=2225.829ms
+FAIL: world generation (22 checks, 1 failures).

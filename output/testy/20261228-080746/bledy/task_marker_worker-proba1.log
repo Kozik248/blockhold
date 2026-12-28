@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MARKER_STAGE_BEGIN: mine_haul_loop wall_ms=6499
+MARKER_STAGE_END: mine_haul_loop checks=8 failures=0 wall_ms=12915
+MARKER_STAGE_BEGIN: threaded_mined_drop wall_ms=12917
+MARKER_STAGE_END: threaded_mined_drop checks=13 failures=0 wall_ms=48926
+MARKER_STAGE_BEGIN: move_interrupt wall_ms=48928
+MARKER_STAGE_END: move_interrupt checks=20 failures=0 wall_ms=50992
+MARKER_STAGE_BEGIN: cargo_survives_edits wall_ms=50994
+MARKER_STAGE_TIMEOUT: cargo_survives_edits checks=23 failures=0
+FAIL: marker worker suite timed out
