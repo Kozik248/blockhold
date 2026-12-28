@@ -1,6 +1,6 @@
 # Testy Blockhold
 
-Uruchamiaj polecenia z katalogu projektu w PowerShell 7.2 lub nowszym. Zaimportuj projekt w Godot 4.7.2. Ustaw `GODOT_BIN` na pełną ścieżkę do edytora. Jeżeli masz polecenie `godot` w PATH, użyj poniższego przykładu.
+Uruchamiaj polecenia z katalogu projektu w PowerShell 7.2 lub nowszym. Zaimportuj projekt w Godot 4.8. Ustaw `GODOT_BIN` na pełną ścieżkę do edytora. Jeżeli masz polecenie `godot` w PATH, użyj poniższego przykładu.
 
 ```powershell
 $env:GODOT_BIN = (Get-Command godot -ErrorAction Stop).Source

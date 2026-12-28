@@ -1,7 +1,7 @@
 #requires -Version 7.2
 param(
     [string]$Godot = $env:GODOT_BIN,
-    [string]$ExpectedEngineVersion = '4.7.2.stable.steam.ed1daf0bf',
+    [string]$ExpectedEngineVersion = '4.8.stable.official.6b1d9928d',
     [ValidateRange(1, 1800)][int]$TimeoutSeconds = 300
 )
 $ErrorActionPreference = 'Stop'

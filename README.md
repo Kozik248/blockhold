@@ -4,7 +4,7 @@ Buduj osadę na latających wyspach. W **Sandbox** możesz bez presji rozwijać 
 
 ## Uruchomienie
 
-- **Ze źródeł** — otwórz [project.godot](project.godot) w Godot 4.7.2 i naciśnij **F5**. Gra startuje z [menu głównego](scenes/main_menu.tscn). Wystarczy standardowy edytor bez .NET.
+- **Ze źródeł** — otwórz [project.godot](project.godot) w Godot 4.8 i naciśnij **F5**. Gra startuje z [menu głównego](scenes/main_menu.tscn). Wystarczy standardowy edytor bez .NET.
 - **Z lokalnego pakietu Windows** — rozpakuj cały [ZIP](output/builds/windows/windows-solo-wave-guide/windows-solo-wave-guide.zip) i uruchom `Blockhold.exe` obok pliku `Blockhold.pck`. Jeżeli masz już [rozpakowaną wersję](output/builds/windows/windows-solo-wave-guide/game/Blockhold.exe), uruchom ją bezpośrednio. Pliki eksportu są lokalne i mogą być niedostępne po pobraniu repozytorium.
 
 ## Pierwsza partia

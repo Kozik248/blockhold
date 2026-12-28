@@ -2,7 +2,7 @@
 
 [run_fast_ci.ps1](../../tools/run_fast_ci.ps1) importuje projekt i uruchamia zestawy wymienione w zmiennej `$selected`. Pełna lista w skrypcie jest źródłem prawdy o zakresie tej próby.
 
-W katalogu projektu uruchom PowerShell 7.2 lub nowszy. Podaj ścieżkę do edytora Godot zgodnego z `$ExpectedEngineVersion` w skrypcie. Domyślna wersja to `4.7.2.stable.steam.ed1daf0bf`. Jeśli masz ustawioną zmienną `GODOT_BIN`, wystarczy poniższe polecenie.
+W katalogu projektu uruchom PowerShell 7.2 lub nowszy. Podaj ścieżkę do edytora Godot zgodnego z `$ExpectedEngineVersion` w skrypcie. Domyślna wersja to `4.8.stable.official.6b1d9928d`, czyli wydanie ze strony Godota. Dla edytora ze Steama podaj w `-ExpectedEngineVersion` wynik polecenia `godot --version`. Jeśli masz ustawioną zmienną `GODOT_BIN`, wystarczy poniższe polecenie.
 
 ```powershell
 ./tools/run_fast_ci.ps1
