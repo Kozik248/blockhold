@@ -1,5 +1,13 @@
 # Testy Blockhold
 
+## Jednym kliknięciem
+
+Kliknij dwukrotnie [TESTY.cmd](../../TESTY.cmd) i wybierz zestaw. Potrzebny jest tylko Git. Skrypt pobiera zmiany z `main`, a przy pierwszym uruchomieniu także Godot 4.8 i w razie potrzeby PowerShell 7 do `%LOCALAPPDATA%\BlockholdTesty`. Potem importuje projekt i uruchamia testy. Wyniki zapisuje w `output/testy`, robi z nich commit i wysyła lokalny `main` na GitHub.
+
+Opcja 1 uruchamia szybki zestaw oraz testy z listy [testy_zalecane.txt](../../tools/testy_zalecane.txt). Uaktualniaj ją razem ze zmianami w kodzie.
+
+## Ręcznie
+
 Uruchamiaj polecenia z katalogu projektu w PowerShell 7.2 lub nowszym. Zaimportuj projekt w Godot 4.8. Ustaw `GODOT_BIN` na pełną ścieżkę do edytora. Jeżeli masz polecenie `godot` w PATH, użyj poniższego przykładu.
 
 ```powershell

@@ -1,2 +1,4 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
+# cmd.exe wymaga koncow linii CRLF.
+*.cmd text eol=crlf

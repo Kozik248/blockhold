@@ -1,0 +1,4 @@
+# Testy uruchamiane w TESTY.cmd po szybkim zestawie (opcja 1). Jedna nazwa w wierszu.
+# Lista zmienia się razem z kodem: wpisuj tu testy dotyczące ostatnich zmian.
+anvil_production_physics_test.gd
+natural_first_defender_test.gd
