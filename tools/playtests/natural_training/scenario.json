@@ -11,14 +11,14 @@
     ]
   },
   "helper_sha256": {
-    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "006b6a1aa800e7365ce599eda7b5992003a19932729ab7f1adb4684834f69158",
-    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "fd6409b0b879acd84f108a68e55078da8bd18163f71fdd83d0782767e6b9c79c",
-    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "5d360258bf5907446badba685cb48ce02afc101d8b1a2ad2ec350767fb55bbcb",
-    "diagnostics/training-first-scenario.gd": "40bd573c02390cb86ba2f405174ead32cb7a5a9edf808b59fd4630fd9a4d9143",
-    "diagnostics/training-front-defend.gd": "c587b3f6dc378858893f1af358d2fdb449b0d98a0dbdbd9b53faad338658afcf",
-    "diagnostics/training-visible-focus.gd": "219033dd97a38ed3ef59fa5851ec6e2b9b8d7091072a18297365c74c48517524",
-    "diagnostics/training-visible-focus-front.gd": "2089663bba47d061c579d4e817c29cf7f82bef4d85840e2836271238f85e77a4",
-    "diagnostics/training-visible-front-gpu.gd": "a8b76958b2076dbc3e53a5bf6292c27fbaf3c677afd620c8817b39783be8922a"
+    "diagnostics/strategy/natural_invasion_three_knights_test.gd": "5e1252c20ae66a63e65d73afb352434e5c8030f0eb579e804b5d49ac807aeaf0",
+    "diagnostics/strategy/natural_invasion_crystal_guard_test.gd": "30d58f5bcc6e8b093d7a2387d76d2ae016b1401022b33a4f112a8c398d839a2d",
+    "diagnostics/strategy/natural_invasion_open_contacts_guard_test.gd": "b707cb17a37fb7886610471a0408fb43e53a05870f477b2358424e97cbb82d01",
+    "diagnostics/training-first-scenario.gd": "3179e8bd2f887e85fc3ac1a5a8380078dabf702e31df24b42e7bfd711ef75aef",
+    "diagnostics/training-front-defend.gd": "9eb13b57de0eae24ec6709bda8288d9809ef337a8864230859c2b960b46d4a8d",
+    "diagnostics/training-visible-focus.gd": "7df742217c40aeb005589a419a61baf3365078730209abda899e424ab563f586",
+    "diagnostics/training-visible-focus-front.gd": "0a4a1978d0645fabb0c15552520534588519e6e7fca0e5a2083e6b6c320e3e21",
+    "diagnostics/training-visible-front-gpu.gd": "c65fb14cf076767f3981e223c5358ab503fc74802172ec28e10b9505bfd8dfb6"
   },
   "scope": "Authored paid natural economy, siege.v1 (default seed 12345, selectable by the runner), time1, ordinary group Defend and explicit Attack on visible enemies; mid/end SaveLoad. Not reference balance or guaranteed victory.",
   "historical_cpu_evidence": "output/reset29-training609-visible-front-cpu-result.json",
