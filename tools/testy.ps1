@@ -5,8 +5,23 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $root
+$identity = @(if (-not (git config user.email)) { '-c', 'user.name=Blockhold testy', '-c', 'user.email=testy@blockhold.invalid' })
 
 function Stop-WithMessage([string]$Text) { Write-Host "`n$Text" -ForegroundColor Red; exit 1 }
+
+# Niedokończony rebase blokowałby każde następne uruchomienie. Wycofanie go przywraca stan sprzed pobierania.
+function Undo-Rebase { if ((Test-Path '.git/rebase-merge') -or (Test-Path '.git/rebase-apply')) { git rebase --abort | Out-Host } }
+
+function Update-Main {
+    git @identity pull --rebase --autostash origin main | Out-Host
+    if ($LASTEXITCODE -ne 0) { Undo-Rebase; return $false }
+    if (git ls-files -u) {
+        # Git zapisał lokalne zmiany w schowku, ale nie umiał ich połączyć z nowymi plikami.
+        git reset -q --hard | Out-Host
+        Write-Host 'Twoje niezapisane zmiany kolidują z nową wersją z main. Są bezpieczne w git stash, a testy sprawdzą wersję z main.' -ForegroundColor Yellow
+    }
+    return $true
+}
 
 if (-not $Run) {
     function Get-Tool([string]$Name, [string]$Url, [string]$Sha256, [string]$Exe) {
@@ -33,11 +48,11 @@ if (-not $Run) {
         return $path
     }
 
+    Undo-Rebase
     if ((git rev-parse --abbrev-ref HEAD) -ne 'main') { Stop-WithMessage 'Projekt nie jest na gałęzi main. Wpisz: git switch main' }
     Write-Host 'Pobieram najnowsze zmiany z main...'
     git config core.longpaths true
-    git pull --rebase --autostash origin main
-    if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Nie udało się pobrać zmian. Wklej powyższy tekst Claude.' }
+    if (-not (Update-Main)) { Stop-WithMessage 'Nie udało się pobrać zmian. Sprawdź internet i spróbuj ponownie. Jeśli to nie pomoże, wklej powyższy tekst Claude.' }
 
     $enginePath = Get-Tool 'Godot-4.8' 'https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_win64.exe.zip' `
         'a7e86c1dcbf8a1846f5f26c3d35a2bdd222459b5fc74c52f13f4422941e38001' 'Godot_v4.8-stable_win64.exe'
@@ -54,137 +69,81 @@ if (-not $Run) {
     exit $LASTEXITCODE
 }
 
-$recommended = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'testy_zalecane.txt') | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
-Write-Host "`nBLOCKHOLD - TESTY`n" -ForegroundColor Cyan
-Write-Host '  1  Zalecane: szybki zestaw i testy ostatnich zmian (ok. 20 min)'
-Write-Host '  2  Wszystkie testy bez grafiki (ok. 2 godz. 40 min)'
-Write-Host '  3  Testy graficzne (ok. 2 godz.). Otwierają okna, nie ruszaj wtedy myszy ani klawiatury'
-Write-Host '  4  Długie testy (ok. 45 min)'
-Write-Host '  5  Wszystko (ok. 5,5 godz.)'
-while ($Choice -notin '1', '2', '3', '4', '5') {
-    $Choice = "$(Read-Host "`nWpisz numer i naciśnij Enter (sam Enter = 1)")".Trim()
-    if (-not $Choice) { $Choice = '1' }
+$reports = Join-Path $root 'output/testy'
+
+# Robi commit samych wyników i wysyła go. Dotyczy też wyników z testów przerwanych zamknięciem okna.
+function Send-Results([string]$Message) {
+    foreach ($try in 1..3) {
+        if ($try -gt 1) { Start-Sleep -Seconds 5 }
+        if (Test-Path -LiteralPath $reports) {
+            git add -- output/testy
+            git diff --cached --quiet -- output/testy
+            if ($LASTEXITCODE -ne 0) { git @identity commit -q -m $Message -- output/testy | Out-Host }
+        }
+        if (-not (Update-Main)) { continue }
+        git push -q origin main | Out-Host
+        # Zajęte repozytorium mogło nie przyjąć commita, a wtedy pliki nadal czekają.
+        if ($LASTEXITCODE -eq 0 -and -not (git status --porcelain -- output/testy)) { return $true }
+    }
+    return $false
 }
+
+function Read-Choice {
+    Write-Host '  1  Wszystkie testy'
+    Write-Host "  2  Szybki zestaw i testy ostatnich zmian`n"
+    if ([Console]::IsInputRedirected) { return '1' }
+    $start = [DateTime]::UtcNow.AddSeconds(15)
+    while ([DateTime]::UtcNow -lt $start) {
+        [Console]::Write("`rNaciśnij 1 albo 2. Za {0,2} s ruszą wszystkie testy. " -f [Math]::Ceiling(($start - [DateTime]::UtcNow).TotalSeconds))
+        if ([Console]::KeyAvailable) {
+            $key = [Console]::ReadKey($true).KeyChar
+            if ($key -eq '2') { return '2' }
+            if ($key -eq '1' -or $key -eq "`r") { return '1' }
+        }
+        Start-Sleep -Milliseconds 100
+    }
+    return '1'
+}
+
+# Tę blokadę trzyma run_parallel_regression.ps1 przez cały czas trwania testów.
+$lock = $null
+if ([Threading.Mutex]::TryOpenExisting('Local\Blockhold.Regression.DesktopGpu.v1', [ref]$lock)) {
+    $lock.Dispose()
+    Stop-WithMessage 'Testy już trwają w innym oknie. Poczekaj, aż się skończą.'
+}
+if ((git status --porcelain -- output/testy) -or (git rev-list origin/main..HEAD)) {
+    Write-Host 'Wysyłam wyniki, które zostały z poprzedniego razu...'
+    if (-not (Send-Results 'test: wyniki przerwanych testow')) { Stop-WithMessage 'Nie udało się ich wysłać. Wklej powyższy tekst Claude.' }
+}
+
+Write-Host "`nBLOCKHOLD - TESTY`n" -ForegroundColor Cyan
+if ($Choice -notin '1', '2') { $Choice = Read-Choice }
+if ($Choice -eq '2') { $group = 'fast'; $name = 'szybkie' } else { $group = 'all'; $name = 'wszystkie' }
+Write-Host "`n`nTesty zajmą cały komputer. Do końca najlepiej nic na nim nie robić: niektóre testy otwierają okna i sterują myszą.`n" -ForegroundColor Yellow
 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$work = Join-Path $root ".godot/testy/$stamp"
-$published = Join-Path $root 'output/testy'
-New-Item -ItemType Directory -Path $work, $published -Force | Out-Null
-$changedBefore = @(git -c core.quotepath=off diff --name-only -- output)
-$identity = @(if (-not (git config user.email)) { '-c', 'user.name=Blockhold testy', '-c', 'user.email=testy@blockhold.invalid' })
-$allPassed = $true
-
-# Repozytorium jest publiczne: raporty nie mogą zawierać ścieżek z nazwą użytkownika.
-function Hide-LocalPath([string]$Text) {
-    $Text = $Text.Replace("`r`n", "`n")
-    foreach ($pair in @(@($root, '.'), @($env:USERPROFILE, '%USERPROFILE%'))) {
-        foreach ($form in @($pair[0].Replace('\', '\\'), $pair[0], $pair[0].Replace('\', '/'))) {
-            $Text = $Text.Replace($form, $pair[1], [StringComparison]::OrdinalIgnoreCase)
-        }
-    }
-    return $Text
-}
-
-function Get-LogTail([string]$Path) {
-    if (-not $Path -or -not (Test-Path -LiteralPath $Path)) { return @('(brak logu)') }
-    Get-Content -LiteralPath $Path -Tail 60 | ForEach-Object { if ($_.Length -gt 600) { $_.Substring(0, 600) + '...' } else { $_ } }
-}
-
-# Zapisuje raport i krótkie podsumowanie w output/testy oraz robi commit samych wyników.
-function Save-Result([string]$Name, [string]$Report, [string]$Problem, [string]$ProblemLog) {
-    $lines = @("Zestaw: $Name", "Commit: $(git rev-parse HEAD)")
-    $files = @("output/testy/$stamp-$Name.txt")
-    $passed = $false
-    $result = 'przerwane'
-    if ($Report -and (Test-Path -LiteralPath $Report)) {
-        $text = Get-Content -LiteralPath $Report -Raw
-        $data = $text | ConvertFrom-Json
-        $failed = @($data.results | Where-Object { -not $_.passed })
-        $passed = -not $Problem -and $data.run_passed -eq $true
-        $result = "$($data.passed)/$($data.selected) zaliczonych, $($data.failed) niezaliczonych"
-        $lines += "Silnik: $($data.engine_version)", "Wynik: $result", "Ukończono: $($data.completed)/$($data.selected)"
-        if ($data.source_changed) { $lines += "Pliki zmieniły się w trakcie testów: $($data.source_changed_files -join ', ')" }
-        foreach ($item in $failed) {
-            Write-Host "FAIL $($item.test)" -ForegroundColor Red
-            $lines += '', "=== FAIL $($item.test) ($($item.seconds) s, kod $($item.exit_code), limit czasu: $($item.timed_out))"
-            $lines += @($item.summary) + @($item.script_errors) + '--- koniec logu' + @(Get-LogTail $item.log)
-        }
-        $files += "output/testy/$stamp-$Name.json"
-        Set-Content -LiteralPath (Join-Path $root $files[1]) -Value (Hide-LocalPath $text) -Encoding utf8NoBOM -NoNewline
-    }
-    if ($Problem) { $lines += '', "=== BŁĄD URUCHOMIENIA", $Problem, '--- koniec logu'; $lines += @(Get-LogTail $ProblemLog) }
-    if (-not $passed) { $script:allPassed = $false }
-    Set-Content -LiteralPath (Join-Path $root $files[0]) -Value ((Hide-LocalPath ($lines -join "`n")) + "`n") -Encoding utf8NoBOM -NoNewline
-    Write-Host "$Name`: $result" -ForegroundColor $(if ($passed) { 'Green' } else { 'Red' })
-    git add -- $files
-    git @identity commit -q -m "test: $Name - $result" -- $files
-    if ($LASTEXITCODE -ne 0) { Write-Host 'Nie udało się zrobić commita z wynikami.' -ForegroundColor Red }
-}
-
-function Invoke-Import {
-    Write-Host "`nImportuję projekt w Godocie..."
-    $old = @{ APPDATA = $env:APPDATA; LOCALAPPDATA = $env:LOCALAPPDATA }
-    $log = Join-Path $work 'import.log'
-    try {
-        foreach ($key in $old.Keys) {
-            $folder = Join-Path $work "import-profile/$key"
-            New-Item -ItemType Directory -Path $folder -Force | Out-Null
-            [Environment]::SetEnvironmentVariable($key, $folder, 'Process')
-        }
-        # Pierwszy import świeżej kopii może zgłosić brak dźwięków, których jeszcze nie przetworzył.
-        foreach ($attempt in 1, 2) {
-            & $Godot --headless --editor --path $root --import 2>&1 | Out-File -LiteralPath $log -Encoding utf8
-            if ($LASTEXITCODE -eq 0 -and -not (Select-String -LiteralPath $log -Pattern 'SCRIPT ERROR|Parse Error|Compile Error' -Quiet)) { return }
-        }
-    } finally { foreach ($key in $old.Keys) { [Environment]::SetEnvironmentVariable($key, $old[$key], 'Process') } }
-    Save-Result 'import' '' 'Import projektu w Godocie nie przeszedł.' $log
-}
-
-function Invoke-Regression([string]$Name, [string]$Group, [string[]]$Tests, [int]$Timeout) {
-    Write-Host "`n--- $Name ---" -ForegroundColor Cyan
-    $report = Join-Path $work "$Name.json"
-    $parameters = @{ Godot = $Godot; Group = $Group; TimeoutSeconds = $Timeout; Report = $report }
-    if ($Tests) { $parameters.Test = $Tests }
-    $problem = ''
-    try { & (Join-Path $root 'tests/run_regression.ps1') @parameters | Out-Host } catch { $problem = "$_" }
-    Save-Result $Name $report $problem ''
-}
-
-function Invoke-Fast {
-    Write-Host "`n--- szybkie ---" -ForegroundColor Cyan
-    $started = Get-Date
-    $problem = ''
-    try { & (Join-Path $root 'tools/run_fast_ci.ps1') -Godot $Godot | Out-Host } catch { $problem = "$_" }
-    $report = Get-ChildItem -Path (Join-Path $root 'output/ci/*/regression.json') -ErrorAction SilentlyContinue |
-        Where-Object LastWriteTime -ge $started | Sort-Object LastWriteTime | Select-Object -Last 1
-    # Skrypt zgłasza wyjątek także przy zwykłym niezaliczonym teście; wtedy wystarcza raport.
-    if ($report) { $problem = '' }
-    Save-Result 'szybkie' "$report" $problem ''
-}
-
-# Komputer i ekran nie mogą zasnąć w trakcie kilkugodzinnych testów.
-$power = Add-Type -Name Power -Namespace BlockholdTesty -PassThru -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags);'
-$null = $power::SetThreadExecutionState([uint32]2147483651)
+$reportDir = Join-Path $reports $stamp
+$result = 'nie uruchomily sie'
 try {
-    Invoke-Import
-    if ($allPassed) {
-        if ($Choice -eq '1') { Invoke-Fast; if ($recommended) { Invoke-Regression 'zalecane' 'headless' $recommended 900 } }
-        if ($Choice -in '2', '5') { Invoke-Regression 'cpu' 'headless' @() 900 }
-        if ($Choice -in '3', '5') { Invoke-Regression 'gpu' 'gpu' @() 900 }
-        if ($Choice -in '4', '5') { Invoke-Regression 'dlugie' 'long' @() 3600 }
-    }
-} finally { $null = $power::SetThreadExecutionState([uint32]2147483648) }
-
-# Testy nadpisują śledzone zrzuty w output/. Cofam tylko te, których nie zmieniono przed testami.
-$restore = @(git -c core.quotepath=off diff --name-only -- output | Where-Object { $_ -notin $changedBefore })
-if ($restore) { $restore | git restore --pathspec-from-file=- }
+    & (Join-Path $root 'tests/run_parallel_regression.ps1') -Godot $Godot -Group $group -ReportDir $reportDir
+    $code = $LASTEXITCODE
+    if ($code -eq 3) { exit 1 } # Testy trwają w innym oknie.
+    $data = Get-Content -LiteralPath (Join-Path $reportDir 'raport.json') -Raw | ConvertFrom-Json
+    $result = "$($data.passed)/$($data.selected) zaliczonych, $($data.failed) niezaliczonych"
+} catch {
+    # Błąd sprzed pierwszego raportu też ma dotrzeć do Claude. Repozytorium jest publiczne, więc bez nazwy użytkownika i folderu projektu.
+    $code = 2
+    Write-Host "`n$_" -ForegroundColor Red
+    New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+    $text = "Testy się nie uruchomiły.`n$_`n$($_.ScriptStackTrace)`n"
+    foreach ($pair in @($root, '.'), @($env:USERPROFILE, '%USERPROFILE%')) { $text = $text.Replace($pair[0], $pair[1], [StringComparison]::OrdinalIgnoreCase) }
+    [IO.File]::WriteAllText((Join-Path $reportDir 'blad.txt'), $text)
+}
 
 Write-Host "`nWysyłam wyniki na main..."
-git @identity pull -q --rebase --autostash origin main
-if ($LASTEXITCODE -eq 0) { git push -q origin main }
-if ($LASTEXITCODE -ne 0) {
-    Stop-WithMessage "Testy skończone, ale wyniki nie zostały wysłane. Są w folderze output\testy (pliki $stamp-*.txt). Wklej je Claude albo uruchom TESTY.cmd ponownie."
+if (-not (Send-Results "test: $name - $result")) {
+    Stop-WithMessage "Testy skończone, ale wyniki nie zostały wysłane. Uruchom TESTY.cmd ponownie, a wyśle je na początku. Są w folderze output\testy\$stamp."
 }
 Write-Host "`nGotowe, wyniki są na main. Napisz Claude: wyniki wysłane." -ForegroundColor Green
-if (-not $allPassed) { Write-Host 'Część testów nie przeszła. Claude odczyta szczegóły z wysłanych plików.' -ForegroundColor Yellow; exit 1 }
+if ($code -ne 0) { Write-Host 'Nie wszystko przeszło. Claude odczyta szczegóły z wysłanych plików.' -ForegroundColor Yellow; exit 1 }
 exit 0

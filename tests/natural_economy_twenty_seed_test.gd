@@ -127,8 +127,14 @@ func exercise(seed_value:int,map_layout:String="single.v1") -> bool:
  active.planks=count(C.BlockType.WOOD_PLANK)
  active.elapsed_game_seconds=world.game_session.elapsed_seconds
  return true
+## BLOCKHOLD_SEED_PART="2/10" leaves every tenth seed from the second one, so parallel processes can share the list.
+func selected_seeds() -> Array:
+ var part:PackedStringArray=OS.get_environment("BLOCKHOLD_SEED_PART").split("/")
+ if part.size()!=2:return SEEDS
+ return range(int(part[0])-1,SEEDS.size(),int(part[1])).map(func(index:int):return SEEDS[index])
 func run() -> void:
- for seed_value:int in SEEDS:
+ var seeds:Array=selected_seeds()
+ for seed_value:int in seeds:
   var success:bool=await exercise(seed_value)
   if not success and is_instance_valid(world):
    var snapshot_file:FileAccess=FileAccess.open("res://output/%s-seed-%s-failed.var" % [get_script().resource_path.get_file().get_basename(),seed_value],FileAccess.WRITE)
@@ -141,7 +147,7 @@ func run() -> void:
   if is_instance_valid(current_scene):await F.close(self)
   world=null
   if not success:break
- check(rows.size()==20 and rows.all(func(row:Dictionary):return row.completed),"all twenty selected seeds complete the first real carpenter and plank")
+ check(not seeds.is_empty() and rows.size()==seeds.size() and rows.all(func(row:Dictionary):return row.completed),"all selected seeds complete the first real carpenter and plank")
  checkpoint()
- print("%s: natural twenty-seed first economy (%d checks, %d failures)." % ["PASS" if failures==0 else "FAIL",checks,failures])
+ print("%s: natural twenty-seed first economy (%d of %d seeds, %d checks, %d failures)." % ["PASS" if failures==0 else "FAIL",rows.size(),SEEDS.size(),checks,failures])
  quit(0 if failures==0 else 1)
