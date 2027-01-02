@@ -28,7 +28,7 @@ func _check(condition: bool, description: String) -> void:
 
 
 func _watchdog() -> void:
-	await create_timer(75.0, true, false, true).timeout
+	await create_timer(1200.0, true, false, true).timeout
 	if not completed:
 		printerr("FAIL: task card GUI suite timed out")
 		quit(1)

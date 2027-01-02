@@ -13,8 +13,9 @@ func check(ok:bool,message:String)->void:
  checks+=1
  if not ok:failures+=1;printerr("FAIL: "+message)
 func until(world:VoxelWorldManager,condition:Callable,seconds:float)->bool:
- var deadline:int=Time.get_ticks_msec()+int(seconds*1000)
- while not condition.call() and Time.get_ticks_msec()<deadline:
+ # Physics ticks, not wall time: a busy computer gets the same budget, it only takes longer.
+ var last_tick:int=Engine.get_physics_frames()+ceili(seconds*Engine.physics_ticks_per_second)
+ while not condition.call() and Engine.get_physics_frames()<last_tick:
   await physics_frame
   peak=maxi(peak,world.group_orders.last_advance_searches)
   access_peak=maxi(access_peak,world.group_orders.last_advance_access_nodes)
@@ -44,7 +45,7 @@ func run()->void:
  check(nav.find_path_avoiding_cells(Vector3i(8,0,14),Vector3i(8,1,1),reserved).is_empty(),"far outside pocket is inaccessible without crossing reserved goals")
  check(not nav.find_path_avoiding_cells(Vector3i(8,0,14),Vector3i(8,1,8),reserved).is_empty(),"near outside approach is physically connected to original group")
  check(world.group_orders._formations[0].active_ids.has(ids[0]),"front actor owns deepest slot and never waits for a rear actor on unpassable corridor")
- var started:int=Time.get_ticks_msec()
+ var started:int=Time.get_ticks_msec();var started_tick:int=Engine.get_physics_frames()
  check(await until(world,func():return actors[0]._segment_to==stair and not actors[0]._at_anchor and world.to_local(actors[0].global_position).y>1.1,20.0),"front capsule actually begins supported vertical stair motor before checkpoint")
  var prepared_records:Array=world.group_orders.serialize()
  var snapshot:Dictionary=world.serialize()
@@ -52,7 +53,7 @@ func run()->void:
  actors.clear()
  for id:int in ids:actors.append(world.resolve_entity(id) as WorkerAI)
  check(world.serialize().pending_group_orders[0].destinations==goals,"mid-stair restore keeps all six original per-ID slots")
- var remaining:float=maxf(0.0,45.0-float(Time.get_ticks_msec()-started)/1000.0)
+ var remaining:float=maxf(0.0,45.0-float(Engine.get_physics_frames()-started_tick)/Engine.physics_ticks_per_second)
  var arrived:bool=await until(world,func():return actors.all(func(a:WorkerAI):return a.current_cell==goals[world.get_entity_id(a)] and a._at_anchor and not a.is_moving),remaining)
  check(arrived,"six ordered capsules climb and reach fixed slots with inaccessible pocket beyond formation")
  check(access_peak>0 and access_peak<=128,"stair access discovery is sliced within global128-node budget")

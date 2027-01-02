@@ -69,7 +69,7 @@ func run() -> void:
  await queue_kit(scene)
  check(world.serialize().task_intents.filter(func(row:Dictionary):return str(row.get("recipe_key","")).begins_with("machine_shop.")).size() == 3,"selector creates independent work10 orders")
  freeze_workers(false)
- var partial := await until(func():return progress_sum(world.serialize()) > 0,180.0)
+ var partial := await until(func():return live_progress("machine_shop.") > 0,180.0)
  check(partial,"normal workers first create actual missing Cogs, rope and fabric, then start machine work")
  if not partial:printerr("MACHINE PRODUCTION TRACE ",world.get_task_manager().tasks);scene.free();quit(1);return
  freeze_workers(true)

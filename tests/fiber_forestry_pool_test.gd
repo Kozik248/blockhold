@@ -34,7 +34,7 @@ func scenario(load_pending: bool) -> void:
   marker = world.resolve_entity(marker_id) as TaskMarker3D
   _check(marker != null and marker.get_assigned_worker_count() == 1,"explicit forestry crew survives Load")
  world.get_debris_pool().activations_per_frame = 8
- var stored := await _until(func(): return world.serialize().debris.filter(func(row: Dictionary): return row.material_id == 208 and row.stored).size() == 2)
+ var stored := await _until(func(): return world.get_warehouse().material_count(208 as C.BlockType) == 2)
  _check(stored,"batch completes after two activations and crew hauls both fibers to real storage")
  var final := world.serialize()
  _check(final.debris.any(func(row: Dictionary): return row.resource_id == unrelated_id and not row.stored and row.material_id == C.BlockType.ORE),"forestry recovery never steals unrelated ore in the same zone")

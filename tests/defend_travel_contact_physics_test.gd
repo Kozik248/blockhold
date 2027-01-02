@@ -31,8 +31,8 @@ func run()->void:
  check(LOS.visible(actor,enemy) and world.to_global(world.get_node("VoxelPathfinder").surface_position(goal)).distance_to(enemy.global_position)<=Orders.DEFEND_RADIUS,"hostile is visible and inside defended area")
  check(world.execute_game_command(world.make_game_command(Cmd.Kind.DEFEND,[id],goal)).accepted==1,"ordinary Defend takes over long approach")
  check(actor._segment_to==committed and actor.global_position==before,"Defend preserves the already committed physical step")
- var hp:float=enemy.health;var arrived_first:bool=false;var deadline:int=Time.get_ticks_msec()+15000
- while enemy.health==hp and Time.get_ticks_msec()<deadline:
+ var hp:float=enemy.health;var arrived_first:bool=false;var last_tick:int=Engine.get_physics_frames()+15*Engine.physics_ticks_per_second
+ while enemy.health==hp and Engine.get_physics_frames()<last_tick:
   if actor.current_cell==goal:arrived_first=true;break
   await physics_frame
  facts={"guard":goal,"enemy_cell":enemy.current_cell,"first_guard_arrival_before_damage":arrived_first,"health_at_first_event":enemy.health,"actor_at_first_event":actor.current_cell,"state":actor.state,"equipment_id":paid}

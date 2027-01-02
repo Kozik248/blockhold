@@ -21,11 +21,12 @@ func run() -> void:
  current_scene = scene
  for frame in range(5):await process_frame
  var flow:Node = scene.get_node("GameFlowManager")
- for seed_value in SEEDS:
+ var seeds:Array=F.selected_seeds(SEEDS)
+ for seed_value in seeds:
   world.island_seed = seed_value
   check(world.map_layout=="siege.v1","actual authored siege profile retained for each generated seed")
   var started:bool = flow.start_new_game()
-  var deadline := Time.get_ticks_msec()+120000
+  var deadline := Time.get_ticks_msec()+1200000
   while (world.is_world_generating() or not world.game_session.active) and Time.get_ticks_msec()<deadline:await process_frame
   for frame in range(15):await physics_frame
   var pf:VoxelPathfinder = world.get_node("VoxelPathfinder")
@@ -87,8 +88,8 @@ func run() -> void:
    if target.x>=0:
     flow.resume_game()
     move.accepted=worker.move_to(target)
-    var move_deadline:=Time.get_ticks_msec()+12000
-    while worker.is_moving and Time.get_ticks_msec()<move_deadline:await physics_frame
+    var last_tick:=Engine.get_physics_frames()+12*Engine.physics_ticks_per_second
+    while worker.is_moving and Engine.get_physics_frames()<last_tick:await physics_frame
     move.arrived=worker.current_cell==target and not worker.is_moving
     flow.pause_game()
     seen.erase(from_cell);seen[worker.current_cell]=true
@@ -102,7 +103,7 @@ func run() -> void:
   var f:=FileAccess.open("res://output/siege-starts.json",FileAccess.WRITE)
   f.store_string(JSON.stringify({"rows":rows,"time_scale":Engine.time_scale,"seed_count":rows.size()},"  "));f.close()
   print("SURVEY ",JSON.stringify(row))
- check(rows.size()==20,"all twenty distinct selected natural seeds completed")
+ check(not seeds.is_empty() and rows.size()==seeds.size(),"all distinct selected natural seeds completed")
  await F.close(self)
  print("%s: siege map starts (%d checks, %d failures)." % ["PASS" if failures==0 else "FAIL",checks,failures])
  quit(0 if failures==0 else 1)

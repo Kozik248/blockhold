@@ -11,9 +11,6 @@ func _check(ok: bool, label: String) -> void:
 	if not ok:
 		failures += 1
 		printerr("FAIL: "+label)
-func _wait(seconds: float) -> void:
-	var end := Time.get_ticks_usec()+int(seconds*1000000.0)
-	while Time.get_ticks_usec() < end: await process_frame
 func _run() -> void:
 	music = root.get_node("MusicDirector")
 	music.automatic = false
@@ -98,10 +95,10 @@ func _run() -> void:
 	for step in range(8): music._advance(0.25,false)
 	music.set_process(true)
 	paused = true
-	await _wait(0.5)
+	await create_timer(0.5).timeout # Counts the same frame time as the fade.
 	_check(is_equal_approx(music.duck,0.35) and music.players.any(func(voice: AudioStreamPlayer): return voice.playing),"actual SceneTree pause keeps music playing at ducked gain")
 	paused = false
-	await _wait(0.5)
+	await create_timer(0.5).timeout
 	_check(is_equal_approx(music.duck,1.0),"actual resume restores music without restarting its state")
 	music.set_process(false)
 	if DisplayServer.get_name() != "headless": await _ui()
@@ -147,10 +144,15 @@ func _dsp() -> void:
 	music.select_state(Music.State.SETTLEMENT)
 	for step in range(8): music._advance(0.25,false)
 	capture.clear_buffer()
-	await _wait(0.4)
-	var frames := capture.get_buffer(capture.get_frames_available())
+	# The audio thread mixes in real time, so wait for mixed sound rather than for a moment.
+	var frames := PackedVector2Array()
 	var peak := 0.0
-	for frame: Vector2 in frames: peak = maxf(peak,maxf(absf(frame.x),absf(frame.y)))
+	var deadline := Time.get_ticks_msec()+60000
+	while (frames.size() < int(0.3*AudioServer.get_mix_rate()) or peak <= 0.00001) and Time.get_ticks_msec() < deadline:
+		await process_frame
+		var mixed := capture.get_buffer(capture.get_frames_available())
+		for frame: Vector2 in mixed: peak = maxf(peak,maxf(absf(frame.x),absf(frame.y)))
+		frames.append_array(mixed)
 	_check(not frames.is_empty() and peak > 0.00001 and peak < 0.5,"authored PCM reaches real stereo Music DSP with headroom")
 	var file := FileAccess.open("res://output/music-dsp-"+DisplayServer.get_name()+".json",FileAccess.WRITE)
 	file.store_string(JSON.stringify({"frames":frames.size(),"peak":peak,"bus":"Music","players":music.players.size(),"source":"original_blockhold_offline_score"},"  "))

@@ -26,7 +26,7 @@ func _check(condition: bool, label: String) -> bool:
 
 
 func _watchdog() -> void:
-	await create_timer(55.0, true, false, true).timeout
+	await create_timer(1200.0, true, false, true).timeout
 	if not completed:
 		printerr("MARKER_STAGE_TIMEOUT: ", diagnostic_stage, " checks=", checks, " failures=", failures)
 		printerr("FAIL: marker worker suite timed out")
@@ -158,8 +158,11 @@ func _test_threaded_mined_drop() -> void:
 	var resource_id := 0
 	# Real background BFS/geometry needs wall time as well as simulation ticks.
 	# The suite watchdog still bounds this wait on both headless and GPU.
-	for frame in range(6000):
+	var idle_ticks := 0 # Ticks that pass while the threads still work do not use up the budget.
+	while idle_ticks < 6000:
 		await physics_frame
+		if not world.is_chunk_update_pending(false):
+			idle_ticks += 1
 		for item: Dictionary in world._deferred_mined:
 			if item.has("marker_batch"):
 				resource_id = item.resource_id

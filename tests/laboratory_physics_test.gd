@@ -111,7 +111,7 @@ func run() -> void:
  var trace := FileAccess.open("res://output/laboratory-escrow-checkpoint-%s.json" % ("cpu" if DisplayServer.get_name() == "headless" else "gpu"),FileAccess.WRITE)
  if trace:trace.store_string(JSON.stringify({"delivered_before_load":delivered,"delivered_after_load":restored_task.get("delivered",[]).size(),"same_original_ids_once":replay_ids.size() == 36 and paid_ids.all(func(id:int):return replay_ids.count(id) == 1),"same_recipe_and_full_requirements":restored_task.get("recipe_key","") == "laboratory.backpack" and restored_task.get("requirements",[]).size() == 35,"load_code":load_code,"existing_escrow_contract":"Unconsumed escrow becomes physical refunds with original IDs; ordinary workers recollect after Load."},"\t"))
  freeze_workers(false)
- check(await until(func():return progress_sum(world.serialize()) > 0,180.0),"paid input delivery reaches earned discrete work")
+ check(await until(func():return live_progress("laboratory.") > 0,180.0),"paid input delivery reaches earned discrete work")
  freeze_workers(true)
  var work := world.serialize()
  var units := progress_sum(work)

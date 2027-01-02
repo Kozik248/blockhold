@@ -5,24 +5,26 @@ var opened_gate := false
 const GATE := Vector3i(9, 1, 10)
 
 func _wait(condition: Callable, seconds: int = 600, require_build_progress: bool = true) -> bool:
-	var deadline := Time.get_ticks_msec() + seconds * 1000
-	var next_report := Time.get_ticks_msec() + 15000
+	# Physics ticks, not wall time: a busy computer gets the same budget, it only takes longer.
+	var second := Engine.physics_ticks_per_second
+	var last_tick := Engine.get_physics_frames() + seconds * second
+	var next_report := Engine.get_physics_frames() + 15 * second
 	var remaining := world.blueprint_states.size()
-	var last_progress := Time.get_ticks_msec()
-	while not condition.call() and Time.get_ticks_msec() < deadline:
+	var last_progress := Engine.get_physics_frames()
+	while not condition.call() and Engine.get_physics_frames() < last_tick:
 		if world.blueprint_states.size() < remaining:
 			remaining = world.blueprint_states.size()
-			last_progress = Time.get_ticks_msec()
-		elif require_build_progress and Time.get_ticks_msec() - last_progress > 60000:
-			print("STALLED: no completed construction for 60 seconds")
+			last_progress = Engine.get_physics_frames()
+		elif require_build_progress and Engine.get_physics_frames() - last_progress > 60 * second:
+			print("STALLED: no completed construction for %d physics ticks" % (60 * second))
 			return false
 		if not opened_gate and world.get_voxel_material(GATE) == C.BlockType.GATE:
 			var result := world.execute_game_command(world.make_world_command(GameCommand.Kind.SET_GATE_OPEN, GATE, {"open": true}))
 			opened_gate = result.accepted == 1
 		for actor: WorkerAI in world.get_workers():
 			highest_feet = maxf(highest_feet, world.to_local(actor.global_position).y)
-		if Time.get_ticks_msec() >= next_report:
-			next_report = Time.get_ticks_msec() + 15000
+		if Engine.get_physics_frames() >= next_report:
+			next_report = Engine.get_physics_frames() + 15 * second
 			print("PROGRESS remaining=", world.blueprint_states.size(), " physics_frames=", Engine.get_physics_frames())
 			for actor: WorkerAI in world.get_workers():
 				print("TRACE id=", world.get_entity_id(actor), " pos=", world.to_local(actor.global_position), " cell=", actor.current_cell, " next=", actor._segment_to,

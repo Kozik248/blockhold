@@ -48,7 +48,7 @@ func run() -> void:
  for frame in range(3):await process_frame
  var content := flow.get_node("PauseMenu/Center/Card/Content")
  await ui_click(content.get_node("Save"),root)
- var deadline := Time.get_ticks_msec()+10000
+ var deadline := Time.get_ticks_msec()+1200000
  while manager._busy and Time.get_ticks_msec() < deadline:await process_frame
  check(paused and manager.slot_summary(3).preview_png.size() > 0,"real manual Save click stores world preview while preserving pause")
  var saved_bytes := FileAccess.get_file_as_bytes(manager.save_path)

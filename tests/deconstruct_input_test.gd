@@ -32,7 +32,8 @@ func _check(condition: bool, description: String) -> void:
 
 
 func _watchdog() -> void:
-	await create_timer(75.0, true, false, true).timeout
+	# Process time stretches with slow frames, so a busy computer cannot trip this guard.
+	await create_timer(75.0).timeout
 	if not completed:
 		printerr("FAIL: deconstruction input suite timed out")
 		quit(1)

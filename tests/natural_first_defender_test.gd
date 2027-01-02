@@ -28,8 +28,8 @@ func observe_supply(force:bool=false) -> void:
  samples.append({"time":now,"stage":active.get("stage",""),"actors":actors,"tasks":tasks,"snapshot":snapshot,"resources":resources})
  var f=FileAccess.open(artifact_path("supply.json"),FileAccess.WRITE);f.store_string(JSON.stringify(samples,"  "));f.close()
 func until(condition:Callable,seconds:float) -> bool:
- var deadline:int=Time.get_ticks_msec()+int(seconds*1000)
- while not condition.call() and Time.get_ticks_msec()<deadline:
+ var last_tick:int=Engine.get_physics_frames()+ceili(seconds*Engine.physics_ticks_per_second)
+ while not condition.call() and Engine.get_physics_frames()<last_tick:
   observe_supply();await physics_frame
  observe_supply(true);return condition.call()
 func finish_probe(ok:bool) -> void:

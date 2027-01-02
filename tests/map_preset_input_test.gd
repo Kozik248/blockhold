@@ -134,7 +134,7 @@ func _run()->void:
  await click(tool.import_button);await choose("input-map.json")
  var menu_id:int=menu.get_instance_id()
  await click(menu._start)
- var deadline:int=Time.get_ticks_msec()+120000
+ var deadline:int=Time.get_ticks_msec()+1200000
  while (current_scene==null or current_scene.get_instance_id()==menu_id) and Time.get_ticks_msec()<deadline:await process_frame
  var world:Node=current_scene.get_node_or_null("VoxelWorldManager")
  check(world!=null,"ordinary Start launches imported map rather than loading saved session")

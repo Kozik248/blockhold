@@ -99,8 +99,9 @@ func _run() -> void:
 		"restored break shows the next wave in the HUD")
 	await _capture("intermission")
 	spawner = world.get_enemy_spawner()
-	var deadline := Time.get_ticks_msec() + 15000
-	while world.game_session.status == Session.Status.RUNNING and Time.get_ticks_msec() < deadline:
+	var steps_left := 600 # About fifteen are needed.
+	while world.game_session.status == Session.Status.RUNNING and steps_left > 0:
+		steps_left -= 1
 		world.advance_session_waves(300.0)
 		for enemy: Node in world.get_node("Enemies").get_children():
 			enemy.set_physics_process(false)

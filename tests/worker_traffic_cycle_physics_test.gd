@@ -26,8 +26,8 @@ func _observe() -> void:
 		for b in range(a + 1, workers.size()):
 			closest = minf(closest, workers[a].global_position.distance_to(workers[b].global_position))
 func _until(condition: Callable, timeout_ms: int) -> bool:
-	var deadline := Time.get_ticks_msec() + timeout_ms
-	while not condition.call() and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + ceili(timeout_ms * 0.001 * Engine.physics_ticks_per_second)
+	while not condition.call() and Engine.get_physics_frames() < last_tick:
 		_observe()
 		await physics_frame
 		await process_frame

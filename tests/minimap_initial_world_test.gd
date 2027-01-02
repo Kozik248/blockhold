@@ -12,8 +12,8 @@ func run()->void:
  var scene:Node3D=F.create(self);current_scene=scene
  var world:VoxelWorldManager=scene.get_node("VoxelWorldManager")
  var map:Control=scene.get_node("MainHUD").minimap
- var deadline:int=Time.get_ticks_msec()+4000
- while map._image.get_pixel(3,1).is_equal_approx(map.VOID) and Time.get_ticks_msec()<deadline:await process_frame
+ var frames:int=0
+ while map._image.get_pixel(3,1).is_equal_approx(map.VOID) and frames<17000:frames+=1;await process_frame
  check(not map._image.get_pixel(3,1).is_equal_approx(map.VOID),"old actual map has a rendered occupied column before replacement")
  map._refresh_markers()
  world.voxels.fill(C.BlockType.AIR);world.block_states.clear()
@@ -29,8 +29,8 @@ func run()->void:
  map._process(0.0)
  check(map.last_column_count>0 and map.last_column_count<=64,"initial visible work retains the existing per-slice column bound")
  check(map._image.get_pixel(84,84).is_equal_approx(C.terrain_color(C.BlockType.STONE)),"first bounded slice reveals actual home terrain without scanning all earlier rows")
- var frames:int=0;var bounded:bool=true
- while map.refresh_pending() and frames<1000:
+ frames=0;var bounded:bool=true
+ while map.refresh_pending() and frames<17000: # Every frame scans at least one of the 16384 columns.
   await process_frame;bounded=bounded and map.last_column_count<=64;frames+=1
  check(not map.refresh_pending() and bounded,"background refresh still finishes under the existing column budget")
  check(map._image.get_pixel(4,100).is_equal_approx(C.terrain_color(C.BlockType.DIRT)) and map._image.get_pixel(3,1).is_equal_approx(map.VOID),"background completion reads distant real terrain and preserves cleared old columns")

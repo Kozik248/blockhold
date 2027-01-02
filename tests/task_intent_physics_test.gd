@@ -60,8 +60,8 @@ func _run() -> void:
 	_check(worker.carried_resource_id == second_id and world.resolve_resource(first_id) != null
 		and world.resolve_resource(second_id) == null, "each saved ingredient still has exactly one owner")
 	worker.autonomy_enabled = true
-	var deadline := Time.get_ticks_msec() + 60000
-	while worker.state != WorkerAI.State.WORKING and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + 60 * Engine.physics_ticks_per_second
+	while worker.state != WorkerAI.State.WORKING and Engine.get_physics_frames() < last_tick:
 		await physics_frame
 		await process_frame
 	_check(worker.state == WorkerAI.State.WORKING, "restored carrier deposits, hauls refunds and resumes the original production through Jolt")
@@ -79,8 +79,8 @@ func _run() -> void:
 	worker = world.get_workers()[0] as WorkerAI
 	worker.autonomy_enabled = true
 	var resumed_progress := false
-	deadline = Time.get_ticks_msec() + 60000
-	while Time.get_ticks_msec() < deadline:
+	last_tick = Engine.get_physics_frames() + 60 * Engine.physics_ticks_per_second
+	while Engine.get_physics_frames() < last_tick:
 		await physics_frame
 		await process_frame
 		if worker.state == WorkerAI.State.WORKING:

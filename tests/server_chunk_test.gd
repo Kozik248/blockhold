@@ -63,7 +63,8 @@ func _update(world: Node, cell: Vector3i) -> void:
 
 
 func _wait(world: Node) -> bool:
-	for _frame in range(1200):
+	var deadline := Time.get_ticks_msec() + 1200000 # Background geometry needs time, not frames.
+	while Time.get_ticks_msec() < deadline:
 		await process_frame
 		if not world.is_chunk_update_pending():
 			# Separate physics thread permits direct queries only in its sync window.

@@ -6,7 +6,7 @@ func frames(count:int)->void:
  for i:int in range(count):await process_frame
 func wait_generator(tool:Node,started_frame:int)->void:
  # A native click already pumps several frames and may finish cancellation.
- var deadline:int=Time.get_ticks_msec()+120000
+ var deadline:int=Time.get_ticks_msec()+1200000
  while tool.busy and Time.get_ticks_msec()<deadline:await process_frame
  check(not tool.busy and Engine.get_process_frames()>started_frame,"private generation completes asynchronously while the scene continues processing frames")
 func previous_project(editor:Node)->Dictionary:
@@ -65,7 +65,7 @@ func run()->void:
   editor.draft.configure(old.terrain,old.definition,old.rules);editor.refresh();files.open_picker(false);files.selected_file(path)
   check(editor.draft.snapshot()==raw and editor.draft.definition_snapshot()==metadata and editor.draft.playtest_rules_snapshot()==null,"ordinary portable project file callbacks preserve all generated terrain and markers")
   if capture:
-   var preview:Node=editor.get_node("MapPreview");await click(preview.open_button);var deadline:int=Time.get_ticks_msec()+120000
+   var preview:Node=editor.get_node("MapPreview");await click(preview.open_button);var deadline:int=Time.get_ticks_msec()+1200000
    while preview.busy and Time.get_ticks_msec()<deadline:await process_frame
    check(not preview.busy and preview._ray_snapshot==raw and preview.marker_count>0,"generated source renders exact complete private terrain and markers in3D")
    await shot("map-generated-preview-"+str(int(factor*100)));await click(preview.close_button)

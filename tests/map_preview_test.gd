@@ -10,7 +10,7 @@ func _initialize()->void:call_deferred("run")
 func frames(count:int=4)->void:
  for i in range(count):await process_frame
 func wait_preview(preview:Node)->void:
- var deadline:int=Time.get_ticks_msec()+30000
+ var deadline:int=Time.get_ticks_msec()+1200000
  while preview.busy and Time.get_ticks_msec()<deadline:await process_frame
  check(not preview.busy and preview.thread==null,"background preview geometry completes cleanly")
 func fixture()->Dictionary:

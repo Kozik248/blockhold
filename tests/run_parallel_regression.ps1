@@ -15,7 +15,10 @@ $cpuLimit = 88      # Percent of all logical processors. Above it suites start t
 $gpuLimit = 92      # Percent reported by nvidia-smi.
 $calmLoad = 60      # A failure seen below this processor load is not blamed on the load.
 $cpuStartSeconds = 2.5 # A new process shows in the measured processor load only after a moment.
-$splitSuites = @{ 'natural_economy_twenty_seed_test.gd' = 10; 'natural_archipelago_twenty_seed_test.gd' = 10 } # BLOCKHOLD_SEED_PART
+$splitSuites = @{ # BLOCKHOLD_SEED_PART
+    'natural_economy_twenty_seed_test.gd' = 10; 'natural_archipelago_twenty_seed_test.gd' = 10
+    'natural_startup_physics_test.gd' = 5; 'map_layout_startup_physics_test.gd' = 5; 'siege_map_startup_physics_test.gd' = 5
+}
 . (Join-Path $PSScriptRoot 'regression_gpu_lock.ps1')
 if (-not ('BlockholdTesty.TestProcess' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'parallel_regression_native.cs') }
 
@@ -75,7 +78,7 @@ foreach ($name in $selected) {
     $jobsByTest[$name] = @(foreach ($part in 1..$parts) {
         [pscustomobject]@{
             test = $name; part = $(if ($parts -gt 1) { "$part/$parts" } else { '' }); gpu = $name -in $gpuTests
-            accelerated = Test-Accelerated $name; expected = $expected; limit = $(if ($known) { [Math]::Clamp($expected * 2.5 + 120, 240, 1500) } else { 900 })
+            accelerated = Test-Accelerated $name; expected = $expected; limit = $(if ($known) { [Math]::Clamp($expected * 5 + 300, 600, 3600) } else { 1800 }) # Only ends a suite that hangs.
             attempts = [Collections.Generic.List[object]]::new(); mode = 'parallel'; verdict = ''
         }
     })

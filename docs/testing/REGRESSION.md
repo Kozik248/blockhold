@@ -59,8 +59,8 @@ Parametr `-Test` zastępuje wybór plików według grupy. Test z listy GPU nadal
 - **Kopia projektu.** Skrypt kopiuje projekt do `%ProgramData%\BlockholdTesty` i tam go importuje, więc testy nie zmieniają plików w repozytorium. Każda próba ma własny folder `output`, profil użytkownika i folder plików tymczasowych. Pozostałe foldery `res://` są wspólne, dlatego test może zapisywać tylko w `res://output` i `user://`.
 - **Obciążenie.** Kolejny test startuje, dopóki procesor, karta graficzna i pamięć mają zapas. Progi są na początku skryptu. Okna testów GPU działają na ukrytych pulpitach i rysują najwyżej 60 klatek na sekundę, a w testach przyspieszających grę 80.
 - **Zaliczenie.** Obowiązują te same zasady co w `run_regression.ps1`. Test niezaliczony jest powtarzany przy mniejszym obciążeniu, a test GPU także na zwykłym pulpicie i bez limitu klatek. Każdy ma najwyżej trzy próby. Test zaliczony dopiero przy powtórce jest wymieniony w podsumowaniu.
-- **Czasy.** [parallel_regression_seconds.json](../../tests/parallel_regression_seconds.json) ustala kolejność i limity czasu. Nowego testu nie trzeba tam dopisywać.
-- **Podział.** Próby gospodarki na 20 światach są podzielone na 10 części. Zmienna `BLOCKHOLD_SEED_PART=2/10` wybiera co dziesiąty świat, zaczynając od drugiego.
+- **Czasy.** [parallel_regression_seconds.json](../../tests/parallel_regression_seconds.json) ustala kolejność i limity czasu. Nowego testu nie trzeba tam dopisywać. Limit przerywa tylko zawieszony test. Testy gry liczą czekanie w krokach fizyki, a nie na zegarze, więc na zajętym komputerze trwają dłużej, ale mają tyle samo czasu gry.
+- **Podział.** Próby gospodarki na 20 światach są podzielone na 10 części, a próby startu mapy na 5. Zmienna `BLOCKHOLD_SEED_PART=2/10` wybiera co dziesiąty świat, zaczynając od drugiego.
 
 ## Odczyt wyniku
 

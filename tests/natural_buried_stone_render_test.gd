@@ -41,14 +41,14 @@ func run() -> void:
     if candidate.anchor==target:marker=candidate
    if not check(is_instance_valid(marker),"normal mining marker exists for this stage"):break
    check(world.execute_game_command(world.make_game_command(Cmd.Kind.ASSIGN_MARKER,[world.get_entity_id(actor)],Vector3i.ZERO,world.get_entity_id(marker),marker.revision)).accepted==1,"real civilian assignment accepted")
-   var deadline:int=Time.get_ticks_msec()+90000
-   while (world.get_voxel_material(target)!=C.BlockType.AIR or actor._marker_spawn_pending) and Time.get_ticks_msec()<deadline:await physics_frame
+   var last_tick:int=Engine.get_physics_frames()+90*Engine.physics_ticks_per_second
+   while (world.get_voxel_material(target)!=C.BlockType.AIR or actor._marker_spawn_pending) and Engine.get_physics_frames()<last_tick:await physics_frame
    var removed:bool=world.get_voxel_material(target)==C.BlockType.AIR
    check(removed and not actor._marker_spawn_pending,"default-speed actor completes mining and its asynchronous receipt")
    row.mine_results.append({"target":target,"removed":removed,"actor_cell":actor.current_cell,"pending":actor._marker_spawn_pending})
    if not removed:break
-  var receipt_deadline:int=Time.get_ticks_msec()+15000
-  while stones(world)==0 and Time.get_ticks_msec()<receipt_deadline:await physics_frame
+  var receipt_tick:int=Engine.get_physics_frames()+15*Engine.physics_ticks_per_second
+  while stones(world)==0 and Engine.get_physics_frames()<receipt_tick:await physics_frame
   row.physical_stones=stones(world)
   check(row.physical_stones>=1,"buried natural stone becomes an actual identifiable physical resource")
   for worker:WorkerAI in world.get_workers():check(worker.is_alive() and worker.move_speed==1.5,"all four default civilians survive initial excavation")

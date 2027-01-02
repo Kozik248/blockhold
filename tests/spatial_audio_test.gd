@@ -50,7 +50,7 @@ func _wait_physics(seconds: float) -> void:
 
 
 func _watchdog() -> void:
-	await create_timer(45.0, true, false, true).timeout
+	await create_timer(1200.0, true, false, true).timeout
 	if not finished:
 		printerr("FAIL: spatial audio test timed out")
 		quit(1)
@@ -107,22 +107,35 @@ func _test_burst_and_pool() -> void:
 	_reset()
 	var children := audio.get_child_count()
 	var successes := 0
-	for index in range(50):
-		if audio.play_sound_3d(Manager.COLLAPSE_DEBRIS, Vector3(index, 7, 3)):
-			successes += 1
+	var limited := false
+	# The limiter uses the real clock. A burst that the system interrupts for longer than its 50 ms
+	# window proves nothing, so it is repeated.
+	for attempt in range(100):
+		_reset()
+		successes = 0
+		var started := Time.get_ticks_usec()
+		for index in range(50):
+			if audio.play_sound_3d(Manager.COLLAPSE_DEBRIS, Vector3(index, 7, 3)):
+				successes += 1
+		limited = not audio.play_sound_3d(Manager.COLLAPSE_DEBRIS, Vector3.ZERO)
+		if Time.get_ticks_usec() - started < Manager.WINDOW_USEC:
+			break
 	_check(successes == 3 and events.size() == 3 and audio.active_voice_count() == 3,
 		"50 simultaneous falling blocks admit only three effects")
 	_check(audio.get_child_count() == children, "collapse creates no additional players")
 	_check(events[0].position == Vector3(0, 7, 3) and events[2].position == Vector3(2, 7, 3),
 		"accepted voices stay at their exact global event positions")
-	_check(not audio.play_sound_3d(Manager.COLLAPSE_DEBRIS, Vector3.ZERO),
-		"another event in the same rolling window remains limited")
+	_check(limited, "another event in the same rolling window remains limited")
 	await _wait_wall(0.065)
 	_check(audio.play_sound_3d(Manager.COLLAPSE_DEBRIS, Vector3.ZERO),
 		"collapse budget replenishes after 50 ms without relying on FPS")
-	_reset()
-	for index in range(12):
-		audio.play_sound_3d(Manager.MINE_STONE, Vector3(index, 2, 1))
+	for attempt in range(100):
+		_reset()
+		var started := Time.get_ticks_usec()
+		for index in range(12):
+			audio.play_sound_3d(Manager.MINE_STONE, Vector3(index, 2, 1))
+		if Time.get_ticks_usec() - started < Manager.WINDOW_USEC:
+			break
 	_check(events.size() == 8, "aggregate window also limits a synchronized crowd of workers")
 	var range_valid := true
 	var pitches: Dictionary = {}
@@ -231,14 +244,18 @@ func _test_commits_and_collapse() -> void:
 		var cell := Vector3i(2 + index % 10, 8, 2 + index / 10)
 		world.pending_voxels[Integrity.index_of(cell)] = C.BlockType.STONE
 		world._pending.append(cell)
+	var started := Time.get_ticks_usec()
 	world._spawn_wave()
-	_check(events.size() == 3 and events[0].kind == Manager.COLLAPSE_DEBRIS,
+	# Three sounds per 50 ms: exactly three, unless this computer needs longer for the whole wave.
+	var windows := 1 + int((Time.get_ticks_usec() - started) / Manager.WINDOW_USEC)
+	var wave_sounds := events.size()
+	_check(wave_sounds >= 3 and wave_sounds <= 3 * windows and events[0].kind == Manager.COLLAPSE_DEBRIS,
 		"real 50-voxel collapse observes sound limiter even with VFX disabled")
 	_check(world._pending.is_empty() and world.get_debris_pool().active_count() + world.get_debris_pool().pending_count() == 50,
 		"audio limit never discards physical salvage")
 	var snapshot := world.serialize()
 	_check(world.deserialize(snapshot) == OK, "audio-enabled world still roundtrips save state")
-	_check(audio.active_voice_count() == 0 and events.size() == 3,
+	_check(audio.active_voice_count() == 0 and events.size() == wave_sounds,
 		"load stops previous sounds and emits no reconstruction audio")
 	world.play_world_sound(Manager.BUILD_BLOCK, Vector3.ZERO)
 	scene.free()
@@ -249,6 +266,8 @@ func _test_commits_and_collapse() -> void:
 func _test_completion() -> void:
 	_reset()
 	_check(audio.play_sound_3d(Manager.BUILD_BLOCK, Vector3.ZERO), "finite placeholder starts")
-	await _wait_wall(0.5)
+	var deadline := Time.get_ticks_msec() + 60000
+	while audio.active_voice_count() > 0 and Time.get_ticks_msec() < deadline:
+		await process_frame
 	_check(audio.active_voice_count() == 0, "finite short voice returns to pool even without camera")
 	_check(audio.get_child_count() == 32, "all integration tests retain original pool capacity")

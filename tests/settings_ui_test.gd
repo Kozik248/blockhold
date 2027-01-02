@@ -6,6 +6,7 @@ const Catalog = preload("res://scripts/economy/block_catalog.gd")
 
 const Flow = preload("res://scripts/system/game_flow_manager.gd")
 const TEST_PATH := "res://.godot/settings-ui-test.cfg"
+const CHECK_SETTINGS := {"SSAO": "ssao", "VolumetricFog": "volumetric_fog"}
 var _test_path := TEST_PATH
 var _checks := 0
 var _failures := 0
@@ -107,10 +108,14 @@ func _set_check(panel: Node, field_name: String, enabled: bool) -> void:
 	if field.disabled:
 		# Headless has no advanced rendering. Preserve a requested preference
 		# for roundtrip testing without claiming a disabled UI can be clicked.
-		field.button_pressed = enabled
+		# Since Godot 4.8 a disabled button changes its state but emits nothing.
+		field.set_pressed_no_signal(enabled)
+		field.toggled.emit(enabled)
 	elif field.button_pressed != enabled:
 		await _click(field)
-	_check(field.button_pressed == enabled, "checkbox draft changes: " + field_name)
+	var drafted: Variant = panel._draft.get(CHECK_SETTINGS[field_name])
+	_check(field.button_pressed == enabled and drafted == enabled,
+		"checkbox draft changes: %s (button=%s, draft=%s, disabled=%s)" % [field_name, field.button_pressed, drafted, field.disabled])
 
 
 func _capture_screen(name: String) -> void:
@@ -123,11 +128,11 @@ func _capture_screen(name: String) -> void:
 
 func _run() -> void:
 	root.size = Vector2i(1280, 800)
-	# This scenario generates two full 128x64x128 islands. The old 45-second
-	# wall-clock budget predated background loading and the larger world.
-	create_timer(180.0, true, false, true).timeout.connect(func() -> void:
+	# Only a guard against a hang: two full 128x64x128 islands took 113 s on a
+	# busy workstation, so this must stay far above any honest duration.
+	create_timer(1200.0, true, false, true).timeout.connect(func() -> void:
 		if not _finished:
-			_check(false, "settings UI watchdog: test completed within 180 seconds")
+			_check(false, "settings UI watchdog: test completed within 1200 seconds")
 			_finish())
 	_manager = root.get_node_or_null("SettingsManager")
 	_check(_manager != null, "settings autoload precedes both menus")
@@ -184,7 +189,15 @@ func _run() -> void:
 	var applied: Dictionary = _manager.get_settings()
 	_check(applied.shadow_quality == 0 and applied.anti_aliasing == 3
 		and not applied.ssao and not applied.volumetric_fog,
-		"Apply commits all selected graphics settings")
+		"Apply commits all selected graphics settings (expected 0, 3, false, false; got shadow_quality=%s, anti_aliasing=%s, ssao=%s, volumetric_fog=%s)"
+		% [applied.shadow_quality, applied.anti_aliasing, applied.ssao, applied.volumetric_fog])
+	# Headless never renders SSAO or fog, so the later Environment checks cannot
+	# notice a wrong choice there. The written file proves it in every mode.
+	var written := ConfigFile.new()
+	_check(written.load(_test_path) == OK
+		and written.get_value("graphics", "shadow_quality", -1) == 0 and written.get_value("graphics", "anti_aliasing", -1) == 3
+		and written.get_value("graphics", "ssao", true) == false and written.get_value("graphics", "volumetric_fog", true) == false,
+		"Apply writes the same four graphics choices to the config file")
 	_check(panel.visible and menu.get_node("Center").visible == false,
 		"Apply retains the options panel for further changes")
 	await _capture_screen("advanced")

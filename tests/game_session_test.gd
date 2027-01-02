@@ -31,7 +31,7 @@ func _wait_game() -> Node:
 	await process_frame
 	var world := current_scene.get_node("VoxelWorldManager")
 	_check(paused and not world.game_session.active, "loading freezes gameplay before session clock starts")
-	var deadline := Time.get_ticks_msec() + 120000
+	var deadline := Time.get_ticks_msec() + 1200000 # Only a hang guard.
 	while (world.is_world_generating() or world.is_world_loading()) and Time.get_ticks_msec() < deadline:
 		await process_frame
 	_check(not world.is_world_generating() and not world.is_world_loading(), "normal island generation completes")

@@ -10,8 +10,9 @@ func check(ok:bool,message:String)->void:
  checks+=1
  if not ok:failures+=1;printerr("FAIL: "+message)
 func until(world:VoxelWorldManager,condition:Callable,seconds:float)->bool:
- var deadline:int=Time.get_ticks_msec()+int(seconds*1000)
- while not condition.call() and Time.get_ticks_msec()<deadline:
+ # Physics ticks, not wall time: a busy computer gets the same budget, it only takes longer.
+ var last_tick:int=Engine.get_physics_frames()+ceili(seconds*Engine.physics_ticks_per_second)
+ while not condition.call() and Engine.get_physics_frames()<last_tick:
   await physics_frame
   peak=maxi(peak,world.group_orders.last_advance_searches);access_peak=maxi(access_peak,world.group_orders.last_advance_access_nodes)
  return condition.call()

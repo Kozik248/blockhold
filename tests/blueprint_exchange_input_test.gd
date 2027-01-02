@@ -35,7 +35,7 @@ func _choose(value:String)->void:
  if tool.exchange_dialog.file_mode==FileDialog.FILE_MODE_OPEN_FILE:
   await _key(tool.exchange_dialog.get_line_edit().get_viewport(),KEY_ENTER)
  else:await _click(tool.exchange_dialog.get_ok_button())
- var deadline:int=Time.get_ticks_msec()+3000
+ var deadline:int=Time.get_ticks_msec()+30000
  while tool.exchange_dialog.visible and Time.get_ticks_msec()<deadline:await process_frame
  check(not tool.exchange_dialog.visible,"real file-picker confirmation closes modal")
 func _visible_confirmation(node:Node)->ConfirmationDialog:

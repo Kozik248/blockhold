@@ -14,8 +14,9 @@ func check(ok:bool,label:String)->bool:
  if not ok:failures+=1;printerr("FAIL: "+label)
  return ok
 func until(condition:Callable,seconds:float)->bool:
- var deadline:int=Time.get_ticks_msec()+int(seconds*1000)
- while not condition.call() and Time.get_ticks_msec()<deadline:await physics_frame
+ # Physics ticks, not wall time: a busy computer gets the same budget, it only takes longer.
+ var last_tick:int=Engine.get_physics_frames()+ceili(seconds*Engine.physics_ticks_per_second)
+ while not condition.call() and Engine.get_physics_frames()<last_tick:await physics_frame
  return condition.call()
 func capture(scene:Node3D,label:String)->void:
  if DisplayServer.get_name()=="headless":return

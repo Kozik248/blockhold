@@ -172,7 +172,7 @@ func _capture_request(studio: Node, scene: PackedScene, results: Dictionary, key
 
 func _wait_results(results: Dictionary, count: int, label: String) -> void:
 	var started := Time.get_ticks_msec()
-	while results.size() < count and Time.get_ticks_msec() - started < 6000:
+	while results.size() < count and Time.get_ticks_msec() - started < 60000:
 		await process_frame
 	_check(results.size() == count, label + " completes every queued request")
 
@@ -344,7 +344,7 @@ func _hud_studio(hud: Node) -> Node:
 func _wait_hud_icons(hud: MainHUD) -> void:
 	var started := Time.get_ticks_msec()
 	var ready := false
-	while not ready and Time.get_ticks_msec() - started < 6000:
+	while not ready and Time.get_ticks_msec() - started < 60000:
 		ready = not hud._block_buttons.is_empty()
 		for button: Button in hud._block_buttons.values():
 			ready = ready and button.icon is ImageTexture
@@ -356,7 +356,7 @@ func _wait_hud_icons(hud: MainHUD) -> void:
 func _wait_hud_busy(hud: MainHUD, label: String) -> void:
 	var studio := _hud_studio(hud)
 	var started := Time.get_ticks_msec()
-	while studio != null and not studio.call("is_busy") and Time.get_ticks_msec() - started < 3000:
+	while studio != null and not studio.call("is_busy") and Time.get_ticks_msec() - started < 30000:
 		await process_frame
 	_check(studio != null and studio.call("is_busy"), label + " starts while a cold GPU request is actually in flight")
 

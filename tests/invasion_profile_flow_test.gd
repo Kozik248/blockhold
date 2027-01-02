@@ -20,7 +20,7 @@ func await_world() -> VoxelWorldManager:
 	var world := current_scene.get_node_or_null("VoxelWorldManager") as VoxelWorldManager
 	if not check(world != null, "normal scene owns its live world"):
 		return null
-	var deadline := Time.get_ticks_msec() + 120000
+	var deadline := Time.get_ticks_msec() + 1200000
 	while (world.is_world_generating() or world.is_world_loading() or not world.game_session.active) and Time.get_ticks_msec() < deadline:
 		await process_frame
 	check(not world.is_world_generating() and not world.is_world_loading() and world.game_session.active, "normal configured world finishes generation")

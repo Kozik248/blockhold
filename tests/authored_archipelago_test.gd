@@ -105,7 +105,7 @@ func consume(editor:Node,mode:int,profile:int)->void:
  if mode==1:await choose(current_scene._profile,profile)
  editor.open_editor();await frames()
  var browser:Node=editor.get_node("MapProjectBrowser");browser.open_browser();browser.set_directory(ProjectSettings.globalize_path(exchange))
- var deadline:int=Time.get_ticks_msec()+15000
+ var deadline:int=Time.get_ticks_msec()+1200000 # Only a hang guard.
  while browser.busy and Time.get_ticks_msec()<deadline:await process_frame
  check(not browser.busy and browser.entries.size()==1,"independent consumer discovers one portable map through browser")
  if browser.entries.size()!=1:return
@@ -125,7 +125,7 @@ func consume(editor:Node,mode:int,profile:int)->void:
  var world:Node=current_scene.get_node_or_null("VoxelWorldManager")
  check(world!=null,"imported archipelago enters actual game scene")
  if world==null:return
- deadline=Time.get_ticks_msec()+120000
+ deadline=Time.get_ticks_msec()+1200000
  while (world.is_world_generating() or world.is_world_loading()) and Time.get_ticks_msec()<deadline:await process_frame
  check(not world.is_world_generating() and not world.is_world_loading(),"real imported archipelago finishes background mesh/navigation")
  check(world.game_session.active and world.game_session.mode==mode and (mode==0 or world.game_session.rule_profile==("standard.v1" if profile==0 else "training.v1")),"real imported archipelago starts selected playable mode/profile")
@@ -138,8 +138,8 @@ func consume(editor:Node,mode:int,profile:int)->void:
  check(pf.find_path(world.get_workers()[0].current_cell,Vector3i(75,20,55)).is_empty(),"separate authored island has no invented navigation bridge")
  var tree_cell:=Vector3i(51,20,53)
  check(world.get_node("TaskManager").add_chop_task(world.tree_at(tree_cell))>=0,"normal task queue accepts authored tree harvest")
- deadline=Time.get_ticks_msec()+45000
- while world.tree_at(tree_cell)!=null and Time.get_ticks_msec()<deadline:await physics_frame
+ var last_tick:int=Engine.get_physics_frames()+45*Engine.physics_ticks_per_second
+ while world.tree_at(tree_cell)!=null and Engine.get_physics_frames()<last_tick:await physics_frame
  check(world.tree_at(tree_cell)==null,"real worker walks and completes authored tree task under ordinary physics")
  var logs:int=0
  for resource:Node in world.get_loose_resources():

@@ -15,8 +15,8 @@ func _check(ok: bool, message: String) -> void:
 		printerr("FAIL: " + message)
 
 func _wait_work(worker: WorkerAI) -> bool:
-	var deadline := Time.get_ticks_msec() + 45000
-	while worker.state != WorkerAI.State.WORKING and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + 45 * Engine.physics_ticks_per_second
+	while worker.state != WorkerAI.State.WORKING and Engine.get_physics_frames() < last_tick:
 		await physics_frame
 		await process_frame
 	return worker.state == WorkerAI.State.WORKING
@@ -50,8 +50,8 @@ func _chop() -> void:
 	_check(world.deserialize(partial) == OK, "partial chopping checkpoint restores")
 	worker = world.get_workers()[0] as WorkerAI
 	worker.autonomy_enabled = true
-	var deadline := Time.get_ticks_msec() + 15000
-	while world.tree_at(cell) != null and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + 15 * Engine.physics_ticks_per_second
+	while world.tree_at(cell) != null and Engine.get_physics_frames() < last_tick:
 		await physics_frame
 		await process_frame
 	var final := world.serialize()
@@ -89,8 +89,8 @@ func _summon() -> void:
 	_check(world.deserialize(partial) == OK, "working ritual checkpoint restores")
 	worker = world.get_workers()[0] as WorkerAI
 	worker.autonomy_enabled = true
-	var deadline := Time.get_ticks_msec() + 45000
-	while world.get_workers().size() == 1 and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + 45 * Engine.physics_ticks_per_second
+	while world.get_workers().size() == 1 and Engine.get_physics_frames() < last_tick:
 		await physics_frame
 		await process_frame
 	_check(world.get_workers().size() == 2 and world.serialize().task_intents.is_empty(), "restored partial ritual creates exactly one additional civilian")

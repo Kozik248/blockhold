@@ -20,8 +20,8 @@ func check(ok:bool,message:String) -> bool:
   printerr("FAIL: seed %s %s" % [active.get("seed",0),message])
  return ok
 func until(condition:Callable,seconds:float) -> bool:
- var deadline:int=Time.get_ticks_msec()+int(seconds*1000)
- while not condition.call() and Time.get_ticks_msec()<deadline:await physics_frame
+ var last_tick:int=Engine.get_physics_frames()+ceili(seconds*Engine.physics_ticks_per_second)
+ while not condition.call() and Engine.get_physics_frames()<last_tick:await physics_frame
  return condition.call()
 func count(material:int) -> int:
  var total:int=0

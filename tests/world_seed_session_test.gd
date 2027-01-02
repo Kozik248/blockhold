@@ -9,7 +9,7 @@ func check(value:bool,text:String) -> void:
 func wait_world() -> Node:
  for frame in range(3):await process_frame
  var world := current_scene.get_node("VoxelWorldManager")
- var deadline := Time.get_ticks_msec()+120000
+ var deadline := Time.get_ticks_msec()+1200000
  while (world.is_world_generating() or world.is_world_loading() or not world.game_session.active) and Time.get_ticks_msec() < deadline:await process_frame
  check(world.game_session.active and not world.is_world_generating() and not world.is_world_loading(),"real selected island finishes background generation")
  return world

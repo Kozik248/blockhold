@@ -68,7 +68,7 @@ func _click(button: Button) -> void:
 		var flow := current_scene.get_node("GameFlowManager")
 		_check(flow.state == Flow.State.LOADING and paused and flow.get_node("LoadingScreen").visible,
 			"Start/Restart shows a loading screen and pauses simulation immediately")
-		var deadline := Time.get_ticks_msec() + 120000
+		var deadline := Time.get_ticks_msec() + 1200000 # Only a hang guard.
 		while world.is_world_generating() and Time.get_ticks_msec() < deadline:
 			await process_frame
 		_check(not world.is_world_generating(), "background generation finishes before gameplay assertions")
@@ -198,7 +198,7 @@ func _run() -> void:
 	_check(attacker != null, "defeat fixture spawns an enemy at the crystal")
 	attacker.crystal_damage = 1000
 	attacker.crystal_attack_seconds = 0.01
-	await create_timer(0.06, true).timeout
+	await create_timer(0.1, true, true).timeout # Exactly six physics ticks; process time may contain none.
 	_check(signals == [1, 1], "crystal emits both its compatible legacy and public death signal once")
 	_check(paused and flow.state == Flow.State.GAME_OVER and flow.get_node("GameOverScreen").visible
 		and not flow.get_node("PauseMenu").visible, "crystal death opens a frozen defeat screen")

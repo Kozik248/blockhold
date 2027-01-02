@@ -9,7 +9,7 @@ func check(ok:bool,label:String)->void:
  if not ok:failures+=1;printerr("FAIL: "+label)
 func _initialize()->void:call_deferred("run")
 func wait_scan(browser:Node)->void:
- var deadline:int=Time.get_ticks_msec()+30000
+ var deadline:int=Time.get_ticks_msec()+1200000
  while browser.busy and Time.get_ticks_msec()<deadline:await process_frame
  check(not browser.busy,"background folder scan completes")
 func run()->void:

@@ -24,7 +24,7 @@ func _check(condition: bool, description: String) -> void:
 
 
 func _watchdog() -> void:
-	await create_timer(60.0).timeout
+	await create_timer(1200.0, true, false, true).timeout
 	if not completed:
 		printerr("FAIL: line building test timed out before completing")
 		quit(1)

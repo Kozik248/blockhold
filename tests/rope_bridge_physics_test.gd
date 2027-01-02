@@ -115,8 +115,8 @@ func _dependency_cases() -> void:
 	_check((a+b).all(func(cell: Vector3i): return cell in detached),"mutually dependent real objects cannot manufacture independent support")
 
 func _until_native(condition: Callable) -> bool:
-	var deadline := Time.get_ticks_msec() + 30000
-	while not condition.call() and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + 30 * Engine.physics_ticks_per_second
+	while not condition.call() and Engine.get_physics_frames() < last_tick:
 		await physics_frame
 		await process_frame
 	return bool(condition.call())

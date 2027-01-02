@@ -20,8 +20,8 @@ func check(ok:bool,label:String)->void:
  checks+=1
  if not ok:failures+=1;printerr("FAIL: "+label)
 func until(condition:Callable,seconds:float)->bool:
- var end:int=Time.get_ticks_msec()+int(seconds*1000)
- while not condition.call() and Time.get_ticks_msec()<end:
+ var last_tick:int=Engine.get_physics_frames()+ceili(seconds*Engine.physics_ticks_per_second)
+ while not condition.call() and Engine.get_physics_frames()<last_tick:
   closest=minf(closest,mover.global_position.distance_to(recruit.global_position))
   idle_return_yielded=idle_return_yielded or (mover.state==WorkerAI.State.IDLE and mover._traffic_resume_goal==Vector3i(8,0,10))
   if recruit._traffic_resume_goal.x>=0:

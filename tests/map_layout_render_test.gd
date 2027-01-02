@@ -62,13 +62,13 @@ func run() -> void:
  await ui_click(start,root)
  for frame:int in range(4):await process_frame
  var world:VoxelWorldManager=current_scene.get_node("VoxelWorldManager")
- var deadline:int=Time.get_ticks_msec()+120000
+ var deadline:int=Time.get_ticks_msec()+1200000
  while (world.is_world_generating() or not world.game_session.active) and Time.get_ticks_msec()<deadline:await process_frame
  check(world.map_layout==L.ARCHIPELAGO and world.last_island_seed==2 and world.get_workers().size()==4 and world.island_anchors.size()==20,"real selected five-island world starts through actual Start click")
  var rig:RTSCameraController=current_scene.get_node("CameraBase")
  rig.set_view(world.to_global(Vector3(64,30,64)),0,-55,170,true)
  var map:Control=current_scene.get_node("MainHUD").minimap
- var map_deadline:int=Time.get_ticks_msec()+20000
+ var map_deadline:int=Time.get_ticks_msec()+1200000
  while map.refresh_pending() and Time.get_ticks_msec()<map_deadline:await process_frame
  check(map.is_visible_in_tree() and not map.refresh_pending(),"normal visible minimap completes incremental refresh before capture")
  for cell:Vector2i in [Vector2i(24,24),Vector2i(104,24),Vector2i(64,64),Vector2i(24,104),Vector2i(104,104)]:

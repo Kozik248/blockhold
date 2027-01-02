@@ -317,8 +317,8 @@ func _test_invasion_column() -> void:
 	front.set_physics_process(true)
 	rear.set_physics_process(true)
 	var closest := INF
-	var deadline := Time.get_ticks_msec() + 18000
-	while Time.get_ticks_msec() < deadline and world.get_home_crystal().health > 60:
+	var last_tick := Engine.get_physics_frames() + 18 * Engine.physics_ticks_per_second
+	while Engine.get_physics_frames() < last_tick and world.get_home_crystal().health > 60:
 		await physics_frame
 		closest = minf(closest, front.global_position.distance_to(rear.global_position))
 	_check(front.current_cell == base and world.get_home_crystal().health <= 60,
@@ -336,8 +336,8 @@ func _test_invasion_column() -> void:
 		_check(front.current_cell != rear.current_cell and rear._at_anchor, "restored attacker waits for a live predecessor")
 		var before := world.get_home_crystal().health
 		front.take_damage(front.health)
-		deadline = Time.get_ticks_msec() + 12000
-		while Time.get_ticks_msec() < deadline and world.get_home_crystal().health == before:
+		last_tick = Engine.get_physics_frames() + 12 * Engine.physics_ticks_per_second
+		while Engine.get_physics_frames() < last_tick and world.get_home_crystal().health == before:
 			await physics_frame
 		_check(rear.current_cell == base and world.get_home_crystal().health < before,
 			"next living attacker advances and resumes real crystal damage after the first dies")

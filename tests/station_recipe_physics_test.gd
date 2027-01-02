@@ -18,8 +18,8 @@ func _check(ok: bool, text: String) -> void:
 		failures += 1
 		printerr("FAIL: " + text)
 func _until(condition: Callable, seconds := 90.0) -> bool:
-	var deadline := Time.get_ticks_msec() + int(seconds * 1000)
-	while not condition.call() and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + ceili(seconds * Engine.physics_ticks_per_second)
+	while not condition.call() and Engine.get_physics_frames() < last_tick:
 		await physics_frame
 		await process_frame
 	return bool(condition.call())

@@ -16,8 +16,8 @@ func _check(ok: bool, text: String) -> void:
 		failures += 1
 		printerr("FAIL: " + text)
 func _until(condition: Callable, worker: WorkerAI, world: VoxelWorldManager) -> bool:
-	var deadline := Time.get_ticks_msec() + 60000
-	while not condition.call() and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + 60 * Engine.physics_ticks_per_second
+	while not condition.call() and Engine.get_physics_frames() < last_tick:
 		furthest = maxf(furthest, world.to_local(worker.global_position).x)
 		unsafe_height = unsafe_height or worker.current_cell.y > 0 or world.to_local(worker.global_position).y > 1.1
 		await physics_frame

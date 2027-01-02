@@ -49,7 +49,7 @@ func run()->void:
    files.open_picker(true);editor.draft.set_biome(Biome.DEFAULT);editor.refresh();files.selected_file(path)
    check(Project.read_file(path).get("biome")==biome,"deferred export writes frozen palette despite newer edits")
    if index==2:
-    var browser:Node=editor.get_node("MapProjectBrowser");browser.open_browser();browser.set_directory(folder);deadline=Time.get_ticks_msec()+30000
+    var browser:Node=editor.get_node("MapProjectBrowser");browser.open_browser();browser.set_directory(folder);deadline=Time.get_ticks_msec()+1200000
     while browser.busy and Time.get_ticks_msec()<deadline:await process_frame
     check(not browser.busy and browser.entries.size()==1,"catalog recognizes supported version3 biome project")
     if browser.busy or browser.entries.size()!=1:finish();return
@@ -62,7 +62,7 @@ func run()->void:
    if capture:
     check(root.get_visible_rect().encloses(editor.authoring.biome_selector.get_global_rect()) and root.get_visible_rect().encloses(editor.authoring.test_button.get_global_rect()),"biome and trial controls fit supported UI scale");await shot("biome-editor-"+str(index)+"-"+str(int(factor*100)));await click(preview.open_button)
    else:preview.open_preview()
-   deadline=Time.get_ticks_msec()+120000
+   deadline=Time.get_ticks_msec()+1200000
    while preview.busy and Time.get_ticks_msec()<deadline:await process_frame
    check(not preview.busy and preview._ray_snapshot==raw,"biome preview retains exact picking terrain")
    var colors:PackedColorArray=preview.terrain.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR];check(colors.has(Biome.top_color(biome)),"actual uploaded preview mesh contains chosen cap palette")

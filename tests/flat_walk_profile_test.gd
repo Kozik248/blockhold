@@ -78,8 +78,9 @@ func _validation() -> void:
 	_check(not Definition.read_scene(_pack(block)).has("error"),"side rail outside the swept corridor remains a valid flat profile")
 	block.free()
 func _until(condition: Callable) -> bool:
-	var deadline := Time.get_ticks_msec() + 10000
-	while not condition.call() and Time.get_ticks_msec() < deadline:
+	# Physics ticks, not wall time: a busy computer gets the same budget, it only takes longer.
+	var last_tick := Engine.get_physics_frames() + 10 * Engine.physics_ticks_per_second
+	while not condition.call() and Engine.get_physics_frames() < last_tick:
 		await physics_frame
 		await process_frame
 	return bool(condition.call())

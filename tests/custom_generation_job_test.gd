@@ -23,7 +23,7 @@ func run()->void:
  var bad:Dictionary=original.duplicate(true);bad.spawns=[]
  check(job.configure_custom_map(expected,bad)!=OK,"invalid replacement does not erase valid configured input")
  var task:int=WorkerThreadPool.add_task(job._generate_island_thread,true,"Custom Map Test")
- var deadline:int=Time.get_ticks_msec()+120000
+ var deadline:int=Time.get_ticks_msec()+1200000 # Only a hang guard.
  while not WorkerThreadPool.is_task_completed(task) and Time.get_ticks_msec()<deadline:await process_frame
  check(WorkerThreadPool.is_task_completed(task),"custom map builds on actual WorkerThreadPool")
  if not WorkerThreadPool.is_task_completed(task):job.cancel();WorkerThreadPool.wait_for_task_completion(task);finish();return

@@ -43,8 +43,8 @@ func run()->void:
  saved=world.serialize()
  check(world.deserialize(civilian)==OK and world.get_workers()[0].role==WorkerAI.Role.CIVILIAN,"earlier checkpoint restores actual civilian population")
  var probe:=PhysicsRestore.new();probe.process_mode=Node.PROCESS_MODE_ALWAYS;probe.action=restore_in_physics;scene.add_child(probe);paused=true
- var deadline:int=Time.get_ticks_msec()+3000
- while not completed and Time.get_ticks_msec()<deadline:await process_frame
+ var last_tick:int=Engine.get_physics_frames()+3*Engine.physics_ticks_per_second
+ while not completed and Engine.get_physics_frames()<last_tick:await process_frame
  check(completed,"paused world completes native restore without Resume")
  if DisplayServer.get_name()!="headless":
   for frame:int in range(4):await process_frame

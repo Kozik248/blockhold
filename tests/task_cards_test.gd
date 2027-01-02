@@ -256,7 +256,7 @@ func _test_reset_and_restore() -> void:
 
 
 func _wait_for_population_poll(counter: Array[int], previous: int) -> bool:
-	var deadline := Time.get_ticks_msec() + 30000
+	var deadline := Time.get_ticks_msec() + 1200000
 	while counter[0] <= previous and Time.get_ticks_msec() < deadline:
 		await process_frame
 	return counter[0] > previous

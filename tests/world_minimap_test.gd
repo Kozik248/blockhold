@@ -13,7 +13,7 @@ func _check(ok: bool, text: String) -> void:
 func _finish_map(map: Control) -> void:
 	var frames := 0
 	var bounded := true
-	while map.refresh_pending() and frames < 1000:
+	while map.refresh_pending() and frames < 17000: # Every frame scans at least one of the 16384 columns.
 		await process_frame
 		bounded = bounded and map.last_column_count <= 64
 		frames += 1

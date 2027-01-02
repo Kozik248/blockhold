@@ -29,8 +29,8 @@ func _arrived() -> bool:
 		if actors[i].current_cell != goals[i] or actors[i].is_moving: return false
 	return true
 func _until(condition: Callable, seconds: int) -> bool:
-	var deadline := Time.get_ticks_msec() + seconds * 1000
-	while not condition.call() and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + seconds * Engine.physics_ticks_per_second
+	while not condition.call() and Engine.get_physics_frames() < last_tick:
 		var actors := _workers()
 		for index in range(actors.size()):
 			var actor:WorkerAI=actors[index]

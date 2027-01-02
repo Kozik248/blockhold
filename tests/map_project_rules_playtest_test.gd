@@ -31,7 +31,7 @@ func run()->void:
    if Project.read_file(path).error!=OK:finish();return
    await select_rules(editor,0)
    if index==1:
-    var browser:Node=editor.get_node("MapProjectBrowser");browser.open_browser();browser.set_directory(folder);var deadline:int=Time.get_ticks_msec()+30000
+    var browser:Node=editor.get_node("MapProjectBrowser");browser.open_browser();browser.set_directory(folder);var deadline:int=Time.get_ticks_msec()+1200000
     while browser.busy and Time.get_ticks_msec()<deadline:await process_frame
     check(not browser.busy and browser.entries.size()==1,"real version2 catalog scan produces one supported project")
     if browser.busy or browser.entries.size()!=1:finish();return

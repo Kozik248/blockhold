@@ -14,18 +14,19 @@ func check(ok:bool,message:String)->void:
  checks+=1
  if not ok:failures+=1;printerr("FAIL: "+message)
 func until(condition:Callable,seconds:float,world:VoxelWorldManager)->bool:
- var deadline:int=Time.get_ticks_msec()+int(seconds*1000)
- while not condition.call() and Time.get_ticks_msec()<deadline:
+ # Physics ticks, not wall time: a busy computer gets the same budget, it only takes longer.
+ var last_tick:int=Engine.get_physics_frames()+ceili(seconds*Engine.physics_ticks_per_second)
+ while not condition.call() and Engine.get_physics_frames()<last_tick:
   await physics_frame
   peak_queries=maxi(peak_queries,world.group_orders.last_advance_searches)
-  if Time.get_ticks_msec()>=next_sample:
-   next_sample=Time.get_ticks_msec()+1000
+  if Engine.get_physics_frames()>=next_sample:
+   next_sample=Engine.get_physics_frames()+Engine.physics_ticks_per_second
    var rows:Array=[]
    for id:int in [13,14,19,22,32]:
     var actor:WorkerAI=world.resolve_entity(id) as WorkerAI
     if actor==null:continue
     rows.append({"id":id,"cell":actor.current_cell,"position":world.to_local(actor.global_position),"segment":actor._segment_to,"anchor":actor._at_anchor,"path":actor._path,"index":actor._path_index,"lease":actor._traffic_resume_goal,"for":actor._traffic_yield_for,"moving":actor.is_moving,"active":world.group_orders._arrival_members.get(id).active_ids.keys() if world.group_orders._arrival_members.has(id) else []})
-   samples.append({"msec":Time.get_ticks_msec(),"actors":rows})
+   samples.append({"tick":Engine.get_physics_frames(),"actors":rows})
    var trace:=FileAccess.open("res://output/group-planning-trace.json",FileAccess.WRITE);trace.store_string(JSON.stringify(samples));trace.close()
  return condition.call()
 func run()->void:
@@ -76,7 +77,7 @@ func run()->void:
  check(restored_intent.pending_group_orders.size()==1 and restored_intent.pending_group_orders[0].destinations==goals,"loaded pending routes keep exact original per-ID goals")
  check(await until(func():return world.group_orders.requests.is_empty(),10.0,world),"moving forest rebuild completes under same global query budget")
  check(actors.all(func(a:WorkerAI):return a.unit_order.kind==Orders.Kind.MOVE and a.unit_order.cell==goals[world.get_entity_id(a)]),"reconstructed physical cohort republishes all original targets")
- var remaining_seconds:float=maxf(0.0,90.0-float(Time.get_ticks_msec()-started)/1000.0)
+ var remaining_seconds:float=maxf(0.0,90.0-float(Engine.get_physics_frames()-physics_started)/Engine.physics_ticks_per_second)
  var arrived:bool=await until(func():return actors.all(func(a:WorkerAI):return a.current_cell==goals[world.get_entity_id(a)] and a._at_anchor and not a.is_moving),remaining_seconds,world)
  var arrival_wall_msec:int=Time.get_ticks_msec()-started
  check(arrived,"all50 real capsules physically reach their own slots without teleport or time scaling")

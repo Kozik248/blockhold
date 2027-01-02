@@ -11,7 +11,7 @@ func check(ok:bool,label:String)->void:
 func _initialize()->void:capture=DisplayServer.get_name()!="headless";call_deferred("run")
 func wait_ready(world:Node)->void:
  for i in range(4):await process_frame
- var deadline:int=Time.get_ticks_msec()+120000
+ var deadline:int=Time.get_ticks_msec()+1200000 # Only a hang guard.
  while (world.is_world_generating() or world.is_world_loading()) and Time.get_ticks_msec()<deadline:await process_frame
  check(not world.is_world_generating() and not world.is_world_loading(),"authored scene finishes ordinary background handoff")
 func shot(name:String)->void:

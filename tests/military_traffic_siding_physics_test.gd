@@ -23,8 +23,8 @@ func actors()->Array[WorkerAI]:
  for id:int in ids:result.append(world.resolve_entity(id) as WorkerAI)
  return result
 func until(condition:Callable,seconds:float)->bool:
- var deadline:int=Time.get_ticks_msec()+int(seconds*1000)
- while not condition.call() and Time.get_ticks_msec()<deadline:
+ var last_tick:int=Engine.get_physics_frames()+ceili(seconds*Engine.physics_ticks_per_second)
+ while not condition.call() and Engine.get_physics_frames()<last_tick:
   var live:Array[WorkerAI]=actors()
   for a:int in range(live.size()):
    for b:int in range(a+1,live.size()):closest=minf(closest,live[a].global_position.distance_to(live[b].global_position))

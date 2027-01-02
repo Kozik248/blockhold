@@ -16,8 +16,8 @@ func _check(ok: bool, text: String) -> void:
 		failures += 1
 		printerr("FAIL: " + text)
 func _until(condition: Callable, seconds := 8.0) -> bool:
-	var deadline := Time.get_ticks_msec() + int(seconds * 1000)
-	while not condition.call() and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + ceili(seconds * Engine.physics_ticks_per_second)
+	while not condition.call() and Engine.get_physics_frames() < last_tick:
 		closest = minf(closest,worker.global_position.distance_to(stopped.global_position))
 		await physics_frame
 		await process_frame

@@ -33,8 +33,8 @@ func _case(rotation: int) -> void:
 	_check(rack.request_equip(worker) and rack.equip(worker),"real equipment reservation makes the fighter a knight")
 	worker.set_physics_process(true)
 	_check(worker.command_direct_move(from),"equipped knight receives a normal movement order to portal")
-	var deadline := Time.get_ticks_msec()+30000
-	while (worker.current_cell != from or worker.is_moving) and Time.get_ticks_msec() < deadline:
+	var last_tick := Engine.get_physics_frames() + 30 * Engine.physics_ticks_per_second
+	while (worker.current_cell != from or worker.is_moving) and Engine.get_physics_frames() < last_tick:
 		await physics_frame
 		await process_frame
 	_check(worker.current_cell == from and not worker.is_moving and worker.role == WorkerAI.Role.KNIGHT and worker.equipment_resource_id > 0,

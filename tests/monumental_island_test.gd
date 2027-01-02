@@ -267,7 +267,7 @@ func _test_actual_startup() -> void:
 		max_gap = maxi(max_gap, tick - previous_tick)
 		previous_tick = tick
 		loading_peak_memory = maxi(loading_peak_memory, int(Performance.get_monitor(Performance.MEMORY_STATIC)))
-		if tick - started > 120000000:
+		if tick - started > 1200000000:
 			_check(false, "initial chunk loading completes within the test watchdog")
 			break
 	_metrics["actual_startup_ms"] = float(Time.get_ticks_usec() - started) / 1000.0

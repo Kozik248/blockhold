@@ -3,7 +3,7 @@ const Project=preload("res://scripts/system/map_project.gd")
 func choose(control:OptionButton,index:int)->void:control.select(index);control.item_selected.emit(index)
 func local_point(preview:Node,point:Vector3)->Vector2:return preview.camera.unproject_position(point)*preview.surface.size/Vector2(preview.viewport.size)
 func wait_stroke(preview:Node)->void:
- var deadline:int=Time.get_ticks_msec()+30000
+ var deadline:int=Time.get_ticks_msec()+1200000
  while (preview.busy or preview._rebuild_requested) and Time.get_ticks_msec()<deadline:await process_frame
  check(not preview.busy and not preview._rebuild_requested,"completed strokes and coalesced geometry rebuild finish in order")
  for i in range(2):await physics_frame
