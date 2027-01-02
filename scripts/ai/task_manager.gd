@@ -25,6 +25,7 @@ var _world: Node3D
 var _next_id := 1
 var _loose_build_reservations: Dictionary = {} # Resource instance ID -> BUILD/CRAFT ID.
 var _pruning := false
+var _reviewed_tick := -1 # Krok fizyki, w którym still_owns_task() przejrzało całą kolejkę.
 var _claiming := false # Sygnały magazynu są synchroniczne, także bez await.
 var _staffing_claiming := false
 var _editing_intent := false
@@ -135,7 +136,7 @@ func claim_auto_marker(worker: WorkerAI) -> TaskMarker3D:
 		if not is_instance_valid(worker) or worker.is_queued_for_deletion(): break
 		if not is_instance_valid(marker) or marker.faction_id != worker.faction_id or not marker.work_enabled or marker.auto_workers == 0 \
 			or marker._relocation_in_progress or marker.get_assigned_worker_count() >= marker.auto_workers \
-			or int(worker._auto_marker_cooldowns.get(_world.get_entity_id(marker), 0)) > Time.get_ticks_msec(): continue
+			or float(worker._auto_marker_cooldowns.get(_world.get_entity_id(marker), 0.0)) > worker.simulated_seconds: continue
 		if not assign_marker(worker, marker): continue
 		# Allocation observers may remove an actor/marker or replace its order.
 		# Stop this attempt after that mutation; the next poll revalidates state.
@@ -1132,23 +1133,30 @@ func get_next_task(
 		if candidates[index].type == TaskType.BUILD:
 			build_slots.append(index)
 			builds.append(candidates[index])
+	var ranks: Dictionary = {} # Sortowanie pyta o ten sam projekt wiele razy.
+	for build in builds:
+		ranks[build.id] = _construction_access_rank(build.target_cell)
 	builds.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		if a.get("intent_priority", 0) != b.get("intent_priority", 0): return a.get("intent_priority", 0) > b.get("intent_priority", 0)
 		if a.target_cell.y != b.target_cell.y: return a.target_cell.y < b.target_cell.y
-		var ar := _construction_access_rank(a.target_cell)
-		var br := _construction_access_rank(b.target_cell)
-		if ar != br: return ar < br
+		if ranks[a.id] != ranks[b.id]: return ranks[a.id] < ranks[b.id]
 		var da := Vector3(worker_pos).distance_squared_to(Vector3(a.target_cell))
 		var db := Vector3(worker_pos).distance_squared_to(Vector3(b.target_cell))
 		return a.id < b.id if is_equal_approx(da, db) else da < db)
 	for index in range(build_slots.size()): candidates[build_slots[index]] = builds[index]
+	var lacking: Dictionary = {} # Komplety, których w tym odpytaniu nie ma skąd wziąć.
 	for candidate in candidates:
 		if candidate not in tasks or candidate.state != TaskState.PENDING:
 			continue
 		# Nie blokujemy dalszych zadań, jeżeli bliższa receptura nie ma
 		# kompletu składników. Rezerwacja partii jest operacją atomową.
-		if _needs_resource(candidate) and not _reserve_build_resource(candidate, worker_pos, worker_id):
-			continue
+		if _needs_resource(candidate):
+			var wanted := [candidate.type == TaskType.CRAFT_SWORD, candidate.requirements]
+			if lacking.has(wanted):
+				continue
+			if not _reserve_build_resource(candidate, worker_pos, worker_id):
+				lacking[wanted] = true
+				continue
 		# Odświeżenie fizycznego magazynu mogło usunąć cel albo zresetować
 		# świat. Nie zwracamy uchwytu do odłączonego rekordu zadania.
 		if candidate not in tasks or (_needs_resource(candidate) and not _work_target_ready(candidate)):
@@ -1171,8 +1179,7 @@ func get_next_task(
 	return nearest
 
 func _construction_access_rank(cell: Vector3i) -> int:
-	var state: Dictionary = _world.get_blueprint_state(cell)
-	if state.get("id", 0) == Catalog.BlockType.STAIRS: return 0
+	if _world.get_blueprint_type(cell) == Catalog.BlockType.STAIRS: return 0
 	var sides: Array[bool] = []
 	for direction: Vector3i in [Vector3i.LEFT, Vector3i.RIGHT, Vector3i.FORWARD, Vector3i.BACK]:
 		var neighbor := cell + direction
@@ -1393,17 +1400,15 @@ func _find_loose_build_resource(worker_pos: Vector3i, material_id: Catalog.Block
 		if actor != null and actor._world != _world: actor = null
 	var candidates: Array[Dictionary] = []
 	var ordinal := 0
+	var hauled: Dictionary = {}
+	for task in tasks:
+		if task.type == TaskType.HAUL and task.state == TaskState.RESERVED:
+			hauled[task.resource_id] = true
 	for child in debris.get_children():
 		var resource := child as Node3D
-		if resource in excluded or not _loose_resource_available(resource, -1, material_id):
+		if resource in excluded or not _loose_resource_available(resource, -1, material_id) \
+				or hauled.has(resource.get_instance_id()):
 			continue
-		var hauling := false
-		for task in tasks:
-			if task.type == TaskType.HAUL and task.state == TaskState.RESERVED \
-					and task.resource_id == resource.get_instance_id():
-				hauling = true
-				break
-		if hauling: continue
 		var squared: float = Vector3(worker_pos).distance_squared_to(_world.to_local(resource.global_position))
 		candidates.append({"resource": resource, "distance": squared, "ordinal": ordinal})
 		ordinal += 1
@@ -1465,9 +1470,32 @@ func complete_task(task_id: int, owner_id: int = 0) -> bool:
 	return false
 
 
+## To samo pytanie, ale zadawane w każdym kroku przez każdego zajętego pracownika.
+## Cała kolejka potrzebuje jednego przeglądu na krok fizyki; wpis pytającego jest
+## sprawdzany z żywym światem za każdym razem.
+func still_owns_task(task_id: int, owner_id: int) -> bool:
+	var tick := Engine.get_physics_frames()
+	if tick != _reviewed_tick:
+		_reviewed_tick = tick
+		return owns_task(task_id, owner_id)
+	for i in range(tasks.size()):
+		if tasks[i].id == task_id and not _pruning:
+			_pruning = true
+			var changed := _review_task(i)
+			_pruning = false
+			if changed:
+				tasks_changed.emit()
+			break
+	return _is_task_owner(task_id, owner_id)
+
+
 func owns_task(task_id: int, owner_id: int) -> bool:
 	if _prune_stale_tasks():
 		tasks_changed.emit()
+	return _is_task_owner(task_id, owner_id)
+
+
+func _is_task_owner(task_id: int, owner_id: int) -> bool:
 	for task in tasks:
 		if task.id == task_id:
 			return task.state == TaskState.RESERVED and task.owner_id == owner_id and task.get("intent_active", true)
@@ -1629,45 +1657,53 @@ func _prune_stale_tasks() -> bool:
 	_pruning = true
 	var changed := false
 	for i in range(tasks.size() - 1, -1, -1):
-		var task := tasks[i]
-		var valid := is_instance_valid(_world)
-		if task.type == TaskType.MINE:
-			valid = valid and _world.get_voxel_material(task.target_cell) > Catalog.BlockType.AIR
-			if valid and _world.has_method("is_marker_mine_protected"):
-				valid = not _world.is_marker_mine_protected(task.target_cell)
-			if task.has("marker"):
-				var marker := get_marker_for_task(task)
-				valid = valid and marker != null and marker.revision == task.marker_revision
-		elif task.type == TaskType.HAUL:
-			var resource := get_resource(task)
-			valid = valid and resource != null and _warehouse() != null and _warehouse().is_active()
-			if valid:
-				# Upuszczony blok może przesunąć się po zgłoszeniu zadania.
-				task.target_cell = Vector3i(_world.to_local(resource.global_position).floor())
-		elif _needs_resource(task):
-			valid = valid and _work_target_exists(task)
-			if valid and task.type == TaskType.BUILD:
-				valid = task.requirements == Catalog.build_materials(int(_world.get_blueprint_state(task.target_cell).get("id", Catalog.BlockType.AIR)) as Catalog.BlockType)
-			if valid and task.state == TaskState.RESERVED and not task.consumed:
-				if not _has_build_reservation(task) \
-						or not _work_target_ready(task):
-					task.state = TaskState.PENDING
-					task.owner_id = 0
-					_release_stock(task)
-					changed = true
-		elif task.type == TaskType.CHOP_TREE:
-			valid = valid and get_tree_target(task) != null
-			if task.has("marker"):
-				var marker := get_marker_for_task(task)
-				valid = valid and marker != null and marker.revision == task.marker_revision
-		elif task.type == TaskType.DECONSTRUCT:
-			valid = valid and deconstruction_target_matches(task)
-		if not valid:
-			tasks.remove_at(i)
-			_release_marker_task_claim(task)
-			_release_stock(task)
-			changed = true
+		changed = _review_task(i) or changed
 	_pruning = false
+	return changed
+
+
+## Usuwa nieaktualny wpis albo zwalnia rezerwację, której nie da się już wykonać.
+## Zwraca true, gdy kolejka się zmieniła.
+func _review_task(i: int) -> bool:
+	var changed := false
+	var task := tasks[i]
+	var valid := is_instance_valid(_world)
+	if task.type == TaskType.MINE:
+		valid = valid and _world.get_voxel_material(task.target_cell) > Catalog.BlockType.AIR
+		if valid and _world.has_method("is_marker_mine_protected"):
+			valid = not _world.is_marker_mine_protected(task.target_cell)
+		if task.has("marker"):
+			var marker := get_marker_for_task(task)
+			valid = valid and marker != null and marker.revision == task.marker_revision
+	elif task.type == TaskType.HAUL:
+		var resource := get_resource(task)
+		valid = valid and resource != null and _warehouse() != null and _warehouse().is_active()
+		if valid:
+			# Upuszczony blok może przesunąć się po zgłoszeniu zadania.
+			task.target_cell = Vector3i(_world.to_local(resource.global_position).floor())
+	elif _needs_resource(task):
+		valid = valid and _work_target_exists(task)
+		if valid and task.type == TaskType.BUILD:
+			valid = task.requirements == Catalog.build_materials(_world.get_blueprint_type(task.target_cell))
+		if valid and task.state == TaskState.RESERVED and not task.consumed:
+			if not _has_build_reservation(task) \
+					or not _work_target_ready(task):
+				task.state = TaskState.PENDING
+				task.owner_id = 0
+				_release_stock(task)
+				changed = true
+	elif task.type == TaskType.CHOP_TREE:
+		valid = valid and get_tree_target(task) != null
+		if task.has("marker"):
+			var marker := get_marker_for_task(task)
+			valid = valid and marker != null and marker.revision == task.marker_revision
+	elif task.type == TaskType.DECONSTRUCT:
+		valid = valid and deconstruction_target_matches(task)
+	if not valid:
+		tasks.remove_at(i)
+		_release_marker_task_claim(task)
+		_release_stock(task)
+		changed = true
 	return changed
 
 
@@ -1770,6 +1806,13 @@ func _resolve_crafting_dependencies() -> bool:
 	# zamienić ducha ani odtworzonej stacji w działające stare zlecenie.
 	for cell: Vector3i in active_workstations.keys():
 		register_workstation(cell)
+	if active_workstations.is_empty():
+		# Bez ukończonej stacji nic nie wytworzy brakującego składnika. Stan
+		# magazynu odświeżamy tak samo, jak zrobiłby to pełny bilans.
+		var stock := _warehouse()
+		if stock != null and stock.is_active():
+			stock._refresh()
+		return policy_changed
 	var supply := _dependency_supply()
 	var snapshot := tasks.duplicate() # Nie iterujemy po dopisywanej kolejce.
 	# Najpierw odejmujemy składniki już oczekujących partii. Ich produkty

@@ -145,7 +145,8 @@ var _landing_marker: WeakRef
 var _landing_marker_revision := -1
 var _assigned_marker: WeakRef
 var _auto_marker_assignment := false
-var _auto_marker_cooldowns: Dictionary = {}
+var _auto_marker_cooldowns: Dictionary = {} # Entity ID -> simulated_seconds, after which the crew may be joined again.
+var simulated_seconds := 0.0 # Game time of this worker. Decisions must not depend on how fast the computer is.
 var _marker_revision := -1
 var _marker_mine_task_id := -1
 var _marker_spawn_pending := false
@@ -790,6 +791,7 @@ func _begin_segment(next_cell: Vector3i) -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	simulated_seconds += delta
 	if not get_tree().paused and is_alive():
 		_ranged_remaining = maxf(0.0, _ranged_remaining - delta)
 	_traffic_retry = maxf(0.0, _traffic_retry - delta)
@@ -1247,7 +1249,7 @@ func _tick_brain(delta: float) -> void:
 	var marker := assigned_marker()
 	if marker != null and not marker.is_assigned(self):
 		_on_marker_allocation_changed(marker)
-	if not current_task.is_empty() and not _tasks.owns_task(current_task.id, get_instance_id()):
+	if not current_task.is_empty() and not _tasks.still_owns_task(current_task.id, get_instance_id()):
 		abort_task("Cel zniknął albo zadanie zostało anulowane.")
 		return
 	if marker != null and _pathfinder._ordinary_pending: return
@@ -1518,10 +1520,16 @@ func _select_warehouse(from_cell: Vector3i, material_id: Catalog.BlockType = Cat
 		excluded_cell := Vector3i(-1, -1, -1), clear_only := false) -> Vector3i:
 	if material_id == Catalog.BlockType.AIR:
 		material_id = carried_material # AIR represents no cargo / legacy wildcard in previews.
-	var best := Vector3i(-1, -1, -1)
-	var distance := INF
 	var inventory: WarehouseInventory = _world.get_warehouse()
-	for cell: Vector3i in inventory.get_stockpile_cells():
+	var cells := inventory.get_stockpile_cells()
+	var best := WarehouseInventory.SEARCH_NONE
+	# Od palety najbliższej w linii prostej. Kończymy, gdy do żadnej następnej
+	# nie może prowadzić krótsza droga; remis wygrywa wcześniejsza na liście.
+	for code: int in WarehouseInventory.search_order(cells, from_cell):
+		if code >= best:
+			break
+		var index := code & WarehouseInventory.SEARCH_INDEX_MASK
+		var cell := cells[index]
 		if cell == excluded_cell or not inventory.can_accept(cell, material_id):
 			continue
 		if clear_only and not _world.is_stockpile_clear(cell): continue
@@ -1529,11 +1537,10 @@ func _select_warehouse(from_cell: Vector3i, material_id: Catalog.BlockType = Cat
 		if access.x < 0:
 			continue
 		polling_metrics.path_queries += 1
-		var route := _pathfinder.find_path(from_cell, access)
-		if not route.is_empty() and route.size() < distance:
-			distance = route.size()
-			best = cell
-	return best
+		var route := _pathfinder.route_size(from_cell, access)
+		if route > 0:
+			best = mini(best, WarehouseInventory.search_code(route, index))
+	return cells[best & WarehouseInventory.SEARCH_INDEX_MASK] if best != WarehouseInventory.SEARCH_NONE else Vector3i(-1, -1, -1)
 
 
 func _warehouse_access() -> Vector3i:
@@ -1628,7 +1635,6 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1), allow_i
 					candidates.append(cell + Vector3i(x, y, z))
 	var best := Vector3i(-1, -1, -1)
 	var best_warehouse := Vector3i(-1, -1, -1)
-	var best_cost := INF
 	var work_stand_found := false
 	var free_stand_found := false
 	var route_found := false
@@ -1643,10 +1649,11 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1), allow_i
 			if peer == self or peer.state == State.FALLING: continue
 			route_blockers.append(peer.current_cell)
 			if not peer._at_anchor: route_blockers.append(peer._segment_to)
+	var marker: TaskMarker3D = _tasks.get_marker_for_task(task) if task.type == TaskManager.TaskType.MINE else null
+	var stands: Array[Vector3i] = []
+	var costs := PackedFloat64Array()
 	for cell in candidates:
-		if task.type == TaskManager.TaskType.MINE:
-			var marker := _tasks.get_marker_for_task(task)
-			if marker != null and marker.task_type == TaskMarker3D.TaskType.TUNNEL and cell.y != marker.tunnel_floor(): continue
+		if marker != null and marker.task_type == TaskMarker3D.TaskType.TUNNEL and cell.y != marker.tunnel_floor(): continue
 		if not _pathfinder.is_walkable(cell) or not _in_reach(task, cell):
 			continue
 		work_stand_found = true
@@ -1661,20 +1668,28 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1), allow_i
 		if route.is_empty():
 			continue
 		route_found = true
-		var warehouse := Vector3i(-1, -1, -1)
-		if task.type == TaskManager.TaskType.HAUL and not task.get("build_pickup", false):
-			var hauling_resource := _tasks.get_resource(task)
-			warehouse = _select_warehouse(cell, int(hauling_resource.material_id) as Catalog.BlockType)
-			if warehouse.x < 0:
-				continue # Nie podnosimy celowo ładunku bez drogi do magazynu.
 		var cost := 0.0
 		for i in range(1, route.size()):
 			cost += Vector3(route[i]).distance_to(Vector3(route[i - 1]))
-		if cost < best_cost:
-			if task.type == TaskManager.TaskType.BUILD and task.has("id") and not _build_exit_available(task, cell, start): continue
-			best_cost = cost
-			best = cell
-			best_warehouse = warehouse
+		stands.append(cell)
+		costs.append(cost)
+	# Od najkrótszego dojścia. Drogę do palety i wyjście z budowy sprawdzamy więc
+	# dopiero dla stanowiska, które wygrywa, a nie dla każdego pola dookoła celu.
+	while best.x < 0:
+		var nearest := -1
+		for index in range(costs.size()):
+			if costs[index] < (costs[nearest] if nearest >= 0 else INF): nearest = index
+		if nearest < 0: break
+		if task.type == TaskManager.TaskType.HAUL and not task.get("build_pickup", false):
+			var hauling_resource := _tasks.get_resource(task)
+			best_warehouse = _select_warehouse(stands[nearest], int(hauling_resource.material_id) as Catalog.BlockType)
+			if best_warehouse.x < 0:
+				costs[nearest] = INF
+				continue # Nie podnosimy celowo ładunku bez drogi do magazynu.
+		if task.type == TaskManager.TaskType.BUILD and task.has("id") and not _build_exit_available(task, stands[nearest], start):
+			costs[nearest] = INF
+			continue
+		best = stands[nearest]
 	if best_warehouse.x >= 0:
 		_warehouse = best_warehouse
 	if task.type == TaskManager.TaskType.BUILD and task.has("id"):
@@ -1684,7 +1699,7 @@ func _find_approach(task: Dictionary, from_cell := Vector3i(-1, -1, -1), allow_i
 			_build_access_failure = {"task": task.id, "target": task.target_cell,
 				"construction": _world.get_construction_id(task.target_cell, true),
 				"graph": _pathfinder.graph_revision, "occupancy": _pathfinder.occupancy_revision,
-				"actor_cell": current_cell, "at": Time.get_ticks_msec(),
+				"actor_cell": current_cell, "at": simulated_seconds,
 				"code": "STAND" if not work_stand_found else ("TRAFFIC" if not free_stand_found else ("ROUTE" if not route_found else "EXIT"))}
 	return best
 
@@ -1693,7 +1708,7 @@ func build_access_reason() -> String:
 	var evidence := _build_access_failure
 	if evidence.is_empty() or _pathfinder._ordinary_pending or evidence.actor_cell != current_cell \
 			or evidence.graph != _pathfinder.graph_revision or evidence.occupancy != _pathfinder.occupancy_revision \
-			or Time.get_ticks_msec() - int(evidence.at) > 5000 \
+			or simulated_seconds - float(evidence.at) > 5.0 \
 			or _world.get_construction_id(evidence.target, true) != int(evidence.construction): return ""
 	var pending := false
 	for task: Dictionary in _tasks.tasks:

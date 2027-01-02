@@ -2,8 +2,10 @@ extends RefCounted
 ## Owns immutable data snapshots and publishes a single result under a mutex.
 ## WorkerThreadPool bookkeeping/waits belong to the caller, on the main thread.
 
-const Integrity = preload("res://scripts/world/structural_integrity_manager.gd")
+const SupportState = preload("res://scripts/world/voxel_support_state.gd")
 var elapsed_usec := 0
+var support_state: RefCounted # Po run(): punkt wyjścia następnego sprawdzenia.
+var _previous: RefCounted
 var _voxels := PackedByteArray()
 var _support_cells: Array[Vector3i] = []
 var _ground_support := true
@@ -13,19 +15,23 @@ var _complete := false
 var _mutex := Mutex.new()
 
 
-func _init(voxels: PackedByteArray, support_cells: Array[Vector3i], ground_support: bool, required_objects: Array = []) -> void:
+func _init(voxels: PackedByteArray, support_cells: Array[Vector3i], ground_support: bool,
+		required_objects: Array = [], previous: RefCounted = null) -> void:
 	_voxels = voxels.duplicate()
 	_support_cells.assign(support_cells)
 	_ground_support = ground_support
 	_required_objects = required_objects.duplicate(true)
+	_previous = previous
 
 
 func run() -> void:
 	var started := Time.get_ticks_usec()
-	var detached := Integrity.compute_detached(_voxels, _support_cells, _ground_support, _required_objects)
+	var state := SupportState.check(_voxels, _support_cells, _ground_support, _required_objects, _previous)
 	_mutex.lock()
-	_result = detached
-	elapsed_usec = Time.get_ticks_usec() - started
+	support_state = state
+	_previous = null
+	_result = state.detached
+	elapsed_usec = maxi(1, Time.get_ticks_usec() - started)
 	_complete = true
 	_mutex.unlock()
 

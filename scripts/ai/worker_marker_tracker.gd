@@ -241,7 +241,7 @@ static func claim_marker_work(worker: WorkerAI) -> void:
 				worker._return_idle("Kopalnia wykopana. Wracam do ogólnej kolejki.")
 				return
 			if worker._auto_marker_assignment and (marker.task_type != TaskMarker3D.TaskType.TUNNEL or not marker._tunnel_scan.has(worker.get_instance_id())):
-				worker._auto_marker_cooldowns[worker._world.get_entity_id(marker)] = Time.get_ticks_msec() + 5000
+				worker._auto_marker_cooldowns[worker._world.get_entity_id(marker)] = worker.simulated_seconds + 5.0
 				release_marker_assignment(worker)
 				worker._return_idle("Strefa czeka na nowe cele. Wracam do ogólnej kolejki.")
 				return
@@ -272,7 +272,7 @@ static func claim_marker_work(worker: WorkerAI) -> void:
 
 static func release_unreachable_marker(worker: WorkerAI) -> void:
 	if worker._auto_marker_assignment and assigned_marker(worker) != null:
-		worker._auto_marker_cooldowns[worker._world.get_entity_id(assigned_marker(worker))] = Time.get_ticks_msec() + 5000
+		worker._auto_marker_cooldowns[worker._world.get_entity_id(assigned_marker(worker))] = worker.simulated_seconds + 5.0
 	cancel_marker_step(worker)
 	release_marker_assignment(worker)
 	worker._return_idle("Najwyższa warstwa kopalni jest niedostępna. Zwalniam przydział do flagi.")

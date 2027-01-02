@@ -58,6 +58,7 @@ const DustScene := preload("res://scenes/voxel_dust.tscn")
 const ChunkMesher = preload("res://scripts/world/voxel_chunk_mesher.gd")
 const ChunkJob = preload("res://scripts/world/voxel_chunk_job.gd")
 const IntegrityJob = preload("res://scripts/world/voxel_integrity_job.gd")
+const SupportState = preload("res://scripts/world/voxel_support_state.gd")
 const GenerationJob = preload("res://scripts/world/voxel_generation_job.gd")
 const SIZE_X := Integrity.SIZE_X
 const SIZE_Y := Integrity.SIZE_Y
@@ -68,6 +69,7 @@ const VOLUME := Integrity.VOLUME
 const RENDER_CHUNK_SIZE := 16
 const STARTING_CIVILIANS := 4
 const ISLAND_TERRACE_HEIGHT := GenerationJob.ISLAND_TERRACE_HEIGHT
+const STORED_ITEM_REACH := 1.0 # Żadna bryła surowca nie sięga dalej od swojego środka.
 const NO_BUILD_HIT := Vector3i(-999, -999, -999)
 
 @export_enum("Tower", "Solid chunk", "Stairs + Worker", "Mine + Haul + Build", "Siege + Crystal", "Knight + Combat", "Builder sandbox", "Floating island") var preset := 0
@@ -189,6 +191,7 @@ var _integrity_epoch := 0
 var _integrity_revision := 0
 var _integrity_requested := false
 var _integrity_job: Dictionary = {}
+var _support_state: RefCounted # Ostatnie sprawdzenie; następne bada tylko zmiany od niego.
 var _integrity_upload: Dictionary = {}
 var _retired_integrity_jobs: Array[Dictionary] = []
 var last_navigation_update_usec := 0
@@ -753,10 +756,7 @@ func _generate_surface_ore() -> void:
 
 
 func _top_cell(x: int, z: int) -> Vector3i:
-	for y in range(SIZE_Y - 2, 0, -1):
-		if get_voxel_material(Vector3i(x, y, z)) != Blocks.BlockType.AIR:
-			return Vector3i(x, y, z)
-	return Vector3i(-1, -1, -1)
+	return Integrity.top_cell(voxels, x, z)
 
 
 func _spawn_island_trees() -> void:
@@ -765,9 +765,10 @@ func _spawn_island_trees() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = last_island_seed ^ 0x51f03
 	_resetting_environment = true # Jedna aktualizacja maski po całym generowaniu.
+	var tops := Integrity.top_cells(voxels)
 	for z in range(1, SIZE_Z - 1):
 		for x in range(1, SIZE_X - 1):
-			var top := _top_cell(x, z)
+			var top := tops[x + SIZE_X * z]
 			# Najwyższy voxel złoża ma typ ORE, więc drzewo nie powstanie na rudzie.
 			if get_voxel_material(top) == Blocks.BlockType.DIRT and rng.randf() < tree_probability:
 				spawn_tree(top)
@@ -915,7 +916,11 @@ func _sync_tree_navigation() -> void:
 	_pathfinder.set_tree_occupancy(cells)
 
 
-func _prune_trees() -> void:
+func _prune_trees(changed_cells: Array[Vector3i]) -> void:
+	# Drzewo upada tylko razem z polem, na którym stoi. Bez takiej zmiany nie
+	# przeglądamy całego lasu ani nie przeliczamy jego maski w nawigacji.
+	if not changed_cells.any(func(cell: Vector3i) -> bool: return _trees.has(cell)):
+		return
 	_resetting_environment = true
 	for cell: Vector3i in _trees.keys():
 		var tree := tree_at(cell)
@@ -1178,9 +1183,9 @@ func _begin_collapse(changed_cells: Array[Vector3i]) -> void:
 		last_integrity_usec = Time.get_ticks_usec() - integrity_started
 		_rebuild_static(changed_cells)
 		return
-	var detached := Integrity.compute_detached(voxels, _integrity.anchors, _integrity.use_ground, _required_support_objects())
+	_support_state = SupportState.check(voxels, _integrity.anchors, _integrity.use_ground, _required_support_objects(), _support_state)
 	last_integrity_usec = Time.get_ticks_usec() - integrity_started
-	_transfer_detached(detached, changed_cells)
+	_transfer_detached(_support_state.detached, changed_cells)
 	# Odczyt może naprawić odłączone voxele przez BFS. Mimo niepustej listy
 	# odłączeń przebudowujemy wtedy CAŁY świat przed spawnem zapisanych ciał.
 	if _resetting_environment:
@@ -1193,13 +1198,14 @@ func _notify_grid_changed(changed_cells: Array[Vector3i]) -> void:
 	_tasks.invalidate_mine_cells(changed_cells)
 	_tasks.invalidate_deconstruct_cells(changed_cells)
 	_tasks.invalidate_craft_cells(changed_cells)
-	_prune_blueprints()
+	if _touches_blueprint(changed_cells):
+		_prune_blueprints()
 	# Nawigacja/interrupt jest natychmiastowy dla edycji gracza. Wynik BFS
 	# publikuje drugi, lokalny update dla odłączonych części wyspy.
 	var navigation_started := Time.get_ticks_usec()
 	_pathfinder.update_cells(voxels, changed_cells)
 	last_navigation_update_usec = Time.get_ticks_usec() - navigation_started
-	_prune_trees()
+	_prune_trees(changed_cells)
 	_crystal.notify_world_changed()
 
 
@@ -1232,13 +1238,18 @@ func _transfer_detached(detached: Array[Vector3i], changed_cells: Array[Vector3i
 
 func _required_support_objects() -> Array:
 	var objects: Array = []
-	var anchors: Array = block_states.keys()
+	var anchors: Array[Vector3i] = []
+	var needs_all: Dictionary = {} # Katalog pytamy raz na typ, a nie raz na każdy postawiony klocek.
+	for anchor: Vector3i in block_states:
+		var type: int = block_states[anchor].id
+		if not needs_all.has(type):
+			needs_all[type] = not Blocks.required_support_cells(type as Blocks.BlockType).is_empty()
+		if needs_all[type]: anchors.append(anchor)
 	anchors.sort()
-	for anchor: Vector3i in anchors:
+	for anchor in anchors:
 		var state: Dictionary = block_states[anchor]
 		var id := state.id as Blocks.BlockType
 		var required := Blocks.required_support_cells(id, int(state.rotation))
-		if required.is_empty(): continue
 		var contacts: Array[Vector3i] = []
 		for offset: Vector3i in required: contacts.append(anchor + offset)
 		objects.append({"cells": _footprint(anchor, id, int(state.rotation)), "required": contacts})
@@ -1251,7 +1262,7 @@ func _kick_integrity_job() -> void:
 		return # Najwyżej jeden BFS, także po resetach; edycje się scalają.
 	_integrity_requested = false
 	_integrity_revision += 1
-	var job := IntegrityJob.new(voxels, _integrity.anchors, _integrity.use_ground, _required_support_objects())
+	var job := IntegrityJob.new(voxels, _integrity.anchors, _integrity.use_ground, _required_support_objects(), _support_state)
 	var task_id := WorkerThreadPool.add_task(job.run, false, "Voxel integrity")
 	_integrity_job = {"id": task_id, "job": job,
 		"epoch": _integrity_epoch, "revision": _integrity_revision}
@@ -1267,6 +1278,7 @@ func _poll_integrity_job() -> void:
 func _collect_integrity_result() -> void:
 	_integrity_upload = _integrity_job
 	_integrity_job = {}
+	_support_state = _integrity_upload.job.support_state
 	_integrity_upload.result = _integrity_upload.job.take_result()
 	_apply_integrity_result.call_deferred(_integrity_upload.epoch, _integrity_upload.revision)
 
@@ -1985,6 +1997,11 @@ func get_block_cells(cell: Vector3i) -> Array[Vector3i]:
 	return _footprint(state.anchor, state.id as Blocks.BlockType, state.rotation)
 
 
+func get_blueprint_type(cell: Vector3i) -> Blocks.BlockType:
+	var state: Dictionary = blueprint_states.get(_blueprint_owners.get(cell, cell), {})
+	return state.get("id", Blocks.BlockType.AIR)
+
+
 func get_blueprint_state(cell: Vector3i) -> Dictionary:
 	var anchor: Vector3i = _blueprint_owners.get(cell, cell)
 	return blueprint_states.get(anchor, {}).duplicate()
@@ -2321,12 +2338,15 @@ func is_build_ready(cell: Vector3i) -> bool:
 		if not Integrity.contains(occupied) or (preset == 7 and occupied.y == 0) \
 				or get_voxel_material(occupied) != Blocks.BlockType.AIR or _sample(pending_voxels, occupied) != Blocks.BlockType.AIR:
 			return false
-	if _blueprint_intersects_stored_stock(cell, state):
-		return false # Projekt czeka na odebranie zamrożonego stosu, bez zużycia kosztu.
 	# Kolejność fizycznej budowy: ANY rzeczywista podpora dolna lub boczna.
 	# Ghosty umożliwiają planowanie, lecz nie odblokowują fizycznego commit:
 	# kolejne przęsło czeka na ukończenie poprzedniego i dojście pracownika.
-	return not get_blueprint_support_cells(cell).is_empty()
+	# To pytanie jest pierwsze, bo większość dużego projektu czeka na niższe
+	# piętra i nie musi wtedy przeglądać wszystkich składowanych surowców.
+	if get_blueprint_support_cells(cell).is_empty():
+		return false
+	# Projekt czeka też na odebranie zamrożonego stosu, bez zużycia kosztu.
+	return not _blueprint_intersects_stored_stock(cell, state)
 
 
 func _blueprint_intersects_stored_stock(anchor: Vector3i, state: Dictionary) -> bool:
@@ -2337,12 +2357,19 @@ func _blueprint_intersects_stored_stock(anchor: Vector3i, state: Dictionary) -> 
 	var construction: Array[AABB] = []
 	for box: AABB in Blocks.geometry_boxes(state.id as Blocks.BlockType):
 		construction.append(placement * box)
+	if construction.is_empty():
+		return false
+	var reach := construction[0]
+	for box in construction: reach = reach.merge(box)
+	reach = reach.grow(STORED_ITEM_REACH)
 	for child in _debris_root.get_children():
 		var body := child as Node3D
 		if body == null or not body.is_inside_tree() or body.is_queued_for_deletion() \
 				or body.picked_up or not body.stored or not body.freeze:
 			continue # Luźny gruz zachowuje wcześniejsze zachowanie fizyki.
 		var center := to_local(body.global_position)
+		if not reach.has_point(center):
+			continue
 		var half := _warehouse._body_half_extents(body)
 		# Dotknięcie powierzchni jest dozwolone, przecięcie brył już nie.
 		var stock_bounds := AABB(center - half + Vector3.ONE * 0.0001,
@@ -3050,6 +3077,21 @@ func _crystal_occupies(cell: Vector3i) -> bool:
 		and (cell == _crystal.cell + Vector3i.UP or cell == _crystal.cell + Vector3i.UP * 2)
 
 
+func _touches_blueprint(changed_cells: Array[Vector3i]) -> bool:
+	# Każdy przyjęty projekt miał podporę, a styki podpór dotykają jego obrysu.
+	# Stracić ją może więc tylko plan sąsiadujący ze zmienionym polem oraz plany,
+	# które od niego zależą.
+	if blueprint_states.is_empty():
+		return false
+	for cell in changed_cells:
+		if _blueprint_owners.has(cell):
+			return true
+		for direction: Vector3i in Integrity.NEIGHBORS:
+			if _blueprint_owners.has(cell + direction):
+				return true
+	return false
+
+
 func _prune_blueprints() -> void:
 	# Jeden BFS obejmuje pionowe kolumny, poziome mosty i całe prefaby.
 	# Po zerwaniu ostatniego realnego połączenia cykl duchów nie może sam
@@ -3328,6 +3370,7 @@ func _queue_chunk_key(key: Vector3i) -> void:
 
 
 func _kick_chunk_jobs() -> void:
+	var rotations: Dictionary = {}
 	for key: Vector3i in _chunk_dirty.keys():
 		if _chunk_jobs.size() + _retired_chunk_jobs.size() >= max_chunk_jobs:
 			break
@@ -3335,7 +3378,12 @@ func _kick_chunk_jobs() -> void:
 			continue
 		var job := ChunkJob.new()
 		job.data = pending_voxels.duplicate() if key == PENDING_PREVIEW_KEY else voxels.duplicate()
-		job.rotations = _snapshot_rotations(key == PENDING_PREVIEW_KEY)
+		if key == PENDING_PREVIEW_KEY:
+			job.rotations = _snapshot_rotations(true)
+		else:
+			# Zadania tylko czytają ten słownik, więc jeden wystarcza dla wszystkich.
+			if rotations.is_empty(): rotations = _snapshot_rotations(false)
+			job.rotations = rotations
 		job.special_arrays = _snapshot_special_arrays()
 		job.render_only = key == PENDING_PREVIEW_KEY
 		if not job.render_only:

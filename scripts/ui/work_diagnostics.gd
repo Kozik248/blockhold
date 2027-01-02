@@ -21,10 +21,11 @@ static func capture(manager: TaskManager) -> Dictionary:
 					capacity = true
 					break
 			snapshot.capacity[material_index] = capacity
+	var reserved := warehouse._reserved_bodies()
 	for body: Node3D in warehouse._stock:
 		if not is_instance_valid(body) or body.is_queued_for_deletion() or not body.get("stored") or body.get("picked_up"):
 			continue
-		if body.get("sleeping") and not warehouse._is_reserved(body):
+		if body.get("sleeping") and not reserved.has(body):
 			_add(snapshot.stored, int(body.get("material_id")))
 	var debris := world.get_node_or_null("Debris")
 	var hauling: Dictionary = {}

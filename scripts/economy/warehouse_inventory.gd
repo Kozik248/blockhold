@@ -14,6 +14,12 @@ const INVALID_CELL := Vector3i(-1, -1, -1)
 const MAX_STACK_SIZE := 4
 const STACK_GAP := 0.01
 const STACK_HEIGHT := MAX_STACK_SIZE * (0.4 + STACK_GAP)
+const ITEM_REACH := 1.0 # Żadna bryła surowca nie sięga dalej od swojego środka.
+# Kolejność szukania w jednej liczbie: najmniejsza możliwa długość trasy nad
+# numerem na liście. Mniejsza liczba wygrywa, także przy równych trasach.
+const SEARCH_INDEX_BITS := 32
+const SEARCH_INDEX_MASK := (1 << SEARCH_INDEX_BITS) - 1
+const SEARCH_NONE := 0x7fffffffffffffff
 
 # cell -> {stored_type: DebrisBlock.ResourceType (-1 pusty),
 #          current_count: int, items: Array[Node3D]}.
@@ -96,17 +102,24 @@ func set_stockpile_cells(cells: Array[Vector3i]) -> void:
 func get_stockpile_cells() -> Array[Vector3i]:
 	var result: Array[Vector3i] = []
 	for cell in _stockpile_cells:
-		if is_instance_valid(_world) and _world.get_voxel_material(cell) == Catalog.BlockType.STOCKPILE:
+		if _is_pallet(cell):
 			result.append(cell)
 	return result
 
 
+func _is_pallet(cell: Vector3i) -> bool:
+	return is_instance_valid(_world) and _world.get_voxel_material(cell) == Catalog.BlockType.STOCKPILE
+
+
 func is_active() -> bool:
-	return not get_stockpile_cells().is_empty()
+	for cell in _stockpile_cells:
+		if _is_pallet(cell):
+			return true
+	return false
 
 
 func has_stockpile(cell: Vector3i) -> bool:
-	return cell in get_stockpile_cells()
+	return _is_pallet(cell) and cell in _stockpile_cells
 
 
 func get_reserved_resource(task_id: int) -> Node3D:
@@ -151,14 +164,8 @@ func reserve(task_id: int, from_cell := Vector3i(-1, -1, -1), material_id: Catal
 	if _reservations.has(task_id):
 		var existing := _reservations[task_id].get_ref() as Node3D
 		return existing != null and (material_id == Catalog.BlockType.AIR or existing.material_id == material_id)
-	var best: Node3D
-	var best_cost := INF
-	for body in _stock:
-		if body.sleeping and not _is_reserved(body) and (material_id == Catalog.BlockType.AIR or body.material_id == material_id):
-			var cost := _pickup_cost(body, from_cell)
-			if cost < best_cost:
-				best_cost = cost
-				best = body
+	var free := _free_stock(material_id, _reserved_bodies())
+	var best := _nearest(free, _pickup_order(free, from_cell), from_cell, {}, {})
 	if best == null:
 		return false
 	_reservations[task_id] = weakref(best)
@@ -191,33 +198,27 @@ func reserve_batch(task_id: int, materials: Array[int], from_cell := INVALID_CEL
 	# Reject incomplete physical batches before doing any A* pickup queries.
 	# This is only a necessary quantity check; complete batches still use the
 	# same reachability, nearest-body ordering and atomic token transaction.
-	var available: Dictionary = {}
-	for body: Node3D in _stock:
-		if body.sleeping and not _is_reserved(body):
-			var material := int(body.material_id)
-			available[material] = int(available.get(material,0)) + 1
+	var reserved := _reserved_bodies()
+	var free: Dictionary = {} # Materiał -> swobodne sztuki w kolejności zapasu.
+	var needed: Dictionary = {}
 	for material: int in materials:
-		var count := int(available.get(material,0))
-		if count <= 0: return result
-		available[material] = count - 1
+		if not free.has(material):
+			free[material] = _free_stock(material as Catalog.BlockType, reserved)
+		needed[material] = int(needed.get(material, 0)) + 1
+		if needed[material] > free[material].size(): return result
 	var selected: Array[Node3D] = []
 	# Selection has no yield or stock mutation. Costs belong to this atomic
 	# attempt only; the next call always starts with a fresh body-cost map.
+	var taken: Dictionary = {}
 	var pickup_costs: Dictionary = {}
+	var orders: Dictionary = {}
 	for material in materials:
-		var best: Node3D
-		var best_cost := INF
-		for body in _stock:
-			if not body.sleeping or _is_reserved(body) or body in selected or body.material_id != material:
-				continue
-			var id := body.get_instance_id()
-			if not pickup_costs.has(id): pickup_costs[id] = _pickup_cost(body, from_cell)
-			var cost := float(pickup_costs[id])
-			if cost < best_cost:
-				best = body
-				best_cost = cost
+		if not orders.has(material):
+			orders[material] = _pickup_order(free[material], from_cell)
+		var best := _nearest(free[material], orders[material], from_cell, taken, pickup_costs)
 		if best == null:
 			return result
+		taken[best] = true
 		selected.append(best)
 	for body in selected:
 		var token := task_id if materials.size() == 1 else _next_batch_token
@@ -423,12 +424,19 @@ func _drop_position_at(cell: Vector3i, material_id: Catalog.BlockType = Catalog.
 		return Vector3.INF
 	# Luźny gruz nie jest zapasem magazynu, lecz również zajmuje miejsce.
 	# Nie przestawiamy stosu na bok ani nie omijamy zatkanego dolnego slotu.
+	var to_world_space := _world.global_transform.affine_inverse()
+	var reach := half + Vector3.ONE * ITEM_REACH
 	for child in _debris_root.get_children():
 		var body := child as Node3D
-		if body == null or body == ignored_body or body in stack.items \
-				or not body.is_inside_tree() or body.is_queued_for_deletion() or body.get("picked_up"):
+		if body == null or not body.is_inside_tree():
 			continue
-		var point := _world.to_local(body.global_position)
+		# Prawie wszystkie bryły leżą daleko; odpadają po jednym porównaniu.
+		var point := to_world_space * body.global_position
+		if absf(point.x - candidate.x) >= reach.x or absf(point.z - candidate.z) >= reach.z \
+				or absf(point.y - candidate.y) >= reach.y:
+			continue
+		if body == ignored_body or body in stack.items or body.is_queued_for_deletion() or body.get("picked_up"):
+			continue
 		var limit := _body_half_extents(body) + half - Vector3.ONE * 0.001
 		if absf(point.x - candidate.x) < limit.x and absf(point.z - candidate.z) < limit.z \
 				and absf(point.y - candidate.y) < limit.y:
@@ -480,6 +488,10 @@ func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D 
 	var navigation := _world.get_node_or_null("VoxelPathfinder") as VoxelPathfinder
 	if navigation == null or not has_stockpile(stockpile):
 		return INVALID_CELL
+	# Wspólne dla wszystkich stron palety: konkretna sztuka albo wolne miejsce.
+	var target := _hand_target(stockpile, resource, material_id)
+	if not target.is_finite():
+		return INVALID_CELL
 	var best := INVALID_CELL
 	var best_cost := INF
 	var best_occupied := false
@@ -487,16 +499,16 @@ func get_access_cell(stockpile: Vector3i, from_cell: Vector3i, resource: Node3D 
 	for direction: Vector3i in VoxelPathfinder.CARDINAL:
 		for dy in range(-2, 2):
 			var stand := stockpile + direction + Vector3i.UP * dy
-			if not can_access_from(stockpile, stand, resource, material_id):
+			if not navigation.is_walkable(stand) or not _hand_reaches(navigation, stand, target):
 				continue
 			if worker != null and not _world.worker_traffic.stand_available(worker, stand): continue
-			var route := navigation.find_path(from_cell, stand)
-			if route.is_empty(): continue
+			var route := navigation.route_size(from_cell, stand)
+			if route == 0: continue
 			# Prefer a free face. Keep a yielding civilian as fallback in tight aisles.
 			var occupied := worker != null and _world.worker_traffic.blocker(worker, stand) != null
-			if best == INVALID_CELL or (best_occupied and not occupied) or (occupied == best_occupied and route.size() < best_cost):
+			if best == INVALID_CELL or (best_occupied and not occupied) or (occupied == best_occupied and route < best_cost):
 				best_occupied = occupied
-				best_cost = route.size()
+				best_cost = route
 				best = stand
 	return best
 
@@ -508,16 +520,21 @@ func can_access_from(stockpile: Vector3i, stand: Vector3i, resource: Node3D = nu
 	var offset := stand - stockpile
 	if absi(offset.x) + absi(offset.z) != 1:
 		return false
-	var target: Vector3
+	var target := _hand_target(stockpile, resource, material_id)
+	return target.is_finite() and _hand_reaches(navigation, stand, target)
+
+
+func _hand_target(stockpile: Vector3i, resource: Node3D, material_id: Catalog.BlockType) -> Vector3:
+	# Leżąca tu sztuka albo miejsce na następną; INF, gdy nie ma ani jednego.
 	if resource != null:
 		if not is_instance_valid(resource) or _stockpile_for(resource) != stockpile:
-			return false
-		target = _world.to_local(resource.global_position)
-	else:
-		var drop := _drop_position_at(stockpile, material_id)
-		if not drop.is_finite():
-			return false
-		target = _world.to_local(drop)
+			return Vector3.INF
+		return _world.to_local(resource.global_position)
+	var drop := _drop_position_at(stockpile, material_id)
+	return _world.to_local(drop) if drop.is_finite() else Vector3.INF
+
+
+func _hand_reaches(navigation: VoxelPathfinder, stand: Vector3i, target: Vector3) -> bool:
 	var hand := navigation.surface_position(stand) + Vector3.UP * 0.85
 	if hand.distance_to(target) > 2.0:
 		return false
@@ -535,9 +552,18 @@ func can_access_from(stockpile: Vector3i, stand: Vector3i, resource: Node3D = nu
 
 func _clear_reach_segment(start: Vector3, finish: Vector3) -> bool:
 	var steps := maxi(1, ceili(start.distance_to(finish) / 0.05))
+	# Kolejne próbki leżą zwykle w tym samym polu, więc jego bryły bierzemy raz.
+	var inside := INVALID_CELL
+	var boxes: Array[AABB] = []
 	for i in range(1, steps + 1):
-		if _world.is_solid_at(start.lerp(finish, float(i) / steps)):
-			return false
+		var point := start.lerp(finish, float(i) / steps)
+		var cell := Vector3i(point.floor())
+		if cell != inside:
+			inside = cell
+			boxes = _world.get_cell_collision_boxes(cell)
+		for box in boxes:
+			if box.has_point(point):
+				return false
 	return true
 
 
@@ -670,11 +696,15 @@ func _repack(cell: Vector3i, items: Array) -> void:
 
 
 func _stockpile_for(body: Node3D) -> Vector3i:
-	var best := INVALID_CELL
-	for cell in get_stockpile_cells():
-		if _inside_stockpile(body, cell) and cell.y > best.y:
-			best = cell
-	return best
+	# Stos stoi w kolumnie swojej palety i sięga najwyżej STACK_HEIGHT nad nią.
+	# Pytamy więc o kilka pól pod bryłą, od góry, zamiast o wszystkie palety.
+	var above := Vector3i(_world.to_local(body.global_position).floor()) + Vector3i.UP
+	for depth in range(ceili(STACK_HEIGHT) + 3):
+		var cell := above - Vector3i.UP * depth
+		if _world.get_voxel_material(cell) == Catalog.BlockType.STOCKPILE \
+				and cell in _stockpile_cells and _inside_stockpile(body, cell):
+			return cell
+	return INVALID_CELL
 
 
 func _inside_stockpile(body: Node3D, cell: Vector3i) -> bool:
@@ -755,20 +785,82 @@ func _surface_center(cell: Vector3i) -> Vector3:
 	return Vector3(cell) + Vector3(0.5, Catalog.STOCKPILE_HEIGHT, 0.5)
 
 
-func _is_reserved(body: Node3D) -> bool:
+func _reserved_bodies() -> Dictionary:
+	var bodies: Dictionary = {}
 	for reference: WeakRef in _reservations.values():
-		if reference.get_ref() == body:
-			return true
-	return false
+		var body := reference.get_ref() as Node3D
+		if body != null:
+			bodies[body] = true
+	return bodies
+
+
+func _free_stock(material_id: Catalog.BlockType, reserved: Dictionary) -> Array[Node3D]:
+	var free: Array[Node3D] = []
+	for body in _stock:
+		if body.sleeping and (material_id == Catalog.BlockType.AIR or body.material_id == material_id) and not reserved.has(body):
+			free.append(body)
+	return free
 
 
 func _count_available(from_cell := Vector3i(-1, -1, -1), material_id: Catalog.BlockType = Catalog.BlockType.AIR) -> int:
-	var count := 0
-	for body in _stock:
-		if body.sleeping and not _is_reserved(body) and (material_id == Catalog.BlockType.AIR or body.material_id == material_id) \
-				and _pickup_cost(body, from_cell) < INF:
-			count += 1
-	return count
+	var free := _free_stock(material_id, _reserved_bodies())
+	if from_cell == INVALID_CELL:
+		return free.size()
+	return free.reduce(func(count: int, body: Node3D) -> int: return count + int(_pickup_cost(body, from_cell) < INF), 0)
+
+
+static func search_order(columns: Array[Vector3i], from_cell: Vector3i) -> PackedInt64Array:
+	# Przy palecie stajemy na sąsiednim polu, a jeden krok trasy, także skok przez
+	# szczelinę, przesuwa najwyżej o dwa pola. Krótsza trasa nie istnieje.
+	var order := PackedInt64Array()
+	order.resize(columns.size())
+	for index in range(columns.size()):
+		var offset := columns[index] - from_cell
+		var shortest := 1 + maxi(0, absi(offset.x) + absi(offset.z)) / 2
+		order[index] = search_code(shortest, index)
+	order.sort()
+	return order
+
+
+static func search_code(route: int, index: int) -> int:
+	return (route << SEARCH_INDEX_BITS) | index
+
+
+func _pickup_order(bodies: Array[Node3D], from_cell: Vector3i) -> PackedInt64Array:
+	var columns: Array[Vector3i] = []
+	if _measures_routes(from_cell):
+		for body in bodies:
+			columns.append(Vector3i(_world.to_local(body.global_position).floor()))
+		return search_order(columns, from_cell)
+	return PackedInt64Array(range(bodies.size())) # Wszystkie koszty są równe.
+
+
+func _nearest(bodies: Array[Node3D], order: PackedInt64Array, from_cell: Vector3i, taken: Dictionary, costs: Dictionary) -> Node3D:
+	# Ten sam wybór co przy policzeniu trasy do każdej sztuki: najkrótsza droga,
+	# a przy remisie wcześniejsza pozycja zapasu. Pytamy od najbliższej kolumny
+	# i kończymy, gdy żadna z pozostałych nie może już wygrać.
+	var best := SEARCH_NONE
+	for code in order:
+		if code >= best:
+			break
+		var index := code & SEARCH_INDEX_MASK
+		var body := bodies[index]
+		if taken.has(body):
+			continue
+		if not costs.has(body):
+			costs[body] = _pickup_cost(body, from_cell)
+		if costs[body] < INF:
+			best = mini(best, search_code(int(costs[body]), index))
+	return bodies[best & SEARCH_INDEX_MASK] if best != SEARCH_NONE else null
+
+
+func _measures_routes(from_cell: Vector3i) -> bool:
+	# UI counts do not depend on a particular worker. Legacy callers use a task
+	# coordinate, which may not be a standing cell.
+	if from_cell == INVALID_CELL:
+		return false
+	var navigation := _world.get_node_or_null("VoxelPathfinder") as VoxelPathfinder
+	return navigation == null or navigation.is_walkable(from_cell)
 
 
 func _pickup_cost(body: Node3D, from_cell: Vector3i) -> float:
@@ -780,8 +872,18 @@ func _pickup_cost(body: Node3D, from_cell: Vector3i) -> float:
 	# Legacy callers use a task coordinate, which may not be a standing cell.
 	if not navigation.is_walkable(from_cell):
 		return 0.0
+	# Długość trasy do get_access_cell(): najkrótsza z dostępnych stron palety.
 	var depot := _stockpile_for(body)
-	var access := get_access_cell(depot, from_cell, body)
-	if access == INVALID_CELL:
+	if depot == INVALID_CELL:
 		return INF
-	return navigation.find_path(from_cell, access).size()
+	var target := _world.to_local(body.global_position)
+	var best := INF
+	for direction: Vector3i in VoxelPathfinder.CARDINAL:
+		for dy in range(-2, 2):
+			var stand := depot + direction + Vector3i.UP * dy
+			if not navigation.is_walkable(stand):
+				continue
+			var route := navigation.route_size(from_cell, stand)
+			if route > 0 and route < best and _hand_reaches(navigation, stand, target):
+				best = route
+	return best

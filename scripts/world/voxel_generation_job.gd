@@ -103,19 +103,14 @@ func _generate_island_thread() -> void:
 		for height in range(1, 4):
 			tree_occupancy[support + Vector3i.UP * height] = true
 	for support in fiber_cells: tree_occupancy[support+Vector3i.UP] = true
-	var layer := SIZE_X * SIZE_Z
-	for y in range(SIZE_Y):
-		if is_cancelled():
-			return
-		for id in range(y * layer, (y + 1) * layer):
-			if voxels[id] == Blocks.BlockType.AIR:
-				continue
-			solid_ids[id] = true
-			if y + 2 >= SIZE_Y or voxels[id + layer] != Blocks.BlockType.AIR or voxels[id + 2 * layer] != Blocks.BlockType.AIR:
-				continue
-			var cell := Integrity.cell_of(id)
-			if not tree_occupancy.has(cell + Vector3i.UP) and not tree_occupancy.has(cell + Vector3i.UP * 2):
-				walkable_ids.append(id)
+	const LAYER := Integrity.LAYER
+	for id in Integrity.occupied_ids(voxels):
+		solid_ids[id] = true
+		if id >= VOLUME - 2 * LAYER or voxels[id + LAYER] != Blocks.BlockType.AIR or voxels[id + 2 * LAYER] != Blocks.BlockType.AIR:
+			continue
+		var cell := Integrity.cell_of(id)
+		if not tree_occupancy.has(cell + Vector3i.UP) and not tree_occupancy.has(cell + Vector3i.UP * 2):
+			walkable_ids.append(id)
 	var chunks: Dictionary = {}
 	for y in range(0, SIZE_Y, CHUNK_SIZE):
 		for z in range(0, SIZE_Z, CHUNK_SIZE):
@@ -231,17 +226,16 @@ func generate_island(seed_value: int) -> void:
 	# density scaled to the larger rock volume. Only fully embedded rock is ore.
 	var first_interior := -1
 	for point_id: int in core_candidates:
-		var cell := Integrity.cell_of(point_id)
-		if ore_noise.get_noise_3d(cell.x, cell.y, cell.z) <= 0.2:
+		@warning_ignore("integer_division")
+		if ore_noise.get_noise_3d(point_id % SIZE_X, point_id / layer_stride, point_id / SIZE_X % SIZE_Z) <= 0.2:
 			continue
-		if _interior_rock(cell):
+		if _interior_rock(point_id):
 			voxels[point_id] = Blocks.BlockType.ORE
 			first_interior = point_id
 	# Ekonomia startowa zawsze ma co najmniej jedną użyteczną żyłę.
 	if first_interior < 0:
 		for point_id: int in core_candidates:
-			var cell := Integrity.cell_of(point_id)
-			if _interior_rock(cell):
+			if _interior_rock(point_id):
 				voxels[point_id] = Blocks.BlockType.ORE
 				break
 	# Independent RNG for visible outcrops, which remain incompatible with trees.
@@ -252,11 +246,14 @@ func generate_island(seed_value: int) -> void:
 func _generate_surface_ore() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = last_island_seed ^ 0x6f7265
+	# Ruda podnosi najwyżej kolumnę, na której właśnie stoimy, więc dachy
+	# policzone raz pozostają aktualne dla wszystkich następnych kolumn.
+	var tops := Integrity.top_cells(voxels)
 	for z in range(1, SIZE_Z - 1):
 		if is_cancelled():
 			return
 		for x in range(1, SIZE_X - 1):
-			var top := _top_cell(x, z)
+			var top := tops[x + SIZE_X * z]
 			# Tylko istniejąca warstwa ziemi: nic w pustce ani na obrzeżach.
 			if get_voxel_material(top) != Blocks.BlockType.DIRT or rng.randf() >= surface_ore_probability:
 				continue
@@ -281,49 +278,41 @@ func _generate_surface_ore() -> void:
 				voxels[Integrity.index_of(cell)] = Blocks.BlockType.ORE
 
 
-func _interior_rock(cell: Vector3i) -> bool:
-	if get_voxel_material(cell) != Blocks.BlockType.STONE:
-		return false
-	for direction: Vector3i in Integrity.NEIGHBORS:
-		if get_voxel_material(cell + direction) == Blocks.BlockType.AIR:
-			return false
-	return true
+func _interior_rock(id: int) -> bool:
+	# Kandydaci leżą w środku kolumny i z dala od brzegu mapy, więc zawsze mają
+	# komplet sześciu sąsiadów.
+	const LAYER := Integrity.LAYER
+	return voxels[id] == Blocks.BlockType.STONE \
+		and voxels[id + 1] != Blocks.BlockType.AIR and voxels[id - 1] != Blocks.BlockType.AIR \
+		and voxels[id + SIZE_X] != Blocks.BlockType.AIR and voxels[id - SIZE_X] != Blocks.BlockType.AIR \
+		and voxels[id + LAYER] != Blocks.BlockType.AIR and voxels[id - LAYER] != Blocks.BlockType.AIR
 
 
 func _top_cell(x: int, z: int) -> Vector3i:
-	for y in range(SIZE_Y - 2, 0, -1):
-		if get_voxel_material(Vector3i(x, y, z)) != Blocks.BlockType.AIR:
-			return Vector3i(x, y, z)
-	return Vector3i(-1, -1, -1)
+	return Integrity.top_cell(voxels, x, z)
 
 
 func _plan_trees_and_base() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = last_island_seed ^ 0x51f03
+	var tops := Integrity.top_cells(voxels)
 	for z in range(1, SIZE_Z - 1):
 		if is_cancelled():
 			return
 		for x in range(1, SIZE_X - 1):
-			var top := _top_cell(x, z)
+			var top := tops[x + SIZE_X * z]
 			if get_voxel_material(top) == Blocks.BlockType.DIRT and rng.randf() < tree_probability:
 				_tree_supports[top] = true
-	base_cell = _find_base_site()
+	base_cell = _find_base_site(tops)
 	if base_cell.x < 0:
 		base_cell = _make_base_terrace()
 	tree_cells.assign(_tree_supports.keys())
 	_plan_fiber_plants()
 
 
-func _find_base_site() -> Vector3i:
+func _find_base_site(tops: Array[Vector3i]) -> Vector3i:
 	var best := Vector3i(-1, -1, -1)
 	var score := INF
-	# Cache dachów: przy milionowej mapie nie skanujemy każdej z dziewięciu
-	# kolumn od nowa dla każdego kandydata na bazę.
-	var tops: Array[Vector3i] = []
-	tops.resize(SIZE_X * SIZE_Z)
-	for z in range(SIZE_Z):
-		for x in range(SIZE_X):
-			tops[x + SIZE_X * z] = _top_cell(x, z)
 	# Płaskie 3×3 ziemi bez drzew i rudy: czyste pole Kryształu i cywilów.
 	for z in range(3, SIZE_Z - 3):
 		for x in range(3, SIZE_X - 3):

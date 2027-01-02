@@ -11,6 +11,7 @@ const SIZE_Y := 64
 const SIZE_Z := 128
 const DIMENSIONS := Vector3i(SIZE_X, SIZE_Y, SIZE_Z)
 const VOLUME := SIZE_X * SIZE_Y * SIZE_Z # 1 048 576 bajtów (1 MiB) na bufor.
+const LAYER := SIZE_X * SIZE_Z
 const NEIGHBORS := [Vector3i.RIGHT, Vector3i.LEFT, Vector3i.UP,
 	Vector3i.DOWN, Vector3i.FORWARD, Vector3i.BACK]
 
@@ -42,6 +43,47 @@ static func cell_of(index: int) -> Vector3i:
 	return Vector3i(index % SIZE_X, y, z)
 
 
+## ID zajętych pól, rosnąco. Puste warstwy i rzędy odrzuca kod silnika, więc
+## skan nie czyta w GDScripcie miliona pojedynczych bajtów.
+static func occupied_ids(data: PackedByteArray) -> PackedInt32Array:
+	var result := PackedInt32Array()
+	for layer in range(0, data.size(), LAYER):
+		if data.slice(layer, layer + LAYER).count(Catalog.BlockType.AIR) == LAYER:
+			continue
+		for row in range(layer, layer + LAYER, SIZE_X):
+			var cells := data.slice(row, row + SIZE_X)
+			if cells.count(Catalog.BlockType.AIR) == SIZE_X:
+				continue
+			for x in range(SIZE_X):
+				if cells[x] != Catalog.BlockType.AIR:
+					result.append(row + x)
+	return result
+
+
+## Najwyższe zajęte pole każdej kolumny pod indeksem x + SIZE_X * z, a dla pustej
+## kolumny (-1, -1, -1). Skrajne warstwy y są marginesem i się nie liczą.
+static func top_cells(data: PackedByteArray) -> Array[Vector3i]:
+	var ids := PackedInt32Array()
+	ids.resize(LAYER)
+	ids.fill(-1)
+	for id in occupied_ids(data):
+		if id >= LAYER and id < VOLUME - LAYER:
+			ids[id % LAYER] = id
+	var result: Array[Vector3i] = []
+	result.resize(LAYER)
+	for column in range(LAYER):
+		result[column] = cell_of(ids[column]) if ids[column] >= 0 else Vector3i(-1, -1, -1)
+	return result
+
+
+static func top_cell(data: PackedByteArray, x: int, z: int) -> Vector3i:
+	if x >= 0 and x < SIZE_X and z >= 0 and z < SIZE_Z:
+		for id in range(x + SIZE_X * z + LAYER * (SIZE_Y - 2), LAYER - 1, -LAYER):
+			if data[id] != Catalog.BlockType.AIR:
+				return cell_of(id)
+	return Vector3i(-1, -1, -1)
+
+
 func find_detached(voxels: PackedByteArray) -> Array[Vector3i]:
 	return compute_detached(voxels, anchors, use_ground)
 
@@ -59,57 +101,62 @@ static func compute_detached(voxels: PackedByteArray,
 	# pionowe/poziome sprawdza osobny zakorzeniony BFS świata. Po zerwaniu
 	# ostatniego kontaktu z realnym voxelem _prune_blueprints() usuwa także
 	# wzajemnie stykające się duchy, zamiast pozwalać im podtrzymywać się w cyklu.
-	var visited := PackedByteArray()
-	visited.resize(VOLUME)
-	# Kolejka ID ma stałą pojemność; nie tworzymy Vector3i dla każdego z
-	# sześciu sąsiadów. Milion ID nadal mieści się w PackedInt32Array
-	# (największy indeks to 1 048 575), a bufor kolejki zajmuje 4 MiB.
-	var queue := PackedInt32Array()
-	queue.resize(VOLUME)
+	# `waiting` to zajęte pola, do których podparcie jeszcze nie dotarło: jeden
+	# odczyt mówi naraz, że pole jest pełne i nieodwiedzone. Pusta warstwa pod
+	# światem i nad nim zastępuje kontrolę osi Y, dlatego ID w kolejce są
+	# przesunięte o LAYER.
+	var empty_layer := PackedByteArray()
+	empty_layer.resize(LAYER)
+	empty_layer.fill(Catalog.BlockType.AIR)
+	var waiting := empty_layer.duplicate()
+	waiting.append_array(voxels)
+	waiting.append_array(empty_layer)
+	# Kolejka ma stałą pojemność i same ID: nie tworzymy Vector3i dla każdego z
+	# sześciu sąsiadów, a każde zajęte pole trafia do niej najwyżej raz.
+	var capacity := VOLUME - voxels.count(Catalog.BlockType.AIR)
 	var head := 0
 	var tail := 0
-	var original_voxels := voxels
 	var contacts: Dictionary = {}
 	var remaining: Array[int] = []
 	var constrained := not required_objects.is_empty()
-	if constrained:
-		voxels = voxels.duplicate()
-		# Withhold spans from the initial graph. They may only transmit support
-		# after every external contact is reached without their own assistance.
-		# This prevents a bridge from propping up its missing end via its deck.
-		for object: Dictionary in required_objects:
-			for cell: Vector3i in object.cells: voxels[index_of(cell)] = Catalog.BlockType.AIR
-		for object_index in range(required_objects.size()):
-			var object: Dictionary = required_objects[object_index]
-			var needed := 0
-			for contact: Vector3i in object.required:
-				if contact.y == -1 and ground_support: continue
-				needed += 1
-				if contains(contact):
-					var contact_id := index_of(contact)
-					if not contacts.has(contact_id): contacts[contact_id] = []
-					contacts[contact_id].append(object_index)
-			remaining.append(needed)
-			if needed == 0:
-				for cell: Vector3i in object.cells:
-					var cell_id := index_of(cell)
-					voxels[cell_id] = original_voxels[cell_id]
-					visited[cell_id] = 1
-					queue[tail] = cell_id
-					tail += 1
+	# Withhold spans from the initial graph. They may only transmit support
+	# after every external contact is reached without their own assistance.
+	# This prevents a bridge from propping up its missing end via its deck.
+	for object: Dictionary in required_objects:
+		capacity += object.cells.size()
+		for cell: Vector3i in object.cells:
+			waiting[index_of(cell) + LAYER] = Catalog.BlockType.AIR
+	var queue := PackedInt32Array()
+	queue.resize(capacity)
+	for object_index in range(required_objects.size()):
+		var object: Dictionary = required_objects[object_index]
+		var needed := 0
+		for contact: Vector3i in object.required:
+			if contact.y == -1 and ground_support: continue
+			needed += 1
+			if contains(contact):
+				var contact_id := index_of(contact) + LAYER
+				if not contacts.has(contact_id): contacts[contact_id] = []
+				contacts[contact_id].append(object_index)
+		remaining.append(needed)
+		if needed == 0:
+			for cell: Vector3i in object.cells:
+				queue[tail] = index_of(cell) + LAYER
+				tail += 1
 	# Multi-source BFS: WSZYSTKIE podpory, a nie tylko jedna.
-	var sources: Array[Vector3i] = support_cells.duplicate()
-	if ground_support:
-		for z in range(SIZE_Z):
-			for x in range(SIZE_X):
-				sources.append(Vector3i(x, 0, z))
 	# Wyspa ma jawne kotwice lewitacji w rdzeniu. Zniszczona kotwica nie
 	# podtrzymuje niczego; dobudowane i naturalne odnogi nadal podlegają BFS.
-	for p in sources:
-		if contains(p) and voxels[index_of(p)] != Catalog.BlockType.AIR and visited[index_of(p)] == 0:
-			visited[index_of(p)] = 1
-			queue[tail] = index_of(p)
+	for p in support_cells:
+		if contains(p) and waiting[index_of(p) + LAYER] != Catalog.BlockType.AIR:
+			waiting[index_of(p) + LAYER] = Catalog.BlockType.AIR
+			queue[tail] = index_of(p) + LAYER
 			tail += 1
+	if ground_support:
+		for id in range(LAYER, LAYER * 2):
+			if waiting[id] != Catalog.BlockType.AIR:
+				waiting[id] = Catalog.BlockType.AIR
+				queue[tail] = id
+				tail += 1
 	while head < tail:
 		var id := queue[head]
 		head += 1 # Bez kosztownego pop_front() na kolejce BFS.
@@ -118,48 +165,43 @@ static func compute_detached(voxels: PackedByteArray,
 				remaining[object_index] -= 1
 				if remaining[object_index] == 0:
 					for cell: Vector3i in required_objects[object_index].cells:
-						var cell_id := index_of(cell)
-						voxels[cell_id] = original_voxels[cell_id]
-						if visited[cell_id] == 0:
-							visited[cell_id] = 1
-							queue[tail] = cell_id
-							tail += 1
-		var x := id % SIZE_X
-		@warning_ignore("integer_division")
-		var z := (id / SIZE_X) % SIZE_Z
-		@warning_ignore("integer_division")
-		var y := id / (SIZE_X * SIZE_Z)
-		# Kontrola KAŻDEJ osi zapobiega zawijaniu liniowego indeksu.
-		# Sześć rozwiniętych warunków usuwa alokację tablicy sąsiadów w
-		# gorącej pętli. visited sprawdzamy jako pierwsze, przed bajtem voxela.
-		if x < SIZE_X - 1 and visited[id + 1] == 0 and voxels[id + 1] != Catalog.BlockType.AIR:
-			visited[id + 1] = 1
+						queue[tail] = index_of(cell) + LAYER
+						tail += 1
+		# Sześć rozwiniętych warunków usuwa alokację tablicy sąsiadów w gorącej
+		# pętli. Kontrola osi X i Z zapobiega zawijaniu liniowego indeksu; jest
+		# druga, bo większość sąsiadów to powietrze albo pola już odwiedzone.
+		if waiting[id + 1] != Catalog.BlockType.AIR and id % SIZE_X < SIZE_X - 1:
+			waiting[id + 1] = Catalog.BlockType.AIR
 			queue[tail] = id + 1
 			tail += 1
-		if x > 0 and visited[id - 1] == 0 and voxels[id - 1] != Catalog.BlockType.AIR:
-			visited[id - 1] = 1
+		if waiting[id - 1] != Catalog.BlockType.AIR and id % SIZE_X > 0:
+			waiting[id - 1] = Catalog.BlockType.AIR
 			queue[tail] = id - 1
 			tail += 1
-		if z < SIZE_Z - 1 and visited[id + SIZE_X] == 0 and voxels[id + SIZE_X] != Catalog.BlockType.AIR:
-			visited[id + SIZE_X] = 1
+		if waiting[id + SIZE_X] != Catalog.BlockType.AIR and id % LAYER < LAYER - SIZE_X:
+			waiting[id + SIZE_X] = Catalog.BlockType.AIR
 			queue[tail] = id + SIZE_X
 			tail += 1
-		if z > 0 and visited[id - SIZE_X] == 0 and voxels[id - SIZE_X] != Catalog.BlockType.AIR:
-			visited[id - SIZE_X] = 1
+		if waiting[id - SIZE_X] != Catalog.BlockType.AIR and id % LAYER >= SIZE_X:
+			waiting[id - SIZE_X] = Catalog.BlockType.AIR
 			queue[tail] = id - SIZE_X
 			tail += 1
-		if y < SIZE_Y - 1 and visited[id + SIZE_X * SIZE_Z] == 0 and voxels[id + SIZE_X * SIZE_Z] != Catalog.BlockType.AIR:
-			visited[id + SIZE_X * SIZE_Z] = 1
-			queue[tail] = id + SIZE_X * SIZE_Z
+		if waiting[id + LAYER] != Catalog.BlockType.AIR:
+			waiting[id + LAYER] = Catalog.BlockType.AIR
+			queue[tail] = id + LAYER
 			tail += 1
-		if y > 0 and visited[id - SIZE_X * SIZE_Z] == 0 and voxels[id - SIZE_X * SIZE_Z] != Catalog.BlockType.AIR:
-			visited[id - SIZE_X * SIZE_Z] = 1
-			queue[tail] = id - SIZE_X * SIZE_Z
+		if waiting[id - LAYER] != Catalog.BlockType.AIR:
+			waiting[id - LAYER] = Catalog.BlockType.AIR
+			queue[tail] = id - LAYER
 			tail += 1
+	for object_index in range(required_objects.size()):
+		if remaining[object_index] > 0:
+			for cell: Vector3i in required_objects[object_index].cells:
+				waiting[index_of(cell) + LAYER] = voxels[index_of(cell)]
 	var detached: Array[Vector3i] = []
-	for id in range(VOLUME):
-		if original_voxels[id] != Catalog.BlockType.AIR and visited[id] == 0:
-			detached.append(cell_of(id))
+	if waiting.count(Catalog.BlockType.AIR) < waiting.size():
+		for id in occupied_ids(waiting):
+			detached.append(cell_of(id - LAYER))
 	return detached
 
 

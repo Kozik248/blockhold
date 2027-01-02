@@ -39,6 +39,9 @@ var ordinary_path_search_count: int = 0
 var unreachable_path_hit_count: int = 0
 var _unreachable_paths: Dictionary = {}
 var _unreachable_revision: int = -1
+const ROUTE_SIZE_LIMIT := 4096
+var _route_sizes: Dictionary = {}
+var _route_sizes_revision: int = -1
 @export var allow_gap_jumps: bool = false
 var graph_revision: int = 0
 var occupancy_revision: int = 0
@@ -104,6 +107,8 @@ func flush_updates(build_siege: bool = false) -> void:
 func _clear_update_jobs() -> void:
 	_unreachable_paths.clear()
 	_unreachable_revision = -1
+	_route_sizes.clear()
+	_route_sizes_revision = -1
 	_generated_rebuild_active = false
 	_loading_point_ids = PackedInt32Array()
 	_loading_cursor = 0
@@ -135,18 +140,24 @@ func rebuild(data: PackedByteArray) -> void:
 	_siege_revision = -1
 	siege_astar.clear() # Koszt zwolnienia starego cache należy do ładowania świata.
 	_solid_point_ids.clear()
-	for point_id in range(_voxels.size()):
-		if _voxels[point_id] != Catalog.BlockType.AIR:
-			_solid_point_ids[point_id] = true
+	var solid_ids := Integrity.occupied_ids(_voxels)
+	for point_id in solid_ids:
+		_solid_point_ids[point_id] = true
 		if _voxels[point_id] == Catalog.BlockType.STAIRS:
 			_refresh_stair_rotation(_cell_from_id(point_id))
 	astar.clear()
 	# Powierzchnia ma zwykle kilka tysięcy punktów, a nie VOLUME punktów.
 	astar.reserve_space(Integrity.SIZE_X * Integrity.SIZE_Z * 2)
 	last_update_cell_count = Integrity.VOLUME
-	for point_id in range(_voxels.size()):
+	for point_id in solid_ids:
+		# Pełne pole nad głową wyklucza każdy rodzaj podłogi. Dzięki temu wnętrze
+		# góry nie przechodzi droższych testów kształtu i prześwitu.
+		var above := point_id + Integrity.LAYER
+		if above < Integrity.VOLUME and _voxels[above] != Catalog.BlockType.AIR \
+				and _voxels[above] != Catalog.BlockType.GATE_OPEN:
+			continue
 		var block_type: Catalog.BlockType = _voxels[point_id] as Catalog.BlockType
-		if block_type == Catalog.BlockType.AIR or Catalog.navigation_obstacle(block_type):
+		if Catalog.navigation_obstacle(block_type):
 			continue
 		var cell := _cell_from_id(point_id)
 		if not _is_cube_type(block_type):
@@ -758,6 +769,22 @@ func find_path(from_cell: Vector3i, to_cell: Vector3i) -> Array[Vector3i]:
 	for point_id: int in _ordinary_path_ids(from_cell, to_cell):
 		path.append(_cell_from_id(point_id))
 	return path
+
+
+func route_size(from_cell: Vector3i, to_cell: Vector3i) -> int:
+	# Dokładnie find_path(from_cell, to_cell).size(), czyli 0 bez drogi. Graf bez
+	# zmian daje zawsze tę samą trasę, a wybór palety pyta o nią wiele razy.
+	if _ordinary_pending or not Integrity.contains(from_cell) or not Integrity.contains(to_cell):
+		return 0
+	if _route_sizes_revision != graph_revision or _route_sizes.size() >= ROUTE_SIZE_LIMIT:
+		_route_sizes.clear()
+		_route_sizes_revision = graph_revision
+	var pair := Vector2i(Integrity.index_of(from_cell), Integrity.index_of(to_cell))
+	var known: Variant = _route_sizes.get(pair)
+	if known == null:
+		known = _ordinary_path_ids(from_cell, to_cell).size()
+		_route_sizes[pair] = known
+	return known
 
 
 func find_path_point_count_from_occupied_start(from_cell: Vector3i, to_cell: Vector3i) -> int:

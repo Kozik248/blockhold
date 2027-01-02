@@ -88,6 +88,8 @@ static var _resource_materials: Dictionary[BlockType, StandardMaterial3D] = {}
 static var _resource_meshes: Dictionary[BlockType, Mesh] = {}
 static var _resource_shapes: Dictionary[BlockType, Shape3D] = {}
 static var _resource_revision := -1
+static var _build_materials: Dictionary[BlockType, Array] = {}
+static var _build_materials_revision := -1
 
 
 func _ready() -> void:
@@ -381,11 +383,21 @@ static func build_material(block_type: BlockType) -> BlockType:
 
 
 static func build_materials(block_type: BlockType) -> Array[int]:
+	# Kolejka pyta o koszt każdego projektu w każdym przeglądzie, więc listę
+	# składników rozwijamy raz na typ i raz na rewizję katalogu.
+	_ensure()
+	if _build_materials_revision != registry_revision:
+		_build_materials_revision = registry_revision
+		_build_materials.clear()
+	if not _build_materials.has(block_type):
+		var materials: Array[int] = []
+		var cost := build_cost(block_type)
+		for material_id: BlockType in cost:
+			for _index in range(int(cost[material_id])):
+				materials.append(material_id)
+		_build_materials[block_type] = materials
 	var result: Array[int] = []
-	var cost := build_cost(block_type)
-	for material_id: BlockType in cost:
-		for _index in range(int(cost[material_id])):
-			result.append(material_id)
+	result.assign(_build_materials[block_type])
 	return result
 
 
